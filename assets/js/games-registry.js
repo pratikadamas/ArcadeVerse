@@ -3009,7 +3009,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "harshvardhanagrawal",
     "avatarInitial": "H",
     "role": "Contributor (NSOC '26)",
-    "commits": 2,
+    "commits": 3,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
