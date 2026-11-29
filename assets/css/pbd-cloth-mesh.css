@@ -1,0 +1,95 @@
+/* Cloth Wind Tunnel */
+.pbd-studio {
+  --pbd-bg: #070b12;
+  --pbd-panel: #0f1724;
+  --pbd-border: rgba(255, 255, 255, 0.14);
+  --pbd-text: #f8fafc;
+  --pbd-muted: #94a3b8;
+  --pbd-accent: #22d3ee;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+  background: var(--pbd-bg);
+  color: var(--pbd-text);
+  border: 1px solid var(--pbd-border);
+  border-radius: 12px;
+}
+
+.pbd-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.pbd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pbd-toolbar button {
+  padding: 0.45rem 0.95rem;
+  background: var(--pbd-panel);
+  color: var(--pbd-text);
+  border: 1px solid var(--pbd-border);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pbd-toolbar button:hover {
+  border-color: var(--pbd-accent);
+}
+
+.pbd-toolbar button[aria-checked="true"] {
+  background: var(--pbd-accent);
+  border-color: var(--pbd-accent);
+  color: #04121a;
+  font-weight: 700;
+}
+
+.pbd-toolbar button:focus-visible,
+.pbd-sliders input:focus-visible {
+  outline: 2px solid var(--pbd-accent);
+  outline-offset: 2px;
+}
+
+.pbd-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.6rem 1.25rem;
+}
+
+.pbd-sliders label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--pbd-muted);
+}
+
+.pbd-sliders input {
+  flex: 1;
+  max-width: 11rem;
+  accent-color: var(--pbd-accent);
+}
+
+.pbd-canvas {
+  width: 100%;
+  height: auto;
+  background: var(--pbd-panel);
+  border: 1px solid var(--pbd-border);
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pbd-stats {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--pbd-muted);
+  font-variant-numeric: tabular-nums;
+}
