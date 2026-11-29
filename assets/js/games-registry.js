@@ -2975,6 +2975,21 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
+    "name": "harshvardhanagrawal",
+    "github": "harshvardhanagrawal",
+    "avatarInitial": "H",
+    "role": "Contributor (NSOC '26)",
+    "commits": 4,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
     "name": "trunal2005",
     "github": "trunal2005",
     "avatarInitial": "T",
@@ -2995,21 +3010,6 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "N",
     "role": "Contributor (NSOC '26)",
     "commits": 4,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "harshvardhanagrawal",
-    "github": "harshvardhanagrawal",
-    "avatarInitial": "H",
-    "role": "Contributor (NSOC '26)",
-    "commits": 3,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
