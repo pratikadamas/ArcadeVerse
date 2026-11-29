@@ -1,0 +1,127 @@
+/* Aho-Corasick Automaton Lab */
+.acl-studio {
+  --acl-bg: #080c14;
+  --acl-panel: #101826;
+  --acl-border: rgba(255, 255, 255, 0.14);
+  --acl-text: #f8fafc;
+  --acl-muted: #94a3b8;
+  --acl-accent: #3b82f6;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+  background: var(--acl-bg);
+  color: var(--acl-text);
+  border: 1px solid var(--acl-border);
+  border-radius: 12px;
+}
+
+.acl-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.acl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--acl-muted);
+}
+
+.acl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.acl-field input,
+.acl-toolbar button {
+  padding: 0.5rem 0.85rem;
+  background: var(--acl-panel);
+  color: var(--acl-text);
+  border: 1px solid var(--acl-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.acl-field input {
+  font-family: monospace;
+}
+
+.acl-toolbar button {
+  cursor: pointer;
+}
+
+.acl-toolbar button:hover {
+  border-color: var(--acl-accent);
+}
+
+.acl-toolbar button:focus-visible,
+.acl-field input:focus-visible {
+  outline: 2px solid var(--acl-accent);
+  outline-offset: 2px;
+}
+
+.acl-stream {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-family: monospace;
+}
+
+.acl-stream span {
+  min-width: 1.5rem;
+  padding: 0.3rem 0;
+  text-align: center;
+  background: var(--acl-panel);
+  border: 1px solid var(--acl-border);
+  border-radius: 4px;
+}
+
+.acl-stream span.acl-hit {
+  background: #065f46;
+}
+
+.acl-stream span.acl-cursor {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 1px #f59e0b;
+}
+
+.acl-message {
+  margin: 0;
+  min-height: 1.5em;
+}
+
+.acl-viewport {
+  max-height: 480px;
+  overflow: auto;
+  background: var(--acl-panel);
+  border: 1px solid var(--acl-border);
+  border-radius: 8px;
+}
+
+.acl-canvas {
+  display: block;
+}
+
+.acl-legend {
+  margin: 0;
+  color: var(--acl-muted);
+  font-size: 0.85rem;
+}
+
+.acl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: monospace;
+}
+
+.acl-table th,
+.acl-table td {
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--acl-border);
+}
