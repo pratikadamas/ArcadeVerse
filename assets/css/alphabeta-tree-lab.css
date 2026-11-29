@@ -1,0 +1,151 @@
+/* Alpha-Beta Search Tree Lab */
+.abt-studio {
+  --abt-bg: #0a0d16;
+  --abt-panel: #121829;
+  --abt-border: rgba(255, 255, 255, 0.14);
+  --abt-text: #f8fafc;
+  --abt-muted: #94a3b8;
+  --abt-accent: #a855f7;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+  background: var(--abt-bg);
+  color: var(--abt-text);
+  border: 1px solid var(--abt-border);
+  border-radius: 12px;
+}
+
+.abt-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.abt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.abt-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--abt-muted);
+}
+
+.abt-toolbar button,
+.abt-toolbar select,
+.abt-toolbar input {
+  padding: 0.45rem 0.75rem;
+  background: var(--abt-panel);
+  color: var(--abt-text);
+  border: 1px solid var(--abt-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.abt-toolbar input {
+  width: 4.5rem;
+}
+
+.abt-toolbar button {
+  cursor: pointer;
+}
+
+.abt-toolbar button:hover {
+  border-color: var(--abt-accent);
+}
+
+.abt-studio button:focus-visible,
+.abt-studio select:focus-visible,
+.abt-studio input:focus-visible,
+.abt-studio summary:focus-visible {
+  outline: 2px solid var(--abt-accent);
+  outline-offset: 2px;
+}
+
+.abt-board {
+  display: grid;
+  gap: 4px;
+  justify-content: center;
+}
+
+.abt-board button {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: var(--abt-panel);
+  color: var(--abt-text);
+  border: 1px solid var(--abt-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.abt-board button:disabled {
+  cursor: default;
+}
+
+.abt-board button.abt-best {
+  border: 3px solid #facc15;
+}
+
+.abt-message {
+  margin: 0;
+  text-align: center;
+}
+
+.abt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.abt-table th,
+.abt-table td {
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--abt-border);
+}
+
+.abt-table .abt-selected {
+  background: rgba(168, 85, 247, 0.18);
+}
+
+.abt-tree,
+.abt-tree ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: none;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.abt-tree {
+  max-height: 26rem;
+  overflow: auto;
+  padding: 0.75rem;
+  background: var(--abt-panel);
+  border: 1px solid var(--abt-border);
+  border-radius: 8px;
+  white-space: pre;
+}
+
+.abt-tree ul {
+  border-left: 1px solid var(--abt-border);
+}
+
+.abt-tree summary {
+  cursor: pointer;
+}
+
+.abt-pruned {
+  color: var(--abt-muted);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
