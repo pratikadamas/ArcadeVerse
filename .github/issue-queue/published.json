@@ -2134,5 +2134,65 @@
     "title": "[Feature/Graphics]: Software Rasterizer Scanline Triangle Filler & Perspective-Correct UV Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1961",
     "published_at": "2026-11-30T11:13:36.710Z"
+  },
+  {
+    "number": 1963,
+    "title": "[Feature/Graphics]: Cellular Automata Elementary Rules (1D Rule 30/90/110) & 2D Wireworld",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1963",
+    "published_at": "2026-11-30T11:24:34.269Z"
+  },
+  {
+    "number": 1964,
+    "title": "[Feature/Graphics]: Bresenham Line, Midpoint Circle & Xiaolin Wu Anti-Aliased Raster Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1964",
+    "published_at": "2026-11-30T11:24:39.805Z"
+  },
+  {
+    "number": 1965,
+    "title": "[Feature/Graphics]: Quadtree Image Compression & Variance-Threshold Adaptive Mosaic Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1965",
+    "published_at": "2026-11-30T11:24:45.444Z"
+  },
+  {
+    "number": 1966,
+    "title": "[Feature/Physics]: RK4 Orbital Three-Body Problem & Lagrange Point Trajectory Integrator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1966",
+    "published_at": "2026-11-30T11:24:51.591Z"
+  },
+  {
+    "number": 1967,
+    "title": "[Feature/Physics]: 2D Ray-Optics Snell Refraction, Total Internal Reflection & Dispersion Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1967",
+    "published_at": "2026-11-30T11:24:57.451Z"
+  },
+  {
+    "number": 1968,
+    "title": "[Feature/Physics]: Double Pendulum Phase-Space Poincare Map & Lyapunov Chaos Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1968",
+    "published_at": "2026-11-30T11:25:03.175Z"
+  },
+  {
+    "number": 1969,
+    "title": "[Feature/Algorithms]: Interactive Dijkstra, A* & Bidirectional A* Weighted Terrain Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1969",
+    "published_at": "2026-11-30T11:25:08.875Z"
+  },
+  {
+    "number": 1970,
+    "title": "[Feature/Algorithms]: Interactive Topological Sort (Kahn's Algorithm) & Critical Path CPM DAG Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1970",
+    "published_at": "2026-11-30T11:25:14.566Z"
+  },
+  {
+    "number": 1971,
+    "title": "[Feature/Algorithms]: Interactive Bloom Filter, HyperLogLog & Count-Min Sketch Streaming Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1971",
+    "published_at": "2026-11-30T11:25:20.091Z"
+  },
+  {
+    "number": 1972,
+    "title": "[Feature/Algorithms]: Interactive Skip List Probabilistic Multi-Layer Pointer Search Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1972",
+    "published_at": "2026-11-30T11:25:25.723Z"
   }
 ]
