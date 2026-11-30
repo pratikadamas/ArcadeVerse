@@ -2194,5 +2194,35 @@
     "title": "[Feature/Algorithms]: Interactive Skip List Probabilistic Multi-Layer Pointer Search Debugger",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1972",
     "published_at": "2026-11-30T11:25:25.723Z"
+  },
+  {
+    "number": 1975,
+    "title": "[Feature/Algorithms]: Dinic's Max-Flow & Min-Cut Residual Graph Level-Network Animator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1975",
+    "published_at": "2026-11-30T11:31:33.034Z"
+  },
+  {
+    "number": 1976,
+    "title": "[Feature/Tools]: Interactive QR Code Matrix Encoder (Byte Mode, Reed-Solomon ECC & Masking)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1976",
+    "published_at": "2026-11-30T11:31:39.074Z"
+  },
+  {
+    "number": 1977,
+    "title": "[Feature/Tools]: Deterministic LZ77 Sliding-Window Compression & Token Stream Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1977",
+    "published_at": "2026-11-30T11:31:44.857Z"
+  },
+  {
+    "number": 1978,
+    "title": "[Feature/Tools]: Interactive Recursive-Descent Arithmetic & AST Expression Compiler Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1978",
+    "published_at": "2026-11-30T11:31:50.464Z"
+  },
+  {
+    "number": 1979,
+    "title": "[Feature/Tools]: Deterministic Color-Space Converter & WCAG APCA/2.1 Contrast Matrix Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1979",
+    "published_at": "2026-11-30T11:31:56.092Z"
   }
 ]
