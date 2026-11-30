@@ -1,0 +1,88 @@
+/* Responsive Sticky Filter Bar Auto-Collapse on Mobile Scroll Styles */
+:root {
+  --filter-collapse-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --filter-collapse-btn-bg: rgba(30, 41, 59, 0.95);
+  --filter-collapse-btn-border: #334155;
+  --filter-collapse-accent: #00f2fe;
+}
+
+@media (max-width: 768px) {
+  .sticky-filter-wrapper {
+    transition: var(--filter-collapse-transition);
+  }
+
+  .sticky-filter-wrapper.is-auto-collapsed .secondary-filter-row {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    overflow: hidden;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: var(--filter-collapse-transition);
+  }
+
+  .sticky-filter-wrapper:not(.is-auto-collapsed) .secondary-filter-row {
+    max-height: 300px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: var(--filter-collapse-transition);
+  }
+
+  .mobile-filter-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--filter-collapse-btn-bg);
+    border: 1px solid var(--filter-collapse-btn-border);
+    color: #e2e8f0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .mobile-filter-toggle-pill:hover {
+    border-color: var(--filter-collapse-accent);
+    color: var(--filter-collapse-accent);
+  }
+
+  .mobile-filter-toggle-pill:focus-visible {
+    outline: 2px solid var(--filter-collapse-accent);
+    outline-offset: 2px;
+  }
+
+  .mobile-filter-toggle-pill .chevron-icon {
+    display: inline-block;
+    transition: transform 0.25s ease;
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+
+  .sticky-filter-wrapper.is-auto-collapsed .mobile-filter-toggle-pill .chevron-icon {
+    transform: rotate(180deg);
+  }
+
+  .mobile-filter-toggle-pill.is-pinned {
+    border-color: var(--filter-collapse-accent);
+    background: rgba(0, 242, 254, 0.15);
+    color: var(--filter-collapse-accent);
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-filter-toggle-pill {
+    display: none !important;
+  }
+  .sticky-filter-wrapper.is-auto-collapsed .secondary-filter-row {
+    max-height: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+  }
+}
