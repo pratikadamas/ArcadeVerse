@@ -2104,5 +2104,35 @@
     "title": "[New Game]: 'Boid Shepherd' — Acoustic Dog-Whistle Flocking & Predator-Exclusion Herding",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1946",
     "published_at": "2026-11-30T11:06:11.247Z"
+  },
+  {
+    "number": 1957,
+    "title": "[Feature/Audio]: Wavetable Morphing Synthesizer & Harmonic Partial Editor Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1957",
+    "published_at": "2026-11-30T11:13:13.816Z"
+  },
+  {
+    "number": 1958,
+    "title": "[Feature/Audio]: 4-Operator FM Synthesis Algorithm Matrix & ADSR Envelope Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1958",
+    "published_at": "2026-11-30T11:13:19.539Z"
+  },
+  {
+    "number": 1959,
+    "title": "[Feature/Audio]: Bitcrusher, Sample-Rate Decimator & Quantization Noise Floor Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1959",
+    "published_at": "2026-11-30T11:13:25.319Z"
+  },
+  {
+    "number": 1960,
+    "title": "[Feature/Graphics]: Catmull-Clark Subdivision Surface & Loop-Subdivision 2D/3D Cage Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1960",
+    "published_at": "2026-11-30T11:13:30.939Z"
+  },
+  {
+    "number": 1961,
+    "title": "[Feature/Graphics]: Software Rasterizer Scanline Triangle Filler & Perspective-Correct UV Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1961",
+    "published_at": "2026-11-30T11:13:36.710Z"
   }
 ]

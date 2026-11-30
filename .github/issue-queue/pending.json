@@ -1,45 +1,5 @@
 [
   {
-    "title": "[Feature/Audio]: Wavetable Morphing Synthesizer & Harmonic Partial Editor Studio",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks an interactive **wavetable morphing** synthesizer that interpolates smoothly across 2D harmonic frames using Web Audio `PeriodicWave`.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/wavetable-morph-synth.js` and `assets/css/wavetable-morph-synth.css` (260+ LOC):\n   - Implement 4-frame harmonic-partial editor (draw partials `1..32` or load Saw/Square/Formant/Bell presets), linear wavetable frame morphing, LFO table-scan modulation, and live 3D-style waterfall waveform display.\n   - Polyphonic keyboard + Web Audio `PeriodicWave` synthesis.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-wavetable-morph-synth.js` (`node:test`) verifying Fourier partial interpolation, RMS normalization bounds, and phase continuity.\n\n## Acceptance Criteria\n- [ ] Morphing across wavetable frames smoothly transforms timbre without clicks.\n- [ ] Waterfall Canvas plot updates in real time as partials or LFO scan change.\n- [ ] Unit test `scripts/test-wavetable-morph-synth.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Audio]: 4-Operator FM Synthesis Algorithm Matrix & ADSR Envelope Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nRetro Genesis/AdLib chiptune developers need an interactive **4-operator FM** matrix showing carrier/modulator routing algorithms and per-operator ADSR envelopes.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/fm-4op-matrix.js` and `assets/css/fm-4op-matrix.css` (270+ LOC):\n   - Implement 8 classic DX/YM2612-style 4-op routing algorithms (`Serial Stack`, `Dual Mod`, `Parallel 4-Carrier`, `Feedback Loop`) with frequency ratio, modulation index, and ADSR controls per operator.\n   - Visual routing topology diagram + oscilloscope + harmonic spectrum.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-fm-4op-matrix.js` verifying FM Bessel-style sideband energy spread and ADSR envelope segment clamping.\n\n## Acceptance Criteria\n- [ ] Switching algorithms rewires operator carrier/modulator topology cleanly.\n- [ ] Auditioning presets (Brass, Electric Bass, Tubular Bell) works without clipping.\n- [ ] Unit test `scripts/test-fm-4op-matrix.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Audio]: Bitcrusher, Sample-Rate Decimator & Quantization Noise Floor Lab",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\nRetro audio designers need a tool to hear and inspect how reducing **bit depth** (`16 -> 1 bit`) and **sample rate** (`48kHz -> 2kHz`) introduces quantization noise and aliasing.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/bitcrusher-aliasing-lab.js` and `assets/css/bitcrusher-aliasing-lab.css` (220+ LOC):\n   - Implement pure-JS bit-depth quantizer (`2^b` steps) and zero-order-hold sample-rate decimator on synthesized test tones/drums, plus staircase waveform & FFT aliasing foldback plot.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-bitcrusher-aliasing-lab.js` verifying exact quantization step counts and sample-hold decimation invariance.\n\n## Acceptance Criteria\n- [ ] Bit depth and sample-rate sliders visibly staircase the waveform and show aliased peaks.\n- [ ] Unit test `scripts/test-bitcrusher-aliasing-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Graphics]: Catmull-Clark Subdivision Surface & Loop-Subdivision 2D/3D Cage Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no **subdivision curve/mesh** lab demonstrating Chaikin corner-cutting and Catmull-Clark control-cage refinement.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/subdivision-cage-lab.js` and `assets/css/subdivision-cage-lab.css` (260+ LOC):\n   - Implement Chaikin corner-cutting (`1/4, 3/4`) for 2D closed/open polylines and Catmull-Clark quad-mesh subdivision in an interactive projected 3D wireframe viewer.\n   - Draggable control vertices, subdivision depth slider (`0..4`), and limit-surface overlay.\n2. Pure Vanilla JS/2D Canvas/CSS3, zero external 3D libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-subdivision-cage-lab.js` verifying face/edge/vertex count growth formulas (`V' = V + E + F`) and convex-hull containment.\n\n## Acceptance Criteria\n- [ ] Subdivision depth `0..4` smoothly refines control cages without topological tears.\n- [ ] Unit test `scripts/test-subdivision-cage-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Graphics]: Software Rasterizer Scanline Triangle Filler & Perspective-Correct UV Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nRetro PS1/Saturn graphics fans love seeing why **affine** texture mapping warps vs **perspective-correct (`1/z`)** interpolation, yet ArcadeVerse has no software scanline rasterizer lab.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/software-rasterizer-lab.js` and `assets/css/software-rasterizer-lab.css` (290+ LOC):\n   - Implement pure-JS `ImageData` triangle rasterizer with edge-function/scanline traversal, Z-buffer occlusion, and toggleable **Affine** vs **Perspective-Correct (`u/z, v/z, 1/z`)** UV mapping on a rotating textured cube/floor.\n2. Pure Vanilla JS/`ImageData`/CSS3, zero WebGL/Three.js, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-software-rasterizer-lab.js` verifying barycentric inside-triangle bounds, Z-buffer closer-depth win, and `1/z` perspective midpoint accuracy.\n\n## Acceptance Criteria\n- [ ] Affine vs perspective-correct toggle visibly eliminates PS1-style texture swimming.\n- [ ] Z-buffer accurately resolves intersecting triangles.\n- [ ] Unit test `scripts/test-software-rasterizer-lab.js` passes cleanly under `node`."
-  },
-  {
     "title": "[Feature/Graphics]: Cellular Automata Elementary Rules (1D Rule 30/90/110) & 2D Wireworld",
     "labels": [
       "nsoc26",
