@@ -2704,7 +2704,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 707,
+    "commits": 708,
     "gamesCount": 76,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -3011,11 +3011,11 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "harshvardhanagrawal",
-    "github": "harshvardhanagrawal",
-    "avatarInitial": "H",
+    "name": "khushishah",
+    "github": "khushishah",
+    "avatarInitial": "K",
     "role": "Contributor (NSOC '26)",
-    "commits": 4,
+    "commits": 5,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -3026,9 +3026,9 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "khushishah",
-    "github": "khushishah",
-    "avatarInitial": "K",
+    "name": "harshvardhanagrawal",
+    "github": "harshvardhanagrawal",
+    "avatarInitial": "H",
     "role": "Contributor (NSOC '26)",
     "commits": 4,
     "gamesCount": 0,
