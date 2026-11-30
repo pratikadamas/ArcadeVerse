@@ -1621,6 +1621,27 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "neon-checkers",
+    "title": "Neon Checkers",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Classic checkers on a neon grid. Forced captures, multi-jumps, kings, and a local minimax AI with three difficulty levels, or play a friend on the same device.",
+    "author": "adity790",
+    "github": "adity790",
+    "role": "Game Developer",
+    "path": "games/neon-checkers_adity790/index.html",
+    "tags": [
+      "Board",
+      "Classic",
+      "AI",
+      "2 Player"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "All Skill Levels",
+    "releaseDate": "2026-11-30"
+  },
+  {
     "id": "neon-darts_babin",
     "title": "Neon Darts 501",
     "category": "Sports",
@@ -2663,7 +2684,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 987,
+    "commits": 988,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -2930,6 +2951,21 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
+    "name": "adity790",
+    "github": "adity790",
+    "avatarInitial": "A",
+    "role": "Game Developer",
+    "commits": 1,
+    "gamesCount": 1,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Neon Checkers"
+    ]
+  },
+  {
     "name": "Abhishek",
     "github": "Anshuu2004",
     "avatarInitial": "A",
@@ -3055,6 +3091,21 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "S",
     "role": "Contributor (NSOC '26)",
     "commits": 2,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "adityashrivastav",
+    "github": "adityashrivastav",
+    "avatarInitial": "A",
+    "role": "Contributor (NSOC '26)",
+    "commits": 1,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
