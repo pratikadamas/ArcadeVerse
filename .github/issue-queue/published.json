@@ -2044,5 +2044,65 @@
     "title": "[Feature/Tools]: Regex NFA/DFA Thompson Construction & State-Transition Graph Visualizer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1871",
     "published_at": "2026-11-28T13:15:11.418Z"
+  },
+  {
+    "number": 1937,
+    "title": "[New Game]: 'Windward Tack' — Sailboat Apparent-Wind Polar Vector & Regatta Racing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1937",
+    "published_at": "2026-11-30T11:05:19.665Z"
+  },
+  {
+    "number": 1938,
+    "title": "[New Game]: 'Switchyard Boss' — Railway Turnout Routing & Timetable Deadlock Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1938",
+    "published_at": "2026-11-30T11:05:25.320Z"
+  },
+  {
+    "number": 1939,
+    "title": "[New Game]: 'Acoustic Echo' — Delay-Line Rhythm Looping & Harmonic Resonance Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1939",
+    "published_at": "2026-11-30T11:05:31.032Z"
+  },
+  {
+    "number": 1940,
+    "title": "[New Game]: 'Bellows & Anvil' — Crucible Alloy Quenching & Hammer Rhythm Smithing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1940",
+    "published_at": "2026-11-30T11:05:36.700Z"
+  },
+  {
+    "number": 1941,
+    "title": "[New Game]: 'Periscope Hunt' — Hydrophone Bearing Triangulation & Depth-Charge Tactics",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1941",
+    "published_at": "2026-11-30T11:05:42.273Z"
+  },
+  {
+    "number": 1942,
+    "title": "[New Game]: 'Microgrid Balance' — Solar, Wind & Pumped-Hydro Power Grid Dispatcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1942",
+    "published_at": "2026-11-30T11:05:48.066Z"
+  },
+  {
+    "number": 1943,
+    "title": "[New Game]: 'Tethered Rover' — Dual-Anchor Winch & Cliff-Face Planetary Exploration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1943",
+    "published_at": "2026-11-30T11:05:53.750Z"
+  },
+  {
+    "number": 1944,
+    "title": "[New Game]: 'Cipher Signal' — Frequency-Hopping Jammer Evasion & Morse Burst Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1944",
+    "published_at": "2026-11-30T11:05:59.714Z"
+  },
+  {
+    "number": 1945,
+    "title": "[New Game]: 'Glassblower Loop' — Centrifugal Molten-Parison Shaping & Annealing Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1945",
+    "published_at": "2026-11-30T11:06:05.382Z"
+  },
+  {
+    "number": 1946,
+    "title": "[New Game]: 'Boid Shepherd' — Acoustic Dog-Whistle Flocking & Predator-Exclusion Herding",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1946",
+    "published_at": "2026-11-30T11:06:11.247Z"
   }
 ]
