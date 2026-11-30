@@ -1,0 +1,219 @@
+/* ==========================================================================
+   assets/css/satb-harmonizer.css
+   Four-Voice Counterpoint and SATB Chord Progression Harmonizer UI
+   ========================================================================== */
+
+.satb-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #090e18;
+  border: 1px solid #1a273a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.satb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.75rem;
+}
+
+.satb-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.satb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  background: #0d1525;
+  border: 1px solid #1a2a44;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.satb-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.satb-tool-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.satb-select {
+  background: #111a2e;
+  color: #f1f5f9;
+  border: 1px solid #233454;
+  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.satb-btn {
+  background: #1a263c;
+  color: #94a3b8;
+  border: 1px solid #283a5a;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.satb-btn:hover {
+  background: #253754;
+  color: #f8fafc;
+}
+
+.satb-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.satb-btn-primary:hover {
+  background: #0369a1;
+}
+
+.satb-staff-wrap {
+  background: #04070e;
+  border: 1px solid #162236;
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.satb-canvas {
+  width: 100%;
+  height: 220px;
+  background: #020408;
+  border-radius: 4px;
+  display: block;
+}
+
+.satb-progression-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.satb-chords-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.satb-chord-card {
+  background: #0f192b;
+  border: 1px solid #213554;
+  border-radius: 6px;
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 70px;
+  position: relative;
+}
+
+.satb-chord-card.active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.satb-chord-roman {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.satb-chord-notes {
+  font-size: 0.7rem;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.satb-audit-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  background: #0a111e;
+  border: 1px solid #19273c;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.satb-audit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.satb-audit-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.satb-audit-list {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.satb-audit-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.satb-audit-pass { color: #10b981; }
+.satb-audit-warn { color: #f59e0b; }
+.satb-audit-fail { color: #ef4444; }
+
+.satb-legend {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+
+.legend-soprano { color: #38bdf8; }
+.legend-alto { color: #34d399; }
+.legend-tenor { color: #fbbf24; }
+.legend-bass { color: #f43f5e; }
+
+@media (max-width: 768px) {
+  .satb-audit-panel {
+    grid-template-columns: 1fr;
+  }
+}
