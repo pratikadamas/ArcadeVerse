@@ -1,0 +1,169 @@
+/* assets/css/neural-mlp-lab.css
+ * Multi-Layer Perceptron Neural Network Backprop & Decision Boundary Lab
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --mlp-bg: #0b0f19;
+  --mlp-panel: #131b2e;
+  --mlp-border: #23314d;
+  --mlp-text: #cbd5e1;
+  --mlp-text-bright: #f8fafc;
+  --mlp-accent: #38bdf8;
+  --mlp-class0: #ef4444;
+  --mlp-class1: #3b82f6;
+}
+
+.mlp-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--mlp-bg);
+  color: var(--mlp-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--mlp-border);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mlp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--mlp-border);
+  padding-bottom: 1rem;
+}
+
+.mlp-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--mlp-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mlp-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .mlp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mlp-canvas-box {
+  background: #000000;
+  border: 1px solid var(--mlp-border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.mlp-canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+.mlp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mlp-card {
+  background: var(--mlp-panel);
+  border: 1px solid var(--mlp-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mlp-card-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--mlp-accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--mlp-border);
+  padding-bottom: 0.4rem;
+}
+
+.mlp-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mlp-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--mlp-accent);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mlp-group select,
+.mlp-group input[type="range"] {
+  background: var(--mlp-bg);
+  border: 1px solid var(--mlp-border);
+  color: var(--mlp-text-bright);
+  padding: 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.mlp-group input[type="range"] {
+  accent-color: var(--mlp-accent);
+}
+
+.mlp-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mlp-btn {
+  background: #1e293b;
+  color: var(--mlp-text-bright);
+  border: 1px solid var(--mlp-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.mlp-btn:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+.mlp-btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.mlp-btn-primary:hover {
+  background: #0369a1;
+}
+
+.mlp-loss-sparkline {
+  background: var(--mlp-bg);
+  border: 1px solid var(--mlp-border);
+  border-radius: 4px;
+  width: 100%;
+  height: 60px;
+}
