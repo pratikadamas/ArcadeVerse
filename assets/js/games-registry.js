@@ -372,6 +372,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "cipher-signal",
+    "title": "Cipher Signal",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Frequency-hopping jammer evasion and Morse burst arcade game. Retune carrier frequencies across a live RF waterfall spectrogram to dodge sweeping jammers while transmitting packets.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cipher-signal_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "circuit-breaker_your-joitapaul",
     "title": "Circuit Breaker",
     "category": "Puzzle",
@@ -3428,8 +3444,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 817,
-    "gamesCount": 118,
+    "commits": 818,
+    "gamesCount": 119,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3449,6 +3465,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chrono Laser Mirror",
       "Chrono Portal Jump",
       "Chrono-Shift: Temporal Paradox",
+      "Cipher Signal",
       "Circuit Hashi",
       "Clockwork Escapement",
       "Coolant Flow",
