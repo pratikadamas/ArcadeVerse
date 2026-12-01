@@ -168,6 +168,27 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "chrono-heist",
+    "title": "Chrono Heist",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-timeline self-coop puzzle platformer where you record action loops and cooperate with your past ghost clones.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/chrono-heist_babin/index.html",
+    "tags": [
+      "time-travel",
+      "platformer",
+      "clone",
+      "puzzle",
+      "cyberpunk",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "chrono-laser-mirror_babin",
     "title": "Chrono Laser Mirror",
     "category": "Puzzle",
@@ -2746,8 +2767,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 777,
-    "gamesCount": 78,
+    "commits": 778,
+    "gamesCount": 79,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2757,6 +2778,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Astro Defense Turret",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
+      "Chrono Heist",
       "Chrono Laser Mirror",
       "Chrono Portal Jump",
       "Chrono-Shift: Temporal Paradox",
