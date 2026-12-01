@@ -2992,6 +2992,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "thermal-updraft_your-name",
+    "title": "Thermal Updraft",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Glider soaring and ridge-lift atmospheric endurance flight simulator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/thermal-updraft_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tidal-tunnels_joitapaul",
     "title": "Tidal Tunnels",
     "category": "Arcade",
@@ -3140,8 +3156,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 799,
-    "gamesCount": 100,
+    "commits": 800,
+    "gamesCount": 101,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3243,6 +3259,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
       "Tectonic Shift",
+      "Thermal Updraft",
       "Tide Sculptor",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
