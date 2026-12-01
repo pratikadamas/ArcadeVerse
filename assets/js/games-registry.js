@@ -121,6 +121,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bellows-anvil",
+    "title": "Bellows & Anvil",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Thermodynamics and timing craft arcade game. Pump forge bellows, strike glowing steel on the anvil in rhythm, and quench in oil or water to temper blades.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bellows-anvil_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bio-hazard",
     "title": "Bio Hazard",
     "category": "Strategy",
@@ -3364,8 +3380,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 813,
-    "gamesCount": 114,
+    "commits": 814,
+    "gamesCount": 115,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3375,6 +3391,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
+      "Bellows & Anvil",
       "Bio Hazard",
       "Borehole Miner",
       "Cargo Crane",
