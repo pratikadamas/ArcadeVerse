@@ -2742,6 +2742,23 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "subspace-sonar",
+    "title": "Subspace Sonar",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Tactical submarine stealth and wire-guided torpedo combat simulator with ocean thermocline acoustics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/subspace-sonar_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
     "id": "synth-says_babin",
     "title": "Synth-Wave Simon Says",
     "category": "Retro",
@@ -2974,8 +2991,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 789,
-    "gamesCount": 90,
+    "commits": 790,
+    "gamesCount": 91,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3063,6 +3080,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Stellar Echo Catcher",
       "Stellar Miner Probe",
       "Stellar Warp Runner",
+      "Subspace Sonar",
       "Synth Wave Surfer",
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
