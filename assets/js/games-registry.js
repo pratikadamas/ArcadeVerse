@@ -3004,6 +3004,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "switchyard-boss",
+    "title": "Switchyard Boss",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time railway dispatch puzzle. Toggle track switches and semaphore signals to route multi-car trains into matching platforms without collisions.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/switchyard-boss_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "synth-says_babin",
     "title": "Synth-Wave Simon Says",
     "category": "Retro",
@@ -3332,8 +3348,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 811,
-    "gamesCount": 112,
+    "commits": 812,
+    "gamesCount": 113,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3437,6 +3453,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Stellar Miner Probe",
       "Stellar Warp Runner",
       "Subspace Sonar",
+      "Switchyard Boss",
       "Synth Wave Surfer",
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
