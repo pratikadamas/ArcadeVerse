@@ -17,6 +17,7 @@ const batchArg = args.find(a => /^\d+$/.test(a));
 const BATCH_SIZE = parseInt(process.env.BATCH_SIZE || batchArg || '3', 10);
 const REPO = process.env.GITHUB_REPOSITORY || 'DebasmitaBose0/ArcadeVerse';
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+const REQUIRE_USER_ACCOUNT = process.env.REQUIRE_USER_ACCOUNT === 'true';
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -78,8 +79,46 @@ async function main() {
   }
 
   if (!DRY_RUN && !TOKEN) {
-    console.error('[ERROR] GITHUB_TOKEN or GH_TOKEN environment variable is required to publish issues.');
+    console.error('[ERROR] PA_TOKEN / GH_TOKEN is required to publish issues.');
+    if (REQUIRE_USER_ACCOUNT) {
+      console.error('[ABORT] Refusing to fall back to github-actions[bot] because REQUIRE_USER_ACCOUNT=true.');
+    }
     process.exit(1);
+  }
+
+  let existingTitles = new Set(published.map(p => String(p.title || '').toLowerCase()));
+  if (!DRY_RUN) {
+    const meRes = await fetch('https://api.github.com/user', {
+      headers: {
+        'Authorization': `Bearer ${TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'ArcadeVerse-Issue-Publisher',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    });
+    if (!meRes.ok) {
+      console.error(`[ERROR] Failed to verify token identity: HTTP ${meRes.status} ${await meRes.text()}`);
+      process.exit(1);
+    }
+    const me = await meRes.json();
+    console.log(`Author     : @${me.login} (${me.type})`);
+    if (REQUIRE_USER_ACCOUNT && (me.type !== 'User' || /\[bot\]/i.test(me.login))) {
+      console.error(`[ABORT] Authenticated account @${me.login} is not a personal User account.`);
+      process.exit(1);
+    }
+
+    const recentRes = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=100`, {
+      headers: {
+        'Authorization': `Bearer ${TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'ArcadeVerse-Issue-Publisher',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    });
+    if (recentRes.ok) {
+      const recentIssues = await recentRes.json();
+      recentIssues.forEach(ri => existingTitles.add(String(ri.title || '').toLowerCase()));
+    }
   }
 
   const toPublish = pending.slice(0, BATCH_SIZE);
@@ -94,6 +133,11 @@ async function main() {
     console.log(`[${i + 1}/${toPublish.length}] Preparing: "${issue.title}"`);
     const finalLabels = filterAllowedLabels(issue.labels);
     console.log(`Labels : ${finalLabels.join(', ')}`);
+
+    if (!DRY_RUN && existingTitles.has(String(issue.title || '').toLowerCase())) {
+      console.log(`[SKIP] Issue with same title already exists in repository. Removing from pending queue.`);
+      continue;
+    }
 
     if (DRY_RUN) {
       console.log(`[DRY-RUN] Would create issue. Body preview:`);
@@ -133,6 +177,7 @@ async function main() {
       }
 
       const created = await res.json();
+      existingTitles.add(String(created.title || '').toLowerCase());
       console.log(`[SUCCESS] Created Issue #${created.number}: ${created.html_url}`);
 
       newlyPublished.push({
