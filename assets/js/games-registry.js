@@ -1513,6 +1513,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-01"
   },
   {
+    "id": "gyro-courier_your-name",
+    "title": "Gyro Courier",
+    "category": "Platformer",
+    "lucideIcon": "gamepad-2",
+    "description": "Two-wheeled self-balancing cargo delivery platformer with inverted pendulum physics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/gyro-courier_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "haunted-house_debasmita",
     "title": "Haunted House: The Curse Within",
     "category": "Adventure",
@@ -3284,8 +3300,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 808,
-    "gamesCount": 109,
+    "commits": 809,
+    "gamesCount": 110,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3339,6 +3355,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Echo Chamber",
       "Glyph Weaver",
       "Gravity Well: Singularity Slingshot",
+      "Gyro Courier",
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hyper Spin Blaster",
