@@ -1546,6 +1546,23 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "magma-forge",
+    "title": "Magma Forge",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based conveyor belt, blast furnace thermodynamic heating, and ingot smelting factory puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/magma-forge_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "hard"
+  },
+  {
     "id": "math-blitz_pratikadamas",
     "title": "Math Blitz: 60s Arithmetic Sprint",
     "category": "Arcade",
@@ -2889,8 +2906,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 784,
-    "gamesCount": 85,
+    "commits": 785,
+    "gamesCount": 86,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2940,6 +2957,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Gravity Well: Singularity Slingshot",
       "Hex Match: Prismatic Tile Connect",
       "Hyper Spin Blaster",
+      "Magma Forge",
       "Neon Beat Runner",
       "Neon Bowling DX",
       "Neon Brick Breaker DX: Cyber Shatter",
