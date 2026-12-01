@@ -1502,6 +1502,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "glassblower-loop",
+    "title": "Glassblower Loop",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Centrifugal molten-parison shaping and annealing arcade game. Rotate molten glass, pulse blow-pipe air pressure, and shape with a graphite paddle to match target vessel silhouettes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/glassblower-loop_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "glyph-weaver_your-name",
     "title": "Glyph Weaver",
     "category": "Arcade",
@@ -3444,8 +3460,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 818,
-    "gamesCount": 119,
+    "commits": 819,
+    "gamesCount": 120,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3500,6 +3516,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Detective Mystery: Neo-Tokyo Syndicate",
       "Echo Cavern",
       "Echo Chamber",
+      "Glassblower Loop",
       "Glyph Weaver",
       "Gravity Well: Singularity Slingshot",
       "Gyro Courier",
