@@ -2980,6 +2980,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Intermediate"
   },
   {
+    "id": "tide-sculptor_your-name",
+    "title": "Tide Sculptor",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Coastal wave-breaker and erosion defense physics sandbox.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tide-sculptor_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "time-warp_mistu7debnath",
     "title": "Time Warp: Chrono Shift",
     "category": "Puzzle",
@@ -3092,8 +3108,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 796,
-    "gamesCount": 97,
+    "commits": 797,
+    "gamesCount": 98,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3193,6 +3209,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
       "Tectonic Shift",
+      "Tide Sculptor",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
       "Whack-A-Bug Panic"
