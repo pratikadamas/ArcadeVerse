@@ -122,6 +122,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "borehole-miner_your-name",
+    "title": "Borehole Miner",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Subterranean drill rig, heat-sink and mineral ore extraction strategy.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/borehole-miner_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "brick-breaker-dx_babin",
     "title": "Neon Brick Breaker DX: Cyber Shatter",
     "category": "Arcade",
@@ -3172,8 +3188,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 801,
-    "gamesCount": 102,
+    "commits": 802,
+    "gamesCount": 103,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3183,6 +3199,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Astro Defense Turret",
       "Bastion Siege",
       "Bio Hazard",
+      "Borehole Miner",
       "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
