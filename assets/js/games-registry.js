@@ -307,6 +307,27 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "circuit-hashi",
+    "title": "Circuit Hashi",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Procedural planar island-bridge graph deduction puzzle inspired by Hashiwokakero with circuit board aesthetics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/circuit-hashi_babin/index.html",
+    "tags": [
+      "puzzle",
+      "graph-theory",
+      "hashi",
+      "logic",
+      "procedural",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "code-breaker_babin",
     "title": "Cryptic Code Breaker: Mastermind Terminal",
     "category": "Puzzle",
@@ -2809,8 +2830,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 780,
-    "gamesCount": 81,
+    "commits": 781,
+    "gamesCount": 82,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2824,6 +2845,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chrono Laser Mirror",
       "Chrono Portal Jump",
       "Chrono-Shift: Temporal Paradox",
+      "Circuit Hashi",
       "Coolant Flow",
       "Cosmic Orbit Slingshot",
       "Cryptic Code Breaker: Mastermind Terminal",
