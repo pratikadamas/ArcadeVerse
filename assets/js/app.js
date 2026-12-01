@@ -2764,6 +2764,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Storage Isolation Bridge: Pass gameId via URL parameter so SDK attaches namespaced proxy (#493, #824)
     const iframeUrl = buildIsolatedGameUrl(game);
+    // Name the frame after the running game so screen readers can announce it (WCAG 4.1.2)
+    const frameLabel = `${game.title} — ArcadeVerse Game`;
+    gameIframe.title = frameLabel;
+    gameIframe.setAttribute("aria-label", frameLabel);
     gameIframe.src = iframeUrl;
     if (newTabBtn) {
       newTabBtn.href = iframeUrl;
@@ -3165,7 +3169,9 @@ document.addEventListener("DOMContentLoaded", () => {
           const newIframe = document.createElement("iframe");
           newIframe.id = currentFrame.id;
           newIframe.className = currentFrame.className;
-          newIframe.setAttribute("title", currentFrame.getAttribute("title") || "Arcade Game Screen");
+          // The old game is gone, so the idle frame goes back to a generic name
+          newIframe.setAttribute("title", "ArcadeVerse Game");
+          newIframe.setAttribute("aria-label", "ArcadeVerse Game");
           newIframe.setAttribute("loading", "lazy");
           newIframe.setAttribute("allow", "gamepad; autoplay; fullscreen");
           if (currentFrame.hasAttribute("sandbox")) newIframe.setAttribute("sandbox", currentFrame.getAttribute("sandbox"));
