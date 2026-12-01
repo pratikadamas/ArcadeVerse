@@ -2182,6 +2182,23 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pendulum-swing",
+    "title": "Pendulum Swing",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Precision momentum-based grappling hook cavern platformer with continuous angular physics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pendulum-swing_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
     "id": "phantom-ricochet",
     "title": "Phantom Ricochet",
     "category": "Action",
@@ -2940,8 +2957,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 787,
-    "gamesCount": 88,
+    "commits": 788,
+    "gamesCount": 89,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3011,6 +3028,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Orbital Gravity Lasso",
       "Orbital Tug",
       "Packet Storm",
+      "Pendulum Swing",
       "Phantom Ricochet",
       "Quantum 2048",
       "Quantum Match Matrix",
