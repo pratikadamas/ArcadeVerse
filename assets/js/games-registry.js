@@ -3184,6 +3184,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tethered-rover",
+    "title": "Tethered Rover",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Dual-anchor winch and cliff-face planetary exploration game. Fire piton winches, rappel down jagged crater walls, and collect sample cores.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tethered-rover_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "thermal-updraft_your-name",
     "title": "Thermal Updraft",
     "category": "Simulation",
@@ -3412,8 +3428,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 816,
-    "gamesCount": 117,
+    "commits": 817,
+    "gamesCount": 118,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3527,6 +3543,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
       "Tectonic Shift",
+      "Tethered Rover",
       "Thermal Updraft",
       "Tide Sculptor",
       "Timber Truss",
