@@ -105,6 +105,23 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bio-hazard",
+    "title": "Bio Hazard",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time macrophage patrol and antibody immune defense strategy against mutating pathogens in vascular flow fields.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bio-hazard_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
     "id": "brick-breaker-dx_babin",
     "title": "Neon Brick Breaker DX: Cyber Shatter",
     "category": "Arcade",
@@ -3059,8 +3076,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 794,
-    "gamesCount": 95,
+    "commits": 795,
+    "gamesCount": 96,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3069,6 +3086,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
+      "Bio Hazard",
       "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
