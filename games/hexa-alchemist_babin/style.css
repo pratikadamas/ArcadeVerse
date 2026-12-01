@@ -1,0 +1,168 @@
+/**
+ * Hexa Alchemist Stylesheet
+ * ArcadeVerse
+ */
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #030712;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  width: 800px;
+  max-width: 100vw;
+  background: #110e1b;
+  border: 1px solid #7c3aed;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+}
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #1e1b4b;
+  border-bottom: 1px solid #6d28d9;
+  font-size: 0.85rem;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  color: #c4b5fd;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hud-val {
+  font-family: monospace;
+  font-weight: 700;
+  color: #a78bfa;
+}
+
+.hud-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-btn {
+  background: #2e1065;
+  color: #ede9fe;
+  border: 1px solid #6d28d9;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.hud-btn.primary {
+  background: #7c3aed;
+  border-color: #a78bfa;
+  padding: 12px 24px;
+  font-size: 1rem;
+}
+
+.hud-btn.rotate {
+  background: #4c1d95;
+  border-color: #8b5cf6;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  background: #090714;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(9, 7, 20, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay-screen.hidden {
+  display: none;
+}
+
+.overlay-screen h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: #a78bfa;
+  letter-spacing: 0.1em;
+}
+
+.overlay-screen p {
+  color: #ddd6fe;
+  max-width: 440px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.element-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #1e1b4b;
+  border-top: 1px solid #6d28d9;
+}
+
+.element-selectors {
+  display: flex;
+  gap: 8px;
+}
+
+.elem-btn {
+  background: #2e1065;
+  color: #c4b5fd;
+  border: 1px solid #4c1d95;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.elem-btn.active {
+  background: #7c3aed;
+  color: #ffffff;
+  border-color: #c4b5fd;
+}
