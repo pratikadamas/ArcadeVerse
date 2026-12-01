@@ -1660,6 +1660,23 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "mirror-sanctum",
+    "title": "Mirror Sanctum",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based dual-guardian symmetrical grid movement puzzle with mirrored reflection, gates, and desync mechanics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/mirror-sanctum_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
     "id": "neon-air-hockey_chanchall26",
     "title": "Neon Air Hockey: Plasma Puck Arena",
     "category": "Arcade",
@@ -2957,8 +2974,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 788,
-    "gamesCount": 89,
+    "commits": 789,
+    "gamesCount": 90,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3009,6 +3026,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hex Match: Prismatic Tile Connect",
       "Hyper Spin Blaster",
       "Magma Forge",
+      "Mirror Sanctum",
       "Neon Beat Runner",
       "Neon Bowling DX",
       "Neon Brick Breaker DX: Cyber Shatter",
