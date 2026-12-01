@@ -1,0 +1,170 @@
+/**
+ * Subspace Sonar Stylesheet
+ * ArcadeVerse
+ */
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #030712;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  width: 800px;
+  max-width: 100vw;
+  background: #021a1a;
+  border: 1px solid #0d9488;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+}
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #042f2e;
+  border-bottom: 1px solid #0f766e;
+  font-size: 0.85rem;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  color: #5eead4;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hud-val {
+  font-family: monospace;
+  font-weight: 700;
+  color: #2dd4bf;
+}
+
+.hud-bar-container {
+  width: 90px;
+  height: 8px;
+  background: #134e4a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hud-bar.hull {
+  height: 100%;
+  width: 100%;
+  background: #14b8a6;
+  transition: width 0.1s ease;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  background: #011414;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(1, 20, 20, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay-screen.hidden {
+  display: none;
+}
+
+.overlay-screen h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: #2dd4bf;
+  letter-spacing: 0.1em;
+}
+
+.overlay-screen p {
+  color: #99f6e4;
+  max-width: 440px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hud-btn.primary {
+  background: #0f766e;
+  color: #ffffff;
+  border: 1px solid #2dd4bf;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tactical-console {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #042f2e;
+  border-top: 1px solid #0f766e;
+}
+
+.console-group {
+  display: flex;
+  gap: 8px;
+}
+
+.console-btn {
+  background: #115e59;
+  color: #ccfbf1;
+  border: 1px solid #14b8a6;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.console-btn.ping {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.console-btn.fire {
+  background: #b91c1c;
+  border-color: #ef4444;
+}
