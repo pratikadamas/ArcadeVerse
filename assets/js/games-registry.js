@@ -1,5 +1,21 @@
 const GAMES_REGISTRY = [
   {
+    "id": "acoustic-echo",
+    "title": "Acoustic Echo",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Delay-line rhythm looping & harmonic resonance puzzle. Place angled sound reflectors on a grid so beat-synced pulses strike target chimes in unison.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/acoustic-echo_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "asteroid-miner_babin",
     "title": "Asteroid Miner: Deep Space Extraction",
     "category": "Arcade",
@@ -3348,13 +3364,14 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 812,
-    "gamesCount": 113,
+    "commits": 813,
+    "gamesCount": 114,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
     "bonusPts": 0,
     "contributions": [
+      "Acoustic Echo",
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
