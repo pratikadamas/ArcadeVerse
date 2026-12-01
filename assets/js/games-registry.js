@@ -1406,6 +1406,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "glyph-weaver_your-name",
+    "title": "Glyph Weaver",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based runic spell-grid and elemental conduit chain tactics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/glyph-weaver_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "gravity-well_babin",
     "title": "Gravity Well: Singularity Slingshot",
     "category": "Puzzle",
@@ -3124,8 +3140,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 798,
-    "gamesCount": 99,
+    "commits": 799,
+    "gamesCount": 100,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3174,6 +3190,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Deep Bore",
       "Detective Mystery: Neo-Tokyo Syndicate",
       "Echo Chamber",
+      "Glyph Weaver",
       "Gravity Well: Singularity Slingshot",
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
