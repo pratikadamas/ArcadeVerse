@@ -399,6 +399,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "clockwork-escapement_your-name",
+    "title": "Clockwork Escapement",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Gear ratio, mechanical train and mainspring pendulum timing puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/clockwork-escapement_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "code-breaker_babin",
     "title": "Cryptic Code Breaker: Mastermind Terminal",
     "category": "Puzzle",
@@ -3236,8 +3252,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 805,
-    "gamesCount": 106,
+    "commits": 806,
+    "gamesCount": 107,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3256,6 +3272,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chrono Portal Jump",
       "Chrono-Shift: Temporal Paradox",
       "Circuit Hashi",
+      "Clockwork Escapement",
       "Coolant Flow",
       "Cosmic Orbit Slingshot",
       "Cryptic Code Breaker: Mastermind Terminal",
