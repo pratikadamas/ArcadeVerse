@@ -1459,6 +1459,23 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "hexa-alchemist",
+    "title": "Hexa Alchemist",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based directional elemental transmutation hexagonal strategy and puzzle duel.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/hexa-alchemist_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
     "id": "hyper-spin-blaster_babin",
     "title": "Hyper Spin Blaster",
     "category": "Action",
@@ -2991,8 +3008,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 790,
-    "gamesCount": 91,
+    "commits": 791,
+    "gamesCount": 92,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3041,6 +3058,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Echo Chamber",
       "Gravity Well: Singularity Slingshot",
       "Hex Match: Prismatic Tile Connect",
+      "Hexa Alchemist",
       "Hyper Spin Blaster",
       "Magma Forge",
       "Mirror Sanctum",
