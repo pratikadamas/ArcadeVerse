@@ -2516,6 +2516,23 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-07"
   },
   {
+    "id": "signal-relay",
+    "title": "Signal Relay",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Optical fiber wavelength splitter, prism router, and RGB additive receiver puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/signal-relay_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "medium"
+  },
+  {
     "id": "skyline-relic_hrshjswniii",
     "title": "Skyline Relic: The Sunken City",
     "category": "Platformer",
@@ -2872,8 +2889,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 783,
-    "gamesCount": 84,
+    "commits": 784,
+    "gamesCount": 85,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2950,6 +2967,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
       "Retro Space Lander: Apollo Lunar Descent",
+      "Signal Relay",
       "Solar Flare: Stellar Shield Defense",
       "Space Invaders 2026",
       "Stellar Echo Catcher",
