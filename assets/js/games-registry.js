@@ -2026,6 +2026,27 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "phantom-ricochet",
+    "title": "Phantom Ricochet",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Top-down stealth sniper game featuring ray-segment ricochet physics, vision-cone guard AI, and acoustic noise rings.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/phantom-ricochet_babin/index.html",
+    "tags": [
+      "stealth",
+      "physics",
+      "ricochet",
+      "tactical",
+      "sniper",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pixel-bakery-rush_joitapaul",
     "title": "Pixel Bakery Rush",
     "category": "Arcade",
@@ -2704,8 +2725,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 775,
-    "gamesCount": 76,
+    "commits": 776,
+    "gamesCount": 77,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2767,6 +2788,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Solitaire",
       "Neon Wave Matcher",
       "Orbital Gravity Lasso",
+      "Phantom Ricochet",
       "Quantum 2048",
       "Quantum Match Matrix",
       "Quantum Minesweeper",
