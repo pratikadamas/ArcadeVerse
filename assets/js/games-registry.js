@@ -3671,7 +3671,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 150,
+    "commits": 151,
     "gamesCount": 1,
     "mechanicsBonus": 0,
     "platformPRs": 1,
