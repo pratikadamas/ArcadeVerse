@@ -3011,11 +3011,11 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "khushishah",
-    "github": "khushishah",
-    "avatarInitial": "K",
+    "name": "harshvardhanagrawal",
+    "github": "harshvardhanagrawal",
+    "avatarInitial": "H",
     "role": "Contributor (NSOC '26)",
-    "commits": 5,
+    "commits": 6,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -3026,11 +3026,11 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "harshvardhanagrawal",
-    "github": "harshvardhanagrawal",
-    "avatarInitial": "H",
+    "name": "khushishah",
+    "github": "khushishah",
+    "avatarInitial": "K",
     "role": "Contributor (NSOC '26)",
-    "commits": 4,
+    "commits": 5,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
