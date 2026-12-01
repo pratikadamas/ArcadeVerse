@@ -3161,6 +3161,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "vector-interceptor_your-name",
+    "title": "Vector Interceptor",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Minimalist vector-CRT radar defense and ballistic flak lead-prediction simulator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/vector-interceptor_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "volt-vector",
     "title": "Volt Vector",
     "category": "Action",
@@ -3252,8 +3268,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 806,
-    "gamesCount": 107,
+    "commits": 807,
+    "gamesCount": 108,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3363,6 +3379,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tide Sculptor",
       "Timber Truss",
       "Vault Cracker",
+      "Vector Interceptor",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
       "Whack-A-Bug Panic"
