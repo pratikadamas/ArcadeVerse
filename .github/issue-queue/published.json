@@ -2224,5 +2224,65 @@
     "title": "[Feature/Tools]: Deterministic Color-Space Converter & WCAG APCA/2.1 Contrast Matrix Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1979",
     "published_at": "2026-11-30T11:31:56.092Z"
+  },
+  {
+    "number": 2101,
+    "title": "[New Game]: 'Tidal Lock' — Binary Planet Orbital Sling & Fuel-Scoop Slingshot Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2101",
+    "published_at": "2026-12-01T14:44:06.036Z"
+  },
+  {
+    "number": 2102,
+    "title": "[New Game]: 'Kiln Master' — Pottery Wheel Radial Contouring & Glaze Firing Craft",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2102",
+    "published_at": "2026-12-01T14:44:11.740Z"
+  },
+  {
+    "number": 2103,
+    "title": "[New Game]: 'Relay Canyon' — Acoustic Whisper-Dish & Parabolic Mirror Sound Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2103",
+    "published_at": "2026-12-01T14:44:17.536Z"
+  },
+  {
+    "number": 2104,
+    "title": "[New Game]: 'Canal Tug' — Narrow-Channel Buoyancy Lock & Inertial Barge Pilot",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2104",
+    "published_at": "2026-12-01T14:44:23.318Z"
+  },
+  {
+    "number": 2105,
+    "title": "[Feature/Audio]: Chebyshev Waveshaper Harmonic Exciter & Overdrive Transfer Curve Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2105",
+    "published_at": "2026-12-01T14:44:29.101Z"
+  },
+  {
+    "number": 2106,
+    "title": "[Feature/Graphics]: Bilinear, Bicubic Catmull-Rom & Lanczos3 Image Resampling Filter Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2106",
+    "published_at": "2026-12-01T14:44:34.864Z"
+  },
+  {
+    "number": 2107,
+    "title": "[Feature/Physics]: PID Controller & Inverted Pendulum Cart-Pole Stabilization Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2107",
+    "published_at": "2026-12-01T14:44:40.858Z"
+  },
+  {
+    "number": 2108,
+    "title": "[Feature/Algorithms]: Interactive Knuth-Morris-Pratt (KMP) Prefix Table & Z-Algorithm Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2108",
+    "published_at": "2026-12-01T14:44:46.724Z"
+  },
+  {
+    "number": 2109,
+    "title": "[Feature/Algorithms]: Interactive Fenwick (Binary Indexed) Tree & Range Segment Tree Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2109",
+    "published_at": "2026-12-01T14:44:52.514Z"
+  },
+  {
+    "number": 2110,
+    "title": "[Feature/Tools]: Deterministic CRC32, Adler-32 & Hamming(7,4) Error-Correction Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2110",
+    "published_at": "2026-12-01T14:44:58.311Z"
   }
 ]
