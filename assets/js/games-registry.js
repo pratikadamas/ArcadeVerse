@@ -2689,6 +2689,23 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sluice-lock",
+    "title": "Sluice Lock",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sluice-lock_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
     "id": "solar-flare_babin",
     "title": "Solar Flare: Stellar Shield Defense",
     "category": "Arcade",
@@ -3042,8 +3059,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 793,
-    "gamesCount": 94,
+    "commits": 794,
+    "gamesCount": 95,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3129,6 +3146,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Sokoban",
       "Retro Space Lander: Apollo Lunar Descent",
       "Signal Relay",
+      "Sluice Lock",
       "Solar Flare: Stellar Shield Defense",
       "Space Invaders 2026",
       "Stellar Echo Catcher",
