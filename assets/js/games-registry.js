@@ -1825,6 +1825,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "mycelium-web_your-name",
+    "title": "Mycelium Web",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Nutrient-network bio-expansion and fungal territory colonization strategy.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/mycelium-web_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "neon-air-hockey_chanchall26",
     "title": "Neon Air Hockey: Plasma Puck Arena",
     "category": "Arcade",
@@ -3268,8 +3284,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 807,
-    "gamesCount": 108,
+    "commits": 808,
+    "gamesCount": 109,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3330,6 +3346,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Magma Forge",
       "Magnetic Drift",
       "Mirror Sanctum",
+      "Mycelium Web",
       "Neon Beat Runner",
       "Neon Bowling DX",
       "Neon Brick Breaker DX: Cyber Shatter",
