@@ -2428,6 +2428,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "periscope-hunt",
+    "title": "Periscope Hunt",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Naval tactical submarine simulator. Triangulate target range and heading from passive hydrophone bearing-time plots and fire lead-compensated torpedoes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/periscope-hunt_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "phantom-ricochet",
     "title": "Phantom Ricochet",
     "category": "Action",
@@ -3380,8 +3396,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 814,
-    "gamesCount": 115,
+    "commits": 815,
+    "gamesCount": 116,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3466,6 +3482,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Orbital Tug",
       "Packet Storm",
       "Pendulum Swing",
+      "Periscope Hunt",
       "Phantom Ricochet",
       "Prism Foundry",
       "Quantum 2048",
