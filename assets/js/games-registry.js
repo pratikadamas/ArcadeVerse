@@ -1631,6 +1631,22 @@ const GAMES_REGISTRY = [
     "difficulty": "hard"
   },
   {
+    "id": "magnetic-drift_your-name",
+    "title": "Magnetic Drift",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Polarity-switching orbital slingshot racer across charged electromagnetic pylons.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/magnetic-drift_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "math-blitz_pratikadamas",
     "title": "Math Blitz: 60s Arithmetic Sprint",
     "category": "Arcade",
@@ -3108,8 +3124,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 797,
-    "gamesCount": 98,
+    "commits": 798,
+    "gamesCount": 99,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3164,6 +3180,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hyper Spin Blaster",
       "Laser Loom",
       "Magma Forge",
+      "Magnetic Drift",
       "Mirror Sanctum",
       "Neon Beat Runner",
       "Neon Bowling DX",
