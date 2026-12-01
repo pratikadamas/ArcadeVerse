@@ -2672,6 +2672,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "relay-rush_your-name",
+    "title": "Relay Rush",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "High-speed laser-link satellite constellation networker with Keplerian orbital physics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/relay-rush_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "retro-space-lander_babin",
     "title": "Retro Space Lander: Apollo Lunar Descent",
     "category": "Arcade",
@@ -3188,8 +3204,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 802,
-    "gamesCount": 103,
+    "commits": 803,
+    "gamesCount": 104,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3277,6 +3293,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
       "Signal Forge",
       "Signal Relay",
