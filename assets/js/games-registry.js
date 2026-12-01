@@ -1248,6 +1248,27 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-03"
   },
   {
+    "id": "echo-chamber",
+    "title": "Echo Chamber",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Pitch-black sensory stealth horror maze navigator guided strictly by raycasted bouncing sonar pulses.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/echo-chamber_babin/index.html",
+    "tags": [
+      "stealth",
+      "horror",
+      "sonar",
+      "raycasting",
+      "procedural",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "escape-room_debasmita",
     "title": "Halloween Escape: Witch's Crypt",
     "category": "Adventure",
@@ -2851,8 +2872,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 782,
-    "gamesCount": 83,
+    "commits": 783,
+    "gamesCount": 84,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2898,6 +2919,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber-Sudoku: Neon Matrix 9x9",
       "Deep Bore",
       "Detective Mystery: Neo-Tokyo Syndicate",
+      "Echo Chamber",
       "Gravity Well: Singularity Slingshot",
       "Hex Match: Prismatic Tile Connect",
       "Hyper Spin Blaster",
