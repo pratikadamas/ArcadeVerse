@@ -2129,6 +2129,23 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "orbital-tug",
+    "title": "Orbital Tug",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Zero-G Newtonian salvage physics simulation with Verlet elastic tow cable and space hazards.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/orbital-tug_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
     "id": "parcel-panic_joitapaul",
     "title": "Parcel Panic: Conveyor Shift",
     "category": "Puzzle",
@@ -2906,8 +2923,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 785,
-    "gamesCount": 86,
+    "commits": 786,
+    "gamesCount": 87,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2975,6 +2992,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Solitaire",
       "Neon Wave Matcher",
       "Orbital Gravity Lasso",
+      "Orbital Tug",
       "Phantom Ricochet",
       "Quantum 2048",
       "Quantum Match Matrix",
