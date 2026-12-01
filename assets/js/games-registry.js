@@ -2146,6 +2146,23 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "packet-storm",
+    "title": "Packet Storm",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time cybersecurity network defense and packet routing game. Balance link bandwidth and filter cyber threats.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/packet-storm_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
     "id": "parcel-panic_joitapaul",
     "title": "Parcel Panic: Conveyor Shift",
     "category": "Puzzle",
@@ -2923,8 +2940,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 786,
-    "gamesCount": 87,
+    "commits": 787,
+    "gamesCount": 88,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2993,6 +3010,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Wave Matcher",
       "Orbital Gravity Lasso",
       "Orbital Tug",
+      "Packet Storm",
       "Phantom Ricochet",
       "Quantum 2048",
       "Quantum Match Matrix",
