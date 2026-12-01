@@ -1837,6 +1837,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "microgrid-balance",
+    "title": "Microgrid Balance",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time electrical power grid dispatcher. Prevent 60Hz frequency blackouts by dispatching peaking turbines, battery banks, and pumped hydro during weather events.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/microgrid-balance_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "midnight-graveyard_joitapaul",
     "title": "Midnight Graveyard: Lantern Run",
     "category": "Adventure",
@@ -3396,8 +3412,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 815,
-    "gamesCount": 116,
+    "commits": 816,
+    "gamesCount": 117,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3460,6 +3476,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Laser Loom",
       "Magma Forge",
       "Magnetic Drift",
+      "Microgrid Balance",
       "Mirror Sanctum",
       "Mycelium Web",
       "Neon Beat Runner",
