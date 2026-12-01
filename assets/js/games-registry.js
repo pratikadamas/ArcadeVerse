@@ -2478,6 +2478,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "prism-foundry_your-name",
+    "title": "Prism Foundry",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Dichroic beam splitting and additive RGB optical laser color mixing lab puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/prism-foundry_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "prism-pulse_joitapaul",
     "title": "Prism Pulse: Laser Labyrinth",
     "category": "Puzzle",
@@ -3300,8 +3316,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 809,
-    "gamesCount": 110,
+    "commits": 810,
+    "gamesCount": 111,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3385,6 +3401,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Packet Storm",
       "Pendulum Swing",
       "Phantom Ricochet",
+      "Prism Foundry",
       "Quantum 2048",
       "Quantum Match Matrix",
       "Quantum Minesweeper",
