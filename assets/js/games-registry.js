@@ -146,6 +146,23 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "cargo-crane",
+    "title": "Cargo Crane",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Gantry counterweight container stacking and floating barge wave-sway balance simulator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cargo-crane_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
     "id": "chrono-breakout_babin",
     "title": "Chrono Breakout: Quantum Time Shatter",
     "category": "Arcade",
@@ -3025,8 +3042,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 792,
-    "gamesCount": 93,
+    "commits": 793,
+    "gamesCount": 94,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3035,6 +3052,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
+      "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
       "Chrono Heist",
