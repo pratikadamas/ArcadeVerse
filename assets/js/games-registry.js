@@ -1298,6 +1298,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-03"
   },
   {
+    "id": "echo-cavern_your-name",
+    "title": "Echo Cavern",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Blind echolocation stealth and acoustic pulse maze navigator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/echo-cavern_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "echo-chamber",
     "title": "Echo Chamber",
     "category": "Action",
@@ -3220,8 +3236,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 804,
-    "gamesCount": 105,
+    "commits": 805,
+    "gamesCount": 106,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3270,6 +3286,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber-Sudoku: Neon Matrix 9x9",
       "Deep Bore",
       "Detective Mystery: Neo-Tokyo Syndicate",
+      "Echo Cavern",
       "Echo Chamber",
       "Glyph Weaver",
       "Gravity Well: Singularity Slingshot",
