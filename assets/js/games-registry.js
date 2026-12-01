@@ -3076,6 +3076,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "timber-truss_your-name",
+    "title": "Timber Truss",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Load-bearing bridge stress and buckling physics builder.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/timber-truss_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "time-warp_mistu7debnath",
     "title": "Time Warp: Chrono Shift",
     "category": "Puzzle",
@@ -3204,8 +3220,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 803,
-    "gamesCount": 104,
+    "commits": 804,
+    "gamesCount": 105,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3311,6 +3327,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tectonic Shift",
       "Thermal Updraft",
       "Tide Sculptor",
+      "Timber Truss",
       "Vault Cracker",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
