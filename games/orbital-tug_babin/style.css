@@ -1,0 +1,185 @@
+/**
+ * Orbital Tug Stylesheet
+ * ArcadeVerse
+ */
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #030712;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  width: 800px;
+  max-width: 100vw;
+  background: #0b0f19;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  font-size: 0.85rem;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hud-val {
+  font-family: monospace;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.hud-bar-container {
+  width: 90px;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hud-bar {
+  height: 100%;
+  width: 100%;
+  transition: width 0.1s ease;
+}
+
+.hud-bar.hull {
+  background: #10b981;
+}
+
+.hud-bar.fuel {
+  background: #f59e0b;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: #020617;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 6, 23, 0.88);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay-screen.hidden {
+  display: none;
+}
+
+.overlay-screen h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+}
+
+.overlay-screen p {
+  color: #94a3b8;
+  max-width: 440px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hud-btn {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.hud-btn:hover {
+  background: #0369a1;
+}
+
+.hud-btn:active {
+  transform: scale(0.98);
+}
+
+.touch-controls {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  background: #0f172a;
+  border-top: 1px solid #1e293b;
+}
+
+.touch-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.touch-btn:active {
+  background: #334155;
+}
+
+.touch-btn.thrust {
+  background: #0369a1;
+  border-color: #0284c7;
+}
+
+.touch-btn.grapple {
+  background: #059669;
+  border-color: #10b981;
+}
