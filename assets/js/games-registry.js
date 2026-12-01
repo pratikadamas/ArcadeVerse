@@ -3065,6 +3065,22 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "vault-cracker_your-name",
+    "title": "Vault Cracker",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic pin-tumbler and stethoscope lockpicking challenge.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/vault-cracker_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "volt-vector",
     "title": "Volt Vector",
     "category": "Action",
@@ -3156,8 +3172,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 800,
-    "gamesCount": 101,
+    "commits": 801,
+    "gamesCount": 102,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3261,6 +3277,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tectonic Shift",
       "Thermal Updraft",
       "Tide Sculptor",
+      "Vault Cracker",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
       "Whack-A-Bug Panic"
