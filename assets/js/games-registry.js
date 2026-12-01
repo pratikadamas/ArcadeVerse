@@ -2971,7 +2971,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 990,
+    "commits": 991,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
