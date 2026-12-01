@@ -84,6 +84,27 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-23"
   },
   {
+    "id": "bastion-siege",
+    "title": "Bastion Siege",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Physics trebuchet trajectory launcher and multi-material structural fortress demolition game with wind dynamics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bastion-siege_babin/index.html",
+    "tags": [
+      "physics",
+      "demolition",
+      "trebuchet",
+      "trajectory",
+      "destruction",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "brick-breaker-dx_babin",
     "title": "Neon Brick Breaker DX: Cyber Shatter",
     "category": "Arcade",
@@ -2830,8 +2851,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 781,
-    "gamesCount": 82,
+    "commits": 782,
+    "gamesCount": 83,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2839,6 +2860,7 @@ const CONTRIBUTORS_REGISTRY = [
     "contributions": [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
+      "Bastion Siege",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
       "Chrono Heist",
