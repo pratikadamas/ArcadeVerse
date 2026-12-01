@@ -3285,6 +3285,22 @@ const GAMES_REGISTRY = [
     ],
     "stars": 33,
     "featured": true
+  },
+  {
+    "id": "windward-tack",
+    "title": "Windward Tack",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Sailboat apparent-wind polar vector & regatta racing. Trim sails, tack upwind across buoy gates, and race an AI ghost rival.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/windward-tack_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   }
 ];
 
@@ -3316,8 +3332,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 810,
-    "gamesCount": 111,
+    "commits": 811,
+    "gamesCount": 112,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3433,7 +3449,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Vector Interceptor",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
-      "Whack-A-Bug Panic"
+      "Whack-A-Bug Panic",
+      "Windward Tack"
     ]
   },
   {
