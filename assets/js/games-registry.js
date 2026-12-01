@@ -2614,6 +2614,27 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "tectonic-shift",
+    "title": "Tectonic Shift",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Hex-grid plate subduction and geological stress balancing strategy game with cascading quake chain-reactions.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tectonic-shift_babin/index.html",
+    "tags": [
+      "hex-grid",
+      "tactical",
+      "geology",
+      "chain-reaction",
+      "simulation",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tidal-tunnels_joitapaul",
     "title": "Tidal Tunnels",
     "category": "Arcade",
@@ -2725,8 +2746,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 776,
-    "gamesCount": 77,
+    "commits": 777,
+    "gamesCount": 78,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2807,6 +2828,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
+      "Tectonic Shift",
       "Wave Rider: Frequency Pulse Surfer",
       "Whack-A-Bug Panic"
     ]
