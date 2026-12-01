@@ -1543,6 +1543,23 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-08"
   },
   {
+    "id": "laser-loom",
+    "title": "Laser Loom",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Beat-quantized rotating prism deflector rhythm survival arena synchronized to Web Audio hardware clock.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/laser-loom_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
     "id": "lunar-landing-protocol_joitapaul",
     "title": "Lunar Landing Protocol",
     "category": "Arcade",
@@ -3008,8 +3025,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 791,
-    "gamesCount": 92,
+    "commits": 792,
+    "gamesCount": 93,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3060,6 +3077,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hyper Spin Blaster",
+      "Laser Loom",
       "Magma Forge",
       "Mirror Sanctum",
       "Neon Beat Runner",
