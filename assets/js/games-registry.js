@@ -2669,6 +2669,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-07"
   },
   {
+    "id": "signal-forge_your-name",
+    "title": "Signal Forge",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Logic gate breadboard circuit routing and multi-cycle timing diagram puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/signal-forge_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "signal-relay",
     "title": "Signal Relay",
     "category": "Puzzle",
@@ -3076,8 +3092,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 795,
-    "gamesCount": 96,
+    "commits": 796,
+    "gamesCount": 97,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3163,6 +3179,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
       "Retro Space Lander: Apollo Lunar Descent",
+      "Signal Forge",
       "Signal Relay",
       "Sluice Lock",
       "Solar Flare: Stellar Shield Defense",
