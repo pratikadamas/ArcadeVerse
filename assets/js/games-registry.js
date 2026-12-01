@@ -1101,6 +1101,27 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-01"
   },
   {
+    "id": "deep-bore",
+    "title": "Deep Bore",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Procedural destructible subterranean drill and oxygen management roguelite with falling boulders and rig upgrades.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/deep-bore_babin/index.html",
+    "tags": [
+      "mining",
+      "roguelite",
+      "procedural",
+      "physics",
+      "upgrades",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "deep-sea-explorer_mistu7debnath",
     "title": "Deep Sea Explorer",
     "category": "Adventure",
@@ -2767,8 +2788,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 778,
-    "gamesCount": 79,
+    "commits": 779,
+    "gamesCount": 80,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2810,6 +2831,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber Traffic Control",
       "Cyber-Katana: Neon Deflector",
       "Cyber-Sudoku: Neon Matrix 9x9",
+      "Deep Bore",
       "Detective Mystery: Neo-Tokyo Syndicate",
       "Gravity Well: Singularity Slingshot",
       "Hex Match: Prismatic Tile Connect",
