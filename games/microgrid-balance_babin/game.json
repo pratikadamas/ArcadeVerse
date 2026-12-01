@@ -1,0 +1,9 @@
+{
+  "id": "microgrid-balance",
+  "title": "Microgrid Balance",
+  "description": "Real-time electrical power grid dispatcher. Prevent 60Hz frequency blackouts by dispatching peaking turbines, battery banks, and pumped hydro during weather events.",
+  "category": "Simulation",
+  "controls": "1/2/3: Toggle Peaker/Battery/Hydro | R: Reset Scenario | H: How to Play",
+  "author": "Babin",
+  "github": "Babin123456"
+}
