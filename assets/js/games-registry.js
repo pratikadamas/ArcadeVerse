@@ -2718,6 +2718,27 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "volt-vector",
+    "title": "Volt Vector",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "High-speed dual-polarity magnetic rail-grinding arcade speedrunner with attraction/repulsion dynamics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/volt-vector_babin/index.html",
+    "tags": [
+      "speedrunner",
+      "polarity",
+      "magnetism",
+      "runner",
+      "arcade",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "wave-rider_babin",
     "title": "Wave Rider: Frequency Pulse Surfer",
     "category": "Arcade",
@@ -2788,8 +2809,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 779,
-    "gamesCount": 80,
+    "commits": 780,
+    "gamesCount": 81,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -2873,6 +2894,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
       "Tectonic Shift",
+      "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
       "Whack-A-Bug Panic"
     ]
