@@ -121,6 +121,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "beacon-buoy_babin",
+    "title": "Beacon Buoy",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Ocean current drift and harbor tug navigation rescue. Pilot a rescue cutter across shifting tidal currents to tow stranded buoys back to safe harbor moorings.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/beacon-buoy_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bellows-anvil",
     "title": "Bellows & Anvil",
     "category": "Arcade",
@@ -225,6 +241,22 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": true,
     "difficulty": "All Skill Levels"
+  },
+  {
+    "id": "canal-tug_babin",
+    "title": "Canal Tug",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Narrow-channel buoyancy lock and inertial barge pilot game. Maneuver a heavy barge through tight lock chambers with anisotropic water drag and bow thrusters.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/canal-tug_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "cargo-crane",
@@ -1714,6 +1746,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "kiln-master_babin",
+    "title": "Kiln Master",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pottery wheel radial contouring and glaze firing craft game. Sculpt spinning clay cylinders to match 12 target ceramic silhouettes while balancing rotational wobble.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/kiln-master_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "kingdom-maker_mistu7debnath",
     "title": "Kingdom Maker",
     "category": "Strategy",
@@ -1752,6 +1800,22 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Hard"
+  },
+  {
+    "id": "locksmith-gears_babin",
+    "title": "Locksmith Gears",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Planetary epicyclic gear-train torque and ratio puzzle. Couple sun, planet, and ring gears to match target angular velocities and unlock 12 vault mechanisms.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/locksmith-gears_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "lunar-landing-protocol_joitapaul",
@@ -2864,6 +2928,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "relay-canyon_babin",
+    "title": "Relay Canyon",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic whisper-dish and parabolic mirror sound puzzle. Position directional baffles to bounce voice beacons around canyon walls to target receivers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/relay-canyon_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "relay-rush_your-name",
     "title": "Relay Rush",
     "category": "Puzzle",
@@ -3456,7 +3536,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 992,
+    "commits": 994,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -3476,8 +3556,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 824,
-    "gamesCount": 121,
+    "commits": 844,
+    "gamesCount": 126,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3487,10 +3567,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
+      "Beacon Buoy",
       "Bellows & Anvil",
       "Bio Hazard",
       "Boid Shepherd",
       "Borehole Miner",
+      "Canal Tug",
       "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
@@ -3540,7 +3622,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hyper Spin Blaster",
+      "Kiln Master",
       "Laser Loom",
+      "Locksmith Gears",
       "Magma Forge",
       "Magnetic Drift",
       "Microgrid Balance",
@@ -3577,6 +3661,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
       "Signal Forge",
@@ -3802,7 +3887,22 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "trunalpatil",
     "avatarInitial": "T",
     "role": "Contributor (NSOC '26)",
-    "commits": 10,
+    "commits": 12,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "harshvardhanagrawal",
+    "github": "harshvardhanagrawal",
+    "avatarInitial": "H",
+    "role": "Contributor (NSOC '26)",
+    "commits": 8,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -3818,21 +3918,6 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "S",
     "role": "Contributor (NSOC '26)",
     "commits": 8,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "harshvardhanagrawal",
-    "github": "harshvardhanagrawal",
-    "avatarInitial": "H",
-    "role": "Contributor (NSOC '26)",
-    "commits": 6,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,

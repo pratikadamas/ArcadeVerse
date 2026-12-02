@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beacon Buoy — Harbor Rescue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bb-app">
+    <header class="bb-header">
+      <div class="bb-brand">
+        <svg class="bb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="5" r="3" />
+          <line x1="12" y1="22" x2="12" y2="8" />
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+        </svg>
+        <h1>Beacon Buoy</h1>
+      </div>
+      <div class="bb-hud">
+        <div class="bb-stat"><span class="bb-label">Chart</span><span id="hud-lvl" class="bb-val">1 / 10</span></div>
+        <div class="bb-stat"><span class="bb-label">Moored</span><span id="hud-moored" class="bb-val">0 / 2</span></div>
+        <div class="bb-stat"><span class="bb-label">Hull</span><span id="hud-hull" class="bb-val">100%</span></div>
+      </div>
+      <div class="bb-actions">
+        <button id="btn-prev" class="bb-btn">Prev</button>
+        <button id="btn-next" class="bb-btn">Next</button>
+        <button id="btn-reset" class="bb-btn">Reset</button>
+        <button id="btn-help" class="bb-btn bb-btn-accent">
+          <svg class="bb-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="bb-stage">
+      <canvas id="bb-canvas" width="900" height="520"></canvas>
+      <div id="bb-banner" class="bb-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="bb-modal" class="bb-modal hidden" role="dialog" aria-modal="true">
+    <div class="bb-modal-card">
+      <div class="bb-modal-head">
+        <h2>How to Play — Beacon Buoy</h2>
+        <button id="btn-close-help" class="bb-btn">Close</button>
+      </div>
+      <div class="bb-modal-body">
+        <p>Pilot the rescue cutter across ocean currents to hook stranded buoys and tow them into the green harbor mooring zone.</p>
+        <ul>
+          <li><strong>Steer &amp; Thrust:</strong> <code>WASD</code> or <code>Arrow Keys</code>.</li>
+          <li><strong>Tow Rope:</strong> Approach a yellow buoy to automatically attach the spring tow-line.</li>
+          <li><strong>Shoals:</strong> Avoid dark rocky shoals or your hull integrity will drop.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
