@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relay Canyon — Acoustic Mirror Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="rc-app">
+    <header class="rc-header">
+      <div class="rc-brand">
+        <svg class="rc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <h1>Relay Canyon</h1>
+      </div>
+      <div class="rc-hud">
+        <div class="rc-stat"><span class="rc-label">Canyon</span><span id="hud-lvl" class="rc-val">1 / 12</span></div>
+        <div class="rc-stat"><span class="rc-label">Baffles</span><span id="hud-baffles" class="rc-val">0 / 3</span></div>
+        <div class="rc-stat"><span class="rc-label">Signal</span><span id="hud-sig" class="rc-val">0%</span></div>
+      </div>
+      <div class="rc-actions">
+        <button id="btn-prev" class="rc-btn">Prev</button>
+        <button id="btn-next" class="rc-btn">Next</button>
+        <button id="btn-reset" class="rc-btn">Reset</button>
+        <button id="btn-help" class="rc-btn rc-btn-accent">
+          <svg class="rc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="rc-stage">
+      <canvas id="rc-canvas" width="840" height="500"></canvas>
+      <div id="rc-banner" class="rc-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="rc-modal" class="rc-modal hidden" role="dialog" aria-modal="true">
+    <div class="rc-modal-card">
+      <div class="rc-modal-head">
+        <h2>How to Play — Relay Canyon</h2>
+        <button id="btn-close-help" class="rc-btn">Close</button>
+      </div>
+      <div class="rc-modal-body">
+        <p>Bounce the acoustic beam from the amber transmitter around canyon walls to reach the cyan receiver dish.</p>
+        <ul>
+          <li><strong>Place Baffle:</strong> Left-click anywhere in the canyon to place an angled mirror baffle; click near an existing baffle to rotate it by 15 degrees.</li>
+          <li><strong>Remove Baffle:</strong> Right-click a baffle to remove it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
