@@ -243,6 +243,22 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "canal-tug_babin",
+    "title": "Canal Tug",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Narrow-channel buoyancy lock and inertial barge pilot game. Maneuver a heavy barge through tight lock chambers with anisotropic water drag and bow thrusters.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/canal-tug_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cargo-crane",
     "title": "Cargo Crane",
     "category": "Physics",
@@ -2912,6 +2928,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "relay-canyon_babin",
+    "title": "Relay Canyon",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic whisper-dish and parabolic mirror sound puzzle. Position directional baffles to bounce voice beacons around canyon walls to target receivers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/relay-canyon_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "relay-rush_your-name",
     "title": "Relay Rush",
     "category": "Puzzle",
@@ -3524,8 +3556,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 839,
-    "gamesCount": 124,
+    "commits": 842,
+    "gamesCount": 126,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3540,6 +3572,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bio Hazard",
       "Boid Shepherd",
       "Borehole Miner",
+      "Canal Tug",
       "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
@@ -3628,6 +3661,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
       "Signal Forge",
