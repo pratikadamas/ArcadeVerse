@@ -1,0 +1,40 @@
+/* ArcadeVerse - Leaderboard Top-N Rank Tier Filter Pills Styles (Issue #1639) */
+
+.lb-top-pills-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.lb-top-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.lb-top-pill:hover {
+  color: #f8fafc;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.lb-top-pill.is-active {
+  border-color: rgba(34, 211, 238, 0.65);
+  background: rgba(8, 145, 178, 0.32);
+  color: #cffafe;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.28);
+}
+
+.lb-top-pill:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
