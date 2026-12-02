@@ -1,7 +1,8 @@
 /**
  * ArcadeVerse Safe Issue Publisher
  * Automated, rate-limited GitHub Actions issue creator.
- * Protects maintainer personal accounts by running under github-actions[bot] via GITHUB_TOKEN.
+ * Publishes strictly under the maintainer's personal User account (PA_TOKEN) when REQUIRE_USER_ACCOUNT=true,
+ * using randomized cooldowns, batch caps, and rate-limit guards to protect the account.
  */
 
 const fs = require('fs');
@@ -14,10 +15,17 @@ const PUBLISHED_FILE = path.join(QUEUE_DIR, 'published.json');
 const args = process.argv.slice(2);
 const DRY_RUN = process.env.DRY_RUN === 'true' || args.includes('--dry-run');
 const batchArg = args.find(a => /^\d+$/.test(a));
-const BATCH_SIZE = parseInt(process.env.BATCH_SIZE || batchArg || '3', 10);
+const MAX_BATCH_SIZE = 10;
+const rawBatchSize = parseInt(process.env.BATCH_SIZE || batchArg || '5', 10);
+const BATCH_SIZE = Math.min(Math.max(Number.isFinite(rawBatchSize) ? rawBatchSize : 5, 1), MAX_BATCH_SIZE);
 const REPO = process.env.GITHUB_REPOSITORY || 'DebasmitaBose0/ArcadeVerse';
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 const REQUIRE_USER_ACCOUNT = process.env.REQUIRE_USER_ACCOUNT === 'true';
+
+function nextCooldownMs() {
+  // Randomized 12-18s cooldown prevents robotic bursts and respects GitHub secondary rate limits
+  return 12000 + Math.floor(Math.random() * 6000);
+}
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -107,17 +115,20 @@ async function main() {
       process.exit(1);
     }
 
-    const recentRes = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=100`, {
-      headers: {
-        'Authorization': `Bearer ${TOKEN}`,
-        'Accept': 'application/vnd.github+json',
-        'User-Agent': 'ArcadeVerse-Issue-Publisher',
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
-    });
-    if (recentRes.ok) {
+    for (let page = 1; page <= 2; page++) {
+      const recentRes = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=100&page=${page}`, {
+        headers: {
+          'Authorization': `Bearer ${TOKEN}`,
+          'Accept': 'application/vnd.github+json',
+          'User-Agent': 'ArcadeVerse-Issue-Publisher',
+          'X-GitHub-Api-Version': '2022-11-28'
+        }
+      });
+      if (!recentRes.ok) break;
       const recentIssues = await recentRes.json();
+      if (!Array.isArray(recentIssues) || recentIssues.length === 0) break;
       recentIssues.forEach(ri => existingTitles.add(String(ri.title || '').toLowerCase()));
+      if (recentIssues.length < 100) break;
     }
   }
 
@@ -152,7 +163,7 @@ async function main() {
         headers: {
           'Authorization': `Bearer ${TOKEN}`,
           'Accept': 'application/vnd.github+json',
-          'User-Agent': 'ArcadeVerse-Issue-Publisher-Bot',
+          'User-Agent': 'ArcadeVerse-Issue-Publisher',
           'X-GitHub-Api-Version': '2022-11-28'
         },
         body: JSON.stringify({
@@ -164,8 +175,12 @@ async function main() {
 
       if (!res.ok) {
         const errorText = await res.text();
+        const retryAfter = res.headers.get('retry-after');
         console.error(`[FAILED] HTTP ${res.status}: ${errorText}`);
-        // If we hit secondary rate limit, stop the batch to be completely safe
+        if (retryAfter) {
+          console.warn(`[RATE-LIMIT] GitHub Retry-After header: ${retryAfter}s`);
+        }
+        // If we hit secondary rate limit or abuse detection, stop the batch immediately to protect account
         if (res.status === 403 || res.status === 429) {
           console.warn('[RATE-LIMIT] Hit rate limit threshold. Halting further issue creations in this run.');
           remaining.unshift(...toPublish.slice(i));
@@ -187,10 +202,18 @@ async function main() {
         published_at: new Date().toISOString()
       });
 
-      // Crucial: 5-second cooling delay between issues to respect GitHub Secondary Rate Limits
+      const rateRemaining = parseInt(res.headers.get('x-ratelimit-remaining') || '', 10);
+      if (Number.isFinite(rateRemaining) && rateRemaining < 50) {
+        console.warn(`[RATE-LIMIT] Primary rate limit remaining is low (${rateRemaining}). Halting batch early for account safety.`);
+        remaining.unshift(...toPublish.slice(i + 1));
+        break;
+      }
+
+      // Crucial: randomized 12-18s cooling delay between issues to respect GitHub Secondary Rate Limits
       if (i < toPublish.length - 1) {
-        console.log(`[DELAY] Cooling down for 5 seconds to prevent rate-limit triggers...`);
-        await sleep(5000);
+        const delayMs = nextCooldownMs();
+        console.log(`[DELAY] Cooling down for ${(delayMs / 1000).toFixed(1)}s to prevent rate-limit triggers...`);
+        await sleep(delayMs);
       }
     } catch (err) {
       console.error(`[ERROR] Network error creating issue:`, err.message);
@@ -208,6 +231,23 @@ async function main() {
     console.log(`Published in this run : ${newlyPublished.length}`);
     console.log(`Remaining in queue    : ${remaining.length}`);
     console.log(`Pending queue updated at ${PENDING_FILE}`);
+
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const summaryLines = [
+        '### Safe Issue Publisher Summary',
+        `- **Published this run:** ${newlyPublished.length}`,
+        `- **Remaining in queue:** ${remaining.length}`,
+        '',
+        '> Wait **5-10 minutes** between runs when publishing multiple batches so your personal GitHub account stays well below secondary anti-spam thresholds.'
+      ];
+      if (newlyPublished.length > 0) {
+        summaryLines.push('', '| Issue | Title |', '| :--- | :--- |');
+        newlyPublished.forEach(item => {
+          summaryLines.push(`| [#${item.number}](${item.url}) | ${item.title} |`);
+        });
+      }
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryLines.join('\n') + '\n', 'utf-8');
+    }
   }
 }
 

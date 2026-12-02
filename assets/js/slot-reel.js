@@ -166,8 +166,6 @@
     injectSlotCSS();
   }
 
-  let chosenTargetGame = null;
-
   /**
    * Triggers the full 3-second animated slot reel sequence
    * @param {Array} games - List of games from GAMES_REGISTRY
