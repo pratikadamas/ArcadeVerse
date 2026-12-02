@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       batch_size:
-        description: 'Number of issues to publish in this batch'
+        description: 'Issues to publish in this batch (recommended: 5, wait 5-10 min between runs for account safety)'
         required: true
         default: '5'
         type: choice
