@@ -121,6 +121,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "beacon-buoy_babin",
+    "title": "Beacon Buoy",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Ocean current drift and harbor tug navigation rescue. Pilot a rescue cutter across shifting tidal currents to tow stranded buoys back to safe harbor moorings.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/beacon-buoy_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bellows-anvil",
     "title": "Bellows & Anvil",
     "category": "Arcade",
@@ -3492,8 +3508,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 835,
-    "gamesCount": 122,
+    "commits": 837,
+    "gamesCount": 123,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3503,6 +3519,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
+      "Beacon Buoy",
       "Bellows & Anvil",
       "Bio Hazard",
       "Boid Shepherd",
