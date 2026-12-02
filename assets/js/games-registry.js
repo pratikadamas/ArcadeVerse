@@ -1730,6 +1730,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "kiln-master_babin",
+    "title": "Kiln Master",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pottery wheel radial contouring and glaze firing craft game. Sculpt spinning clay cylinders to match 12 target ceramic silhouettes while balancing rotational wobble.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/kiln-master_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "kingdom-maker_mistu7debnath",
     "title": "Kingdom Maker",
     "category": "Strategy",
@@ -3508,8 +3524,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 837,
-    "gamesCount": 123,
+    "commits": 839,
+    "gamesCount": 124,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3573,6 +3589,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hyper Spin Blaster",
+      "Kiln Master",
       "Laser Loom",
       "Locksmith Gears",
       "Magma Forge",
