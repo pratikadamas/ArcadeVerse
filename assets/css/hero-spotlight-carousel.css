@@ -1,0 +1,131 @@
+/* ArcadeVerse - Catalog Featured Game Hero Spotlight Carousel Styles (Issue #1641) */
+
+.hsc-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 auto 24px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 41, 59, 0.92) 100%);
+  color: #f8fafc;
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.45);
+}
+
+.hsc-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hsc-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hsc-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.hsc-synopsis {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.hsc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hsc-cta-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  background: #0284c7;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.hsc-cta-btn:hover {
+  background: #0ea5e9;
+  transform: translateY(-1px);
+}
+
+.hsc-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hsc-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.hsc-chevron:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.hsc-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hsc-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.4);
+  cursor: pointer;
+  transition: width 0.16s ease, background 0.16s ease;
+}
+
+.hsc-dot.is-active {
+  width: 22px;
+  border-radius: 999px;
+  background: #38bdf8;
+}
+
+@media (max-width: 640px) {
+  .hsc-banner {
+    padding: 18px;
+  }
+  .hsc-title {
+    font-size: 1.2rem;
+  }
+}
