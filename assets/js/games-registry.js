@@ -1754,6 +1754,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "locksmith-gears_babin",
+    "title": "Locksmith Gears",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Planetary epicyclic gear-train torque and ratio puzzle. Couple sun, planet, and ring gears to match target angular velocities and unlock 12 vault mechanisms.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/locksmith-gears_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lunar-landing-protocol_joitapaul",
     "title": "Lunar Landing Protocol",
     "category": "Arcade",
@@ -3476,8 +3492,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 834,
-    "gamesCount": 121,
+    "commits": 835,
+    "gamesCount": 122,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3541,6 +3557,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hexa Alchemist",
       "Hyper Spin Blaster",
       "Laser Loom",
+      "Locksmith Gears",
       "Magma Forge",
       "Magnetic Drift",
       "Microgrid Balance",
@@ -3832,7 +3849,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "harshvardhanagrawal",
     "avatarInitial": "H",
     "role": "Contributor (NSOC '26)",
-    "commits": 6,
+    "commits": 7,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
