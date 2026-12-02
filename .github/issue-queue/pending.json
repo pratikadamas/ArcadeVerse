@@ -1,45 +1,5 @@
 [
   {
-    "title": "[New Game]: 'Orrery Clock' — Planetary Epicycle Gear-Ratio Alignment & Eclipse Puzzle",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no mechanical clockwork astronomy puzzle where players assemble meshing brass gear ratios to synchronize planetary orbits into exact syzygy and eclipse alignments.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/orrery-clock_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Snap-in brass gear train workbench with real tooth-count ratio math (`N1 / N2`), idler direction reversal, and concentric planetary arm animation.\n   - 12+ astronomical calendar puzzles (lunar nodes, Venus transit, grand conjunctions) with real-time crank scrub preview.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/orrery-clock_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Gear tooth ratios compute exact angular velocities and conjunction ticks.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Sand Pendulum' — Lissajous Funnel Swing & Gravity-Chute Pattern Sculptor",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a meditative kinetic sand-art puzzle where players calibrate dual-axis pendulum cord lengths, launch angles, and chute flow to trace target Lissajous motifs.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/sand-pendulum_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Damped 2-axis harmonic Y-cord pendulum physics depositing colored silica sand grains onto a dark slate canvas with subtle air-drag decay.\n   - 12+ pattern commissions scored by curve overlap precision and sand-budget efficiency, plus a Free-Sculpt Zen mode.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/sand-pendulum_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Dual-frequency cord lengths produce accurate damped Lissajous sand trails.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Windmill Millstone' — Canvas-Sail Reefing & Gust-Torque Grain Grinding Arcade",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no mechanical wind-power management game where players reef canvas windmill sails and adjust stone-gap pressure to grind grain smoothly through shifting squalls.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/windmill-millstone_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Rotational inertia windmill blades with adjustable sail reefing (0-100%), cap-yaw wind-vane alignment, grain-hopper feed rate, and wooden brake-wheel heat buildup.\n   - 10+ storm-harvest contracts balancing flour quality against overspeed splinter risk.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/windmill-millstone_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Sail area and wind yaw angle smoothly govern rotational torque and thermal load.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Plumb & Theodolite' — Triangulation Land-Surveyor & Cliff-Bridge Angle Puzzle",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a precision optical surveying puzzle where players align a vernier theodolite reticle, compensate for plumb-bob wind sway, and triangulate inaccessible canyon piers.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/plumb-theodolite_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Panning optical scope with stadia-hair distance estimation, spirit-level bubble zeroing, and dual-station baseline angle intersection math.\n   - 12+ alpine and canyon surveying contracts where measurement error determines bridge span fit.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/plumb-theodolite_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Trigonometric baseline triangulation computes exact target coordinates.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Catapult Counterpoise' — Torsion-Skein Tensioner & Siege Wall Trajectory Tactics",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no torsion-siege artillery game focused on rope-skein windlass tensioning, sling release-pin tuning, and multi-material masonry structural weakpoints.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/catapult-counterpoise_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Ratcheted torsion-bundle tension gauge (over-twisting snaps rope fibers), adjustable stop-bar elevation angle, and wind-drift ballistic physics.\n   - 12+ fortress puzzles featuring timber hoarding, stone buttresses, and chain-portcullis targets.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/catapult-counterpoise_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Torsion energy, release angle, and projectile mass yield consistent ballistic arcs.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
     "title": "[New Game]: 'Pipe Organ Tuner' — Bellows Wind-Pressure & Harmonic Rank Tuning Arcade",
     "labels": [
       "nsoc26",
