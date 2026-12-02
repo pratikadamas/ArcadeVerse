@@ -3898,9 +3898,9 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "sumittiwari",
-    "github": "sumittiwari",
-    "avatarInitial": "S",
+    "name": "harshvardhanagrawal",
+    "github": "harshvardhanagrawal",
+    "avatarInitial": "H",
     "role": "Contributor (NSOC '26)",
     "commits": 8,
     "gamesCount": 0,
@@ -3913,11 +3913,11 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "harshvardhanagrawal",
-    "github": "harshvardhanagrawal",
-    "avatarInitial": "H",
+    "name": "sumittiwari",
+    "github": "sumittiwari",
+    "avatarInitial": "S",
     "role": "Contributor (NSOC '26)",
-    "commits": 7,
+    "commits": 8,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
