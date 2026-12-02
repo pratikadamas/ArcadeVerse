@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locksmith Gears — Planetary Gear Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lg-app">
+    <header class="lg-header">
+      <div class="lg-brand">
+        <svg class="lg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <h1>Locksmith Gears</h1>
+      </div>
+      <div class="lg-hud">
+        <div class="lg-stat"><span class="lg-label">Vault</span><span id="hud-lvl" class="lg-val">1 / 12</span></div>
+        <div class="lg-stat"><span class="lg-label">Carrier RPM</span><span id="hud-wc" class="lg-val">0.0</span></div>
+        <div class="lg-stat"><span class="lg-label">Target RPM</span><span id="hud-target" class="lg-val">20.0</span></div>
+      </div>
+      <div class="lg-actions">
+        <button id="btn-prev" class="lg-btn">Prev</button>
+        <button id="btn-next" class="lg-btn">Next</button>
+        <button id="btn-help" class="lg-btn lg-btn-accent">
+          <svg class="lg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="lg-controls">
+      <label>Sun Speed (ws): <input id="in-ws" type="range" min="-60" max="60" step="5" value="30" /><span id="val-ws">30</span></label>
+      <label>Ring Speed (wr): <input id="in-wr" type="range" min="-60" max="60" step="5" value="0" /><span id="val-wr">0</span></label>
+      <label>Sun Teeth (Ns): <input id="in-ns" type="range" min="12" max="36" step="4" value="20" /><span id="val-ns">20</span></label>
+      <label>Ring Teeth (Nr): <input id="in-nr" type="range" min="36" max="72" step="4" value="40" /><span id="val-nr">40</span></label>
+    </div>
+
+    <main class="lg-stage">
+      <canvas id="lg-canvas" width="840" height="440"></canvas>
+      <div id="lg-banner" class="lg-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="lg-modal" class="lg-modal hidden" role="dialog" aria-modal="true">
+    <div class="lg-modal-card">
+      <div class="lg-modal-head">
+        <h2>How to Play — Locksmith Gears</h2>
+        <button id="btn-close-help" class="lg-btn">Close</button>
+      </div>
+      <div class="lg-modal-body">
+        <p>Match the target Carrier angular velocity to unlock each vault bolt using the planetary gear equation:</p>
+        <p><code>(Ns + Nr) * wc = Ns * ws + Nr * wr</code></p>
+        <ul>
+          <li>Adjust <strong>Sun Speed (ws)</strong>, <strong>Ring Speed (wr)</strong>, and tooth counts <strong>Ns / Nr</strong>.</li>
+          <li>When Carrier RPM matches Target RPM within 0.5 RPM, the vault unlocks!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

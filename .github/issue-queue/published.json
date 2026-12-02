@@ -2284,5 +2284,125 @@
     "title": "[Feature/Tools]: Deterministic CRC32, Adler-32 & Hamming(7,4) Error-Correction Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2110",
     "published_at": "2026-12-01T14:44:58.311Z"
+  },
+  {
+    "number": 2162,
+    "title": "[New Game]: 'Seismo Trace' — Tectonic P-Wave & S-Wave Epicenter Triangulation Rescue",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2162",
+    "published_at": "2026-12-02T15:36:07.126Z"
+  },
+  {
+    "number": 2163,
+    "title": "[New Game]: 'Semaphore Post' — Coastal Signal-Tower Flag Encoding & Fog-Relay Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2163",
+    "published_at": "2026-12-02T15:36:20.228Z"
+  },
+  {
+    "number": 2164,
+    "title": "[New Game]: 'Weir Gate' — Mountain Reservoir Spillway & Hydroelectric Flood-Control Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2164",
+    "published_at": "2026-12-02T15:36:35.035Z"
+  },
+  {
+    "number": 2165,
+    "title": "[New Game]: 'Heliostat Array' — Solar-Tower Mirror Focusing & Cloud-Shadow Tracking Strategy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2165",
+    "published_at": "2026-12-02T15:36:52.022Z"
+  },
+  {
+    "number": 2166,
+    "title": "[New Game]: 'Rail Handcar' — Dual-Lever Pumping Momentum & Mine-Switch Stunt Racer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2166",
+    "published_at": "2026-12-02T15:37:10.055Z"
+  },
+  {
+    "number": 2167,
+    "title": "[New Game]: 'Lighthouse Fresnel' — Rotating Lens Beam Timing & Reef-Warning Maritime Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2167",
+    "published_at": "2026-12-02T15:38:27.438Z"
+  },
+  {
+    "number": 2168,
+    "title": "[New Game]: 'Aqueduct Siphon' — Roman Gravity-Grade Channel & Inverted-Siphon Stone Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2168",
+    "published_at": "2026-12-02T15:38:41.697Z"
+  },
+  {
+    "number": 2169,
+    "title": "[New Game]: 'Bathyscaphe Dive' — Abyssal Ballast Trim, Hull-Creak & Bioluminescent Trench Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2169",
+    "published_at": "2026-12-02T15:38:56.901Z"
+  },
+  {
+    "number": 2170,
+    "title": "[New Game]: 'Cable Car' — Mountain Gorge Counterweight Winch & Crosswind Sway Operator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2170",
+    "published_at": "2026-12-02T15:39:12.933Z"
+  },
+  {
+    "number": 2171,
+    "title": "[New Game]: 'Drawbridge Keeper' — Bascule Counterweight Gear-Lock & River-Convoy Traffic Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2171",
+    "published_at": "2026-12-02T15:39:26.726Z"
+  },
+  {
+    "number": 2172,
+    "title": "[New Game]: 'Orrery Clock' — Planetary Epicycle Gear-Ratio Alignment & Eclipse Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2172",
+    "published_at": "2026-12-02T15:44:42.358Z"
+  },
+  {
+    "number": 2173,
+    "title": "[New Game]: 'Sand Pendulum' — Lissajous Funnel Swing & Gravity-Chute Pattern Sculptor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2173",
+    "published_at": "2026-12-02T15:44:57.798Z"
+  },
+  {
+    "number": 2174,
+    "title": "[New Game]: 'Windmill Millstone' — Canvas-Sail Reefing & Gust-Torque Grain Grinding Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2174",
+    "published_at": "2026-12-02T15:45:13.261Z"
+  },
+  {
+    "number": 2175,
+    "title": "[New Game]: 'Plumb & Theodolite' — Triangulation Land-Surveyor & Cliff-Bridge Angle Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2175",
+    "published_at": "2026-12-02T15:45:31.980Z"
+  },
+  {
+    "number": 2176,
+    "title": "[New Game]: 'Catapult Counterpoise' — Torsion-Skein Tensioner & Siege Wall Trajectory Tactics",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2176",
+    "published_at": "2026-12-02T15:45:50.433Z"
+  },
+  {
+    "number": 2177,
+    "title": "[New Game]: 'Pipe Organ Tuner' — Bellows Wind-Pressure & Harmonic Rank Tuning Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2177",
+    "published_at": "2026-12-02T16:15:50.484Z"
+  },
+  {
+    "number": 2178,
+    "title": "[Feature/Audio]: All-Pass Filter Phase-Disperser & Shepard-Risset Barberpole Phaser Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2178",
+    "published_at": "2026-12-02T16:16:07.082Z"
+  },
+  {
+    "number": 2179,
+    "title": "[Feature/Audio]: Real-Time Envelope Follower, Gate & Auto-Wah Dynamic Filter Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2179",
+    "published_at": "2026-12-02T16:16:24.577Z"
+  },
+  {
+    "number": 2180,
+    "title": "[Feature/Audio]: Linear Predictive Coding (LPC) Cepstrum & Spectral Envelope Analyzer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2180",
+    "published_at": "2026-12-02T16:16:40.173Z"
+  },
+  {
+    "number": 2181,
+    "title": "[Feature/Audio]: Polyphonic Just-Intonation vs. 12-TET Comma & Beat-Frequency Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2181",
+    "published_at": "2026-12-02T16:16:54.113Z"
   }
 ]
