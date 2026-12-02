@@ -1,45 +1,5 @@
 [
   {
-    "title": "[New Game]: 'Pipe Organ Tuner' — Bellows Wind-Pressure & Harmonic Rank Tuning Arcade",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks an acoustic pipe-organ tuning game where players pump wind-chest bellows steadily while sliding pipe tuning sleeves to eliminate harmonic beat-frequency wobble.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/organ-tuner_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Real-time Web Audio dual-oscillator pipe synthesis generating audible beat-wobble (`|f1 - f2|`) when wind pressure sags or pipe sleeves drift out of tune.\n   - Interactive bellows pump pedal, Principal/Flute/Reed stop-drawbars, and 10+ cathedral recital tuning challenges.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/organ-tuner_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Bellows pressure sag visibly and audibly shifts pipe pitch until stabilized.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[Feature/Audio]: All-Pass Filter Phase-Disperser & Shepard-Risset Barberpole Phaser Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no phase-dispersion DSP lab showing how cascaded first/second-order **All-Pass Filter** stages produce non-linear group delay and sweeping **Barberpole Phaser** notches.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/allpass-phaser-lab.js` and `assets/css/allpass-phaser-lab.css` (250+ LOC):\n   - Implement pure-JS `AllPassStage` cascade (`2..12` stages) with feedback, LFO / Shepard-ramp notch sweep, and real-time Canvas magnitude + phase-response plot.\n   - Wire live Web Audio `AudioWorklet` or `ScriptProcessor` / `BiquadFilterNode('allpass')` audio engine with dry/wet mix.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-allpass-phaser-lab.js` (`node:test`) verifying unity-magnitude response (`|H(e^jw)| == 1.0`) for individual all-pass stages and notch cancellation when summed with dry signal.\n\n## Acceptance Criteria\n- [ ] Stage count, feedback, and LFO sweep visibly shift notch frequencies in real time.\n- [ ] Unit test `scripts/test-allpass-phaser-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Audio]: Real-Time Envelope Follower, Gate & Auto-Wah Dynamic Filter Workbench",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\nArcadeVerse lacks an interactive **Envelope Follower & Auto-Wah** studio illustrating attack/release ballistics, noise-gate hysteresis, and dynamic resonant filter modulation.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/envelope-autowah-lab.js` and `assets/css/envelope-autowah-lab.css` (240+ LOC):\n   - Implement peak/RMS envelope follower with independent `attackMs` and `releaseMs` coefficients driving a state-variable bandpass/lowpass resonant filter.\n   - Render dual scrolling waveform + detected envelope overlay and filter cutoff trajectory on 2D Canvas.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-envelope-autowah-lab.js` (`node:test`) verifying fast attack rise, smooth exponential release decay, and gate threshold muting.\n\n## Acceptance Criteria\n- [ ] Attack/release and sensitivity sliders immediately reshape envelope tracking and cutoff sweep.\n- [ ] Unit test `scripts/test-envelope-autowah-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Audio]: Linear Predictive Coding (LPC) Cepstrum & Spectral Envelope Analyzer",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nAudio engineers and synth builders in ArcadeVerse have no **Linear Predictive Coding (LPC) & Real Cepstrum** analyzer to separate glottal/oscillator pitch harmonics from resonant spectral formants.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/lpc-cepstrum-analyzer.js` and `assets/css/lpc-cepstrum-analyzer.css` (260+ LOC):\n   - Implement autocorrelation + **Levinson-Durbin recursion** to extract `p`-order LPC coefficients and render smooth all-pole spectral envelopes overlaid on raw FFT magnitude spectra.\n   - Include built-in vowel/synth test tones and live microphone/oscillator input toggle.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-lpc-cepstrum-analyzer.js` (`node:test`) verifying Levinson-Durbin reflection coefficient stability (`|k_i| < 1`) and AR(2) resonance peak recovery.\n\n## Acceptance Criteria\n- [ ] Adjusting LPC prediction order (`4..24`) visibly tightens formant envelope fit over raw spectrum.\n- [ ] Unit test `scripts/test-lpc-cepstrum-analyzer.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Audio]: Polyphonic Just-Intonation vs. 12-TET Comma & Beat-Frequency Lab",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\nArcadeVerse has no microtonal acoustics workbench comparing **5-Limit Just Intonation**, **Pythagorean**, and **12-Tone Equal Temperament** chords with real-time beat-frequency Lissajous plots.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/just-intonation-lab.js` and `assets/css/just-intonation-lab.css` (240+ LOC):\n   - Implement Web Audio polyphonic chord pad + ratio table (`3/2`, `5/4`, `7/4`, Pythagorean comma `531441/524288`) with cents-deviation meter and X-Y harmonic Lissajous figure.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-just-intonation-lab.js` (`node:test`) verifying exact cents conversion (`1200 * log2(r)`) and syntonic comma (`81/80`) calculation.\n\n## Acceptance Criteria\n- [ ] Switching tuning systems audibly eliminates major-third beating in Just Intonation.\n- [ ] Unit test `scripts/test-just-intonation-lab.js` passes cleanly under `node`."
-  },
-  {
     "title": "[Feature/Audio]: Analog Tape Wow, Flutter, Bias Hysteresis & Saturation Emulation Rack",
     "labels": [
       "nsoc26",
