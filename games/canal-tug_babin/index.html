@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canal Tug — Lock &amp; Barge Pilot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ct-app">
+    <header class="ct-header">
+      <div class="ct-brand">
+        <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 20h20" />
+          <path d="M4 16l2-8h12l2 8" />
+          <path d="M9 8V4h6v4" />
+        </svg>
+        <h1>Canal Tug</h1>
+      </div>
+      <div class="ct-hud">
+        <div class="ct-stat"><span class="ct-label">Lock</span><span id="hud-lvl" class="ct-val">1 / 10</span></div>
+        <div class="ct-stat"><span class="ct-label">Hull</span><span id="hud-hull" class="ct-val">100%</span></div>
+        <div class="ct-stat"><span class="ct-label">Gate</span><span id="hud-gate" class="ct-val">CLOSED</span></div>
+      </div>
+      <div class="ct-actions">
+        <button id="btn-prev" class="ct-btn">Prev</button>
+        <button id="btn-next" class="ct-btn">Next</button>
+        <button id="btn-gate" class="ct-btn ct-btn-accent">Cycle Gate (G)</button>
+        <button id="btn-reset" class="ct-btn">Reset</button>
+        <button id="btn-help" class="ct-btn">
+          <svg class="ct-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="ct-stage">
+      <canvas id="ct-canvas" width="900" height="480"></canvas>
+      <div id="ct-banner" class="ct-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="ct-modal" class="ct-modal hidden" role="dialog" aria-modal="true">
+    <div class="ct-modal-card">
+      <div class="ct-modal-head">
+        <h2>How to Play — Canal Tug</h2>
+        <button id="btn-close-help" class="ct-btn">Close</button>
+      </div>
+      <div class="ct-modal-body">
+        <p>Pilot the heavy barge through narrow canal lock chambers into the green docking berth without scraping the walls.</p>
+        <ul>
+          <li><strong>Main Engine:</strong> <code>W / S</code> or <code>Up / Down</code> for forward/reverse thrust.</li>
+          <li><strong>Bow Thruster:</strong> <code>A / D</code> or <code>Left / Right</code> to rotate heading.</li>
+          <li><strong>Lock Gate (<code>G</code>):</strong> Open the middle lock gate once aligned to pass through.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
