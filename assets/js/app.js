@@ -1449,6 +1449,43 @@ document.addEventListener("DOMContentLoaded", () => {
   // Virtualized Game Card Grid Instance (#1366)
   let catalogVirtualGrid = null;
 
+  // --- play counts: start ---
+  const PLAY_COUNTS_KEY = "arcadeverse_play_counts";
+
+  function getPlayCounts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PLAY_COUNTS_KEY));
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+      return Object.fromEntries(Object.entries(saved).filter(([, n]) => Number.isInteger(n) && n > 0));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function playsBadgeMarkup(count) {
+    if (!count) return "";
+    const label = count === 1 ? "Played 1 time" : `Played ${count} times`;
+    return `<span class="game-plays-badge" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>${count}</span>`;
+  }
+
+  function recordPlayCount(gameId) {
+    const counts = getPlayCounts();
+    counts[gameId] = (counts[gameId] || 0) + 1;
+    try {
+      localStorage.setItem(PLAY_COUNTS_KEY, JSON.stringify(counts));
+    } catch (_) {
+      return;
+    }
+    document.querySelectorAll(".game-card[data-game-id]").forEach((card) => {
+      if (card.getAttribute("data-game-id") !== String(gameId)) return;
+      const preview = card.querySelector(".game-card-preview");
+      if (!preview) return;
+      preview.querySelector(".game-plays-badge")?.remove();
+      preview.insertAdjacentHTML("beforeend", playsBadgeMarkup(counts[gameId]));
+    });
+  }
+  // --- play counts: end ---
+
   /**
    * Factory to build a single interactive game card DOM element
    * Used by both standard rendering and Windowed Grid Virtualization
@@ -1470,6 +1507,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const safeAuthorAttr = escapeAttr(game.author || game.github || "Contributor");
     const iconHtml = renderSafeIcon(game.lucideIcon || "gamepad-2");
     const favorited = favs.has(game.id);
+    const playsBadgeHtml = playsBadgeMarkup(getPlayCounts()[game.id]);
     const actionText = `Play Now ${renderSafeIcon("play", "btn-play-icon")}`;
 
     const userRating = (window.GameRatings && window.GameRatings.ratings[game.id]) || null;
@@ -1756,6 +1794,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Apply Sorting
+    const playCounts = currentSort === "popularity" ? getPlayCounts() : {};
     filtered.sort((a, b) => {
       if (currentSort === "az") {
         return a.title.localeCompare(b.title);
@@ -1782,6 +1821,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (diffB !== diffA) return diffB - diffA;
         return a.title.localeCompare(b.title);
       } else {
+        // "popularity": most played first, ties keep the featured order
+        const plays = (playCounts[b.id] || 0) - (playCounts[a.id] || 0);
+        if (plays !== 0) return plays;
         // "featured": featured items first, then by rating / title
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
@@ -2730,6 +2772,7 @@ document.addEventListener("DOMContentLoaded", () => {
     flushScratchpadSave();
     activeGame = game;
     loadScratchpadGame(game);
+    recordPlayCount(game.id);
     isGameSessionActive = true;
     gameSessionStartTime = Date.now();
     isConfirmingQuit = false;
