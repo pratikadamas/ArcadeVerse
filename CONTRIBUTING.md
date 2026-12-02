@@ -341,6 +341,8 @@ Inside your game folder (`games/game-name_your-name/`), create `game.json`:
 }
 ```
 
+Every field, its default and the allowed categories are listed in [GAMES.md](GAMES.md).
+
 > ⚡ **ZERO MERGE CONFLICT WORKFLOW:**
 >
 > - **Do NOT edit `assets/js/games-registry.js` or `index.html`.**
