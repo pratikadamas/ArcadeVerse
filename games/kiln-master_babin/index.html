@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiln Master — Pottery Wheel Craft</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="km-app">
+    <header class="km-header">
+      <div class="km-brand">
+        <svg class="km-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 4h10l1 5c0 4-2 7-2 11H8c0-4-2-7-2-11l1-5z" />
+          <line x1="6" y1="20" x2="18" y2="20" />
+        </svg>
+        <h1>Kiln Master</h1>
+      </div>
+      <div class="km-hud">
+        <div class="km-stat"><span class="km-label">Blueprint</span><span id="hud-lvl" class="km-val">1 / 12</span></div>
+        <div class="km-stat"><span class="km-label">Match</span><span id="hud-match" class="km-val">0%</span></div>
+        <div class="km-stat"><span class="km-label">Wobble</span><span id="hud-wobble" class="km-val">0%</span></div>
+      </div>
+      <div class="km-actions">
+        <button id="btn-prev" class="km-btn">Prev</button>
+        <button id="btn-next" class="km-btn">Next</button>
+        <button id="btn-fire" class="km-btn km-btn-accent">Fire in Kiln (F)</button>
+        <button id="btn-help" class="km-btn">
+          <svg class="km-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="km-stage">
+      <canvas id="km-canvas" width="840" height="500"></canvas>
+      <div id="km-banner" class="km-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="km-modal" class="km-modal hidden" role="dialog" aria-modal="true">
+    <div class="km-modal-card">
+      <div class="km-modal-head">
+        <h2>How to Play — Kiln Master</h2>
+        <button id="btn-close-help" class="km-btn">Close</button>
+      </div>
+      <div class="km-modal-body">
+        <p>Sculpt the spinning clay cylinder to match the dashed ceramic silhouette.</p>
+        <ul>
+          <li><strong>Trim Inward:</strong> Left-click and drag on the clay profile to compress it inward.</li>
+          <li><strong>Flare Outward:</strong> Right-click and drag to push the clay wall outward.</li>
+          <li><strong>Fire in Kiln (<code>F</code>):</strong> Glaze and score your finished vessel.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
