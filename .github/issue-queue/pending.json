@@ -1,45 +1,5 @@
 [
   {
-    "title": "[New Game]: 'Lighthouse Fresnel' — Rotating Lens Beam Timing & Reef-Warning Maritime Arcade",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a maritime beacon-timing game where players regulate a rotating multi-facet Fresnel lens clockwork to signal distinct ship classes past reefs without wasting lamp oil.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/lighthouse-lens_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Variable-RPM clockwork weight governor controlling sweeping Fresnel light cones, fog-horn pulse timing, and reef visibility arcs.\n   - Incoming trawlers, tankers, and pilot boats requiring specific flash-cadence acknowledgments across 12+ coastal storm nights.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/lighthouse-lens_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Sweeping beam intersections detect ships and reefs accurately in real time.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Aqueduct Siphon' — Roman Gravity-Grade Channel & Inverted-Siphon Stone Puzzle",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no civil-engineering hydraulic construction puzzle centered on maintaining steady gravity gradients across valleys using masonry arches and pressurized inverted siphons.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/aqueduct-siphon_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Tile/spline terrain builder with masonry stone arches, settling cisterns, and sealed lead siphon pipes obeying hydrostatic head pressure (`P = rho * g * h`).\n   - 12+ valley blueprints where overly steep drops erode mortar and overly deep siphons burst under pressure.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/aqueduct-siphon_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Hydraulic head & burst-pressure checks run deterministically during flow simulation.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Bathyscaphe Dive' — Abyssal Ballast Trim, Hull-Creak & Bioluminescent Trench Explorer",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks an abyssal deep-sea descent simulator focused on static buoyancy trim, drop-weight conservation, and low-visibility thermal-vent navigation.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/bathyscaphe-dive_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Depth-dependent water density & hull-compression buoyancy shifts requiring precise iron-pellet ballast drops and gasoline-tank venting.\n   - Narrow-beam floodlight, active sonar pulse battery drain, hydrothermal plume updrafts, and sample-claw collection across 10+ oceanic trenches.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/bathyscaphe-dive_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Ballast drop vs. ascent trim feels weighty and responsive.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Cable Car' — Mountain Gorge Counterweight Winch & Crosswind Sway Operator",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no alpine cableway operator game where players modulate twin haulage winches and active swing-damping brakes to safely ferry cabins across gusty mountain gorges.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/cable-car_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Catenary sag cable physics with pendulum cabin oscillation, crosswind gust impulses, and station-approach speed limits.\n   - Multi-pylon sag crossings, emergency friction brakes, and 10+ passenger/cargo dispatch schedules.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/cable-car_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Cabin sway responds physically to acceleration, braking, and wind gusts.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Drawbridge Keeper' — Bascule Counterweight Gear-Lock & River-Convoy Traffic Sim",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks an industrial bridge-operator simulation combining bascule lift-gear timing with synchronized road tram and river-barge convoy scheduling.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/drawbridge-keeper_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json`.\n2. **Gameplay & Mechanics (`game.js`):**\n   - Dual-leaf bascule bridge elevation with motor torque curves, counterweight lock pins, safety barrier gates, and traffic-light interlocking.\n   - Tall-masted schooners, low-draft tugboats, and express city trams across 10+ escalating harbor rush-hour shifts.\n   - Built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/drawbridge-keeper_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Interlock safety rules prevent lowering leaves while vessels occupy the span.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
     "title": "[New Game]: 'Orrery Clock' — Planetary Epicycle Gear-Ratio Alignment & Eclipse Puzzle",
     "labels": [
       "nsoc26",
