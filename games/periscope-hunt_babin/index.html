@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Periscope Hunt — Submarine Tactics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ph-app">
+    <header class="ph-header">
+      <div class="ph-brand">
+        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4" />
+          <line x1="12" y1="3" x2="12" y2="8" />
+          <line x1="12" y1="16" x2="12" y2="21" />
+          <line x1="3" y1="12" x2="8" y2="12" />
+          <line x1="16" y1="12" x2="21" y2="12" />
+        </svg>
+        <h1>Periscope Hunt</h1>
+      </div>
+      <div class="ph-hud">
+        <div class="ph-stat"><span class="ph-label">Patrol</span><span id="hud-patrol" class="ph-val">1 / 8</span></div>
+        <div class="ph-stat"><span class="ph-label">Bearing</span><span id="hud-bearing" class="ph-val">000 deg</span></div>
+        <div class="ph-stat"><span class="ph-label">Depth</span><span id="hud-depth" class="ph-val">15 m</span></div>
+        <div class="ph-stat"><span class="ph-label">Torpedoes</span><span id="hud-torp" class="ph-val">6</span></div>
+        <div class="ph-stat"><span class="ph-label">Score</span><span id="hud-score" class="ph-val">0</span></div>
+      </div>
+      <div class="ph-actions">
+        <button id="btn-prev" class="ph-btn">Prev</button>
+        <button id="btn-next" class="ph-btn">Next</button>
+        <button id="btn-ping" class="ph-btn">Ping (P)</button>
+        <button id="btn-fire" class="ph-btn ph-btn-accent">Fire (Space)</button>
+        <button id="btn-help" class="ph-btn">
+          <svg class="ph-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="ph-stage">
+      <canvas id="ph-canvas" width="960" height="540"></canvas>
+      <div id="ph-banner" class="ph-banner hidden"></div>
+    </main>
+
+    <footer class="ph-footer">
+      <span>A / D: Rotate Periscope Bearing</span>
+      <span>W / S: Adjust Depth (Thermocline at 50m)</span>
+      <span>Space: Launch Torpedo along Lead Angle</span>
+    </footer>
+  </div>
+
+  <div id="ph-modal" class="ph-modal hidden" role="dialog" aria-modal="true">
+    <div class="ph-modal-card">
+      <div class="ph-modal-head">
+        <h2>How to Play — Periscope Hunt</h2>
+        <button id="btn-close-help" class="ph-btn">Close</button>
+      </div>
+      <div class="ph-modal-body">
+        <p>Track enemy convoys on the passive hydrophone waterfall plot (right) and tactical sonar scope (left).</p>
+        <ul>
+          <li><strong>Aim Bearing:</strong> Use <code>A / D</code> or <code>Left / Right</code> to rotate your periscope bearing line.</li>
+          <li><strong>Thermocline Depth:</strong> Use <code>W / S</code> to dive below 50m and evade escort destroyer depth charges.</li>
+          <li><strong>Active Ping (<code>P</code>):</strong> Reveals exact target range briefly, but alerts nearby escorts.</li>
+          <li><strong>Fire Torpedo (<code>Space</code>):</strong> Lead moving targets ahead of their current bearing to score a direct hit.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

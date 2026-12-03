@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glyph Weaver - Runic Spell-Grid Tactics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="weaver-container">
+    <header class="weaver-header">
+      <div class="header-left">
+        <h1 class="game-title">GLYPH WEAVER</h1>
+        <span id="wave-badge" class="badge">WAVE 1 / 10</span>
+      </div>
+      <div class="header-stats">
+        <div class="stat-item">
+          <span class="stat-label">SANCTUM HP</span>
+          <span id="sanctum-hp" class="stat-val">100</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">MANA</span>
+          <span id="mana-val" class="stat-val">40 MP</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">SCORE</span>
+          <span id="score-val" class="stat-val">0</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-fire-chain" class="weaver-btn primary">WEAVE MANA (SPACE)</button>
+        <button id="btn-undo" class="weaver-btn secondary">UNDO (U)</button>
+        <button id="btn-help" class="weaver-btn secondary">HOW TO PLAY</button>
+      </div>
+    </header>
+
+    <div class="weaver-main">
+      <aside class="side-panel">
+        <h2 class="panel-title">ELEMENTAL CONDUITS</h2>
+        <div class="element-info">
+          <div class="info-card fire">
+            <span class="element-name">IGNIS (FIRE)</span>
+            <span class="element-desc">High single-target blast damage.</span>
+          </div>
+          <div class="info-card water">
+            <span class="element-name">GLACIES (FROST)</span>
+            <span class="element-desc">Freezes construct turns for 1 cycle.</span>
+          </div>
+          <div class="info-card thunder">
+            <span class="element-name">FULGUR (LIGHTNING)</span>
+            <span class="element-desc">Chains adjacent enemies in fork arcs.</span>
+          </div>
+        </div>
+        <div class="turn-tracker">
+          <span class="stat-label">ACTION POINTS</span>
+          <span id="ap-val" class="stat-val">3 / 3</span>
+        </div>
+        <button id="btn-end-turn" class="weaver-btn warning">END TURN</button>
+      </aside>
+
+      <div class="board-wrapper">
+        <canvas id="glyph-canvas" width="560" height="560"></canvas>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="help-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>HOW TO PLAY GLYPH WEAVER</h2>
+          <button id="btn-close-modal" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Goal:</strong> Defend the Sanctum from descending arcane constructs across 10 escalating waves.</p>
+          <ul>
+            <li><strong>Rotate Runes:</strong> Click any 7x7 grid tile to rotate its directional conduit arrows by 90 degrees (costs 1 Action Point).</li>
+            <li><strong>Mana Weave:</strong> Click 'WEAVE MANA' to channel energy from the source node along connected conduits. Longer unbroken paths create massive combo damage multipliers!</li>
+            <li><strong>Amplifiers:</strong> Passing through diamond amplifier nodes doubles chain damage.</li>
+            <li><strong>Enemy Movement:</strong> When your turn ends, surviving constructs advance toward the bottom sanctum!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

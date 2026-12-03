@@ -1,0 +1,159 @@
+/* assets/css/genetic-rocket-evolver.css
+ * Genetic Algorithm Rocket Fleet Evolver with Obstacle Course
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --gre-bg: #090c10;
+  --gre-panel: #161b22;
+  --gre-border: #30363d;
+  --gre-text: #c9d1d9;
+  --gre-text-bright: #f0f6fc;
+  --gre-accent: #38bdf8;
+  --gre-target: #22c55e;
+  --gre-obstacle: #ef4444;
+}
+
+.gre-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--gre-bg);
+  color: var(--gre-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--gre-border);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gre-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gre-border);
+  padding-bottom: 1rem;
+}
+
+.gre-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gre-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gre-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .gre-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gre-canvas-box {
+  background: #000000;
+  border: 1px solid var(--gre-border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.gre-canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+.gre-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gre-card {
+  background: var(--gre-panel);
+  border: 1px solid var(--gre-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gre-card-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--gre-accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--gre-border);
+  padding-bottom: 0.4rem;
+}
+
+.gre-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gre-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--gre-accent);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.gre-group input[type="range"] {
+  accent-color: var(--gre-accent);
+}
+
+.gre-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.gre-btn {
+  background: #21262d;
+  color: var(--gre-text-bright);
+  border: 1px solid var(--gre-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.gre-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.gre-btn-primary {
+  background: #238636;
+  border-color: #3fb950;
+}
+
+.gre-btn-primary:hover {
+  background: #2ea043;
+}
+
+.gre-chart-canvas {
+  background: var(--gre-bg);
+  border: 1px solid var(--gre-border);
+  border-radius: 4px;
+  width: 100%;
+  height: 70px;
+}

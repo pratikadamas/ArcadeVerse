@@ -1,0 +1,11 @@
+{
+  "id": "packet-storm",
+  "title": "Packet Storm",
+  "category": "Strategy",
+  "difficulty": "Hard",
+  "thumbnail": "assets/images/games/placeholder.png",
+  "description": "Real-time cybersecurity network defense and packet routing game. Balance link bandwidth and filter cyber threats.",
+  "controls": "Click router switches to redirect packet flow, click security nodes to build/upgrade firewalls and scrubbers.",
+  "author": "Babin",
+  "github": "Babin123456"
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tectonic Shift - Hex-Grid Plate Subduction Strategy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud-container">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <h1>TECTONIC SHIFT</h1>
+        <span class="hud-subtitle">Seismic Stress & Plate Stabilization Strategy</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">WAVE</span>
+          <span class="value" id="hud-wave">1</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">AP</span>
+          <span class="value" id="hud-ap">4/4</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">CITIES</span>
+          <span class="value" id="hud-cities">5/5</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">SCORE</span>
+          <span class="value" id="hud-score">0</span>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-end-turn" class="tactical-btn primary">End Turn</button>
+        <button id="btn-restart" class="tactical-btn">Restart</button>
+      </div>
+    </div>
+
+    <div class="game-main-area">
+      <div class="canvas-viewport">
+        <canvas id="game-canvas" width="750" height="560"></canvas>
+        <div id="modal-overlay" class="modal-overlay hidden">
+          <div class="modal-card">
+            <h2 id="modal-title">PLATE COLLAPSE</h2>
+            <p id="modal-desc">All regional cities fell into the subduction trench.</p>
+            <div class="score-summary">
+              <div>Waves Survived: <span id="modal-waves" class="bold">0</span></div>
+              <div>Final Score: <span id="modal-score" class="bold">0</span></div>
+              <div>High Score: <span id="modal-high" class="bold">0</span></div>
+            </div>
+            <button id="btn-modal-restart" class="tactical-btn primary">Try Again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-panel">
+        <div class="card-group">
+          <div class="panel-header">TACTICAL OPERATIONS</div>
+          <div class="tool-cards">
+            <div class="tool-card active" data-tool="anchor">
+              <div class="tool-header">
+                <span class="tool-name">Anchor Pylon</span>
+                <span class="tool-cost">1 AP</span>
+              </div>
+              <div class="tool-desc">Reinforce a hex (+50 stability) to halt seismic propagation.</div>
+            </div>
+            <div class="tool-card" data-tool="vent">
+              <div class="tool-header">
+                <span class="tool-name">Magma Vent</span>
+                <span class="tool-cost">2 AP</span>
+              </div>
+              <div class="tool-desc">Discharge up to 40 seismic stress from target tile safely.</div>
+            </div>
+            <div class="tool-card" data-tool="shift">
+              <div class="tool-header">
+                <span class="tool-name">Fault Shift</span>
+                <span class="tool-cost">2 AP</span>
+              </div>
+              <div class="tool-desc">Displace tectonic pressure into adjacent unpopulated hex.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-group">
+          <div class="panel-header">SEISMIC LEGEND</div>
+          <div class="legend-list">
+            <div class="legend-item"><span class="legend-color safe"></span> Stable Ground (< 30)</div>
+            <div class="legend-item"><span class="legend-color warning"></span> Moderate Strain (30-65)</div>
+            <div class="legend-item"><span class="legend-color critical"></span> Critical Quake Risk (> 65)</div>
+            <div class="legend-item"><span class="legend-color city"></span> Inhabited City Hex</div>
+            <div class="legend-item"><span class="legend-color anchor"></span> Stabilizing Anchor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <span>[Left Click] Deploy Selected Tool on Hex Tile</span> |
+      <span>[Space / End Turn] Trigger Seismic Shift & Advance Wave</span> |
+      <span id="best-score-txt">High Score: 0</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

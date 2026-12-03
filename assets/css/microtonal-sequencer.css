@@ -1,0 +1,201 @@
+/* ==========================================================================
+   assets/css/microtonal-sequencer.css
+   Microtonal 19-TET, Just Intonation & Bohlen-Pierce Sequencer UI
+   ========================================================================== */
+
+.micro-seq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #090e18;
+  border: 1px solid #1a273a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.micro-seq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.75rem;
+}
+
+.micro-seq-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.micro-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #0d1525;
+  border: 1px solid #1a2a44;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.micro-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.micro-tool-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.micro-select {
+  background: #111a2e;
+  color: #f1f5f9;
+  border: 1px solid #233454;
+  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.micro-btn {
+  background: #17243b;
+  color: #94a3b8;
+  border: 1px solid #283a5a;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.micro-btn:hover {
+  background: #253754;
+  color: #f8fafc;
+}
+
+.micro-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.micro-canvas-wrap {
+  display: flex;
+  gap: 1rem;
+}
+
+.micro-canvas-card {
+  flex: 1;
+  background: #04070e;
+  border: 1px solid #142034;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.micro-canvas-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.micro-canvas {
+  width: 100%;
+  height: 120px;
+  background: #020408;
+  border-radius: 4px;
+  display: block;
+}
+
+.micro-grid-wrap {
+  overflow-x: auto;
+  background: #070b14;
+  border: 1px solid #162438;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.micro-scale-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.micro-scale-table th {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #1e2d42;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.micro-scale-table td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #111a28;
+  font-family: monospace;
+}
+
+.micro-step-active {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.micro-cents-badge {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.cents-flat { background: #3b82f6; color: #ffffff; }
+.cents-sharp { background: #f59e0b; color: #ffffff; }
+.cents-pure { background: #10b981; color: #ffffff; }
+
+.micro-sequencer-grid {
+  display: grid;
+  gap: 4px;
+  margin-top: 1rem;
+}
+
+.micro-seq-row {
+  display: flex;
+  gap: 4px;
+}
+
+.micro-seq-cell {
+  width: 32px;
+  height: 32px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.micro-seq-cell:hover {
+  background: #1e293b;
+}
+
+.micro-seq-cell.selected {
+  background: #0284c7;
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+.micro-seq-cell.playing {
+  outline: 2px solid #f59e0b;
+}

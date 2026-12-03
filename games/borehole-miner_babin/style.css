@@ -1,0 +1,231 @@
+/* Borehole Miner - Volcanic Subterranean Theme */
+:root {
+  --miner-bg: #0b0704;
+  --miner-panel: #170e08;
+  --miner-border: #2e1c10;
+  --miner-text: #fed7aa;
+  --miner-heat: #ef4444;
+  --miner-cool: #38bdf8;
+  --miner-gold: #f59e0b;
+  --miner-magma: #ea580c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--miner-bg);
+  color: var(--miner-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.miner-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.miner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--miner-panel);
+  border-bottom: 1px solid var(--miner-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #27160c;
+  border: 1px solid var(--miner-gold);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--miner-gold);
+}
+
+.header-telemetry {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.telemetry-label {
+  font-size: 0.65rem;
+  color: #a8a29e;
+  letter-spacing: 0.05em;
+}
+
+.telemetry-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.bar-wrap {
+  width: 80px;
+  height: 8px;
+  background: #1c1917;
+  border: 1px solid var(--miner-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.fill-bar {
+  width: 0%;
+  height: 100%;
+}
+
+.fill-bar.heat {
+  background: linear-gradient(to right, #22c55e, #f59e0b, #ef4444);
+  transition: width 0.1s;
+}
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.miner-btn {
+  background: #27160c;
+  border: 1px solid var(--miner-border);
+  color: var(--miner-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.miner-btn:hover {
+  background: #431407;
+  border-color: var(--miner-gold);
+}
+
+.miner-btn.primary {
+  background: #c2410c;
+  border-color: #ea580c;
+  color: #fff;
+}
+
+.canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  background: #050302;
+}
+
+#mine-canvas {
+  background: #0a0604;
+  border: 1px solid var(--miner-border);
+  border-radius: 6px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.95);
+}
+
+/* Shop Grid */
+.shop-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shop-item {
+  background: #1c1917;
+  border: 1px solid var(--miner-border);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.item-desc {
+  font-size: 0.75rem;
+  color: #a8a29e;
+  max-width: 250px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--miner-panel);
+  border: 1px solid var(--miner-border);
+  border-radius: 8px;
+  width: 520px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--miner-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #a8a29e;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--miner-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}

@@ -1,0 +1,130 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #120906;
+  --panel: #1f100b;
+  --border: #422217;
+  --accent: #fb923c;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gb-app {
+  width: 100%;
+  max-width: 960px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gb-header {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gb-brand { display: flex; align-items: center; gap: 8px; }
+.gb-brand h1 { font-size: 1.05rem; font-weight: 600; color: var(--accent); }
+.gb-icon { width: 22px; height: 22px; color: var(--accent); }
+.gb-icon-sm { width: 15px; height: 15px; }
+
+.gb-hud { display: flex; gap: 16px; flex-wrap: wrap; }
+.gb-stat { display: flex; flex-direction: column; align-items: center; }
+.gb-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.gb-val { font-family: 'Cascadia Code', monospace; font-size: 0.92rem; font-weight: 700; }
+
+.gb-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.gb-btn {
+  background: #331a11;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gb-btn:hover { border-color: var(--accent); }
+.gb-btn-accent { background: #ea580c; border-color: #fb923c; color: #fff; }
+
+.gb-stage {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0b0503;
+}
+
+#gb-canvas { display: block; width: 100%; height: auto; cursor: ns-resize; }
+
+.gb-banner {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 5, 3, 0.84);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gb-banner.hidden, .gb-modal.hidden { display: none; }
+
+.gb-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.gb-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.gb-modal-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  max-width: 520px;
+  width: 92%;
+  padding: 18px 20px;
+}
+
+.gb-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.gb-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.gb-modal-body p { font-size: 0.88rem; margin-bottom: 10px; }
+.gb-modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
+.gb-modal-body code { background: #0b0503; padding: 1px 5px; border-radius: 3px; color: var(--accent); }

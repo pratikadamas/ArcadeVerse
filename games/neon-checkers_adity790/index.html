@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Neon Checkers - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1 class="title">Neon Checkers</h1>
+      <div class="tools">
+        <button id="btn-undo" class="tool" type="button" aria-label="Undo move" title="Undo (U)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+        </button>
+        <button id="btn-restart" class="tool" type="button" aria-label="Restart game" title="Restart (R)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="btn-sound" class="tool" type="button" aria-label="Toggle sound" title="Sound">
+          <svg class="ico on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="ico off" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+        </button>
+        <button id="btn-help" class="tool" type="button" aria-label="How to Play" title="How to Play (H)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+        </button>
+        <button id="btn-menu" class="tool" type="button" aria-label="Main menu" title="Menu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Scoreboard">
+      <div class="chip cyan" id="chip-c">
+        <span class="dot"></span><span class="nm" id="nm-c">You</span>
+        <span class="stat"><b id="left-c">12</b> left<br>taken <b id="cap-c">0</b></span>
+      </div>
+      <div class="chip mag" id="chip-m">
+        <span class="dot"></span><span class="nm" id="nm-m">AI</span>
+        <span class="stat"><b id="left-m">12</b> left<br>taken <b id="cap-m">0</b></span>
+      </div>
+    </section>
+
+    <div class="board-wrap">
+      <div id="board" class="board" role="group" aria-label="Checkers board. Arrow keys move, Enter selects." tabindex="0"></div>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="foot">Moves <b id="moves">0</b></p>
+  </div>
+
+  <div class="overlay" id="ov-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="panel">
+      <h2 id="menu-title">Choose a match</h2>
+      <p class="sub">Cyan moves first. Captures are mandatory.</p>
+      <p class="gl">Play the computer</p>
+      <div class="row3">
+        <button class="btn" type="button" data-mode="ai" data-level="easy">Easy</button>
+        <button class="btn" type="button" data-mode="ai" data-level="medium">Medium</button>
+        <button class="btn" type="button" data-mode="ai" data-level="hard">Hard</button>
+      </div>
+      <ul class="rec" id="records"></ul>
+      <button class="btn wide" type="button" data-mode="2p">Two players on this device</button>
+      <button class="btn ghost wide" type="button" id="btn-resume" hidden>Resume current game</button>
+      <button class="btn ghost wide" type="button" id="btn-help2">How to Play</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="panel help">
+      <h2 id="help-title">How to Play</h2>
+      <h3>Goal</h3>
+      <p>Capture every opposing piece, or leave your opponent with no legal move.</p>
+      <h3>Moving</h3>
+      <p>Pieces move one square diagonally forward onto an empty dark square. Cyan starts at the bottom and moves up.</p>
+      <h3>Capturing</h3>
+      <p>Jump diagonally over an adjacent enemy piece into the empty square behind it. Captures are mandatory: if one is available you must take it. Chains of jumps are played as one move, so tap the final landing square.</p>
+      <h3>Kings</h3>
+      <p>A piece that reaches the far row is crowned. Kings move and capture both forward and backward. Crowning ends your turn.</p>
+      <h3>Draws</h3>
+      <p>The game is drawn after 40 moves each with no capture and no crowning.</p>
+      <h3>Controls</h3>
+      <ul>
+        <li><b>Mouse or touch:</b> tap a piece, then tap a highlighted square.</li>
+        <li><b>Keyboard:</b> arrow keys move the cursor, Enter or Space selects and places.</li>
+        <li><b>U</b> undo, <b>R</b> restart, <b>H</b> help, <b>Esc</b> clear selection or close.</li>
+      </ul>
+      <button class="btn wide" type="button" id="btn-help-close">Got it</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-over" role="dialog" aria-modal="true" aria-labelledby="over-title" hidden>
+    <div class="panel">
+      <h2 id="over-title">Game over</h2>
+      <p class="sub" id="over-text"></p>
+      <button class="btn wide" type="button" id="btn-again">Play again</button>
+      <button class="btn ghost wide" type="button" id="btn-over-undo">Undo last move</button>
+      <button class="btn ghost wide" type="button" id="btn-over-menu">Main menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

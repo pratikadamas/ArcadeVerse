@@ -1,0 +1,164 @@
+/* assets/css/regex-automaton-compiler.css
+ * Regex to Thompson NFA & Subset DFA Automaton Compiler
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --rac-bg: #0b0f19;
+  --rac-panel: #131b2e;
+  --rac-border: #23314d;
+  --rac-text: #cbd5e1;
+  --rac-text-bright: #f8fafc;
+  --rac-accent: #38bdf8;
+  --rac-accept: #22c55e;
+  --rac-active: #f59e0b;
+}
+
+.regex-compiler-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--rac-bg);
+  color: var(--rac-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--rac-border);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rac-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--rac-border);
+  padding-bottom: 1rem;
+}
+
+.rac-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--rac-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rac-input-card {
+  background: var(--rac-panel);
+  border: 1px solid var(--rac-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .rac-input-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rac-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rac-input-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--rac-accent);
+  font-weight: 600;
+}
+
+.rac-input-group input[type="text"] {
+  background: var(--rac-bg);
+  border: 1px solid var(--rac-border);
+  color: var(--rac-text-bright);
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.95rem;
+}
+
+.rac-canvas-frame {
+  background: #06090e;
+  border: 1px solid var(--rac-border);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.rac-canvas {
+  display: block;
+}
+
+.rac-trace-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: var(--rac-panel);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rac-border);
+  border-radius: 6px;
+}
+
+.rac-btn {
+  background: #1e293b;
+  color: var(--rac-text-bright);
+  border: 1px solid var(--rac-border);
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.rac-btn:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+.rac-btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.rac-btn-primary:hover {
+  background: #0369a1;
+}
+
+.rac-status-pill {
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.rac-status-accepted {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  border: 1px solid #22c55e;
+}
+
+.rac-status-rejected {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border: 1px solid #ef4444;
+}
+
+.rac-status-stepping {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid #f59e0b;
+}
