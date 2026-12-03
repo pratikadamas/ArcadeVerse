@@ -1,0 +1,9 @@
+{
+  "id": "switchyard-boss",
+  "title": "Switchyard Boss",
+  "description": "Real-time railway dispatch puzzle. Toggle track switches and semaphore signals to route multi-car trains into matching platforms without collisions.",
+  "category": "Puzzle",
+  "controls": "Click Switch/Signal: Toggle | 1-9: Quick Toggle | Space: Pause/Resume | R: Reset Level | H: How to Play",
+  "author": "Babin",
+  "github": "Babin123456"
+}

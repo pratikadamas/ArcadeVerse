@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal Forge - Logic Circuit & Timing Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="forge-container">
+    <header class="forge-header">
+      <div class="header-left">
+        <h1 class="game-title">SIGNAL FORGE</h1>
+        <span id="level-badge" class="badge">LEVEL 1 / 12</span>
+      </div>
+      <div class="header-center">
+        <span id="level-name" class="level-name">Inverter Basics</span>
+      </div>
+      <div class="header-right">
+        <button id="btn-clock-step" class="forge-btn secondary">CLOCK STEP</button>
+        <button id="btn-simulate" class="forge-btn primary">SIMULATE CYCLE</button>
+        <button id="btn-reset" class="forge-btn secondary">RESET</button>
+        <button id="btn-help" class="forge-btn secondary">HOW TO PLAY</button>
+      </div>
+    </header>
+
+    <div class="forge-main">
+      <aside class="gate-palette">
+        <h2 class="palette-title">GATE TOOLBOX</h2>
+        <div class="gate-items">
+          <div class="gate-card" data-type="NOT" draggable="true">
+            <span class="gate-label">NOT</span>
+            <span class="gate-sub">1 IN / 1 OUT</span>
+          </div>
+          <div class="gate-card" data-type="AND" draggable="true">
+            <span class="gate-label">AND</span>
+            <span class="gate-sub">2 IN / 1 OUT</span>
+          </div>
+          <div class="gate-card" data-type="OR" draggable="true">
+            <span class="gate-label">OR</span>
+            <span class="gate-sub">2 IN / 1 OUT</span>
+          </div>
+          <div class="gate-card" data-type="NAND" draggable="true">
+            <span class="gate-label">NAND</span>
+            <span class="gate-sub">2 IN / 1 OUT</span>
+          </div>
+          <div class="gate-card" data-type="XOR" draggable="true">
+            <span class="gate-label">XOR</span>
+            <span class="gate-sub">2 IN / 1 OUT</span>
+          </div>
+          <div class="gate-card" data-type="DFF" draggable="true">
+            <span class="gate-label">D-FF</span>
+            <span class="gate-sub">CLK FLIP-FLOP</span>
+          </div>
+        </div>
+        <div class="toolbox-tips">
+          <p>Drag gate to breadboard grid.</p>
+          <p>Click pin to start wiring, then click destination pin.</p>
+          <p>Press 'R' to rotate, 'Del' to remove.</p>
+        </div>
+      </aside>
+
+      <div class="breadboard-area">
+        <canvas id="circuit-canvas" width="620" height="420"></canvas>
+      </div>
+
+      <aside class="timing-panel">
+        <h2 class="timing-title">TIMING DIAGRAM & TRUTH TABLE</h2>
+        <div class="waveform-container">
+          <canvas id="waveform-canvas" width="280" height="220"></canvas>
+        </div>
+        <div class="truth-table-wrap">
+          <table id="truth-table">
+            <thead>
+              <tr id="table-head-row">
+                <th>A</th>
+                <th>Target</th>
+                <th>Actual</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+        <div id="match-verdict" class="match-verdict pending">WAVEFORM MISMATCH</div>
+        <button id="btn-next-level" class="forge-btn success" style="display: none;">NEXT LEVEL</button>
+      </aside>
+    </div>
+
+    <!-- How to play modal -->
+    <div id="help-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>HOW TO PLAY SIGNAL FORGE</h2>
+          <button id="btn-close-modal" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Goal:</strong> Route digital logic gates on the breadboard so your circuit output matches the target multi-cycle waveform and truth table across all input clock ticks.</p>
+          <ul>
+            <li><strong>Placing Gates:</strong> Drag a gate from the left toolbox onto any vacant breadboard slot.</li>
+            <li><strong>Wiring:</strong> Click an output pin (circle on right) and click an input pin (circle on left) of another gate or circuit output terminal.</li>
+            <li><strong>Rotations & Deletion:</strong> Select a gate and press 'R' to rotate orientation or Delete to remove.</li>
+            <li><strong>Sequential Logic:</strong> D-Flip-Flop (D-FF) captures input state on clock rising edges, allowing frequency dividers, latches, and shift registers!</li>
+            <li><strong>Simulation:</strong> Click 'SIMULATE CYCLE' to evaluate all input combinations. When all match, proceed to the next stage!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

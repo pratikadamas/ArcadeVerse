@@ -1,0 +1,15 @@
+{
+  "id": "vault-cracker_your-name",
+  "name": "Vault Cracker",
+  "description": "Acoustic pin-tumbler and stethoscope lockpicking challenge.",
+  "category": "puzzle",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "A / D or Left / Right": "Move pick between pin chambers",
+    "W / S or Up / Down": "Lift pick / apply tension",
+    "Space / Tap": "Set pin / Listen for acoustic click"
+  },
+  "title": "Vault Cracker",
+  "github": "Babin123456"
+}

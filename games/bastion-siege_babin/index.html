@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bastion Siege - Physics Trebuchet Demolition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud-container">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <h1>BASTION SIEGE</h1>
+        <span class="hud-subtitle">Physics Trebuchet Demolition & Structural Collapse</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">LEVEL</span>
+          <span class="value" id="hud-level">1/8</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">SHOTS</span>
+          <span class="value" id="hud-shots">4</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">CORES</span>
+          <span class="value" id="hud-cores">0/1</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">WIND</span>
+          <span class="value" id="hud-wind">+0.0</span>
+        </div>
+      </div>
+      <div class="hud-ammo-types">
+        <button class="ammo-btn active" data-type="boulder">Heavy Boulder</button>
+        <button class="ammo-btn" data-type="cluster">Cluster Split</button>
+        <button class="ammo-btn" data-type="piercer">High Piercer</button>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-restart" class="tactical-btn">Restart</button>
+      </div>
+    </div>
+
+    <div class="canvas-viewport">
+      <canvas id="game-canvas" width="1000" height="560"></canvas>
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="modal-title">FORTRESS DEMOLISHED</h2>
+          <p id="modal-desc">All defensive cores eradicated by structural collapse.</p>
+          <div class="modal-actions">
+            <button id="btn-modal-next" class="tactical-btn primary">Next Fortress</button>
+            <button id="btn-modal-retry" class="tactical-btn">Replay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <div class="instructions">
+        <span>[Click & Drag Slingshot/Trebuchet] Aim & Power</span> |
+        <span>[Release] Fire Projectile</span> |
+        <span>[Space / Mid-Air Tap on Cluster] Split into 3 Sub-Projectiles</span> |
+        <span>Materials: Glass (Fragile) < Timber < Stone (Heavy)</span>
+      </div>
+      <div class="level-pills" id="level-pills"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

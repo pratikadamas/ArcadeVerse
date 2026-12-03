@@ -1,0 +1,11 @@
+{
+  "id": "pendulum-swing",
+  "title": "Pendulum Swing",
+  "category": "Physics",
+  "difficulty": "Hard",
+  "thumbnail": "assets/images/games/placeholder.png",
+  "description": "Precision momentum-based grappling hook cavern platformer with continuous angular physics.",
+  "controls": "Space/Click: Grapple Hook, A/D or Left/Right: Pump Swing / Air Steer, W/S or Up/Down: Reel Cable, R: Quick Restart",
+  "author": "Babin",
+  "github": "Babin123456"
+}

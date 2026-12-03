@@ -1,0 +1,67 @@
+/* fm-4op-matrix.css
+ * Dark studio theme for 4-Operator FM Synthesis Algorithm Matrix & ADSR Lab.
+ * Zero external dependencies, zero emojis.
+ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.fm4-studio {
+  background: #0c1018;
+  color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 780px;
+  margin: 16px auto;
+}
+
+.fm4-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: #131a26;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}
+
+.fm4-controls select {
+  background: #0c1018;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.fm4-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.fm4-btn:hover { border-color: #38bdf8; }
+
+.fm4-btn-accent {
+  background: #059669;
+  border-color: #34d399;
+  color: #fff;
+  font-weight: 600;
+}
+
+.fm4-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}

@@ -1,0 +1,9 @@
+{
+  "id": "cipher-signal",
+  "title": "Cipher Signal",
+  "description": "Frequency-hopping jammer evasion and Morse burst arcade game. Retune carrier frequencies across a live RF waterfall spectrogram to dodge sweeping jammers while transmitting packets.",
+  "category": "Arcade",
+  "controls": "A/D or Left/Right: Retune Frequency | Space: Transmit Burst | R: Restart | H: How to Play",
+  "author": "Babin",
+  "github": "Babin123456"
+}
