@@ -1,0 +1,184 @@
+/* ==========================================================================
+   assets/css/lbm-wind-tunnel.css
+   Interactive 2D Lattice-Boltzmann D2Q9 Wind Tunnel Airfoil Vorticity Lab UI
+   ========================================================================== */
+
+.lbm-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #090e18;
+  border: 1px solid #1a273a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.lbm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.75rem;
+}
+
+.lbm-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.lbm-telemetry {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.lbm-telemetry span {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.lbm-canvas-wrap {
+  background: #04070e;
+  border: 1px solid #142034;
+  border-radius: 6px;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.lbm-canvas {
+  width: 100%;
+  max-width: 800px;
+  height: 280px;
+  background: #000000;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border-radius: 4px;
+  display: block;
+  cursor: crosshair;
+}
+
+.lbm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #0d1525;
+  border: 1px solid #1a2a44;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.lbm-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lbm-tool-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.lbm-select {
+  background: #111a2e;
+  color: #f1f5f9;
+  border: 1px solid #233454;
+  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.lbm-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: #0a1120;
+  border: 1px solid #18263a;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.lbm-control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lbm-control-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.lbm-control-header span:last-child {
+  font-family: monospace;
+  color: #38bdf8;
+}
+
+.lbm-control-row input[type="range"] {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+
+.lbm-btn {
+  background: #17243b;
+  color: #94a3b8;
+  border: 1px solid #283a5a;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lbm-btn:hover {
+  background: #253754;
+  color: #f8fafc;
+}
+
+.lbm-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.lbm-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  background: #060912;
+  border: 1px solid #121a2c;
+  border-radius: 4px;
+}
+
+.legend-cw { color: #f43f5e; }
+.legend-zero { color: #000000; background: #64748b; padding: 0.1rem 0.4rem; border-radius: 2px; }
+.legend-ccw { color: #38bdf8; }
+
+@media (max-width: 768px) {
+  .lbm-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}

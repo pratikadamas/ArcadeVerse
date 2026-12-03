@@ -1,0 +1,47 @@
+/* ArcadeVerse - Game Modal Elapsed Session Timer Pill Styles (Issue #1626) */
+
+.modal-session-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.78);
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  user-select: none;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.modal-session-timer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.75);
+}
+
+.modal-session-timer-pill.is-paused {
+  border-color: rgba(245, 158, 11, 0.45);
+  opacity: 0.75;
+}
+
+.modal-session-timer-pill.is-paused .modal-session-timer-dot {
+  background: #f59e0b;
+  box-shadow: none;
+}
+
+.modal-session-timer-state {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  color: #fbbf24;
+  display: none;
+}
+
+.modal-session-timer-pill.is-paused .modal-session-timer-state {
+  display: inline;
+}

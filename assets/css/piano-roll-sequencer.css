@@ -1,0 +1,186 @@
+/* assets/css/piano-roll-sequencer.css
+ * Multi-Track Piano Roll MIDI Sequencer with Velocity Lanes & Quantize Grid
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --pr-bg: #090c10;
+  --pr-panel: #161b22;
+  --pr-border: #30363d;
+  --pr-text: #c9d1d9;
+  --pr-text-bright: #f0f6fc;
+  --pr-accent: #38bdf8;
+  --pr-playhead: #facc15;
+  --pr-key-black: #1f242c;
+  --pr-key-white: #e2e8f0;
+  --pr-track1: #38bdf8;
+  --pr-track2: #ec4899;
+  --pr-track3: #a855f7;
+  --pr-track4: #22c55e;
+}
+
+.piano-roll-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--pr-bg);
+  color: var(--pr-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--pr-border);
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.pr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--pr-border);
+  padding-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pr-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--pr-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pr-transport-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--pr-panel);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--pr-border);
+}
+
+.pr-track-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pr-track-tab {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--pr-border);
+  background: #21262d;
+  color: var(--pr-text);
+  transition: all 0.2s ease;
+}
+
+.pr-track-tab.active-track1 {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--pr-track1);
+  color: var(--pr-track1);
+}
+
+.pr-track-tab.active-track2 {
+  background: rgba(236, 72, 153, 0.2);
+  border-color: var(--pr-track2);
+  color: var(--pr-track2);
+}
+
+.pr-track-tab.active-track3 {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: var(--pr-track3);
+  color: var(--pr-track3);
+}
+
+.pr-track-tab.active-track4 {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: var(--pr-track4);
+  color: var(--pr-track4);
+}
+
+.pr-btn {
+  background: #21262d;
+  color: var(--pr-text-bright);
+  border: 1px solid var(--pr-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.pr-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.pr-btn-primary {
+  background: #238636;
+  border-color: #3fb950;
+}
+
+.pr-btn-primary:hover {
+  background: #2ea043;
+}
+
+.pr-editor-frame {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  background: #000000;
+  border: 1px solid var(--pr-border);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pr-piano-keys {
+  display: flex;
+  flex-direction: column;
+  background: #11151c;
+  border-right: 1px solid var(--pr-border);
+  user-select: none;
+}
+
+.pr-key-item {
+  height: 20px;
+  font-size: 0.65rem;
+  font-family: monospace;
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+}
+
+.pr-key-item.white-key {
+  color: #94a3b8;
+  background: #181d27;
+}
+
+.pr-key-item.black-key {
+  color: #64748b;
+  background: #0f131a;
+}
+
+.pr-canvas-container {
+  overflow-x: auto;
+  position: relative;
+}
+
+.pr-grid-canvas {
+  display: block;
+  cursor: pointer;
+}
+
+.pr-velocity-lane {
+  background: #090c10;
+  border-top: 1px solid var(--pr-border);
+  height: 70px;
+  display: block;
+}

@@ -1,0 +1,17 @@
+{
+  "id": "chrono-heist",
+  "title": "Chrono Heist",
+  "description": "Multi-timeline self-coop puzzle platformer where you record action loops and cooperate with your past ghost clones.",
+  "category": "puzzle",
+  "tags": [
+    "time-travel",
+    "platformer",
+    "clone",
+    "puzzle",
+    "cyberpunk",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
+}
