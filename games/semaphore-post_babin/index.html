@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semaphore Post — Optical Telegraphy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sp-app">
+    <header class="sp-header">
+      <div class="sp-brand">
+        <svg class="sp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+        <h1>Semaphore Post</h1>
+      </div>
+      <div class="sp-hud">
+        <div class="sp-stat"><span class="sp-label">Mission</span><span id="hud-lvl" class="sp-val">1 / 10</span></div>
+        <div class="sp-stat"><span class="sp-label">Target</span><span id="hud-word" class="sp-val">SOS</span></div>
+        <div class="sp-stat"><span class="sp-label">Streak</span><span id="hud-streak" class="sp-val">0</span></div>
+      </div>
+      <div class="sp-actions">
+        <button id="btn-prev" class="sp-btn">Prev</button>
+        <button id="btn-next" class="sp-btn">Next</button>
+        <button id="btn-send" class="sp-btn sp-btn-accent">Send Letter (Space)</button>
+        <button id="btn-help" class="sp-btn">
+          <svg class="sp-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="sp-stage">
+      <canvas id="sp-canvas" width="840" height="480"></canvas>
+      <div id="sp-banner" class="sp-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="sp-modal" class="sp-modal hidden" role="dialog" aria-modal="true">
+    <div class="sp-modal-card">
+      <div class="sp-modal-head">
+        <h2>How to Play — Semaphore Post</h2>
+        <button id="btn-close-help" class="sp-btn">Close</button>
+      </div>
+      <div class="sp-modal-body">
+        <p>Match your signalman's dual flag angles to the ghost guide for each letter in the distress message.</p>
+        <ul>
+          <li><strong>Left Flag:</strong> <code>A / D</code> to step through 8 sectors.</li>
+          <li><strong>Right Flag:</strong> <code>Left / Right</code> arrows to step through 8 sectors.</li>
+          <li><strong>Transmit:</strong> Press <code>Space</code> when both flags match the target letter.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

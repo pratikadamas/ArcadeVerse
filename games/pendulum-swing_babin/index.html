@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendulum Swing - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">COURSE</span>
+        <span id="course-display" class="hud-val">1 / 8</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SPEED</span>
+        <span id="speed-display" class="hud-val">0 px/s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">DEATHS</span>
+        <span id="deaths-display" class="hud-val">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TIME</span>
+        <span id="timer-display" class="hud-val">00:00.00</span>
+      </div>
+      <button id="btn-restart" class="hud-btn small">RESTART (R)</button>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">PENDULUM SWING</h1>
+        <p id="overlay-msg">Attach to overhead anchors, pump your swing, and fling across cavern hazards to reach the goal.</p>
+        <button id="start-btn" class="hud-btn primary">START RUN</button>
+      </div>
+    </div>
+
+    <footer class="touch-controls">
+      <button id="touch-left" class="touch-btn">PUMP LEFT</button>
+      <button id="touch-reel-in" class="touch-btn">REEL IN</button>
+      <button id="touch-hook" class="touch-btn hook">GRAPPLE</button>
+      <button id="touch-reel-out" class="touch-btn">REEL OUT</button>
+      <button id="touch-right" class="touch-btn">PUMP RIGHT</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+/* Timber Truss - Structural Engineering Blueprint Theme */
+:root {
+  --truss-bg: #0d1726;
+  --truss-panel: #132238;
+  --truss-border: #233b5d;
+  --truss-text: #e2e8f0;
+  --truss-road: #64748b;
+  --truss-wood: #b45309;
+  --truss-steel: #38bdf8;
+  --truss-stress: #ef4444;
+  --truss-safe: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--truss-bg);
+  color: var(--truss-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.truss-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.truss-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--truss-panel);
+  border-bottom: 1px solid var(--truss-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #1b2f4d;
+  border: 1px solid var(--truss-steel);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--truss-steel);
+}
+
+.header-metrics {
+  display: flex;
+  gap: 20px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+}
+
+.metric-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.metric-val.safe { color: var(--truss-safe); }
+.metric-val.warn { color: #f59e0b; }
+.metric-val.danger { color: var(--truss-stress); }
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.truss-btn {
+  background: #1b2f4d;
+  border: 1px solid var(--truss-border);
+  color: var(--truss-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.truss-btn:hover {
+  background: #27436e;
+  border-color: var(--truss-steel);
+}
+
+.truss-btn.primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #fff;
+}
+
+.truss-main {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.material-palette {
+  background: var(--truss-panel);
+  border-right: 1px solid var(--truss-border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.palette-title {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.mat-card {
+  background: #1b2f4d;
+  border: 1px solid var(--truss-border);
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+
+.mat-card.active {
+  border-color: var(--truss-steel);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+}
+
+.mat-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mat-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.mat-cost {
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--truss-steel);
+}
+
+.mat-desc {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.canyon-nav {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.canvas-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #09101c;
+}
+
+#bridge-canvas {
+  background: #0d1726;
+  border: 1px solid var(--truss-border);
+  border-radius: 6px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 16, 28, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--truss-panel);
+  border: 1px solid var(--truss-border);
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--truss-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--truss-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}

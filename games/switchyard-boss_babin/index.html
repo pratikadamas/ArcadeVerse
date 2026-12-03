@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Switchyard Boss — Railway Dispatch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sb-app">
+    <header class="sb-header">
+      <div class="sb-brand">
+        <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="13" rx="2" />
+          <path d="M4 11h16" />
+          <path d="M12 3v8" />
+          <circle cx="8" cy="19" r="1.5" />
+          <circle cx="16" cy="19" r="1.5" />
+          <path d="M6 21l-2 2M18 21l2 2" />
+        </svg>
+        <h1>Switchyard Boss</h1>
+      </div>
+      <div class="sb-hud">
+        <div class="sb-stat"><span class="sb-label">Level</span><span id="hud-level" class="sb-val">1 / 12</span></div>
+        <div class="sb-stat"><span class="sb-label">Routed</span><span id="hud-routed" class="sb-val">0 / 2</span></div>
+        <div class="sb-stat"><span class="sb-label">Score</span><span id="hud-score" class="sb-val">0</span></div>
+        <div class="sb-stat"><span class="sb-label">Mult</span><span id="hud-mult" class="sb-val">1.0x</span></div>
+      </div>
+      <div class="sb-actions">
+        <button id="btn-prev" class="sb-btn">Prev</button>
+        <button id="btn-next" class="sb-btn">Next</button>
+        <button id="btn-pause" class="sb-btn">Pause</button>
+        <button id="btn-reset" class="sb-btn">Reset</button>
+        <button id="btn-help" class="sb-btn sb-btn-accent">
+          <svg class="sb-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="sb-stage">
+      <canvas id="sb-canvas" width="960" height="540"></canvas>
+      <div id="sb-banner" class="sb-banner hidden"></div>
+    </main>
+
+    <footer class="sb-footer">
+      <span>Click Switches (amber) to divert tracks</span>
+      <span>Click Signals (red/green) to hold/release trains</span>
+      <span>Match train color to platform</span>
+    </footer>
+  </div>
+
+  <div id="sb-modal" class="sb-modal hidden" role="dialog" aria-modal="true">
+    <div class="sb-modal-card">
+      <div class="sb-modal-head">
+        <h2>How to Play — Switchyard Boss</h2>
+        <button id="btn-close-help" class="sb-btn">Close</button>
+      </div>
+      <div class="sb-modal-body">
+        <p>Route incoming multi-car trains into their matching colored platforms without head-on or rear-end collisions.</p>
+        <ul>
+          <li><strong>Track Switches:</strong> Click any amber turnout node (or press <code>1-9</code>) to toggle between main and diverging tracks.</li>
+          <li><strong>Semaphore Signals:</strong> Click any signal circle to toggle Red (STOP) / Green (GO) and hold trains on sidings.</li>
+          <li><strong>Express Priority:</strong> Express trains have a countdown timer — route them before it expires for a higher score multiplier.</li>
+          <li><strong>Block Collisions:</strong> Two trains occupying the same track segment or colliding head-on triggers a derailment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

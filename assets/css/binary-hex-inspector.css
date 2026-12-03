@@ -1,0 +1,192 @@
+/* assets/css/binary-hex-inspector.css
+ * Client-Side Binary Hex-Dump & Endianness Struct Byte-Stream Inspector
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --bhi-bg: #090c10;
+  --bhi-panel: #161b22;
+  --bhi-border: #30363d;
+  --bhi-text: #c9d1d9;
+  --bhi-text-bright: #f0f6fc;
+  --bhi-accent: #58a6ff;
+  --bhi-offset: #8b949e;
+  --bhi-select: #1f6feb;
+  --bhi-hover: #30363d;
+}
+
+.bhi-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bhi-bg);
+  color: var(--bhi-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--bhi-border);
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.bhi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bhi-border);
+  padding-bottom: 1rem;
+}
+
+.bhi-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--bhi-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bhi-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--bhi-panel);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bhi-border);
+  border-radius: 6px;
+}
+
+.bhi-btn {
+  background: #21262d;
+  color: var(--bhi-text-bright);
+  border: 1px solid var(--bhi-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.bhi-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.bhi-btn-primary {
+  background: #238636;
+  border-color: #3fb950;
+}
+
+.bhi-btn-primary:hover {
+  background: #2ea043;
+}
+
+.bhi-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .bhi-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bhi-hex-container {
+  background: #000000;
+  border: 1px solid var(--bhi-border);
+  border-radius: 6px;
+  padding: 1rem;
+  font-family: monospace;
+  font-size: 0.82rem;
+  overflow-x: auto;
+  min-height: 380px;
+  max-height: 520px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.bhi-row {
+  display: flex;
+  white-space: pre;
+}
+
+.bhi-offset {
+  color: var(--bhi-offset);
+  margin-right: 1.2rem;
+  user-select: none;
+}
+
+.bhi-hex-bytes {
+  margin-right: 1.5rem;
+}
+
+.bhi-byte {
+  display: inline-block;
+  padding: 0 0.15rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.bhi-byte:hover {
+  background: var(--bhi-hover);
+}
+
+.bhi-byte.selected {
+  background: var(--bhi-select);
+  color: #ffffff;
+}
+
+.bhi-ascii-col {
+  color: #7ee787;
+  user-select: none;
+}
+
+.bhi-ascii-char {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.bhi-ascii-char.selected {
+  background: var(--bhi-select);
+  color: #ffffff;
+}
+
+.bhi-inspector-card {
+  background: var(--bhi-panel);
+  border: 1px solid var(--bhi-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bhi-card-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--bhi-accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--bhi-border);
+  padding-bottom: 0.4rem;
+}
+
+.bhi-struct-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: monospace;
+  font-size: 0.75rem;
+}
+
+.bhi-struct-table td {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--bhi-border);
+}
+
+.bhi-struct-table td.type-name {
+  color: var(--bhi-accent);
+  font-weight: 600;
+  width: 90px;
+}

@@ -1,0 +1,15 @@
+{
+  "id": "echo-cavern_your-name",
+  "name": "Echo Cavern",
+  "description": "Blind echolocation stealth and acoustic pulse maze navigator.",
+  "category": "stealth",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "WASD / Arrow Keys": "Quiet soft-step movement",
+    "Space": "Emit loud echolocation sonar ping",
+    "Shift": "Dash sprint (loud footstep sound)"
+  },
+  "title": "Echo Cavern",
+  "github": "Babin123456"
+}

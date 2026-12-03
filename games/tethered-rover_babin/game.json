@@ -1,0 +1,9 @@
+{
+  "id": "tethered-rover",
+  "title": "Tethered Rover",
+  "description": "Dual-anchor winch and cliff-face planetary exploration game. Fire piton winches, rappel down jagged crater walls, and collect sample cores.",
+  "category": "Physics",
+  "controls": "Left-Click: Fire Left Winch | Right-Click: Fire Right Winch | W/S: Reel In/Slack | A/D: Swing | R: Reset | H: How to Play",
+  "author": "Babin",
+  "github": "Babin123456"
+}

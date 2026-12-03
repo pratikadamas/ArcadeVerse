@@ -1,0 +1,201 @@
+/* Interactive SVG Bezier Path & Snap-Grid Vector Icon Workbench Stylesheet */
+.svg-workbench-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #0f131a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.workbench-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 1rem;
+}
+
+.workbench-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #38bdf8;
+  letter-spacing: -0.025em;
+}
+
+.workbench-badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  background: #1e293b;
+  color: #94a3b8;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.workbench-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .workbench-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor-viewport {
+  position: relative;
+  background: #080c14;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.editor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.workbench-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #131924;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.preview-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #080c14;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.preview-svg-wrap {
+  width: 48px;
+  height: 48px;
+  border: 1px dashed #334155;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05080e;
+}
+
+.preview-svg {
+  width: 32px;
+  height: 32px;
+}
+
+.preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.preview-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.preview-meta {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.code-output-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.code-output-area label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.code-snippet {
+  background: #080c14;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #38bdf8;
+  max-height: 120px;
+  overflow-y: auto;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.workbench-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.workbench-btn {
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.workbench-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.workbench-btn-primary:hover {
+  background: #0369a1;
+}
+
+.workbench-btn-secondary {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+}
+
+.workbench-btn-secondary:hover {
+  background: #334155;
+}

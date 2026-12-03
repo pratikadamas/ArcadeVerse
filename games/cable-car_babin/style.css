@@ -1,0 +1,28 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #091017; --panel: #111d29; --border: #22384d; --accent: #f43f5e; --text: #f8fafc; --muted: #94a3b8; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+.cc-app { width: 100%; max-width: 960px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.cc-header { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cc-brand { display: flex; align-items: center; gap: 8px; }
+.cc-brand h1 { font-size: 1.05rem; color: var(--accent); }
+.cc-icon { width: 22px; height: 22px; color: var(--accent); }
+.cc-icon-sm { width: 15px; height: 15px; }
+.cc-hud { display: flex; gap: 16px; }
+.cc-stat { display: flex; flex-direction: column; align-items: center; }
+.cc-label { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+.cc-val { font-family: 'Cascadia Code', monospace; font-size: 0.92rem; font-weight: 700; }
+.cc-actions { display: flex; gap: 8px; }
+.cc-btn { background: #192b3d; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.cc-btn:hover { border-color: var(--accent); }
+.cc-btn-accent { background: #e11d48; border-color: #f43f5e; color: #fff; }
+.cc-stage { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #060b10; }
+#cc-canvas { display: block; width: 100%; height: auto; }
+.cc-banner { position: absolute; inset: 0; background: rgba(6, 11, 16, 0.84); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.cc-banner.hidden, .cc-modal.hidden { display: none; }
+.cc-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.cc-modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-width: 500px; width: 92%; padding: 18px 20px; }
+.cc-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cc-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.cc-modal-body p { font-size: 0.88rem; margin-bottom: 10px; }
+.cc-modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
+.cc-modal-body code { background: #060b10; padding: 2px 6px; border-radius: 3px; color: var(--accent); }
