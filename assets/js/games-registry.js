@@ -16,6 +16,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "aqueduct-siphon_babin",
+    "title": "Aqueduct Siphon",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Roman gravity-grade channel and inverted-siphon stone puzzle. Build masonry arches and sealed lead siphons obeying hydrostatic head pressure across 12 valleys.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/aqueduct-siphon_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "asteroid-miner_babin",
     "title": "Asteroid Miner: Deep Space Extraction",
     "category": "Arcade",
@@ -116,6 +132,22 @@ const GAMES_REGISTRY = [
       "trajectory",
       "destruction",
       "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bathyscaphe-dive_babin",
+    "title": "Bathyscaphe Dive",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Abyssal ballast trim and bioluminescent trench explorer. Manage iron-pellet ballast drops, gasoline-tank venting, and floodlight sonar across 10 oceanic trenches.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bathyscaphe-dive_babin/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -241,6 +273,22 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": true,
     "difficulty": "All Skill Levels"
+  },
+  {
+    "id": "cable-car_babin",
+    "title": "Cable Car",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Mountain gorge counterweight winch and crosswind sway operator. Modulate haulage winches and swing-damping brakes to ferry cabins safely across gusty gorges.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cable-car_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "canal-tug_babin",
@@ -1410,6 +1458,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-03"
   },
   {
+    "id": "drawbridge-keeper_babin",
+    "title": "Drawbridge Keeper",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Bascule counterweight gear-lock and river-convoy traffic simulation. Operate dual-leaf bascule bridge elevation and safety gates to pass ships and road trams.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/drawbridge-keeper_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "echo-cavern_your-name",
     "title": "Echo Cavern",
     "category": "Arcade",
@@ -1663,6 +1727,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "heliostat-array_babin",
+    "title": "Heliostat Array",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Solar-tower mirror focusing and cloud-shadow tracking strategy. Steer concentric rings of solar mirrors to keep a molten-salt receiver tower at optimal temperature.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/heliostat-array_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "hex-match_babin",
     "title": "Hex Match: Prismatic Tile Connect",
     "category": "Puzzle",
@@ -1800,6 +1880,22 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Hard"
+  },
+  {
+    "id": "lighthouse-lens_babin",
+    "title": "Lighthouse Fresnel",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Rotating lens beam timing and reef-warning maritime arcade. Regulate a rotating Fresnel lens clockwork to signal ships past reefs without wasting lamp oil.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lighthouse-lens_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "locksmith-gears_babin",
@@ -2928,6 +3024,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "rail-handcar_babin",
+    "title": "Rail Handcar",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Dual-lever pumping momentum and mine-switch stunt racer. Alternate A/D strokes to build flywheel torque and leap across broken mine trestle gaps.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rail-handcar_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "relay-canyon_babin",
     "title": "Relay Canyon",
     "category": "Puzzle",
@@ -3003,6 +3115,38 @@ const GAMES_REGISTRY = [
     "featured": true,
     "difficulty": "All Skill Levels",
     "releaseDate": "2026-11-07"
+  },
+  {
+    "id": "seismo-trace_babin",
+    "title": "Seismo Trace",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tectonic P-wave and S-wave epicenter triangulation rescue. Read 3-station seismograph waveforms, measure S-P arrival lag, and pinpoint faultline epicenters.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/seismo-trace_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "semaphore-post_babin",
+    "title": "Semaphore Post",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Coastal signal-tower flag encoding and fog-relay arcade. Encode maritime semaphore flag angles under time pressure to relay distress messages across beacon towers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/semaphore-post_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "signal-forge_your-name",
@@ -3492,6 +3636,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "weir-gate_babin",
+    "title": "Weir Gate",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Mountain reservoir spillway and hydroelectric flood-control puzzle. Balance snowmelt inflows across stepped spillways, surge basins, and hydro-turbines without overtopping levees.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/weir-gate_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "whack-a-bug_babin",
     "title": "Whack-A-Bug Panic",
     "category": "Arcade",
@@ -3556,22 +3716,25 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 844,
-    "gamesCount": 126,
+    "commits": 855,
+    "gamesCount": 136,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
     "bonusPts": 0,
     "contributions": [
       "Acoustic Echo",
+      "Aqueduct Siphon",
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
+      "Bathyscaphe Dive",
       "Beacon Buoy",
       "Bellows & Anvil",
       "Bio Hazard",
       "Boid Shepherd",
       "Borehole Miner",
+      "Cable Car",
       "Canal Tug",
       "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
@@ -3613,17 +3776,20 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber-Sudoku: Neon Matrix 9x9",
       "Deep Bore",
       "Detective Mystery: Neo-Tokyo Syndicate",
+      "Drawbridge Keeper",
       "Echo Cavern",
       "Echo Chamber",
       "Glassblower Loop",
       "Glyph Weaver",
       "Gravity Well: Singularity Slingshot",
       "Gyro Courier",
+      "Heliostat Array",
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hyper Spin Blaster",
       "Kiln Master",
       "Laser Loom",
+      "Lighthouse Fresnel",
       "Locksmith Gears",
       "Magma Forge",
       "Magnetic Drift",
@@ -3661,9 +3827,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Rail Handcar",
       "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
+      "Seismo Trace",
+      "Semaphore Post",
       "Signal Forge",
       "Signal Relay",
       "Sluice Lock",
@@ -3687,6 +3856,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Vector Interceptor",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
+      "Weir Gate",
       "Whack-A-Bug Panic",
       "Windward Tack"
     ]
@@ -3756,7 +3926,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 172,
+    "commits": 174,
     "gamesCount": 1,
     "mechanicsBonus": 0,
     "platformPRs": 1,
@@ -3902,7 +4072,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "harshvardhanagrawal",
     "avatarInitial": "H",
     "role": "Contributor (NSOC '26)",
-    "commits": 8,
+    "commits": 9,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
