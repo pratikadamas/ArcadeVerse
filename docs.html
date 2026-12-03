@@ -17,8 +17,11 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/theme-studio.css">
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
+  <link rel="stylesheet" href="assets/css/theme-vector-green.css">
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
+  <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/crt-page-transitions.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css">
@@ -168,6 +171,7 @@
               <li><a href="#a11y-audio-beacon" class="docs-nav-link"><i data-lucide="radio"></i> Spatial Audio Beacon</a></li>
               <li><a href="#trophy-engine" class="docs-nav-link"><i data-lucide="award"></i> Trophy Certificate Canvas</a></li>
               <li><a href="#shortcuts-engine" class="docs-nav-link"><i data-lucide="keyboard"></i> Keyboard Shortcuts</a></li>
+              <li><a href="#hardware-bridge" class="docs-nav-link"><i data-lucide="cpu"></i> DIY Hardware Bridge (Serial/BLE)</a></li>
               <li><a href="#recently-played" class="docs-nav-link"><i data-lucide="clock"></i> Quick Resume Engine</a></li>
               <li><a href="#daily-quest" class="docs-nav-link"><i data-lucide="flame"></i> Daily Quest Engine</a></li>
               <li><a href="#scoring-engine" class="docs-nav-link"><i data-lucide="cpu"></i> Scoring & Leaderboard</a></li>
@@ -1118,6 +1122,21 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           </ul>
         </section>
 
+        <!-- DIY Hardware Controller Bridge -->
+        <section class="docs-section" id="hardware-bridge">
+          <span class="docs-section-tag">04 / Platform Subsystems</span>
+          <h2 class="docs-section-title">Web Serial &amp; Web Bluetooth DIY Hardware Bridge</h2>
+          <p class="docs-paragraph">
+            Implemented in <code>assets/js/hardware-arcade-bridge.js</code>, this gateway lets hardware builders connect custom Arduino, ESP32, and Raspberry Pi Pico arcade controllers directly to ArcadeVerse in Chrome/Edge without OS-level drivers:
+          </p>
+          <ul>
+            <li><strong>Web Serial &amp; Web Bluetooth:</strong> Supports USB/UART serial streams (<code>9600</code> to <code>921600</code> baud, default <code>115200</code>) via <code>navigator.serial.requestPort()</code> and wireless BLE GATT notifications via <code>navigator.bluetooth.requestDevice()</code>.</li>
+            <li><strong>Dual Line Protocols:</strong> Parses newline-delimited JSON packets (e.g. <code>{"btnA":1,"joyX":-128}</code>) and single-byte binary bitmasks (<code>0x00..0xFF</code>).</li>
+            <li><strong>Zero-Latency Input Routing:</strong> Emits synthetic <code>KeyboardEvent</code>s directly into <code>#game-iframe</code> and maintains a W3C-compatible virtual Gamepad state snapshot.</li>
+            <li><strong>Graceful Browser Fallback:</strong> Detects unsupported browsers (Safari, Firefox) and displays a clear compatibility notice alongside a built-in Packet Simulator.</li>
+          </ul>
+        </section>
+
         <!-- 13. Recently Played -->
         <section class="docs-section" id="recently-played">
           <span class="docs-section-tag">04 / Platform Subsystems</span>
@@ -1247,7 +1266,23 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           </ul>
         </section>
 
-        <!-- 15c-4. Cyberpunk Neon Sunset Synthwave Outrun Theme Studio (#1365) -->
+        <!-- 15c-4. Authentic 1982 Vector Graphics Monochromatic Green Wireframe Theme (#1362) -->
+        <section class="docs-section" id="vector-green-theme">
+          <span class="docs-section-tag">04 / Platform Subsystems</span>
+          <h2 class="docs-section-title">Authentic 1982 Vector Graphics Monochromatic Green Wireframe Theme & Glow Matrix</h2>
+          <p class="docs-paragraph">
+            Implemented in <code>assets/css/theme-vector-green.css</code> and integrated via <code>assets/js/theme-customizer.js</code> and <code>assets/js/theme-studio.js</code>, this theme accurately reproduces the golden age of arcade vector beam monitors (Battlezone, Asteroids, Tempest, Star Wars).
+          </p>
+          <ul>
+            <li><strong>Dedicated Vector Palette:</strong> Phosphor Green <code>#00ff66</code>, High-Beam Line <code>#55ff99</code>, and Deep Electron Black <code>#020d05</code>.</li>
+            <li><strong>Crisp 1px Neon Wireframe Rendering:</strong> Replaces solid cards, navigation bars, and modals with high-contrast 1px neon wireframe borders and translucent interior alpha fills (<code>rgba(0, 255, 102, 0.03)</code>).</li>
+            <li><strong>Phosphor Persistence Beam Glow:</strong> Multi-layered CSS text and box glows (<code>drop-shadow(0 0 6px #00ff66)</code>) simulating vector beam bloom and slow phosphor cathode decay.</li>
+            <li><strong>WCAG AA/AAA Contrast Compliance:</strong> High-Beam Line on Deep Electron Black achieves a contrast ratio of > 15:1, easily exceeding WCAG Level AA and AAA standards.</li>
+            <li><strong>Zero Layout Shifts:</strong> Instant theme activation with zero performance degradation or geometric shift.</li>
+          </ul>
+        </section>
+
+        <!-- 15c-5. Cyberpunk Neon Sunset Synthwave Outrun Theme Studio (#1365) -->
         <section class="docs-section" id="synthwave-outrun-theme">
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Cyberpunk Neon Sunset Synthwave Outrun Theme Studio</h2>
@@ -1260,6 +1295,8 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
             <li><strong>Retro Duotone Card Glows:</strong> Community game cards feature dynamic cyan-to-magenta duotone border glows and retro angled italic typography accents.</li>
             <li><strong>Instant Switching & Persistence:</strong> Seamlessly integrated into <code>ThemeCustomizer</code> and <code>ThemeStudio</code> with instant switching and localStorage persistence.</li>
             <li><strong>WCAG 2.1 AA/AAA Compliance:</strong> High contrast text rendering (&gt;14:1 contrast ratio) ensuring full accessibility across all buttons, badges, tables, and dialogs.</li>
+          </ul>
+        </section>
           </ul>
         </section>
 
@@ -1284,6 +1321,9 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           </p>
           <p class="docs-paragraph">
             Playlists are serializable into compact Base64/UTF-8 URL strings that can be shared with friends or imported across browsers with 1-click clipboard integration.
+          </p>
+          <p class="docs-paragraph">
+            Additionally, <code>assets/js/playlist-share-engine.js</code> provides URL hash serialization (<code>#playlist=...</code>), boot-time <code>GAMES_REGISTRY</code> validation with an interactive Importer prompt, and a zero-dependency Vanilla JS QR Code matrix generator for crisp SVG previews and downloadable PNG QR cards.
           </p>
         </section>
 
@@ -1682,10 +1722,12 @@ const joints = chain.getPoints(); // independent snapshot for your renderer</cod
 
   <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/crt-page-transitions.js"></script>
   <script src="assets/js/games-registry.js"></script>
   <script src="assets/js/arcade-wallpaper-generator.js"></script>
   <script src="assets/js/a11y-audio-beacon.js"></script>
   <script src="assets/js/a11y-engine.js"></script>
+  <script src="assets/js/cursor-trails.js"></script>
   <script src="assets/js/sound-engine.js"></script>
   <script src="assets/js/keyboard-shortcuts.js"></script>
   <script src="assets/js/network-detector.js"></script>

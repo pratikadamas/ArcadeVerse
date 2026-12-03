@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sluice Lock - Canal Engineering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">CANAL PUZZLE</span>
+        <span id="level-val" class="hud-val">1 / 10</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">WATER USED</span>
+        <span id="water-val" class="hud-val">0 gal</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PAR WATER</span>
+        <span id="par-val" class="hud-val">120 gal</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BARGE HULL</span>
+        <span id="hull-val" class="hud-val">100%</span>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-undo" class="hud-btn small">UNDO</button>
+        <button id="btn-reset" class="hud-btn small">RESET (R)</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">SLUICE LOCK</h1>
+        <p id="overlay-msg">Open sluice valves to equalize water levels across canal chambers. Advance barges safely through matched lock gates.</p>
+        <button id="start-btn" class="hud-btn primary">COMMENCE CANAL OPERATION</button>
+      </div>
+    </div>
+
+    <footer class="canal-legend">
+      <div class="legend-item"><span class="legend-color high"></span>HIGH TIDE FEED</div>
+      <div class="legend-item"><span class="legend-color chamber"></span>CANAL BASIN</div>
+      <div class="legend-item"><span class="legend-color drain"></span>DRAIN SPILLWAY</div>
+      <div class="legend-item"><span class="legend-color barge"></span>CARGO BARGE</div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

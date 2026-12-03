@@ -1,0 +1,15 @@
+{
+  "id": "mycelium-web_your-name",
+  "name": "Mycelium Web",
+  "description": "Nutrient-network bio-expansion and fungal territory colonization strategy.",
+  "category": "strategy",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "Click on Node": "Grow hypha branch to adjacent moisture node",
+    "Right-Click": "Prune or reinforce fungal filament",
+    "Space": "Spore dispersal surge"
+  },
+  "title": "Mycelium Web",
+  "github": "Babin123456"
+}

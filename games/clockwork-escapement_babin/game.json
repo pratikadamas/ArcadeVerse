@@ -1,0 +1,15 @@
+{
+  "id": "clockwork-escapement_your-name",
+  "name": "Clockwork Escapement",
+  "description": "Gear ratio, mechanical train and mainspring pendulum timing puzzle.",
+  "category": "puzzle",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "Click & Drag Gear": "Place gear on horology mounting peg",
+    "Space": "Release escapement mainspring",
+    "R": "Reset gear train"
+  },
+  "title": "Clockwork Escapement",
+  "github": "Babin123456"
+}

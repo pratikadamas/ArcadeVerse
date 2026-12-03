@@ -1449,6 +1449,43 @@ document.addEventListener("DOMContentLoaded", () => {
   // Virtualized Game Card Grid Instance (#1366)
   let catalogVirtualGrid = null;
 
+  // --- play counts: start ---
+  const PLAY_COUNTS_KEY = "arcadeverse_play_counts";
+
+  function getPlayCounts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PLAY_COUNTS_KEY));
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+      return Object.fromEntries(Object.entries(saved).filter(([, n]) => Number.isInteger(n) && n > 0));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function playsBadgeMarkup(count) {
+    if (!count) return "";
+    const label = count === 1 ? "Played 1 time" : `Played ${count} times`;
+    return `<span class="game-plays-badge" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>${count}</span>`;
+  }
+
+  function recordPlayCount(gameId) {
+    const counts = getPlayCounts();
+    counts[gameId] = (counts[gameId] || 0) + 1;
+    try {
+      localStorage.setItem(PLAY_COUNTS_KEY, JSON.stringify(counts));
+    } catch (_) {
+      return;
+    }
+    document.querySelectorAll(".game-card[data-game-id]").forEach((card) => {
+      if (card.getAttribute("data-game-id") !== String(gameId)) return;
+      const preview = card.querySelector(".game-card-preview");
+      if (!preview) return;
+      preview.querySelector(".game-plays-badge")?.remove();
+      preview.insertAdjacentHTML("beforeend", playsBadgeMarkup(counts[gameId]));
+    });
+  }
+  // --- play counts: end ---
+
   /**
    * Factory to build a single interactive game card DOM element
    * Used by both standard rendering and Windowed Grid Virtualization
@@ -1470,6 +1507,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const safeAuthorAttr = escapeAttr(game.author || game.github || "Contributor");
     const iconHtml = renderSafeIcon(game.lucideIcon || "gamepad-2");
     const favorited = favs.has(game.id);
+    const playsBadgeHtml = playsBadgeMarkup(getPlayCounts()[game.id]);
     const actionText = `Play Now ${renderSafeIcon("play", "btn-play-icon")}`;
 
     const userRating = (window.GameRatings && window.GameRatings.ratings[game.id]) || null;
@@ -1631,68 +1669,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Interactive Micro-Preview Particle Animation on Hover (#588)
-    const previewCanvas = card.querySelector(".card-micro-preview-canvas");
-    let microAnimId = null;
-    let microParticles = [];
-
-    card.addEventListener("pointerenter", () => {
-      if (!previewCanvas) return;
-      const pctx = previewCanvas.getContext("2d");
-      if (!pctx) return;
-      previewCanvas.style.opacity = "1";
-
-      microParticles = [];
-      const color = (game.category || "").toLowerCase().includes("action") ? "#ef4444" :
-                    (game.category || "").toLowerCase().includes("puzzle") ? "#a855f7" :
-                    (game.category || "").toLowerCase().includes("strategy") ? "#10b981" : "#38bdf8";
-
-      for (let i = 0; i < 22; i++) {
-        microParticles.push({
-          x: Math.random() * previewCanvas.width,
-          y: Math.random() * previewCanvas.height,
-          vx: (Math.random() - 0.5) * 1.8,
-          vy: (Math.random() - 0.5) * 1.8,
-          size: Math.random() * 3 + 1,
-          color: color
-        });
-      }
-
-      const startTime = Date.now();
-      function loopPreview() {
-        if (Date.now() - startTime > 3000) {
-          cancelAnimationFrame(microAnimId);
-          return;
-        }
-        pctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-        pctx.fillStyle = color;
-        for (const pt of microParticles) {
-          pt.x += pt.vx;
-          pt.y += pt.vy;
-          if (pt.x < 0) pt.x = previewCanvas.width;
-          if (pt.x > previewCanvas.width) pt.x = 0;
-          if (pt.y < 0) pt.y = previewCanvas.height;
-          if (pt.y > previewCanvas.height) pt.y = 0;
-
-          pctx.beginPath();
-          pctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-          pctx.fill();
-        }
-        microAnimId = requestAnimationFrame(loopPreview);
-      }
-      loopPreview();
-    });
-
-    card.addEventListener("pointerleave", () => {
-      if (microAnimId) {
-        cancelAnimationFrame(microAnimId);
-        microAnimId = null;
-      }
-      if (previewCanvas) {
-        const pctx = previewCanvas.getContext("2d");
-        if (pctx) pctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-        previewCanvas.style.opacity = "0";
-      }
-    });
+    // Handled by assets/js/card-quickpeek.js (ArcadeCardQuickPeek module)
 
     return card;
   }
@@ -1764,7 +1741,9 @@ document.addEventListener("DOMContentLoaded", () => {
         matchesCuratedMix = currentMixFilter.includes(item.id);
       }
 
-      return matchesCategory && matchesTag && matchesDuration && matchesControls && matchesLetter && matchesCuratedMix;
+      const matchesMultiTag = !window.ArcadeMultiTagFilter || window.ArcadeMultiTagFilter.matchesGame(item);
+
+      return matchesCategory && matchesTag && matchesDuration && matchesControls && matchesLetter && matchesCuratedMix && matchesMultiTag;
     });
 
     const cleanSearch = searchQuery.replace(/^by\s+@?/, "").replace(/^@/, "").trim();
@@ -1815,6 +1794,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Apply Sorting
+    const playCounts = currentSort === "popularity" ? getPlayCounts() : {};
     filtered.sort((a, b) => {
       if (currentSort === "az") {
         return a.title.localeCompare(b.title);
@@ -1841,6 +1821,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (diffB !== diffA) return diffB - diffA;
         return a.title.localeCompare(b.title);
       } else {
+        // "popularity": most played first, ties keep the featured order
+        const plays = (playCounts[b.id] || 0) - (playCounts[a.id] || 0);
+        if (plays !== 0) return plays;
         // "featured": featured items first, then by rating / title
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
@@ -2301,6 +2284,132 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // =========================================================================
+  // Universal Game Iframe Crash Boundary & Graceful Recovery (#705)
+  // =========================================================================
+  const MAX_CRASH_HISTORY = 25;
+  const crashHistory = [];
+  const crashCountByGame = new Map();
+
+  function formatCrashTimestamp(ts) {
+    try {
+      return new Date(ts).toISOString();
+    } catch (_) {
+      return String(ts);
+    }
+  }
+
+  function normalizeCrashError(rawError) {
+    if (!rawError) {
+      return {
+        name: "RuntimeError",
+        message: "Runtime execution halted unexpectedly.",
+        stack: "No diagnostic stack trace available.",
+        source: "unknown",
+        lineno: 0,
+        colno: 0
+      };
+    }
+    if (typeof rawError === "string") {
+      return {
+        name: "RuntimeError",
+        message: rawError,
+        stack: "No diagnostic stack trace available.",
+        source: "unknown",
+        lineno: 0,
+        colno: 0
+      };
+    }
+    return {
+      name: rawError.name || "RuntimeError",
+      message: rawError.message || "Runtime execution halted unexpectedly.",
+      stack: rawError.stack || "No diagnostic stack trace available.",
+      source: rawError.source || rawError.filename || "unknown",
+      lineno: Number.isFinite(rawError.lineno) ? rawError.lineno : 0,
+      colno: Number.isFinite(rawError.colno) ? rawError.colno : 0
+    };
+  }
+
+  function recordCrashEvent(gameObj, normalizedErr) {
+    const gameId = (gameObj && (gameObj.id || gameObj.slug || gameObj.title)) || "unknown-game";
+    const count = (crashCountByGame.get(gameId) || 0) + 1;
+    crashCountByGame.set(gameId, count);
+
+    const entry = {
+      id: `crash-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      timestamp: Date.now(),
+      gameId,
+      gameTitle: (gameObj && gameObj.title) || "Unknown Game",
+      attemptCount: count,
+      error: normalizedErr
+    };
+
+    crashHistory.unshift(entry);
+    if (crashHistory.length > MAX_CRASH_HISTORY) {
+      crashHistory.length = MAX_CRASH_HISTORY;
+    }
+    return entry;
+  }
+
+  function formatCrashDiagnosticReport(entry) {
+    const lines = [
+      "=== ArcadeVerse Crash Diagnostic Report ===",
+      `Game:      ${entry.gameTitle} (${entry.gameId})`,
+      `Timestamp: ${formatCrashTimestamp(entry.timestamp)}`,
+      `Attempt:   #${entry.attemptCount}`,
+      `Error:     ${entry.error.name}: ${entry.error.message}`,
+      `Location:  ${entry.error.source}:${entry.error.lineno}:${entry.error.colno}`,
+      `UserAgent: ${typeof navigator !== "undefined" ? navigator.userAgent : "N/A"}`,
+      "",
+      "Stack Trace:",
+      entry.error.stack
+    ];
+    return lines.join("\n");
+  }
+
+  function attachIframeCrashInterceptors(iframeEl, gameObj) {
+    if (!iframeEl) return;
+    try {
+      const win = iframeEl.contentWindow;
+      if (!win || win.__arcadeverseCrashHooked) return;
+      win.__arcadeverseCrashHooked = true;
+
+      win.addEventListener("error", (ev) => {
+        const errObj = ev.error || {};
+        triggerGameCrashBoundary(gameObj || activeGame, {
+          name: errObj.name || "UncaughtError",
+          message: ev.message || errObj.message || "Uncaught runtime exception",
+          stack: errObj.stack || `${ev.filename || "iframe"}:${ev.lineno || 0}:${ev.colno || 0}`,
+          source: ev.filename || "iframe",
+          lineno: ev.lineno || 0,
+          colno: ev.colno || 0
+        });
+      });
+
+      win.addEventListener("unhandledrejection", (ev) => {
+        const reason = ev.reason;
+        const msg = (reason && reason.message) ? reason.message : String(reason || "Unhandled Promise Rejection");
+        const stack = (reason && reason.stack) ? reason.stack : "No stack trace for promise rejection.";
+        triggerGameCrashBoundary(gameObj || activeGame, {
+          name: (reason && reason.name) || "UnhandledRejection",
+          message: msg,
+          stack,
+          source: "promise",
+          lineno: 0,
+          colno: 0
+        });
+      });
+    } catch (_) {
+      // Cross-origin iframe: rely on ARCADEVERSE_GAME_CRASH postMessage channel
+    }
+  }
+
+  if (gameIframe) {
+    gameIframe.addEventListener("load", () => {
+      attachIframeCrashInterceptors(gameIframe, activeGame);
+    });
+  }
+
   function triggerGameCrashBoundary(gameObj, errorDetails) {
     if (gameIframe) gameIframe.style.display = "none";
     let errorBoundary = document.getElementById("modal-error-boundary");
@@ -2312,29 +2421,51 @@ document.addEventListener("DOMContentLoaded", () => {
       if (frameWrap) frameWrap.appendChild(errorBoundary);
     }
 
-    const errMessage = (errorDetails && errorDetails.message) || "Runtime execution halted.";
-    const errStack = (errorDetails && errorDetails.stack) || "No diagnostic stack trace available.";
+    const normalized = normalizeCrashError(errorDetails);
+    const entry = recordCrashEvent(gameObj, normalized);
+    const diagnosticReport = formatCrashDiagnosticReport(entry);
+
+    if (typeof console !== "undefined" && typeof console.error === "function") {
+      console.error("[ArcadeVerse Crash Boundary]", diagnosticReport);
+    }
+
+    const repeatNotice = entry.attemptCount > 1
+      ? `<p class="boundary-retry-notice">Crash occurred ${entry.attemptCount} times in this session. Returning to the catalog is recommended if this persists.</p>`
+      : "";
 
     errorBoundary.innerHTML = `
-      <div class="boundary-content">
+      <div class="boundary-content" role="alert" aria-live="assertive">
+        <div class="boundary-header-bar">
+          <span class="boundary-badge">CRASH RECOVERY</span>
+          <span class="boundary-timestamp">${escapeHTML(formatCrashTimestamp(entry.timestamp))}</span>
+        </div>
         <div class="boundary-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ff0055" stroke-width="2">
-            <polygon points="12 2 2 22 22 22"></polygon>
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ff0055" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
             <line x1="12" y1="9" x2="12" y2="13"></line>
-            <circle cx="12" cy="17" r="1" fill="#ff0055"></circle>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
           </svg>
         </div>
         <h3 class="boundary-title">Game Runtime Crash Detected</h3>
         <p class="boundary-desc">
-          An unhandled error occurred in <strong>${(gameObj && gameObj.title) || 'the game'}</strong>: <code>${escapeHTML(errMessage)}</code>
+          An unhandled <strong>${escapeHTML(normalized.name)}</strong> occurred in <strong>${escapeHTML(entry.gameTitle)}</strong>:
+          <code>${escapeHTML(normalized.message)}</code>
         </p>
+        ${repeatNotice}
+        <div class="boundary-meta-grid">
+          <div class="boundary-meta-item"><span class="meta-k">Source</span><span class="meta-v">${escapeHTML(normalized.source)}:${normalized.lineno}:${normalized.colno}</span></div>
+          <div class="boundary-meta-item"><span class="meta-k">Session Crashes</span><span class="meta-v">#${entry.attemptCount}</span></div>
+        </div>
         <details class="boundary-diagnostic-details">
-          <summary>Diagnostic Error Dump</summary>
-          <pre class="boundary-stack-pre"><code>${escapeHTML(errStack)}</code></pre>
+          <summary>Diagnostic Error Dump (Contributor Stack Trace)</summary>
+          <pre class="boundary-stack-pre"><code>${escapeHTML(diagnosticReport)}</code></pre>
         </details>
         <div class="boundary-actions">
           <button class="btn btn-primary btn-sm" id="boundary-restart-btn">
             <span>Restart Game</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="boundary-copy-btn">
+            <span>Copy Diagnostic</span>
           </button>
           <button class="btn btn-secondary btn-sm" id="boundary-catalog-btn">
             <span>Return to Catalog</span>
@@ -2351,6 +2482,24 @@ document.addEventListener("DOMContentLoaded", () => {
         if (gameIframe && gameObj) {
           gameIframe.src = buildIsolatedGameUrl(gameObj);
           startIframeTimeout(gameObj);
+        }
+      });
+    }
+
+    const copyBtn = errorBoundary.querySelector("#boundary-copy-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(diagnosticReport);
+            copyBtn.querySelector("span").textContent = "Copied!";
+            setTimeout(() => {
+              const sp = copyBtn.querySelector("span");
+              if (sp) sp.textContent = "Copy Diagnostic";
+            }, 1800);
+          }
+        } catch (_) {
+          copyBtn.querySelector("span").textContent = "Copy Failed";
         }
       });
     }
@@ -2527,6 +2676,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (frame !== gameIframe || !frame.src || frame.src.includes("about:blank")) return;
 
       iframeLoadSucceeded = true;
+      isGameActive = true;
       resetIframeBoundary();
       frame.classList.add("loaded");
       guardIframeTouchInteractions();
@@ -2643,13 +2793,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // TOP-LEVEL NAVIGATION GUARD & ROGUE SCRIPT PROTECTION (#492)
   // =========================================================================
   let isGameSessionActive = false;
+  // True from the moment a game frame loads until the game reports GAME_IDLE or is closed,
+  // i.e. while leaving would throw away unsaved play.
+  let isGameActive = false;
+  let pendingLeaveAction = null;
 
   /**
    * Browser navigation guard while a game modal session is active
    * Prevents rogue iframe scripts or accidental redirects from abandoning gameplay
    */
   function handleGameBeforeUnload(e) {
-    if (!isGameSessionActive) return;
+    if (!isGameSessionActive || !isGameActive) return;
     const confirmationMessage = "An arcade game is currently running in ArcadeVerse. Are you sure you want to leave?";
     e.preventDefault();
     e.returnValue = confirmationMessage;
@@ -2768,6 +2922,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function openGameModal(game, triggerElement = null, isDirectDeepLink = false) {
     if (!game) return;
 
+    // Switching games would unload the running one, so ask first
+    if (isGameActive && activeGame && activeGame.id !== game.id &&
+        gameModal && gameModal.classList.contains("active")) {
+      showQuitConfirmationModal(() => {
+        isGameActive = false;
+        openGameModal(game, triggerElement, isDirectDeepLink);
+      });
+      return;
+    }
+
     // Guard against rapid duplicate clicks (400ms debounce guard)
     if (isOpeningModal) {
       console.warn(`[ArcadeVerse:Modal] Blocked duplicate rapid launch for: ${game.id}`);
@@ -2789,7 +2953,9 @@ document.addEventListener("DOMContentLoaded", () => {
     flushScratchpadSave();
     activeGame = game;
     loadScratchpadGame(game);
+    recordPlayCount(game.id);
     isGameSessionActive = true;
+    isGameActive = false;
     gameSessionStartTime = Date.now();
     isConfirmingQuit = false;
 
@@ -2823,6 +2989,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Storage Isolation Bridge: Pass gameId via URL parameter so SDK attaches namespaced proxy (#493, #824)
     const iframeUrl = buildIsolatedGameUrl(game);
+    // Name the frame after the running game so screen readers can announce it (WCAG 4.1.2)
+    const frameLabel = `${game.title} — ArcadeVerse Game`;
+    gameIframe.title = frameLabel;
+    gameIframe.setAttribute("aria-label", frameLabel);
     gameIframe.src = iframeUrl;
     if (newTabBtn) {
       newTabBtn.href = iframeUrl;
@@ -2936,16 +3106,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /**
    * Request modal dismissal with score protection check (#503)
-   * If game session > 15s, prompt confirmation before discarding session
+   * While a game is in progress, prompt confirmation before discarding the session
    * @param {boolean} isFromPopState
    * @param {boolean} bypassConfirmation
    */
   function requestModalClose(isFromPopState = false, bypassConfirmation = false) {
     if (!gameModal || (!gameModal.classList.contains("active") && !activeGame)) return;
 
-    const sessionDurationSec = gameSessionStartTime ? (Date.now() - gameSessionStartTime) / 1000 : 0;
-    if (!bypassConfirmation && sessionDurationSec >= 15 && !isConfirmingQuit) {
-      showQuitConfirmationModal(isFromPopState);
+    if (!bypassConfirmation && isGameActive && !isConfirmingQuit) {
+      showQuitConfirmationModal(() => closeGameModal(isFromPopState));
       return;
     }
 
@@ -2954,8 +3123,10 @@ document.addEventListener("DOMContentLoaded", () => {
     closeGameModal(isFromPopState);
   }
 
-  function showQuitConfirmationModal(isFromPopState = false) {
+  function showQuitConfirmationModal(onLeave) {
     isConfirmingQuit = true;
+    // The dialog node is reused, so the action it confirms is stored per opening
+    pendingLeaveAction = onLeave;
     let quitDialog = document.getElementById("game-quit-confirmation-dialog");
     if (!quitDialog) {
       quitDialog = document.createElement("div");
@@ -2992,8 +3163,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       quitDialog.querySelector("#btn-quit-confirm-exit").addEventListener("click", () => {
+        const leave = pendingLeaveAction;
         hideQuitConfirmationModal();
-        closeGameModal(isFromPopState);
+        if (leave) leave();
       });
     }
 
@@ -3106,6 +3278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     activeGame = null;
     isGameSessionActive = false;
+    isGameActive = false;
     // Stop the 15s load timer so a game closed mid load does not raise the error screen later
     resetIframeBoundary();
     gameModal.classList.remove("active");
@@ -3224,7 +3397,9 @@ document.addEventListener("DOMContentLoaded", () => {
           const newIframe = document.createElement("iframe");
           newIframe.id = currentFrame.id;
           newIframe.className = currentFrame.className;
-          newIframe.setAttribute("title", currentFrame.getAttribute("title") || "Arcade Game Screen");
+          // The old game is gone, so the idle frame goes back to a generic name
+          newIframe.setAttribute("title", "ArcadeVerse Game");
+          newIframe.setAttribute("aria-label", "ArcadeVerse Game");
           newIframe.setAttribute("loading", "lazy");
           newIframe.setAttribute("allow", "gamepad; autoplay; fullscreen");
           if (currentFrame.hasAttribute("sandbox")) newIframe.setAttribute("sandbox", currentFrame.getAttribute("sandbox"));
@@ -3737,10 +3912,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Filter non-ArcadeVerse messages quickly
     const type = e.data.type || "";
-    if (!type.startsWith("ARCADEVERSE_") && !type.startsWith("AV_")) return;
+    if (type !== "GAME_IDLE" && !type.startsWith("ARCADEVERSE_") && !type.startsWith("AV_")) return;
 
     // Security origin & source validation
     if (!isValidGameMessage(e)) {
+      return;
+    }
+
+    // The game has nothing left to lose (round over, back at its menu)
+    if (type === "GAME_IDLE") {
+      isGameActive = false;
       return;
     }
 
@@ -4759,6 +4940,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  window.addEventListener("arcadeverse:multi-tag-changed", () => {
+    renderGames();
+  });
+
   const btnResetFacets = document.getElementById("btn-reset-facets");
   if (btnResetFacets) {
     btnResetFacets.addEventListener("click", () => {
@@ -5390,6 +5575,14 @@ document.addEventListener("DOMContentLoaded", () => {
       // 1. Handle Game Modal back/forward
       if (!gameParam) {
         if (gameModal && gameModal.classList.contains("active")) {
+          if (isGameActive && activeGame) {
+            // Put the game's history entry back and let the player decide
+            url.searchParams.set("game", activeGame.id);
+            window.history.pushState({ game: activeGame.id }, "", url.toString());
+            modalPushedHistory = true;
+            showQuitConfirmationModal(() => closeGameModal(false));
+            return;
+          }
           closeGameModal(true);
         }
       } else {

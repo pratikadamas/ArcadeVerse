@@ -1,0 +1,17 @@
+{
+  "id": "circuit-hashi",
+  "title": "Circuit Hashi",
+  "description": "Procedural planar island-bridge graph deduction puzzle inspired by Hashiwokakero with circuit board aesthetics.",
+  "category": "puzzle",
+  "tags": [
+    "puzzle",
+    "graph-theory",
+    "hashi",
+    "logic",
+    "procedural",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
+}

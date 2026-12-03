@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volt Vector - Dual-Polarity Magnetic Speedrunner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud-container">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <h1>VOLT VECTOR</h1>
+        <span class="hud-subtitle">Dual-Polarity Magnetic Rail Speedrunner</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">POLARITY</span>
+          <span class="value north" id="hud-polarity">NORTH</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">VELOCITY</span>
+          <span class="value" id="hud-mach">Mach 1.0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">COMBO</span>
+          <span class="value" id="hud-combo">x1</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">DISTANCE</span>
+          <span class="value" id="hud-dist">0m</span>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-restart" class="tactical-btn">Restart Run</button>
+      </div>
+    </div>
+
+    <div class="canvas-viewport">
+      <canvas id="game-canvas" width="860" height="460"></canvas>
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="modal-title">RUN TERMINATED</h2>
+          <p id="modal-desc">Rail misalignment or barrier impact detected.</p>
+          <div class="score-summary">
+            <div>Distance Reached: <span id="modal-dist" class="bold">0m</span></div>
+            <div>Top Mach: <span id="modal-mach" class="bold">Mach 1.0</span></div>
+            <div>Record Best: <span id="modal-best" class="bold">0m</span></div>
+          </div>
+          <button id="btn-retry" class="tactical-btn primary">Relaunch Vector</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <span>[Space / Left Click / Tap] Invert Polarity (NORTH Cyan <-> SOUTH Magenta)</span> |
+      <span>Match polarity to phase through energy gates; invert to snap or repel from rails!</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

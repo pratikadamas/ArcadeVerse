@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo Chamber - Sonar Pulse Maze Navigator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud-container">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <h1>ECHO CHAMBER</h1>
+        <span class="hud-subtitle">Acoustic Sonar Stealth Infiltration</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">FLOOR</span>
+          <span class="value" id="hud-floor">1</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">SONAR CD</span>
+          <span class="value" id="hud-cooldown">READY</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">KEYS</span>
+          <span class="value" id="hud-keys">0/3</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">NOISE ALERT</span>
+          <span class="value" id="hud-noise">QUIET</span>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-pulse" class="tactical-btn primary">Emit Sonar (Space)</button>
+        <button id="btn-restart" class="tactical-btn">Restart Floor</button>
+      </div>
+    </div>
+
+    <div class="canvas-viewport">
+      <canvas id="game-canvas" width="800" height="560"></canvas>
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="modal-title">FLOOR ESCAPED</h2>
+          <p id="modal-desc">All keys retrieved and exit breach accessed safely.</p>
+          <button id="btn-modal-next" class="tactical-btn primary">Descend to Next Floor</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <span>[WASD / Arrow Keys] Sneak Movement</span> |
+      <span>[Space / Left Click / Button] Emit Acoustic Sonar Pulse</span> |
+      <span>Sound echoes reveal geometry, but loud pulses lure nearby Stalkers!</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

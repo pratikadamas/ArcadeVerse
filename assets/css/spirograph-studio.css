@@ -1,0 +1,227 @@
+/* Spirograph Epitrochoid & Hypotrochoid Gear Geometry Studio Stylesheet */
+.spirograph-studio-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #0f131a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.spirograph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 1rem;
+}
+
+.spirograph-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #38bdf8;
+  letter-spacing: -0.025em;
+}
+
+.spirograph-badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  background: #1e293b;
+  color: #94a3b8;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.spirograph-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 840px) {
+  .spirograph-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spirograph-canvas-wrapper {
+  position: relative;
+  background: #05070a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spirograph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.spirograph-status-bar {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: rgba(15, 19, 26, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+.spirograph-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: #131922;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.spirograph-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.spirograph-control-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+}
+
+.spirograph-control-group label span.val {
+  color: #38bdf8;
+  font-family: monospace;
+}
+
+.spirograph-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.spirograph-mode-btn {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.spirograph-mode-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.spirograph-range {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.spirograph-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.spirograph-checkbox-label input {
+  accent-color: #38bdf8;
+}
+
+.spirograph-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.spirograph-btn {
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border: none;
+  text-align: center;
+}
+
+.spirograph-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.spirograph-btn-primary:hover {
+  background: #0369a1;
+}
+
+.spirograph-btn-secondary {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.spirograph-btn-secondary:hover {
+  background: #475569;
+}
+
+.spirograph-btn-download {
+  grid-column: 1 / -1;
+  background: #059669;
+  color: #ffffff;
+}
+
+.spirograph-btn-download:hover {
+  background: #047857;
+}
+
+.spirograph-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.spirograph-preset-btn {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.spirograph-preset-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}

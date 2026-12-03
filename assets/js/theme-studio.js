@@ -49,6 +49,14 @@
       textPrimary: '#f8fafc'
     },
     {
+      id: 'vector_green',
+      name: '1982 Vector Green',
+      bgMain: '#020d05',
+      bgCard: '#021408',
+      accentPrimary: '#00ff66',
+      textPrimary: '#55ff99'
+    },
+    {
       id: 'synthwave_outrun',
       name: 'Synthwave Outrun',
       bgMain: '#0d001a',
@@ -107,12 +115,29 @@
       textPrimary: '#faf5ff'
     },
     {
+      id: 'amber_terminal',
+      name: 'Amber Phosphor Terminal',
+      bgMain: '#120a00',
+      bgCard: '#1a1100',
+      accentPrimary: '#ffb000',
+      textPrimary: '#ffd266'
+    },
+    {
       id: 'daylight_accessible',
       name: 'Daylight High Contrast',
       bgMain: '#f8fafc',
       bgCard: '#ffffff',
       accentPrimary: '#0284c7',
       textPrimary: '#0f172a'
+    },
+    {
+      id: 'gameboy_dmg',
+      name: 'Game Boy DMG-01 Olive LCD',
+      bgMain: '#9bbc0f',
+      bgCard: '#9bbc0f',
+      accentPrimary: '#0f380f',
+      accentSecondary: '#306230',
+      textPrimary: '#0f380f'
     }
   ];
 
@@ -462,6 +487,11 @@
       if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {
         window.ThemeCustomizer.toggleHorizonGrid(true);
       }
+    } else if (p.id === 'gameboy_dmg') {
+      rootEl.setAttribute('data-theme', 'gameboy-dmg');
+      if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {
+        window.ThemeCustomizer.toggleHorizonGrid(false);
+      }
     } else {
       if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {
         window.ThemeCustomizer.toggleHorizonGrid(false);
@@ -665,6 +695,20 @@
               </div>
             </div>
 
+            <!-- 1982 Vector Green Theme Quick Selector (#1362) -->
+            <div class="vector-subtoggle-group" id="studio-vector-subtoggle">
+              <div class="solarized-subtoggle-header">
+                <span class="solarized-subtoggle-title" style="color: #00ff66;">1982 VECTOR GREEN WIREFRAME</span>
+                <span class="solarized-subtoggle-badge" style="color: #00ff66; border-color: rgba(0,255,102,0.35); background: rgba(0,255,102,0.15);">WCAG AAA</span>
+              </div>
+              <div class="vector-subtoggle-actions" style="margin-top: 6px;">
+                <button type="button" class="preset-pill-btn" id="studio-activate-vector-green" style="width: 100%; justify-content: center; border-color: #00ff66; color: #55ff99; background: rgba(0,255,102,0.05); text-shadow: 0 0 4px #00ff66;" aria-label="Activate 1982 Monochromatic Vector Green Wireframe Theme">
+                  <span class="preset-swatch" style="background:#020d05; border-color:#00ff66"></span>
+                  <span>Activate 1982 Vector Green Theme</span>
+                </button>
+              </div>
+            </div>
+
             <!-- Solarized Cyber Dual Mode Sub-Toggle (#1374) -->
             <div class="solarized-subtoggle-group" id="studio-solarized-subtoggle">
               <div class="solarized-subtoggle-header">
@@ -700,6 +744,22 @@
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
                   </svg>
                   <span>Activate Synthwave Outrun</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Game Boy DMG-01 Olive LCD Quick Switch & Ghosting Toggle (#1363) -->
+            <div class="dmg-subtoggle-group" id="studio-dmg-subtoggle" style="margin-top:12px; padding:10px; background:rgba(139, 172, 15, 0.15); border:1px solid #306230; border-radius:6px;">
+              <div class="dmg-subtoggle-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="dmg-subtoggle-title" style="font-size:0.75rem; font-weight:700; color:#8bac0f; letter-spacing:0.5px;">1989 GAME BOY DMG-01</span>
+                <span class="dmg-subtoggle-badge" style="font-size:0.65rem; background:#306230; color:#9bbc0f; padding:2px 6px; border-radius:3px; font-weight:700;">4-SHADE LCD</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="dmg-mode-btn" id="studio-dmg-btn" style="flex:1; min-width:140px; background:#306230; color:#9bbc0f; border:1px solid #0f380f; padding:6px 10px; border-radius:4px; font-size:0.75rem; font-weight:700; cursor:pointer;" aria-label="Activate Game Boy DMG-01 Olive Theme">
+                  <span>Activate DMG Olive</span>
+                </button>
+                <button type="button" class="dmg-ghosting-btn" id="dmg-ghosting-btn" style="background:#0f380f; color:#8bac0f; border:1px solid #306230; padding:6px 10px; border-radius:4px; font-size:0.75rem; font-weight:700; cursor:pointer;" aria-label="Toggle STN LCD Slow Pixel Response Ghosting Trails">
+                  <span>Ghosting Trails</span>
                 </button>
               </div>
             </div>
@@ -856,10 +916,37 @@
         if (found) {
           syncPaletteToControls(found);
           updateStudioAudit();
-          showStudioToast(`Loaded "${found.name}" preset!`);
+          // Amber Phosphor Terminal switches instantly via data-theme (#1371)
+          if (id === 'amber_terminal') {
+            if (window.ThemeCustomizer && typeof window.ThemeCustomizer.switchTheme === 'function') {
+              window.ThemeCustomizer.switchTheme('amber-terminal');
+            }
+            showStudioToast('Activated Amber Phosphor CRT Terminal Theme!');
+          } else {
+            showStudioToast(`Loaded "${found.name}" preset!`);
+          }
         }
       });
     });
+
+    // 1982 Vector Green Theme Quick Selector (#1362)
+    const activateVectorBtn = document.getElementById('studio-activate-vector-green');
+    if (activateVectorBtn) {
+      activateVectorBtn.addEventListener('click', () => {
+        const found = PRESET_PALETTES.find(p => p.id === 'vector_green');
+        if (found) {
+          syncPaletteToControls(found);
+          updateStudioAudit();
+          if (window.ThemeCustomizer && typeof window.ThemeCustomizer.applyVectorGreenTheme === 'function') {
+            window.ThemeCustomizer.applyVectorGreenTheme(true);
+          } else {
+            applyThemeToDocument(found);
+            saveThemeToStorage(found);
+          }
+          showStudioToast('Loaded & Activated 1982 Vector Green Theme!');
+        }
+      });
+    }
 
     // Solarized Dual Mode Sub-Toggle Buttons (#1374)
     const subtoggleDark = document.getElementById('studio-subtoggle-dark');
@@ -903,6 +990,48 @@
           updateStudioAudit();
           synthwaveBtn.classList.add('active');
           showStudioToast('Loaded Synthwave Outrun Neon Matrix!');
+        }
+      });
+    }
+
+    // Game Boy DMG-01 Button & Ghosting Toggle (#1363)
+    const dmgBtn = document.getElementById('studio-dmg-btn');
+    if (dmgBtn) {
+      dmgBtn.addEventListener('click', () => {
+        const found = PRESET_PALETTES.find(p => p.id === 'gameboy_dmg');
+        if (found) {
+          syncPaletteToControls(found);
+          updateStudioAudit();
+          dmgBtn.classList.add('active');
+          showStudioToast('Loaded Game Boy DMG-01 Olive LCD Matrix!');
+        }
+      });
+    }
+
+    const ghostingBtn = document.getElementById('dmg-ghosting-btn');
+    if (ghostingBtn) {
+      const isGhosting = document.documentElement.getAttribute('data-dmg-ghosting') === 'true' ||
+                         document.documentElement.classList.contains('dmg-ghosting-active');
+      ghostingBtn.classList.toggle('active', isGhosting);
+      ghostingBtn.setAttribute('aria-pressed', isGhosting ? 'true' : 'false');
+
+      ghostingBtn.addEventListener('click', () => {
+        if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleGameBoyGhosting === 'function') {
+          const active = window.ThemeCustomizer.toggleGameBoyGhosting();
+          showStudioToast(active ? 'DMG LCD Slow Pixel Ghosting Enabled' : 'DMG LCD Slow Pixel Ghosting Disabled');
+        } else {
+          const current = document.documentElement.getAttribute('data-dmg-ghosting') === 'true';
+          const next = !current;
+          if (next) {
+            document.documentElement.setAttribute('data-dmg-ghosting', 'true');
+            document.documentElement.classList.add('dmg-ghosting-active');
+          } else {
+            document.documentElement.removeAttribute('data-dmg-ghosting');
+            document.documentElement.classList.remove('dmg-ghosting-active');
+          }
+          ghostingBtn.classList.toggle('active', next);
+          ghostingBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          showStudioToast(next ? 'DMG LCD Slow Pixel Ghosting Enabled' : 'DMG LCD Slow Pixel Ghosting Disabled');
         }
       });
     }
