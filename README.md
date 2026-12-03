@@ -99,6 +99,8 @@ Simply open your project folder in File Explorer and **double-click `index.html`
 > [!IMPORTANT]
 > **All contributors are strictly required to read our comprehensive [CONTRIBUTING.md](CONTRIBUTING.md) guide before submitting a Pull Request!**
 
+For the `game.json` fields and the steps for adding a game, see [GAMES.md](GAMES.md).
+
 ### 📌 **Quick Checklist for Contributors**
 
 1. 📖 **Read the Guidelines:** Review the complete [CONTRIBUTING.md](CONTRIBUTING.md) for official Nexus Spring Of Code – Winter Edition 2026 dual-point systems and 45-day program tiers.

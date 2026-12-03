@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boid Shepherd — Flocking Herder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bs-app">
+    <header class="bs-header">
+      <div class="bs-brand">
+        <svg class="bs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="3 11 22 2 13 21 11 13 3 11" />
+        </svg>
+        <h1>Boid Shepherd</h1>
+      </div>
+      <div class="bs-hud">
+        <div class="bs-stat"><span class="bs-label">Pasture</span><span id="hud-lvl" class="bs-val">1 / 10</span></div>
+        <div class="bs-stat"><span class="bs-label">Penned</span><span id="hud-penned" class="bs-val">0 / 80</span></div>
+        <div class="bs-stat"><span class="bs-label">Alive</span><span id="hud-alive" class="bs-val">80</span></div>
+      </div>
+      <div class="bs-actions">
+        <button id="btn-prev" class="bs-btn">Prev</button>
+        <button id="btn-next" class="bs-btn">Next</button>
+        <button id="btn-reset" class="bs-btn">Reset</button>
+        <button id="btn-help" class="bs-btn bs-btn-accent">
+          <svg class="bs-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="bs-stage">
+      <canvas id="bs-canvas" width="900" height="540"></canvas>
+      <div id="bs-banner" class="bs-banner hidden"></div>
+    </main>
+
+    <footer class="bs-footer">
+      <span>Left-Click Hold: Repel Whistle (pushes flock &amp; scares wolves)</span>
+      <span>Right-Click Hold: Attract Whistle (calls flock toward cursor)</span>
+    </footer>
+  </div>
+
+  <div id="bs-modal" class="bs-modal hidden" role="dialog" aria-modal="true">
+    <div class="bs-modal-card">
+      <div class="bs-modal-head">
+        <h2>How to Play — Boid Shepherd</h2>
+        <button id="btn-close-help" class="bs-btn">Close</button>
+      </div>
+      <div class="bs-modal-body">
+        <p>Guide a flock of 80 autonomous boids through canyon gates into the green safety pen while fending off predator wolves.</p>
+        <ul>
+          <li><strong>Repel Whistle (Left-Click Hold):</strong> Emits an amber acoustic ripple that drives sheep away and repels wolves.</li>
+          <li><strong>Attract Whistle (Right-Click Hold):</strong> Emits a cyan ripple that draws the flock toward your cursor.</li>
+          <li><strong>Flocking AI:</strong> Boids follow separation, alignment, and cohesion rules automatically.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

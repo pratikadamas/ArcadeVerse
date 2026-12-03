@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Heist - Multi-Timeline Self-Coop Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud-container">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <h1>CHRONO HEIST</h1>
+        <span class="hud-subtitle">Temporal Ghost-Clone Cooperative Infiltration</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">STAGE</span>
+          <span class="value" id="hud-level">1/8</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">LOOP TIME</span>
+          <span class="value" id="hud-time">10.0s</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">ACTIVE TIMELINE</span>
+          <span class="value" id="hud-timeline">LIVE</span>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-rewind" class="tactical-btn primary">Rewind & Record Clone</button>
+        <button id="btn-reset" class="tactical-btn">Reset Stage</button>
+      </div>
+    </div>
+
+    <div class="timeline-slots-bar">
+      <div class="slot-badge" id="slot-0">Timeline A: Active</div>
+      <div class="slot-badge empty" id="slot-1">Timeline B: Empty</div>
+      <div class="slot-badge empty" id="slot-2">Timeline C: Empty</div>
+      <div class="loop-progress-wrap">
+        <div class="loop-progress-bar" id="loop-progress"></div>
+      </div>
+    </div>
+
+    <div class="canvas-viewport">
+      <canvas id="game-canvas" width="880" height="520"></canvas>
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="modal-title">VAULT UNLOCKED</h2>
+          <p id="modal-desc">Quantum data core secured through flawless timeline synchronization.</p>
+          <div class="stars-display">
+            <span class="star-rating" id="modal-stars">3 Stars</span>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-next" class="tactical-btn primary">Next Infiltration</button>
+            <button id="btn-retry" class="tactical-btn">Replay Stage</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <div class="controls-hint">
+        <span>[A / D / Left / Right] Run</span> |
+        <span>[W / Space / Up] Jump</span> |
+        <span>[R] Rewind to Spawn & Save Ghost Clone</span> |
+        <span>Clones press switches and act as jump platforms!</span>
+      </div>
+      <div class="level-pills" id="level-pills"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

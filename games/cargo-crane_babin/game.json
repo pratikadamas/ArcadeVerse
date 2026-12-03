@@ -1,0 +1,11 @@
+{
+  "id": "cargo-crane",
+  "title": "Cargo Crane",
+  "category": "Physics",
+  "difficulty": "Medium",
+  "thumbnail": "assets/images/games/placeholder.png",
+  "description": "Gantry counterweight container stacking and floating barge wave-sway balance simulator.",
+  "controls": "A/D: Move Gantry Trolley, W/S: Winch Cable Up/Down, Space: Release Container, R: Reset Shift",
+  "author": "Babin",
+  "github": "Babin123456"
+}

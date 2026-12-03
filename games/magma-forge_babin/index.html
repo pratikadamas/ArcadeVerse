@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magma Forge — Thermodynamic Conveyor Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mf-game-container">
+    <header class="mf-header">
+      <div class="mf-title-bar">
+        <span class="mf-title">MAGMA FORGE</span>
+        <span class="mf-subtitle">Thermodynamic Smelting & Conveyor Factory</span>
+      </div>
+      <div class="mf-stats-row">
+        <div class="mf-stat-item">Level: <span id="mf-level-num">1</span> / 8</div>
+        <div class="mf-stat-item">Turn: <span id="mf-turn-num">0</span></div>
+        <div class="mf-stat-item">Ingots Smelted: <span id="mf-smelted-stat">0/1</span></div>
+      </div>
+    </header>
+
+    <main class="mf-viewport">
+      <div class="mf-canvas-wrap">
+        <canvas id="mf-canvas" width="600" height="600"></canvas>
+      </div>
+    </main>
+
+    <footer class="mf-controls-bar">
+      <div class="mf-build-palette" id="mf-palette">
+        <button class="mf-btn mf-btn-tool active" data-tool="conveyor_E">Belt E</button>
+        <button class="mf-btn mf-btn-tool" data-tool="conveyor_S">Belt S</button>
+        <button class="mf-btn mf-btn-tool" data-tool="conveyor_W">Belt W</button>
+        <button class="mf-btn mf-btn-tool" data-tool="conveyor_N">Belt N</button>
+        <button class="mf-btn mf-btn-tool" data-tool="furnace">Furnace (+50C)</button>
+        <button class="mf-btn mf-btn-tool" data-tool="cooler">Cooler (-40C)</button>
+      </div>
+      <div class="mf-actions-row">
+        <button class="mf-btn mf-btn-primary" id="mf-btn-run">Run / Step</button>
+        <button class="mf-btn" id="mf-btn-reset">Reset</button>
+        <button class="mf-btn" id="mf-btn-prev">Prev Level</button>
+        <button class="mf-btn" id="mf-btn-next">Next Level</button>
+      </div>
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Subtle Synthesized UI Toggle Tick Feedback Option in Preferences Styles */
+:root {
+  --ui-tick-bg: #0f172a;
+  --ui-tick-border: #334155;
+  --ui-tick-accent: #00f2fe;
+}
+
+.ui-tick-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--ui-tick-bg);
+  border: 1px solid var(--ui-tick-border);
+  border-radius: 8px;
+  margin-top: 0.75rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #f8fafc;
+}
+
+.ui-tick-setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ui-tick-setting-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 0;
+  color: #f1f5f9;
+}
+
+.ui-tick-setting-desc {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.ui-tick-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.ui-tick-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ui-tick-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #334155;
+  transition: 0.3s;
+  border-radius: 9999px;
+}
+
+.ui-tick-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.ui-tick-switch input:checked + .ui-tick-slider {
+  background-color: var(--ui-tick-accent);
+}
+
+.ui-tick-switch input:checked + .ui-tick-slider:before {
+  transform: translateX(20px);
+}
+
+.ui-tick-switch input:focus-visible + .ui-tick-slider {
+  outline: 2px solid var(--ui-tick-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,240 @@
+/* Prism Foundry - Clean Laser Physics Lab Theme */
+:root {
+  --prism-bg: #030712;
+  --prism-panel: #0b132b;
+  --prism-border: #1c2a4a;
+  --prism-text: #e2e8f0;
+  --prism-laser-r: #ef4444;
+  --prism-laser-g: #22c55e;
+  --prism-laser-b: #3b82f6;
+  --prism-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--prism-bg);
+  color: var(--prism-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.prism-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.prism-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--prism-panel);
+  border-bottom: 1px solid var(--prism-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #111e3d;
+  border: 1px solid var(--prism-laser-b);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #60a5fa;
+}
+
+.header-optics {
+  display: flex;
+  gap: 20px;
+}
+
+.optics-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.optics-label {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+}
+
+.optics-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.optics-val.white { color: #ffffff; text-shadow: 0 0 8px #ffffff; }
+.optics-val.pending { color: #f59e0b; }
+.optics-val.solved { color: #22c55e; text-shadow: 0 0 8px #22c55e; }
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.prism-btn {
+  background: #111e3d;
+  border: 1px solid var(--prism-border);
+  color: var(--prism-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.prism-btn:hover {
+  background: #1e3264;
+  border-color: var(--prism-laser-b);
+}
+
+.prism-btn.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.prism-main {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.optics-palette {
+  background: var(--prism-panel);
+  border-right: 1px solid var(--prism-border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.palette-title {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.tool-card {
+  background: #111e3d;
+  border: 1px solid var(--prism-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+
+.tool-card.active {
+  border-color: #60a5fa;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.25);
+}
+
+.tool-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tool-desc {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+.stage-nav {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.canvas-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #020409;
+}
+
+#optics-canvas {
+  background: #060913;
+  border: 1px solid var(--prism-border);
+  border-radius: 6px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.95);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 4, 9, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--prism-panel);
+  border: 1px solid var(--prism-border);
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--prism-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--prism-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}
