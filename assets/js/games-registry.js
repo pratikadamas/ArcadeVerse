@@ -137,6 +137,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bathyscaphe-dive_babin",
+    "title": "Bathyscaphe Dive",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Abyssal ballast trim and bioluminescent trench explorer. Manage iron-pellet ballast drops, gasoline-tank venting, and floodlight sonar across 10 oceanic trenches.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bathyscaphe-dive_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "beacon-buoy_babin",
     "title": "Beacon Buoy",
     "category": "Simulation",
@@ -257,6 +273,22 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": true,
     "difficulty": "All Skill Levels"
+  },
+  {
+    "id": "cable-car_babin",
+    "title": "Cable Car",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Mountain gorge counterweight winch and crosswind sway operator. Modulate haulage winches and swing-damping brakes to ferry cabins safely across gusty gorges.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cable-car_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "canal-tug_babin",
@@ -3668,8 +3700,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 852,
-    "gamesCount": 133,
+    "commits": 854,
+    "gamesCount": 135,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3680,11 +3712,13 @@ const CONTRIBUTORS_REGISTRY = [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
+      "Bathyscaphe Dive",
       "Beacon Buoy",
       "Bellows & Anvil",
       "Bio Hazard",
       "Boid Shepherd",
       "Borehole Miner",
+      "Cable Car",
       "Canal Tug",
       "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
