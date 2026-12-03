@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bellows &amp; Anvil — Smithing Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ba-app">
+    <header class="ba-header">
+      <div class="ba-brand">
+        <svg class="ba-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+        <h1>Bellows &amp; Anvil</h1>
+      </div>
+      <div class="ba-hud">
+        <div class="ba-stat"><span class="ba-label">Order</span><span id="hud-order" class="ba-val">Short Blade</span></div>
+        <div class="ba-stat"><span class="ba-label">Temp</span><span id="hud-temp" class="ba-val">820 C</span></div>
+        <div class="ba-stat"><span class="ba-label">Hardness</span><span id="hud-hard" class="ba-val">0%</span></div>
+        <div class="ba-stat"><span class="ba-label">Flex</span><span id="hud-flex" class="ba-val">0%</span></div>
+        <div class="ba-stat"><span class="ba-label">Score</span><span id="hud-score" class="ba-val">0</span></div>
+      </div>
+      <div class="ba-actions">
+        <button id="btn-bellows" class="ba-btn">Pump Bellows (B)</button>
+        <button id="btn-hammer" class="ba-btn ba-btn-accent">Strike (Space)</button>
+        <button id="btn-oil" class="ba-btn">Oil Quench (Q)</button>
+        <button id="btn-water" class="ba-btn">Water Quench (E)</button>
+        <button id="btn-help" class="ba-btn">
+          <svg class="ba-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="ba-stage">
+      <canvas id="ba-canvas" width="900" height="500"></canvas>
+      <div id="ba-banner" class="ba-banner hidden"></div>
+    </main>
+
+    <footer class="ba-footer">
+      <span>B: Pump Forge Bellows (keep 900C - 1100C)</span>
+      <span>Space: Strike Anvil when Rhythm Marker hits Center</span>
+      <span>Q / E: Quench to lock Hardness &amp; Flex</span>
+    </footer>
+  </div>
+
+  <div id="ba-modal" class="ba-modal hidden" role="dialog" aria-modal="true">
+    <div class="ba-modal-card">
+      <div class="ba-modal-head">
+        <h2>How to Play — Bellows &amp; Anvil</h2>
+        <button id="btn-close-help" class="ba-btn">Close</button>
+      </div>
+      <div class="ba-modal-body">
+        <p>Forge customer blade orders by managing blackbody heat, hammer rhythm, and quenching medium.</p>
+        <ul>
+          <li><strong>Pump Bellows (<code>B</code>):</strong> Raises forge temperature. Optimal forging glow is 900C-1100C (bright orange-yellow).</li>
+          <li><strong>Hammer Strike (<code>Space</code>):</strong> Press when the oscillating rhythm marker crosses the green strike zone to shape the blade's deformation grid.</li>
+          <li><strong>Quench (<code>Q</code> Oil / <code>E</code> Water):</strong> Oil yields balanced flexibility; Water yields high hardness. Match the customer's target specs!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

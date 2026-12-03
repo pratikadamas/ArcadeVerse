@@ -1,0 +1,124 @@
+/* Authentic 1981 IBM PC CGA 4-Color Cyan-Magenta Palette Theme Studio Styles */
+:root {
+  /* Default: CGA Mode 4 Palette 1 (High Intensity) */
+  --cga-black: #000000;
+  --cga-cyan: #55ffff;
+  --cga-magenta: #ff55ff;
+  --cga-white: #ffffff;
+
+  /* Theme mappings */
+  --cga-bg: var(--cga-black);
+  --cga-surface: #0a0a0a;
+  --cga-border: var(--cga-cyan);
+  --cga-primary: var(--cga-cyan);
+  --cga-accent: var(--cga-magenta);
+  --cga-text: var(--cga-white);
+  --cga-muted: var(--cga-cyan);
+}
+
+/* Palette 0 Mode (Black, Green, Red, Yellow/Brown) */
+body.theme-ibm-cga[data-cga-palette="palette0"],
+body.cga-palette-0 {
+  --cga-black: #000000;
+  --cga-green: #55ff55;
+  --cga-red: #ff5555;
+  --cga-yellow: #ffff55;
+
+  --cga-bg: var(--cga-black);
+  --cga-surface: #0a0a0a;
+  --cga-border: var(--cga-green);
+  --cga-primary: var(--cga-green);
+  --cga-accent: var(--cga-red);
+  --cga-text: var(--cga-yellow);
+  --cga-muted: var(--cga-green);
+}
+
+/* Body application */
+body.theme-ibm-cga {
+  background-color: var(--cga-bg) !important;
+  color: var(--cga-text) !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  letter-spacing: -0.02em;
+}
+
+/* Chunky zero-radius borders */
+body.theme-ibm-cga .game-card,
+body.theme-ibm-cga .modal-content,
+body.theme-ibm-cga .theme-card,
+body.theme-ibm-cga button,
+body.theme-ibm-cga input,
+body.theme-ibm-cga select {
+  border-radius: 0px !important;
+  border: 2px solid var(--cga-primary) !important;
+  box-shadow: none !important;
+  background-color: var(--cga-bg) !important;
+  color: var(--cga-text) !important;
+}
+
+body.theme-ibm-cga .game-card:hover {
+  border-color: var(--cga-accent) !important;
+  outline: 2px solid var(--cga-accent) !important;
+  outline-offset: 2px;
+}
+
+body.theme-ibm-cga button:hover,
+body.theme-ibm-cga button:focus-visible {
+  background-color: var(--cga-primary) !important;
+  color: var(--cga-black) !important;
+}
+
+/* DOS Block Cursor Accent */
+.cga-dos-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.2em;
+  vertical-align: baseline;
+  background-color: var(--cga-accent);
+  animation: cgaCursorBlink 0.8s steps(2, start) infinite;
+}
+
+@keyframes cgaCursorBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Scanline Overlay Option */
+body.theme-ibm-cga.cga-scanlines-active::after {
+  content: " ";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%);
+  background-size: 100% 4px;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+/* CGA Theme Switcher Panel */
+.cga-theme-switcher {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  background: var(--cga-black);
+  border: 2px solid var(--cga-primary);
+  margin: 0.5rem 0;
+}
+
+.cga-palette-btn {
+  font-family: monospace;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--cga-text);
+  border: 1px solid var(--cga-primary);
+}
+
+.cga-palette-btn.active {
+  background: var(--cga-primary);
+  color: var(--cga-black);
+  font-weight: bold;
+}

@@ -1,0 +1,108 @@
+/* 1984 ZX Spectrum Color-Clash Attribute Grid & Cassette Border Theme Studio Styles */
+:root {
+  /* Sinclair ZX Spectrum 8-color Standard Palette */
+  --zx-black: #000000;
+  --zx-blue: #0000d7;
+  --zx-red: #d70000;
+  --zx-magenta: #d700d7;
+  --zx-green: #00d700;
+  --zx-cyan: #00d7d7;
+  --zx-yellow: #d7d700;
+  --zx-white: #d7d7d7;
+
+  /* Bright Variants */
+  --zx-bright-blue: #0000ff;
+  --zx-bright-red: #ff0000;
+  --zx-bright-magenta: #ff00ff;
+  --zx-bright-green: #00ff00;
+  --zx-bright-cyan: #00ffff;
+  --zx-bright-yellow: #ffff00;
+  --zx-bright-white: #ffffff;
+
+  /* Theme tokens */
+  --zx-theme-bg: var(--zx-black);
+  --zx-theme-text: var(--zx-white);
+  --zx-theme-primary: var(--zx-cyan);
+  --zx-theme-accent: var(--zx-yellow);
+  --zx-theme-border: var(--zx-cyan);
+}
+
+body.theme-zx-spectrum-1984 {
+  background-color: var(--zx-theme-bg) !important;
+  color: var(--zx-theme-text) !important;
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+/* Tape Loader Border Stripes */
+body.theme-zx-spectrum-1984.zx-tape-stripes-active {
+  border-left: 12px solid var(--zx-cyan);
+  border-right: 12px solid var(--zx-red);
+  background-image: repeating-linear-gradient(
+    0deg,
+    var(--zx-cyan) 0px,
+    var(--zx-cyan) 8px,
+    var(--zx-red) 8px,
+    var(--zx-red) 16px,
+    var(--zx-blue) 16px,
+    var(--zx-blue) 24px,
+    var(--zx-yellow) 24px,
+    var(--zx-yellow) 32px
+  );
+  background-size: 16px 100%;
+  background-position: left top, right top;
+  background-repeat: repeat-y;
+}
+
+/* Tape loading stripe animation (disabled on reduced motion) */
+@keyframes zxStripeShift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 64px;
+  }
+}
+
+body.theme-zx-spectrum-1984.zx-tape-stripes-active:not(.arcade-reduced-motion) {
+  animation: zxStripeShift 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-zx-spectrum-1984.zx-tape-stripes-active {
+    animation: none !important;
+  }
+}
+
+/* Header Retro Prompt */
+.zx-load-prompt {
+  display: inline-block;
+  background: var(--zx-black);
+  color: var(--zx-yellow);
+  border: 1px solid var(--zx-cyan);
+  padding: 0.2rem 0.5rem;
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Zero radius sharp cards */
+body.theme-zx-spectrum-1984 .game-card,
+body.theme-zx-spectrum-1984 .modal-content,
+body.theme-zx-spectrum-1984 button,
+body.theme-zx-spectrum-1984 input {
+  border-radius: 0 !important;
+  border: 2px solid var(--zx-theme-border) !important;
+  background-color: var(--zx-black) !important;
+  color: var(--zx-white) !important;
+  box-shadow: none !important;
+}
+
+body.theme-zx-spectrum-1984 .game-card:hover {
+  border-color: var(--zx-bright-yellow) !important;
+  color: var(--zx-bright-yellow) !important;
+}
+
+body.theme-zx-spectrum-1984 button:hover {
+  background-color: var(--zx-theme-primary) !important;
+  color: var(--zx-black) !important;
+}

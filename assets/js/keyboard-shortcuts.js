@@ -8,6 +8,51 @@
 (() => {
   'use strict';
 
+  /**
+   * Central registry of all keyboard shortcuts (single source of truth)
+   * Each entry: { key, description, category, context, modifiers }
+   * context: 'global' | 'catalog' | 'game' | 'a11y' | 'dev'
+   */
+  window.SHORTCUTS = [
+    // Navigation & Hub
+    { key: '/', description: 'Focus Game Search', category: 'Navigation & Hub', context: 'global' },
+    { key: '?', description: 'Open Shortcuts Help', category: 'Navigation & Hub', context: 'global', alias: 'Shift+/' },
+    { key: 'H', description: 'Explore Games Hub', category: 'Navigation & Hub', context: 'global' },
+    { key: 'L', description: 'Hall of Fame Page', category: 'Navigation & Hub', context: 'global' },
+    { key: 'D', description: 'Documentation', category: 'Navigation & Hub', context: 'global' },
+    { key: 'Q', description: 'FAQs & Help', category: 'Navigation & Hub', context: 'global' },
+    { key: 'Tab', description: 'Navigate Interactive Controls', category: 'Navigation & Hub', context: 'global' },
+    { key: 'Shift+Tab', description: 'Navigate Controls Backwards', category: 'Navigation & Hub', context: 'global' },
+    { key: 'Alt+S', description: 'Jump to Skip-to-Content Navigation', category: 'Navigation & Hub', context: 'global' },
+
+    // Game Controls
+    { key: 'Esc', description: 'Close Active Game / Modal', category: 'Game Controls', context: 'game' },
+    { key: 'F', description: 'Toggle Game Fullscreen', category: 'Game Controls', context: 'game' },
+    { key: 'R', description: 'Reload / Restart Game', category: 'Game Controls', context: 'game' },
+    { key: 'B', description: 'Bookmark / Toggle Favorite', category: 'Game Controls', context: 'catalog' },
+    { key: 'M', description: 'Toggle UI Sound SFX', category: 'Game Controls', context: 'global' },
+    { key: '+', description: 'Increase Synthesizer Master Volume', category: 'Game Controls', context: 'global', alias: '=' },
+    { key: '-', description: 'Decrease Synthesizer Master Volume', category: 'Game Controls', context: 'global' },
+    { key: 'T', description: 'Toggle Dark / Light Theme', category: 'Game Controls', context: 'global' },
+    { key: '[', description: 'Decrease Game Velocity (Slow-Mo)', category: 'Game Controls', context: 'game' },
+    { key: ']', description: 'Increase Game Velocity (Turbo)', category: 'Game Controls', context: 'game' },
+
+    // Catalog Navigation (Vim-style)
+    { key: 'j', description: 'Navigate Down (Next Game Card)', category: 'Catalog Navigation', context: 'catalog' },
+    { key: 'k', description: 'Navigate Up (Previous Game Card)', category: 'Catalog Navigation', context: 'catalog' },
+    { key: 'ArrowDown', description: 'Navigate Down (Next Game Card)', category: 'Catalog Navigation', context: 'catalog' },
+    { key: 'ArrowUp', description: 'Navigate Up (Previous Game Card)', category: 'Catalog Navigation', context: 'catalog' },
+    { key: 'Enter', description: 'Launch Highlighted Game', category: 'Catalog Navigation', context: 'catalog' },
+    { key: 'f', description: 'Toggle Favorite on Highlighted Game', category: 'Catalog Navigation', context: 'catalog' },
+    { key: '1-8', description: 'Jump to Category Filter 1-8', category: 'Catalog Navigation', context: 'catalog' },
+
+    // Accessibility (A11y)
+    { key: 'Alt+B', description: 'Spatial Audio Beacon (Blind A11y)', category: 'Accessibility', context: 'a11y' },
+
+    // Dev Tools
+    { key: '`', description: 'Open Dev Console (if enabled)', category: 'Dev Tools', context: 'dev' },
+  ];
+
   const ShortcutsEngine = {
     modalEl: null,
     isOpen: false,
@@ -30,7 +75,21 @@
       overlay.setAttribute('aria-hidden', 'true');
       overlay.setAttribute('aria-labelledby', 'shortcuts-title-text');
 
-      overlay.innerHTML = `
+      overlay.innerHTML = this.buildModalHTML();
+
+      document.body.appendChild(overlay);
+      this.modalEl = overlay;
+
+      const closeBtn = overlay.querySelector('#shortcuts-close-btn');
+      if (closeBtn) closeBtn.addEventListener('click', () => this.close());
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) this.close();
+      });
+    },
+
+    buildModalHTML() {
+      const categories = [...new Set(window.SHORTCUTS.map(s => s.category))];
+      let html = `
         <div class="shortcuts-modal-card">
           <div class="shortcuts-header">
             <h2 class="shortcuts-title" id="shortcuts-title-text">
@@ -49,85 +108,42 @@
           </div>
 
           <div class="shortcuts-groups-grid">
-            <div class="shortcut-group">
-              <h3>Navigation & Search</h3>
-              <div class="shortcut-list">
-                <div class="shortcut-row">
-                  <span>Focus Game Search</span>
-                  <div class="shortcut-keys"><kbd>/</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Open Shortcuts Help</span>
-                  <div class="shortcut-keys"><kbd>?</kbd> or <kbd>Shift</kbd>+<kbd>/</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Explore Games Hub</span>
-                  <div class="shortcut-keys"><kbd>H</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Hall of Fame Page</span>
-                  <div class="shortcut-keys"><kbd>L</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Documentation</span>
-                  <div class="shortcut-keys"><kbd>D</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>FAQs & Help</span>
-                  <div class="shortcut-keys"><kbd>Q</kbd></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="shortcut-group">
-              <h3>Game Player Controls</h3>
-              <div class="shortcut-list">
-                <div class="shortcut-row">
-                  <span>Close Active Game / Modal</span>
-                  <div class="shortcut-keys"><kbd>Esc</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Toggle Game Fullscreen</span>
-                  <div class="shortcut-keys"><kbd>F</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Reload / Restart Game</span>
-                  <div class="shortcut-keys"><kbd>R</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Bookmark / Toggle Favorite</span>
-                  <div class="shortcut-keys"><kbd>B</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Toggle UI Sound SFX</span>
-                  <div class="shortcut-keys"><kbd>M</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Toggle Dark / Light Theme</span>
-                  <div class="shortcut-keys"><kbd>T</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Cycle Game Velocity (Slow-Mo / Turbo)</span>
-                  <div class="shortcut-keys"><kbd>[</kbd> / <kbd>]</kbd></div>
-                </div>
-                <div class="shortcut-row">
-                  <span>Spatial Audio Beacon (Blind A11y)</span>
-                  <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>B</kbd></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       `;
 
-      document.body.appendChild(overlay);
-      this.modalEl = overlay;
+      for (const cat of categories) {
+        const shortcuts = window.SHORTCUTS.filter(s => s.category === cat);
+        html += `<div class="shortcut-group">
+              <h3>${cat}</h3>
+              <div class="shortcut-list">`;
+        for (const sc of shortcuts) {
+          const keysHtml = this.formatKey(sc.key, sc.alias);
+          html += `<div class="shortcut-row">
+                  <span>${sc.description}</span>
+                  <div class="shortcut-keys">${keysHtml}</div>
+                </div>`;
+        }
+        html += `</div></div>`;
+      }
 
-      const closeBtn = overlay.querySelector('#shortcuts-close-btn');
-      if (closeBtn) closeBtn.addEventListener('click', () => this.close());
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) this.close();
-      });
+      html += `</div></div>`;
+      return html;
+    },
+
+    formatKey(key, alias) {
+      if (key.includes('+') && !key.startsWith('Alt') && !key.startsWith('Shift') && !key.startsWith('Ctrl')) {
+        // Already a combo like Shift+Tab
+        return key.split('+').map(k => `<kbd>${k}</kbd>`).join('+');
+      }
+      if (key.includes('-') && /^[1-8]-\d$/.test(key)) {
+        // Range like 1-8
+        return `<kbd>${key}</kbd>`;
+      }
+      const main = `<kbd>${key}</kbd>`;
+      if (alias) {
+        const aliasKeys = alias.split('+').map(k => `<kbd>${k}</kbd>`).join('+');
+        return `${main} or ${aliasKeys}`;
+      }
+      return main;
     },
 
     injectNavbarTrigger() {
@@ -266,8 +282,14 @@
 
         // ? or Shift + /: Toggle shortcuts modal
         if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
-          e.preventDefault();
-          this.toggle();
+          // Ignore if typing in input/textarea or contenteditable
+          const activeEl = document.activeElement;
+          const activeTag = activeEl ? (activeEl.tagName || '').toLowerCase() : '';
+          const isEditing = Boolean(activeEl && (activeTag === 'input' || activeTag === 'textarea' || activeEl.isContentEditable));
+          if (!isEditing) {
+            e.preventDefault();
+            this.toggle();
+          }
           return;
         }
 

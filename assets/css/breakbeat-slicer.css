@@ -1,0 +1,159 @@
+/* assets/css/breakbeat-slicer.css
+ * Algorithmic Breakbeat Buffer Slicer & Poly-Meter Pattern Remixer Studio
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --bbs-bg: #090c10;
+  --bbs-panel: #161b22;
+  --bbs-border: #30363d;
+  --bbs-text: #c9d1d9;
+  --bbs-text-bright: #f0f6fc;
+  --bbs-accent: #38bdf8;
+  --bbs-active: #facc15;
+  --bbs-slice: #8b5cf6;
+}
+
+.breakbeat-slicer-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bbs-bg);
+  color: var(--bbs-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--bbs-border);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bbs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bbs-border);
+  padding-bottom: 1rem;
+}
+
+.bbs-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--bbs-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bbs-waveform-card {
+  background: #000000;
+  border: 1px solid var(--bbs-border);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.bbs-waveform-canvas {
+  width: 100%;
+  height: 120px;
+  display: block;
+}
+
+.bbs-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--bbs-panel);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--bbs-border);
+}
+
+.bbs-matrix-card {
+  background: var(--bbs-panel);
+  border: 1px solid var(--bbs-border);
+  border-radius: 6px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bbs-step-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .bbs-step-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+.bbs-step-cell {
+  background: #0d1117;
+  border: 1px solid var(--bbs-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.bbs-step-cell.active-play {
+  border-color: var(--bbs-active);
+  background: rgba(250, 204, 21, 0.2);
+}
+
+.bbs-step-num {
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.bbs-slice-badge {
+  background: #1e293b;
+  color: var(--bbs-accent);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.bbs-mod-badge {
+  font-size: 0.6rem;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(139, 92, 246, 0.2);
+  color: #c084fc;
+}
+
+.bbs-btn {
+  background: #21262d;
+  color: var(--bbs-text-bright);
+  border: 1px solid var(--bbs-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.bbs-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.bbs-btn-primary {
+  background: #238636;
+  border-color: #3fb950;
+}
+
+.bbs-btn-primary:hover {
+  background: #2ea043;
+}

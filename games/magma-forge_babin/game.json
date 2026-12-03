@@ -1,0 +1,13 @@
+{
+  "id": "magma-forge",
+  "title": "Magma Forge",
+  "category": "puzzle",
+  "description": "Turn-based conveyor belt, blast furnace thermodynamic heating, and ingot smelting factory puzzle.",
+  "difficulty": "hard",
+  "controls": {
+    "desktop": "Click grid cells to place or cycle conveyor belts and thermodynamic modules, Space to step/run",
+    "touch": "Tap grid cells to cycle components, tap Play to step conveyor"
+  },
+  "author": "Babin",
+  "github": "Babin123456"
+}

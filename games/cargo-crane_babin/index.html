@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cargo Crane - Dockyard Balance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">SHIFT</span>
+        <span id="shift-val" class="hud-val">1 / 6</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">STACKED</span>
+        <span id="stacked-val" class="hud-val">0 / 6</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BARGE TILT</span>
+        <span id="tilt-val" class="hud-val">0.0 deg</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">WIND</span>
+        <span id="wind-val" class="hud-val">0 kts</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">NEXT CARGO</span>
+        <span id="cargo-val" class="hud-val">MEDIUM (10T)</span>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">CARGO CRANE</h1>
+        <p id="overlay-msg">Counteract cable pendulum sway with horizontal gantry acceleration. Stack containers on the floating barge without capsizing.</p>
+        <button id="start-btn" class="hud-btn primary">START SHIFT</button>
+      </div>
+    </div>
+
+    <footer class="crane-controls">
+      <button id="btn-left" class="crane-btn">GANTRY LEFT (A)</button>
+      <button id="btn-up" class="crane-btn">WINCH UP (W)</button>
+      <button id="btn-drop" class="crane-btn drop">RELEASE (SPACE)</button>
+      <button id="btn-down" class="crane-btn">WINCH DOWN (S)</button>
+      <button id="btn-right" class="crane-btn">GANTRY RIGHT (D)</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

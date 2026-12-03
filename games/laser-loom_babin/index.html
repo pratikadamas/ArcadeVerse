@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laser Loom - Rhythm Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">TRACK</span>
+        <span id="track-val" class="hud-val">NEON 100 BPM</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score-val" class="hud-val">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">COMBO</span>
+        <span id="combo-val" class="hud-val">x1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ACCURACY</span>
+        <span id="acc-val" class="hud-val">100%</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">CORE HEALTH</span>
+        <div class="hud-bar-container">
+          <div id="health-bar" class="hud-bar health"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">LASER LOOM</h1>
+        <p id="overlay-msg">Align your central prism facets with incoming rhythm pulses on the beat. Deflect beams to build combos!</p>
+        <button id="start-btn" class="hud-btn primary">SYNCHRONIZE AUDIO</button>
+      </div>
+      <div id="judgment-banner" class="judgment-banner"></div>
+    </div>
+
+    <footer class="toolbar">
+      <div class="track-buttons">
+        <button id="btn-track-1" class="tool-btn active">NEON 100</button>
+        <button id="btn-track-2" class="tool-btn">CRYSTAL 124</button>
+        <button id="btn-track-3" class="tool-btn">OVERDRIVE 140</button>
+      </div>
+      <div class="touch-actions">
+        <button id="btn-rot-left" class="action-btn">ROTATE LEFT</button>
+        <button id="btn-pulse" class="action-btn pulse">POLARITY SHIELD</button>
+        <button id="btn-rot-right" class="action-btn">ROTATE RIGHT</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

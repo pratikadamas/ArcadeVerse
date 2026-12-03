@@ -1,0 +1,15 @@
+{
+  "id": "thermal-updraft_your-name",
+  "name": "Thermal Updraft",
+  "description": "Glider soaring and ridge-lift atmospheric endurance flight simulator.",
+  "category": "simulation",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "W / S or Up / Down": "Pitch elevator (Dive / Climb)",
+    "A / D or Left / Right": "Airbrake spoilers / Speed trim",
+    "M": "Toggle variometer audio tone"
+  },
+  "title": "Thermal Updraft",
+  "github": "Babin123456"
+}
