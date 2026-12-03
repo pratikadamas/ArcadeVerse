@@ -1,0 +1,208 @@
+/* Thermal Updraft - Alpine Aviation Flight Theme */
+:root {
+  --soar-bg: #0c1424;
+  --soar-panel: #141f36;
+  --soar-border: #24355a;
+  --soar-text: #e2e8f0;
+  --soar-cyan: #38bdf8;
+  --soar-amber: #f59e0b;
+  --soar-green: #22c55e;
+  --soar-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--soar-bg);
+  color: var(--soar-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.soar-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.soar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--soar-panel);
+  border-bottom: 1px solid var(--soar-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #1e293b;
+  border: 1px solid var(--soar-cyan);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--soar-cyan);
+}
+
+.badge.stall {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: var(--soar-red);
+  color: #f87171;
+}
+
+.header-avionics {
+  display: flex;
+  gap: 20px;
+}
+
+.avionics-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avionics-label {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+}
+
+.avionics-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.avionics-val.climb { color: var(--soar-green); }
+.avionics-val.sink { color: var(--soar-red); }
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.soar-btn {
+  background: #1e293b;
+  border: 1px solid var(--soar-border);
+  color: var(--soar-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.soar-btn:hover {
+  background: #334155;
+  border-color: var(--soar-cyan);
+}
+
+.soar-btn.active {
+  background: #0284c7;
+  border-color: var(--soar-cyan);
+  color: #fff;
+}
+
+.soar-btn.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  background: #060a14;
+}
+
+#flight-canvas {
+  background: #080f1e;
+  border: 1px solid var(--soar-border);
+  border-radius: 6px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+}
+
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 15, 30, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 50;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--soar-panel);
+  border: 1px solid var(--soar-border);
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--soar-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--soar-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}

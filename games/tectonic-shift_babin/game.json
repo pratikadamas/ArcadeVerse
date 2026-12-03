@@ -1,0 +1,17 @@
+{
+  "id": "tectonic-shift",
+  "title": "Tectonic Shift",
+  "description": "Hex-grid plate subduction and geological stress balancing strategy game with cascading quake chain-reactions.",
+  "category": "strategy",
+  "tags": [
+    "hex-grid",
+    "tactical",
+    "geology",
+    "chain-reaction",
+    "simulation",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
+}

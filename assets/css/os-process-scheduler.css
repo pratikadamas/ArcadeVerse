@@ -1,0 +1,148 @@
+/**
+ * OS Process Scheduler Workbench Stylesheet
+ * ArcadeVerse
+ */
+
+.scheduler-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  color: #f8fafc;
+  background-color: #0b0f19;
+  border-radius: 8px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.scheduler-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 12px;
+}
+
+.scheduler-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #38bdf8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.scheduler-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: #111827;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #1f2937;
+}
+
+.scheduler-select,
+.scheduler-input {
+  background: #030712;
+  color: #f8fafc;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.scheduler-btn {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.scheduler-btn:hover {
+  background: #0369a1;
+}
+
+.scheduler-btn.secondary {
+  background: #334155;
+}
+.scheduler-btn.secondary:hover {
+  background: #475569;
+}
+
+.scheduler-gantt-section {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.scheduler-canvas {
+  width: 100%;
+  height: 120px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  display: block;
+}
+
+.scheduler-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.scheduler-metric-card {
+  background: #030712;
+  border: 1px solid #1f2937;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scheduler-metric-title {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.scheduler-metric-val {
+  font-size: 1.4rem;
+  font-family: monospace;
+  color: #10b981;
+  font-weight: 700;
+}
+
+.scheduler-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-family: monospace;
+}
+
+.scheduler-table th,
+.scheduler-table td {
+  border: 1px solid #1e293b;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.scheduler-table th {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.scheduler-table td {
+  color: #cbd5e1;
+}

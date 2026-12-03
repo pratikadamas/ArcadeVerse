@@ -1,0 +1,147 @@
+/* assets/css/mcts-tree-lab.css
+ * Monte Carlo Tree Search (MCTS) UCB1 Playout Simulator (Connect-4 & Hex)
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --mcts-bg: #090d14;
+  --mcts-panel: #121824;
+  --mcts-border: #233148;
+  --mcts-text: #cbd5e1;
+  --mcts-text-bright: #f8fafc;
+  --mcts-accent: #38bdf8;
+  --mcts-p1: #ef4444;
+  --mcts-p2: #eab308;
+}
+
+.mcts-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--mcts-bg);
+  color: var(--mcts-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--mcts-border);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mcts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--mcts-border);
+  padding-bottom: 1rem;
+}
+
+.mcts-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--mcts-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mcts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .mcts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mcts-card {
+  background: var(--mcts-panel);
+  border: 1px solid var(--mcts-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mcts-card-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--mcts-accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--mcts-border);
+  padding-bottom: 0.4rem;
+}
+
+.mcts-canvas-box {
+  background: #000000;
+  border: 1px solid var(--mcts-border);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+}
+
+.mcts-canvas {
+  display: block;
+  cursor: pointer;
+}
+
+.mcts-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mcts-btn {
+  background: #1e293b;
+  color: var(--mcts-text-bright);
+  border: 1px solid var(--mcts-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.mcts-btn:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+.mcts-btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.mcts-btn-primary:hover {
+  background: #0369a1;
+}
+
+.mcts-tree-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  background: var(--mcts-bg);
+  border: 1px solid var(--mcts-border);
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.mcts-branch-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mcts-bar-fill {
+  height: 10px;
+  background: #38bdf8;
+  border-radius: 2px;
+}

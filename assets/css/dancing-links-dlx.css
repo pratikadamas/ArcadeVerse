@@ -1,0 +1,212 @@
+/* ==========================================================================
+   assets/css/dancing-links-dlx.css
+   Dancing Links DLX Algorithm X Exact Cover Solver UI
+   ========================================================================== */
+
+.dlx-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #090e18;
+  border: 1px solid #1a273a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.dlx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.75rem;
+}
+
+.dlx-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.dlx-telemetry {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.dlx-telemetry span {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.dlx-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.dlx-board-card, .dlx-matrix-card {
+  background: #04070e;
+  border: 1px solid #142034;
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dlx-card-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  align-self: flex-start;
+}
+
+/* Sudoku 9x9 Grid */
+.dlx-sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 34px);
+  grid-template-rows: repeat(9, 34px);
+  border: 2px solid #38bdf8;
+  background: #0d1525;
+}
+
+.dlx-sudoku-cell {
+  border: 1px solid #1a2a44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #cbd5e1;
+  user-select: none;
+}
+
+/* Thick 3x3 block borders */
+.dlx-sudoku-cell:nth-child(3n) { border-right: 2px solid #38bdf8; }
+.dlx-sudoku-cell:nth-child(9n) { border-right: none; }
+.dlx-sudoku-cell.row-block-bottom { border-bottom: 2px solid #38bdf8; }
+
+.dlx-sudoku-cell.given {
+  color: #94a3b8;
+  background: #080f1d;
+}
+
+.dlx-sudoku-cell.tentative {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.dlx-sudoku-cell.solved {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+/* N-Queens Board */
+.dlx-queens-grid {
+  display: grid;
+  border: 2px solid #a855f7;
+}
+
+.dlx-queens-cell {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.dlx-queens-cell.white { background: #1e293b; color: #f8fafc; }
+.dlx-queens-cell.black { background: #0f172a; color: #f8fafc; }
+.dlx-queens-cell.has-queen { background: #0284c7; color: #ffffff; }
+
+.dlx-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #0d1525;
+  border: 1px solid #1a2a44;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.dlx-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dlx-tool-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.dlx-select {
+  background: #111a2e;
+  color: #f1f5f9;
+  border: 1px solid #233454;
+  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.dlx-btn {
+  background: #17243b;
+  color: #94a3b8;
+  border: 1px solid #283a5a;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dlx-btn:hover {
+  background: #253754;
+  color: #f8fafc;
+}
+
+.dlx-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.dlx-trace-log {
+  width: 100%;
+  height: 120px;
+  background: #03060c;
+  border: 1px solid #131d2e;
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 0.7rem;
+  font-family: monospace;
+  color: #94a3b8;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .dlx-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}

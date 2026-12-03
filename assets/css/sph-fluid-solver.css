@@ -1,0 +1,152 @@
+/* ==========================================================================
+   assets/css/sph-fluid-solver.css
+   2D Smoothed Particle Hydrodynamics Liquid Fluid & Dam-Break UI
+   ========================================================================== */
+
+.sph-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #090e18;
+  border: 1px solid #1a273a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.75rem;
+}
+
+.sph-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.sph-telemetry {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.sph-telemetry span {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.sph-canvas-wrap {
+  background: #04070e;
+  border: 1px solid #142034;
+  border-radius: 6px;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.sph-canvas {
+  width: 100%;
+  max-width: 800px;
+  height: 400px;
+  background: #020408;
+  border-radius: 4px;
+  display: block;
+  cursor: grab;
+}
+
+.sph-canvas:active {
+  cursor: grabbing;
+}
+
+.sph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #0d1525;
+  border: 1px solid #1a2a44;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.sph-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  background: #0b1220;
+  border: 1px solid #182538;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.sph-control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sph-control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.sph-control-label span:last-child {
+  font-family: monospace;
+  color: #38bdf8;
+}
+
+.sph-control-item input[type="range"] {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+
+.sph-btn {
+  background: #17243b;
+  color: #94a3b8;
+  border: 1px solid #283a5a;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sph-btn:hover {
+  background: #253754;
+  color: #f8fafc;
+}
+
+.sph-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.sph-btn-primary:hover {
+  background: #0369a1;
+}
+
+@media (max-width: 768px) {
+  .sph-controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

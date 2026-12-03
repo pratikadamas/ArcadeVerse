@@ -1,0 +1,202 @@
+/* Gyro Courier - Electric Transporter Urban Theme */
+:root {
+  --gyro-bg: #0b0f19;
+  --gyro-panel: #111827;
+  --gyro-border: #1f2937;
+  --gyro-text: #f3f4f6;
+  --gyro-cyan: #06b6d4;
+  --gyro-gold: #f59e0b;
+  --gyro-green: #10b981;
+  --gyro-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--gyro-bg);
+  color: var(--gyro-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.gyro-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.gyro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--gyro-panel);
+  border-bottom: 1px solid var(--gyro-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #1e293b;
+  border: 1px solid var(--gyro-cyan);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--gyro-cyan);
+}
+
+.header-telemetry {
+  display: flex;
+  gap: 20px;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.telemetry-label {
+  font-size: 0.65rem;
+  color: #9ca3af;
+  letter-spacing: 0.05em;
+}
+
+.telemetry-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.telemetry-val.safe { color: var(--gyro-green); }
+.telemetry-val.warn { color: var(--gyro-gold); }
+.telemetry-val.danger { color: var(--gyro-red); }
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.gyro-btn {
+  background: #1f2937;
+  border: 1px solid var(--gyro-border);
+  color: var(--gyro-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.gyro-btn:hover {
+  background: #374151;
+  border-color: var(--gyro-cyan);
+}
+
+.gyro-btn.primary {
+  background: #0891b2;
+  border-color: #06b6d4;
+  color: #fff;
+}
+
+.canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  background: #060911;
+}
+
+#gyro-canvas {
+  background: #080c16;
+  border: 1px solid var(--gyro-border);
+  border-radius: 6px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.95);
+}
+
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 9, 17, 0.88);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 50;
+}
+
+.overlay-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 17, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--gyro-panel);
+  border: 1px solid var(--gyro-border);
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gyro-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--gyro-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}

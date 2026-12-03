@@ -1,0 +1,11 @@
+{
+  "id": "mirror-sanctum",
+  "title": "Mirror Sanctum",
+  "category": "Puzzle",
+  "difficulty": "Medium",
+  "thumbnail": "assets/images/games/placeholder.png",
+  "description": "Turn-based dual-guardian symmetrical grid movement puzzle with mirrored reflection, gates, and desync mechanics.",
+  "controls": "Arrow keys / WASD: Move Dual Guardians, Z: Undo Move, R: Reset Room",
+  "author": "Babin",
+  "github": "Babin123456"
+}

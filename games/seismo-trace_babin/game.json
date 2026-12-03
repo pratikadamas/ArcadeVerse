@@ -1,0 +1,7 @@
+{
+  "title": "Seismo Trace",
+  "category": "Puzzle",
+  "description": "Tectonic P-wave and S-wave epicenter triangulation rescue. Read 3-station seismograph waveforms, measure S-P arrival lag, and pinpoint faultline epicenters.",
+  "author": "Babin",
+  "github": "Babin123456"
+}

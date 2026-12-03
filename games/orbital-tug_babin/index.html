@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Tug - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">HULL</span>
+        <div class="hud-bar-container">
+          <div id="hull-bar" class="hud-bar hull"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">FUEL</span>
+        <div class="hud-bar-container">
+          <div id="fuel-bar" class="hud-bar fuel"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SECTOR</span>
+        <span id="sector-display" class="hud-val">1 / 6</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">CARGO</span>
+        <span id="cargo-status" class="hud-val">UNATTACHED</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TIME</span>
+        <span id="mission-timer" class="hud-val">00:00</span>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="600"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">ORBITAL TUG</h1>
+        <p id="overlay-msg">Guide the salvage pod to the drop zone with your elastic tow cable.</p>
+        <button id="start-btn" class="hud-btn">LAUNCH SECTOR</button>
+      </div>
+    </div>
+
+    <footer class="touch-controls">
+      <button id="btn-left" class="touch-btn">RCS L</button>
+      <button id="btn-thrust" class="touch-btn thrust">THRUST</button>
+      <button id="btn-right" class="touch-btn">RCS R</button>
+      <button id="btn-grapple" class="touch-btn grapple">GRAPPLE</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

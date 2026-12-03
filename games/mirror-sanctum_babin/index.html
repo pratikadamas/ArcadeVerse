@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirror Sanctum - Dual-Guardian Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">CHAMBER</span>
+        <span id="chamber-val" class="hud-val">1 / 12</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">MOVES</span>
+        <span id="moves-val" class="hud-val">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PAR</span>
+        <span id="par-val" class="hud-val">8</span>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-undo" class="hud-btn small">UNDO (Z)</button>
+        <button id="btn-reset" class="hud-btn small">RESET (R)</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">MIRROR SANCTUM</h1>
+        <p id="overlay-msg">Guide Sol and Luna onto their sacred sigils simultaneously. Mind the mirrored reflections.</p>
+        <button id="start-btn" class="hud-btn primary">ENTER SANCTUM</button>
+      </div>
+    </div>
+
+    <footer class="touch-controls">
+      <button id="btn-up" class="touch-btn">UP</button>
+      <div class="dpad-row">
+        <button id="btn-left" class="touch-btn">LEFT</button>
+        <button id="btn-down" class="touch-btn">DOWN</button>
+        <button id="btn-right" class="touch-btn">RIGHT</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
