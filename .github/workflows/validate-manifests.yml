@@ -1,0 +1,18 @@
+name: Validate Manifests
+on:
+  pull_request:
+    paths:
+      - 'games/**/game.json'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate game manifests
+        run: npm run validate:manifests
