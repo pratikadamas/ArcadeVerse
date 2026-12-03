@@ -1,0 +1,187 @@
+/* assets/css/esoteric-tape-vm.css
+ * Brainfuck Esoteric Tape Virtual Machine & Execution Heatmap
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --bf-bg: #0b0f19;
+  --bf-panel: #131b2e;
+  --bf-border: #23314d;
+  --bf-text: #cbd5e1;
+  --bf-text-bright: #f8fafc;
+  --bf-accent: #38bdf8;
+  --bf-head: #f59e0b;
+  --bf-heat-low: #1e293b;
+  --bf-heat-mid: #0284c7;
+  --bf-heat-high: #ef4444;
+}
+
+.bf-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bf-bg);
+  color: var(--bf-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--bf-border);
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.bf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bf-border);
+  padding-bottom: 1rem;
+}
+
+.bf-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--bf-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 800px) {
+  .bf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bf-card {
+  background: var(--bf-panel);
+  border: 1px solid var(--bf-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bf-panel-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--bf-accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--bf-border);
+  padding-bottom: 0.4rem;
+}
+
+.bf-editor-box {
+  background: var(--bf-bg);
+  border: 1px solid var(--bf-border);
+  color: var(--bf-text-bright);
+  font-family: monospace;
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.bf-btn-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bf-btn {
+  background: #1e293b;
+  color: var(--bf-text-bright);
+  border: 1px solid var(--bf-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.bf-btn:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+.bf-btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.bf-btn-primary:hover {
+  background: #0369a1;
+}
+
+.bf-tape-container {
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  border: 1px solid var(--bf-border);
+  border-radius: 4px;
+  background: #070a12;
+}
+
+.bf-tape-strip {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  min-width: max-content;
+}
+
+.bf-tape-cell {
+  background: var(--bf-heat-low);
+  border: 1px solid var(--bf-border);
+  border-radius: 3px;
+  width: 52px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: monospace;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.bf-tape-cell.active-head {
+  border: 2px solid var(--bf-head);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+.bf-cell-idx {
+  font-size: 0.6rem;
+  color: #64748b;
+}
+
+.bf-cell-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bf-text-bright);
+}
+
+.bf-cell-ascii {
+  font-size: 0.65rem;
+  color: var(--bf-accent);
+}
+
+.bf-terminal {
+  background: #05080f;
+  border: 1px solid var(--bf-border);
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  min-height: 100px;
+  color: #4ade80;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

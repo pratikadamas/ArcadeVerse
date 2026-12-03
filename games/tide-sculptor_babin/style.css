@@ -1,0 +1,250 @@
+/* Tide Sculptor - Marine Ocean Simulation Theme */
+:root {
+  --tide-bg: #030a16;
+  --tide-panel: #0a192f;
+  --tide-border: #172a45;
+  --tide-text: #ccd6f6;
+  --tide-cyan: #64ffda;
+  --tide-blue: #0ea5e9;
+  --tide-accent: #0284c7;
+  --tide-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--tide-bg);
+  color: var(--tide-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.tide-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.tide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--tide-panel);
+  border-bottom: 1px solid var(--tide-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #02122c;
+  border: 1px solid var(--tide-cyan);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--tide-cyan);
+}
+
+.header-metrics {
+  display: flex;
+  gap: 20px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  color: #8892b0;
+  letter-spacing: 0.05em;
+}
+
+.metric-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.tide-btn {
+  background: #112240;
+  border: 1px solid var(--tide-border);
+  color: var(--tide-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.tide-btn:hover {
+  background: #233554;
+  border-color: var(--tide-cyan);
+}
+
+.tide-btn.primary {
+  background: var(--tide-accent);
+  border-color: var(--tide-blue);
+  color: #fff;
+}
+
+.tide-main {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.tool-palette {
+  background: var(--tide-panel);
+  border-right: 1px solid var(--tide-border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.palette-title {
+  font-size: 0.75rem;
+  color: #8892b0;
+  text-transform: uppercase;
+}
+
+.tool-card {
+  background: #112240;
+  border: 1px solid var(--tide-border);
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+
+.tool-card.active {
+  border-color: var(--tide-cyan);
+  box-shadow: 0 0 10px rgba(100, 255, 218, 0.15);
+}
+
+.tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tool-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tool-cost {
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--tide-cyan);
+}
+
+.tool-desc {
+  font-size: 0.7rem;
+  color: #8892b0;
+  line-height: 1.4;
+}
+
+.scenario-nav {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.canvas-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #020813;
+  padding: 10px;
+}
+
+#tide-canvas {
+  background: #020c1b;
+  border: 1px solid var(--tide-border);
+  border-radius: 6px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--tide-panel);
+  border: 1px solid var(--tide-border);
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--tide-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #8892b0;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--tide-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}

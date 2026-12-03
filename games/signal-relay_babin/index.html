@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal Relay — Optical Routing Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sr-game-container">
+    <header class="sr-header">
+      <div class="sr-title-bar">
+        <span class="sr-title">SIGNAL RELAY</span>
+        <span class="sr-subtitle">Optical Wavelength Splitter & Prism Lab</span>
+      </div>
+      <div class="sr-stats-row">
+        <div class="sr-stat-item">Level: <span id="sr-level-num">1</span> / 10</div>
+        <div class="sr-stat-item">Moves: <span id="sr-moves">0</span></div>
+        <div class="sr-stat-item">Receivers: <span id="sr-receivers-solved">0/0</span></div>
+      </div>
+    </header>
+
+    <main class="sr-viewport">
+      <div class="sr-canvas-wrap">
+        <canvas id="sr-canvas" width="600" height="600"></canvas>
+      </div>
+    </main>
+
+    <footer class="sr-controls-bar">
+      <button class="sr-btn" id="sr-btn-prev">Previous Level</button>
+      <button class="sr-btn sr-btn-accent" id="sr-btn-reset">Reset Level</button>
+      <button class="sr-btn" id="sr-btn-next">Next Level</button>
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

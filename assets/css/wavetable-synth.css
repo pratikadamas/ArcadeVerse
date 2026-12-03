@@ -1,0 +1,214 @@
+/* Wavetable Morphing Waterfall Spectrum Instrument Stylesheet */
+.wavetable-synth-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #0d121c;
+  color: #e2e8f0;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.synth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 1rem;
+}
+
+.synth-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #38bdf8;
+  letter-spacing: -0.025em;
+}
+
+.synth-badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  background: #1e293b;
+  color: #94a3b8;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.synth-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .synth-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.synth-display-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.waveform-canvas-wrap {
+  background: #05080e;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.canvas-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+#synth-wave-canvas {
+  width: 100%;
+  height: 160px;
+  display: block;
+}
+
+#synth-waterfall-canvas {
+  width: 100%;
+  height: 140px;
+  display: block;
+}
+
+.keyboard-wrap {
+  display: flex;
+  justify-content: center;
+  background: #070b12;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 1rem 0.5rem;
+  position: relative;
+  user-select: none;
+}
+
+.synth-keyboard {
+  display: flex;
+  position: relative;
+  height: 120px;
+}
+
+.key-white {
+  width: 44px;
+  height: 120px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0 0 4px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+  font-size: 0.7rem;
+  color: #475569;
+  font-weight: 600;
+  transition: background 0.1s ease;
+}
+
+.key-white.active, .key-white:active {
+  background: #38bdf8;
+  color: #ffffff;
+}
+
+.key-black {
+  position: absolute;
+  width: 28px;
+  height: 75px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0 0 3px 3px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.1s ease;
+}
+
+.key-black.active, .key-black:active {
+  background: #0284c7;
+}
+
+.synth-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: #131924;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.synth-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.synth-control-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+}
+
+.synth-control-group label span.val {
+  color: #38bdf8;
+  font-family: monospace;
+}
+
+.bank-select-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+
+.bank-btn {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bank-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.synth-range {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.synth-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.synth-checkbox-label input {
+  accent-color: #38bdf8;
+}

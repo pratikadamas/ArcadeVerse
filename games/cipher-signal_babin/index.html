@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cipher Signal — RF Spectrum Stealth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cs-app">
+    <header class="cs-header">
+      <div class="cs-brand">
+        <svg class="cs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12h3l3-8 4 16 3-10 2 6 2-4h3" />
+        </svg>
+        <h1>Cipher Signal</h1>
+      </div>
+      <div class="cs-hud">
+        <div class="cs-stat"><span class="cs-label">Freq</span><span id="hud-freq" class="cs-val">145.0 MHz</span></div>
+        <div class="cs-stat"><span class="cs-label">SNR</span><span id="hud-snr" class="cs-val">+18 dB</span></div>
+        <div class="cs-stat"><span class="cs-label">Packets</span><span id="hud-pkts" class="cs-val">0</span></div>
+        <div class="cs-stat"><span class="cs-label">Integrity</span><span id="hud-hp" class="cs-val">100%</span></div>
+      </div>
+      <div class="cs-actions">
+        <button id="btn-reset" class="cs-btn">Restart</button>
+        <button id="btn-help" class="cs-btn cs-btn-accent">
+          <svg class="cs-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="cs-stage">
+      <canvas id="cs-canvas" width="900" height="520"></canvas>
+      <div id="cs-banner" class="cs-banner hidden"></div>
+    </main>
+
+    <footer class="cs-footer">
+      <span>A / D or Left / Right: Hop Carrier Frequency</span>
+      <span>Hold Space: Transmit Morse Packet Burst (only when clear of red jammer bands!)</span>
+    </footer>
+  </div>
+
+  <div id="cs-modal" class="cs-modal hidden" role="dialog" aria-modal="true">
+    <div class="cs-modal-card">
+      <div class="cs-modal-head">
+        <h2>How to Play — Cipher Signal</h2>
+        <button id="btn-close-help" class="cs-btn">Close</button>
+      </div>
+      <div class="cs-modal-body">
+        <p>Transmit encrypted Morse packet bursts across a contested RF spectrum while evading sweeping enemy jammers.</p>
+        <ul>
+          <li><strong>Retune Carrier (<code>A / D</code>):</strong> Move your cyan carrier marker horizontally across the 140-150 MHz waterfall.</li>
+          <li><strong>Transmit (<code>Space</code>):</strong> Hold to upload packet bursts. Uploading in clear spectrum boosts your packet count.</li>
+          <li><strong>Jammer Evasion:</strong> Transmitting inside a red jammer band corrupts signal integrity and drops SNR.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

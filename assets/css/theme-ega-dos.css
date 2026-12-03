@@ -1,0 +1,91 @@
+/* 1986 EGA 16-Color DOS Text Mode & CP437 Box-Drawing Border Theme Studio Styles */
+:root {
+  /* 16-Color Standard IBM EGA Palette */
+  --ega-black: #000000;
+  --ega-blue: #0000aa;
+  --ega-green: #00aa00;
+  --ega-cyan: #00aaaa;
+  --ega-red: #aa0000;
+  --ega-magenta: #aa00aa;
+  --ega-brown: #aa5500;
+  --ega-light-grey: #aaaaaa;
+  --ega-dark-grey: #555555;
+  --ega-bright-blue: #5555ff;
+  --ega-bright-green: #55ff55;
+  --ega-bright-cyan: #55ffff;
+  --ega-bright-red: #ff5555;
+  --ega-bright-magenta: #ff55ff;
+  --ega-yellow: #ffff55;
+  --ega-white: #ffffff;
+
+  /* Theme mappings */
+  --ega-bg: var(--ega-blue);
+  --ega-surface: #000088;
+  --ega-text: var(--ega-white);
+  --ega-border: var(--ega-bright-cyan);
+  --ega-accent: var(--ega-yellow);
+}
+
+body.theme-ega-16-dos {
+  background-color: var(--ega-bg) !important;
+  color: var(--ega-text) !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  letter-spacing: -0.01em;
+}
+
+/* CP437 Double-Border Box Drawing Frame */
+body.theme-ega-16-dos .game-card,
+body.theme-ega-16-dos .modal-content,
+body.theme-ega-16-dos .theme-panel {
+  border: 4px double var(--ega-border) !important;
+  background-color: var(--ega-surface) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.7) !important;
+  color: var(--ega-text) !important;
+}
+
+body.theme-ega-16-dos .game-card:hover {
+  border-color: var(--ega-accent) !important;
+}
+
+/* Classic DOS Menu Buttons */
+body.theme-ega-16-dos button,
+body.theme-ega-16-dos input,
+body.theme-ega-16-dos select {
+  font-family: monospace !important;
+  background-color: var(--ega-cyan) !important;
+  color: var(--ega-black) !important;
+  border: 2px solid var(--ega-bright-cyan) !important;
+  border-radius: 0 !important;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+body.theme-ega-16-dos button:hover,
+body.theme-ega-16-dos button.active {
+  background-color: var(--ega-yellow) !important;
+  color: var(--ega-black) !important;
+  border-color: var(--ega-white) !important;
+}
+
+/* Blinking Cursor Accent */
+.ega-blink-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.85em;
+  background-color: var(--ega-yellow);
+  vertical-align: baseline;
+  animation: egaCursorBlink 0.6s steps(2, start) infinite;
+}
+
+@keyframes egaCursorBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ega-blink-cursor {
+    animation: none !important;
+  }
+}

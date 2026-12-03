@@ -1,0 +1,46 @@
+/* subdivision-cage-lab.css
+ * Dark theme for Catmull-Clark Subdivision Surface & Chaikin Cage Lab.
+ * Zero external dependencies, zero emojis.
+ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.scl-studio {
+  background: #0b1017;
+  color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 780px;
+  margin: 16px auto;
+}
+
+.scl-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #111827;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}
+
+.scl-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.scl-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}

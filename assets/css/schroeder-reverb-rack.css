@@ -1,0 +1,141 @@
+/* assets/css/schroeder-reverb-rack.css
+ * Procedural Schroeder Algorithmic Reverb, Early Reflections & Stereo Chorus Rack
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --srr-bg: #090c10;
+  --srr-panel: #161b22;
+  --srr-border: #30363d;
+  --srr-text: #c9d1d9;
+  --srr-text-bright: #f0f6fc;
+  --srr-accent: #38bdf8;
+  --srr-knob: #f59e0b;
+}
+
+.schroeder-rack-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--srr-bg);
+  color: var(--srr-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--srr-border);
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.srr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--srr-border);
+  padding-bottom: 1rem;
+}
+
+.srr-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--srr-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.srr-rack-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .srr-rack-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.srr-card {
+  background: var(--srr-panel);
+  border: 1px solid var(--srr-border);
+  border-radius: 6px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.srr-card-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--srr-accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--srr-border);
+  padding-bottom: 0.4rem;
+}
+
+.srr-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.srr-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.srr-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--srr-accent);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.srr-group input[type="range"] {
+  accent-color: var(--srr-knob);
+}
+
+.srr-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.srr-btn {
+  background: #21262d;
+  color: var(--srr-text-bright);
+  border: 1px solid var(--srr-border);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.srr-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.srr-btn-primary {
+  background: #238636;
+  border-color: #3fb950;
+}
+
+.srr-btn-primary:hover {
+  background: #2ea043;
+}
+
+.srr-scope-canvas {
+  background: #000000;
+  border: 1px solid var(--srr-border);
+  border-radius: 4px;
+  width: 100%;
+  height: 140px;
+  display: block;
+}

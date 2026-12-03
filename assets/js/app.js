@@ -1449,6 +1449,43 @@ document.addEventListener("DOMContentLoaded", () => {
   // Virtualized Game Card Grid Instance (#1366)
   let catalogVirtualGrid = null;
 
+  // --- play counts: start ---
+  const PLAY_COUNTS_KEY = "arcadeverse_play_counts";
+
+  function getPlayCounts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PLAY_COUNTS_KEY));
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+      return Object.fromEntries(Object.entries(saved).filter(([, n]) => Number.isInteger(n) && n > 0));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function playsBadgeMarkup(count) {
+    if (!count) return "";
+    const label = count === 1 ? "Played 1 time" : `Played ${count} times`;
+    return `<span class="game-plays-badge" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>${count}</span>`;
+  }
+
+  function recordPlayCount(gameId) {
+    const counts = getPlayCounts();
+    counts[gameId] = (counts[gameId] || 0) + 1;
+    try {
+      localStorage.setItem(PLAY_COUNTS_KEY, JSON.stringify(counts));
+    } catch (_) {
+      return;
+    }
+    document.querySelectorAll(".game-card[data-game-id]").forEach((card) => {
+      if (card.getAttribute("data-game-id") !== String(gameId)) return;
+      const preview = card.querySelector(".game-card-preview");
+      if (!preview) return;
+      preview.querySelector(".game-plays-badge")?.remove();
+      preview.insertAdjacentHTML("beforeend", playsBadgeMarkup(counts[gameId]));
+    });
+  }
+  // --- play counts: end ---
+
   /**
    * Factory to build a single interactive game card DOM element
    * Used by both standard rendering and Windowed Grid Virtualization
@@ -1470,6 +1507,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const safeAuthorAttr = escapeAttr(game.author || game.github || "Contributor");
     const iconHtml = renderSafeIcon(game.lucideIcon || "gamepad-2");
     const favorited = favs.has(game.id);
+    const playsBadgeHtml = playsBadgeMarkup(getPlayCounts()[game.id]);
     const actionText = `Play Now ${renderSafeIcon("play", "btn-play-icon")}`;
 
     const userRating = (window.GameRatings && window.GameRatings.ratings[game.id]) || null;
@@ -1631,68 +1669,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Interactive Micro-Preview Particle Animation on Hover (#588)
-    const previewCanvas = card.querySelector(".card-micro-preview-canvas");
-    let microAnimId = null;
-    let microParticles = [];
-
-    card.addEventListener("pointerenter", () => {
-      if (!previewCanvas) return;
-      const pctx = previewCanvas.getContext("2d");
-      if (!pctx) return;
-      previewCanvas.style.opacity = "1";
-
-      microParticles = [];
-      const color = (game.category || "").toLowerCase().includes("action") ? "#ef4444" :
-                    (game.category || "").toLowerCase().includes("puzzle") ? "#a855f7" :
-                    (game.category || "").toLowerCase().includes("strategy") ? "#10b981" : "#38bdf8";
-
-      for (let i = 0; i < 22; i++) {
-        microParticles.push({
-          x: Math.random() * previewCanvas.width,
-          y: Math.random() * previewCanvas.height,
-          vx: (Math.random() - 0.5) * 1.8,
-          vy: (Math.random() - 0.5) * 1.8,
-          size: Math.random() * 3 + 1,
-          color: color
-        });
-      }
-
-      const startTime = Date.now();
-      function loopPreview() {
-        if (Date.now() - startTime > 3000) {
-          cancelAnimationFrame(microAnimId);
-          return;
-        }
-        pctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-        pctx.fillStyle = color;
-        for (const pt of microParticles) {
-          pt.x += pt.vx;
-          pt.y += pt.vy;
-          if (pt.x < 0) pt.x = previewCanvas.width;
-          if (pt.x > previewCanvas.width) pt.x = 0;
-          if (pt.y < 0) pt.y = previewCanvas.height;
-          if (pt.y > previewCanvas.height) pt.y = 0;
-
-          pctx.beginPath();
-          pctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-          pctx.fill();
-        }
-        microAnimId = requestAnimationFrame(loopPreview);
-      }
-      loopPreview();
-    });
-
-    card.addEventListener("pointerleave", () => {
-      if (microAnimId) {
-        cancelAnimationFrame(microAnimId);
-        microAnimId = null;
-      }
-      if (previewCanvas) {
-        const pctx = previewCanvas.getContext("2d");
-        if (pctx) pctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-        previewCanvas.style.opacity = "0";
-      }
-    });
+    // Handled by assets/js/card-quickpeek.js (ArcadeCardQuickPeek module)
 
     return card;
   }
@@ -1817,6 +1794,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Apply Sorting
+    const playCounts = currentSort === "popularity" ? getPlayCounts() : {};
     filtered.sort((a, b) => {
       if (currentSort === "az") {
         return a.title.localeCompare(b.title);
@@ -1843,6 +1821,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (diffB !== diffA) return diffB - diffA;
         return a.title.localeCompare(b.title);
       } else {
+        // "popularity": most played first, ties keep the featured order
+        const plays = (playCounts[b.id] || 0) - (playCounts[a.id] || 0);
+        if (plays !== 0) return plays;
         // "featured": featured items first, then by rating / title
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
@@ -2791,6 +2772,7 @@ document.addEventListener("DOMContentLoaded", () => {
     flushScratchpadSave();
     activeGame = game;
     loadScratchpadGame(game);
+    recordPlayCount(game.id);
     isGameSessionActive = true;
     gameSessionStartTime = Date.now();
     isConfirmingQuit = false;
@@ -2825,6 +2807,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Storage Isolation Bridge: Pass gameId via URL parameter so SDK attaches namespaced proxy (#493, #824)
     const iframeUrl = buildIsolatedGameUrl(game);
+    // Name the frame after the running game so screen readers can announce it (WCAG 4.1.2)
+    const frameLabel = `${game.title} — ArcadeVerse Game`;
+    gameIframe.title = frameLabel;
+    gameIframe.setAttribute("aria-label", frameLabel);
     gameIframe.src = iframeUrl;
     if (newTabBtn) {
       newTabBtn.href = iframeUrl;
@@ -3226,7 +3212,9 @@ document.addEventListener("DOMContentLoaded", () => {
           const newIframe = document.createElement("iframe");
           newIframe.id = currentFrame.id;
           newIframe.className = currentFrame.className;
-          newIframe.setAttribute("title", currentFrame.getAttribute("title") || "Arcade Game Screen");
+          // The old game is gone, so the idle frame goes back to a generic name
+          newIframe.setAttribute("title", "ArcadeVerse Game");
+          newIframe.setAttribute("aria-label", "ArcadeVerse Game");
           newIframe.setAttribute("loading", "lazy");
           newIframe.setAttribute("allow", "gamepad; autoplay; fullscreen");
           if (currentFrame.hasAttribute("sandbox")) newIframe.setAttribute("sandbox", currentFrame.getAttribute("sandbox"));
