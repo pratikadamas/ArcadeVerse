@@ -2676,6 +2676,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (frame !== gameIframe || !frame.src || frame.src.includes("about:blank")) return;
 
       iframeLoadSucceeded = true;
+      isGameActive = true;
       resetIframeBoundary();
       frame.classList.add("loaded");
       guardIframeTouchInteractions();
@@ -2792,13 +2793,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // TOP-LEVEL NAVIGATION GUARD & ROGUE SCRIPT PROTECTION (#492)
   // =========================================================================
   let isGameSessionActive = false;
+  // True from the moment a game frame loads until the game reports GAME_IDLE or is closed,
+  // i.e. while leaving would throw away unsaved play.
+  let isGameActive = false;
+  let pendingLeaveAction = null;
 
   /**
    * Browser navigation guard while a game modal session is active
    * Prevents rogue iframe scripts or accidental redirects from abandoning gameplay
    */
   function handleGameBeforeUnload(e) {
-    if (!isGameSessionActive) return;
+    if (!isGameSessionActive || !isGameActive) return;
     const confirmationMessage = "An arcade game is currently running in ArcadeVerse. Are you sure you want to leave?";
     e.preventDefault();
     e.returnValue = confirmationMessage;
@@ -2917,6 +2922,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function openGameModal(game, triggerElement = null, isDirectDeepLink = false) {
     if (!game) return;
 
+    // Switching games would unload the running one, so ask first
+    if (isGameActive && activeGame && activeGame.id !== game.id &&
+        gameModal && gameModal.classList.contains("active")) {
+      showQuitConfirmationModal(() => {
+        isGameActive = false;
+        openGameModal(game, triggerElement, isDirectDeepLink);
+      });
+      return;
+    }
+
     // Guard against rapid duplicate clicks (400ms debounce guard)
     if (isOpeningModal) {
       console.warn(`[ArcadeVerse:Modal] Blocked duplicate rapid launch for: ${game.id}`);
@@ -2940,6 +2955,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadScratchpadGame(game);
     recordPlayCount(game.id);
     isGameSessionActive = true;
+    isGameActive = false;
     gameSessionStartTime = Date.now();
     isConfirmingQuit = false;
 
@@ -3090,16 +3106,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /**
    * Request modal dismissal with score protection check (#503)
-   * If game session > 15s, prompt confirmation before discarding session
+   * While a game is in progress, prompt confirmation before discarding the session
    * @param {boolean} isFromPopState
    * @param {boolean} bypassConfirmation
    */
   function requestModalClose(isFromPopState = false, bypassConfirmation = false) {
     if (!gameModal || (!gameModal.classList.contains("active") && !activeGame)) return;
 
-    const sessionDurationSec = gameSessionStartTime ? (Date.now() - gameSessionStartTime) / 1000 : 0;
-    if (!bypassConfirmation && sessionDurationSec >= 15 && !isConfirmingQuit) {
-      showQuitConfirmationModal(isFromPopState);
+    if (!bypassConfirmation && isGameActive && !isConfirmingQuit) {
+      showQuitConfirmationModal(() => closeGameModal(isFromPopState));
       return;
     }
 
@@ -3108,8 +3123,10 @@ document.addEventListener("DOMContentLoaded", () => {
     closeGameModal(isFromPopState);
   }
 
-  function showQuitConfirmationModal(isFromPopState = false) {
+  function showQuitConfirmationModal(onLeave) {
     isConfirmingQuit = true;
+    // The dialog node is reused, so the action it confirms is stored per opening
+    pendingLeaveAction = onLeave;
     let quitDialog = document.getElementById("game-quit-confirmation-dialog");
     if (!quitDialog) {
       quitDialog = document.createElement("div");
@@ -3146,8 +3163,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       quitDialog.querySelector("#btn-quit-confirm-exit").addEventListener("click", () => {
+        const leave = pendingLeaveAction;
         hideQuitConfirmationModal();
-        closeGameModal(isFromPopState);
+        if (leave) leave();
       });
     }
 
@@ -3260,6 +3278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     activeGame = null;
     isGameSessionActive = false;
+    isGameActive = false;
     // Stop the 15s load timer so a game closed mid load does not raise the error screen later
     resetIframeBoundary();
     gameModal.classList.remove("active");
@@ -3893,10 +3912,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Filter non-ArcadeVerse messages quickly
     const type = e.data.type || "";
-    if (!type.startsWith("ARCADEVERSE_") && !type.startsWith("AV_")) return;
+    if (type !== "GAME_IDLE" && !type.startsWith("ARCADEVERSE_") && !type.startsWith("AV_")) return;
 
     // Security origin & source validation
     if (!isValidGameMessage(e)) {
+      return;
+    }
+
+    // The game has nothing left to lose (round over, back at its menu)
+    if (type === "GAME_IDLE") {
+      isGameActive = false;
       return;
     }
 
@@ -5550,6 +5575,14 @@ document.addEventListener("DOMContentLoaded", () => {
       // 1. Handle Game Modal back/forward
       if (!gameParam) {
         if (gameModal && gameModal.classList.contains("active")) {
+          if (isGameActive && activeGame) {
+            // Put the game's history entry back and let the player decide
+            url.searchParams.set("game", activeGame.id);
+            window.history.pushState({ game: activeGame.id }, "", url.toString());
+            modalPushedHistory = true;
+            showQuitConfirmationModal(() => closeGameModal(false));
+            return;
+          }
           closeGameModal(true);
         }
       } else {
