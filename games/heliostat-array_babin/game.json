@@ -1,0 +1,7 @@
+{
+  "title": "Heliostat Array",
+  "category": "Strategy",
+  "description": "Solar-tower mirror focusing and cloud-shadow tracking strategy. Steer concentric rings of solar mirrors to keep a molten-salt receiver tower at optimal temperature.",
+  "author": "Babin",
+  "github": "Babin123456"
+}
