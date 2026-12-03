@@ -1,0 +1,181 @@
+/* ==========================================================================
+   TAPE VM & BRAINFUCK JIT STEP DEBUGGER (#1868)
+   ========================================================================== */
+
+.tape-debugger-wrapper {
+  background: #0b0f19;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 860px;
+  margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+}
+
+.tape-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.tape-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin: 0;
+  font-family: monospace;
+}
+
+.tape-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tape-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tape-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
+}
+
+.tape-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tape-card {
+  background: #161e2e;
+  border: 1px solid #27354a;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tape-card-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  font-family: monospace;
+}
+
+#tape-source-input {
+  width: 100%;
+  height: 180px;
+  background: #0f172a;
+  color: #38bdf8;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.82rem;
+  padding: 8px;
+  box-sizing: border-box;
+  resize: none;
+  outline: none;
+}
+
+.tape-error {
+  color: #ef4444;
+  font-size: 0.75rem;
+  font-family: monospace;
+  min-height: 16px;
+}
+
+.tape-terminal {
+  width: 100%;
+  height: 180px;
+  background: #000000;
+  color: #10b981;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  padding: 8px;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-y: auto;
+}
+
+.tape-metrics {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #38bdf8;
+  text-align: center;
+}
+
+.tape-strip-card {
+  background: #161e2e;
+  border: 1px solid #27354a;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tape-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 2px;
+}
+
+.tape-cell {
+  min-width: 44px;
+  height: 58px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  gap: 2px;
+}
+
+.tape-cell.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.cell-idx {
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.cell-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.cell-char {
+  font-size: 0.68rem;
+  color: #10b981;
+}

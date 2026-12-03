@@ -1,0 +1,9 @@
+{
+  "id": "glassblower-loop",
+  "title": "Glassblower Loop",
+  "description": "Centrifugal molten-parison shaping and annealing arcade game. Rotate molten glass, pulse blow-pipe air pressure, and shape with a graphite paddle to match target vessel silhouettes.",
+  "category": "Arcade",
+  "controls": "Space: Blow Air | Click/Drag on Glass: Graphite Paddle Compress | F: Reheat | A: Anneal | H: How to Play",
+  "author": "Babin",
+  "github": "Babin123456"
+}

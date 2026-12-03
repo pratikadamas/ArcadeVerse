@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glassblower Loop — Molten Shaping</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="gb-app">
+    <header class="gb-header">
+      <div class="gb-brand">
+        <svg class="gb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3h8l1 6a5 5 0 0 1-10 0L8 3z" />
+          <line x1="12" y1="14" x2="12" y2="21" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+        </svg>
+        <h1>Glassblower Loop</h1>
+      </div>
+      <div class="gb-hud">
+        <div class="gb-stat"><span class="gb-label">Blueprint</span><span id="hud-lvl" class="gb-val">1 / 10</span></div>
+        <div class="gb-stat"><span class="gb-label">Temp</span><span id="hud-temp" class="gb-val">1050 C</span></div>
+        <div class="gb-stat"><span class="gb-label">IoU Match</span><span id="hud-iou" class="gb-val">0%</span></div>
+      </div>
+      <div class="gb-actions">
+        <button id="btn-prev" class="gb-btn">Prev</button>
+        <button id="btn-next" class="gb-btn">Next</button>
+        <button id="btn-reheat" class="gb-btn">Reheat (F)</button>
+        <button id="btn-anneal" class="gb-btn gb-btn-accent">Anneal (A)</button>
+        <button id="btn-help" class="gb-btn">
+          <svg class="gb-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="gb-stage">
+      <canvas id="gb-canvas" width="900" height="520"></canvas>
+      <div id="gb-banner" class="gb-banner hidden"></div>
+    </main>
+
+    <footer class="gb-footer">
+      <span>Hold Space: Blow Air into Parison (expands molten glass)</span>
+      <span>Click / Drag on Glass: Graphite Paddle (compresses radius)</span>
+      <span>F: Reheat in Glory Hole | A: Anneal &amp; Score</span>
+    </footer>
+  </div>
+
+  <div id="gb-modal" class="gb-modal hidden" role="dialog" aria-modal="true">
+    <div class="gb-modal-card">
+      <div class="gb-modal-head">
+        <h2>How to Play — Glassblower Loop</h2>
+        <button id="btn-close-help" class="gb-btn">Close</button>
+      </div>
+      <div class="gb-modal-body">
+        <p>Shape a glowing molten glass parison to match the dashed target vessel silhouette.</p>
+        <ul>
+          <li><strong>Blow Air (<code>Space</code>):</strong> Expands the parison outward while it is hot and viscous.</li>
+          <li><strong>Graphite Paddle (Mouse Drag):</strong> Click and drag near the glass profile to compress specific sections inward.</li>
+          <li><strong>Thermal Viscosity:</strong> As the glass cools below 700C it stiffens; press <code>F</code> to reheat.</li>
+          <li><strong>Anneal (<code>A</code>):</strong> Lock in your vessel and score based on IoU silhouette accuracy!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

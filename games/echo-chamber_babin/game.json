@@ -1,0 +1,17 @@
+{
+  "id": "echo-chamber",
+  "title": "Echo Chamber",
+  "description": "Pitch-black sensory stealth horror maze navigator guided strictly by raycasted bouncing sonar pulses.",
+  "category": "action",
+  "tags": [
+    "stealth",
+    "horror",
+    "sonar",
+    "raycasting",
+    "procedural",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
+}

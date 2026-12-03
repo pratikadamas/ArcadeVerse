@@ -1,0 +1,89 @@
+/* Leaderboard Jump-to-Me Quick Lookup & Handle Highlight Pin Styles */
+:root {
+  --jump-me-bg: rgba(15, 23, 42, 0.95);
+  --jump-me-border: #334155;
+  --jump-me-accent: #00f2fe;
+  --jump-me-highlight-bg: rgba(0, 242, 254, 0.12);
+  --jump-me-highlight-border: #00f2fe;
+}
+
+.leaderboard-jump-me-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--jump-me-bg);
+  border: 1px solid var(--jump-me-border);
+  border-radius: 9999px;
+  padding: 0.35rem 0.5rem 0.35rem 0.85rem;
+  max-width: 440px;
+  margin: 0.75rem auto 1.25rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.leaderboard-jump-me-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.leaderboard-jump-me-input::placeholder {
+  color: #64748b;
+}
+
+.leaderboard-jump-me-btn {
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  border: none;
+  color: #05080f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.leaderboard-jump-me-btn:hover {
+  opacity: 0.9;
+}
+
+.leaderboard-jump-me-btn:active {
+  transform: scale(0.97);
+}
+
+.leaderboard-jump-me-notice {
+  font-size: 0.75rem;
+  color: #f87171;
+  text-align: center;
+  margin-top: -0.75rem;
+  margin-bottom: 0.75rem;
+  display: none;
+}
+
+.leaderboard-jump-me-notice.is-visible {
+  display: block;
+}
+
+/* Highlight style applied to the user's row in leaderboard table/cards */
+.is-my-rank-highlight {
+  background: var(--jump-me-highlight-bg) !important;
+  border: 2px solid var(--jump-me-highlight-border) !important;
+  box-shadow: 0 0 16px rgba(0, 242, 254, 0.35) !important;
+  position: relative;
+  z-index: 5;
+  border-radius: 8px;
+  animation: myRankPulse 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes myRankPulse {
+  0% {
+    box-shadow: 0 0 8px rgba(0, 242, 254, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+  }
+}

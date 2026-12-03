@@ -1,0 +1,221 @@
+/* Interactive CSS Cubic-Bezier Easing Curve & Keyframe Animation Lab Stylesheet */
+.cubic-lab-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #0f131a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 1rem;
+}
+
+.lab-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f43f5e;
+  letter-spacing: -0.025em;
+}
+
+.lab-badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  background: #1e293b;
+  color: #94a3b8;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.lab-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .lab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.curve-editor-wrapper {
+  background: #07090f;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+#bezier-canvas {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  background: #040508;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  display: block;
+  cursor: crosshair;
+}
+
+.race-track-wrapper {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: #0b0f17;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  padding: 0.75rem;
+}
+
+.race-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lane-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+}
+
+.lane-track {
+  height: 12px;
+  background: #1e293b;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lane-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 24px;
+  border-radius: 6px;
+  background: #f43f5e;
+}
+
+.lane-runner.linear {
+  background: #64748b;
+}
+
+.lab-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: #131924;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.control-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+}
+
+.control-group label span.val {
+  color: #f43f5e;
+  font-family: monospace;
+}
+
+.preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.preset-pill {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.preset-pill.active {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #f43f5e;
+}
+
+.code-box {
+  background: #080c14;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #f43f5e;
+  word-break: break-all;
+  user-select: all;
+}
+
+.lab-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.lab-btn {
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.lab-btn-primary {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.lab-btn-primary:hover {
+  background: #be123c;
+}
+
+.lab-btn-secondary {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+}
+
+.lab-btn-secondary:hover {
+  background: #334155;
+}

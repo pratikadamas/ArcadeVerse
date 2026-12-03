@@ -1,0 +1,220 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #07131e;
+  --panel: #0c1d2e;
+  --border: #1b3854;
+  --accent: #38bdf8;
+  --accent-2: #fbbf24;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wt-app {
+  width: 100%;
+  max-width: 1020px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wt-header {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wt-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wt-brand h1 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.wt-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+.wt-icon-sm {
+  width: 15px;
+  height: 15px;
+}
+
+.wt-hud {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wt-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wt-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.wt-val {
+  font-family: 'Cascadia Code', monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.wt-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wt-btn {
+  background: #132a42;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wt-btn:hover {
+  border-color: var(--accent);
+}
+
+.wt-btn-accent {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #fff;
+}
+
+.wt-stage {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #04101a;
+}
+
+#wt-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wt-banner {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 16, 26, 0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.wt-banner.hidden,
+.wt-modal.hidden {
+  display: none;
+}
+
+.wt-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.wt-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.wt-modal-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  max-width: 520px;
+  width: 92%;
+  padding: 18px 20px;
+}
+
+.wt-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.wt-modal-head h2 {
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.wt-modal-body p {
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.wt-modal-body ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.wt-modal-body code {
+  background: #07131e;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--accent);
+}

@@ -1,5 +1,37 @@
 const GAMES_REGISTRY = [
   {
+    "id": "acoustic-echo",
+    "title": "Acoustic Echo",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Delay-line rhythm looping & harmonic resonance puzzle. Place angled sound reflectors on a grid so beat-synced pulses strike target chimes in unison.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/acoustic-echo_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "aqueduct-siphon_babin",
+    "title": "Aqueduct Siphon",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Roman gravity-grade channel and inverted-siphon stone puzzle. Build masonry arches and sealed lead siphons obeying hydrostatic head pressure across 12 valleys.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/aqueduct-siphon_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "asteroid-miner_babin",
     "title": "Asteroid Miner: Deep Space Extraction",
     "category": "Arcade",
@@ -84,6 +116,124 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-23"
   },
   {
+    "id": "bastion-siege",
+    "title": "Bastion Siege",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Physics trebuchet trajectory launcher and multi-material structural fortress demolition game with wind dynamics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bastion-siege_babin/index.html",
+    "tags": [
+      "physics",
+      "demolition",
+      "trebuchet",
+      "trajectory",
+      "destruction",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bathyscaphe-dive_babin",
+    "title": "Bathyscaphe Dive",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Abyssal ballast trim and bioluminescent trench explorer. Manage iron-pellet ballast drops, gasoline-tank venting, and floodlight sonar across 10 oceanic trenches.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bathyscaphe-dive_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "beacon-buoy_babin",
+    "title": "Beacon Buoy",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Ocean current drift and harbor tug navigation rescue. Pilot a rescue cutter across shifting tidal currents to tow stranded buoys back to safe harbor moorings.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/beacon-buoy_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bellows-anvil",
+    "title": "Bellows & Anvil",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Thermodynamics and timing craft arcade game. Pump forge bellows, strike glowing steel on the anvil in rhythm, and quench in oil or water to temper blades.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bellows-anvil_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bio-hazard",
+    "title": "Bio Hazard",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time macrophage patrol and antibody immune defense strategy against mutating pathogens in vascular flow fields.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bio-hazard_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
+    "id": "boid-shepherd",
+    "title": "Boid Shepherd",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic dog-whistle flocking and predator-exclusion herding game. Steer 80+ autonomous boid agents through canyon gates using directional whistle ripples.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/boid-shepherd_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "borehole-miner_your-name",
+    "title": "Borehole Miner",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Subterranean drill rig, heat-sink and mineral ore extraction strategy.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/borehole-miner_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "brick-breaker-dx_babin",
     "title": "Neon Brick Breaker DX: Cyber Shatter",
     "category": "Arcade",
@@ -123,6 +273,55 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": true,
     "difficulty": "All Skill Levels"
+  },
+  {
+    "id": "cable-car_babin",
+    "title": "Cable Car",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Mountain gorge counterweight winch and crosswind sway operator. Modulate haulage winches and swing-damping brakes to ferry cabins safely across gusty gorges.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cable-car_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "canal-tug_babin",
+    "title": "Canal Tug",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Narrow-channel buoyancy lock and inertial barge pilot game. Maneuver a heavy barge through tight lock chambers with anisotropic water drag and bow thrusters.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/canal-tug_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cargo-crane",
+    "title": "Cargo Crane",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Gantry counterweight container stacking and floating barge wave-sway balance simulator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cargo-crane_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
   },
   {
     "id": "chrono-breakout_babin",
@@ -166,6 +365,27 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "chrono-heist",
+    "title": "Chrono Heist",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-timeline self-coop puzzle platformer where you record action loops and cooperate with your past ghost clones.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/chrono-heist_babin/index.html",
+    "tags": [
+      "time-travel",
+      "platformer",
+      "clone",
+      "puzzle",
+      "cyberpunk",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "chrono-laser-mirror_babin",
@@ -248,6 +468,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "cipher-signal",
+    "title": "Cipher Signal",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Frequency-hopping jammer evasion and Morse burst arcade game. Retune carrier frequencies across a live RF waterfall spectrogram to dodge sweeping jammers while transmitting packets.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cipher-signal_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "circuit-breaker_your-joitapaul",
     "title": "Circuit Breaker",
     "category": "Puzzle",
@@ -284,6 +520,43 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "circuit-hashi",
+    "title": "Circuit Hashi",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Procedural planar island-bridge graph deduction puzzle inspired by Hashiwokakero with circuit board aesthetics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/circuit-hashi_babin/index.html",
+    "tags": [
+      "puzzle",
+      "graph-theory",
+      "hashi",
+      "logic",
+      "procedural",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "clockwork-escapement_your-name",
+    "title": "Clockwork Escapement",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Gear ratio, mechanical train and mainspring pendulum timing puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/clockwork-escapement_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "code-breaker_babin",
@@ -1080,6 +1353,27 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-01"
   },
   {
+    "id": "deep-bore",
+    "title": "Deep Bore",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Procedural destructible subterranean drill and oxygen management roguelite with falling boulders and rig upgrades.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/deep-bore_babin/index.html",
+    "tags": [
+      "mining",
+      "roguelite",
+      "procedural",
+      "physics",
+      "upgrades",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "deep-sea-explorer_mistu7debnath",
     "title": "Deep Sea Explorer",
     "category": "Adventure",
@@ -1162,6 +1456,59 @@ const GAMES_REGISTRY = [
     "featured": true,
     "difficulty": "All Skill Levels",
     "releaseDate": "2026-11-03"
+  },
+  {
+    "id": "drawbridge-keeper_babin",
+    "title": "Drawbridge Keeper",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Bascule counterweight gear-lock and river-convoy traffic simulation. Operate dual-leaf bascule bridge elevation and safety gates to pass ships and road trams.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/drawbridge-keeper_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "echo-cavern_your-name",
+    "title": "Echo Cavern",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Blind echolocation stealth and acoustic pulse maze navigator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/echo-cavern_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "echo-chamber",
+    "title": "Echo Chamber",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Pitch-black sensory stealth horror maze navigator guided strictly by raycasted bouncing sonar pulses.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/echo-chamber_babin/index.html",
+    "tags": [
+      "stealth",
+      "horror",
+      "sonar",
+      "raycasting",
+      "procedural",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "escape-room_debasmita",
@@ -1267,6 +1614,38 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "glassblower-loop",
+    "title": "Glassblower Loop",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Centrifugal molten-parison shaping and annealing arcade game. Rotate molten glass, pulse blow-pipe air pressure, and shape with a graphite paddle to match target vessel silhouettes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/glassblower-loop_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "glyph-weaver_your-name",
+    "title": "Glyph Weaver",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based runic spell-grid and elemental conduit chain tactics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/glyph-weaver_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "gravity-well_babin",
     "title": "Gravity Well: Singularity Slingshot",
     "category": "Puzzle",
@@ -1310,6 +1689,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-01"
   },
   {
+    "id": "gyro-courier_your-name",
+    "title": "Gyro Courier",
+    "category": "Platformer",
+    "lucideIcon": "gamepad-2",
+    "description": "Two-wheeled self-balancing cargo delivery platformer with inverted pendulum physics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/gyro-courier_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "haunted-house_debasmita",
     "title": "Haunted House: The Curse Within",
     "category": "Adventure",
@@ -1332,6 +1727,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "heliostat-array_babin",
+    "title": "Heliostat Array",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Solar-tower mirror focusing and cloud-shadow tracking strategy. Steer concentric rings of solar mirrors to keep a molten-salt receiver tower at optimal temperature.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/heliostat-array_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "hex-match_babin",
     "title": "Hex Match: Prismatic Tile Connect",
     "category": "Puzzle",
@@ -1351,6 +1762,23 @@ const GAMES_REGISTRY = [
     ],
     "stars": 15,
     "featured": true,
+    "difficulty": "Medium"
+  },
+  {
+    "id": "hexa-alchemist",
+    "title": "Hexa Alchemist",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based directional elemental transmutation hexagonal strategy and puzzle duel.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/hexa-alchemist_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
     "difficulty": "Medium"
   },
   {
@@ -1398,6 +1826,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "kiln-master_babin",
+    "title": "Kiln Master",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pottery wheel radial contouring and glaze firing craft game. Sculpt spinning clay cylinders to match 12 target ceramic silhouettes while balancing rotational wobble.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/kiln-master_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "kingdom-maker_mistu7debnath",
     "title": "Kingdom Maker",
     "category": "Strategy",
@@ -1421,6 +1865,55 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-08"
   },
   {
+    "id": "laser-loom",
+    "title": "Laser Loom",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Beat-quantized rotating prism deflector rhythm survival arena synchronized to Web Audio hardware clock.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/laser-loom_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
+    "id": "lighthouse-lens_babin",
+    "title": "Lighthouse Fresnel",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Rotating lens beam timing and reef-warning maritime arcade. Regulate a rotating Fresnel lens clockwork to signal ships past reefs without wasting lamp oil.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lighthouse-lens_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "locksmith-gears_babin",
+    "title": "Locksmith Gears",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Planetary epicyclic gear-train torque and ratio puzzle. Couple sun, planet, and ring gears to match target angular velocities and unlock 12 vault mechanisms.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/locksmith-gears_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lunar-landing-protocol_joitapaul",
     "title": "Lunar Landing Protocol",
     "category": "Arcade",
@@ -1436,6 +1929,39 @@ const GAMES_REGISTRY = [
       "Space",
       "Simulation",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "magma-forge",
+    "title": "Magma Forge",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based conveyor belt, blast furnace thermodynamic heating, and ingot smelting factory puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/magma-forge_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "hard"
+  },
+  {
+    "id": "magnetic-drift_your-name",
+    "title": "Magnetic Drift",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Polarity-switching orbital slingshot racer across charged electromagnetic pylons.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/magnetic-drift_babin/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -1519,6 +2045,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "microgrid-balance",
+    "title": "Microgrid Balance",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time electrical power grid dispatcher. Prevent 60Hz frequency blackouts by dispatching peaking turbines, battery banks, and pumped hydro during weather events.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/microgrid-balance_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "midnight-graveyard_joitapaul",
     "title": "Midnight Graveyard: Lantern Run",
     "category": "Adventure",
@@ -1533,6 +2075,39 @@ const GAMES_REGISTRY = [
       "Maze",
       "Adventure",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "mirror-sanctum",
+    "title": "Mirror Sanctum",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based dual-guardian symmetrical grid movement puzzle with mirrored reflection, gates, and desync mechanics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/mirror-sanctum_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
+    "id": "mycelium-web_your-name",
+    "title": "Mycelium Web",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Nutrient-network bio-expansion and fungal territory colonization strategy.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/mycelium-web_babin/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -1619,6 +2194,27 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "neon-checkers",
+    "title": "Neon Checkers",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Classic checkers on a neon grid. Forced captures, multi-jumps, kings, and a local minimax AI with three difficulty levels, or play a friend on the same device.",
+    "author": "adity790",
+    "github": "adity790",
+    "role": "Game Developer",
+    "path": "games/neon-checkers_adity790/index.html",
+    "tags": [
+      "Board",
+      "Classic",
+      "AI",
+      "2 Player"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "All Skill Levels",
+    "releaseDate": "2026-11-30"
   },
   {
     "id": "neon-darts_babin",
@@ -1986,6 +2582,40 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "orbital-tug",
+    "title": "Orbital Tug",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Zero-G Newtonian salvage physics simulation with Verlet elastic tow cable and space hazards.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/orbital-tug_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
+    "id": "packet-storm",
+    "title": "Packet Storm",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time cybersecurity network defense and packet routing game. Balance link bandwidth and filter cyber threats.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/packet-storm_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
     "id": "parcel-panic_joitapaul",
     "title": "Parcel Panic: Conveyor Shift",
     "category": "Puzzle",
@@ -2000,6 +2630,60 @@ const GAMES_REGISTRY = [
       "Strategy",
       "Logic",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pendulum-swing",
+    "title": "Pendulum Swing",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Precision momentum-based grappling hook cavern platformer with continuous angular physics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pendulum-swing_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
+    "id": "periscope-hunt",
+    "title": "Periscope Hunt",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Naval tactical submarine simulator. Triangulate target range and heading from passive hydrophone bearing-time plots and fire lead-compensated torpedoes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/periscope-hunt_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "phantom-ricochet",
+    "title": "Phantom Ricochet",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Top-down stealth sniper game featuring ray-segment ricochet physics, vision-cone guard AI, and acoustic noise rings.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/phantom-ricochet_babin/index.html",
+    "tags": [
+      "stealth",
+      "physics",
+      "ricochet",
+      "tactical",
+      "sniper",
+      "canvas"
     ],
     "stars": 25,
     "featured": false
@@ -2061,6 +2745,22 @@ const GAMES_REGISTRY = [
       "Reflex",
       "Sorting",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "prism-foundry_your-name",
+    "title": "Prism Foundry",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Dichroic beam splitting and additive RGB optical laser color mixing lab puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/prism-foundry_babin/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -2324,6 +3024,54 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "rail-handcar_babin",
+    "title": "Rail Handcar",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Dual-lever pumping momentum and mine-switch stunt racer. Alternate A/D strokes to build flywheel torque and leap across broken mine trestle gaps.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rail-handcar_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "relay-canyon_babin",
+    "title": "Relay Canyon",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic whisper-dish and parabolic mirror sound puzzle. Position directional baffles to bounce voice beacons around canyon walls to target receivers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/relay-canyon_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "relay-rush_your-name",
+    "title": "Relay Rush",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "High-speed laser-link satellite constellation networker with Keplerian orbital physics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/relay-rush_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "retro-space-lander_babin",
     "title": "Retro Space Lander: Apollo Lunar Descent",
     "category": "Arcade",
@@ -2369,6 +3117,71 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-07"
   },
   {
+    "id": "seismo-trace_babin",
+    "title": "Seismo Trace",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tectonic P-wave and S-wave epicenter triangulation rescue. Read 3-station seismograph waveforms, measure S-P arrival lag, and pinpoint faultline epicenters.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/seismo-trace_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "semaphore-post_babin",
+    "title": "Semaphore Post",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Coastal signal-tower flag encoding and fog-relay arcade. Encode maritime semaphore flag angles under time pressure to relay distress messages across beacon towers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/semaphore-post_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "signal-forge_your-name",
+    "title": "Signal Forge",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Logic gate breadboard circuit routing and multi-cycle timing diagram puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/signal-forge_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "signal-relay",
+    "title": "Signal Relay",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Optical fiber wavelength splitter, prism router, and RGB additive receiver puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/signal-relay_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "medium"
+  },
+  {
     "id": "skyline-relic_hrshjswniii",
     "title": "Skyline Relic: The Sunken City",
     "category": "Platformer",
@@ -2387,6 +3200,23 @@ const GAMES_REGISTRY = [
     ],
     "stars": 0,
     "featured": false
+  },
+  {
+    "id": "sluice-lock",
+    "title": "Sluice Lock",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sluice-lock_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
   },
   {
     "id": "solar-flare_babin",
@@ -2493,6 +3323,39 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "subspace-sonar",
+    "title": "Subspace Sonar",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Tactical submarine stealth and wire-guided torpedo combat simulator with ocean thermocline acoustics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/subspace-sonar_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Hard"
+  },
+  {
+    "id": "switchyard-boss",
+    "title": "Switchyard Boss",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time railway dispatch puzzle. Toggle track switches and semaphore signals to route multi-car trains into matching platforms without collisions.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/switchyard-boss_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "synth-says_babin",
     "title": "Synth-Wave Simon Says",
     "category": "Retro",
@@ -2572,6 +3435,59 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "tectonic-shift",
+    "title": "Tectonic Shift",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Hex-grid plate subduction and geological stress balancing strategy game with cascading quake chain-reactions.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tectonic-shift_babin/index.html",
+    "tags": [
+      "hex-grid",
+      "tactical",
+      "geology",
+      "chain-reaction",
+      "simulation",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "tethered-rover",
+    "title": "Tethered Rover",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Dual-anchor winch and cliff-face planetary exploration game. Fire piton winches, rappel down jagged crater walls, and collect sample cores.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tethered-rover_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "thermal-updraft_your-name",
+    "title": "Thermal Updraft",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Glider soaring and ridge-lift atmospheric endurance flight simulator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/thermal-updraft_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tidal-tunnels_joitapaul",
     "title": "Tidal Tunnels",
     "category": "Arcade",
@@ -2590,6 +3506,38 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Intermediate"
+  },
+  {
+    "id": "tide-sculptor_your-name",
+    "title": "Tide Sculptor",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Coastal wave-breaker and erosion defense physics sandbox.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tide-sculptor_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "timber-truss_your-name",
+    "title": "Timber Truss",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Load-bearing bridge stress and buckling physics builder.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/timber-truss_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "time-warp_mistu7debnath",
@@ -2611,6 +3559,59 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": true,
     "difficulty": "All Skill Levels"
+  },
+  {
+    "id": "vault-cracker_your-name",
+    "title": "Vault Cracker",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic pin-tumbler and stethoscope lockpicking challenge.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/vault-cracker_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "vector-interceptor_your-name",
+    "title": "Vector Interceptor",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Minimalist vector-CRT radar defense and ballistic flak lead-prediction simulator.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/vector-interceptor_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "volt-vector",
+    "title": "Volt Vector",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "High-speed dual-polarity magnetic rail-grinding arcade speedrunner with attraction/repulsion dynamics.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/volt-vector_babin/index.html",
+    "tags": [
+      "speedrunner",
+      "polarity",
+      "magnetism",
+      "runner",
+      "arcade",
+      "canvas"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "wave-rider_babin",
@@ -2635,6 +3636,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "weir-gate_babin",
+    "title": "Weir Gate",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Mountain reservoir spillway and hydroelectric flood-control puzzle. Balance snowmelt inflows across stepped spillways, surge basins, and hydro-turbines without overtopping levees.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/weir-gate_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "whack-a-bug_babin",
     "title": "Whack-A-Bug Panic",
     "category": "Arcade",
@@ -2652,6 +3669,22 @@ const GAMES_REGISTRY = [
     ],
     "stars": 33,
     "featured": true
+  },
+  {
+    "id": "windward-tack",
+    "title": "Windward Tack",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Sailboat apparent-wind polar vector & regatta racing. Trim sails, tack upwind across buoy gates, and race an AI ghost rival.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/windward-tack_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   }
 ];
 
@@ -2663,7 +3696,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 987,
+    "commits": 994,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -2683,20 +3716,36 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 687,
-    "gamesCount": 76,
+    "commits": 855,
+    "gamesCount": 136,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
     "bonusPts": 0,
     "contributions": [
+      "Acoustic Echo",
+      "Aqueduct Siphon",
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
+      "Bastion Siege",
+      "Bathyscaphe Dive",
+      "Beacon Buoy",
+      "Bellows & Anvil",
+      "Bio Hazard",
+      "Boid Shepherd",
+      "Borehole Miner",
+      "Cable Car",
+      "Canal Tug",
+      "Cargo Crane",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
+      "Chrono Heist",
       "Chrono Laser Mirror",
       "Chrono Portal Jump",
       "Chrono-Shift: Temporal Paradox",
+      "Cipher Signal",
+      "Circuit Hashi",
+      "Clockwork Escapement",
       "Coolant Flow",
       "Cosmic Orbit Slingshot",
       "Cryptic Code Breaker: Mastermind Terminal",
@@ -2725,10 +3774,28 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber Traffic Control",
       "Cyber-Katana: Neon Deflector",
       "Cyber-Sudoku: Neon Matrix 9x9",
+      "Deep Bore",
       "Detective Mystery: Neo-Tokyo Syndicate",
+      "Drawbridge Keeper",
+      "Echo Cavern",
+      "Echo Chamber",
+      "Glassblower Loop",
+      "Glyph Weaver",
       "Gravity Well: Singularity Slingshot",
+      "Gyro Courier",
+      "Heliostat Array",
       "Hex Match: Prismatic Tile Connect",
+      "Hexa Alchemist",
       "Hyper Spin Blaster",
+      "Kiln Master",
+      "Laser Loom",
+      "Lighthouse Fresnel",
+      "Locksmith Gears",
+      "Magma Forge",
+      "Magnetic Drift",
+      "Microgrid Balance",
+      "Mirror Sanctum",
+      "Mycelium Web",
       "Neon Beat Runner",
       "Neon Bowling DX",
       "Neon Brick Breaker DX: Cyber Shatter",
@@ -2746,6 +3813,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Solitaire",
       "Neon Wave Matcher",
       "Orbital Gravity Lasso",
+      "Orbital Tug",
+      "Packet Storm",
+      "Pendulum Swing",
+      "Periscope Hunt",
+      "Phantom Ricochet",
+      "Prism Foundry",
       "Quantum 2048",
       "Quantum Match Matrix",
       "Quantum Minesweeper",
@@ -2754,18 +3827,38 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Rail Handcar",
+      "Relay Canyon",
+      "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
+      "Seismo Trace",
+      "Semaphore Post",
+      "Signal Forge",
+      "Signal Relay",
+      "Sluice Lock",
       "Solar Flare: Stellar Shield Defense",
       "Space Invaders 2026",
       "Stellar Echo Catcher",
       "Stellar Miner Probe",
       "Stellar Warp Runner",
+      "Subspace Sonar",
+      "Switchyard Boss",
       "Synth Wave Surfer",
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
+      "Tectonic Shift",
+      "Tethered Rover",
+      "Thermal Updraft",
+      "Tide Sculptor",
+      "Timber Truss",
+      "Vault Cracker",
+      "Vector Interceptor",
+      "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
-      "Whack-A-Bug Panic"
+      "Weir Gate",
+      "Whack-A-Bug Panic",
+      "Windward Tack"
     ]
   },
   {
@@ -2833,7 +3926,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 149,
+    "commits": 175,
     "gamesCount": 1,
     "mechanicsBonus": 0,
     "platformPRs": 1,
@@ -2930,6 +4023,21 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
+    "name": "adity790",
+    "github": "adity790",
+    "avatarInitial": "A",
+    "role": "Game Developer",
+    "commits": 1,
+    "gamesCount": 1,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Neon Checkers"
+    ]
+  },
+  {
     "name": "Abhishek",
     "github": "Anshuu2004",
     "avatarInitial": "A",
@@ -2949,22 +4057,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "trunalpatil",
     "avatarInitial": "T",
     "role": "Contributor (NSOC '26)",
-    "commits": 9,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "sumittiwari",
-    "github": "sumittiwari",
-    "avatarInitial": "S",
-    "role": "Contributor (NSOC '26)",
-    "commits": 7,
+    "commits": 12,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -2979,7 +4072,37 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "harshvardhanagrawal",
     "avatarInitial": "H",
     "role": "Contributor (NSOC '26)",
-    "commits": 4,
+    "commits": 10,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "sumittiwari",
+    "github": "sumittiwari",
+    "avatarInitial": "S",
+    "role": "Contributor (NSOC '26)",
+    "commits": 8,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "khushishah",
+    "github": "khushishah",
+    "avatarInitial": "K",
+    "role": "Contributor (NSOC '26)",
+    "commits": 6,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -3020,21 +4143,6 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "khushishah",
-    "github": "khushishah",
-    "avatarInitial": "K",
-    "role": "Contributor (NSOC '26)",
-    "commits": 2,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
     "name": "khushishah0307",
     "github": "khushishah0307",
     "avatarInitial": "K",
@@ -3055,6 +4163,21 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "S",
     "role": "Contributor (NSOC '26)",
     "commits": 2,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "adityashrivastav",
+    "github": "adityashrivastav",
+    "avatarInitial": "A",
+    "role": "Contributor (NSOC '26)",
+    "commits": 1,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,

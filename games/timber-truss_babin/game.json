@@ -1,0 +1,15 @@
+{
+  "id": "timber-truss_your-name",
+  "name": "Timber Truss",
+  "description": "Load-bearing bridge stress and buckling physics builder.",
+  "category": "simulation",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "Click & Drag": "Draw pin-jointed truss beams",
+    "1 - 3": "Select Road Deck, Timber Strut, or Steel Cable",
+    "Space": "Run vehicle load test"
+  },
+  "title": "Timber Truss",
+  "github": "Babin123456"
+}

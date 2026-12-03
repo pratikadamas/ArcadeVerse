@@ -1,0 +1,9 @@
+{
+  "id": "acoustic-echo",
+  "title": "Acoustic Echo",
+  "description": "Delay-line rhythm looping & harmonic resonance puzzle. Place angled sound reflectors on a grid so beat-synced pulses strike target chimes in unison.",
+  "category": "Puzzle",
+  "controls": "Click Grid: Place/Rotate Reflector | Right-Click: Remove | Space: Play/Stop | R: Reset | H: How to Play",
+  "author": "Babin",
+  "github": "Babin123456"
+}

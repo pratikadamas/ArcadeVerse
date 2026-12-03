@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clockwork Escapement - Gear Ratio Timing Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="clock-container">
+    <header class="clock-header">
+      <div class="header-left">
+        <h1 class="game-title">CLOCKWORK ESCAPEMENT</h1>
+        <span id="level-badge" class="badge">CHRONOMETER 1 / 12</span>
+      </div>
+      <div class="header-horology">
+        <div class="horology-item">
+          <span class="horology-label">MAINSPRING</span>
+          <span id="spring-val" class="horology-val">WOUND (100%)</span>
+        </div>
+        <div class="horology-item">
+          <span class="horology-label">TARGET RATIO</span>
+          <span id="target-ratio-val" class="horology-val">1 : 4.00 CW</span>
+        </div>
+        <div class="horology-item">
+          <span class="horology-label">ACTUAL RATIO</span>
+          <span id="actual-ratio-val" class="horology-val">0.00</span>
+        </div>
+        <div class="horology-item">
+          <span class="horology-label">STATUS</span>
+          <span id="status-val" class="horology-val pending">STOPPED</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-release" class="clock-btn primary">RELEASE SPRING (SPACE)</button>
+        <button id="btn-reset" class="clock-btn secondary">RESET</button>
+        <button id="btn-help" class="clock-btn secondary">HOW TO PLAY</button>
+      </div>
+    </header>
+
+    <div class="clock-main">
+      <aside class="gear-palette">
+        <h2 class="palette-title">GEAR INVENTORY</h2>
+        <div class="gear-items">
+          <div class="gear-card" data-teeth="8">
+            <span class="gear-name">8-Tooth Pinion</span>
+            <span class="gear-radius">R: 24px</span>
+          </div>
+          <div class="gear-card" data-teeth="12">
+            <span class="gear-name">12-Tooth Wheel</span>
+            <span class="gear-radius">R: 36px</span>
+          </div>
+          <div class="gear-card" data-teeth="16">
+            <span class="gear-name">16-Tooth Wheel</span>
+            <span class="gear-radius">R: 48px</span>
+          </div>
+          <div class="gear-card" data-teeth="24">
+            <span class="gear-name">24-Tooth Wheel</span>
+            <span class="gear-radius">R: 72px</span>
+          </div>
+          <div class="gear-card" data-teeth="32">
+            <span class="gear-name">32-Tooth Cog</span>
+            <span class="gear-radius">R: 96px</span>
+          </div>
+        </div>
+        <div class="canyon-nav">
+          <button id="btn-prev-lvl" class="clock-btn secondary">PREV</button>
+          <button id="btn-next-lvl" class="clock-btn secondary">NEXT</button>
+        </div>
+      </aside>
+
+      <div class="canvas-area">
+        <canvas id="clock-canvas" width="760" height="520"></canvas>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="help-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>HOW TO PLAY CLOCKWORK ESCAPEMENT</h2>
+          <button id="btn-close-modal" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Goal:</strong> Mesh gears across mounting pegs to link the input escapement drive to the target clockwork dial at the exact specified gear ratio and rotational direction.</p>
+          <ul>
+            <li><strong>Gear Ratio Physics:</strong> When two gears with tooth counts N1 and N2 mesh, angular velocity couples inversely with reversal of direction: <code>w2 = -w1 * (N1 / N2)</code>!</li>
+            <li><strong>Mechanical Jam Detection:</strong> If a gear meshes simultaneously with two gears rotating in conflicting directions, the mechanism jams!</li>
+            <li><strong>Mounting:</strong> Drag gears from the inventory onto empty plate pegs.</li>
+            <li><strong>Verification:</strong> Click 'RELEASE SPRING' to run the escapement train. If output dial velocity matches the target, the level clears!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
