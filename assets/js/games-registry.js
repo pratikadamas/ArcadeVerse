@@ -16,6 +16,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "aqueduct-siphon_babin",
+    "title": "Aqueduct Siphon",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Roman gravity-grade channel and inverted-siphon stone puzzle. Build masonry arches and sealed lead siphons obeying hydrostatic head pressure across 12 valleys.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/aqueduct-siphon_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "asteroid-miner_babin",
     "title": "Asteroid Miner: Deep Space Extraction",
     "category": "Arcade",
@@ -1816,6 +1832,22 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Hard"
+  },
+  {
+    "id": "lighthouse-lens_babin",
+    "title": "Lighthouse Fresnel",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Rotating lens beam timing and reef-warning maritime arcade. Regulate a rotating Fresnel lens clockwork to signal ships past reefs without wasting lamp oil.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lighthouse-lens_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "locksmith-gears_babin",
@@ -3636,14 +3668,15 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 850,
-    "gamesCount": 131,
+    "commits": 852,
+    "gamesCount": 133,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
     "bonusPts": 0,
     "contributions": [
       "Acoustic Echo",
+      "Aqueduct Siphon",
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Bastion Siege",
@@ -3705,6 +3738,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hyper Spin Blaster",
       "Kiln Master",
       "Laser Loom",
+      "Lighthouse Fresnel",
       "Locksmith Gears",
       "Magma Forge",
       "Magnetic Drift",
