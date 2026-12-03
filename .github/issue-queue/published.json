@@ -2464,5 +2464,35 @@
     "title": "[Feature/Physics]: Gyroscopic Precession, Nutation & Conservation of Angular Momentum Sandbox",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2202",
     "published_at": "2026-12-03T06:56:10.349Z"
+  },
+  {
+    "number": 2203,
+    "title": "[Feature/Physics]: Catenary Suspension Curve, Thrust-Line Masonry Arch & Load-Bearing Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2203",
+    "published_at": "2026-12-03T12:25:51.982Z"
+  },
+  {
+    "number": 2204,
+    "title": "[Feature/Physics]: 2D Brownian Motion, Langevin Drift-Diffusion & Einstein Mean-Square Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2204",
+    "published_at": "2026-12-03T12:26:06.364Z"
+  },
+  {
+    "number": 2205,
+    "title": "[Feature/Algorithms]: Burrows-Wheeler Transform (BWT), Move-to-Front & Inverse Reconstruction Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2205",
+    "published_at": "2026-12-03T12:26:22.726Z"
+  },
+  {
+    "number": 2206,
+    "title": "[Feature/Algorithms]: Tarjan's Strongly Connected Components (SCC) & Bridge-Articulation Graph Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2206",
+    "published_at": "2026-12-03T12:26:38.991Z"
+  },
+  {
+    "number": 2207,
+    "title": "[Feature/Algorithms]: Bellman-Ford Negative-Cycle Detector & Floyd-Warshall All-Pairs Matrix Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2207",
+    "published_at": "2026-12-03T12:26:52.142Z"
   }
 ]

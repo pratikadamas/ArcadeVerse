@@ -1,45 +1,5 @@
 [
   {
-    "title": "[Feature/Physics]: Catenary Suspension Curve, Thrust-Line Masonry Arch & Load-Bearing Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks an architectural statics sandbox demonstrating Hooke's inverted **Catenary vs. Parabola** principle and masonry voussoir **thrust-line stability** under moving point loads.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/catenary-arch-lab.js` and `assets/css/catenary-arch-lab.css` (250+ LOC):\n   - Implement exact hyperbolic cosine (`a * cosh(x / a)`) catenary solver, discrete hanging chain / inverted arch voussoir blocks, funicular thrust-line calculator, and draggable heavy cart load.\n2. Pure Vanilla JS/2D Canvas/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-catenary-arch-lab.js` (`node:test`) verifying arc-length formula `L = 2 * a * sinh(w / (2a))` and thrust-line exit collapse detection.\n\n## Acceptance Criteria\n- [ ] Moving the crown load shifts the live thrust line and highlights hinge-failure joints if it exits the stone core.\n- [ ] Unit test `scripts/test-catenary-arch-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Physics]: 2D Brownian Motion, Langevin Drift-Diffusion & Einstein Mean-Square Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no statistical mechanics visualizer demonstrating **2D Brownian random walks**, **Langevin viscous damping**, and **Einstein's Mean-Squared Displacement (`<r^2> = 4Dt`)** scaling.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/brownian-diffusion-lab.js` and `assets/css/brownian-diffusion-lab.css` (250+ LOC):\n   - Simulate hundreds of colliding bath molecules buffeting a heavy pollen tracer particle (or an ensemble of random walkers), plotting live `<r^2>(t)` vs. theoretical `4Dt` slope.\n2. Pure Vanilla JS/2D Canvas/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-brownian-diffusion-lab.js` (`node:test`) verifying zero-mean unbiased displacement and linear MSD growth over ensemble trials.\n\n## Acceptance Criteria\n- [ ] Temperature and viscosity sliders visibly alter collision speed and MSD diffusion slope.\n- [ ] Unit test `scripts/test-brownian-diffusion-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Algorithms]: Burrows-Wheeler Transform (BWT), Move-to-Front & Inverse Reconstruction Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no data-compression pipeline visualizer explaining how the **Burrows-Wheeler Transform (BWT)**, **Move-to-Front (MTF)** coding, and **LF-Mapping** achieve reversible block sorting.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/bwt-transform-lab.js` and `assets/css/bwt-transform-lab.css` (250+ LOC):\n   - Implement interactive cyclic rotation matrix sorter, `F` and `L` column LF-mapping step-by-step inverse decoder, MTF rank-list encoder, and run-length compression ratio readout.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-bwt-transform-lab.js` (`node:test`) verifying exact lossless round-trip `inverseBWT(bwt(s)) === s` and `inverseMTF(mtf(s)) === s` on arbitrary strings.\n\n## Acceptance Criteria\n- [ ] Hovering characters in column `L` highlights their LF-mapped counterpart in column `F`.\n- [ ] Unit test `scripts/test-bwt-transform-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Algorithms]: Tarjan's Strongly Connected Components (SCC) & Bridge-Articulation Graph Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a structural graph-connectivity debugger visualizing **Tarjan's `disc` / `low` DFS timestamps**, **Strongly Connected Components (SCC)** on directed graphs, and **Cut Vertices / Bridges** on undirected graphs.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/tarjan-scc-lab.js` and `assets/css/tarjan-scc-lab.css` (260+ LOC):\n   - Implement interactive directed/undirected graph editor with step-by-step DFS call stack, `disc[u]` / `low[u]` node badges, SCC color clustering, and bridge/articulation highlighting.\n2. Pure Vanilla JS/2D Canvas/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-tarjan-scc-lab.js` (`node:test`) verifying exact SCC partitions, bridge edge sets, and articulation points on cyclic & disconnected graphs.\n\n## Acceptance Criteria\n- [ ] Stepping through DFS visibly updates `low-link` values and pops completed SCC subgraphs.\n- [ ] Unit test `scripts/test-tarjan-scc-lab.js` passes cleanly under `node`."
-  },
-  {
-    "title": "[Feature/Algorithms]: Bellman-Ford Negative-Cycle Detector & Floyd-Warshall All-Pairs Matrix Lab",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no weighted-graph negative-edge debugger comparing **Bellman-Ford `V-1` relaxation passes** (with negative-cycle traceback) against **Floyd-Warshall's `O(V^3)` distance matrix**.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/shortest-path-matrix-lab.js` and `assets/css/shortest-path-matrix-lab.css` (260+ LOC):\n   - Implement editable signed-weight directed graph canvas paired with a live `N x N` distance & predecessor matrix highlighting pivot node `k` and relaxed cells.\n2. Pure Vanilla JS/2D Canvas/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-shortest-path-matrix-lab.js` (`node:test`) verifying shortest paths with negative weights and accurate negative-cycle detection.\n\n## Acceptance Criteria\n- [ ] Introducing a negative-weight loop triggers clear cycle-ring highlighting and `-Infinity` warning.\n- [ ] Unit test `scripts/test-shortest-path-matrix-lab.js` passes cleanly under `node`."
-  },
-  {
     "title": "[Feature/Algorithms]: 2D KD-Tree Spatial Partitioning, Nearest-Neighbor & Range-Query Debugger",
     "labels": [
       "nsoc26",
