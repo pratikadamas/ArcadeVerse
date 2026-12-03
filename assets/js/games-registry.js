@@ -1663,6 +1663,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "heliostat-array_babin",
+    "title": "Heliostat Array",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Solar-tower mirror focusing and cloud-shadow tracking strategy. Steer concentric rings of solar mirrors to keep a molten-salt receiver tower at optimal temperature.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/heliostat-array_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "hex-match_babin",
     "title": "Hex Match: Prismatic Tile Connect",
     "category": "Puzzle",
@@ -2928,6 +2944,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "rail-handcar_babin",
+    "title": "Rail Handcar",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Dual-lever pumping momentum and mine-switch stunt racer. Alternate A/D strokes to build flywheel torque and leap across broken mine trestle gaps.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rail-handcar_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "relay-canyon_babin",
     "title": "Relay Canyon",
     "category": "Puzzle",
@@ -3604,8 +3636,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 848,
-    "gamesCount": 129,
+    "commits": 850,
+    "gamesCount": 131,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3667,6 +3699,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Glyph Weaver",
       "Gravity Well: Singularity Slingshot",
       "Gyro Courier",
+      "Heliostat Array",
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hyper Spin Blaster",
@@ -3709,6 +3742,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Rail Handcar",
       "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
