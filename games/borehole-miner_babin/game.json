@@ -1,0 +1,15 @@
+{
+  "id": "borehole-miner_your-name",
+  "name": "Borehole Miner",
+  "description": "Subterranean drill rig, heat-sink and mineral ore extraction strategy.",
+  "category": "arcade",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "WASD / Arrow Keys": "Steer drill rig & mine adjacent rock",
+    "C": "Inject liquid coolant",
+    "Space": "Return to surface / Refuel"
+  },
+  "title": "Borehole Miner",
+  "github": "Babin123456"
+}

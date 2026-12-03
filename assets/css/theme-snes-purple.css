@@ -1,0 +1,81 @@
+/* 1991 Super Nintendo Lavender-Violet Concave Shell Aesthetic Theme Studio Styles */
+:root {
+  /* SNES NA 1991 Console Palette */
+  --snes-shell-light: #d4d3d8;
+  --snes-shell-dark: #8e8d94;
+  --snes-lavender: #a69cd6;
+  --snes-violet: #523091;
+  --snes-ink: #1e1c26;
+  --snes-slot-grey: #68676f;
+
+  /* Theme tokens */
+  --snes-bg: #c8c7ce;
+  --snes-surface: #d8d7dc;
+  --snes-card-bg: #e2e1e6;
+  --snes-border: var(--snes-shell-dark);
+  --snes-primary: var(--snes-violet);
+  --snes-secondary: var(--snes-lavender);
+  --snes-text: var(--snes-ink);
+}
+
+body.theme-snes-purple-1991 {
+  background-color: var(--snes-bg) !important;
+  color: var(--snes-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Mode-7 Perspective Grid Backdrop */
+body.theme-snes-purple-1991.snes-mode7-active {
+  background-image: 
+    linear-gradient(rgba(142, 141, 148, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142, 141, 148, 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center bottom;
+}
+
+/* Two-tone grey shell cards */
+body.theme-snes-purple-1991 .game-card,
+body.theme-snes-purple-1991 .modal-content {
+  background: var(--snes-card-bg) !important;
+  border: 2px solid var(--snes-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 10px rgba(30, 28, 38, 0.15) !important;
+  color: var(--snes-text) !important;
+}
+
+/* Tactile Concave vs Convex Buttons (X/Y concave vs A/B convex) */
+.snes-btn-concave,
+body.theme-snes-purple-1991 .btn-secondary,
+body.theme-snes-purple-1991 .filter-chip {
+  background: var(--snes-lavender) !important;
+  color: #1e1c26 !important;
+  border: 1px solid #7c72ab !important;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.snes-btn-convex,
+body.theme-snes-purple-1991 .btn-primary,
+body.theme-snes-purple-1991 button.active {
+  background: var(--snes-violet) !important;
+  color: #ffffff !important;
+  border: 1px solid #3c206d !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.snes-btn-convex:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(2px);
+}
+
+.snes-btn-concave:active {
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5) !important;
+  transform: translateY(1px);
+}

@@ -1,0 +1,123 @@
+/* Game Modal Neighbor Game Switcher Arrows Styles */
+:root {
+  --neighbor-nav-bg: rgba(15, 23, 42, 0.85);
+  --neighbor-nav-border: #334155;
+  --neighbor-nav-text: #f1f5f9;
+  --neighbor-nav-accent: #38bdf8;
+  --neighbor-nav-hover: rgba(56, 189, 248, 0.15);
+  --neighbor-nav-active: rgba(56, 189, 248, 0.25);
+  --neighbor-nav-disabled: #475569;
+}
+
+.modal-neighbor-nav-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--neighbor-nav-bg);
+  border: 1px solid var(--neighbor-nav-border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.modal-neighbor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: transparent;
+  color: var(--neighbor-nav-text);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+
+.modal-neighbor-btn:hover:not(:disabled) {
+  background: var(--neighbor-nav-hover);
+  border-color: var(--neighbor-nav-accent);
+  color: var(--neighbor-nav-accent);
+  transform: translateY(-1px);
+}
+
+.modal-neighbor-btn:active:not(:disabled) {
+  background: var(--neighbor-nav-active);
+  transform: translateY(0);
+}
+
+.modal-neighbor-btn:focus-visible {
+  outline: 2px solid var(--neighbor-nav-accent);
+  outline-offset: 2px;
+}
+
+.modal-neighbor-btn:disabled,
+.modal-neighbor-btn.is-disabled {
+  color: var(--neighbor-nav-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.modal-neighbor-btn .nav-arrow-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  fill: currentColor;
+  vertical-align: middle;
+}
+
+.modal-neighbor-divider {
+  width: 1px;
+  height: 14px;
+  background-color: var(--neighbor-nav-border);
+}
+
+.modal-neighbor-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #090d16;
+  color: #e2e8f0;
+  border: 1px solid var(--neighbor-nav-border);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.modal-neighbor-btn:hover:not(:disabled) .modal-neighbor-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.modal-neighbor-nav-hidden {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .modal-neighbor-btn span.nav-btn-label {
+    display: none;
+  }
+
+  .modal-neighbor-btn {
+    padding: 0.35rem 0.5rem;
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bathyscaphe Dive — Abyssal Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bd-app">
+    <header class="bd-header">
+      <div class="bd-brand">
+        <svg class="bd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="14" r="6" />
+          <path d="M7 8h10l-1-4H8L7 8z" />
+          <circle cx="12" cy="14" r="2" />
+        </svg>
+        <h1>Bathyscaphe Dive</h1>
+      </div>
+      <div class="bd-hud">
+        <div class="bd-stat"><span class="bd-label">Trench</span><span id="hud-lvl" class="bd-val">1 / 10</span></div>
+        <div class="bd-stat"><span class="bd-label">Depth</span><span id="hud-depth" class="bd-val">0 m</span></div>
+        <div class="bd-stat"><span class="bd-label">Ballast</span><span id="hud-bal" class="bd-val">100%</span></div>
+        <div class="bd-stat"><span class="bd-label">Samples</span><span id="hud-samp" class="bd-val">0 / 3</span></div>
+      </div>
+      <div class="bd-actions">
+        <button id="btn-prev" class="bd-btn">Prev</button>
+        <button id="btn-next" class="bd-btn">Next</button>
+        <button id="btn-drop" class="bd-btn bd-btn-accent">Drop Ballast (Space)</button>
+        <button id="btn-reset" class="bd-btn">Reset</button>
+        <button id="btn-help" class="bd-btn">
+          <svg class="bd-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="bd-stage">
+      <canvas id="bd-canvas" width="900" height="520"></canvas>
+      <div id="bd-banner" class="bd-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="bd-modal" class="bd-modal hidden" role="dialog" aria-modal="true">
+    <div class="bd-modal-card">
+      <div class="bd-modal-head">
+        <h2>How to Play — Bathyscaphe Dive</h2>
+        <button id="btn-close-help" class="bd-btn">Close</button>
+      </div>
+      <div class="bd-modal-body">
+        <p>Descend into the abyssal trench, collect 3 glowing hydrothermal samples, and ascend safely.</p>
+        <ul>
+          <li><strong>Horizontal Thruster:</strong> <code>A / D</code> or <code>Left / Right</code>.</li>
+          <li><strong>Vent Gasoline (Sink):</strong> <code>S</code> or <code>Down</code> to descend faster.</li>
+          <li><strong>Drop Iron Ballast (Ascend):</strong> Press <code>Space</code> or <code>W</code> to shed ballast weight and rise.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* Interactive 2D Double-Slit Wave Interference & Diffraction Canvas Simulator Styles */
+:root {
+  --wave-bg: #030712;
+  --wave-panel-bg: rgba(15, 23, 42, 0.95);
+  --wave-border: #1e293b;
+  --wave-cyan: #06b6d4;
+  --wave-indigo: #6366f1;
+  --wave-text: #f8fafc;
+  --wave-muted: #94a3b8;
+}
+
+.wave-sim-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--wave-bg);
+  color: var(--wave-text);
+  border-radius: 12px;
+  border: 1px solid var(--wave-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.wave-sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--wave-border);
+  padding-bottom: 0.75rem;
+}
+
+.wave-sim-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--wave-cyan), var(--wave-indigo));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wave-sim-workspace {
+  display: grid;
+  grid-template-columns: 1fr 140px 320px;
+  gap: 1rem;
+  align-items: start;
+}
+
+.wave-canvas-wrapper {
+  position: relative;
+  background: #000000;
+  border: 1px solid var(--wave-border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: crosshair;
+}
+
+.wave-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.wave-detector-wrapper {
+  background: #000000;
+  border: 1px solid var(--wave-border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+  height: 100%;
+}
+
+.wave-detector-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wave-controls-panel {
+  background: var(--wave-panel-bg);
+  border: 1px solid var(--wave-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wave-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wave-control-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--wave-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.wave-range {
+  width: 100%;
+  accent-color: var(--wave-cyan);
+}
+
+.wave-select {
+  background: #0b1329;
+  border: 1px solid var(--wave-border);
+  color: var(--wave-text);
+  padding: 0.5rem;
+  border-radius: 6px;
+  outline: none;
+}
+
+.wave-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.wave-btn {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  background: linear-gradient(135deg, var(--wave-cyan), var(--wave-indigo));
+  color: #030712;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.wave-btn:hover {
+  opacity: 0.9;
+}
+
+.wave-btn-secondary {
+  background: #1e293b;
+  color: var(--wave-text);
+  border: 1px solid var(--wave-border);
+}
+
+@media (max-width: 960px) {
+  .wave-sim-workspace {
+    grid-template-columns: 1fr;
+  }
+}

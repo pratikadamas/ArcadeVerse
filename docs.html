@@ -19,7 +19,9 @@
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
   <link rel="stylesheet" href="assets/css/theme-vector-green.css">
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
+  <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/crt-page-transitions.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css">
@@ -169,6 +171,7 @@
               <li><a href="#a11y-audio-beacon" class="docs-nav-link"><i data-lucide="radio"></i> Spatial Audio Beacon</a></li>
               <li><a href="#trophy-engine" class="docs-nav-link"><i data-lucide="award"></i> Trophy Certificate Canvas</a></li>
               <li><a href="#shortcuts-engine" class="docs-nav-link"><i data-lucide="keyboard"></i> Keyboard Shortcuts</a></li>
+              <li><a href="#hardware-bridge" class="docs-nav-link"><i data-lucide="cpu"></i> DIY Hardware Bridge (Serial/BLE)</a></li>
               <li><a href="#recently-played" class="docs-nav-link"><i data-lucide="clock"></i> Quick Resume Engine</a></li>
               <li><a href="#daily-quest" class="docs-nav-link"><i data-lucide="flame"></i> Daily Quest Engine</a></li>
               <li><a href="#scoring-engine" class="docs-nav-link"><i data-lucide="cpu"></i> Scoring & Leaderboard</a></li>
@@ -1119,6 +1122,21 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           </ul>
         </section>
 
+        <!-- DIY Hardware Controller Bridge -->
+        <section class="docs-section" id="hardware-bridge">
+          <span class="docs-section-tag">04 / Platform Subsystems</span>
+          <h2 class="docs-section-title">Web Serial &amp; Web Bluetooth DIY Hardware Bridge</h2>
+          <p class="docs-paragraph">
+            Implemented in <code>assets/js/hardware-arcade-bridge.js</code>, this gateway lets hardware builders connect custom Arduino, ESP32, and Raspberry Pi Pico arcade controllers directly to ArcadeVerse in Chrome/Edge without OS-level drivers:
+          </p>
+          <ul>
+            <li><strong>Web Serial &amp; Web Bluetooth:</strong> Supports USB/UART serial streams (<code>9600</code> to <code>921600</code> baud, default <code>115200</code>) via <code>navigator.serial.requestPort()</code> and wireless BLE GATT notifications via <code>navigator.bluetooth.requestDevice()</code>.</li>
+            <li><strong>Dual Line Protocols:</strong> Parses newline-delimited JSON packets (e.g. <code>{"btnA":1,"joyX":-128}</code>) and single-byte binary bitmasks (<code>0x00..0xFF</code>).</li>
+            <li><strong>Zero-Latency Input Routing:</strong> Emits synthetic <code>KeyboardEvent</code>s directly into <code>#game-iframe</code> and maintains a W3C-compatible virtual Gamepad state snapshot.</li>
+            <li><strong>Graceful Browser Fallback:</strong> Detects unsupported browsers (Safari, Firefox) and displays a clear compatibility notice alongside a built-in Packet Simulator.</li>
+          </ul>
+        </section>
+
         <!-- 13. Recently Played -->
         <section class="docs-section" id="recently-played">
           <span class="docs-section-tag">04 / Platform Subsystems</span>
@@ -1303,6 +1321,9 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           </p>
           <p class="docs-paragraph">
             Playlists are serializable into compact Base64/UTF-8 URL strings that can be shared with friends or imported across browsers with 1-click clipboard integration.
+          </p>
+          <p class="docs-paragraph">
+            Additionally, <code>assets/js/playlist-share-engine.js</code> provides URL hash serialization (<code>#playlist=...</code>), boot-time <code>GAMES_REGISTRY</code> validation with an interactive Importer prompt, and a zero-dependency Vanilla JS QR Code matrix generator for crisp SVG previews and downloadable PNG QR cards.
           </p>
         </section>
 
@@ -1701,6 +1722,7 @@ const joints = chain.getPoints(); // independent snapshot for your renderer</cod
 
   <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/crt-page-transitions.js"></script>
   <script src="assets/js/games-registry.js"></script>
   <script src="assets/js/arcade-wallpaper-generator.js"></script>
   <script src="assets/js/a11y-audio-beacon.js"></script>

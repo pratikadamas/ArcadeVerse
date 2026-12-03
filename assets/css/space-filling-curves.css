@@ -1,0 +1,145 @@
+/* assets/css/space-filling-curves.css
+ * Space-Filling Fractal Curves Animator (Hilbert, Peano, Moore, Gosper)
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --sfc-bg: #090d13;
+  --sfc-card: #131920;
+  --sfc-border: #2d3748;
+  --sfc-text: #cbd5e1;
+  --sfc-text-bright: #f8fafc;
+  --sfc-accent: #38bdf8;
+  --sfc-accent-glow: rgba(56, 189, 248, 0.25);
+}
+
+.sfc-viewport-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--sfc-bg);
+  color: var(--sfc-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--sfc-border);
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.sfc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--sfc-border);
+  padding-bottom: 1rem;
+}
+
+.sfc-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--sfc-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sfc-canvas-box {
+  background: #000000;
+  border: 1px solid var(--sfc-border);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.sfc-canvas {
+  display: block;
+}
+
+.sfc-stats-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(19, 25, 32, 0.85);
+  border: 1px solid var(--sfc-border);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--sfc-accent);
+  pointer-events: none;
+}
+
+.sfc-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  background: var(--sfc-card);
+  padding: 1rem;
+  border: 1px solid var(--sfc-border);
+  border-radius: 6px;
+}
+
+.sfc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sfc-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--sfc-accent);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sfc-group select,
+.sfc-group input[type="range"] {
+  background: var(--sfc-bg);
+  border: 1px solid var(--sfc-border);
+  color: var(--sfc-text-bright);
+  padding: 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.sfc-group input[type="range"] {
+  accent-color: var(--sfc-accent);
+}
+
+.sfc-btn-bar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sfc-btn {
+  background: #1e293b;
+  color: var(--sfc-text-bright);
+  border: 1px solid var(--sfc-border);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.sfc-btn:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+.sfc-btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.sfc-btn-primary:hover {
+  background: #0369a1;
+}

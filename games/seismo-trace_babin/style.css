@@ -1,0 +1,27 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0c0a09; --panel: #1c1917; --border: #3a322d; --accent: #f59e0b; --text: #f5f5f4; --muted: #a8a29e; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+.st-app { width: 100%; max-width: 960px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.st-header { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.st-brand { display: flex; align-items: center; gap: 8px; }
+.st-brand h1 { font-size: 1.05rem; color: var(--accent); }
+.st-icon { width: 22px; height: 22px; color: var(--accent); }
+.st-icon-sm { width: 15px; height: 15px; }
+.st-hud { display: flex; gap: 16px; }
+.st-stat { display: flex; flex-direction: column; align-items: center; }
+.st-label { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+.st-val { font-family: 'Cascadia Code', monospace; font-size: 0.9rem; font-weight: 700; }
+.st-actions { display: flex; gap: 8px; }
+.st-btn { background: #292524; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.st-btn:hover { border-color: var(--accent); }
+.st-btn-accent { background: #d97706; border-color: #f59e0b; color: #fff; }
+.st-stage { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #090706; }
+#st-canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+.st-banner { position: absolute; inset: 0; background: rgba(9, 7, 6, 0.84); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.st-banner.hidden, .st-modal.hidden { display: none; }
+.st-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.st-modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-width: 500px; width: 92%; padding: 18px 20px; }
+.st-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.st-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.st-modal-body p { font-size: 0.88rem; margin-bottom: 10px; }
+.st-modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
