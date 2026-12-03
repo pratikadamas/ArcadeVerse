@@ -1,0 +1,4 @@
+/* double-pendulum-chaos.css */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.dpc-studio { background: #0b1017; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; max-width: 800px; margin: 16px auto; }
+.dpc-canvas { width: 100%; height: auto; display: block; border-radius: 6px; }

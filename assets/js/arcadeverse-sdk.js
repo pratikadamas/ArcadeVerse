@@ -5069,6 +5069,891 @@
           return out;
         }
       };
+    },
+
+    /**
+     * 2D Spatial Hash Grid & Swept-AABB Continuous Collision Detection Engine (#1623)
+     */
+    Physics: (function () {
+      function toBox(b) {
+        if (!b) return { x: 0, y: 0, w: 0, h: 0 };
+        var bounds = b.bounds || b;
+        if (typeof bounds.minX === "number") {
+          return {
+            x: bounds.minX,
+            y: bounds.minY,
+            w: (bounds.maxX - bounds.minX) || 0,
+            h: (bounds.maxY - bounds.minY) || 0
+          };
+        }
+        return {
+          x: bounds.x || 0,
+          y: bounds.y || 0,
+          w: bounds.width !== undefined ? bounds.width : (bounds.w || 0),
+          h: bounds.height !== undefined ? bounds.height : (bounds.h || 0)
+        };
+      }
+
+      function hashCoords(cx, cy) {
+        return (((cx * 73856093) ^ (cy * 19349663)) & 0x7fffffff) >>> 0;
+      }
+
+      function sweptAABB(boxA, velA, boxB, velB, dt) {
+        var timeStep = typeof dt === "number" ? dt : 1.0;
+        var b1 = toBox(boxA);
+        var b2 = toBox(boxB);
+        var va = velA || { x: 0, y: 0 };
+        var vb = velB || { x: 0, y: 0 };
+
+        var vx = (va.x - vb.x) * timeStep;
+        var vy = (va.y - vb.y) * timeStep;
+
+        var alreadyOverlapping = !(
+          b1.x + b1.w <= b2.x ||
+          b1.x >= b2.x + b2.w ||
+          b1.y + b1.h <= b2.y ||
+          b1.y >= b2.y + b2.h
+        );
+
+        if (alreadyOverlapping) {
+          return { hit: true, toi: 0, normalX: 0, normalY: 0 };
+        }
+
+        var xInvEntry, yInvEntry;
+        var xInvExit, yInvExit;
+
+        if (vx > 0) {
+          xInvEntry = b2.x - (b1.x + b1.w);
+          xInvExit = (b2.x + b2.w) - b1.x;
+        } else {
+          xInvEntry = (b2.x + b2.w) - b1.x;
+          xInvExit = b2.x - (b1.x + b1.w);
+        }
+
+        if (vy > 0) {
+          yInvEntry = b2.y - (b1.y + b1.h);
+          yInvExit = (b2.y + b2.h) - b1.y;
+        } else {
+          yInvEntry = (b2.y + b2.h) - b1.y;
+          yInvExit = b2.y - (b1.y + b1.h);
+        }
+
+        var xEntry = vx === 0 ? -Infinity : xInvEntry / vx;
+        var xExit = vx === 0 ? Infinity : xInvExit / vx;
+        var yEntry = vy === 0 ? -Infinity : yInvEntry / vy;
+        var yExit = vy === 0 ? Infinity : yInvExit / vy;
+
+        var entryTime = Math.max(xEntry, yEntry);
+        var exitTime = Math.min(xExit, yExit);
+
+        if (entryTime > exitTime || (xEntry < 0 && yEntry < 0) || xEntry > 1.0 || yEntry > 1.0) {
+          return { hit: false, toi: 1.0, normalX: 0, normalY: 0 };
+        }
+
+        if (entryTime < 0 || entryTime > 1.0) {
+          return { hit: false, toi: 1.0, normalX: 0, normalY: 0 };
+        }
+
+        var normalX = 0;
+        var normalY = 0;
+        if (xEntry > yEntry) {
+          normalX = xInvEntry < 0 ? 1 : -1;
+          normalY = 0;
+        } else {
+          normalX = 0;
+          normalY = yInvEntry < 0 ? 1 : -1;
+        }
+
+        return {
+          hit: true,
+          toi: entryTime,
+          normalX: normalX,
+          normalY: normalY
+        };
+      }
+
+      function createSpatialGrid(options) {
+        var opts = options || {};
+        var cellSize = typeof opts.cellSize === "number" ? opts.cellSize : 64;
+        var buckets = new Map();
+        var entityCells = new Map();
+        var queryEpoch = 1;
+        var totalCount = 0;
+
+        function getCellKeys(box) {
+          var minCX = Math.floor(box.x / cellSize);
+          var maxCX = Math.floor((box.x + box.w) / cellSize);
+          var minCY = Math.floor(box.y / cellSize);
+          var maxCY = Math.floor((box.y + box.h) / cellSize);
+          var keys = [];
+          for (var cy = minCY; cy <= maxCY; cy++) {
+            for (var cx = minCX; cx <= maxCX; cx++) {
+              keys.push(hashCoords(cx, cy));
+            }
+          }
+          return keys;
+        }
+
+        var grid = {
+          cellSize: cellSize,
+          get count() { return totalCount; },
+          size: function () { return totalCount; },
+
+          insert: function (entity) {
+            if (!entity) return false;
+            if (entityCells.has(entity)) {
+              this.remove(entity);
+            }
+            var box = toBox(entity);
+            var keys = getCellKeys(box);
+            for (var i = 0; i < keys.length; i++) {
+              var k = keys[i];
+              var bucket = buckets.get(k);
+              if (!bucket) {
+                bucket = [];
+                buckets.set(k, bucket);
+              }
+              bucket.push(entity);
+            }
+            entityCells.set(entity, keys);
+            totalCount++;
+            return true;
+          },
+
+          update: function (entity) {
+            if (!entity) return false;
+            var oldKeys = entityCells.get(entity);
+            if (!oldKeys) return this.insert(entity);
+            var box = toBox(entity);
+            var newKeys = getCellKeys(box);
+            if (oldKeys.length === newKeys.length) {
+              var same = true;
+              for (var i = 0; i < newKeys.length; i++) {
+                if (oldKeys[i] !== newKeys[i]) {
+                  same = false;
+                  break;
+                }
+              }
+              if (same) return true;
+            }
+            this.remove(entity);
+            return this.insert(entity);
+          },
+
+          remove: function (entity) {
+            if (!entity) return false;
+            var keys = entityCells.get(entity);
+            if (!keys) return false;
+            for (var i = 0; i < keys.length; i++) {
+              var k = keys[i];
+              var bucket = buckets.get(k);
+              if (bucket) {
+                var idx = bucket.indexOf(entity);
+                if (idx !== -1) {
+                  bucket.splice(idx, 1);
+                }
+                if (bucket.length === 0) {
+                  buckets.delete(k);
+                }
+              }
+            }
+            entityCells.delete(entity);
+            totalCount = Math.max(0, totalCount - 1);
+            return true;
+          },
+
+          query: function (bounds, callback) {
+            var box = toBox(bounds);
+            var keys = getCellKeys(box);
+            var qId = ++queryEpoch;
+            var results = [];
+
+            for (var k = 0; k < keys.length; k++) {
+              var bucket = buckets.get(keys[k]);
+              if (bucket) {
+                for (var i = 0; i < bucket.length; i++) {
+                  var ent = bucket[i];
+                  if (ent.__avPhysQueryId !== qId) {
+                    ent.__avPhysQueryId = qId;
+                    var eb = toBox(ent);
+                    var overlaps = !(
+                      box.x + box.w < eb.x ||
+                      box.x > eb.x + eb.w ||
+                      box.y + box.h < eb.y ||
+                      box.y > eb.y + eb.h
+                    );
+                    if (overlaps) {
+                      results.push(ent);
+                      if (typeof callback === "function") {
+                        callback(ent);
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            return results;
+          },
+
+          clear: function () {
+            buckets.clear();
+            entityCells.clear();
+            totalCount = 0;
+          }
+        };
+
+        if (typeof window !== "undefined") {
+          window.addEventListener("message", function (event) {
+            if (!event || !event.data) return;
+            if (event.data.type === "ARCADEVERSE_TEARDOWN") {
+              grid.clear();
+            }
+          });
+        }
+
+        return grid;
+      }
+
+      function raycast(grid, start, end, filter) {
+        if (!grid || !start || !end) return [];
+        var cellSize = grid.cellSize || 64;
+        var x0 = start.x;
+        var y0 = start.y;
+        var x1 = end.x;
+        var y1 = end.y;
+
+        var dx = x1 - x0;
+        var dy = y1 - y0;
+        var dist = Math.hypot(dx, dy);
+        if (dist === 0) return [];
+
+        var dirX = dx / dist;
+        var dirY = dy / dist;
+
+        var bounds = {
+          x: Math.min(x0, x1),
+          y: Math.min(y0, y1),
+          w: Math.abs(dx),
+          h: Math.abs(dy)
+        };
+
+        var hits = [];
+        var candidates = grid.query(bounds);
+
+        for (var i = 0; i < candidates.length; i++) {
+          var ent = candidates[i];
+          if (typeof filter === "function" && !filter(ent)) continue;
+          var eb = toBox(ent);
+
+          // Ray-AABB intersection test
+          var tmin = 0;
+          var tmax = dist;
+          var valid = true;
+
+          if (Math.abs(dirX) < 1e-9) {
+            if (x0 < eb.x || x0 > eb.x + eb.w) valid = false;
+          } else {
+            var invDx = 1.0 / dirX;
+            var t1 = (eb.x - x0) * invDx;
+            var t2 = (eb.x + eb.w - x0) * invDx;
+            tmin = Math.max(tmin, Math.min(t1, t2));
+            tmax = Math.min(tmax, Math.max(t1, t2));
+            if (tmin > tmax) valid = false;
+          }
+
+          if (valid) {
+            if (Math.abs(dirY) < 1e-9) {
+              if (y0 < eb.y || y0 > eb.y + eb.h) valid = false;
+            } else {
+              var invDy = 1.0 / dirY;
+              var t1y = (eb.y - y0) * invDy;
+              var t2y = (eb.y + eb.h - y0) * invDy;
+              tmin = Math.max(tmin, Math.min(t1y, t2y));
+              tmax = Math.min(tmax, Math.max(t1y, t2y));
+              if (tmin > tmax) valid = false;
+            }
+          }
+
+          if (valid && tmin >= 0 && tmin <= dist) {
+            hits.push({
+              entity: ent,
+              distance: tmin,
+              hitX: x0 + dirX * tmin,
+              hitY: y0 + dirY * tmin
+            });
+          }
+        }
+
+        hits.sort(function (a, b) { return a.distance - b.distance; });
+        return hits;
+      }
+
+      return {
+        sweptAABB: sweptAABB,
+        createSpatialGrid: createSpatialGrid,
+        raycast: raycast
+      };
+    })(),
+
+    /**
+     * Unified Action-Mapping Input Manager (#1622)
+     */
+    createInputManager: function (options) {
+      var opts = options || {};
+      var actionMap = Object.create(null);
+      var deadzone = typeof opts.deadzone === "number" ? opts.deadzone : 0.15;
+      var bufferDurationMs = typeof opts.bufferMs === "number" ? opts.bufferMs : 120;
+      var targetElement = opts.target || (typeof window !== "undefined" ? window : null);
+
+      var activePhysicalKeys = Object.create(null);
+      var currentActionState = Object.create(null);
+      var prevActionState = Object.create(null);
+      var justPressedActions = Object.create(null);
+      var justReleasedActions = Object.create(null);
+      var actionBuffer = []; // [{ action: string, timestamp: number }]
+
+      var destroyed = false;
+
+      // Register initial action bindings
+      if (opts.actions) {
+        for (var actName in opts.actions) {
+          if (Object.prototype.hasOwnProperty.call(opts.actions, actName)) {
+            var rawBindings = opts.actions[actName];
+            actionMap[actName] = Array.isArray(rawBindings) ? rawBindings.slice() : [rawBindings];
+          }
+        }
+      }
+
+      function getTime() {
+        if (typeof performance !== "undefined" && typeof performance.now === "function") {
+          return performance.now();
+        }
+        return Date.now();
+      }
+
+      function normalizeKey(str) {
+        if (!str) return "";
+        return String(str).toLowerCase();
+      }
+
+      function isTriggerActive(trigger) {
+        if (typeof trigger !== "string") return false;
+        var norm = normalizeKey(trigger);
+
+        // Check active physical keys
+        if (activePhysicalKeys[trigger] || activePhysicalKeys[norm]) {
+          return true;
+        }
+
+        // Check Gamepad
+        if (typeof navigator !== "undefined" && typeof navigator.getGamepads === "function") {
+          try {
+            var gamepads = navigator.getGamepads();
+            if (gamepads) {
+              for (var g = 0; g < gamepads.length; g++) {
+                var gp = gamepads[g];
+                if (!gp || !gp.connected) continue;
+
+                // GamepadButton[index]
+                if (trigger.indexOf("GamepadButton") === 0) {
+                  var btnIdx = parseInt(trigger.substring(13), 10);
+                  if (!isNaN(btnIdx) && gp.buttons[btnIdx] && (gp.buttons[btnIdx].pressed || gp.buttons[btnIdx].value > 0.5)) {
+                    return true;
+                  }
+                }
+
+                // Dpad aliases
+                if (trigger === "GamepadDpadUp" && gp.buttons[12] && gp.buttons[12].pressed) return true;
+                if (trigger === "GamepadDpadDown" && gp.buttons[13] && gp.buttons[13].pressed) return true;
+                if (trigger === "GamepadDpadLeft" && gp.buttons[14] && gp.buttons[14].pressed) return true;
+                if (trigger === "GamepadDpadRight" && gp.buttons[15] && gp.buttons[15].pressed) return true;
+              }
+            }
+          } catch (_) {}
+        }
+
+        return false;
+      }
+
+      function evaluateActionState(actionName) {
+        var triggers = actionMap[actionName];
+        if (!triggers || !triggers.length) return false;
+        for (var i = 0; i < triggers.length; i++) {
+          if (isTriggerActive(triggers[i])) return true;
+        }
+        return false;
+      }
+
+      function flush() {
+        for (var k in activePhysicalKeys) {
+          activePhysicalKeys[k] = false;
+        }
+        for (var a in currentActionState) {
+          if (currentActionState[a]) {
+            justReleasedActions[a] = true;
+          }
+          currentActionState[a] = false;
+          prevActionState[a] = false;
+          justPressedActions[a] = false;
+        }
+      }
+
+      function onKeyDown(evt) {
+        if (destroyed || !evt) return;
+        var code = evt.code;
+        var key = evt.key;
+        if (code) {
+          activePhysicalKeys[code] = true;
+          activePhysicalKeys[normalizeKey(code)] = true;
+        }
+        if (key) {
+          activePhysicalKeys[key] = true;
+          activePhysicalKeys[normalizeKey(key)] = true;
+        }
+
+        // Re-evaluate actions immediately to record justPressed and buffer
+        for (var act in actionMap) {
+          var wasDown = !!currentActionState[act];
+          var isDown = evaluateActionState(act);
+          if (isDown && !wasDown) {
+            currentActionState[act] = true;
+            justPressedActions[act] = true;
+            actionBuffer.push({ action: act, timestamp: getTime() });
+          }
+        }
+      }
+
+      function onKeyUp(evt) {
+        if (destroyed || !evt) return;
+        var code = evt.code;
+        var key = evt.key;
+        if (code) {
+          activePhysicalKeys[code] = false;
+          activePhysicalKeys[normalizeKey(code)] = false;
+        }
+        if (key) {
+          activePhysicalKeys[key] = false;
+          activePhysicalKeys[normalizeKey(key)] = false;
+        }
+
+        for (var act in actionMap) {
+          var wasDown = !!currentActionState[act];
+          var isDown = evaluateActionState(act);
+          if (!isDown && wasDown) {
+            currentActionState[act] = false;
+            justReleasedActions[act] = true;
+          }
+        }
+      }
+
+      function onBlur() {
+        flush();
+      }
+
+      function onVisibilityChange() {
+        if (typeof document !== "undefined" && document.hidden) {
+          flush();
+        }
+      }
+
+      function onTeardownMessage(event) {
+        if (!event || !event.data) return;
+        if (event.data.type === "ARCADEVERSE_TEARDOWN" || event.data.type === "ARCADEVERSE_PAUSE") {
+          flush();
+        }
+      }
+
+      // Attach window & document listeners
+      if (typeof window !== "undefined") {
+        if (targetElement && typeof targetElement.addEventListener === "function") {
+          targetElement.addEventListener("keydown", onKeyDown, false);
+          targetElement.addEventListener("keyup", onKeyUp, false);
+        }
+        window.addEventListener("blur", onBlur, false);
+        window.addEventListener("message", onTeardownMessage, false);
+      }
+      if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+        document.addEventListener("visibilitychange", onVisibilityChange, false);
+      }
+
+      var inputManager = {
+        bindAction: function (actionName, triggers) {
+          var list = Array.isArray(triggers) ? triggers.slice() : [triggers];
+          actionMap[actionName] = list;
+          return this;
+        },
+
+        unbindAction: function (actionName) {
+          delete actionMap[actionName];
+          delete currentActionState[actionName];
+          delete prevActionState[actionName];
+          delete justPressedActions[actionName];
+          delete justReleasedActions[actionName];
+          return this;
+        },
+
+        isActionDown: function (actionName) {
+          if (currentActionState[actionName] !== undefined) {
+            return !!currentActionState[actionName];
+          }
+          return evaluateActionState(actionName);
+        },
+
+        wasActionJustPressed: function (actionName) {
+          return !!justPressedActions[actionName];
+        },
+
+        wasActionJustReleased: function (actionName) {
+          return !!justReleasedActions[actionName];
+        },
+
+        isKeyDown: function (keyOrCode) {
+          if (!keyOrCode) return false;
+          return !!(activePhysicalKeys[keyOrCode] || activePhysicalKeys[normalizeKey(keyOrCode)]);
+        },
+
+        bufferAction: function (actionName) {
+          actionBuffer.push({ action: actionName, timestamp: getTime() });
+        },
+
+        hasBufferedAction: function (actionName) {
+          var now = getTime();
+          for (var i = actionBuffer.length - 1; i >= 0; i--) {
+            var item = actionBuffer[i];
+            if (now - item.timestamp > bufferDurationMs) {
+              actionBuffer.splice(0, i + 1);
+              break;
+            }
+            if (item.action === actionName) {
+              return true;
+            }
+          }
+          return false;
+        },
+
+        consumeBufferedAction: function (actionName) {
+          var now = getTime();
+          for (var i = actionBuffer.length - 1; i >= 0; i--) {
+            var item = actionBuffer[i];
+            if (now - item.timestamp > bufferDurationMs) {
+              actionBuffer.splice(0, i + 1);
+              break;
+            }
+            if (item.action === actionName) {
+              actionBuffer.splice(i, 1);
+              return true;
+            }
+          }
+          return false;
+        },
+
+        getAxis: function (axisName) {
+          var name = String(axisName || "").toUpperCase();
+          var val = 0;
+
+          if (name === "HORIZONTAL") {
+            var left = this.isActionDown("MOVE_LEFT") || this.isKeyDown("ArrowLeft") || this.isKeyDown("KeyA");
+            var right = this.isActionDown("MOVE_RIGHT") || this.isKeyDown("ArrowRight") || this.isKeyDown("KeyD");
+            if (left) val -= 1;
+            if (right) val += 1;
+          } else if (name === "VERTICAL") {
+            var up = this.isActionDown("MOVE_UP") || this.isKeyDown("ArrowUp") || this.isKeyDown("KeyW");
+            var down = this.isActionDown("MOVE_DOWN") || this.isKeyDown("ArrowDown") || this.isKeyDown("KeyS");
+            if (up) val -= 1;
+            if (down) val += 1;
+          }
+
+          // Gamepad analog axis override if nonzero
+          if (typeof navigator !== "undefined" && typeof navigator.getGamepads === "function") {
+            try {
+              var gamepads = navigator.getGamepads();
+              if (gamepads) {
+                for (var g = 0; g < gamepads.length; g++) {
+                  var gp = gamepads[g];
+                  if (!gp || !gp.connected || !gp.axes) continue;
+                  var rawAxis = name === "HORIZONTAL" ? gp.axes[0] : (name === "VERTICAL" ? gp.axes[1] : 0);
+                  if (typeof rawAxis === "number" && Math.abs(rawAxis) > deadzone) {
+                    val = rawAxis;
+                  }
+                }
+              }
+            } catch (_) {}
+          }
+
+          // Clamping and deadzone
+          if (Math.abs(val) < deadzone) {
+            return 0;
+          }
+          return Math.max(-1, Math.min(1, val));
+        },
+
+        update: function () {
+          // Advance frame tick: clear single-frame pulses
+          for (var act in actionMap) {
+            var nowDown = evaluateActionState(act);
+            var prevDown = !!currentActionState[act];
+
+            justPressedActions[act] = nowDown && !prevDown;
+            justReleasedActions[act] = !nowDown && prevDown;
+            prevActionState[act] = prevDown;
+            currentActionState[act] = nowDown;
+          }
+
+          // Prune expired buffer entries
+          var now = getTime();
+          var cutoff = now - bufferDurationMs;
+          while (actionBuffer.length > 0 && actionBuffer[0].timestamp < cutoff) {
+            actionBuffer.shift();
+          }
+        },
+
+        tick: function () {
+          this.update();
+        },
+
+        flush: function () {
+          flush();
+        },
+
+        destroy: function () {
+          if (destroyed) return;
+          destroyed = true;
+          flush();
+          if (typeof window !== "undefined") {
+            if (targetElement && typeof targetElement.removeEventListener === "function") {
+              targetElement.removeEventListener("keydown", onKeyDown, false);
+              targetElement.removeEventListener("keyup", onKeyUp, false);
+            }
+            window.removeEventListener("blur", onBlur, false);
+            window.removeEventListener("message", onTeardownMessage, false);
+          }
+          if (typeof document !== "undefined" && typeof document.removeEventListener === "function") {
+            document.removeEventListener("visibilitychange", onVisibilityChange, false);
+          }
+        }
+      };
+
+      return inputManager;
+    },
+
+    /**
+     * Deterministic Hierarchical Finite State Machine (HFSM) & Game Transition Engine (#1625)
+     */
+    createStateMachine: function (config) {
+      config = config || {};
+      var states = config.states || {};
+      var transitions = config.transitions || [];
+      var initialState = config.initial || null;
+      var autoPause = config.autoPause !== false;
+
+      var currentState = null;
+      var activePath = [];
+      var stateStack = [];
+      var isHalted = false;
+
+      function parseStatePath(stateId) {
+        if (!stateId) return [];
+        var path = [];
+        var curr = stateId;
+        var visited = {};
+        while (curr && !visited[curr]) {
+          visited[curr] = true;
+          path.unshift(curr);
+          var def = states[curr];
+          if (def && def.parent) {
+            curr = def.parent;
+          } else if (curr.indexOf(".") !== -1) {
+            var parts = curr.split(".");
+            parts.pop();
+            curr = parts.join(".");
+          } else {
+            curr = null;
+          }
+        }
+        return path;
+      }
+
+      function findLCA(pathA, pathB) {
+        var minLen = Math.min(pathA.length, pathB.length);
+        var idx = 0;
+        while (idx < minLen && pathA[idx] === pathB[idx]) {
+          idx++;
+        }
+        return idx;
+      }
+
+      function executeTransition(targetState, payload) {
+        if (isHalted || !targetState) return false;
+        var targetDef = states[targetState];
+        if (!targetDef && targetState.indexOf(".") === -1) {
+          console.warn("[HFSM] State not defined: " + targetState);
+          return false;
+        }
+
+        var oldState = currentState;
+        var newPath = parseStatePath(targetState);
+        var oldPath = activePath.slice();
+
+        var lcaIndex = findLCA(oldPath, newPath);
+
+        // Exit states from active leaf up to LCA (exclusive)
+        for (var i = oldPath.length - 1; i >= lcaIndex; i--) {
+          var exitingStateId = oldPath[i];
+          var exitingDef = states[exitingStateId];
+          if (exitingDef && typeof exitingDef.onExit === "function") {
+            try {
+              exitingDef.onExit(targetState, payload);
+            } catch (err) {
+              console.error("[HFSM] Error in onExit for " + exitingStateId + ":", err);
+            }
+          }
+        }
+
+        currentState = targetState;
+        activePath = newPath;
+
+        // Enter states from LCA (exclusive) down to new leaf
+        for (var j = lcaIndex; j < newPath.length; j++) {
+          var enteringStateId = newPath[j];
+          var enteringDef = states[enteringStateId];
+          if (enteringDef && typeof enteringDef.onEnter === "function") {
+            try {
+              enteringDef.onEnter(oldState, payload);
+            } catch (err) {
+              console.error("[HFSM] Error in onEnter for " + enteringStateId + ":", err);
+            }
+          }
+        }
+
+        return true;
+      }
+
+      var messageHandler = null;
+
+      var fsm = {
+        get state() { return currentState; },
+        getCurrentState: function () { return currentState; },
+        getActivePath: function () { return activePath.slice(); },
+
+        isInState: function (stateName) {
+          if (!currentState || !stateName) return false;
+          if (currentState === stateName) return true;
+          for (var i = 0; i < activePath.length; i++) {
+            if (activePath[i] === stateName) return true;
+          }
+          return false;
+        },
+
+        transitionTo: function (targetState, payload) {
+          return executeTransition(targetState, payload);
+        },
+
+        trigger: function (eventName, payload) {
+          if (isHalted || !eventName) return false;
+          for (var i = 0; i < transitions.length; i++) {
+            var t = transitions[i];
+            if (t.event !== eventName) continue;
+
+            var matchFrom = false;
+            if (t.from === "*" || t.from === currentState || this.isInState(t.from)) {
+              matchFrom = true;
+            }
+
+            if (matchFrom) {
+              if (typeof t.guard === "function") {
+                try {
+                  if (!t.guard(payload)) continue;
+                } catch (err) {
+                  console.error("[HFSM] Error in guard for " + eventName + ":", err);
+                  continue;
+                }
+              }
+              return executeTransition(t.to, payload);
+            }
+          }
+          return false;
+        },
+
+        update: function (dt, totalTime) {
+          if (isHalted || !currentState) return;
+          for (var i = 0; i < activePath.length; i++) {
+            var sId = activePath[i];
+            var def = states[sId];
+            if (def && typeof def.onUpdate === "function") {
+              try {
+                def.onUpdate(dt, totalTime);
+              } catch (err) {
+                console.error("[HFSM] Error in onUpdate for " + sId + ":", err);
+              }
+            }
+          }
+        },
+
+        pushState: function (stateId, data) {
+          if (!currentState) return false;
+          stateStack.push({ state: currentState, data: data });
+          return executeTransition(stateId, data);
+        },
+
+        popState: function () {
+          if (stateStack.length === 0) return false;
+          var prev = stateStack.pop();
+          return executeTransition(prev.state, prev.data);
+        },
+
+        getStackDepth: function () {
+          return stateStack.length;
+        },
+
+        halt: function () {
+          isHalted = true;
+        },
+
+        resume: function () {
+          isHalted = false;
+        },
+
+        isPaused: function () {
+          return isHalted;
+        },
+
+        destroy: function () {
+          this.halt();
+          for (var i = activePath.length - 1; i >= 0; i--) {
+            var sId = activePath[i];
+            var def = states[sId];
+            if (def && typeof def.onExit === "function") {
+              try { def.onExit("DESTROYED", null); } catch (_) {}
+            }
+          }
+          currentState = null;
+          activePath = [];
+          stateStack = [];
+          if (typeof window !== "undefined" && messageHandler) {
+            window.removeEventListener("message", messageHandler);
+          }
+        }
+      };
+
+      if (typeof window !== "undefined" && autoPause) {
+        messageHandler = function (event) {
+          if (!event || !event.data) return;
+          if (event.data.type === "ARCADEVERSE_PAUSE") {
+            fsm.halt();
+          } else if (event.data.type === "ARCADEVERSE_RESUME") {
+            fsm.resume();
+          } else if (event.data.type === "ARCADEVERSE_TEARDOWN") {
+            fsm.destroy();
+          }
+        };
+        window.addEventListener("message", messageHandler, false);
+      }
+
+      if (initialState) {
+        executeTransition(initialState, config.initialData);
+      }
+
+      return fsm;
     }
   };
 

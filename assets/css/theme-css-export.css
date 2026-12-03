@@ -1,0 +1,94 @@
+/* Active Theme CSS Variables Snippet Copy Tool in Settings Styles */
+:root {
+  --theme-export-bg: #0b1120;
+  --theme-export-border: #1e293b;
+  --theme-export-text: #f1f5f9;
+  --theme-export-muted: #94a3b8;
+  --theme-export-accent: #00f2fe;
+}
+
+.theme-css-export-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--theme-export-bg);
+  border: 1px solid var(--theme-export-border);
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin-top: 1rem;
+}
+
+.theme-css-export-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.theme-css-export-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--theme-export-text);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.theme-css-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  outline: none;
+}
+
+.theme-css-export-btn:hover {
+  background: #334155;
+  border-color: var(--theme-export-accent);
+  color: var(--theme-export-accent);
+}
+
+.theme-css-export-btn:focus-visible {
+  outline: 2px solid var(--theme-export-accent);
+  outline-offset: 2px;
+}
+
+.theme-css-export-btn.is-copied {
+  background: #059669;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.theme-css-export-preview {
+  width: 100%;
+  height: 140px;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 0.75rem;
+  color: #38bdf8;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  resize: vertical;
+  outline: none;
+  white-space: pre;
+}
+
+.theme-css-export-preview:focus {
+  border-color: var(--theme-export-accent);
+}
+
+.theme-css-export-hint {
+  font-size: 0.72rem;
+  color: var(--theme-export-muted);
+}

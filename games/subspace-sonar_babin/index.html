@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subspace Sonar - Tactical Submarine Stealth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">HULL</span>
+        <div class="hud-bar-container">
+          <div id="hull-bar" class="hud-bar hull"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">DEPTH</span>
+        <span id="depth-val" class="hud-val">80m</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">LAYER</span>
+        <span id="layer-val" class="hud-val">SURFACE</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">NOISE</span>
+        <span id="noise-val" class="hud-val">LOW</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TORPEDOES</span>
+        <span id="torp-val" class="hud-val">4</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PATROL</span>
+        <span id="patrol-val" class="hud-val">1 / 5</span>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">SUBSPACE SONAR</h1>
+        <p id="overlay-msg">Dive below the thermocline layer to mask acoustic signatures. Guide torpedoes to neutralize enemy hunter-killer corvettes.</p>
+        <button id="start-btn" class="hud-btn primary">SUBMERGE</button>
+      </div>
+    </div>
+
+    <footer class="tactical-console">
+      <div class="console-group">
+        <button id="btn-dive" class="console-btn">DIVE (E)</button>
+        <button id="btn-surface" class="console-btn">SURFACE (Q)</button>
+      </div>
+      <div class="console-group">
+        <button id="btn-ping" class="console-btn ping">ACTIVE PING (SPACE)</button>
+        <button id="btn-fire" class="console-btn fire">FIRE TORPEDO (F)</button>
+      </div>
+      <div class="console-group">
+        <button id="btn-decoy" class="console-btn">DECOY (X)</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

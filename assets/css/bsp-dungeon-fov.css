@@ -1,0 +1,159 @@
+/* assets/css/bsp-dungeon-fov.css
+ * Procedural BSP Dungeon & Cave Hybrid with Recursive Shadowcasting FOV
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --bsp-bg: #090c10;
+  --bsp-panel: #161b22;
+  --bsp-border: #30363d;
+  --bsp-text: #c9d1d9;
+  --bsp-text-bright: #f0f6fc;
+  --bsp-accent: #38bdf8;
+  --bsp-player: #facc15;
+}
+
+.bsp-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bsp-bg);
+  color: var(--bsp-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--bsp-border);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bsp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bsp-border);
+  padding-bottom: 1rem;
+}
+
+.bsp-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--bsp-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bsp-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .bsp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bsp-canvas-box {
+  background: #000000;
+  border: 1px solid var(--bsp-border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.bsp-canvas {
+  display: block;
+}
+
+.bsp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bsp-card {
+  background: var(--bsp-panel);
+  border: 1px solid var(--bsp-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bsp-card-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--bsp-accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--bsp-border);
+  padding-bottom: 0.4rem;
+}
+
+.bsp-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bsp-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--bsp-accent);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bsp-group input[type="text"],
+.bsp-group input[type="range"] {
+  background: var(--bsp-bg);
+  border: 1px solid var(--bsp-border);
+  color: var(--bsp-text-bright);
+  padding: 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.bsp-group input[type="range"] {
+  accent-color: var(--bsp-accent);
+}
+
+.bsp-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bsp-btn {
+  background: #21262d;
+  color: var(--bsp-text-bright);
+  border: 1px solid var(--bsp-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.bsp-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.bsp-btn-primary {
+  background: #238636;
+  border-color: #3fb950;
+}
+
+.bsp-btn-primary:hover {
+  background: #2ea043;
+}

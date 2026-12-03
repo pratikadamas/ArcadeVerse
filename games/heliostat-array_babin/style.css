@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0f0d07; --panel: #1c180d; --border: #3d341a; --accent: #eab308; --text: #fefce8; --muted: #a1a1aa; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+.ha-app { width: 100%; max-width: 900px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ha-header, .ha-controls { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.ha-brand { display: flex; align-items: center; gap: 8px; }
+.ha-brand h1 { font-size: 1.05rem; color: var(--accent); }
+.ha-icon { width: 22px; height: 22px; color: var(--accent); }
+.ha-icon-sm { width: 15px; height: 15px; }
+.ha-hud { display: flex; gap: 16px; }
+.ha-stat { display: flex; flex-direction: column; align-items: center; }
+.ha-label { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+.ha-val { font-family: 'Cascadia Code', monospace; font-size: 0.92rem; font-weight: 700; }
+.ha-actions { display: flex; gap: 8px; }
+.ha-btn { background: #2e2815; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.ha-btn:hover { border-color: var(--accent); }
+.ha-btn-accent { background: #ca8a04; border-color: #eab308; color: #0f0d07; font-weight: 600; }
+.ha-controls label { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.ha-stage { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #0a0804; }
+#ha-canvas { display: block; width: 100%; height: auto; }
+.ha-banner { position: absolute; inset: 0; background: rgba(10, 8, 4, 0.84); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.ha-banner.hidden, .ha-modal.hidden { display: none; }
+.ha-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.ha-modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-width: 500px; width: 92%; padding: 18px 20px; }
+.ha-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.ha-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.ha-modal-body p { font-size: 0.88rem; margin-bottom: 10px; }
+.ha-modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
+.ha-modal-body code { background: #0a0804; padding: 2px 6px; border-radius: 3px; color: var(--accent); }

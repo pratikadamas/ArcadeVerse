@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phantom Ricochet - Tactical Stealth Sniper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud-container">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <h1>PHANTOM RICOCHET</h1>
+        <span class="hud-subtitle">Stealth Mirror-Bounce Infiltration</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">STAGE</span>
+          <span class="value" id="hud-level">1/8</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">AMMO</span>
+          <span class="value" id="hud-ammo">5</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">TARGETS</span>
+          <span class="value" id="hud-targets">0/0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">ALERT</span>
+          <span class="value" id="hud-alert">CLEAR</span>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-restart" class="tactical-btn">Restart</button>
+        <button id="btn-sound" class="tactical-btn">Sound: ON</button>
+      </div>
+    </div>
+
+    <div class="canvas-viewport">
+      <canvas id="game-canvas" width="960" height="600"></canvas>
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="modal-title">MISSION COMPLETE</h2>
+          <p id="modal-desc">Stage targets neutralized without triggering full alarms.</p>
+          <div class="rating-display">
+            <span class="rating-label">STEALTH RATING:</span>
+            <span class="rating-badge" id="modal-rating">GHOST</span>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-next-stage" class="tactical-btn primary">Next Mission</button>
+            <button id="btn-retry-stage" class="tactical-btn">Retry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <div class="instructions">
+        <span>[WASD / Drag] Move Phantom</span> |
+        <span>[Mouse Aim & Left Click] Charge & Fire Ricochet Shot</span> |
+        <span>[R] Quick Restart Stage</span>
+      </div>
+      <div class="level-pills" id="level-pills-bar"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

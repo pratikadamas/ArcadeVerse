@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lighthouse Fresnel — Maritime Beacon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lf-app">
+    <header class="lf-header">
+      <div class="lf-brand">
+        <svg class="lf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3 5H9l3-5z" />
+          <path d="M9 7h6l1 14H8L9 7z" />
+          <line x1="3" y1="21" x2="21" y2="21" />
+        </svg>
+        <h1>Lighthouse Fresnel</h1>
+      </div>
+      <div class="lf-hud">
+        <div class="lf-stat"><span class="lf-label">Night</span><span id="hud-lvl" class="lf-val">1 / 12</span></div>
+        <div class="lf-stat"><span class="lf-label">Guided</span><span id="hud-guided" class="lf-val">0 / 3</span></div>
+        <div class="lf-stat"><span class="lf-label">Lamp Oil</span><span id="hud-oil" class="lf-val">100%</span></div>
+      </div>
+      <div class="lf-actions">
+        <button id="btn-prev" class="lf-btn">Prev</button>
+        <button id="btn-next" class="lf-btn">Next</button>
+        <button id="btn-reset" class="lf-btn">Reset</button>
+        <button id="btn-help" class="lf-btn lf-btn-accent">
+          <svg class="lf-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="lf-controls">
+      <label>Lens RPM: <input id="in-rpm" type="range" min="-30" max="30" value="12" /><span id="val-rpm">12</span></label>
+      <label><input id="in-lamp" type="checkbox" checked /> Lamp Active (consumes oil)</label>
+    </div>
+
+    <main class="lf-stage">
+      <canvas id="lf-canvas" width="840" height="480"></canvas>
+      <div id="lf-banner" class="lf-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="lf-modal" class="lf-modal hidden" role="dialog" aria-modal="true">
+    <div class="lf-modal-card">
+      <div class="lf-modal-head">
+        <h2>How to Play — Lighthouse Fresnel</h2>
+        <button id="btn-close-help" class="lf-btn">Close</button>
+      </div>
+      <div class="lf-modal-body">
+        <p>Sweep the Fresnel light cone across incoming ships to guide them safely past coastal reefs.</p>
+        <ul>
+          <li>Adjust <strong>Lens RPM</strong> (or press <code>A / D</code>) to sweep the beam over each ship.</li>
+          <li>Toggle <strong>Lamp Active</strong> (<code>Space</code>) to conserve oil when no ships need signaling.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microgrid Balance — Power Grid Dispatcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="mg-app">
+    <header class="mg-header">
+      <div class="mg-brand">
+        <svg class="mg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <h1>Microgrid Balance</h1>
+      </div>
+      <div class="mg-hud">
+        <div class="mg-stat"><span class="mg-label">Scenario</span><span id="hud-scen" class="mg-val">1 / 8</span></div>
+        <div class="mg-stat"><span class="mg-label">Grid Freq</span><span id="hud-freq" class="mg-val">60.00 Hz</span></div>
+        <div class="mg-stat"><span class="mg-label">Supply / Load</span><span id="hud-mw" class="mg-val">100 / 100 MW</span></div>
+        <div class="mg-stat"><span class="mg-label">Battery</span><span id="hud-bat" class="mg-val">80%</span></div>
+        <div class="mg-stat"><span class="mg-label">Time Left</span><span id="hud-time" class="mg-val">45s</span></div>
+      </div>
+      <div class="mg-actions">
+        <button id="btn-prev" class="mg-btn">Prev</button>
+        <button id="btn-next" class="mg-btn">Next</button>
+        <button id="btn-peaker" class="mg-btn">Peaker (1)</button>
+        <button id="btn-battery" class="mg-btn">Battery (2)</button>
+        <button id="btn-hydro" class="mg-btn">Hydro (3)</button>
+        <button id="btn-help" class="mg-btn mg-btn-accent">
+          <svg class="mg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="mg-stage">
+      <canvas id="mg-canvas" width="940" height="500"></canvas>
+      <div id="mg-banner" class="mg-banner hidden"></div>
+    </main>
+
+    <footer class="mg-footer">
+      <span>Keep Grid Frequency within 59.50 - 60.50 Hz</span>
+      <span>1: Peaker Turbine (+40 MW) | 2: Battery (+30 MW / -20 MW) | 3: Pumped Hydro (+35 MW)</span>
+    </footer>
+  </div>
+
+  <div id="mg-modal" class="mg-modal hidden" role="dialog" aria-modal="true">
+    <div class="mg-modal-card">
+      <div class="mg-modal-head">
+        <h2>How to Play — Microgrid Balance</h2>
+        <button id="btn-close-help" class="mg-btn">Close</button>
+      </div>
+      <div class="mg-modal-body">
+        <p>Balance real-time electricity supply and demand across 8 regional scenarios while solar and wind fluctuate.</p>
+        <ul>
+          <li><strong>Grid Frequency:</strong> Generation &gt; Load raises frequency above 60 Hz; Generation &lt; Load drops it. Exceeding 59.5-60.5 Hz causes a blackout!</li>
+          <li><strong>Peaker Turbine (<code>1</code>):</strong> Fast +40 MW dispatchable gas turbine.</li>
+          <li><strong>Battery Bank (<code>2</code>):</strong> Cycles between Discharge (+30 MW), Idle, and Charge (-20 MW).</li>
+          <li><strong>Pumped Hydro (<code>3</code>):</strong> High-inertia +35 MW reserve.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

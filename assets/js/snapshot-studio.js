@@ -111,9 +111,6 @@
       showToast('No active canvas frame detected in current game.', 'warning');
       return;
     }
-      showToast('No active canvas frame detected in current game.', 'warning');
-      return;
-    }
 
     const gameTitle = modalTitleElem ? modalTitleElem.textContent.trim() : 'ArcadeVerse Game';
     const authorName = modalAuthorElem ? modalAuthorElem.textContent.replace(/^By\s+@?/, '').trim() : 'Contributor';

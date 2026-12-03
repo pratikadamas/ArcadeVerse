@@ -1,0 +1,145 @@
+/* assets/css/shepard-tone.css
+ * Shepard Tone & Perpetual Pitch Illusion Synthesizer
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --st-bg: #0b0f19;
+  --st-card: #151d2c;
+  --st-border: #26334a;
+  --st-text: #cbd5e1;
+  --st-text-bright: #f8fafc;
+  --st-accent: #a855f7;
+  --st-accent-glow: rgba(168, 85, 247, 0.25);
+  --st-cyan: #06b6d4;
+}
+
+.shepard-tone-synth {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--st-bg);
+  color: var(--st-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--st-border);
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.st-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--st-border);
+  padding-bottom: 1rem;
+}
+
+.st-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--st-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.st-visualizer-box {
+  background: radial-gradient(circle at center, #1e1b4b 0%, #09090b 100%);
+  border: 1px solid var(--st-border);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.st-canvas {
+  display: block;
+}
+
+.st-stats-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(21, 29, 44, 0.85);
+  border: 1px solid var(--st-border);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--st-cyan);
+  pointer-events: none;
+}
+
+.st-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  background: var(--st-card);
+  padding: 1rem;
+  border: 1px solid var(--st-border);
+  border-radius: 6px;
+}
+
+.st-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.st-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--st-accent);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.st-group input[type="range"] {
+  accent-color: var(--st-accent);
+}
+
+.st-group select {
+  background: var(--st-bg);
+  border: 1px solid var(--st-border);
+  color: var(--st-text-bright);
+  padding: 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.st-btn-bar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.st-btn {
+  background: #1e293b;
+  color: var(--st-text-bright);
+  border: 1px solid var(--st-border);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.st-btn:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+.st-btn-primary {
+  background: #7c3aed;
+  border-color: #a855f7;
+}
+
+.st-btn-primary:hover {
+  background: #6d28d9;
+}
