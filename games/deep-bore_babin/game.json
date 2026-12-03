@@ -1,0 +1,17 @@
+{
+  "id": "deep-bore",
+  "title": "Deep Bore",
+  "description": "Procedural destructible subterranean drill and oxygen management roguelite with falling boulders and rig upgrades.",
+  "category": "action",
+  "tags": [
+    "mining",
+    "roguelite",
+    "procedural",
+    "physics",
+    "upgrades",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
+}

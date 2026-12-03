@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tethered Rover — Dual-Winch Exploration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="tr-app">
+    <header class="tr-header">
+      <div class="tr-brand">
+        <svg class="tr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="7" cy="18" r="2.5" />
+          <circle cx="17" cy="18" r="2.5" />
+          <rect x="4" y="10" width="16" height="6" rx="2" />
+          <path d="M12 10V4l4 2" />
+        </svg>
+        <h1>Tethered Rover</h1>
+      </div>
+      <div class="tr-hud">
+        <div class="tr-stat"><span class="tr-label">Crater</span><span id="hud-level" class="tr-val">1 / 8</span></div>
+        <div class="tr-stat"><span class="tr-label">Samples</span><span id="hud-samples" class="tr-val">0 / 3</span></div>
+        <div class="tr-stat"><span class="tr-label">Tension</span><span id="hud-tension" class="tr-val">0%</span></div>
+      </div>
+      <div class="tr-actions">
+        <button id="btn-prev" class="tr-btn">Prev</button>
+        <button id="btn-next" class="tr-btn">Next</button>
+        <button id="btn-reset" class="tr-btn">Reset</button>
+        <button id="btn-help" class="tr-btn tr-btn-accent">
+          <svg class="tr-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="tr-stage">
+      <canvas id="tr-canvas" width="900" height="560"></canvas>
+      <div id="tr-banner" class="tr-banner hidden"></div>
+    </main>
+
+    <footer class="tr-footer">
+      <span>Left-Click Anchor: Attach Left Winch | Right-Click Anchor: Attach Right Winch</span>
+      <span>W / S: Reel In / Slack Cables | A / D: Swing Thrust</span>
+    </footer>
+  </div>
+
+  <div id="tr-modal" class="tr-modal hidden" role="dialog" aria-modal="true">
+    <div class="tr-modal-card">
+      <div class="tr-modal-head">
+        <h2>How to Play — Tethered Rover</h2>
+        <button id="btn-close-help" class="tr-btn">Close</button>
+      </div>
+      <div class="tr-modal-body">
+        <p>Descend jagged planetary craters using dual Verlet-physics winch cables to collect all glowing sample cores.</p>
+        <ul>
+          <li><strong>Attach Winches:</strong> Left-click any rock piton anchor to attach the cyan winch; Right-click an anchor for the amber winch.</li>
+          <li><strong>Reel &amp; Slack:</strong> Hold <code>W</code> to reel in both cables, or <code>S</code> to pay out slack and rappel deeper.</li>
+          <li><strong>Pendulum Swing:</strong> Use <code>A / D</code> thrusters to swing across chasms.</li>
+          <li><strong>Cable Tension:</strong> Keep tension below 100% or the anchor will snap!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

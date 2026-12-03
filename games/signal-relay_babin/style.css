@@ -1,0 +1,141 @@
+/* games/signal-relay/style.css
+ * Optical Routing Puzzle styling
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --sr-bg: #090c10;
+  --sr-panel: #161b22;
+  --sr-border: #30363d;
+  --sr-text: #c9d1d9;
+  --sr-text-bright: #f0f6fc;
+  --sr-accent: #38bdf8;
+  --sr-red: #ef4444;
+  --sr-green: #22c55e;
+  --sr-blue: #3b82f6;
+  --sr-yellow: #eab308;
+  --sr-magenta: #ec4899;
+  --sr-cyan: #06b6d4;
+  --sr-white: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--sr-bg);
+  color: var(--sr-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.sr-game-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--sr-panel);
+  border: 1px solid var(--sr-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 680px;
+  width: 100%;
+}
+
+.sr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--sr-border);
+  padding-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sr-title-bar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--sr-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sr-subtitle {
+  font-size: 0.75rem;
+  color: var(--sr-accent);
+}
+
+.sr-stats-row {
+  display: flex;
+  gap: 1rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.sr-stat-item span {
+  color: var(--sr-text-bright);
+  font-weight: 700;
+}
+
+.sr-viewport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sr-canvas-wrap {
+  background: #000000;
+  border: 2px solid var(--sr-border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.sr-canvas-wrap canvas {
+  display: block;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.sr-controls-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sr-btn {
+  background: #21262d;
+  color: var(--sr-text-bright);
+  border: 1px solid var(--sr-border);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.sr-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.sr-btn-accent {
+  background: #1f6feb;
+  border-color: #388bfd;
+}
+
+.sr-btn-accent:hover {
+  background: #388bfd;
+}

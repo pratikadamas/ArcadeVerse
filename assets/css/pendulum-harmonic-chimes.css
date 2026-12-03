@@ -1,0 +1,211 @@
+/* ArcadeVerse - Coupled Multi-Pendulum Harmonic Chime Studio Styles (Issue #1805) */
+
+.phc-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 85, 247, 0.38);
+  background: rgba(15, 23, 42, 0.72);
+  color: #c084fc;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.phc-nav-btn:hover {
+  transform: translateY(-1px);
+  border-color: #c084fc;
+  background: rgba(168, 85, 247, 0.16);
+}
+
+.phc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.phc-modal.is-open {
+  display: flex;
+}
+
+.phc-dialog {
+  width: min(1100px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: #0b1120;
+  color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+  overflow: hidden;
+}
+
+.phc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.phc-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.phc-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.phc-close-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.phc-close-btn:hover {
+  border-color: #f43f5e;
+  color: #fecdd3;
+}
+
+.phc-body {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  padding: 16px;
+  overflow: auto;
+}
+
+.phc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.phc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.phc-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.phc-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 0.82rem;
+}
+
+.phc-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.phc-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.phc-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.phc-btn:hover {
+  background: #334155;
+  border-color: #c084fc;
+}
+
+.phc-btn-accent {
+  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(126, 34, 206, 0.35);
+  color: #e9d5ff;
+}
+
+.phc-telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.phc-telemetry span {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.phc-telemetry strong {
+  font-size: 0.85rem;
+  color: #c084fc;
+}
+
+.phc-stage-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: radial-gradient(circle at top, #172554 0%, #020617 100%);
+  overflow: hidden;
+}
+
+#phc-canvas {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  display: block;
+  cursor: grab;
+}
+
+#phc-canvas:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 900px) {
+  .phc-body {
+    grid-template-columns: 1fr;
+  }
+}

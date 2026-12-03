@@ -1,0 +1,176 @@
+/**
+ * Math AST Compiler Studio Layout & Formatting
+ * ArcadeVerse
+ */
+
+.math-ast-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, monospace;
+  color: #f8fafc;
+  background-color: #0b0f19;
+  border-radius: 8px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.math-ast-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 12px;
+}
+
+.math-ast-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #38bdf8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.math-ast-badge {
+  background: #0369a1;
+  color: #e0f2fe;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.math-ast-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .math-ast-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.math-ast-editor-pane,
+.math-ast-tree-pane {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.math-ast-editor-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+}
+
+.math-ast-textarea {
+  width: 100%;
+  height: 140px;
+  background: #030712;
+  color: #38bdf8;
+  font-family: "Fira Code", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  padding: 10px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.math-ast-textarea:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+}
+
+.math-ast-error-banner {
+  background: #450a0a;
+  border-left: 4px solid #ef4444;
+  color: #fecaca;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-family: monospace;
+  border-radius: 0 4px 4px 0;
+  display: none;
+}
+
+.math-ast-error-banner.visible {
+  display: block;
+}
+
+.math-ast-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.math-ast-btn {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.math-ast-btn:hover {
+  background: #0369a1;
+}
+
+.math-ast-results {
+  background: #030712;
+  border: 1px solid #1f2937;
+  border-radius: 4px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  min-height: 80px;
+  white-space: pre-wrap;
+  color: #10b981;
+}
+
+.math-ast-canvas {
+  width: 100%;
+  height: 380px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  display: block;
+}
+
+.math-ast-env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+
+.math-ast-env-table th,
+.math-ast-env-table td {
+  border: 1px solid #1e293b;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.math-ast-env-table th {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.math-ast-env-table td {
+  color: #cbd5e1;
+}

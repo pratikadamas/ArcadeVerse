@@ -1,0 +1,304 @@
+/* lsystem-turtle-studio.css
+ * DAW-inspired dark theme for the L-System Lindenmayer Fractal & Turtle Graphics Studio.
+ * Zero external dependencies, zero emojis.
+ */
+
+/* ── Reset & Root ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep:    #0d1117;
+  --bg-panel:   #161b22;
+  --bg-card:    #1c2128;
+  --border:     #30363d;
+  --accent:     #4a9eff;
+  --accent-dim: #2d6fcc;
+  --green:      #4a7c3f;
+  --green-lt:   #78c44a;
+  --text-main:  #c9d1d9;
+  --text-muted: #8b949e;
+  --danger:     #ff6b6b;
+  --radius-sm:  4px;
+  --radius:     8px;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Page Header ── */
+.lsys-header {
+  width: 100%;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lsys-header h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+}
+
+.lsys-header .lsys-badge {
+  font-size: 0.72rem;
+  background: var(--green);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ── Studio Layout ── */
+.lsys-studio {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  gap: 16px;
+}
+
+/* ── Controls Bar ── */
+.lsys-controls {
+  width: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.lsys-controls select,
+.lsys-controls input[type="range"],
+.lsys-controls button {
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.lsys-controls select {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  min-width: 170px;
+}
+
+.lsys-controls select:focus {
+  border-color: var(--accent);
+}
+
+.lsys-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.lsys-controls label span {
+  color: var(--accent);
+  font-weight: 700;
+  min-width: 20px;
+  text-align: right;
+}
+
+.lsys-controls input[type="range"] {
+  -webkit-appearance: none;
+  width: 130px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+
+.lsys-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.lsys-controls input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--accent-dim);
+}
+
+/* ── Buttons ── */
+.lsys-controls button,
+.lsys-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  transition: background 0.15s, transform 0.08s;
+}
+
+.lsys-controls button:hover,
+.lsys-btn:hover {
+  background: var(--accent-dim);
+  transform: translateY(-1px);
+}
+
+/* ── Preset Pills ── */
+.lsys-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.lsys-preset-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 20px;
+  padding: 4px 14px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.lsys-preset-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lsys-preset-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Canvas Card ── */
+.lsys-canvas-card {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+#lsys-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg-deep);
+}
+
+.lsys-status-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(13, 17, 23, 0.85);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.lsys-status-bar .capped {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* ── Info Panel ── */
+.lsys-info-panel {
+  width: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.lsys-info-panel .info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lsys-info-panel .info-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lsys-info-panel .info-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green-lt);
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  word-break: break-all;
+}
+
+/* ── Sentence Preview ── */
+.lsys-sentence-preview {
+  width: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow-x: auto;
+  white-space: nowrap;
+  max-height: 60px;
+  line-height: 1.6;
+}
+
+.lsys-sentence-preview::before {
+  content: 'Sentence: ';
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .lsys-header h1 { font-size: 0.95rem; }
+  .lsys-controls  { flex-direction: column; align-items: flex-start; }
+  #lsys-canvas    { height: 300px; }
+}

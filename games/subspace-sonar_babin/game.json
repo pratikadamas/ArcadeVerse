@@ -1,0 +1,11 @@
+{
+  "id": "subspace-sonar",
+  "title": "Subspace Sonar",
+  "category": "Action",
+  "difficulty": "Hard",
+  "thumbnail": "assets/images/games/placeholder.png",
+  "description": "Tactical submarine stealth and wire-guided torpedo combat simulator with ocean thermocline acoustics.",
+  "controls": "W/S: Throttle, A/D: Rudder Steer, Q/E: Ballast Depth, Space: Active Sonar Ping, F: Launch Wire-Guided Torpedo, Cursor/Arrows: Steer Torpedo",
+  "author": "Babin",
+  "github": "Babin123456"
+}

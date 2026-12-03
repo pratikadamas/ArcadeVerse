@@ -1,0 +1,249 @@
+/* ==========================================================================
+   assets/css/multiband-mastering-rack.css
+   3-Way Crossover Compressor, Limiter & Analog Soft-Clipper Mastering Rack UI
+   ========================================================================== */
+
+.mastering-rack-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #0b0f19;
+  border: 1px solid #1a273e;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.mastering-rack-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.75rem;
+}
+
+.mastering-rack-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.mastering-rack-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mastering-btn {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mastering-btn:hover {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.mastering-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+.mastering-rack-scopes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.mastering-scope-card {
+  background: #080c14;
+  border: 1px solid #162032;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.mastering-scope-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.mastering-canvas {
+  width: 100%;
+  height: 120px;
+  background: #04060a;
+  border-radius: 4px;
+  display: block;
+}
+
+.mastering-crossover-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}
+
+.mastering-crossover-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mastering-crossover-group label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.mastering-crossover-group input[type="range"] {
+  width: 120px;
+  accent-color: #38bdf8;
+}
+
+.mastering-crossover-val {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #38bdf8;
+  min-width: 50px;
+}
+
+.mastering-bands-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.mastering-band-card {
+  background: #0c1322;
+  border: 1px solid #1e2d4a;
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.mastering-band-card.band-low { border-top: 3px solid #f43f5e; }
+.mastering-band-card.band-mid { border-top: 3px solid #38bdf8; }
+.mastering-band-card.band-high { border-top: 3px solid #a855f7; }
+
+.mastering-band-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mastering-band-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.band-low .mastering-band-name { color: #f43f5e; }
+.band-mid .mastering-band-name { color: #38bdf8; }
+.band-high .mastering-band-name { color: #a855f7; }
+
+.mastering-band-toggles {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mastering-btn-mini {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+}
+
+.mastering-meter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mastering-meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.mastering-meter-track {
+  width: 100%;
+  height: 8px;
+  background: #111827;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.mastering-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: #ef4444;
+  transition: width 0.08s ease-out;
+}
+
+.mastering-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mastering-control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.mastering-control-label span:last-child {
+  font-family: monospace;
+  color: #cbd5e1;
+}
+
+.mastering-control-group input[type="range"] {
+  width: 100%;
+  height: 4px;
+  background: #1e293b;
+  border-radius: 2px;
+  outline: none;
+}
+
+.band-low input[type="range"] { accent-color: #f43f5e; }
+.band-mid input[type="range"] { accent-color: #38bdf8; }
+.band-high input[type="range"] { accent-color: #a855f7; }
+
+@media (max-width: 768px) {
+  .mastering-rack-scopes {
+    grid-template-columns: 1fr;
+  }
+  .mastering-bands-grid {
+    grid-template-columns: 1fr;
+  }
+  .mastering-crossover-bar {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+}

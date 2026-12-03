@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hexa Alchemist - Elemental Strategy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">CAMPAIGN</span>
+        <span id="stage-val" class="hud-val">1 / 10</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TURNS</span>
+        <span id="turns-val" class="hud-val">0 / 8</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PURIFIED</span>
+        <span id="purified-val" class="hud-val">0%</span>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-mode" class="hud-btn small">CAMPAIGN</button>
+        <button id="btn-undo" class="hud-btn small">UNDO (Z)</button>
+        <button id="btn-reset" class="hud-btn small">RESET</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">HEXA ALCHEMIST</h1>
+        <p id="overlay-msg">Direct elemental conduits across the hex grid to trigger cascading transmutations and purify corrupted blight.</p>
+        <button id="start-btn" class="hud-btn primary">COMMENCE TRANSMUTATION</button>
+      </div>
+    </div>
+
+    <footer class="element-bar">
+      <div class="element-selectors">
+        <button id="elem-fire" class="elem-btn active" data-elem="FIRE">FIRE (1)</button>
+        <button id="elem-water" class="elem-btn" data-elem="WATER">WATER (2)</button>
+        <button id="elem-earth" class="elem-btn" data-elem="EARTH">EARTH (3)</button>
+        <button id="elem-aether" class="elem-btn" data-elem="AETHER">AETHER (4)</button>
+      </div>
+      <button id="btn-rotate" class="hud-btn rotate">ROTATE CONDUIT (R)</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

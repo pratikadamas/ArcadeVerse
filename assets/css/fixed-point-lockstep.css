@@ -1,0 +1,188 @@
+/* ==========================================================================
+   assets/css/fixed-point-lockstep.css
+   Fixed-Point Q16.16 Math Engine & Lockstep Netcode Checksum Verifier UI
+   ========================================================================== */
+
+.lockstep-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #090e18;
+  border: 1px solid #1a273a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.lockstep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.75rem;
+}
+
+.lockstep-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.lockstep-telemetry {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.lockstep-telemetry span {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.lockstep-arenas-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.lockstep-arena-card {
+  background: #04070e;
+  border: 1px solid #142034;
+  border-radius: 6px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lockstep-arena-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.arena-title-q16 { color: #38bdf8; }
+.arena-title-float { color: #f59e0b; }
+
+.lockstep-crc-badge {
+  font-family: monospace;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: #111a2d;
+  color: #cbd5e1;
+  border: 1px solid #1f2f4e;
+}
+
+.lockstep-crc-match {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border-color: #059669;
+}
+
+.lockstep-canvas {
+  width: 100%;
+  height: 240px;
+  background: #000000;
+  border-radius: 4px;
+  display: block;
+}
+
+.lockstep-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #0d1525;
+  border: 1px solid #1a2a44;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.lockstep-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lockstep-tool-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.lockstep-btn {
+  background: #17243b;
+  color: #94a3b8;
+  border: 1px solid #283a5a;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lockstep-btn:hover {
+  background: #253754;
+  color: #f8fafc;
+}
+
+.lockstep-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.lockstep-btn-primary:hover {
+  background: #0369a1;
+}
+
+.lockstep-diagnostics {
+  background: #050811;
+  border: 1px solid #131c2d;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.75rem;
+  font-family: monospace;
+}
+
+.lockstep-diag-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.lockstep-diag-label {
+  color: #64748b;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+}
+
+.lockstep-diag-val {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .lockstep-arenas-row {
+    grid-template-columns: 1fr;
+  }
+}
