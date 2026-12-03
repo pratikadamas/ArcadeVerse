@@ -3021,6 +3021,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "semaphore-post_babin",
+    "title": "Semaphore Post",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Coastal signal-tower flag encoding and fog-relay arcade. Encode maritime semaphore flag angles under time pressure to relay distress messages across beacon towers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/semaphore-post_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "signal-forge_your-name",
     "title": "Signal Forge",
     "category": "Puzzle",
@@ -3508,6 +3524,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "weir-gate_babin",
+    "title": "Weir Gate",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Mountain reservoir spillway and hydroelectric flood-control puzzle. Balance snowmelt inflows across stepped spillways, surge basins, and hydro-turbines without overtopping levees.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/weir-gate_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "whack-a-bug_babin",
     "title": "Whack-A-Bug Panic",
     "category": "Arcade",
@@ -3572,8 +3604,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 846,
-    "gamesCount": 127,
+    "commits": 848,
+    "gamesCount": 129,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3681,6 +3713,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
       "Seismo Trace",
+      "Semaphore Post",
       "Signal Forge",
       "Signal Relay",
       "Sluice Lock",
@@ -3704,6 +3737,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Vector Interceptor",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
+      "Weir Gate",
       "Whack-A-Bug Panic",
       "Windward Tack"
     ]
