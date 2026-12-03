@@ -3005,6 +3005,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-07"
   },
   {
+    "id": "seismo-trace_babin",
+    "title": "Seismo Trace",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tectonic P-wave and S-wave epicenter triangulation rescue. Read 3-station seismograph waveforms, measure S-P arrival lag, and pinpoint faultline epicenters.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/seismo-trace_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "signal-forge_your-name",
     "title": "Signal Forge",
     "category": "Puzzle",
@@ -3556,8 +3572,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 844,
-    "gamesCount": 126,
+    "commits": 846,
+    "gamesCount": 127,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3664,6 +3680,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
+      "Seismo Trace",
       "Signal Forge",
       "Signal Relay",
       "Sluice Lock",
@@ -3756,7 +3773,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 172,
+    "commits": 173,
     "gamesCount": 1,
     "mechanicsBonus": 0,
     "platformPRs": 1,
