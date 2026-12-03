@@ -1458,6 +1458,22 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-03"
   },
   {
+    "id": "drawbridge-keeper_babin",
+    "title": "Drawbridge Keeper",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Bascule counterweight gear-lock and river-convoy traffic simulation. Operate dual-leaf bascule bridge elevation and safety gates to pass ships and road trams.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/drawbridge-keeper_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "echo-cavern_your-name",
     "title": "Echo Cavern",
     "category": "Arcade",
@@ -3700,8 +3716,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 854,
-    "gamesCount": 135,
+    "commits": 855,
+    "gamesCount": 136,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -3760,6 +3776,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber-Sudoku: Neon Matrix 9x9",
       "Deep Bore",
       "Detective Mystery: Neo-Tokyo Syndicate",
+      "Drawbridge Keeper",
       "Echo Cavern",
       "Echo Chamber",
       "Glassblower Loop",
@@ -3909,7 +3926,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 173,
+    "commits": 174,
     "gamesCount": 1,
     "mechanicsBonus": 0,
     "platformPRs": 1,
