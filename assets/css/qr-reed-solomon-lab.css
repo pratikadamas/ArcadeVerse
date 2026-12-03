@@ -1,0 +1,3 @@
+/* qr-reed-solomon-lab.css */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+#qr-reed-solomon-lab { background: #0b1017; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; max-width: 720px; margin: 16px auto; }

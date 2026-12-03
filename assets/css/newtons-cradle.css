@@ -1,0 +1,156 @@
+/* assets/css/newtons-cradle.css
+ * Newton's Cradle & Multi-Pendulum Collision Physics Lab
+ * Pure CSS3, zero external libraries, zero emojis
+ */
+
+:root {
+  --nc-bg: #0d1117;
+  --nc-card: #161b22;
+  --nc-border: #30363d;
+  --nc-text: #c9d1d9;
+  --nc-text-bright: #f0f6fc;
+  --nc-accent: #58a6ff;
+  --nc-wire: #8b949e;
+  --nc-bob-metal: #e6edf3;
+  --nc-bob-shadow: #30363d;
+}
+
+.newtons-cradle-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--nc-bg);
+  color: var(--nc-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  border-radius: 8px;
+  border: 1px solid var(--nc-border);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.nc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--nc-border);
+  padding-bottom: 1rem;
+}
+
+.nc-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--nc-text-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nc-canvas-wrapper {
+  background: radial-gradient(circle at center, #1c2128 0%, #0d1117 100%);
+  border: 1px solid var(--nc-border);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.nc-canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.nc-canvas:active {
+  cursor: grabbing;
+}
+
+.nc-stats-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(22, 27, 34, 0.85);
+  border: 1px solid var(--nc-border);
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--nc-text-bright);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nc-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  background: var(--nc-card);
+  padding: 1rem;
+  border: 1px solid var(--nc-border);
+  border-radius: 6px;
+}
+
+.nc-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nc-control-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--nc-accent);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nc-control-group input[type="range"] {
+  accent-color: var(--nc-accent);
+}
+
+.nc-control-group select {
+  background: var(--nc-bg);
+  border: 1px solid var(--nc-border);
+  color: var(--nc-text-bright);
+  padding: 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.nc-button-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.nc-btn {
+  background: #21262d;
+  color: var(--nc-text-bright);
+  border: 1px solid var(--nc-border);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.nc-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.nc-btn-accent {
+  background: #1f6feb;
+  border-color: #388bfd;
+}
+
+.nc-btn-accent:hover {
+  background: #388bfd;
+}

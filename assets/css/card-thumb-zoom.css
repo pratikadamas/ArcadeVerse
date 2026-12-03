@@ -1,0 +1,73 @@
+/* Game Card Thumbnail Hover Zoom Micro-Transition with Reduced-Motion Guard Styles */
+:root {
+  --thumb-zoom-scale: 1.05;
+  --thumb-zoom-timing: cubic-bezier(0.22, 1, 0.36, 1);
+  --thumb-zoom-duration: 0.35s;
+}
+
+/* Ensure thumbnail wrapper strictly clips overflow without altering card geometry */
+.game-card .game-thumbnail,
+.game-card .card-thumbnail,
+.game-card .thumbnail-wrapper,
+.game-card .game-image-wrap {
+  overflow: hidden !important;
+  position: relative;
+}
+
+.game-card .game-thumbnail img,
+.game-card .card-thumbnail img,
+.game-card .thumbnail-wrapper img,
+.game-card .game-image-wrap img,
+.game-card .game-thumbnail canvas,
+.game-card .card-thumbnail canvas {
+  transition: transform var(--thumb-zoom-duration) var(--thumb-zoom-timing), filter var(--thumb-zoom-duration) ease;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Smooth micro-zoom on pointer hover and keyboard focus-within */
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:hover .game-thumbnail img,
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:hover .card-thumbnail img,
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:hover .thumbnail-wrapper img,
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:hover .game-image-wrap img,
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:focus-within .game-thumbnail img,
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:focus-within .card-thumbnail img,
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:focus-within .thumbnail-wrapper img,
+body:not(.arcade-reduced-motion):not(.arcade-thumb-zoom-disabled) .game-card:focus-within .game-image-wrap img {
+  transform: scale(var(--thumb-zoom-scale));
+}
+
+/* User preference toggle control in settings */
+.card-thumb-zoom-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.card-thumb-zoom-toggle {
+  accent-color: #00f2fe;
+  cursor: pointer;
+}
+
+/* Strict prefers-reduced-motion guard */
+@media (prefers-reduced-motion: reduce) {
+  .game-card .game-thumbnail img,
+  .game-card .card-thumbnail img,
+  .game-card .thumbnail-wrapper img,
+  .game-card .game-image-wrap img {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Class-based disable override */
+body.arcade-reduced-motion .game-card img,
+body.arcade-thumb-zoom-disabled .game-card img {
+  transform: none !important;
+  transition: none !important;
+}

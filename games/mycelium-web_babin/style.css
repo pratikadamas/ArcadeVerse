@@ -1,0 +1,202 @@
+/* Mycelium Web - Organic Forest Floor Theme */
+:root {
+  --myc-bg: #090c08;
+  --myc-panel: #11180f;
+  --myc-border: #23331f;
+  --myc-text: #dcfce7;
+  --myc-hyphae: #86efac; /* Glowing player green */
+  --myc-rival: #f43f5e;  /* Crimson spore red */
+  --myc-moisture: #38bdf8;
+  --myc-humus: #facc15;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--myc-bg);
+  color: var(--myc-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mycelium-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.mycelium-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--myc-panel);
+  border-bottom: 1px solid var(--myc-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #192616;
+  border: 1px solid var(--myc-hyphae);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--myc-hyphae);
+}
+
+.header-bio {
+  display: flex;
+  gap: 20px;
+}
+
+.bio-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bio-label {
+  font-size: 0.65rem;
+  color: #86efac;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.bio-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.bio-val.player { color: var(--myc-hyphae); text-shadow: 0 0 6px var(--myc-hyphae); }
+.bio-val.rival { color: var(--myc-rival); text-shadow: 0 0 6px var(--myc-rival); }
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.mycelium-btn {
+  background: #192616;
+  border: 1px solid var(--myc-border);
+  color: var(--myc-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.mycelium-btn:hover {
+  background: #233b1e;
+  border-color: var(--myc-hyphae);
+}
+
+.mycelium-btn.primary {
+  background: #15803d;
+  border-color: #22c55e;
+  color: #fff;
+}
+
+.canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  background: #050704;
+}
+
+#soil-canvas {
+  background: #080d07;
+  border: 1px solid var(--myc-border);
+  border-radius: 6px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.95);
+}
+
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 13, 7, 0.88);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 50;
+}
+
+.overlay-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 4, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--myc-panel);
+  border: 1px solid var(--myc-border);
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--myc-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #86efac;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--myc-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}

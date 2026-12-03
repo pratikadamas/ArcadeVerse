@@ -1,0 +1,238 @@
+/* regex-nfa-dfa-lab.css
+ * Regex NFA/DFA Thompson Construction Lab — dark theme.
+ * Zero external dependencies, zero emojis.
+ */
+
+/* ── Reset & Root ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep:    #0d1117;
+  --bg-panel:   #111820;
+  --bg-card:    #161e28;
+  --border:     #1e2d3f;
+  --accent:     #5080c0;
+  --accent-lt:  #80aaee;
+  --nfa-col:    #3a5a8a;
+  --dfa-col:    #5a8a3a;
+  --match-col:  #00c864;
+  --fail-col:   #ff4d6d;
+  --text-main:  #c5d8e8;
+  --text-muted: #5a7a99;
+  --mono:       'Cascadia Code', 'Consolas', monospace;
+  --radius:     8px;
+  --radius-sm:  4px;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Page Header ── */
+.regex-lab-header {
+  width: 100%;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.regex-lab-header h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.regex-lab-header .badge {
+  font-size: 0.72rem;
+  background: var(--nfa-col);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* ── Lab Wrapper ── */
+.regex-lab {
+  width: 100%;
+  max-width: 900px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+/* ── Input Row ── */
+.regex-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+
+.regex-input-row label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.regex-pattern-input,
+.regex-test-input {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.regex-pattern-input {
+  width: 180px;
+}
+
+.regex-test-input {
+  width: 140px;
+}
+
+.regex-pattern-input:focus,
+.regex-test-input:focus {
+  border-color: var(--accent-lt);
+}
+
+/* ── Match Result Badge ── */
+.regex-result {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+}
+
+.regex-result.match {
+  background: rgba(0, 200, 100, 0.15);
+  color: var(--match-col);
+  border: 1px solid var(--match-col);
+}
+
+.regex-result.no-match {
+  background: rgba(255, 77, 109, 0.12);
+  color: var(--fail-col);
+  border: 1px solid var(--fail-col);
+}
+
+/* ── Mode Bar ── */
+.regex-mode-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.regex-mode-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 6px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.regex-mode-btn.active,
+.regex-mode-btn:hover {
+  border-color: var(--accent-lt);
+  color: var(--accent-lt);
+  background: rgba(80, 128, 192, 0.1);
+}
+
+/* ── Canvas ── */
+.regex-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ── Error Display ── */
+.regex-error {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--fail-col);
+  padding: 6px 10px;
+  background: rgba(255, 77, 109, 0.08);
+  border: 1px solid rgba(255, 77, 109, 0.2);
+  border-radius: var(--radius-sm);
+  min-height: 0;
+}
+
+.regex-error:empty {
+  display: none;
+}
+
+/* ── Legend ── */
+.regex-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 0.78rem;
+}
+
+.regex-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.regex-legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  flex-shrink: 0;
+}
+
+.regex-legend-swatch.start  { color: #ffb347; }
+.regex-legend-swatch.accept { color: #00c864; }
+.regex-legend-swatch.normal { color: #405060; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .regex-lab { padding: 0 8px; }
+  .regex-pattern-input { width: 120px; }
+  .regex-test-input    { width: 100px; }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio Hazard - Immune Defense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">ORGAN INFECTION</span>
+        <div class="hud-bar-container">
+          <div id="infection-bar" class="hud-bar infection"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ATP ENERGY</span>
+        <span id="atp-val" class="hud-val">120 ATP</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ANTIBODY TUNER</span>
+        <span id="antibody-val" class="hud-val">SPIKE (A)</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">STAGE</span>
+        <span id="stage-val" class="hud-val">1 / 6</span>
+      </div>
+      <button id="btn-fever" class="hud-btn fever">FEVER BURST (F)</button>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">BIO HAZARD</h1>
+        <p id="overlay-msg">Dispatch macrophages along vascular flow gradients. Match antibody types to viral antigens to prevent sepsis.</p>
+        <button id="start-btn" class="hud-btn primary">DEPLOY IMMUNE CELLS</button>
+      </div>
+    </div>
+
+    <footer class="immunology-bar">
+      <div class="antibody-selectors">
+        <button id="btn-anti-spike" class="anti-btn active" data-type="SPIKE">SPIKE (1)</button>
+        <button id="btn-anti-capsid" class="anti-btn" data-type="CAPSID">CAPSID (2)</button>
+        <button id="btn-anti-lipid" class="anti-btn" data-type="LIPID">LIPID (3)</button>
+      </div>
+      <div class="cell-spawners">
+        <button id="btn-spawn-dendritic" class="cell-btn">DENDRITIC (40 ATP)</button>
+        <button id="btn-spawn-bcell" class="cell-btn">B-CELL (60 ATP)</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

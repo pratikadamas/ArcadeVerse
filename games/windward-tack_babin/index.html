@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windward Tack — Regatta Racing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wt-app">
+    <header class="wt-header">
+      <div class="wt-brand">
+        <svg class="wt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L4 19h16L12 2z" />
+          <path d="M12 2v17" />
+          <path d="M2 21c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
+        </svg>
+        <h1>Windward Tack</h1>
+      </div>
+      <div class="wt-hud">
+        <div class="wt-stat">
+          <span class="wt-label">Course</span>
+          <span id="hud-course" class="wt-val">1 / 6</span>
+        </div>
+        <div class="wt-stat">
+          <span class="wt-label">Gate</span>
+          <span id="hud-gate" class="wt-val">0 / 4</span>
+        </div>
+        <div class="wt-stat">
+          <span class="wt-label">Speed</span>
+          <span id="hud-speed" class="wt-val">0.0 kt</span>
+        </div>
+        <div class="wt-stat">
+          <span class="wt-label">Sail Eff</span>
+          <span id="hud-eff" class="wt-val">0%</span>
+        </div>
+        <div class="wt-stat">
+          <span class="wt-label">Time</span>
+          <span id="hud-time" class="wt-val">0.0s</span>
+        </div>
+      </div>
+      <div class="wt-actions">
+        <button id="btn-prev-course" class="wt-btn" title="Previous Course">Prev</button>
+        <button id="btn-next-course" class="wt-btn" title="Next Course">Next</button>
+        <button id="btn-reset" class="wt-btn" title="Reset Course">Reset</button>
+        <button id="btn-help" class="wt-btn wt-btn-accent" title="How to Play">
+          <svg class="wt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="wt-stage">
+      <canvas id="wt-canvas" width="960" height="600"></canvas>
+      <div id="wt-banner" class="wt-banner hidden"></div>
+    </main>
+
+    <footer class="wt-footer">
+      <span>Steer: A / D or Left / Right</span>
+      <span>Trim Sail: W / S or Up / Down</span>
+      <span>Avoid No-Go Zone (Dead in Irons)</span>
+    </footer>
+  </div>
+
+  <div id="wt-modal" class="wt-modal hidden" role="dialog" aria-modal="true">
+    <div class="wt-modal-card">
+      <div class="wt-modal-head">
+        <h2>How to Play — Windward Tack</h2>
+        <button id="btn-close-help" class="wt-btn">Close</button>
+      </div>
+      <div class="wt-modal-body">
+        <p>Sail through all numbered buoy gates in order and beat the AI ghost rival to the finish.</p>
+        <ul>
+          <li><strong>Steer Rudder:</strong> <code>A / D</code> or <code>Left / Right</code> arrows.</li>
+          <li><strong>Trim Sail:</strong> <code>W / S</code> or <code>Up / Down</code> arrows to adjust sail angle relative to the hull.</li>
+          <li><strong>Apparent Wind:</strong> Your boat combines True Wind and boat motion into Apparent Wind (cyan vector). Optimal sail trim aligns lift with your heading.</li>
+          <li><strong>No-Go Zone:</strong> Pointing within 35 degrees of the wind stalls the sail ("Dead in Irons"). Tack at 45 degrees upwind to zig-zag toward windward buoys.</li>
+          <li><strong>Broad Reach:</strong> Sailing 100-135 degrees off the wind yields maximum hull speed.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
