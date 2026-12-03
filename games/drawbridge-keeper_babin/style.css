@@ -1,0 +1,28 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0c1015; --panel: #161d26; --border: #2b384a; --accent: #fbbf24; --text: #f8fafc; --muted: #94a3b8; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+.dk-app { width: 100%; max-width: 960px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.dk-header { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.dk-brand { display: flex; align-items: center; gap: 8px; }
+.dk-brand h1 { font-size: 1.05rem; color: var(--accent); }
+.dk-icon { width: 22px; height: 22px; color: var(--accent); }
+.dk-icon-sm { width: 15px; height: 15px; }
+.dk-hud { display: flex; gap: 16px; }
+.dk-stat { display: flex; flex-direction: column; align-items: center; }
+.dk-label { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+.dk-val { font-family: 'Cascadia Code', monospace; font-size: 0.92rem; font-weight: 700; }
+.dk-actions { display: flex; gap: 8px; }
+.dk-btn { background: #202a38; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.dk-btn:hover { border-color: var(--accent); }
+.dk-btn-accent { background: #d97706; border-color: #fbbf24; color: #fff; }
+.dk-stage { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #070a0e; }
+#dk-canvas { display: block; width: 100%; height: auto; }
+.dk-banner { position: absolute; inset: 0; background: rgba(7, 10, 14, 0.84); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.dk-banner.hidden, .dk-modal.hidden { display: none; }
+.dk-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.dk-modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-width: 500px; width: 92%; padding: 18px 20px; }
+.dk-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.dk-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.dk-modal-body p { font-size: 0.88rem; margin-bottom: 10px; }
+.dk-modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
+.dk-modal-body code { background: #070a0e; padding: 2px 6px; border-radius: 3px; color: var(--accent); }
