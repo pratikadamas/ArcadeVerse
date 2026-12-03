@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packet Storm - Cyber Defense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="hud-header">
+      <div class="hud-item">
+        <span class="hud-label">CORE UPTIME</span>
+        <div class="hud-bar-container">
+          <div id="uptime-bar" class="hud-bar uptime"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">THROUGHPUT</span>
+        <span id="throughput-val" class="hud-val">0 Mbps</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">CREDITS</span>
+        <span id="credits-val" class="hud-val">$150</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">WAVE</span>
+        <span id="wave-val" class="hud-val">1 / 5</span>
+      </div>
+      <div class="hud-controls">
+        <button id="speed-btn" class="hud-btn small">1x</button>
+        <button id="pause-btn" class="hud-btn small">PAUSE</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+      <div id="overlay-screen" class="overlay-screen">
+        <h1 id="overlay-title">PACKET STORM</h1>
+        <p id="overlay-msg">Reroute traffic, scrub malicious payloads, and protect the Core Datacenter from DDoS saturation.</p>
+        <button id="start-btn" class="hud-btn primary">ENGAGE DEFENSES</button>
+      </div>
+    </div>
+
+    <footer class="toolbar">
+      <div class="tool-group">
+        <span class="tool-label">NODE INSPECTOR:</span>
+        <span id="selected-node-desc" class="tool-desc">Select any node on the network map</span>
+      </div>
+      <div class="tool-actions">
+        <button id="btn-upgrade-firewall" class="tool-btn" disabled>BUILD FIREWALL ($50)</button>
+        <button id="btn-upgrade-scrubber" class="tool-btn" disabled>BUILD SCRUBBER ($80)</button>
+        <button id="btn-upgrade-honeypot" class="tool-btn" disabled>BUILD HONEYPOT ($60)</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

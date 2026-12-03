@@ -1,0 +1,278 @@
+/* ieee754-bit-explorer.css
+ * Interactive IEEE-754 Float32 / Float64 Bit Explorer — dark engineering theme.
+ * Zero external dependencies, zero emojis.
+ */
+
+/* ── Reset & Root ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep:    #0a0e14;
+  --bg-panel:   #0d1218;
+  --bg-card:    #111820;
+  --border:     #1e2a38;
+  --accent:     #00c8ff;
+  --accent-dim: #008cb3;
+  --sign-color: #ff4d6d;
+  --exp-color:  #ffb347;
+  --man-color:  #4dff9e;
+  --text-main:  #c5d8e8;
+  --text-muted: #6b8099;
+  --danger:     #ff4d4d;
+  --radius-sm:  3px;
+  --radius:     8px;
+  --mono:       'Cascadia Code', 'Consolas', 'Courier New', monospace;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Page Header ── */
+.ieee754-header {
+  width: 100%;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ieee754-header h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+}
+
+.ieee754-header .badge {
+  font-size: 0.72rem;
+  background: var(--accent-dim);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* ── Explorer Wrapper ── */
+.ieee754-explorer {
+  width: 100%;
+  max-width: 980px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+/* ── Mode Bar ── */
+.ieee754-mode-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ieee754-mode-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 6px 18px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.ieee754-mode-btn.active,
+.ieee754-mode-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0, 200, 255, 0.07);
+}
+
+/* ── Input Row ── */
+.ieee754-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+
+.ieee754-input-row label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+#ieee754-val-input,
+.ieee754-val-input {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  width: 160px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#ieee754-val-input:focus,
+.ieee754-val-input:focus {
+  border-color: var(--accent);
+}
+
+.ieee754-special-pill {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.ieee754-special-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Bit Grid ── */
+.ieee754-bit-grid-wrapper {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.ieee754-field-labels {
+  display: flex;
+  margin-bottom: 4px;
+}
+
+.ieee754-field-lbl {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 2px 0;
+  border-radius: 2px 2px 0 0;
+}
+
+.ieee754-field-lbl.sign { background: rgba(255, 77, 109, 0.2); color: var(--sign-color); }
+.ieee754-field-lbl.exp  { background: rgba(255, 179, 71, 0.2); color: var(--exp-color);  }
+.ieee754-field-lbl.man  { background: rgba(77, 255, 158, 0.2); color: var(--man-color);  }
+
+.ieee754-bit-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  min-width: max-content;
+}
+
+.ieee754-bit-cell {
+  width: 26px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid var(--border);
+  transition: transform 0.08s, border-color 0.1s, background 0.1s;
+}
+
+.ieee754-bit-cell:hover {
+  transform: scale(1.12);
+  border-color: #fff;
+}
+
+.ieee754-bit-cell.sign {
+  background: rgba(255, 77, 109, 0.12);
+  color: var(--sign-color);
+  border-color: rgba(255, 77, 109, 0.3);
+}
+
+.ieee754-bit-cell.exp {
+  background: rgba(255, 179, 71, 0.10);
+  color: var(--exp-color);
+  border-color: rgba(255, 179, 71, 0.25);
+}
+
+.ieee754-bit-cell.man {
+  background: rgba(77, 255, 158, 0.08);
+  color: var(--man-color);
+  border-color: rgba(77, 255, 158, 0.2);
+}
+
+.ieee754-bit-cell.sign:hover { background: rgba(255, 77, 109, 0.3);  }
+.ieee754-bit-cell.exp:hover  { background: rgba(255, 179, 71, 0.25); }
+.ieee754-bit-cell.man:hover  { background: rgba(77, 255, 158, 0.2);  }
+
+/* ── Info Panel ── */
+.ieee754-info-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 20px;
+}
+
+.ieee754-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ieee754-info-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ieee754-info-value {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-all;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .ieee754-bit-cell { width: 18px; height: 28px; font-size: 0.72rem; }
+  .ieee754-explorer { padding: 0 8px; }
+}

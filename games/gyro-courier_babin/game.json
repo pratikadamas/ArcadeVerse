@@ -1,0 +1,15 @@
+{
+  "id": "gyro-courier_your-name",
+  "name": "Gyro Courier",
+  "description": "Two-wheeled self-balancing cargo delivery platformer with inverted pendulum physics.",
+  "category": "platformer",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "A / D or Left / Right": "Lean pitch forward / backward",
+    "W / Up": "Throttle acceleration",
+    "Space": "Hop jump over curb gaps"
+  },
+  "title": "Gyro Courier",
+  "github": "Babin123456"
+}

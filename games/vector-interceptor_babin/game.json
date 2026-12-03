@@ -1,0 +1,15 @@
+{
+  "id": "vector-interceptor_your-name",
+  "name": "Vector Interceptor",
+  "description": "Minimalist vector-CRT radar defense and ballistic flak lead-prediction simulator.",
+  "category": "arcade",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "A / D or Left / Right": "Dial azimuth angle",
+    "W / S or Up / Down": "Adjust fuse elevation / altitude",
+    "Space / Click": "Fire flak burst with proximity timer"
+  },
+  "title": "Vector Interceptor",
+  "github": "Babin123456"
+}

@@ -1,0 +1,90 @@
+/* Alphabetical Range Chips (A-F, G-M, N-S, T-Z, #) Filter Bar Styles */
+:root {
+  --alpha-chip-bg: rgba(15, 23, 42, 0.7);
+  --alpha-chip-border: #334155;
+  --alpha-chip-hover: #1e293b;
+  --alpha-chip-active-bg: #00f2fe;
+  --alpha-chip-active-text: #090e17;
+  --alpha-chip-text: #cbd5e1;
+  --alpha-chip-count-bg: rgba(255, 255, 255, 0.1);
+}
+
+.alpha-range-chips-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  user-select: none;
+}
+
+.alpha-range-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--alpha-chip-bg);
+  border: 1px solid var(--alpha-chip-border);
+  color: var(--alpha-chip-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  min-height: 34px;
+}
+
+.alpha-range-chip:hover {
+  background: var(--alpha-chip-hover);
+  border-color: #64748b;
+  color: #ffffff;
+}
+
+.alpha-range-chip:focus-visible {
+  outline: 2px solid #00f2fe;
+  outline-offset: 2px;
+}
+
+.alpha-range-chip.is-active {
+  background: var(--alpha-chip-active-bg);
+  border-color: var(--alpha-chip-active-bg);
+  color: var(--alpha-chip-active-text);
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+}
+
+.alpha-range-chip .chip-count {
+  font-size: 0.7rem;
+  background: var(--alpha-chip-count-bg);
+  padding: 0.15rem 0.4rem;
+  border-radius: 9999px;
+  min-width: 18px;
+  text-align: center;
+  line-height: 1;
+}
+
+.alpha-range-chip.is-active .chip-count {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--alpha-chip-active-text);
+}
+
+.alpha-range-chip.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .alpha-range-chips-bar {
+    gap: 0.35rem;
+    padding: 0.4rem 0.1rem;
+  }
+  .alpha-range-chip {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "glyph-weaver_your-name",
+  "name": "Glyph Weaver",
+  "description": "Turn-based runic spell-grid and elemental conduit chain tactics.",
+  "category": "tactics",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "Click": "Rotate or select rune tile",
+    "Space / Trigger": "Weave mana surge",
+    "U": "Undo last action"
+  },
+  "title": "Glyph Weaver",
+  "github": "Babin123456"
+}
