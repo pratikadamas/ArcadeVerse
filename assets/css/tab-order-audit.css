@@ -1,0 +1,80 @@
+/* Visual Tab-Order Sequence Overlay Helper for Focus Audits Styles */
+:root {
+  --tab-badge-bg: #ff007f;
+  --tab-badge-text: #ffffff;
+  --tab-badge-border: #ffffff;
+  --tab-badge-glow: rgba(255, 0, 127, 0.6);
+  --tab-outline-color: #00f2fe;
+}
+
+body.arcadeverse-tab-audit-active [data-tab-audit-id] {
+  outline: 2px dashed var(--tab-outline-color) !important;
+  outline-offset: 2px !important;
+}
+
+.arcadeverse-tab-order-badge {
+  position: absolute;
+  z-index: 999999;
+  background: var(--tab-badge-bg);
+  color: var(--tab-badge-text);
+  border: 1.5px solid var(--tab-badge-border);
+  border-radius: 9999px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 0 8px var(--tab-badge-glow), 0 2px 4px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  user-select: none;
+  animation: tabBadgePulse 1.8s infinite ease-in-out;
+}
+
+@keyframes tabBadgePulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.tab-order-audit-control-pill {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000000;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.tab-order-audit-control-pill:hover {
+  border-color: #00f2fe;
+  color: #00f2fe;
+}
+
+.tab-order-audit-control-pill.is-active {
+  background: #ff007f;
+  border-color: #ff007f;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 0, 127, 0.5);
+}

@@ -1,0 +1,219 @@
+/* Interactive 2D Electric Field Lines & Lorentz Charged Particle Sandbox Stylesheet */
+.em-lab-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #0d1117;
+  color: #e6edf3;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.em-lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #21262d;
+  padding-bottom: 1rem;
+}
+
+.em-lab-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #58a6ff;
+  letter-spacing: -0.025em;
+}
+
+.em-lab-badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  background: #21262d;
+  color: #8b949e;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.em-lab-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .em-lab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.em-lab-canvas-wrapper {
+  position: relative;
+  background: #030712;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.em-lab-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.em-lab-overlay-info {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #8b949e;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.em-lab-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.em-lab-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.em-lab-control-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #8b949e;
+  display: flex;
+  justify-content: space-between;
+}
+
+.em-lab-control-group label span.val {
+  color: #58a6ff;
+  font-family: monospace;
+}
+
+.em-lab-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.em-lab-tool-btn {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 0.5rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.em-lab-tool-btn:hover {
+  border-color: #58a6ff;
+  color: #58a6ff;
+}
+
+.em-lab-tool-btn.active {
+  background: #1f6feb;
+  color: #ffffff;
+  border-color: #58a6ff;
+}
+
+.em-lab-range {
+  width: 100%;
+  accent-color: #58a6ff;
+  cursor: pointer;
+}
+
+.em-lab-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #c9d1d9;
+  cursor: pointer;
+}
+
+.em-lab-toggle-row input {
+  accent-color: #58a6ff;
+}
+
+.em-lab-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.em-lab-btn {
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s ease;
+  text-align: center;
+}
+
+.em-lab-btn-primary {
+  background: #238636;
+  color: #ffffff;
+}
+
+.em-lab-btn-primary:hover {
+  background: #2ea043;
+}
+
+.em-lab-btn-secondary {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+}
+
+.em-lab-btn-secondary:hover {
+  background: #30363d;
+}
+
+.em-lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.em-lab-preset-btn {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.em-lab-preset-btn:hover {
+  border-color: #58a6ff;
+  color: #58a6ff;
+}

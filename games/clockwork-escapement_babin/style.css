@@ -1,0 +1,247 @@
+/* Clockwork Escapement - Antique Brass Horology Theme */
+:root {
+  --clock-bg: #0d0a06;
+  --clock-panel: #171109;
+  --clock-border: #2e2113;
+  --clock-text: #fef3c7;
+  --clock-brass: #d97706;
+  --clock-copper: #ea580c;
+  --clock-steel: #94a3b8;
+  --clock-green: #22c55e;
+  --clock-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--clock-bg);
+  color: var(--clock-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.clock-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.clock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--clock-panel);
+  border-bottom: 1px solid var(--clock-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.badge {
+  background: #24190c;
+  border: 1px solid var(--clock-brass);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #fbbf24;
+}
+
+.header-horology {
+  display: flex;
+  gap: 20px;
+}
+
+.horology-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.horology-label {
+  font-size: 0.65rem;
+  color: #a8a29e;
+  letter-spacing: 0.05em;
+}
+
+.horology-val {
+  font-size: 0.95rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+}
+
+.horology-val.pending { color: #f59e0b; }
+.horology-val.matched { color: var(--clock-green); }
+.horology-val.jammed { color: var(--clock-red); }
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.clock-btn {
+  background: #24190c;
+  border: 1px solid var(--clock-border);
+  color: var(--clock-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.clock-btn:hover {
+  background: #3b2813;
+  border-color: var(--clock-brass);
+}
+
+.clock-btn.primary {
+  background: #b45309;
+  border-color: #d97706;
+  color: #fff;
+}
+
+.clock-main {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.gear-palette {
+  background: var(--clock-panel);
+  border-right: 1px solid var(--clock-border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.palette-title {
+  font-size: 0.75rem;
+  color: #a8a29e;
+  text-transform: uppercase;
+}
+
+.gear-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gear-card {
+  background: #1c140a;
+  border: 1px solid var(--clock-border);
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+
+.gear-card:hover, .gear-card.active {
+  border-color: var(--clock-brass);
+  box-shadow: 0 0 10px rgba(217, 119, 6, 0.2);
+}
+
+.gear-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.gear-radius {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #fbbf24;
+}
+
+.canyon-nav {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.canvas-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #080503;
+}
+
+#clock-canvas {
+  background: #0f0b07;
+  border: 1px solid var(--clock-border);
+  border-radius: 6px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.95);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 5, 3, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--clock-panel);
+  border: 1px solid var(--clock-border);
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--clock-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #a8a29e;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--clock-text);
+}
+
+.modal-body ul {
+  margin: 10px 0 0 20px;
+}

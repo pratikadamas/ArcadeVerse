@@ -1,0 +1,11 @@
+{
+  "id": "bio-hazard",
+  "title": "Bio Hazard",
+  "category": "Strategy",
+  "difficulty": "Hard",
+  "thumbnail": "assets/images/games/placeholder.png",
+  "description": "Real-time macrophage patrol and antibody immune defense strategy against mutating pathogens in vascular flow fields.",
+  "controls": "WASD / Mouse: Steer Hero Macrophage, 1/2/3: Tune B-Cell Antibody Shapes, F: Trigger Fever Burst, Space: Engulf",
+  "author": "Babin",
+  "github": "Babin123456"
+}

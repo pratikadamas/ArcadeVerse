@@ -1,0 +1,229 @@
+/* Broadcast K-Weighted LUFS Loudness Meter & True-Peak Analyzer */
+:root {
+  --lufs-bg: #0b0e14;
+  --lufs-panel: #161b22;
+  --lufs-border: #30363d;
+  --lufs-text: #e6edf3;
+  --lufs-green: #238636;
+  --lufs-yellow: #d29922;
+  --lufs-red: #da3633;
+  --lufs-cyan: #38bdf8;
+}
+
+.lufs-meter-rack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: var(--lufs-bg);
+  color: var(--lufs-text);
+  padding: 20px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  max-width: 920px;
+  margin: 0 auto;
+  border: 1px solid var(--lufs-border);
+}
+
+.lufs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--lufs-border);
+  padding-bottom: 12px;
+}
+
+.lufs-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.lufs-controls-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.lufs-btn {
+  background: var(--lufs-panel);
+  border: 1px solid var(--lufs-border);
+  color: var(--lufs-text);
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.lufs-btn:hover {
+  background: #21262d;
+  border-color: #8b949e;
+}
+
+.lufs-btn.active {
+  background: var(--lufs-green);
+  border-color: #3fb950;
+  color: #fff;
+}
+
+.lufs-select {
+  background: var(--lufs-panel);
+  border: 1px solid var(--lufs-border);
+  color: var(--lufs-text);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.meter-bridge {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 16px;
+  background: var(--lufs-panel);
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--lufs-border);
+}
+
+.meters-column {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.meter-bar-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.meter-scale-wrap {
+  position: relative;
+  width: 32px;
+  height: 240px;
+  background: #0d1117;
+  border: 1px solid var(--lufs-border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.meter-bar-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to top, var(--lufs-green) 0%, var(--lufs-green) 65%, var(--lufs-yellow) 80%, var(--lufs-red) 100%);
+  transition: height 0.08s ease-out;
+}
+
+.meter-target-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--lufs-cyan);
+  z-index: 2;
+}
+
+.meter-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8b949e;
+}
+
+.meter-readout {
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.clip-led {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #331515;
+  border: 1px solid #5a1e1e;
+  margin-bottom: 4px;
+}
+
+.clip-led.active {
+  background: #ff1744;
+  border-color: #ff5252;
+  box-shadow: 0 0 8px #ff1744;
+}
+
+.readout-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.metric-card {
+  background: #0d1117;
+  border: 1px solid var(--lufs-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.metric-card-label {
+  font-size: 0.72rem;
+  color: #8b949e;
+  text-transform: uppercase;
+}
+
+.metric-card-val {
+  font-size: 1.3rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 4px;
+}
+
+.history-canvas-wrapper {
+  background: #05080c;
+  border: 1px solid var(--lufs-border);
+  border-radius: 6px;
+  overflow: hidden;
+  height: 120px;
+}
+
+#lufs-history-canvas {
+  display: block;
+  width: 100%;
+  height: 120px;
+}
+
+.compliance-status {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  background: #21262d;
+  border: 1px solid var(--lufs-border);
+}
+
+.compliance-status.pass {
+  background: rgba(35, 134, 54, 0.2);
+  border-color: var(--lufs-green);
+  color: #3fb950;
+}
+
+.compliance-status.fail {
+  background: rgba(218, 54, 51, 0.2);
+  border-color: var(--lufs-red);
+  color: #f85149;
+}

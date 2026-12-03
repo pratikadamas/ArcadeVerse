@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Bore - Subterranean Drill Roguelite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud-container">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <h1>DEEP BORE</h1>
+        <span class="hud-subtitle">Subterranean Excavation & Ore Extraction Rig</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">DEPTH</span>
+          <span class="value" id="hud-depth">0m</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">HULL HP</span>
+          <span class="value" id="hud-hp">100/100</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">OXYGEN</span>
+          <span class="value" id="hud-oxygen">100%</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">CARGO</span>
+          <span class="value" id="hud-cargo">0/15</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">CREDITS</span>
+          <span class="value" id="hud-credits">$0</span>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-surface" class="tactical-btn primary">Ascend to Surface</button>
+        <button id="btn-restart" class="tactical-btn">New Dive</button>
+      </div>
+    </div>
+
+    <div class="canvas-viewport">
+      <canvas id="game-canvas" width="800" height="540"></canvas>
+
+      <!-- Surface Base / Upgrade Depot Modal -->
+      <div id="shop-overlay" class="modal-overlay hidden">
+        <div class="modal-card shop-card">
+          <h2>SURFACE DEPOT & UPGRADES</h2>
+          <p id="shop-sell-summary">All collected minerals have been sold to the refiner.</p>
+          <div class="shop-grid">
+            <div class="shop-item">
+              <div class="shop-info">
+                <span class="item-title">Reinforced Drill Head</span>
+                <span class="item-desc">Excavate hard granite & basalt 35% faster.</span>
+              </div>
+              <button id="buy-drill" class="tactical-btn">$150 (Tier 2)</button>
+            </div>
+            <div class="shop-item">
+              <div class="shop-info">
+                <span class="item-title">Expanded Oxygen Tank</span>
+                <span class="item-desc">+50s of deep subterranean dive duration.</span>
+              </div>
+              <button id="buy-o2" class="tactical-btn">$120 (Tier 2)</button>
+            </div>
+            <div class="shop-item">
+              <div class="shop-info">
+                <span class="item-title">Heavy Cargo Bay</span>
+                <span class="item-desc">+10 ore carrying capacity before returning.</span>
+              </div>
+              <button id="buy-cargo" class="tactical-btn">$100 (Tier 2)</button>
+            </div>
+            <div class="shop-item">
+              <div class="shop-info">
+                <span class="item-title">Titanium Hull Plating</span>
+                <span class="item-desc">+50 Max HP against falling boulder impacts.</span>
+              </div>
+              <button id="buy-hull" class="tactical-btn">$180 (Tier 2)</button>
+            </div>
+          </div>
+          <div class="shop-actions">
+            <button id="btn-dive-again" class="tactical-btn primary">Dive Back Down</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Modal -->
+      <div id="game-over-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="death-title">RIG COMPROMISED</h2>
+          <p id="death-desc">Your life support failed in the crushing depths.</p>
+          <div class="dive-stats">
+            <div>Deepest Depth: <span id="death-depth" class="bold">0m</span></div>
+            <div>Total Wealth Extracted: <span id="death-credits" class="bold">$0</span></div>
+          </div>
+          <button id="btn-death-retry" class="tactical-btn primary">Deploy Replacement Rig</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <span>[A / D / Left / Right] Drive Rig Left/Right</span> |
+      <span>[S / Down] Drill Downward</span> |
+      <span>[W / Up] Ascend (Thrusters)</span> |
+      <span>Beware falling boulders when excavating beneath them!</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

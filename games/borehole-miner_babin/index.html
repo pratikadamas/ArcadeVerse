@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borehole Miner - Subterranean Drill Rig</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="miner-container">
+    <header class="miner-header">
+      <div class="header-left">
+        <h1 class="game-title">BOREHOLE MINER</h1>
+        <span id="depth-badge" class="badge">DEPTH: 0 m</span>
+      </div>
+      <div class="header-telemetry">
+        <div class="telemetry-item">
+          <span class="telemetry-label">DRILL HEAT</span>
+          <div class="bar-wrap">
+            <div id="heat-bar" class="fill-bar heat"></div>
+          </div>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">COOLANT</span>
+          <span id="coolant-val" class="telemetry-val">100 L</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">FUEL</span>
+          <span id="fuel-val" class="telemetry-val">100%</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">CARGO</span>
+          <span id="cargo-val" class="telemetry-val">0 / 25 kg</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">CREDITS</span>
+          <span id="credits-val" class="telemetry-val">$0</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-coolant" class="miner-btn primary">COOLANT (C)</button>
+        <button id="btn-shop" class="miner-btn secondary">SURFACE SHOP</button>
+        <button id="btn-help" class="miner-btn secondary">HOW TO PLAY</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="mine-canvas" width="800" height="540"></canvas>
+      <div id="shop-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2>SURFACE UPGRADE DEPOT</h2>
+            <button id="btn-close-shop" class="modal-close">&times;</button>
+          </div>
+          <div class="shop-grid">
+            <div class="shop-item">
+              <span class="item-title">Diamond Drill Bit</span>
+              <span class="item-desc">+50% faster drilling in granite & basalt.</span>
+              <button id="btn-buy-drill" class="miner-btn primary">UPGRADE ($150)</button>
+            </div>
+            <div class="shop-item">
+              <span class="item-title">Cryo Coolant Tank</span>
+              <span class="item-desc">+50L coolant capacity & faster heat dissipation.</span>
+              <button id="btn-buy-coolant" class="miner-btn primary">UPGRADE ($120)</button>
+            </div>
+            <div class="shop-item">
+              <span class="item-title">Titanium Cargo Bay</span>
+              <span class="item-desc">+25kg mineral ore storage capacity.</span>
+              <button id="btn-buy-cargo" class="miner-btn primary">UPGRADE ($100)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="help-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>HOW TO PLAY BOREHOLE MINER</h2>
+          <button id="btn-close-modal" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Goal:</strong> Mine deep subterranean strata, extract rare gemstones & ores, manage drill-bit temperature, and upgrade your thermal drill rig.</p>
+          <ul>
+            <li><strong>Movement:</strong> Use <code>WASD</code> or Arrow Keys to steer your rig. Moving into dirt, granite, or ore tiles drills through them!</li>
+            <li><strong>Heat Management:</strong> Drilling through dense rock heats the bit. Beware of magma pockets! Press <code>C</code> to inject liquid coolant. Overheating jams the drill!</li>
+            <li><strong>Coolant Aquifers:</strong> Drilling into blue aquifer pockets instantly quenches drill heat and replenishes coolant.</li>
+            <li><strong>Surface Return:</strong> Climb back to the surface (Depth 0m) to automatically sell cargo, refuel, and purchase Depot upgrades!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
