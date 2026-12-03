@@ -1,0 +1,15 @@
+{
+  "id": "magnetic-drift_your-name",
+  "name": "Magnetic Drift",
+  "description": "Polarity-switching orbital slingshot racer across charged electromagnetic pylons.",
+  "category": "racing",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "Space / Tap": "Toggle Polarity (North / South)",
+    "W / Up": "Thrust Engine",
+    "A / D or Left / Right": "Steer Craft"
+  },
+  "title": "Magnetic Drift",
+  "github": "Babin123456"
+}

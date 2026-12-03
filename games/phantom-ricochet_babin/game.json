@@ -1,0 +1,17 @@
+{
+  "id": "phantom-ricochet",
+  "title": "Phantom Ricochet",
+  "description": "Top-down stealth sniper game featuring ray-segment ricochet physics, vision-cone guard AI, and acoustic noise rings.",
+  "category": "action",
+  "tags": [
+    "stealth",
+    "physics",
+    "ricochet",
+    "tactical",
+    "sniper",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
+}

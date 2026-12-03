@@ -1,0 +1,15 @@
+{
+  "id": "relay-rush_your-name",
+  "name": "Relay Rush",
+  "description": "High-speed laser-link satellite constellation networker with Keplerian orbital physics.",
+  "category": "puzzle",
+  "version": "1.0.0",
+  "author": "Babin",
+  "controls": {
+    "Click on Orbit": "Deploy relay satellite",
+    "Drag Burn Vector": "Plan orbital transfer delta-v burn",
+    "Space": "Execute transfer burn / Time warp"
+  },
+  "title": "Relay Rush",
+  "github": "Babin123456"
+}
