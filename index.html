@@ -59,8 +59,17 @@
     rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/card-flip-manual.css">
+  <link rel="stylesheet" href="assets/css/card-preview-popover.css">
   <link rel="stylesheet" href="assets/css/isometric-arcade-room.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/playtime-tracker.css">
+  <link rel="stylesheet" href="assets/css/search-autocomplete.css">
+  <link rel="stylesheet" href="assets/css/catalog-view-toggle.css">
+  <link rel="stylesheet" href="assets/css/roulette-picker.css">
+  <link rel="stylesheet" href="assets/css/modal-fullscreen.css">
+  <link rel="stylesheet" href="assets/css/difficulty-filter.css">
+  <link rel="stylesheet" href="assets/css/crt-page-transitions.css">
+  <link rel="stylesheet" href="assets/css/apollonian-gasket-studio.css">
   <link rel="stylesheet" href="assets/css/midside-goniometer.css">
   <link rel="stylesheet" href="assets/css/delaunay-bowyer-watson.css">
   <link rel="stylesheet" href="assets/css/verlet-softbody-gas.css">
@@ -82,24 +91,31 @@
   <link rel="stylesheet" href="assets/css/multi-tag-filter.css">
   <link rel="stylesheet" href="assets/css/daily-challenge.css">
   <link rel="stylesheet" href="assets/css/recently-played.css">
+  <link rel="stylesheet" href="assets/css/play-milestones.css">
   <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css">
   <link rel="stylesheet" href="assets/css/network-detector.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
+  <link rel="stylesheet" href="assets/css/a11y-live-announcer.css">
+  <link rel="stylesheet" href="assets/css/badge-color-studio.css">
+  <link rel="stylesheet" href="assets/css/reduced-motion-toggle.css">
   <link rel="stylesheet" href="assets/css/a11y-font-switcher.css">
   <link rel="stylesheet" href="assets/css/mobile-dock.css">
   <link rel="stylesheet" href="assets/css/trophy-card.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="assets/css/volume-hotkeys.css">
+  <link rel="stylesheet" href="assets/css/card-hover-sound.css">
   <link rel="stylesheet" href="assets/css/game-ratings.css">
   <link rel="stylesheet" href="assets/css/theme-studio.css">
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
   <link rel="stylesheet" href="assets/css/theme-amber-terminal.css">
   <link rel="stylesheet" href="assets/css/theme-vector-green.css">
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
+  <link rel="stylesheet" href="assets/css/card-quickpeek.css">
   <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
   <link rel="stylesheet" href="assets/css/card-quickpeek.css">
   <link rel="stylesheet" href="assets/css/theater-mode.css">
   <link rel="stylesheet" href="assets/css/gist-cloud-sync.css">
+  <link rel="stylesheet" href="assets/css/playlist-share-engine.css">
   <link rel="stylesheet" href="assets/css/hardware-arcade-bridge.css">
   <link rel="stylesheet" href="assets/css/marquee-header.css">
   <link rel="stylesheet" href="assets/css/halloween.css?v=20261103">
@@ -734,6 +750,7 @@
   <script src="assets/js/gravitational-lensing-canvas.js"></script>
   <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/crt-page-transitions.js"></script>
   <script src="assets/js/games-registry.js"></script>
   <script src="assets/js/playtime-heatmap.js"></script>
   <script src="assets/js/dev-asset-auditor.js"></script>
@@ -743,10 +760,18 @@
   <script src="assets/js/arcade-ticket-dispenser.js"></script>
   <script src="assets/js/isometric-arcade-room.js"></script>
   <script src="assets/js/virtual-grid.js"></script>
+  <script src="assets/js/difficulty-filter.js"></script>
   <script src="assets/js/card-flip-manual.js"></script>
+  <script src="assets/js/card-preview-popover.js"></script>
   <script src="assets/js/rating-histogram.js"></script>
   <script src="assets/js/snapshot-studio.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/playtime-tracker.js"></script>
+  <script src="assets/js/search-autocomplete.js"></script>
+  <script src="assets/js/catalog-view-toggle.js"></script>
+  <script src="assets/js/roulette-picker.js"></script>
+  <script src="assets/js/modal-fullscreen.js"></script>
+  <script src="assets/js/apollonian-gasket-studio.js"></script>
   <script src="assets/js/midside-goniometer.js"></script>
   <script src="assets/js/delaunay-bowyer-watson.js"></script>
   <script src="assets/js/verlet-softbody-gas.js"></script>
@@ -769,11 +794,15 @@
   <script src="assets/js/halloween.js"></script>
   <script src="assets/js/daily-challenge.js"></script>
   <script src="assets/js/recently-played.js"></script>
+  <script src="assets/js/play-milestones.js"></script>
   <script src="assets/js/keyboard-shortcuts.js"></script>
   <script src="assets/js/network-detector.js"></script>
   <script src="assets/js/a11y-audio-beacon.js"></script>
   <script src="assets/js/a11y-screen-magnifier.js"></script>
   <script src="assets/js/a11y-engine.js"></script>
+  <script src="assets/js/a11y-live-announcer.js"></script>
+  <script src="assets/js/badge-color-studio.js"></script>
+  <script src="assets/js/reduced-motion-toggle.js"></script>
   <script src="assets/js/a11y-font-switcher.js"></script>
   <script src="assets/js/mobile-dock.js"></script>
   <script src="assets/js/keyboard-quickjump.js"></script>
@@ -781,8 +810,10 @@
   <script src="assets/js/trophy-card.js"></script>
   <script src="assets/js/sound-engine.js"></script>
   <script src="assets/js/volume-hotkeys.js"></script>
+  <script src="assets/js/card-hover-sound.js"></script>
   <script src="assets/js/game-ratings.js"></script>
   <script src="assets/js/playlist-manager.js"></script>
+  <script src="assets/js/playlist-share-engine.js"></script>
   <script src="assets/js/report-bug-helper.js"></script>
   <script src="assets/js/arcade-gamepad.js"></script>
   <script src="assets/js/hardware-arcade-bridge.js"></script>
