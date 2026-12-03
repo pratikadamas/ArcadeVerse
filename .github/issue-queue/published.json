@@ -2494,5 +2494,35 @@
     "title": "[Feature/Algorithms]: Bellman-Ford Negative-Cycle Detector & Floyd-Warshall All-Pairs Matrix Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2207",
     "published_at": "2026-12-03T12:26:52.142Z"
+  },
+  {
+    "number": 2208,
+    "title": "[Feature/Algorithms]: 2D KD-Tree Spatial Partitioning, Nearest-Neighbor & Range-Query Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2208",
+    "published_at": "2026-12-03T13:08:52.522Z"
+  },
+  {
+    "number": 2209,
+    "title": "[Feature/Tools]: Deterministic Myers Line-by-Line Diff & Unified Patch Hunk Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2209",
+    "published_at": "2026-12-03T13:09:07.524Z"
+  },
+  {
+    "number": 2210,
+    "title": "[Feature/Tools]: Merkle Hash Tree Builder, Inclusion Proof Verifier & Tamper Diff Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2210",
+    "published_at": "2026-12-03T13:09:24.001Z"
+  },
+  {
+    "number": 2211,
+    "title": "[Feature/Tools]: Pure-JS SHA-256 & HMAC-SHA256 Compression Round State Step-Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2211",
+    "published_at": "2026-12-03T13:09:41.163Z"
+  },
+  {
+    "number": 2212,
+    "title": "[Feature/Tools]: Interactive Cron Expression Schedule Parser & Next-Occurrence Timeline Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2212",
+    "published_at": "2026-12-03T13:09:58.338Z"
   }
 ]
