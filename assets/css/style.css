@@ -13307,3 +13307,184 @@ body.light-theme .mutator-ribbon-btn:hover {
   border-width: 0;
 }
 }
+
+
+/* =========================================================================
+   Universal Game Iframe Crash Boundary & Graceful Recovery (#705)
+   ========================================================================= */
+.modal-error-boundary {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  background: radial-gradient(circle at top, rgba(255, 0, 85, 0.14), rgba(10, 12, 18, 0.96) 65%);
+  border: 1px solid rgba(255, 0, 85, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(255, 0, 85, 0.08);
+  color: #f1f5f9;
+  z-index: 20;
+}
+
+.boundary-content {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 0, 85, 0.3);
+  border-radius: 10px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.boundary-header-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  padding-bottom: 8px;
+}
+
+.boundary-badge {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: #e11d48;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.boundary-timestamp {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.boundary-icon {
+  margin-top: 4px;
+  filter: drop-shadow(0 0 12px rgba(255, 0, 85, 0.45));
+}
+
+.boundary-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fda4af;
+  letter-spacing: 0.02em;
+}
+
+.boundary-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.boundary-desc code {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 0, 85, 0.14);
+  color: #fecdd3;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.82rem;
+  word-break: break-word;
+}
+
+.boundary-retry-notice {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+  font-size: 0.8rem;
+}
+
+.boundary-meta-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  text-align: left;
+}
+
+.boundary-meta-item {
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.boundary-meta-item .meta-k {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.boundary-meta-item .meta-v {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  word-break: break-all;
+}
+
+.boundary-diagnostic-details {
+  width: 100%;
+  text-align: left;
+  background: rgba(2, 6, 23, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.boundary-diagnostic-details summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #38bdf8;
+  user-select: none;
+}
+
+.boundary-stack-pre {
+  margin-top: 8px;
+  max-height: 180px;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 4px;
+  background: #020617;
+  color: #94a3b8;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+  .boundary-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .boundary-content {
+    padding: 16px;
+  }
+}
