@@ -3004,5 +3004,65 @@
     "title": "[Feature/Graphics]: Delaunay-Based Low-Poly Image Triangulation & Edge-Guided Mesh Simplifier",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2320",
     "published_at": "2026-12-04T18:06:24.770Z"
+  },
+  {
+    "number": 2321,
+    "title": "[Feature/Graphics]: Real-Time 2D Radiance Cascades Global Illumination & Penumbra Light Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2321",
+    "published_at": "2026-12-04T18:09:48.415Z"
+  },
+  {
+    "number": 2322,
+    "title": "[Feature/Graphics]: Reaction-Diffusion Schnakenberg & Brusselator Turing-Pattern Morphogenesis",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2322",
+    "published_at": "2026-12-04T18:09:54.072Z"
+  },
+  {
+    "number": 2323,
+    "title": "[Feature/Graphics]: Interactive NURBS Rational B-Spline Weight & Knot-Vector Curve Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2323",
+    "published_at": "2026-12-04T18:09:59.698Z"
+  },
+  {
+    "number": 2324,
+    "title": "[Feature/Graphics]: Screen-Space Reflections (SSR) 2D Ray-Marching & Glossy Roughness Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2324",
+    "published_at": "2026-12-04T18:10:05.552Z"
+  },
+  {
+    "number": 2325,
+    "title": "[Feature/Graphics]: Floyd-Steinberg vs. Stucki vs. Atkinson Error-Diffusion Dithering Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2325",
+    "published_at": "2026-12-04T18:10:11.255Z"
+  },
+  {
+    "number": 2326,
+    "title": "[Feature/Graphics]: Procedural L-System Stochastic Branching & Phyllotaxis Golden-Angle Botanical Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2326",
+    "published_at": "2026-12-04T18:10:16.877Z"
+  },
+  {
+    "number": 2327,
+    "title": "[Feature/Physics]: 2D Smoothed-Particle Hydrodynamics (SPH) Dam-Break & Surface-Tension Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2327",
+    "published_at": "2026-12-04T18:10:22.564Z"
+  },
+  {
+    "number": 2328,
+    "title": "[Feature/Physics]: Rigid-Body Sequential-Impulse (Erin Catto Box2D-Style) Stacking & Friction Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2328",
+    "published_at": "2026-12-04T18:10:28.304Z"
+  },
+  {
+    "number": 2329,
+    "title": "[Feature/Physics]: N-Body Barnes-Hut Quadtree Gravitational Galaxy-Collision Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2329",
+    "published_at": "2026-12-04T18:10:34.084Z"
+  },
+  {
+    "number": 2330,
+    "title": "[Feature/Physics]: 2D Finite-Difference Time-Domain (FDTD) Electromagnetic Maxwell Waveguide Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2330",
+    "published_at": "2026-12-04T18:10:39.859Z"
   }
 ]
