@@ -2614,5 +2614,65 @@
     "title": "[New Game]: 'Oil Rig Derrick' — Mud-Pump Pressure Control & Drill-String Torque Arcade",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2255",
     "published_at": "2026-12-04T15:55:22.489Z"
+  },
+  {
+    "number": 2256,
+    "title": "[New Game]: 'Pantograph Drafter' — Linked-Arm Geometric Scaling & Blueprint Copying",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2256",
+    "published_at": "2026-12-04T15:58:02.308Z"
+  },
+  {
+    "number": 2257,
+    "title": "[New Game]: 'Quarry Blaster' — Delay-Fuse Detonator Sequencing & Controlled Rockfall Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2257",
+    "published_at": "2026-12-04T15:58:07.956Z"
+  },
+  {
+    "number": 2258,
+    "title": "[New Game]: 'Rope Walk' — Multi-Strand Hemp Twisting & Tension-Spool Balancing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2258",
+    "published_at": "2026-12-04T15:58:13.735Z"
+  },
+  {
+    "number": 2259,
+    "title": "[New Game]: 'Sawmill Carriage' — Log-Feed Blade Clearance & Board-Yield Optimization",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2259",
+    "published_at": "2026-12-04T15:58:19.504Z"
+  },
+  {
+    "number": 2260,
+    "title": "[New Game]: 'Tidal Mill' — Estuary Flood-Gate Trapping & Ebb-Tide Wheel Grinding",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2260",
+    "published_at": "2026-12-04T15:58:25.284Z"
+  },
+  {
+    "number": 2261,
+    "title": "[Feature/Audio]: Spectral Freeze & FFT Phase-Randomization Ambient Pad Synthesizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2261",
+    "published_at": "2026-12-04T15:58:30.926Z"
+  },
+  {
+    "number": 2262,
+    "title": "[Feature/Audio]: Hilbert-Transform Single-Sideband (SSB) Frequency Shifter Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2262",
+    "published_at": "2026-12-04T15:58:36.652Z"
+  },
+  {
+    "number": 2263,
+    "title": "[Feature/Audio]: Wavelet Packet Sub-Band Audio Denoiser & Thresholding Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2263",
+    "published_at": "2026-12-04T15:58:42.369Z"
+  },
+  {
+    "number": 2264,
+    "title": "[Feature/Audio]: Physical-Modeling Bowed-String Helmholtz Stick-Slip Friction Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2264",
+    "published_at": "2026-12-04T15:58:48.175Z"
+  },
+  {
+    "number": 2265,
+    "title": "[Feature/Audio]: Ambisonic First-Order B-Format (W, X, Y) 2D Spatial Panner & Decoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2265",
+    "published_at": "2026-12-04T15:58:54.027Z"
   }
 ]
