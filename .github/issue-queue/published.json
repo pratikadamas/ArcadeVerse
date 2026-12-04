@@ -2794,5 +2794,35 @@
     "title": "[Feature/Algorithms]: Aho-Corasick vs. Rabin-Karp Rolling-Hash Multi-Pattern Matcher",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2285",
     "published_at": "2026-12-04T16:36:44.476Z"
+  },
+  {
+    "number": 2286,
+    "title": "[Feature/Algorithms]: Edmonds' Blossom Maximum-Matching & Augmenting-Path Graph Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2286",
+    "published_at": "2026-12-04T16:48:24.102Z"
+  },
+  {
+    "number": 2287,
+    "title": "[Feature/Tools]: Pure-JS Base64, Base32, Base58Check & Bech32 Checksum Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2287",
+    "published_at": "2026-12-04T16:48:29.803Z"
+  },
+  {
+    "number": 2288,
+    "title": "[Feature/Tools]: Deterministic Brotli/Deflate Huffman-LZ77 Block Header Bit-Decoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2288",
+    "published_at": "2026-12-04T16:48:35.352Z"
+  },
+  {
+    "number": 2289,
+    "title": "[Feature/Tools]: Interactive Semver 2.0.0 Range Resolver & Dependency Graph Conflict Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2289",
+    "published_at": "2026-12-04T16:48:41.126Z"
+  },
+  {
+    "number": 2290,
+    "title": "[Feature/Tools]: Pure-JS ASN.1 DER / X.509 Certificate Field Tree & OID Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2290",
+    "published_at": "2026-12-04T16:48:46.753Z"
   }
 ]
