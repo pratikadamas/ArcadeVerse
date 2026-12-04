@@ -2944,5 +2944,65 @@
     "title": "[New Game]: 'Turnstile Lock' — Revolving-Spoke Pedestrian/Barge Flow-Metering & Gate-Timing",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2310",
     "published_at": "2026-12-04T18:05:01.977Z"
+  },
+  {
+    "number": 2311,
+    "title": "[Feature/Audio]: Polyphonic Karplus-Strong-II Bowed/Plucked Bridge-Coupled String Array",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2311",
+    "published_at": "2026-12-04T18:05:32.694Z"
+  },
+  {
+    "number": 2312,
+    "title": "[Feature/Audio]: Real-Time Constant-Q Transform (CQT) Logarithmic Musical Spectrogram",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2312",
+    "published_at": "2026-12-04T18:05:38.589Z"
+  },
+  {
+    "number": 2313,
+    "title": "[Feature/Audio]: Web Audio Shepard-Risset Glissando & Infinite-Pitch Paradox Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2313",
+    "published_at": "2026-12-04T18:05:44.443Z"
+  },
+  {
+    "number": 2314,
+    "title": "[Feature/Audio]: Dynamic Multi-Tap Ping-Pong Tape-Head Delay & Wow-Modulation Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2314",
+    "published_at": "2026-12-04T18:05:50.228Z"
+  },
+  {
+    "number": 2315,
+    "title": "[Feature/Audio]: Zero-Delay Feedback (ZDF) 4-Pole Ladder Filter Topology & Self-Oscillation Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2315",
+    "published_at": "2026-12-04T18:05:55.841Z"
+  },
+  {
+    "number": 2316,
+    "title": "[Feature/Audio]: Real-Time Spectral Centroid, Rolloff & Zero-Crossing-Rate Timbre Classifier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2316",
+    "published_at": "2026-12-04T18:06:01.628Z"
+  },
+  {
+    "number": 2317,
+    "title": "[Feature/Audio]: Polyphonic Subtractive-Additive Hybrid Wavetable Vector-Crossfade Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2317",
+    "published_at": "2026-12-04T18:06:07.434Z"
+  },
+  {
+    "number": 2318,
+    "title": "[Feature/Audio]: Interactive Room-Mode Standing-Wave Eigenfrequency & Bass-Trap Placement Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2318",
+    "published_at": "2026-12-04T18:06:13.231Z"
+  },
+  {
+    "number": 2319,
+    "title": "[Feature/Graphics]: Fast Fourier Transform (2D FFT) Frequency-Domain Image Filter & Phase-Swap Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2319",
+    "published_at": "2026-12-04T18:06:19.098Z"
+  },
+  {
+    "number": 2320,
+    "title": "[Feature/Graphics]: Delaunay-Based Low-Poly Image Triangulation & Edge-Guided Mesh Simplifier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2320",
+    "published_at": "2026-12-04T18:06:24.770Z"
   }
 ]
