@@ -3064,5 +3064,65 @@
     "title": "[Feature/Physics]: 2D Finite-Difference Time-Domain (FDTD) Electromagnetic Maxwell Waveguide Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2330",
     "published_at": "2026-12-04T18:10:39.859Z"
+  },
+  {
+    "number": 2331,
+    "title": "[Feature/Physics]: Coupled Kuramoto Phase-Oscillator Synchronization & Chimera-State Network",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2331",
+    "published_at": "2026-12-04T18:12:33.108Z"
+  },
+  {
+    "number": 2332,
+    "title": "[Feature/Physics]: 2D Elastic-Plastic Finite-Element (FEM) Triangle-Mesh Deformation & Fracture",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2332",
+    "published_at": "2026-12-04T18:12:38.763Z"
+  },
+  {
+    "number": 2333,
+    "title": "[Feature/Algorithms]: Heavy-Light Decomposition (HLD) & LCA Path-Query Tree Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2333",
+    "published_at": "2026-12-04T18:12:44.529Z"
+  },
+  {
+    "number": 2334,
+    "title": "[Feature/Algorithms]: Manacher's O(N) Longest Palindromic Substring Radius-Array Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2334",
+    "published_at": "2026-12-04T18:12:50.079Z"
+  },
+  {
+    "number": 2335,
+    "title": "[Feature/Algorithms]: Hopcroft-Karp O(E sqrt(V)) Bipartite Maximum-Matching Level-Graph Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2335",
+    "published_at": "2026-12-04T18:12:55.842Z"
+  },
+  {
+    "number": 2336,
+    "title": "[Feature/Algorithms]: Treap (Randomized Cartesian Tree) Split-Merge & Implicit-Index Rope Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2336",
+    "published_at": "2026-12-04T18:13:01.475Z"
+  },
+  {
+    "number": 2337,
+    "title": "[Feature/Tools]: Pure-JS WebAssembly (WASM) Binary Module Section & LEB128 Opcode Disassembler",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2337",
+    "published_at": "2026-12-04T18:13:07.117Z"
+  },
+  {
+    "number": 2338,
+    "title": "[Feature/Tools]: Deterministic MessagePack & CBOR Binary Tag/Type Stream Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2338",
+    "published_at": "2026-12-04T18:13:12.885Z"
+  },
+  {
+    "number": 2339,
+    "title": "[Feature/Tools]: Interactive UTF-8 / UTF-16 Surrogate-Pair & Grapheme-Cluster Byte-Layout Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2339",
+    "published_at": "2026-12-04T18:13:18.550Z"
+  },
+  {
+    "number": 2340,
+    "title": "[Feature/Tools]: Pure-JS DNS Wire-Format Packet Builder & Label-Compression Pointer Decoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2340",
+    "published_at": "2026-12-04T18:13:24.240Z"
   }
 ]
