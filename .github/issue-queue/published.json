@@ -2674,5 +2674,65 @@
     "title": "[Feature/Audio]: Ambisonic First-Order B-Format (W, X, Y) 2D Spatial Panner & Decoder",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2265",
     "published_at": "2026-12-04T15:58:54.027Z"
+  },
+  {
+    "number": 2266,
+    "title": "[Feature/Audio]: Dynamic Loudness-Equalized Fletcher-Munson Contour Compensation Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2266",
+    "published_at": "2026-12-04T16:23:06.403Z"
+  },
+  {
+    "number": 2267,
+    "title": "[Feature/Audio]: Polyphonic Plucked-Plate (Chladni) Modal Resonance Synthesizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2267",
+    "published_at": "2026-12-04T16:23:11.896Z"
+  },
+  {
+    "number": 2268,
+    "title": "[Feature/Audio]: Real-Time Pitch-Synchronous Overlap-Add (PSOLA) Formant-Preserving Shifter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2268",
+    "published_at": "2026-12-04T16:23:17.719Z"
+  },
+  {
+    "number": 2269,
+    "title": "[Feature/Graphics]: Marching Cubes / Dual Contouring 2D/3D Isosurface Mesh Extractor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2269",
+    "published_at": "2026-12-04T16:23:23.343Z"
+  },
+  {
+    "number": 2270,
+    "title": "[Feature/Graphics]: Bilateral Edge-Preserving Image Smoothing & Cartoon-Shader Quantizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2270",
+    "published_at": "2026-12-04T16:23:28.963Z"
+  },
+  {
+    "number": 2271,
+    "title": "[Feature/Graphics]: Poisson Image Blending (Seamless Gradient-Domain Cloning) Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2271",
+    "published_at": "2026-12-04T16:23:34.434Z"
+  },
+  {
+    "number": 2272,
+    "title": "[Feature/Graphics]: Anisotropic Kuwahara Painterly Oil-Brush Filter & Tensor-Field Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2272",
+    "published_at": "2026-12-04T16:23:39.939Z"
+  },
+  {
+    "number": 2273,
+    "title": "[Feature/Graphics]: Spherical Harmonics (SH) Diffuse Environment Irradiance Map Baker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2273",
+    "published_at": "2026-12-04T16:23:45.563Z"
+  },
+  {
+    "number": 2274,
+    "title": "[Feature/Graphics]: Screen-Space Ambient Occlusion (SSAO) Horizon-Based Depth-Buffer Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2274",
+    "published_at": "2026-12-04T16:23:51.509Z"
+  },
+  {
+    "number": 2275,
+    "title": "[Feature/Graphics]: Catmull-Rom & Kochanek-Bartels (TCB) Tension-Continuity-Bias Spline Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2275",
+    "published_at": "2026-12-04T16:23:57.266Z"
   }
 ]
