@@ -1,0 +1,53 @@
+/* canny-edge-lab.css
+ * Dark studio theme for Canny Edge Detector Pipeline Lab.
+ * Zero external dependencies, zero emojis.
+ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cel-studio {
+  background: #0b1017;
+  color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 780px;
+  margin: 16px auto;
+}
+
+.cel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: #111827;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}
+
+.cel-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cel-btn:hover { border-color: #38bdf8; }
+
+.cel-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}
