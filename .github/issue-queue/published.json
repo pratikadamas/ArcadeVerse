@@ -2734,5 +2734,65 @@
     "title": "[Feature/Graphics]: Catmull-Rom & Kochanek-Bartels (TCB) Tension-Continuity-Bias Spline Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2275",
     "published_at": "2026-12-04T16:23:57.266Z"
+  },
+  {
+    "number": 2276,
+    "title": "[Feature/Graphics]: Real-Time 2D Signed Distance Field (SDF) Jump-Flooding (JFA) Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2276",
+    "published_at": "2026-12-04T16:35:52.195Z"
+  },
+  {
+    "number": 2277,
+    "title": "[Feature/Physics]: 2D Shallow-Water Saint-Venant Equations & Dam-Break Wave Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2277",
+    "published_at": "2026-12-04T16:35:57.939Z"
+  },
+  {
+    "number": 2278,
+    "title": "[Feature/Physics]: Lattice-Boltzmann (D2Q9) Lid-Driven Cavity & Vortex-Street Fluid Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2278",
+    "published_at": "2026-12-04T16:36:03.790Z"
+  },
+  {
+    "number": 2279,
+    "title": "[Feature/Physics]: Position-Based Dynamics (PBD) Granular Sand-Pile & Angle-of-Repose Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2279",
+    "published_at": "2026-12-04T16:36:09.372Z"
+  },
+  {
+    "number": 2280,
+    "title": "[Feature/Physics]: 2D Magnetic Dipole-Dipole Torque & Hysteresis Domain Alignment Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2280",
+    "published_at": "2026-12-04T16:36:15.299Z"
+  },
+  {
+    "number": 2281,
+    "title": "[Feature/Physics]: Elastic Kirchhoff Rod & Hair-Strand Bending/Twist Cosserat Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2281",
+    "published_at": "2026-12-04T16:36:21.108Z"
+  },
+  {
+    "number": 2282,
+    "title": "[Feature/Physics]: Acoustic Ray-Tracing Impulse-Response & Room Early-Reflection Echo Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2282",
+    "published_at": "2026-12-04T16:36:27.219Z"
+  },
+  {
+    "number": 2283,
+    "title": "[Feature/Algorithms]: Suffix Automaton (SAM) & Distinct-Substring Counting State-Graph Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2283",
+    "published_at": "2026-12-04T16:36:32.942Z"
+  },
+  {
+    "number": 2284,
+    "title": "[Feature/Algorithms]: Persistent Segment Tree (Versioned Point-Update & K-th Order) Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2284",
+    "published_at": "2026-12-04T16:36:38.760Z"
+  },
+  {
+    "number": 2285,
+    "title": "[Feature/Algorithms]: Aho-Corasick vs. Rabin-Karp Rolling-Hash Multi-Pattern Matcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2285",
+    "published_at": "2026-12-04T16:36:44.476Z"
   }
 ]
