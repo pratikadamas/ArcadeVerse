@@ -3184,5 +3184,65 @@
     "title": "[Feature/Audio]: Dynamic 4-Band Linkwitz-Riley Crossover & Phase-Alignment Studio",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2353",
     "published_at": "2026-12-04T18:27:16.924Z"
+  },
+  {
+    "number": 2354,
+    "title": "[Feature/Audio]: Acoustic Feedback-Delay-Network (FDN) 4x4 Hadamard Reverb Matrix Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2354",
+    "published_at": "2026-12-04T18:30:15.187Z"
+  },
+  {
+    "number": 2355,
+    "title": "[Feature/Graphics]: Marching Squares & Asymptotic Decider Ambiguity-Free Isoline Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2355",
+    "published_at": "2026-12-04T18:30:20.926Z"
+  },
+  {
+    "number": 2356,
+    "title": "[Feature/Graphics]: Real-Time 2D Optical Flow (Lucas-Kanade) Motion-Vector Field Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2356",
+    "published_at": "2026-12-04T18:30:26.508Z"
+  },
+  {
+    "number": 2357,
+    "title": "[Feature/Graphics]: Physically-Based GGX Microfacet BRDF & Fresnel Reflectance Curve Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2357",
+    "published_at": "2026-12-04T18:30:32.585Z"
+  },
+  {
+    "number": 2358,
+    "title": "[Feature/Physics]: 2D Elastic Wave Equation (FDTD) Acoustic & Seismic Diffraction Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2358",
+    "published_at": "2026-12-04T18:30:38.382Z"
+  },
+  {
+    "number": 2359,
+    "title": "[Feature/Physics]: 2D Eulerian Smoke & Vorticity-Confinement Jos Stam Stable-Fluids Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2359",
+    "published_at": "2026-12-04T18:30:44.160Z"
+  },
+  {
+    "number": 2360,
+    "title": "[Feature/Algorithms]: Dinic vs. Push-Relabel (Highest-Label) Max-Flow Benchmark Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2360",
+    "published_at": "2026-12-04T18:30:49.876Z"
+  },
+  {
+    "number": 2361,
+    "title": "[Feature/Algorithms]: Link-Cut Tree (Sleator-Tarjan Dynamic Trees) Access, Splay & Reroot Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2361",
+    "published_at": "2026-12-04T18:30:55.659Z"
+  },
+  {
+    "number": 2362,
+    "title": "[Feature/Tools]: Pure-JS ELF64 / PE Header Binary Section & Symbol Table Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2362",
+    "published_at": "2026-12-04T18:31:01.512Z"
+  },
+  {
+    "number": 2363,
+    "title": "[Feature/Tools]: Deterministic Reed-Solomon GF(256) Erasure-Coding & Syndrome Recovery Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2363",
+    "published_at": "2026-12-04T18:31:07.221Z"
   }
 ]
