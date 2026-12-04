@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catapult Counterpoise — Siege Ballistics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cc-app">
+    <header class="cc-header">
+      <div class="cc-brand">
+        <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 20h16M7 20l5-10 6 4" />
+          <circle cx="18" cy="14" r="2" />
+        </svg>
+        <h1>Catapult Counterpoise</h1>
+      </div>
+      <div class="cc-hud">
+        <div class="cc-stat"><span class="cc-label">Fortress</span><span id="hud-lvl" class="cc-val">1 / 12</span></div>
+        <div class="cc-stat"><span class="cc-label">Shots</span><span id="hud-shots" class="cc-val">0</span></div>
+      </div>
+      <div class="cc-actions">
+        <button id="btn-prev" class="cc-btn">Prev</button>
+        <button id="btn-next" class="cc-btn">Next</button>
+        <button id="btn-fire" class="cc-btn cc-btn-accent">Release (Space)</button>
+        <button id="btn-help" class="cc-btn">
+          <svg class="cc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="cc-controls">
+      <label>Torsion Tension: <input id="in-ten" type="range" min="20" max="100" value="65" /><span id="val-ten">65%</span></label>
+      <label>Stop-Bar Angle: <input id="in-ang" type="range" min="15" max="75" value="45" /><span id="val-ang">45 deg</span></label>
+    </div>
+
+    <main class="cc-stage">
+      <canvas id="cc-canvas" width="840" height="440"></canvas>
+      <div id="cc-banner" class="cc-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="cc-modal" class="cc-modal hidden" role="dialog" aria-modal="true">
+    <div class="cc-modal-card">
+      <div class="cc-modal-head">
+        <h2>How to Play — Catapult Counterpoise</h2>
+        <button id="btn-close-help" class="cc-btn">Close</button>
+      </div>
+      <div class="cc-modal-body">
+        <p>Adjust torsion skein tension and release angle, then press Space to launch a boulder at the fortress weakpoint.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
