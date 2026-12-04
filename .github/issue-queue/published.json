@@ -2824,5 +2824,65 @@
     "title": "[Feature/Tools]: Pure-JS ASN.1 DER / X.509 Certificate Field Tree & OID Inspector",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2290",
     "published_at": "2026-12-04T16:48:46.753Z"
+  },
+  {
+    "number": 2291,
+    "title": "[New Game]: 'Anemometer Watch' — Weather-Station Cup-Rotor Wind-Shear & Barometer Storm Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2291",
+    "published_at": "2026-12-04T17:58:01.497Z"
+  },
+  {
+    "number": 2292,
+    "title": "[New Game]: 'Bascule Ferry' — Counterweight Chain-Ferry & Tidal-Current River Crossing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2292",
+    "published_at": "2026-12-04T17:58:07.007Z"
+  },
+  {
+    "number": 2293,
+    "title": "[New Game]: 'Capstan Winch' — Tall-Ship Anchor-Chain Ratchet & Pawl-Brake Hauling Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2293",
+    "published_at": "2026-12-04T17:58:12.690Z"
+  },
+  {
+    "number": 2294,
+    "title": "[New Game]: 'Drydock Caisson' — Hull-Keel Block Alignment & Flood-Gate Ballast Pumping Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2294",
+    "published_at": "2026-12-04T17:58:18.435Z"
+  },
+  {
+    "number": 2295,
+    "title": "[New Game]: 'Erosion Weir' — Gabion Check-Dam Placement & Flash-Flood Silt-Trap Strategy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2295",
+    "published_at": "2026-12-04T17:58:24.138Z"
+  },
+  {
+    "number": 2296,
+    "title": "[New Game]: 'Foundry Ladle' — Overhead Slag-Skimming & Mold-Flask Pour-Temperature Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2296",
+    "published_at": "2026-12-04T17:58:29.775Z"
+  },
+  {
+    "number": 2297,
+    "title": "[New Game]: 'Gimbal Compass' — Liquid-Damped Binnacle Correction & Magnetic-Deviation Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2297",
+    "published_at": "2026-12-04T17:58:35.518Z"
+  },
+  {
+    "number": 2298,
+    "title": "[New Game]: 'Halyard Hoist' — Mainsail Reef-Point Tensioning & Squall-Gust Rigging Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2298",
+    "published_at": "2026-12-04T17:58:41.293Z"
+  },
+  {
+    "number": 2299,
+    "title": "[New Game]: 'Inclined Plane' — Canal-Boat Cradle-Winch & Counterbalance Water-Tank Railway",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2299",
+    "published_at": "2026-12-04T17:58:46.908Z"
+  },
+  {
+    "number": 2300,
+    "title": "[New Game]: 'Jackscrew Lift' — Synchronized Bridge-Pier Ratchet-Jacking & Load-Leveling Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2300",
+    "published_at": "2026-12-04T17:58:52.581Z"
   }
 ]
