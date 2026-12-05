@@ -1,0 +1,202 @@
+/**
+ * Chaikin & Doo-Sabin Subdivision Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.cdl-lab {
+  --cdl-bg: #0b1220;
+  --cdl-panel: #111a2e;
+  --cdl-field: #1e293b;
+  --cdl-text: #e2e8f0;
+  --cdl-muted: #a8b3c7;
+  --cdl-accent: #38bdf8;
+  --cdl-warn: #fbbf24;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--cdl-bg);
+  color: var(--cdl-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cdl-lab *,
+.cdl-lab *::before,
+.cdl-lab *::after {
+  box-sizing: border-box;
+}
+
+.cdl-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cdl-sub {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #1e293b;
+  font-size: 1.05rem;
+  color: var(--cdl-accent);
+}
+
+.cdl-intro,
+.cdl-help,
+.cdl-legend {
+  margin: 0;
+  color: var(--cdl-muted);
+  font-size: 0.88rem;
+}
+
+.cdl-legend {
+  font-size: 0.8rem;
+}
+
+.cdl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+
+.cdl-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 150px;
+  min-width: 0;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--cdl-muted);
+}
+
+.cdl-field-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cdl-out {
+  color: var(--cdl-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cdl-field input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  accent-color: var(--cdl-accent);
+}
+
+.cdl-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  background: var(--cdl-field);
+  color: var(--cdl-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.cdl-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 0.85rem;
+  color: var(--cdl-text);
+  cursor: pointer;
+}
+
+.cdl-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cdl-accent);
+}
+
+.cdl-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cdl-btn:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.cdl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cdl-lab button:focus-visible,
+.cdl-lab input:focus-visible,
+.cdl-lab select:focus-visible,
+.cdl-canvas:focus-visible {
+  outline: 3px solid var(--cdl-warn);
+  outline-offset: 2px;
+}
+
+.cdl-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  background: var(--cdl-bg);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  touch-action: none;
+}
+
+.cdl-canvas-2d {
+  aspect-ratio: 720 / 420;
+}
+
+.cdl-canvas-3d {
+  aspect-ratio: 720 / 480;
+}
+
+.cdl-result {
+  min-height: 3em;
+  padding: 10px 12px;
+  background: var(--cdl-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--cdl-text);
+}
+
+@media (max-width: 600px) {
+  .cdl-lab {
+    padding: 12px;
+  }
+
+  .cdl-field {
+    flex: 1 1 100%;
+  }
+
+  .cdl-controls .cdl-btn {
+    flex: 1 1 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdl-btn {
+    transition: none;
+  }
+}
