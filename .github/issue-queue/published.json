@@ -3484,5 +3484,65 @@
     "title": "[Feature/Algorithms]: Fenwick 2D Binary Indexed Tree & Difference-Array Range-Update Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2403",
     "published_at": "2026-12-05T06:32:00.828Z"
+  },
+  {
+    "number": 2405,
+    "title": "[Feature/Algorithms]: Disjoint-Set Union (DSU) with Path Compression & Union-by-Rank Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2405",
+    "published_at": "2026-12-05T06:39:57.864Z"
+  },
+  {
+    "number": 2406,
+    "title": "[Feature/Algorithms]: Dinic / Edmonds-Karp Minimum-Cost Maximum-Flow (MCMF) SPFA Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2406",
+    "published_at": "2026-12-05T06:40:04.424Z"
+  },
+  {
+    "number": 2407,
+    "title": "[Feature/Algorithms]: A* Jump Point Search (JPS) Uniform-Grid Symmetry-Pruning Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2407",
+    "published_at": "2026-12-05T06:40:10.123Z"
+  },
+  {
+    "number": 2408,
+    "title": "[Feature/Tools]: Pure-JS PNG Chunk & Zlib-IDAT Pixel-Filter Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2408",
+    "published_at": "2026-12-05T06:40:15.809Z"
+  },
+  {
+    "number": 2409,
+    "title": "[Feature/Tools]: Deterministic UUID v4 / v7 & ULID Monotonic Timestamp Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2409",
+    "published_at": "2026-12-05T06:40:21.389Z"
+  },
+  {
+    "number": 2410,
+    "title": "[Feature/Tools]: Pure-JS JWT (JWS) Header/Payload Decoder & HS256 Signature Verifier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2410",
+    "published_at": "2026-12-05T06:40:26.964Z"
+  },
+  {
+    "number": 2411,
+    "title": "[Feature/Tools]: Interactive CIDR IPv4/IPv6 Subnet Calculator & Longest-Prefix-Match Router",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2411",
+    "published_at": "2026-12-05T06:40:32.430Z"
+  },
+  {
+    "number": 2412,
+    "title": "[Feature/Tools]: Pure-JS WAV / RIFF Audio Header & PCM Sample-Frame Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2412",
+    "published_at": "2026-12-05T06:40:38.154Z"
+  },
+  {
+    "number": 2413,
+    "title": "[Feature/Tools]: Deterministic SVG Path (`d` Attribute) Command Parser & Cubic-Bezier Flattener",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2413",
+    "published_at": "2026-12-05T06:40:43.724Z"
+  },
+  {
+    "number": 2414,
+    "title": "[Feature/Tools]: Interactive JSONPath & RFC 6901 JSON Pointer Query Evaluator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2414",
+    "published_at": "2026-12-05T06:40:49.385Z"
   }
 ]
