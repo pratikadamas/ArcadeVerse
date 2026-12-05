@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqueduct Siphon — Roman Hydraulics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="as-app">
+    <header class="as-header">
+      <div class="as-brand">
+        <svg class="as-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 20h18M4 20V10a4 4 0 0 1 8 0v10M12 20V10a4 4 0 0 1 8 0v10M2 6h20" />
+        </svg>
+        <h1>Aqueduct Siphon</h1>
+      </div>
+      <div class="as-hud">
+        <div class="as-stat"><span class="as-label">Valley</span><span id="hud-lvl" class="as-val">1 / 12</span></div>
+        <div class="as-stat"><span class="as-label">Max Head</span><span id="hud-head" class="as-val">0 kPa</span></div>
+        <div class="as-stat"><span class="as-label">Status</span><span id="hud-stat" class="as-val">READY</span></div>
+      </div>
+      <div class="as-actions">
+        <button id="btn-prev" class="as-btn">Prev</button>
+        <button id="btn-next" class="as-btn">Next</button>
+        <button id="btn-flow" class="as-btn as-btn-accent">Test Flow (Space)</button>
+        <button id="btn-reset" class="as-btn">Reset</button>
+        <button id="btn-help" class="as-btn">
+          <svg class="as-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="as-stage">
+      <canvas id="as-canvas" width="840" height="480"></canvas>
+      <div id="as-banner" class="as-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="as-modal" class="as-modal hidden" role="dialog" aria-modal="true">
+    <div class="as-modal-card">
+      <div class="as-modal-head">
+        <h2>How to Play — Aqueduct Siphon</h2>
+        <button id="btn-close-help" class="as-btn">Close</button>
+      </div>
+      <div class="as-modal-body">
+        <p>Connect the left mountain spring to the right Roman cistern using gravity-grade arches and inverted siphons.</p>
+        <ul>
+          <li><strong>Click Columns:</strong> Click any valley column to raise or lower the aqueduct channel height.</li>
+          <li><strong>Hydrostatic Head:</strong> Inverted siphons (dips below spring level) must stay above the burst pressure limit!</li>
+          <li><strong>Test Flow (<code>Space</code>):</strong> Release water to verify continuous delivery.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

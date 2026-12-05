@@ -1,0 +1,32 @@
+.sp-matrix-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+
+.sp-matrix-lab-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.sp-matrix-lab-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.sp-matrix-lab-output {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0d1117;
+  border: 1px solid #263042;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}

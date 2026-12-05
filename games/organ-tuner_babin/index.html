@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipe Organ Tuner — Acoustic Tuning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ot-app">
+    <header class="ot-header">
+      <div class="ot-brand">
+        <svg class="ot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="6" y1="4" x2="6" y2="20" />
+          <line x1="10" y1="2" x2="10" y2="20" />
+          <line x1="14" y1="6" x2="14" y2="20" />
+          <line x1="18" y1="9" x2="18" y2="20" />
+        </svg>
+        <h1>Pipe Organ Tuner</h1>
+      </div>
+      <div class="ot-hud">
+        <div class="ot-stat"><span class="ot-label">Recital</span><span id="hud-lvl" class="ot-val">1 / 10</span></div>
+        <div class="ot-stat"><span class="ot-label">Wind</span><span id="hud-wind" class="ot-val">80%</span></div>
+        <div class="ot-stat"><span class="ot-label">Beat</span><span id="hud-beat" class="ot-val">0.0 Hz</span></div>
+      </div>
+      <div class="ot-actions">
+        <button id="btn-prev" class="ot-btn">Prev</button>
+        <button id="btn-next" class="ot-btn">Next</button>
+        <button id="btn-pump" class="ot-btn ot-btn-accent">Pump Bellows (Space)</button>
+        <button id="btn-help" class="ot-btn">
+          <svg class="ot-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="ot-controls">
+      <label>Pipe Sleeve: <input id="in-sleeve" type="range" min="-30" max="30" step="0.5" value="12" /><span id="val-sleeve">+12.0 Hz</span></label>
+    </div>
+
+    <main class="ot-stage">
+      <canvas id="ot-canvas" width="840" height="440"></canvas>
+      <div id="ot-banner" class="ot-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="ot-modal" class="ot-modal hidden" role="dialog" aria-modal="true">
+    <div class="ot-modal-card">
+      <div class="ot-modal-head">
+        <h2>How to Play — Pipe Organ Tuner</h2>
+        <button id="btn-close-help" class="ot-btn">Close</button>
+      </div>
+      <div class="ot-modal-body">
+        <p>Press <code>Space</code> to pump the wind-chest bellows above 60% and slide the Pipe Sleeve until the beat frequency reaches 0.0 Hz.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

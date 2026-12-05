@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plumb &amp; Theodolite — Canyon Survey</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="pt-app">
+    <header class="pt-header">
+      <div class="pt-brand">
+        <svg class="pt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="3" x2="12" y2="21" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+        </svg>
+        <h1>Plumb &amp; Theodolite</h1>
+      </div>
+      <div class="pt-hud">
+        <div class="pt-stat"><span class="pt-label">Contract</span><span id="hud-lvl" class="pt-val">1 / 12</span></div>
+        <div class="pt-stat"><span class="pt-label">Error</span><span id="hud-err" class="pt-val">0.0 m</span></div>
+      </div>
+      <div class="pt-actions">
+        <button id="btn-prev" class="pt-btn">Prev</button>
+        <button id="btn-next" class="pt-btn">Next</button>
+        <button id="btn-lock" class="pt-btn pt-btn-accent">Lock Survey</button>
+        <button id="btn-help" class="pt-btn">
+          <svg class="pt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="pt-controls">
+      <label>Station A Azimuth: <input id="in-a" type="range" min="-75" max="75" value="-20" /><span id="val-a">-20 deg</span></label>
+      <label>Station B Azimuth: <input id="in-b" type="range" min="-75" max="75" value="20" /><span id="val-b">20 deg</span></label>
+    </div>
+
+    <main class="pt-stage">
+      <canvas id="pt-canvas" width="840" height="440"></canvas>
+      <div id="pt-banner" class="pt-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="pt-modal" class="pt-modal hidden" role="dialog" aria-modal="true">
+    <div class="pt-modal-card">
+      <div class="pt-modal-head">
+        <h2>How to Play — Plumb &amp; Theodolite</h2>
+        <button id="btn-close-help" class="pt-btn">Close</button>
+      </div>
+      <div class="pt-modal-body">
+        <p>Aim both baseline theodolite stations so their sightlines intersect on the target canyon pier.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sand Pendulum — Lissajous Sculptor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sp-app">
+    <header class="sp-header">
+      <div class="sp-brand">
+        <svg class="sp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v12" />
+          <polygon points="8 14 16 14 12 20" />
+        </svg>
+        <h1>Sand Pendulum</h1>
+      </div>
+      <div class="sp-hud">
+        <div class="sp-stat"><span class="sp-label">Commission</span><span id="hud-lvl" class="sp-val">1 / 12</span></div>
+        <div class="sp-stat"><span class="sp-label">Match</span><span id="hud-match" class="sp-val">0%</span></div>
+      </div>
+      <div class="sp-actions">
+        <button id="btn-prev" class="sp-btn">Prev</button>
+        <button id="btn-next" class="sp-btn">Next</button>
+        <button id="btn-release" class="sp-btn sp-btn-accent">Release Pendulum</button>
+        <button id="btn-help" class="sp-btn">
+          <svg class="sp-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="sp-controls">
+      <label>X Freq: <input id="in-fx" type="range" min="1" max="6" step="1" value="3" /><span id="val-fx">3</span></label>
+      <label>Y Freq: <input id="in-fy" type="range" min="1" max="6" step="1" value="2" /><span id="val-fy">2</span></label>
+      <label>Phase: <input id="in-ph" type="range" min="0" max="180" step="15" value="90" /><span id="val-ph">90 deg</span></label>
+    </div>
+
+    <main class="sp-stage">
+      <canvas id="sp-canvas" width="840" height="440"></canvas>
+      <div id="sp-banner" class="sp-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="sp-modal" class="sp-modal hidden" role="dialog" aria-modal="true">
+    <div class="sp-modal-card">
+      <div class="sp-modal-head">
+        <h2>How to Play — Sand Pendulum</h2>
+        <button id="btn-close-help" class="sp-btn">Close</button>
+      </div>
+      <div class="sp-modal-body">
+        <p>Adjust X/Y cord frequencies and phase to trace the dashed Lissajous sand motif.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
