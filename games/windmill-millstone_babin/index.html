@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windmill Millstone — Grain Grinding Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wm-app">
+    <header class="wm-header">
+      <div class="wm-brand">
+        <svg class="wm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 12L4 4M12 12l8-8M12 12l-8 8M12 12l8 8" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+        <h1>Windmill Millstone</h1>
+      </div>
+      <div class="wm-hud">
+        <div class="wm-stat"><span class="wm-label">Contract</span><span id="hud-lvl" class="wm-val">1 / 10</span></div>
+        <div class="wm-stat"><span class="wm-label">RPM</span><span id="hud-rpm" class="wm-val">20</span></div>
+        <div class="wm-stat"><span class="wm-label">Flour</span><span id="hud-flour" class="wm-val">0 / 100 kg</span></div>
+      </div>
+      <div class="wm-actions">
+        <button id="btn-prev" class="wm-btn">Prev</button>
+        <button id="btn-next" class="wm-btn">Next</button>
+        <button id="btn-reset" class="wm-btn">Reset</button>
+        <button id="btn-help" class="wm-btn wm-btn-accent">
+          <svg class="wm-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="wm-controls">
+      <label>Sail Reefing: <input id="in-sail" type="range" min="10" max="100" value="60" /><span id="val-sail">60%</span></label>
+      <label>Stone Pressure: <input id="in-press" type="range" min="10" max="100" value="50" /><span id="val-press">50%</span></label>
+    </div>
+
+    <main class="wm-stage">
+      <canvas id="wm-canvas" width="840" height="440"></canvas>
+      <div id="wm-banner" class="wm-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="wm-modal" class="wm-modal hidden" role="dialog" aria-modal="true">
+    <div class="wm-modal-card">
+      <div class="wm-modal-head">
+        <h2>How to Play — Windmill Millstone</h2>
+        <button id="btn-close-help" class="wm-btn">Close</button>
+      </div>
+      <div class="wm-modal-body">
+        <p>Keep millstone RPM between 15 and 45 to grind 100 kg of flour without overspeed splintering.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

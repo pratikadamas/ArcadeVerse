@@ -1,0 +1,212 @@
+/* ArcadeVerse - Content-Aware Seam Carving Studio Styles (Issue #1807) */
+
+.sc-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  color: #fb7185;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.sc-nav-btn:hover {
+  transform: translateY(-1px);
+  border-color: #fb7185;
+  background: rgba(244, 63, 94, 0.16);
+}
+
+.sc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.sc-modal.is-open {
+  display: flex;
+}
+
+.sc-dialog {
+  width: min(1100px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.sc-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.sc-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.sc-close-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sc-close-btn:hover {
+  border-color: #f43f5e;
+  color: #fecdd3;
+}
+
+.sc-body {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  padding: 16px;
+  overflow: auto;
+}
+
+.sc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sc-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.sc-select,
+.sc-file {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 0.8rem;
+}
+
+.sc-btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sc-btn {
+  flex: 1;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sc-btn.is-active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.sc-btn-keep.is-active {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.22);
+  color: #bbf7d0;
+}
+
+.sc-btn-remove.is-active {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+}
+
+.sc-btn-accent {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(190, 18, 60, 0.35);
+  color: #fecdd3;
+}
+
+.sc-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.sc-stage-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #020617;
+}
+
+#sc-canvas,
+#sc-heat-canvas {
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+#sc-canvas {
+  width: 420px;
+  cursor: crosshair;
+}
+
+#sc-heat-canvas {
+  width: 320px;
+}
+
+@media (max-width: 900px) {
+  .sc-body {
+    grid-template-columns: 1fr;
+  }
+}
