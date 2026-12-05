@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sawmill Carriage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mill-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e09f3e" stroke-width="2">
+          <circle cx="12" cy="12" r="8"/>
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
+        <div>
+          <h1>Sawmill Carriage</h1>
+          <span id="order-label">Order 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="yield-label">Board Yield: 0 bf</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="mill-canvas" width="760" height="360"></canvas>
+      <div class="controls-bar">
+        <label>Blade Offset Y
+          <input id="blade-slider" type="range" min="110" max="250" step="2" value="180">
+        </label>
+        <button id="saw-btn" type="button">Feed &amp; Saw</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Align the bandsaw cut line away from embedded iron nails to maximize Grade-A yield.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Sawmill Carriage</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Blade Offset Y</strong> to position the bandsaw cut line through the timber log.</li>
+        <li>Avoid embedded red iron nails (<code>|cutY - nailY| >= 18 px</code>) to prevent blade damage.</li>
+        <li>Click <strong>Feed &amp; Saw</strong> to complete all 12 timber-yard orders.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
