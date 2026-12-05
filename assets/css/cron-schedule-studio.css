@@ -1,0 +1,53 @@
+.cron-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+
+.cron-lab-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.cron-lab-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.cron-lab-controls input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #303b4e;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.cron-lab-summary {
+  font-size: 0.85rem;
+  color: #7ee787;
+}
+
+.cron-lab-summary.cron-error {
+  color: #f85149;
+}
+
+.cron-lab-timeline {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0d1117;
+  border: 1px solid #263042;
+  font-size: 0.82rem;
+  max-height: 240px;
+  overflow-y: auto;
+}
