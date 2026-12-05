@@ -1,0 +1,51 @@
+/* ArcadeVerse - Multi-Column Sticky Catalog Sub-Header Styles (Issue #1630) */
+
+.sticky-catalog-subbar {
+  position: sticky;
+  top: 64px;
+  z-index: 880;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.42);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.sticky-catalog-subbar.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scs-summary {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.scs-summary.is-empty {
+  color: #fca5a5;
+}
+
+.scs-category-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(14, 116, 144, 0.28);
+  color: #bae6fd;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
