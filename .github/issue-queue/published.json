@@ -3364,5 +3364,65 @@
     "title": "[New Game]: 'Truss Builder' — Warren-Girder Tension/Compression & Dynamic Train-Load Test",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2383",
     "published_at": "2026-12-05T05:18:09.126Z"
+  },
+  {
+    "number": 2384,
+    "title": "[Feature/Audio]: Polyphonic Formant-Filter Vowel-Morphing Choir Synthesizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2384",
+    "published_at": "2026-12-05T05:38:53.899Z"
+  },
+  {
+    "number": 2385,
+    "title": "[Feature/Audio]: Real-Time YIN Fundamental-Pitch Tracker & Intonation Cent-Meter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2385",
+    "published_at": "2026-12-05T05:38:59.541Z"
+  },
+  {
+    "number": 2386,
+    "title": "[Feature/Audio]: Dynamic Transient-Shaper (Attack/Sustain Envelope Splitter) DSP Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2386",
+    "published_at": "2026-12-05T05:39:05.540Z"
+  },
+  {
+    "number": 2387,
+    "title": "[Feature/Audio]: Interactive Waveguide-Mesh 2D Rectangular Drumhead Membrane Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2387",
+    "published_at": "2026-12-05T05:39:11.552Z"
+  },
+  {
+    "number": 2388,
+    "title": "[Feature/Audio]: Algorithmic Velvet-Noise Sparse Convolution Reverb Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2388",
+    "published_at": "2026-12-05T05:39:17.250Z"
+  },
+  {
+    "number": 2389,
+    "title": "[Feature/Audio]: Real-Time ITU-R BS.1770 LUFS Loudness & True-Peak Inter-Sample Meter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2389",
+    "published_at": "2026-12-05T05:39:22.941Z"
+  },
+  {
+    "number": 2390,
+    "title": "[Feature/Graphics]: Real-Time 2D Convex-Polygon Clipping (Sutherland-Hodgman & Weiler-Atherton)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2390",
+    "published_at": "2026-12-05T05:39:28.788Z"
+  },
+  {
+    "number": 2391,
+    "title": "[Feature/Graphics]: Interactive 2D/3D Quaternion SLERP vs. NLERP & Gimbal-Lock Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2391",
+    "published_at": "2026-12-05T05:39:34.442Z"
+  },
+  {
+    "number": 2392,
+    "title": "[Feature/Graphics]: Real-Time Worley / Voronoi Cellular Caustics & Domain-Warped FBM Shader Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2392",
+    "published_at": "2026-12-05T05:39:40.113Z"
+  },
+  {
+    "number": 2393,
+    "title": "[Feature/Graphics]: Interactive 2D Medial Axis Transform (MAT) & Straight-Skeleton Polygon Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2393",
+    "published_at": "2026-12-05T05:39:45.934Z"
   }
 ]
