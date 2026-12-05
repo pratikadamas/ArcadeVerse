@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Pilot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="harbor-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+          <path d="M4 15l3-7h10l3 7H4z"/>
+          <path d="M9 8V5h6v3"/>
+        </svg>
+        <div>
+          <h1>Harbor Pilot</h1>
+          <span id="chart-label">Chart 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="speed-label">Speed: 0.0 kn</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="harbor-canvas" width="760" height="390"></canvas>
+      <div class="controls-bar">
+        <label>Main Screw
+          <input id="thrust-slider" type="range" min="-1" max="1" step="0.1" value="0">
+        </label>
+        <label>Rudder
+          <input id="rudder-slider" type="range" min="-35" max="35" step="1" value="0">
+        </label>
+        <label>Bow Thruster
+          <input id="bow-slider" type="range" min="-1" max="1" step="0.1" value="0">
+        </label>
+        <button id="reset-btn" type="button">Reset</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Guide the hull into the amber berthing slip below 1.2 kn.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Harbor Pilot</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Use <strong>Main Screw</strong> for forward/astern thrust, <strong>Rudder</strong> for turning, and <strong>Bow Thruster</strong> for lateral bow swing.</li>
+        <li>Compensate for cross-tide drift and anisotropic lateral hull drag.</li>
+        <li>Dock inside the amber berthing slip at gentle speed across all 10 harbor charts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
