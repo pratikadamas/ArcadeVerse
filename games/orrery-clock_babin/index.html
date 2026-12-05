@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orrery Clock — Epicycle Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="oc-app">
+    <header class="oc-header">
+      <div class="oc-brand">
+        <svg class="oc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="3" />
+          <circle cx="19" cy="12" r="1.5" />
+        </svg>
+        <h1>Orrery Clock</h1>
+      </div>
+      <div class="oc-hud">
+        <div class="oc-stat"><span class="oc-label">Calendar</span><span id="hud-lvl" class="oc-val">1 / 12</span></div>
+        <div class="oc-stat"><span class="oc-label">Syzygy</span><span id="hud-sync" class="oc-val">0%</span></div>
+      </div>
+      <div class="oc-actions">
+        <button id="btn-prev" class="oc-btn">Prev</button>
+        <button id="btn-next" class="oc-btn">Next</button>
+        <button id="btn-help" class="oc-btn oc-btn-accent">
+          <svg class="oc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <div class="oc-controls">
+      <label>Inner Gear Teeth: <input id="in-n1" type="range" min="12" max="48" step="4" value="24" /><span id="val-n1">24</span></label>
+      <label>Outer Gear Teeth: <input id="in-n2" type="range" min="12" max="48" step="4" value="36" /><span id="val-n2">36</span></label>
+      <label>Crank Scrub: <input id="in-crank" type="range" min="0" max="360" value="0" /><span id="val-crank">0 deg</span></label>
+    </div>
+
+    <main class="oc-stage">
+      <canvas id="oc-canvas" width="840" height="440"></canvas>
+      <div id="oc-banner" class="oc-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="oc-modal" class="oc-modal hidden" role="dialog" aria-modal="true">
+    <div class="oc-modal-card">
+      <div class="oc-modal-head">
+        <h2>How to Play — Orrery Clock</h2>
+        <button id="btn-close-help" class="oc-btn">Close</button>
+      </div>
+      <div class="oc-modal-body">
+        <p>Tune the brass gear tooth counts and scrub the crank so both planets align with the target eclipse marker.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

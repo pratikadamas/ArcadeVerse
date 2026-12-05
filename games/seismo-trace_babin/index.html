@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seismo Trace — Epicenter Triangulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="st-app">
+    <header class="st-header">
+      <div class="st-brand">
+        <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="2 12 6 12 9 4 13 20 16 10 18 12 22 12" />
+        </svg>
+        <h1>Seismo Trace</h1>
+      </div>
+      <div class="st-hud">
+        <div class="st-stat"><span class="st-label">Quake</span><span id="hud-lvl" class="st-val">1 / 12</span></div>
+        <div class="st-stat"><span class="st-label">S-P Lag (A/B/C)</span><span id="hud-lag" class="st-val">0.0 / 0.0 / 0.0 s</span></div>
+        <div class="st-stat"><span class="st-label">Score</span><span id="hud-score" class="st-val">0</span></div>
+      </div>
+      <div class="st-actions">
+        <button id="btn-prev" class="st-btn">Prev</button>
+        <button id="btn-next" class="st-btn">Next</button>
+        <button id="btn-reset" class="st-btn">Reset</button>
+        <button id="btn-help" class="st-btn st-btn-accent">
+          <svg class="st-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="st-stage">
+      <canvas id="st-canvas" width="900" height="520"></canvas>
+      <div id="st-banner" class="st-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="st-modal" class="st-modal hidden" role="dialog" aria-modal="true">
+    <div class="st-modal-card">
+      <div class="st-modal-head">
+        <h2>How to Play — Seismo Trace</h2>
+        <button id="btn-close-help" class="st-btn">Close</button>
+      </div>
+      <div class="st-modal-body">
+        <p>Triangulate the earthquake epicenter using the 3-station seismograph traces on the right.</p>
+        <ul>
+          <li><strong>P-Wave &amp; S-Wave:</strong> Each station records a fast P-wave burst followed by a larger S-wave shear peak.</li>
+          <li><strong>Distance Circles:</strong> Dashed circles around Stations A, B, and C show the exact distance derived from each station's S-P lag.</li>
+          <li><strong>Dispatch Rescue:</strong> Click where all three circles intersect on the fault map to pinpoint the epicenter!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

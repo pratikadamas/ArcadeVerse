@@ -1,0 +1,28 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0f0b14; --panel: #1b1424; --border: #38294a; --accent: #c084fc; --text: #faf5ff; --muted: #a1a1aa; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+.ot-app { width: 100%; max-width: 900px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ot-header, .ot-controls { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.ot-brand { display: flex; align-items: center; gap: 8px; }
+.ot-brand h1 { font-size: 1.05rem; color: var(--accent); }
+.ot-icon { width: 22px; height: 22px; color: var(--accent); }
+.ot-icon-sm { width: 15px; height: 15px; }
+.ot-hud { display: flex; gap: 16px; }
+.ot-stat { display: flex; flex-direction: column; align-items: center; }
+.ot-label { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+.ot-val { font-family: 'Cascadia Code', monospace; font-size: 0.92rem; font-weight: 700; }
+.ot-actions { display: flex; gap: 8px; }
+.ot-btn { background: #2c203b; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.ot-btn:hover { border-color: var(--accent); }
+.ot-btn-accent { background: #9333ea; border-color: #c084fc; color: #fff; }
+.ot-controls label { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.ot-stage { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #09060d; }
+#ot-canvas { display: block; width: 100%; height: auto; }
+.ot-banner { position: absolute; inset: 0; background: rgba(9, 6, 13, 0.84); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.ot-banner.hidden, .ot-modal.hidden { display: none; }
+.ot-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.ot-modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-width: 500px; width: 92%; padding: 18px 20px; }
+.ot-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.ot-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.ot-modal-body p { font-size: 0.88rem; }
+.ot-modal-body code { background: #09060d; padding: 2px 6px; border-radius: 3px; color: var(--accent); }

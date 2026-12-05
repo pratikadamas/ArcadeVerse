@@ -1,0 +1,27 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #080f14; --panel: #101e29; --border: #1e3b4f; --accent: #22d3ee; --text: #ecfeff; --muted: #94a3b8; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+.pt-app { width: 100%; max-width: 900px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.pt-header, .pt-controls { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.pt-brand { display: flex; align-items: center; gap: 8px; }
+.pt-brand h1 { font-size: 1.05rem; color: var(--accent); }
+.pt-icon { width: 22px; height: 22px; color: var(--accent); }
+.pt-icon-sm { width: 15px; height: 15px; }
+.pt-hud { display: flex; gap: 16px; }
+.pt-stat { display: flex; flex-direction: column; align-items: center; }
+.pt-label { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+.pt-val { font-family: 'Cascadia Code', monospace; font-size: 0.92rem; font-weight: 700; }
+.pt-actions { display: flex; gap: 8px; }
+.pt-btn { background: #172d3d; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.pt-btn:hover { border-color: var(--accent); }
+.pt-btn-accent { background: #0891b2; border-color: #22d3ee; color: #fff; }
+.pt-controls label { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.pt-stage { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #050a0e; }
+#pt-canvas { display: block; width: 100%; height: auto; }
+.pt-banner { position: absolute; inset: 0; background: rgba(5, 10, 14, 0.84); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.pt-banner.hidden, .pt-modal.hidden { display: none; }
+.pt-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.pt-modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-width: 500px; width: 92%; padding: 18px 20px; }
+.pt-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.pt-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.pt-modal-body p { font-size: 0.88rem; }

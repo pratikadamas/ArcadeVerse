@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawbridge Keeper — Bascule Bridge Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dk-app">
+    <header class="dk-header">
+      <div class="dk-brand">
+        <svg class="dk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 16h20" />
+          <path d="M4 16l5-9M20 16l-5-9" />
+          <path d="M2 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0" />
+        </svg>
+        <h1>Drawbridge Keeper</h1>
+      </div>
+      <div class="dk-hud">
+        <div class="dk-stat"><span class="dk-label">Shift</span><span id="hud-lvl" class="dk-val">1 / 10</span></div>
+        <div class="dk-stat"><span class="dk-label">Bridge</span><span id="hud-ang" class="dk-val">0 deg</span></div>
+        <div class="dk-stat"><span class="dk-label">Cleared</span><span id="hud-clr" class="dk-val">0 / 4</span></div>
+      </div>
+      <div class="dk-actions">
+        <button id="btn-prev" class="dk-btn">Prev</button>
+        <button id="btn-next" class="dk-btn">Next</button>
+        <button id="btn-toggle" class="dk-btn dk-btn-accent">Raise / Lower (Space)</button>
+        <button id="btn-reset" class="dk-btn">Reset</button>
+        <button id="btn-help" class="dk-btn">
+          <svg class="dk-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="dk-stage">
+      <canvas id="dk-canvas" width="900" height="480"></canvas>
+      <div id="dk-banner" class="dk-banner hidden"></div>
+    </main>
+  </div>
+
+  <div id="dk-modal" class="dk-modal hidden" role="dialog" aria-modal="true">
+    <div class="dk-modal-card">
+      <div class="dk-modal-head">
+        <h2>How to Play — Drawbridge Keeper</h2>
+        <button id="btn-close-help" class="dk-btn">Close</button>
+      </div>
+      <div class="dk-modal-body">
+        <p>Synchronize the dual-leaf bascule bridge to pass tall-masted ships on the river and express trams on the road.</p>
+        <ul>
+          <li><strong>Raise / Lower Bridge:</strong> Press <code>Space</code> or click <strong>Raise / Lower</strong>.</li>
+          <li><strong>Safety Interlock:</strong> Trams automatically stop at red barrier gates when the bridge is raised. Do not lower leaves while a ship is in the span!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

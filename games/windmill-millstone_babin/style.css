@@ -1,0 +1,27 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0f110c; --panel: #1b1f16; --border: #363e2c; --accent: #84cc16; --text: #f7fee7; --muted: #a1a1aa; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+.wm-app { width: 100%; max-width: 900px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.wm-header, .wm-controls { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.wm-brand { display: flex; align-items: center; gap: 8px; }
+.wm-brand h1 { font-size: 1.05rem; color: var(--accent); }
+.wm-icon { width: 22px; height: 22px; color: var(--accent); }
+.wm-icon-sm { width: 15px; height: 15px; }
+.wm-hud { display: flex; gap: 16px; }
+.wm-stat { display: flex; flex-direction: column; align-items: center; }
+.wm-label { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+.wm-val { font-family: 'Cascadia Code', monospace; font-size: 0.92rem; font-weight: 700; }
+.wm-actions { display: flex; gap: 8px; }
+.wm-btn { background: #293022; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.wm-btn:hover { border-color: var(--accent); }
+.wm-btn-accent { background: #65a30d; border-color: #84cc16; color: #0f110c; font-weight: 600; }
+.wm-controls label { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.wm-stage { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #090b07; }
+#wm-canvas { display: block; width: 100%; height: auto; }
+.wm-banner { position: absolute; inset: 0; background: rgba(9, 11, 7, 0.84); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.wm-banner.hidden, .wm-modal.hidden { display: none; }
+.wm-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.wm-modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-width: 500px; width: 92%; padding: 18px 20px; }
+.wm-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.wm-modal-head h2 { font-size: 1.05rem; color: var(--accent); }
+.wm-modal-body p { font-size: 0.88rem; }

@@ -1,0 +1,218 @@
+/* ArcadeVerse - Bowyer-Watson Delaunay Triangulation Debugger Styles (Issue #1806) */
+
+.bw-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  color: #facc15;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.bw-nav-btn:hover {
+  transform: translateY(-1px);
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.16);
+}
+
+.bw-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.bw-modal.is-open {
+  display: flex;
+}
+
+.bw-dialog {
+  width: min(1100px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.bw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.bw-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.bw-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.bw-close-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bw-close-btn:hover {
+  border-color: #f43f5e;
+  color: #fecdd3;
+}
+
+.bw-body {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  padding: 16px;
+  overflow: auto;
+}
+
+.bw-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bw-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bw-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.bw-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 0.82rem;
+}
+
+.bw-btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bw-btn {
+  flex: 1;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bw-btn:hover {
+  background: #334155;
+  border-color: #facc15;
+}
+
+.bw-btn-accent {
+  border-color: rgba(250, 204, 21, 0.5);
+  background: rgba(161, 98, 7, 0.35);
+  color: #fef08a;
+}
+
+.bw-toggles {
+  gap: 8px;
+}
+
+.bw-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.bw-telemetry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.bw-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bw-stat span {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.bw-stat strong {
+  font-size: 0.82rem;
+  color: #facc15;
+}
+
+.bw-stage-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #020617;
+  overflow: hidden;
+}
+
+#bw-canvas {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+}
+
+@media (max-width: 900px) {
+  .bw-body {
+    grid-template-columns: 1fr;
+  }
+}

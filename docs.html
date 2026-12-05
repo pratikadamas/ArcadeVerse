@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
   <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/crt-page-transitions.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css">
@@ -1321,6 +1322,9 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <p class="docs-paragraph">
             Playlists are serializable into compact Base64/UTF-8 URL strings that can be shared with friends or imported across browsers with 1-click clipboard integration.
           </p>
+          <p class="docs-paragraph">
+            Additionally, <code>assets/js/playlist-share-engine.js</code> provides URL hash serialization (<code>#playlist=...</code>), boot-time <code>GAMES_REGISTRY</code> validation with an interactive Importer prompt, and a zero-dependency Vanilla JS QR Code matrix generator for crisp SVG previews and downloadable PNG QR cards.
+          </p>
         </section>
 
         <!-- 15f. A-Z Catalog Jump Bar Navigation -->
@@ -1718,6 +1722,7 @@ const joints = chain.getPoints(); // independent snapshot for your renderer</cod
 
   <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/crt-page-transitions.js"></script>
   <script src="assets/js/games-registry.js"></script>
   <script src="assets/js/arcade-wallpaper-generator.js"></script>
   <script src="assets/js/a11y-audio-beacon.js"></script>
