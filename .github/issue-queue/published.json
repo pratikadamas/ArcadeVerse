@@ -3424,5 +3424,65 @@
     "title": "[Feature/Graphics]: Interactive 2D Medial Axis Transform (MAT) & Straight-Skeleton Polygon Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2393",
     "published_at": "2026-12-05T05:39:45.934Z"
+  },
+  {
+    "number": 2394,
+    "title": "[Feature/Graphics]: Procedural Blue-Noise Void-and-Cluster Dither Matrix Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2394",
+    "published_at": "2026-12-05T06:31:10.356Z"
+  },
+  {
+    "number": 2395,
+    "title": "[Feature/Graphics]: Interactive Catmull-Clark & Doo-Sabin 2D/3D Subdivision Smoothing Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2395",
+    "published_at": "2026-12-05T06:31:15.889Z"
+  },
+  {
+    "number": 2396,
+    "title": "[Feature/Physics]: 2D Rigid-Body Separating Axis Theorem (SAT) & GJK-EPA Contact Manifold Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2396",
+    "published_at": "2026-12-05T06:31:21.448Z"
+  },
+  {
+    "number": 2397,
+    "title": "[Feature/Physics]: 2D Elastic Collision & Maxwell-Boltzmann Ideal-Gas Speed Distribution Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2397",
+    "published_at": "2026-12-05T06:31:27.018Z"
+  },
+  {
+    "number": 2398,
+    "title": "[Feature/Physics]: 2D Acoustic Doppler & Mach-Cone Shockwave Wavefront Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2398",
+    "published_at": "2026-12-05T06:31:32.819Z"
+  },
+  {
+    "number": 2399,
+    "title": "[Feature/Physics]: 2D Continuum Cloth & Anisotropic Tearable-Mesh Stress Fracture Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2399",
+    "published_at": "2026-12-05T06:31:38.390Z"
+  },
+  {
+    "number": 2400,
+    "title": "[Feature/Physics]: 2D Geometric Ray-Traced Gravitational-Lens & Schwarzschild Deflection Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2400",
+    "published_at": "2026-12-05T06:31:43.935Z"
+  },
+  {
+    "number": 2401,
+    "title": "[Feature/Physics]: 2D Boids-with-Predator & Reynolds Steering-Behavior Force Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2401",
+    "published_at": "2026-12-05T06:31:49.560Z"
+  },
+  {
+    "number": 2402,
+    "title": "[Feature/Algorithms]: Suffix Array (SA-IS / Doubling) & Kasai LCP Array Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2402",
+    "published_at": "2026-12-05T06:31:55.302Z"
+  },
+  {
+    "number": 2403,
+    "title": "[Feature/Algorithms]: Fenwick 2D Binary Indexed Tree & Difference-Array Range-Update Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2403",
+    "published_at": "2026-12-05T06:32:00.828Z"
   }
 ]
