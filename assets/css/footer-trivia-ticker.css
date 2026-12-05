@@ -1,0 +1,65 @@
+/* ArcadeVerse - Interactive Footer Retro Arcade Trivia Ticker Styles (Issue #1633) */
+
+.footer-trivia-ticker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+}
+
+.ftt-badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(14, 116, 144, 0.28);
+  color: #7dd3fc;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ftt-fact-text {
+  flex: 1;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+  transition: opacity 0.18s ease;
+}
+
+.ftt-fact-text.is-fading {
+  opacity: 0.2;
+}
+
+.ftt-next-btn {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ftt-next-btn:hover {
+  border-color: #38bdf8;
+  background: #334155;
+}
+
+@media (max-width: 640px) {
+  .footer-trivia-ticker {
+    flex-wrap: wrap;
+  }
+}
