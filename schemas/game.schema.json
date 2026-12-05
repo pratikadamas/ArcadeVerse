@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Game Manifest",
+  "type": "object",
+  "required": [
+    "title",
+    "category",
+    "lucideIcon",
+    "description",
+    "author",
+    "github",
+    "role",
+    "tags",
+    "stars",
+    "featured",
+    "difficulty",
+    "releaseDate"
+  ],
+  "properties": {
+    "title": {"type": "string"},
+    "category": {"type": "string"},
+    "lucideIcon": {"type": "string"},
+    "description": {"type": "string"},
+    "author": {"type": "string"},
+    "github": {"type": "string"},
+    "role": {"type": "string"},
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "stars": {"type": "integer", "minimum": 0},
+    "featured": {"type": "boolean"},
+    "difficulty": {"type": "string"},
+    "releaseDate": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": false
+}
