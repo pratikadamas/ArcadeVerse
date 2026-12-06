@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noria Wheel — River-Current Bamboo-Bucket Irrigation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="nw-shell">
+    <header class="nw-header">
+      <div class="nw-brand">
+        <span class="nw-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="nw-title">Noria Wheel</h1>
+          <p class="nw-sub" id="nw-stage-title">Farm 1: Willow Bend</p>
+        </div>
+      </div>
+
+      <div class="nw-hud">
+        <div class="nw-metric">
+          <span class="nw-metric-label">Wheel RPM</span>
+          <strong id="nw-rpm">0.0</strong>
+        </div>
+        <div class="nw-metric">
+          <span class="nw-metric-label">Buckets</span>
+          <strong id="nw-buckets">6 / 12</strong>
+        </div>
+        <div class="nw-metric">
+          <span class="nw-metric-label">Harvest</span>
+          <strong id="nw-timer">25.0s</strong>
+        </div>
+      </div>
+
+      <div class="nw-actions">
+        <button type="button" id="nw-pause-btn" class="nw-btn" title="Pause / Resume (Space)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16"/>
+            <rect x="14" y="4" width="4" height="16"/>
+          </svg>
+          <span id="nw-pause-label">Pause</span>
+        </button>
+        <button type="button" id="nw-reset-btn" class="nw-btn" title="Reset Farm (R)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+        <button type="button" id="nw-levels-btn" class="nw-btn" title="Select Farm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Farms (14)</span>
+        </button>
+        <button type="button" id="nw-help-btn" class="nw-btn nw-btn-accent" title="How to Play (H)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nw-controls-bar">
+      <label class="nw-slider">Weir Flow: <strong id="nw-weir-val">1.00x</strong>
+        <input id="nw-weir" type="range" min="0.50" max="1.60" step="0.05" value="1.00">
+      </label>
+      <label class="nw-slider">Trough Angle: <strong id="nw-trough-val">-62 deg</strong>
+        <input id="nw-trough" type="range" min="-110" max="-20" step="2" value="-62">
+      </label>
+      <button type="button" id="nw-sluice-btn" class="nw-btn nw-btn-emerald">
+        <span>Active Terrace: </span><strong id="nw-sluice-val">Terrace 1</strong>
+      </button>
+    </div>
+
+    <main class="nw-stage-wrap">
+      <canvas id="nw-canvas" width="960" height="500"></canvas>
+      <div id="nw-overlay" class="nw-overlay nw-hidden" role="status" aria-live="polite">
+        <div class="nw-overlay-card">
+          <h2 id="nw-overlay-title">Harvest Complete</h2>
+          <p id="nw-overlay-desc">All terraced crops stayed irrigated through the dry spell.</p>
+          <div class="nw-overlay-actions">
+            <button type="button" id="nw-next-btn" class="nw-btn nw-btn-accent">Next Farm</button>
+            <button type="button" id="nw-retry-btn" class="nw-btn">Replay Farm</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="nw-footer">
+      <span>Click rim slots on the wheel to add/remove bamboo buckets | Click a terrace or press Tab to switch sluice</span>
+      <span><strong>A/D</strong> Trough | <strong>W/S</strong> Weir Flow | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="nw-help-modal" class="nw-modal nw-hidden" role="dialog" aria-modal="true" aria-labelledby="nw-help-heading">
+    <div class="nw-modal-card">
+      <div class="nw-modal-head">
+        <h2 id="nw-help-heading">How to Play — Noria Wheel</h2>
+        <button type="button" id="nw-help-close" class="nw-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="nw-modal-body">
+        <p>Irrigate terraced hillside crops using a river-driven bamboo-bucket Noria waterwheel across 14 river-valley farms.</p>
+        <ul>
+          <li><strong>Bamboo Buckets:</strong> Click any of the 12 rim slots on the wheel to attach or remove a lifting bucket. More buckets lift more water, but add gravitational load torque that slows the wheel!</li>
+          <li><strong>Weir-Flume Flow (W/S):</strong> Adjust river-paddle impulse to overcome heavy bucket-load torque and maintain steady RPM.</li>
+          <li><strong>Trough Alignment (A/D):</strong> Align the upper aqueduct trough with the angle where rising buckets tip and spill their water.</li>
+          <li><strong>Terrace Sluice (Tab or Click Terrace):</strong> Direct aqueduct water to whichever crop terrace is drying fastest before its moisture hits 0%.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Farm Selector Modal -->
+  <div id="nw-levels-modal" class="nw-modal nw-hidden" role="dialog" aria-modal="true" aria-labelledby="nw-levels-heading">
+    <div class="nw-modal-card">
+      <div class="nw-modal-head">
+        <h2 id="nw-levels-heading">Select River-Valley Farm (14 Stages)</h2>
+        <button type="button" id="nw-levels-close" class="nw-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="nw-levels-grid" class="nw-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
