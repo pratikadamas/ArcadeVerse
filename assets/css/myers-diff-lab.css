@@ -1,0 +1,78 @@
+.myers-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+
+.myers-lab-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.myers-lab-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.myers-lab-editors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.myers-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.myers-pane label {
+  font-size: 0.8rem;
+  color: #8b949e;
+}
+
+.myers-pane textarea {
+  min-height: 110px;
+  background: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #303b4e;
+  border-radius: 8px;
+  padding: 8px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.85rem;
+}
+
+.myers-lab-stats {
+  font-size: 0.85rem;
+  color: #7ee787;
+}
+
+.myers-lab-views {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.myers-hunks {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0d1117;
+  border: 1px solid #263042;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.myers-graph-canvas {
+  border-radius: 8px;
+  border: 1px solid #263042;
+  background: #0d1117;
+}

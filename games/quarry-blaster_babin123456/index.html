@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quarry Blaster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quarry-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0883e" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <div>
+          <h1>Quarry Blaster</h1>
+          <span id="bench-label">Bench 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="safety-label">Protected Zone: Safe</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="quarry-canvas" width="760" height="380"></canvas>
+      <div class="controls-bar">
+        <label>Cap A Delay (ms)
+          <input id="delay-a" type="range" min="0" max="100" step="10" value="0">
+        </label>
+        <label>Cap B Delay (ms)
+          <input id="delay-b" type="range" min="0" max="100" step="10" value="40">
+        </label>
+        <button id="detonate-btn" type="button">Detonate</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Sequence Cap B after Cap A to direct rockfall away from the protected shed.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Quarry Blaster</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Set millisecond delay caps for <strong>Cap A</strong> and <strong>Cap B</strong>.</li>
+        <li>A positive delay difference (<code>Cap B - Cap A >= 20 ms</code>) directs rockfall into the haulage pit instead of the protected zone.</li>
+        <li>Click <strong>Detonate</strong> to fracture all 12 quarry benches cleanly.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ore Stamp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stamp-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <rect x="6" y="3" width="12" height="6"/>
+          <path d="M12 9v8M5 20h14"/>
+        </svg>
+        <div>
+          <h1>Ore Stamp</h1>
+          <span id="contract-label">Contract 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="gold-label">Gold Recovered: 0 g</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="stamp-canvas" width="760" height="340"></canvas>
+      <div class="controls-bar">
+        <label>Sluice Flow
+          <input id="flow-slider" type="range" min="10" max="100" step="5" value="45">
+        </label>
+        <button id="drop-btn" type="button">Drop Stamp Hammer</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Set sluice water flow to wash away light quartz while trapping heavy gold dust in riffles.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Ore Stamp</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Sluice Flow</strong> to match the ore's density-separation window.</li>
+        <li>Click <strong>Drop Stamp Hammer</strong> to crush ore and recover gold across all 10 milling contracts.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

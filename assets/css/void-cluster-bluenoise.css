@@ -1,0 +1,270 @@
+/**
+ * Blue-Noise Void-and-Cluster Generator Stylesheet
+ * ArcadeVerse
+ */
+
+.vcb-lab {
+  --vcb-bg: #0b1220;
+  --vcb-panel: #111a2e;
+  --vcb-field: #1e293b;
+  --vcb-text: #e2e8f0;
+  --vcb-muted: #a8b3c7;
+  --vcb-accent: #34d399;
+  --vcb-focus: #fbbf24;
+  --vcb-line: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--vcb-bg);
+  color: var(--vcb-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.vcb-lab *,
+.vcb-lab *::before,
+.vcb-lab *::after {
+  box-sizing: border-box;
+}
+
+.vcb-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.vcb-intro,
+.vcb-help {
+  margin: 0;
+  color: var(--vcb-muted);
+  font-size: 0.9rem;
+}
+
+.vcb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.vcb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--vcb-muted);
+}
+
+.vcb-field input,
+.vcb-field select {
+  min-height: 40px;
+  padding: 6px 8px;
+  background: var(--vcb-field);
+  color: var(--vcb-text);
+  border: 1px solid var(--vcb-line);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.vcb-field input[type="number"] {
+  width: 110px;
+}
+
+.vcb-grey {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.vcb-grey-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vcb-grey-row input[type="range"] {
+  flex: 1 1 120px;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  accent-color: var(--vcb-accent);
+}
+
+.vcb-grey-out {
+  flex: 0 1 auto;
+  color: var(--vcb-text);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+}
+
+.vcb-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.vcb-btn:hover {
+  background: #2563eb;
+}
+
+.vcb-lab button:focus-visible,
+.vcb-lab input:focus-visible,
+.vcb-lab select:focus-visible,
+.vcb-canvas:focus-visible {
+  outline: 3px solid var(--vcb-focus);
+  outline-offset: 2px;
+}
+
+.vcb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vcb-fig {
+  margin: 0;
+  min-width: 0;
+  padding: 8px;
+  background: var(--vcb-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+}
+
+.vcb-fig figcaption {
+  margin-top: 6px;
+  color: var(--vcb-muted);
+  font-size: 0.78rem;
+}
+
+.vcb-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--vcb-bg);
+  border-radius: 4px;
+}
+
+.vcb-pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.vcb-fig-ramp,
+.vcb-fig-spec {
+  grid-column: span 4;
+}
+
+.vcb-ramp-canvas {
+  aspect-ratio: 128 / 48;
+}
+
+.vcb-fig-matrix .vcb-canvas,
+.vcb-fig-vc .vcb-canvas,
+.vcb-fig-bayer .vcb-canvas,
+.vcb-fig-white .vcb-canvas {
+  aspect-ratio: 1 / 1;
+}
+
+.vcb-spec {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.vcb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--vcb-muted);
+}
+
+.vcb-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+
+.vcb-result {
+  padding: 10px 12px;
+  background: var(--vcb-panel);
+  border: 1px solid #1e293b;
+  border-left: 4px solid var(--vcb-accent);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.vcb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.vcb-table caption {
+  padding-bottom: 6px;
+  text-align: left;
+  color: var(--vcb-muted);
+}
+
+.vcb-table th,
+.vcb-table td {
+  padding: 6px 8px;
+  border: 1px solid #1e293b;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcb-table thead th,
+.vcb-table tr:first-of-type th[scope="col"] {
+  background: var(--vcb-panel);
+}
+
+@media (max-width: 600px) {
+  .vcb-lab {
+    padding: 12px;
+  }
+
+  .vcb-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vcb-fig-ramp,
+  .vcb-fig-spec {
+    grid-column: span 2;
+  }
+
+  .vcb-controls .vcb-btn {
+    flex: 1 1 120px;
+  }
+
+  .vcb-table th,
+  .vcb-table td {
+    padding: 4px 5px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vcb-btn {
+    transition: none;
+  }
+}

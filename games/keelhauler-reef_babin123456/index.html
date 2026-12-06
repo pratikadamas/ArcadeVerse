@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keelhauler Reef</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reef-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+          <path d="M12 3v10l5-3-5-7z"/>
+        </svg>
+        <div>
+          <h1>Keelhauler Reef</h1>
+          <span id="passage-label">Passage 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="tide-label">Tide: +1.0 m</span>
+        <span id="keel-label">Keel Clearance: 3.2 m</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="reef-canvas" width="760" height="390"></canvas>
+      <div class="controls-bar">
+        <label>Course Y
+          <input id="course-slider" type="range" min="40" max="350" step="2" value="195">
+        </label>
+        <button id="lead-btn" type="button">Cast Lead Line</button>
+        <button id="sail-btn" type="button">Sail Passage</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Cast the sounding lead line to reveal shoal depths and sail through deep water.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Keelhauler Reef</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Course Y</strong> to steer your schooner's lane across the reef.</li>
+        <li>Click <strong>Cast Lead Line</strong> to reveal hidden sandbar depths ahead.</li>
+        <li>Click <strong>Sail Passage</strong> when keel clearance is positive across all 10 coastal passages.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

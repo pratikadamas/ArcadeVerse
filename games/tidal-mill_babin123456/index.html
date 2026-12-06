@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tidal Mill</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="tidal-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <circle cx="12" cy="12" r="7"/>
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+        </svg>
+        <div>
+          <h1>Tidal Mill</h1>
+          <span id="contract-label">Contract 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="head-label">Head: 0.0 m</span>
+        <span id="flour-label">Flour Ground: 0 / 100 kg</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="tidal-canvas" width="760" height="380"></canvas>
+      <div class="controls-bar">
+        <button id="gate-btn" type="button">Toggle Flood Gate (Open)</button>
+        <button id="sluice-btn" type="button">Toggle Mill Sluice (Closed)</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Open the flood gate at high tide to fill the pond, then close it and open the mill sluice at ebb tide.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Tidal Mill</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Open the <strong>Flood Gate</strong> as the ocean tide rises to fill the mill pond.</li>
+        <li>Close the <strong>Flood Gate</strong> at high water to trap the head, then open the <strong>Mill Sluice</strong> during ebb tide to drive the undershot wheel.</li>
+        <li>Grind the required flour across all 10 tidal-cycle contracts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

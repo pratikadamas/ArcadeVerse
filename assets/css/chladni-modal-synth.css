@@ -1,0 +1,43 @@
+.chladni-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+
+.chladni-lab-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.chladni-lab-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.chladni-lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.chladni-status {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #f4d35e;
+}
+
+.chladni-lab-canvas {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #263042;
+}

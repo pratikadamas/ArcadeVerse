@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Micro-Sculptor - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell" class="ms-shell">
+    <!-- Top Telemetry HUD -->
+    <header class="ms-hud" role="banner">
+      <div class="ms-brand">
+        <span class="ms-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="22" y1="12" x2="18" y2="12"></line>
+            <line x1="6" y1="12" x2="2" y2="12"></line>
+            <line x1="12" y1="6" x2="12" y2="2"></line>
+            <line x1="12" y1="22" x2="12" y2="18"></line>
+          </svg>
+        </span>
+        <div class="ms-title-wrap">
+          <h1 class="ms-title">MICRO-SCULPTOR</h1>
+          <span class="ms-subtitle" id="hud-mode-tag">WAFER CAMPAIGN</span>
+        </div>
+      </div>
+
+      <div class="ms-stats-bar">
+        <div class="ms-stat">
+          <span class="ms-stat-label">SECTOR</span>
+          <span class="ms-stat-value" id="hud-sector">01 / 06</span>
+        </div>
+        <div class="ms-stat">
+          <span class="ms-stat-label">SCORE</span>
+          <span class="ms-stat-value ms-cyan" id="hud-score">0</span>
+        </div>
+        <div class="ms-stat">
+          <span class="ms-stat-label">ACCURACY</span>
+          <span class="ms-stat-value ms-emerald" id="hud-accuracy">100%</span>
+        </div>
+        <div class="ms-stat ms-stat-meter">
+          <span class="ms-stat-label">CORE HEAT</span>
+          <div class="ms-bar-track" aria-label="Emitter Core Heat">
+            <div class="ms-bar-fill ms-heat-fill" id="hud-heat-bar"></div>
+          </div>
+        </div>
+        <div class="ms-stat ms-stat-meter">
+          <span class="ms-stat-label">SHIELD</span>
+          <div class="ms-bar-track" aria-label="Wafer Shield Integrity">
+            <div class="ms-bar-fill ms-shield-fill" id="hud-shield-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ms-controls">
+        <button type="button" class="ms-btn ms-btn-cryo" id="btn-cryo" title="Cryo-Dampening 0.5x Sensitivity (Shift / Right-Click)" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22"></line>
+            <path d="m17 7-5 5-5-5"></path>
+            <path d="m17 17-5-5-5 5"></path>
+          </svg>
+          <span>CRYO</span>
+        </button>
+        <button type="button" class="ms-btn ms-btn-icon" id="btn-sound" title="Toggle Audio (M)" aria-label="Toggle Sound" aria-pressed="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="icon-sound-on" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="icon-sound-off" class="hidden" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button type="button" class="ms-btn ms-btn-icon" id="btn-pause" title="Pause Simulation (P)" aria-label="Pause Simulation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+        <button type="button" class="ms-btn ms-btn-icon" id="btn-retry" title="Reset Sector (R)" aria-label="Reset Sector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Wafer Viewport Stage -->
+    <main class="ms-stage" id="canvas-stage">
+      <canvas id="game-canvas" width="900" height="560" aria-label="Micro-Sculptor Laser Etching Silicon Wafer Canvas"></canvas>
+
+      <!-- Live Status Chip -->
+      <div class="ms-status-chip" id="status-chip" aria-live="polite">
+        <span class="ms-chip-dot"></span>
+        <span id="status-chip-text">ALIGN CURSOR WITH START PAD TO IGNITE BEAM</span>
+      </div>
+
+      <!-- Start Overlay -->
+      <div class="ms-overlay" id="overlay-start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+        <div class="ms-card">
+          <div class="ms-card-badge">SILICON ETCHING PROTOCOL</div>
+          <h2 id="start-title">MICRO-SCULPTOR</h2>
+          <p class="ms-card-desc">
+            Guide the micro-CNC laser along glowing silicon corridors from the Input Pad to the Termination Node.
+            Stay on the center spine for <strong>3.0x Perfection Multipliers</strong> while dodging plasma shutters and managing emitter heat.
+          </p>
+
+          <div class="ms-spec-grid">
+            <div class="ms-spec-item">
+              <span class="ms-spec-key">MOUSE / TOUCH</span>
+              <span class="ms-spec-val">Hold to Etch &amp; Trace (28px Touch Offset)</span>
+            </div>
+            <div class="ms-spec-item">
+              <span class="ms-spec-key">SHIFT / R-CLICK</span>
+              <span class="ms-spec-val">Cryo-Dampening (0.5x Precision Speed)</span>
+            </div>
+            <div class="ms-spec-item">
+              <span class="ms-spec-key">WASD / ARROWS</span>
+              <span class="ms-spec-val">Keyboard Assist Steering + Spacebar</span>
+            </div>
+            <div class="ms-spec-item">
+              <span class="ms-spec-key">BEST SCORE</span>
+              <span class="ms-spec-val ms-cyan" id="start-best-score">0</span>
+            </div>
+          </div>
+
+          <div class="ms-card-actions">
+            <button type="button" class="ms-btn-primary" id="btn-start-campaign">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>ENGAGE CAMPAIGN</span>
+            </button>
+            <button type="button" class="ms-btn-secondary" id="btn-start-endless">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path>
+              </svg>
+              <span>ENDLESS SILICON</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="ms-overlay hidden" id="overlay-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="ms-card ms-card-sm">
+          <div class="ms-card-badge">SIMULATION SUSPENDED</div>
+          <h2 id="pause-title">EMITTER PAUSED</h2>
+          <p class="ms-card-desc">Thermal telemetry locked. Resume etching whenever ready.</p>
+          <div class="ms-card-actions">
+            <button type="button" class="ms-btn-primary" id="btn-resume">RESUME ETCH</button>
+            <button type="button" class="ms-btn-secondary" id="btn-pause-restart">RESTART SECTOR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sector Clear Overlay -->
+      <div class="ms-overlay hidden" id="overlay-sector" role="dialog" aria-modal="true" aria-labelledby="sector-clear-title">
+        <div class="ms-card">
+          <div class="ms-card-badge ms-badge-emerald">WAFER TRACE VERIFIED</div>
+          <h2 id="sector-clear-title">SECTOR COMPLETE</h2>
+          <div class="ms-summary-grid">
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">SECTOR TIME</span>
+              <span class="ms-summary-num" id="clear-time">0.0s</span>
+            </div>
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">CENTERLINE</span>
+              <span class="ms-summary-num ms-emerald" id="clear-acc">100%</span>
+            </div>
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">SECTOR BONUS</span>
+              <span class="ms-summary-num ms-cyan" id="clear-bonus">+0</span>
+            </div>
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">TOTAL SCORE</span>
+              <span class="ms-summary-num" id="clear-total">0</span>
+            </div>
+          </div>
+          <div class="ms-card-actions">
+            <button type="button" class="ms-btn-primary" id="btn-next-sector">NEXT WAFER SECTOR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Failure / Campaign Victory Overlay -->
+      <div class="ms-overlay hidden" id="overlay-gameover" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+        <div class="ms-card">
+          <div class="ms-card-badge ms-badge-crimson" id="gameover-badge">BARRIER BREACH</div>
+          <h2 id="gameover-title">WAFER SHATTERED</h2>
+          <p class="ms-card-desc" id="gameover-reason">Laser containment lost. Calibrate steady-hand grip and try again.</p>
+          <div class="ms-summary-grid">
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">FINAL SCORE</span>
+              <span class="ms-summary-num ms-cyan" id="over-score">0</span>
+            </div>
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">PERSONAL BEST</span>
+              <span class="ms-summary-num" id="over-best">0</span>
+            </div>
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">SECTORS CLEARED</span>
+              <span class="ms-summary-num" id="over-sectors">0</span>
+            </div>
+            <div class="ms-summary-cell">
+              <span class="ms-summary-label">AVG ACCURACY</span>
+              <span class="ms-summary-num ms-emerald" id="over-acc">0%</span>
+            </div>
+          </div>
+          <div class="ms-card-actions">
+            <button type="button" class="ms-btn-primary" id="btn-play-again">REBOOT WAFER</button>
+            <button type="button" class="ms-btn-secondary" id="btn-back-menu">MODE SELECT</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../assets/js/arcadeverse-sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

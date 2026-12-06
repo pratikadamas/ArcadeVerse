@@ -1,0 +1,246 @@
+/**
+ * SAT and GJK-EPA Collision Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.gjk-lab {
+  --gjk-bg: #0b1220;
+  --gjk-panel: #111a2e;
+  --gjk-field: #1e293b;
+  --gjk-text: #e2e8f0;
+  --gjk-muted: #a8b3c7;
+  --gjk-a: #38bdf8;
+  --gjk-b: #fb923c;
+  --gjk-accent: #facc15;
+  --gjk-ok: #34d399;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--gjk-bg);
+  color: var(--gjk-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.gjk-lab *,
+.gjk-lab *::before,
+.gjk-lab *::after {
+  box-sizing: border-box;
+}
+
+.gjk-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.gjk-intro,
+.gjk-help {
+  margin: 0;
+  color: var(--gjk-muted);
+  font-size: 0.9rem;
+}
+
+.gjk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gjk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--gjk-muted);
+}
+
+.gjk-field select,
+.gjk-field input[type="range"] {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 6px 8px;
+  background: var(--gjk-field);
+  color: var(--gjk-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.gjk-field input[type="range"] {
+  width: 180px;
+  padding: 0 4px;
+  accent-color: var(--gjk-accent);
+}
+
+.gjk-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.gjk-btn:hover {
+  background: #2563eb;
+}
+
+.gjk-fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  min-width: 0;
+  padding: 6px 10px 8px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+}
+
+.gjk-fieldset legend {
+  padding: 0 4px;
+  font-size: 0.8rem;
+  color: var(--gjk-muted);
+}
+
+.gjk-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.gjk-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gjk-accent);
+}
+
+.gjk-lab button:focus-visible,
+.gjk-lab input:focus-visible,
+.gjk-lab select:focus-visible,
+.gjk-canvas:focus-visible {
+  outline: 3px solid var(--gjk-accent);
+  outline-offset: 2px;
+}
+
+.gjk-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+
+.gjk-fig {
+  margin: 0;
+  min-width: 0;
+}
+
+.gjk-fig figcaption {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--gjk-muted);
+}
+
+.gjk-canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 420;
+  background: var(--gjk-bg);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.gjk-canvas-mink {
+  cursor: default;
+}
+
+.gjk-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gjk-stat {
+  padding: 10px 12px;
+  background: var(--gjk-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.gjk-stat strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gjk-ok);
+}
+
+.gjk-log-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.gjk-log {
+  margin: 0;
+  padding: 8px 8px 8px 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--gjk-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--gjk-muted);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .gjk-lab {
+    padding: 12px;
+  }
+
+  .gjk-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .gjk-controls > .gjk-btn {
+    flex: 1 1 130px;
+  }
+
+  .gjk-field,
+  .gjk-fieldset {
+    flex: 1 1 100%;
+  }
+
+  .gjk-field input[type="range"] {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gjk-btn {
+    transition: none;
+  }
+}

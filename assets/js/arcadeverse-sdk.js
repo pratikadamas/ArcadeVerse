@@ -5954,6 +5954,276 @@
       }
 
       return fsm;
+    },
+
+    /**
+     * Deterministic Simulation-Tick Scheduler (#2024)
+     *
+     * Driven explicitly by advanceToTick(tick) with stable insertion-order tie-breaking,
+     * owner-scoped cancellation, reentrancy protection, and bounded catch-up.
+     */
+    createTickScheduler: function (options) {
+      var opts = options || {};
+      var currentTick =
+        typeof opts.initialTick === "number" && Number.isInteger(opts.initialTick) && opts.initialTick >= 0
+          ? opts.initialTick
+          : 0;
+      var maxCatchUpTicks =
+        typeof opts.maxCatchUpTicks === "number" && Number.isInteger(opts.maxCatchUpTicks) && opts.maxCatchUpTicks >= 1
+          ? opts.maxCatchUpTicks
+          : 60;
+      var onError = typeof opts.onError === "function" ? opts.onError : null;
+
+      var nextJobSeq = 1;
+      var jobs = new Map();
+      var paused = false;
+      var dispatching = false;
+      var destroyed = false;
+
+      function assertAlive() {
+        if (destroyed) {
+          throw new Error("TickScheduler has been destroyed");
+        }
+      }
+
+      function assertNonNegInt(val, label) {
+        if (typeof val !== "number" || !Number.isFinite(val) || !Number.isInteger(val) || val < 0) {
+          throw new TypeError(label + " must be a non-negative finite integer");
+        }
+      }
+
+      function addJob(dueTick, intervalTicks, callback, jobOpts) {
+        assertAlive();
+        if (typeof callback !== "function") {
+          throw new TypeError("callback must be a function");
+        }
+        var jOpts = jobOpts || {};
+        var seq = nextJobSeq++;
+        var policy = jOpts.catchUpPolicy || "bounded";
+        if (policy !== "skip" && policy !== "bounded" && policy !== "coalesce") {
+          throw new TypeError("catchUpPolicy must be 'skip', 'bounded', or 'coalesce'");
+        }
+        var job = {
+          id: seq,
+          seq: seq,
+          dueTick: dueTick,
+          intervalTicks: intervalTicks,
+          callback: callback,
+          owner: jOpts.owner !== undefined ? jOpts.owner : null,
+          catchUpPolicy: policy,
+          cancelled: false,
+        };
+        jobs.set(seq, job);
+        return {
+          id: seq,
+          cancel: function () {
+            if (job.cancelled || !jobs.has(seq)) return false;
+            job.cancelled = true;
+            jobs.delete(seq);
+            return true;
+          },
+        };
+      }
+
+      return {
+        scheduleOnce: function (delayTicks, callback, jobOpts) {
+          assertNonNegInt(delayTicks, "delayTicks");
+          // Tasks added during dispatch with delayTicks=0 run on the next advance
+          var effectiveDelay = dispatching && delayTicks === 0 ? 1 : delayTicks;
+          return addJob(currentTick + effectiveDelay, 0, callback, jobOpts);
+        },
+
+        scheduleRepeat: function (intervalTicks, callback, jobOpts) {
+          if (
+            typeof intervalTicks !== "number" ||
+            !Number.isFinite(intervalTicks) ||
+            !Number.isInteger(intervalTicks) ||
+            intervalTicks < 1
+          ) {
+            throw new TypeError("intervalTicks must be a positive finite integer >= 1");
+          }
+          var jOpts = jobOpts || {};
+          var initialDelay =
+            jOpts.initialDelayTicks !== undefined ? jOpts.initialDelayTicks : intervalTicks;
+          assertNonNegInt(initialDelay, "initialDelayTicks");
+          var effectiveDelay = dispatching && initialDelay === 0 ? 1 : initialDelay;
+          return addJob(currentTick + effectiveDelay, intervalTicks, callback, jOpts);
+        },
+
+        cancelByOwner: function (owner) {
+          var cancelledCount = 0;
+          jobs.forEach(function (job, id) {
+            if (job.owner === owner) {
+              job.cancelled = true;
+              jobs.delete(id);
+              cancelledCount++;
+            }
+          });
+          return cancelledCount;
+        },
+
+        pause: function () {
+          paused = true;
+        },
+
+        resume: function () {
+          paused = false;
+        },
+
+        isPaused: function () {
+          return paused;
+        },
+
+        getCurrentTick: function () {
+          return currentTick;
+        },
+
+        getPendingCount: function () {
+          return jobs.size;
+        },
+
+        advanceToTick: function (targetTick) {
+          assertAlive();
+          assertNonNegInt(targetTick, "targetTick");
+          if (targetTick < currentTick) {
+            throw new RangeError(
+              "targetTick (" + targetTick + ") cannot be less than currentTick (" + currentTick + ")",
+            );
+          }
+          if (dispatching) {
+            throw new Error("Reentrant advanceToTick() call is not allowed");
+          }
+          if (paused) {
+            return { advancedTicks: 0, executedCount: 0, errors: [], paused: true };
+          }
+
+          var delta = targetTick - currentTick;
+          var executedCount = 0;
+          var errors = [];
+          dispatching = true;
+
+          try {
+            // Snapshot jobs created before this advanceToTick call
+            var startBoundarySeq = nextJobSeq;
+            var effectiveStartTick = currentTick;
+            var catchUpStart =
+              delta > maxCatchUpTicks ? targetTick - maxCatchUpTicks + 1 : effectiveStartTick;
+
+            // Collect due jobs sorted deterministically by (dueTick asc, seq asc)
+            var dueList = [];
+            jobs.forEach(function (job) {
+              if (job.seq < startBoundarySeq && !job.cancelled && job.dueTick <= targetTick) {
+                dueList.push(job);
+              }
+            });
+
+            dueList.sort(function (a, b) {
+              if (a.dueTick !== b.dueTick) return a.dueTick - b.dueTick;
+              return a.seq - b.seq;
+            });
+
+            // Execute due events in deterministic order
+            var maxStepsPerJob = maxCatchUpTicks;
+            var pendingExecutions = [];
+
+            for (var i = 0; i < dueList.length; i++) {
+              var job = dueList[i];
+              if (job.cancelled || !jobs.has(job.id)) continue;
+
+              if (job.intervalTicks === 0) {
+                pendingExecutions.push({ tick: job.dueTick, seq: job.seq, job: job, oneShot: true });
+              } else {
+                var t = job.dueTick;
+                var firedForJob = 0;
+                if (job.catchUpPolicy === "skip") {
+                  // Only fire if the latest scheduled tick is within [catchUpStart, targetTick]
+                  var stepsSkipped = Math.floor((targetTick - t) / job.intervalTicks);
+                  var latestTick = t + stepsSkipped * job.intervalTicks;
+                  if (latestTick >= catchUpStart) {
+                    pendingExecutions.push({
+                      tick: latestTick,
+                      seq: job.seq,
+                      job: job,
+                      oneShot: false,
+                    });
+                  }
+                  job.dueTick = latestTick + job.intervalTicks;
+                } else if (job.catchUpPolicy === "coalesce") {
+                  pendingExecutions.push({
+                    tick: targetTick,
+                    seq: job.seq,
+                    job: job,
+                    oneShot: false,
+                  });
+                  var stepsCoalesce = Math.floor((targetTick - t) / job.intervalTicks) + 1;
+                  job.dueTick = t + stepsCoalesce * job.intervalTicks;
+                } else {
+                  // bounded catch-up
+                  if (t < catchUpStart) {
+                    var jump = Math.ceil((catchUpStart - t) / job.intervalTicks);
+                    t += jump * job.intervalTicks;
+                  }
+                  while (t <= targetTick && firedForJob < maxStepsPerJob) {
+                    pendingExecutions.push({ tick: t, seq: job.seq, job: job, oneShot: false });
+                    t += job.intervalTicks;
+                    firedForJob++;
+                  }
+                  if (t <= targetTick) {
+                    var rem = Math.floor((targetTick - t) / job.intervalTicks) + 1;
+                    t += rem * job.intervalTicks;
+                  }
+                  job.dueTick = t;
+                }
+              }
+            }
+
+            pendingExecutions.sort(function (a, b) {
+              if (a.tick !== b.tick) return a.tick - b.tick;
+              return a.seq - b.seq;
+            });
+
+            for (var k = 0; k < pendingExecutions.length; k++) {
+              var item = pendingExecutions[k];
+              if (item.job.cancelled || !jobs.has(item.job.id)) continue;
+              if (item.oneShot) {
+                item.job.cancelled = true;
+                jobs.delete(item.job.id);
+              }
+              try {
+                item.job.callback(item.tick);
+                executedCount++;
+              } catch (err) {
+                errors.push(err);
+                if (onError) {
+                  try {
+                    onError(err, item.job.id, item.tick);
+                  } catch (_) {}
+                }
+              }
+            }
+
+            currentTick = targetTick;
+            return {
+              advancedTicks: delta,
+              executedCount: executedCount,
+              errors: errors,
+              paused: false,
+            };
+          } finally {
+            dispatching = false;
+          }
+        },
+
+        destroy: function () {
+          if (destroyed) return;
+          destroyed = true;
+          jobs.forEach(function (job) {
+            job.cancelled = true;
+            job.callback = null;
+          });
+          jobs.clear();
+        },
+      };
     }
   };
 

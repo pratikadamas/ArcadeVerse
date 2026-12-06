@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bellows Organ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="organ-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e09f3e" stroke-width="2">
+          <path d="M4 20V8M8 20V5M12 20V10M16 20V6M20 20V12"/>
+        </svg>
+        <div>
+          <h1>Bellows Organ</h1>
+          <span id="tune-label">Tune 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="chest-label">Windchest: 80%</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="organ-canvas" width="760" height="300"></canvas>
+      <div class="controls-bar">
+        <button id="pump-btn" type="button">Pump Bellows</button>
+        <button id="play-btn" type="button">Sound Next Pipe</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Keep windchest pressure above 40% while sounding the melody pipes.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Bellows Organ</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Click <strong>Pump Bellows</strong> to maintain windchest pressure.</li>
+        <li>Click <strong>Sound Next Pipe</strong> to play each note across all 10 tunes.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

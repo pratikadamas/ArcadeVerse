@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astrolabe Navigator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v18M3 12h18"/>
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
+        <div>
+          <h1>Astrolabe Navigator</h1>
+          <span id="voyage-label">Voyage 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="target-fix">Target: 45.0 N, 30.0 W</span>
+        <span id="current-fix">Sighting: 45.0 deg</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="astro-canvas" width="760" height="440"></canvas>
+      <div class="controls-bar">
+        <label>Alidade Angle
+          <input id="alidade-slider" type="range" min="5" max="85" step="0.5" value="45">
+        </label>
+        <label>Drift Heading
+          <input id="drift-slider" type="range" min="-180" max="180" step="1" value="0">
+        </label>
+        <button id="sight-btn" type="button">Log Star Fix</button>
+        <button id="next-btn" type="button">Next Voyage</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Align the brass alidade with Polaris while compensating for deck roll.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Astrolabe Navigator</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust the <strong>Alidade Angle</strong> slider (or Up/Down keys) to sight Polaris above the horizon.</li>
+        <li>Compensate for live wave-pitch deck roll and cloud-cover windows.</li>
+        <li>Match the <strong>Drift Heading</strong> to your dead-reckoning vector, then click <strong>Log Star Fix</strong>.</li>
+        <li>Complete all 12 ocean-crossing voyages within 2.5 degrees of the target fix.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
