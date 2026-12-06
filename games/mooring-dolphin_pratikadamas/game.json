@@ -1,0 +1,15 @@
+{
+  "title": "Mooring Dolphin",
+  "category": "Simulation",
+  "lucideIcon": "anchor",
+  "description": "Harbor-mooring line-management puzzle. Tend bow, stern, and spring hawsers, adjust bollard wraps, and counter tidal range and passing-ship wake surges across 12 berth-keeping shifts.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "1-4: Select Hawser | Q/E or +/-: Pay Out / Haul In Line | W: Add Bollard Wrap | Space: Pause | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Puzzle",
+    "Physics",
+    "Maritime"
+  ]
+}
