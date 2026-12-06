@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loom Jacquard — Punched-Card Weaving &amp; Shuttle-Throw</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lj-shell">
+    <header class="lj-header">
+      <div class="lj-brand">
+        <span class="lj-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+            <line x1="3" y1="15" x2="21" y2="15"/>
+            <line x1="9" y1="3" x2="9" y2="21"/>
+            <line x1="15" y1="3" x2="15" y2="21"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="lj-title">Loom Jacquard</h1>
+          <p class="lj-sub" id="lj-stage-title">Commission 1: Plain Tabby</p>
+        </div>
+      </div>
+
+      <div class="lj-hud">
+        <div class="lj-metric">
+          <span class="lj-metric-label">Row</span>
+          <strong id="lj-row">1 / 6</strong>
+        </div>
+        <div class="lj-metric">
+          <span class="lj-metric-label">Match</span>
+          <strong id="lj-match">100%</strong>
+        </div>
+        <div class="lj-metric">
+          <span class="lj-metric-label">Beat</span>
+          <strong id="lj-beat">Ready</strong>
+        </div>
+      </div>
+
+      <div class="lj-actions">
+        <button type="button" id="lj-shuttle-btn" class="lj-btn lj-btn-amber" title="Throw Shuttle (Space)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="5 12 19 12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+          <span>Throw Shuttle</span>
+        </button>
+        <button type="button" id="lj-reset-btn" class="lj-btn" title="Reset Loom (R)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+        <button type="button" id="lj-levels-btn" class="lj-btn" title="Select Commission">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Commissions (12)</span>
+        </button>
+        <button type="button" id="lj-help-btn" class="lj-btn lj-btn-accent" title="How to Play (H)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="lj-stage-wrap">
+      <canvas id="lj-canvas" width="960" height="520"></canvas>
+      <div id="lj-overlay" class="lj-overlay lj-hidden" role="status" aria-live="polite">
+        <div class="lj-overlay-card">
+          <h2 id="lj-overlay-title">Commission Complete</h2>
+          <p id="lj-overlay-desc">Brocade motif woven cleanly.</p>
+          <div class="lj-overlay-actions">
+            <button type="button" id="lj-next-btn" class="lj-btn lj-btn-accent">Next Commission</button>
+            <button type="button" id="lj-retry-btn" class="lj-btn">Reweave</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="lj-footer">
+      <span>Click cells on the Binary Punch Card (center) to match the Target Motif (left), then press <strong>Space</strong> in the green shed zone!</span>
+      <span><strong>R</strong> Reset | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="lj-help-modal" class="lj-modal lj-hidden" role="dialog" aria-modal="true" aria-labelledby="lj-help-heading">
+    <div class="lj-modal-card">
+      <div class="lj-modal-head">
+        <h2 id="lj-help-heading">How to Play — Loom Jacquard</h2>
+        <button type="button" id="lj-help-close" class="lj-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lj-modal-body">
+        <p>Weave 12 historic brocade commissions by punching binary warp-lift cards and timing flying-shuttle throws.</p>
+        <ul>
+          <li><strong>Binary Punch Card:</strong> Click cells in the center punch-card grid to lift warp threads (bright gold/cyan = punched hole, dark = unpunched).</li>
+          <li><strong>Shuttle-Throw Rhythm:</strong> Watch the oscillating shuttle bar at the bottom. Press <code>Space</code> or click <strong>Throw Shuttle</strong> when the marker enters the green shed zone!</li>
+          <li><strong>Live Woven Cloth:</strong> Each throw weaves the active row onto the right-hand cloth preview with interlaced warp and weft threads.</li>
+          <li><strong>Commission Goal:</strong> Reach at least <strong>85%</strong> motif accuracy across all rows to complete the commission.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Commission Selector Modal -->
+  <div id="lj-levels-modal" class="lj-modal lj-hidden" role="dialog" aria-modal="true" aria-labelledby="lj-levels-heading">
+    <div class="lj-modal-card">
+      <div class="lj-modal-head">
+        <h2 id="lj-levels-heading">Select Brocade Commission (12 Patterns)</h2>
+        <button type="button" id="lj-levels-close" class="lj-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="lj-levels-grid" class="lj-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
