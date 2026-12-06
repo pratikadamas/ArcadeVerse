@@ -1,0 +1,11 @@
+{
+  "id": "quarry-winch_babin123456",
+  "title": "Quarry Winch",
+  "description": "Inclined-cableway slate-wagon braking and counterweight simulation. Balance drum brake heat, cable tension, and counterweight ballast.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust drum brake pressure, counterweight ballast, and release latch.",
+  "tags": ["simulation", "physics", "winch", "quarry", "braking"]
+}
