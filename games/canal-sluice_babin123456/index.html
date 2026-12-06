@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canal Sluice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sluice-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+          <path d="M4 6h16v6H4z"/>
+        </svg>
+        <div>
+          <h1>Canal Sluice</h1>
+          <span id="flight-label">Flight 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="reservoir-label">Summit Reservoir: 100%</span>
+        <span id="raft-label">Rafts Dispatched: 0 / 2</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="sluice-canvas" width="760" height="380"></canvas>
+      <div class="controls-bar">
+        <button id="valve-1-btn" type="button">Equalize 1-2</button>
+        <button id="valve-2-btn" type="button">Equalize 2-3</button>
+        <button id="fill-btn" type="button">Summit Feed</button>
+        <button id="advance-btn" type="button">Move Rafts</button>
+        <button id="next-btn" type="button">Next Flight</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Equalize adjacent lock chambers to move timber rafts between basins.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Canal Sluice</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Use <strong>Equalize 1-2</strong> and <strong>Equalize 2-3</strong> to balance water levels between adjacent lock chambers (conserving total water volume).</li>
+        <li>Use <strong>Summit Feed</strong> sparingly to top up Chamber 1 from the summit reservoir.</li>
+        <li>Click <strong>Move Rafts</strong> when adjacent chambers are within 0.3 m of each other to advance rafts through the flight.</li>
+        <li>Dispatch all rafts across all 12 hillside lock flights without draining the summit reservoir.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

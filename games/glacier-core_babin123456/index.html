@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glacier Core</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glacier-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#79c0ff" stroke-width="2">
+          <path d="M12 2v18M8 6l4-4 4 4M7 20h10"/>
+        </svg>
+        <div>
+          <h1>Glacier Core</h1>
+          <span id="core-label">Core 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="depth-label">Depth: 0 / 100 m</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="glacier-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Thermal Power (kW)
+          <input id="power-slider" type="range" min="1" max="10" step="1" value="5">
+        </label>
+        <button id="drill-btn" type="button">Advance Thermal Drill</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Keep thermal power within safe limits so trapped paleoclimate bubbles stay intact.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Glacier Core</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Set <strong>Thermal Power (kW)</strong> within the safe core window (3-7 kW).</li>
+        <li>Click <strong>Advance Thermal Drill</strong> to extract all 10 polar ice cores.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

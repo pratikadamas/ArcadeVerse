@@ -1,0 +1,37 @@
+/* ArcadeVerse - High-Contrast Card Border & Flat Shadow Override Styles (Issue #1631) */
+
+body.a11y-crisp-borders .game-card,
+body.a11y-crisp-borders .card,
+body.a11y-crisp-borders .modal-window,
+body.a11y-crisp-borders .search-box,
+body.a11y-crisp-borders .sort-select,
+body.a11y-crisp-borders .btn {
+  box-shadow: none !important;
+  border: 2px solid #cbd5e1 !important;
+  backdrop-filter: none !important;
+}
+
+body.a11y-crisp-borders .game-card,
+body.a11y-crisp-borders .card,
+body.a11y-crisp-borders .modal-window {
+  background: #0f172a !important;
+}
+
+body.a11y-crisp-borders .game-card:hover,
+body.a11y-crisp-borders .card:hover,
+body.a11y-crisp-borders .btn:hover {
+  border-color: #38bdf8 !important;
+  background: #1e293b !important;
+}
+
+body.a11y-crisp-borders .game-card:focus-visible,
+body.a11y-crisp-borders .card:focus-visible,
+body.a11y-crisp-borders .btn:focus-visible,
+body.a11y-crisp-borders a:focus-visible,
+body.a11y-crisp-borders button:focus-visible,
+body.a11y-crisp-borders input:focus-visible,
+body.a11y-crisp-borders select:focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 2px !important;
+}
+

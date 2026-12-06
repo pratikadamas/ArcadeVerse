@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diving Bell</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bell-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <path d="M12 2v4M6 12a6 6 0 0 1 12 0v6H6v-6z"/>
+          <line x1="4" y1="20" x2="20" y2="20"/>
+        </svg>
+        <div>
+          <h1>Diving Bell</h1>
+          <span id="dive-label">Dive 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="depth-label">Depth: 10 m</span>
+        <span id="air-label">Air Pocket: 100%</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="bell-canvas" width="760" height="390"></canvas>
+      <div class="controls-bar">
+        <label>Depth (m)
+          <input id="depth-slider" type="range" min="0" max="50" step="1" value="10">
+        </label>
+        <label>Compressor (atm)
+          <input id="comp-slider" type="range" min="1" max="6" step="0.1" value="2.0">
+        </label>
+        <button id="grapple-btn" type="button">Swing Grapple</button>
+        <button id="next-btn" type="button">Next Dive</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Match compressor pressure to ambient depth (1 + depth/10 atm) and salvage the wreck.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Diving Bell</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Depth</strong> to lower the tethered diving bell to the target wreck depth.</li>
+        <li>Match <strong>Compressor (atm)</strong> to ambient pressure (<code>1 + depth / 10</code>) to keep the Boyle's Law air pocket above 60%.</li>
+        <li>Click <strong>Swing Grapple</strong> when aligned with the wreck crate to salvage it and advance through all 10 dives.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

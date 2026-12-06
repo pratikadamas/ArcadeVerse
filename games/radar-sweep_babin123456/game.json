@@ -1,0 +1,11 @@
+{
+  "id": "radar-sweep_babin123456",
+  "title": "Radar Sweep",
+  "description": "Rotating PPI phosphor-persistence and clutter-gate air traffic control game. Tune sweep RPM, gain/STC clutter gate, and vector aircraft safely.",
+  "category": "Strategy",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Click an aircraft blip to assign heading/altitude, and tune radar gain & clutter gate.",
+  "tags": ["radar", "atc", "strategy", "simulation", "phosphor"]
+}

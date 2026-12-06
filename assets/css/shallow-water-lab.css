@@ -1,0 +1,45 @@
+.sw-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+
+.sw-lab-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.sw-lab-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.sw-lab-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.sw-lab-controls button {
+  background: #1c2432;
+  color: #e6edf3;
+  border: 1px solid #303b4e;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.sw-lab-canvas {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #263042;
+  background: #0d1117;
+}

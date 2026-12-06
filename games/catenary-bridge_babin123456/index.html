@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catenary Bridge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bridge-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <path d="M3 10c4 6 14 6 18 0"/>
+          <path d="M3 18h18"/>
+        </svg>
+        <div>
+          <h1>Catenary Bridge</h1>
+          <span id="gorge-label">Gorge 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="tension-label">Anchor Tension: 50 kN</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="bridge-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Cable Tension (kN)
+          <input id="ten-slider" type="range" min="20" max="120" step="5" value="60">
+        </label>
+        <button id="cross-btn" type="button">Send Pack-Mule</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Tension the main catenary cables to support the pack-mule without snapping anchors.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Catenary Bridge</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Cable Tension (kN)</strong> to match the gorge's safe load window.</li>
+        <li>Click <strong>Send Pack-Mule</strong> across all 12 canyon crossings.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

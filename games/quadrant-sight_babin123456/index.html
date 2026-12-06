@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadrant Sight</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quad-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <path d="M4 20h16M4 20V4a16 16 0 0 1 16 16"/>
+        </svg>
+        <div>
+          <h1>Quadrant Sight</h1>
+          <span id="range-label">Range 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="wind-label">Headwind: 0.0 m/s</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="quad-canvas" width="760" height="340"></canvas>
+      <div class="controls-bar">
+        <label>Elevation (deg)
+          <input id="elev-slider" type="range" min="10" max="75" step="1" value="45">
+        </label>
+        <label>Powder Charge
+          <input id="charge-slider" type="range" min="30" max="90" step="2" value="60">
+        </label>
+        <button id="fire-btn" type="button">Fire Shot</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Set quadrant elevation and powder charge to hit the target marker.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Quadrant Sight</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Elevation</strong> and <strong>Powder Charge</strong> to compensate for windage.</li>
+        <li>Click <strong>Fire Shot</strong> to land within 28 px of the target across all 12 ranges.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

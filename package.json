@@ -5,6 +5,8 @@
   "main": "assets/js/app.js",
   "scripts": {
     "test": "node scripts/verify-catalog-syntax.js && node --test scripts/test-game-iframe-title.js && node scripts/verify-leaderboard-highlight.js && node scripts/test-playlist-codes.js && node scripts/test-time-warp-replay.mjs && node --test scripts/test-playtime-heatmap.js && node --test scripts/test-dev-asset-auditor.js && node --test scripts/test-arcade-token-dispenser.js && node --test scripts/test-isometric-arcade-room.js && node --test scripts/test-leaderboard-spectrum.js && node --test scripts/test-gist-cloud-sync.js && node --test scripts/test-arcade-ticket-dispenser.js && node --test scripts/test-a11y-audio-beacon.js && node --test scripts/test-inverse-kinematics.js && node --test scripts/test-split-depth-3d.js && node scripts/test-game-loop-engine.mjs && node --test scripts/test-marquee-header.js && node --test scripts/test-multi-tag-filter.js && node --test scripts/test-hardware-arcade-bridge.js && node --test scripts/test-cursor-trails.js && node --test scripts/test-json-structural-diff.js && node --test scripts/test-undo-toast-guard.js && node --test scripts/test-footer-trivia-ticker.js",
+    "test": "node scripts/verify-catalog-syntax.js && node --test scripts/test-game-iframe-title.js && node scripts/verify-leaderboard-highlight.js && node scripts/test-playlist-codes.js && node scripts/test-time-warp-replay.mjs && node --test scripts/test-playtime-heatmap.js && node --test scripts/test-dev-asset-auditor.js && node --test scripts/test-arcade-token-dispenser.js && node --test scripts/test-isometric-arcade-room.js && node --test scripts/test-leaderboard-spectrum.js && node --test scripts/test-gist-cloud-sync.js && node --test scripts/test-arcade-ticket-dispenser.js && node --test scripts/test-a11y-audio-beacon.js && node --test scripts/test-inverse-kinematics.js && node --test scripts/test-split-depth-3d.js && node scripts/test-game-loop-engine.mjs && node --test scripts/test-marquee-header.js && node --test scripts/test-multi-tag-filter.js && node --test scripts/test-hardware-arcade-bridge.js && node --test scripts/test-cursor-trails.js && node --test scripts/test-json-structural-diff.js && node --test scripts/test-undo-toast-guard.js && node --test scripts/test-a11y-flat-borders.js",
+    "test": "node scripts/verify-catalog-syntax.js && node --test scripts/test-game-iframe-title.js && node scripts/verify-leaderboard-highlight.js && node scripts/test-playlist-codes.js && node scripts/test-time-warp-replay.mjs && node --test scripts/test-playtime-heatmap.js && node --test scripts/test-dev-asset-auditor.js && node --test scripts/test-arcade-token-dispenser.js && node --test scripts/test-isometric-arcade-room.js && node --test scripts/test-leaderboard-spectrum.js && node --test scripts/test-gist-cloud-sync.js && node --test scripts/test-arcade-ticket-dispenser.js && node --test scripts/test-a11y-audio-beacon.js && node --test scripts/test-inverse-kinematics.js && node --test scripts/test-split-depth-3d.js && node scripts/test-game-loop-engine.mjs && node --test scripts/test-marquee-header.js && node --test scripts/test-multi-tag-filter.js && node --test scripts/test-hardware-arcade-bridge.js && node --test scripts/test-cursor-trails.js && node --test scripts/test-json-structural-diff.js && node --test scripts/test-undo-toast-guard.js && node --test scripts/test-sticky-catalog-subbar.js",
     "test:card-preview-popover": "node --test scripts/test-card-preview-popover.js",
     "test:multi-tag-filter": "node --test scripts/test-multi-tag-filter.js",
     "test:roulette-picker": "node --test scripts/test-roulette-picker.js",
@@ -56,7 +58,7 @@
     "build:registry": "node scripts/build-registry.js",
     "create-game": "node scripts/create-game.js",
     "test:loop": "node scripts/test-game-loop-engine.mjs",
-    "test:sw": "node scripts/test-service-worker-syntax.js",
+    "test:sw": "node scripts/test-service-worker-syntax.js && node --test scripts/test-shell-generation.js",
     "test:volume-hotkeys": "node --test scripts/test-volume-hotkeys.js",
     "test:playtime-tracker": "node --test scripts/test-playtime-tracker.js",
     "test:a11y-live-announcer": "node --test scripts/test-a11y-live-announcer.js",
@@ -64,7 +66,9 @@
     "test:catalog-view-toggle": "node --test scripts/test-catalog-view-toggle.js",
     "test:badge-color-studio": "node --test scripts/test-badge-color-studio.js",
     "test:playlist-share": "node --test scripts/test-playlist-share-engine.js",
-    "test:footer-trivia": "node --test scripts/test-footer-trivia-ticker.js"
+    "test:footer-trivia": "node --test scripts/test-footer-trivia-ticker.js",
+    "test:a11y-flat-borders": "node --test scripts/test-a11y-flat-borders.js",
+    "test:sticky-subbar": "node --test scripts/test-sticky-catalog-subbar.js"
   },
   "keywords": [
     "arcade",

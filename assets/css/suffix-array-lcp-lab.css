@@ -1,0 +1,164 @@
+/**
+ * Suffix Array + Kasai LCP Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.sal-lab {
+  --sal-bg: #0b1220;
+  --sal-panel: #111a2e;
+  --sal-edge: #334155;
+  --sal-text: #e2e8f0;
+  --sal-muted: #c3cbda;
+  --sal-match: #34d399;
+  --sal-probe: #fbbf24;
+  --sal-lcp: #38bdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--sal-bg);
+  color: var(--sal-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+.sal-lab *,
+.sal-lab *::before,
+.sal-lab *::after {
+  box-sizing: border-box;
+}
+
+.sal-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.sal-intro,
+.sal-help,
+.sal-status {
+  margin: 0;
+  color: var(--sal-muted);
+  font-size: 0.9rem;
+}
+
+.sal-status {
+  color: var(--sal-text);
+  font-weight: 600;
+}
+
+.sal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.sal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--sal-muted);
+}
+
+.sal-wide {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.sal-field input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  background: #1e293b;
+  color: var(--sal-text);
+  border: 1px solid #475569;
+  border-radius: 6px;
+  font: 1rem ui-monospace, Consolas, monospace;
+}
+
+.sal-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sal-btn:hover {
+  background: #2563eb;
+}
+
+.sal-lab button:focus-visible,
+.sal-lab input:focus-visible,
+.sal-canvas:focus-visible {
+  outline: 3px solid var(--sal-probe);
+  outline-offset: 2px;
+}
+
+.sal-canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+  background: var(--sal-bg);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+
+.sal-stats {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--sal-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font: 0.85rem ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.sal-log-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sal-log {
+  margin: 0;
+  padding: 8px 8px 8px 32px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: var(--sal-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--sal-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .sal-lab {
+    padding: 12px;
+  }
+
+  .sal-controls .sal-btn {
+    flex: 1 1 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sal-btn {
+    transition: none;
+  }
+}

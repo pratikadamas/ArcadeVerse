@@ -1,0 +1,221 @@
+/**
+ * Reynolds Steering Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.rsl-lab {
+  --rsl-bg: #0b1220;
+  --rsl-panel: #111a2e;
+  --rsl-field: #1e293b;
+  --rsl-text: #e2e8f0;
+  --rsl-muted: #a8b3c7;
+  --rsl-accent: #facc15;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--rsl-bg);
+  color: var(--rsl-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.rsl-lab *,
+.rsl-lab *::before,
+.rsl-lab *::after {
+  box-sizing: border-box;
+}
+
+.rsl-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.rsl-intro,
+.rsl-help,
+.rsl-info {
+  margin: 0;
+  color: var(--rsl-muted);
+  font-size: 0.9rem;
+}
+
+.rsl-stage {
+  width: 100%;
+  min-width: 0;
+}
+
+.rsl-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 420;
+  background: var(--rsl-bg);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+
+.rsl-canvas:focus-visible,
+.rsl-lab button:focus-visible,
+.rsl-lab input:focus-visible {
+  outline: 3px solid var(--rsl-accent);
+  outline-offset: 2px;
+}
+
+.rsl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--rsl-muted);
+}
+
+.rsl-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rsl-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.rsl-readout {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+}
+
+.rsl-readout th,
+.rsl-readout td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #1e293b;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.rsl-readout th:first-child {
+  text-align: left;
+  width: 34%;
+}
+
+.rsl-readout thead th {
+  color: var(--rsl-muted);
+  font-weight: 600;
+}
+
+.rsl-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px 14px;
+  align-items: end;
+  min-width: 0;
+}
+
+.rsl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.rsl-field-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rsl-value {
+  color: var(--rsl-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.rsl-field input[type="range"] {
+  width: 100%;
+  min-height: 24px;
+  accent-color: var(--rsl-accent);
+}
+
+.rsl-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.85rem;
+}
+
+.rsl-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--rsl-accent);
+}
+
+.rsl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rsl-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--rsl-field);
+  color: var(--rsl-text);
+  border: 1px solid #475569;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rsl-btn:hover {
+  background: #334155;
+}
+
+.rsl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .rsl-lab {
+    padding: 10px;
+  }
+  .rsl-readout {
+    font-size: 0.75rem;
+  }
+  .rsl-readout th,
+  .rsl-readout td {
+    padding: 3px 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsl-lab * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

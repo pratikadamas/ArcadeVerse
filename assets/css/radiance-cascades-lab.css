@@ -1,0 +1,14 @@
+.rc-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+.rc-lab-shell h2 { margin: 0; font-size: 1.1rem; }
+.rc-lab-shell p { margin: 0; font-size: 0.85rem; color: #8b949e; }
+.rc-lab-canvas { width: 240px; height: 240px; border-radius: 8px; border: 1px solid #263042; }

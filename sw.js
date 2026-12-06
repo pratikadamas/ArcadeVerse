@@ -8,9 +8,11 @@
  * NSOC Winter Edition 2026
  */
 
-const CACHE_VERSION = 'arcadeverse-v1';
-const SHELL_CACHE = `${CACHE_VERSION}-shell`;
-const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+// Bump when required shell content changes. Scope keeps sibling installations isolated.
+const CACHE_VERSION = 'arcadeverse-v2';
+const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(new URL(self.registration.scope).pathname)}:`;
+const SHELL_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-shell`;
+const RUNTIME_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-runtime`;
 const GAME_VAULT_CACHE = 'arcadeverse-game-vault-v1';
 const GAME_CACHE_PREFIX = 'arcadeverse-game-';
 
@@ -36,44 +38,65 @@ const SHELL_ASSETS = [
   './assets/public/apple-touch-icon.png'
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then(async (cache) => {
-        try {
-          await cache.addAll(SHELL_ASSETS);
-        } catch (_) {
-          // Graceful fallback: individual caching in case of partial network availability
-          await Promise.allSettled(
-            SHELL_ASSETS.map(async (assetUrl) => {
-              try {
-                const response = await fetch(assetUrl);
-                if (response && response.ok) {
-                  await cache.put(assetUrl, response);
-                }
-              } catch (_) {}
-            })
-          );
-        }
-      })
-  );
+const STAGING_CACHE = `${SHELL_CACHE}-staging`;
+const COMPLETE_URL = new URL('__av_shell_complete__', self.registration.scope).href;
+const shellUrl = asset => new URL(asset, self.registration.scope).href;
+
+async function notifyShell(type) {
+  const clients = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
+  for (const client of clients) {
+    if (client.url?.startsWith(self.registration.scope)) client.postMessage({ type, generation: CACHE_VERSION });
+  }
+}
+
+async function installShell() {
+  const existing = await caches.open(SHELL_CACHE);
+  // Reinstalling a previously committed generation must never mutate its assets.
+  if (await existing.match(COMPLETE_URL)) return;
+  await caches.delete(STAGING_CACHE);
+  const staging = await caches.open(STAGING_CACHE);
+  try {
+    for (const asset of SHELL_ASSETS) {
+      const response = await fetch(shellUrl(asset), { cache: 'reload' });
+      if (!response.ok || response.type === 'opaque') throw new Error(`Required shell asset unavailable: ${asset}`);
+      await staging.put(shellUrl(asset), response);
+    }
+    for (const asset of SHELL_ASSETS) if (!await staging.match(shellUrl(asset))) throw new Error('Incomplete staged shell');
+    // This cache is not active until install resolves. The marker is the commit record.
+    for (const asset of SHELL_ASSETS) await existing.put(shellUrl(asset), await staging.match(shellUrl(asset)));
+    await existing.put(COMPLETE_URL, new Response(CACHE_VERSION));
+  } catch (error) {
+    await caches.delete(SHELL_CACHE);
+    await notifyShell('AV_SHELL_UPDATE_FAILED').catch(() => {});
+    throw error;
+  } finally {
+    await caches.delete(STAGING_CACHE);
+  }
+}
+
+self.addEventListener('install', event => event.waitUntil(installShell()));
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const shell = await caches.open(SHELL_CACHE);
+    if (!await shell.match(COMPLETE_URL)) throw new Error('Cannot activate an incomplete shell');
+    // Keep old generations while pages may still use them after manual skipWaiting.
+    // Once no controlled pages remain, deleting obsolete *owned* caches is safe.
+    const clients = (await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })).filter(client => client.url?.startsWith(self.registration.scope));
+    if (!clients.length) {
+      for (const key of await caches.keys()) {
+        if (key.startsWith(APP_CACHE_PREFIX) && key !== SHELL_CACHE && key !== RUNTIME_CACHE) await caches.delete(key);
+      }
+    }
+    await self.clients.claim();
+    await notifyShell('AV_SHELL_UPDATE_READY');
+  })());
 });
 
-self.addEventListener('activate', (event) => {
-  const allowedCaches = new Set([SHELL_CACHE, RUNTIME_CACHE, GAME_VAULT_CACHE]);
-
-  event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (!allowedCaches.has(key) && !key.startsWith(GAME_CACHE_PREFIX)) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
-  );
-});
+async function matchActiveCache(request) {
+  const shell = await caches.open(SHELL_CACHE);
+  return await shell.match(request) || await (await caches.open(RUNTIME_CACHE)).match(request);
+}
 
 // Dynamic game asset fetch interceptor with LRU cache bucket routing
 self.addEventListener('fetch', (event) => {
@@ -81,7 +104,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (!url.protocol.startsWith('http')) return;
+  if (!url.protocol.startsWith('http') || url.origin !== self.location.origin) return;
 
   // Detect requests to games/ directories: games/<game-id>/...
   const gameMatch = url.pathname.match(/\/games\/([^/]+)\//);
@@ -98,11 +121,11 @@ self.addEventListener('fetch', (event) => {
         const cachedResponse = await individualCache.match(request);
         if (cachedResponse) {
           // Stale-While-Revalidate: background refresh
-          fetch(request).then((networkResponse) => {
+          event.waitUntil(fetch(request).then((networkResponse) => {
             if (networkResponse && networkResponse.status === 200) {
-              individualCache.put(request, networkResponse.clone());
+              return individualCache.put(request, networkResponse.clone());
             }
-          }).catch(() => {});
+          }).catch(() => {}));
           return cachedResponse;
         }
 
@@ -110,7 +133,7 @@ self.addEventListener('fetch', (event) => {
           const networkResponse = await fetch(request);
           if (networkResponse && networkResponse.status === 200) {
             const clone = networkResponse.clone();
-            individualCache.put(request, clone).catch(() => {});
+            await individualCache.put(request, clone).catch(() => {});
           }
           return networkResponse;
         } catch (_) {
@@ -127,14 +150,15 @@ self.addEventListener('fetch', (event) => {
 
   // Shell and runtime assets: Stale-While-Revalidate with offline navigation fallback
   event.respondWith(
-    caches.match(request).then(async (cachedResponse) => {
+    matchActiveCache(request).then(async (cachedResponse) => {
       const fetchPromise = fetch(request)
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const clonedResponse = networkResponse.clone();
-            caches.open(RUNTIME_CACHE).then((cache) => {
-              cache.put(request, clonedResponse);
-            }).catch(() => {});
+            return caches.open(RUNTIME_CACHE).then(async cache => {
+              await cache.put(request, clonedResponse);
+              return networkResponse;
+            }).catch(() => networkResponse);
           }
           return networkResponse;
         })
@@ -144,9 +168,9 @@ self.addEventListener('fetch', (event) => {
           }
 
           if (request.mode === 'navigate') {
-            const offlineIndex = await caches.match('./index.html');
+            const offlineIndex = await (await caches.open(SHELL_CACHE)).match(shellUrl('./index.html'));
             if (offlineIndex) return offlineIndex;
-            const offline404 = await caches.match('./404.html');
+            const offline404 = await (await caches.open(RUNTIME_CACHE)).match(shellUrl('./404.html'));
             if (offline404) return offline404;
           }
 
@@ -189,18 +213,18 @@ self.addEventListener('sync', (event) => {
  */
 self.addEventListener('message', (event) => {
   if (event.data && (event.data.type === 'SKIP_WAITING' || event.data.action === 'skipWaiting')) {
-    self.skipWaiting();
+    event.waitUntil(self.skipWaiting());
     return;
   }
 
   if (event.data && event.data.type === 'AV_EVICT_GAME_CACHES') {
     const { evictList } = event.data;
     if (Array.isArray(evictList)) {
-      evictList.forEach((gameId) => {
-        caches.delete(`${GAME_CACHE_PREFIX}${gameId}`).then(() => {
+      event.waitUntil(Promise.all(evictList.filter(gameId => typeof gameId === 'string' && /^[a-z0-9_-]+$/i.test(gameId)).map((gameId) => {
+        return caches.delete(`${GAME_CACHE_PREFIX}${gameId}`).then(() => {
           console.log(`[ArcadeVerse:SW] LRU evicted game cache: ${gameId}`);
         }).catch(() => {});
-      });
+      })));
     }
   }
 });

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capstan Winch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="capstan-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <circle cx="12" cy="12" r="8"/>
+          <path d="M12 2v20M2 12h20"/>
+        </svg>
+        <div>
+          <h1>Capstan Winch</h1>
+          <span id="port-label">Anchorage 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="chain-label">Chain Out: 60 m</span>
+        <span id="brake-label">Brake Heat: 10%</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="capstan-canvas" width="760" height="340"></canvas>
+      <div class="controls-bar">
+        <button id="heave-btn" type="button">Heave Capstan</button>
+        <button id="pawl-btn" type="button">Engage Pawl</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Click Heave Capstan rhythmically to weigh anchor and engage the pawl to hold chain.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Capstan Winch</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Click <strong>Heave Capstan</strong> to haul anchor chain aboard.</li>
+        <li>Engage the <strong>Pawl</strong> when brake heat rises to prevent runaway pay-out across all 10 anchorages.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

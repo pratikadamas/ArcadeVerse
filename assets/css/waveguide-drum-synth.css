@@ -1,0 +1,35 @@
+.wg-drum {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wg-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #f472b6;
+}
+.wg-btn {
+  background: #f472b6;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wg-canvas {
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  align-self: center;
+}

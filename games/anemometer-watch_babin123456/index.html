@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anemometer Watch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="anemo-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v7M12 15v7M2 12h7M15 12h7"/>
+        </svg>
+        <div>
+          <h1>Anemometer Watch</h1>
+          <span id="shift-label">Squall 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="wind-label">Wind: 18 kn</span>
+        <span id="baro-label">Barometer: 1012 hPa</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="anemo-canvas" width="760" height="360"></canvas>
+      <div class="controls-bar">
+        <label>Signal Flag
+          <select id="flag-select">
+            <option value="clear">Clear (0-20 kn)</option>
+            <option value="small">Small Craft (21-33 kn)</option>
+            <option value="gale">Gale Warning (34-47 kn)</option>
+            <option value="storm">Storm Warning (48+ kn)</option>
+          </select>
+        </label>
+        <button id="hoist-btn" type="button">Hoist Warning</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Read the cup-rotor RPM and barometer drop, then hoist the matching storm signal.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Anemometer Watch</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Observe the live cup-anemometer speed and mercury barometer pressure.</li>
+        <li>Select the matching <strong>Signal Flag</strong> and click <strong>Hoist Warning</strong> across all 10 squall shifts.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

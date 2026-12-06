@@ -70,7 +70,7 @@ assert(content.includes("addEventListener('sync'"), 'Background Sync event liste
 assert(content.includes("addEventListener('message'"), 'message lifecycle listener is registered');
 
 // Cache Bucket & Offline Strategies
-assert(content.includes('cache.addAll(SHELL_ASSETS)'), 'install precaches SHELL_ASSETS');
+assert(content.includes('event.waitUntil(installShell())'), 'install awaits atomic shell staging');
 assert(content.includes('clients.claim()'), 'activate claims clients immediately');
 assert(content.includes('skipWaiting'), 'skipWaiting command is handled in message listener');
 assert(content.includes('AV_EVICT_GAME_CACHES'), 'AV_EVICT_GAME_CACHES LRU command is handled');

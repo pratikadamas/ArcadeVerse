@@ -7783,6 +7783,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function initPwaUpdateNotifier() {
+    if (!('serviceWorker' in navigator)) return;
+    const banner = document.createElement('aside');
+    banner.setAttribute('role', 'status');
+    banner.style.cssText = 'position:fixed;bottom:20px;left:20px;max-width:420px;padding:16px;background:#172033;color:#fff;border:1px solid #94a3b8;border-radius:8px;z-index:9999;';
+    banner.hidden = true;
+    const message = document.createElement('p');
+    const action = document.createElement('button');
+    action.type = 'button';
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button'; dismiss.textContent = 'Dismiss';
+    dismiss.addEventListener('click', () => { banner.hidden = true; });
+    banner.append(message, action, dismiss); document.body.append(banner);
+    let registration; let reloadRequested = false; let reloaded = false; let failed = false;
+    function show(text, label) { message.textContent = text; action.textContent = label; banner.hidden = false; }
+    function observe(reg) {
+      registration = reg;
+      if (reg.waiting) show('A complete offline update is ready. Applying it switches all open arcade tabs to the new worker.', 'Apply update');
+      reg.addEventListener('updatefound', () => {
+        const worker = reg.installing;
+        worker?.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller) { failed = false; show('A complete offline update is ready.', 'Apply update'); }
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(observe).catch(() => {});
+    navigator.serviceWorker.addEventListener('message', event => {
+      if (event.data?.type === 'AV_SHELL_UPDATE_FAILED') { failed = true; show('Offline update failed. The previous installed version is retained. Reconnect and retry.', 'Retry update'); }
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloadRequested && !reloaded) { reloaded = true; window.location.reload(); }
+    });
+    action.addEventListener('click', async () => {
+      action.disabled = true;
+      try {
+        registration ||= await navigator.serviceWorker.getRegistration('./');
+        if (!registration) registration = await navigator.serviceWorker.register('./sw.js');
+        if (!failed && registration.waiting) { reloadRequested = true; registration.waiting.postMessage({ type: 'SKIP_WAITING' }); }
+        else { await registration.update(); show('Update check requested. A failed download will leave the previous version installed.', 'Retry update'); }
+      } catch { show('Could not download an update. Check your connection and retry.', 'Retry update'); }
+      finally { action.disabled = false; }
+    });
+  }
+
   initPwaUpdateNotifier();
 
 

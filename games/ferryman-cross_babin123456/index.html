@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferryman Cross</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ferry-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+          <path d="M5 13l7-7 7 7H5z"/>
+        </svg>
+        <div>
+          <h1>Ferryman Cross</h1>
+          <span id="shift-label">Shift 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="pos-label">Crossings: 0</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="ferry-canvas" width="760" height="390"></canvas>
+      <div class="controls-bar">
+        <label>Rudder Angle (deg)
+          <input id="rudder-slider" type="range" min="-60" max="60" step="1" value="0">
+        </label>
+        <button id="launch-btn" type="button">Launch Ferry</button>
+        <button id="reset-btn" type="button">Reset</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Angle the rudder upstream to counter the parabolic mid-stream current.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Ferryman Cross</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust the <strong>Rudder Angle</strong> to steer your reaction ferry across the river.</li>
+        <li>River current is fastest in the center (parabolic profile) and pushes downstream.</li>
+        <li>Reach the far bank landing dock while avoiding floating logs across all 10 shifts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
