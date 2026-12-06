@@ -3724,5 +3724,65 @@
     "title": "[Feature/Audio]: Polyphonic Physical-Modeling Reed-Clarinet Waveguide Synthesizer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2601",
     "published_at": "2026-12-06T14:03:48.281Z"
+  },
+  {
+    "number": 2602,
+    "title": "[Feature/Graphics]: Real-Time 2D Eikonal / Fast-Marching Distance & Geodesic Path Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2602",
+    "published_at": "2026-12-06T14:08:23.303Z"
+  },
+  {
+    "number": 2603,
+    "title": "[Feature/Graphics]: Interactive 2D/3D Catmull-Clark & Loop Triangle-Mesh Subdivision Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2603",
+    "published_at": "2026-12-06T14:08:28.983Z"
+  },
+  {
+    "number": 2604,
+    "title": "[Feature/Graphics]: Real-Time Retinex Contrast Enhancement & Guided Edge-Filter Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2604",
+    "published_at": "2026-12-06T14:08:34.607Z"
+  },
+  {
+    "number": 2605,
+    "title": "[Feature/Graphics]: Interactive 2D Vector-Field Line Integral Convolution (LIC) Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2605",
+    "published_at": "2026-12-06T14:08:40.333Z"
+  },
+  {
+    "number": 2606,
+    "title": "[Feature/Graphics]: Real-Time 2D Spectral-Color Wavelength-to-XYZ-to-sRGB Dispersion Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2606",
+    "published_at": "2026-12-06T14:08:46.069Z"
+  },
+  {
+    "number": 2607,
+    "title": "[Feature/Physics]: 2D Rigid-Body Impulse-Engine with Continuous Collision Detection (TOI Swept)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2607",
+    "published_at": "2026-12-06T14:08:51.688Z"
+  },
+  {
+    "number": 2608,
+    "title": "[Feature/Physics]: 2D Magnetohydrodynamics / Vorticity-Streamfunction Navier-Stokes Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2608",
+    "published_at": "2026-12-06T14:08:57.339Z"
+  },
+  {
+    "number": 2609,
+    "title": "[Feature/Physics]: 2D Elastic Wavelet/Spring-Lattice Seismic P/S-Wave Fault Rupture Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2609",
+    "published_at": "2026-12-06T14:09:02.957Z"
+  },
+  {
+    "number": 2610,
+    "title": "[Feature/Physics]: 2D Geometric Optics Caustics Photon-Mapper & Refractive Pool Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2610",
+    "published_at": "2026-12-06T14:09:08.512Z"
+  },
+  {
+    "number": 2611,
+    "title": "[Feature/Physics]: Relativistic Minkowski Spacetime Diagram & Twin-Paradox Lorentz Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2611",
+    "published_at": "2026-12-06T14:09:14.045Z"
   }
 ]
