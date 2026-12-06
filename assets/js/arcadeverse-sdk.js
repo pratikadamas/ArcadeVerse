@@ -5957,6 +5957,282 @@
     },
 
     /**
+     * Deterministic Command-History Engine with Reversible Transactions & Branchable Undo (#2026)
+     */
+    createCommandHistory: function (options) {
+      var opts = options || {};
+      var maxHistory =
+        typeof opts.maxHistory === "number" && opts.maxHistory >= 1
+          ? Math.floor(opts.maxHistory)
+          : 200;
+      var currentState =
+        opts.initialState !== undefined ? JSON.parse(JSON.stringify(opts.initialState)) : {};
+      var registry = new Map();
+      var undoStack = []; // Array of { kind: 'single'|'tx', label?, steps: [{ type, payload }] }
+      var redoStack = [];
+      var checkpoints = new Map();
+      var nextCheckpointSeq = 1;
+      var activeTx = null; // { label, steps: [] }
+      var errorState = null;
+
+      function canonicalize(value) {
+        if (value === null || typeof value !== "object") {
+          return JSON.stringify(value);
+        }
+        if (Array.isArray(value)) {
+          return "[" + value.map(canonicalize).join(",") + "]";
+        }
+        var keys = Object.keys(value).sort();
+        return (
+          "{" +
+          keys
+            .map(function (k) {
+              return JSON.stringify(k) + ":" + canonicalize(value[k]);
+            })
+            .join(",") +
+          "}"
+        );
+      }
+
+      function fnv1aHash(str) {
+        var hash = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function cloneSerializable(val, label) {
+        if (val === undefined) return undefined;
+        if (typeof Element !== "undefined" && val instanceof Element) {
+          throw new TypeError(label + " cannot capture DOM nodes");
+        }
+        try {
+          return JSON.parse(JSON.stringify(val));
+        } catch (err) {
+          throw new TypeError(label + " must be JSON-serializable: " + err.message);
+        }
+      }
+
+      function applyStep(type, payload) {
+        var def = registry.get(type);
+        if (!def) {
+          throw new Error('Unregistered command type "' + type + '"');
+        }
+        var next = def.apply(cloneSerializable(currentState, "state"), cloneSerializable(payload, "payload"));
+        currentState = next !== undefined ? cloneSerializable(next, "state") : currentState;
+      }
+
+      function revertStep(type, payload) {
+        var def = registry.get(type);
+        if (!def) {
+          throw new Error('Unregistered command type "' + type + '"');
+        }
+        var next = def.revert(cloneSerializable(currentState, "state"), cloneSerializable(payload, "payload"));
+        currentState = next !== undefined ? cloneSerializable(next, "state") : currentState;
+      }
+
+      function pushUndoEntry(entry) {
+        undoStack.push(entry);
+        redoStack = []; // New action after undo invalidates redo branch
+        while (undoStack.length > maxHistory) {
+          undoStack.shift();
+        }
+      }
+
+      function rollbackSteps(steps) {
+        for (var i = steps.length - 1; i >= 0; i--) {
+          var step = steps[i];
+          try {
+            revertStep(step.type, step.payload);
+          } catch (revertErr) {
+            errorState = {
+              phase: "rollback",
+              commandType: step.type,
+              message: revertErr && revertErr.message ? revertErr.message : String(revertErr),
+            };
+            return false;
+          }
+        }
+        return true;
+      }
+
+      return {
+        registerCommand: function (type, handlers) {
+          if (!type || typeof type !== "string") {
+            throw new TypeError("Command type must be a non-empty string");
+          }
+          if (!handlers || typeof handlers.apply !== "function" || typeof handlers.revert !== "function") {
+            throw new TypeError("Command handlers must provide apply(state, payload) and revert(state, payload)");
+          }
+          registry.set(type, { apply: handlers.apply, revert: handlers.revert });
+        },
+
+        getState: function () {
+          return cloneSerializable(currentState, "state");
+        },
+
+        getCanonicalHash: function () {
+          return fnv1aHash(canonicalize(currentState));
+        },
+
+        getErrorState: function () {
+          return errorState ? Object.assign({}, errorState) : null;
+        },
+
+        clearErrorState: function () {
+          errorState = null;
+        },
+
+        execute: function (type, payload) {
+          var safePayload = cloneSerializable(payload === undefined ? null : payload, "payload");
+          try {
+            applyStep(type, safePayload);
+          } catch (err) {
+            errorState = {
+              phase: "apply",
+              commandType: type,
+              message: err && err.message ? err.message : String(err),
+            };
+            throw err;
+          }
+
+          if (activeTx) {
+            activeTx.steps.push({ type: type, payload: safePayload });
+          } else {
+            pushUndoEntry({ kind: "single", steps: [{ type: type, payload: safePayload }] });
+          }
+          return cloneSerializable(currentState, "state");
+        },
+
+        runTransaction: function (label, fn) {
+          if (activeTx) {
+            throw new Error("Nested transactions are not supported");
+          }
+          activeTx = { label: label || "tx", steps: [] };
+          try {
+            fn();
+            var completed = activeTx;
+            activeTx = null;
+            if (completed.steps.length > 0) {
+              pushUndoEntry({ kind: "tx", label: completed.label, steps: completed.steps });
+            }
+            return { ok: true, state: cloneSerializable(currentState, "state") };
+          } catch (err) {
+            var failedTx = activeTx;
+            activeTx = null;
+            var rolledBack = rollbackSteps(failedTx.steps);
+            if (!errorState) {
+              errorState = {
+                phase: "transaction",
+                commandType: failedTx.label,
+                message: err && err.message ? err.message : String(err),
+              };
+            }
+            return {
+              ok: false,
+              rolledBack: rolledBack,
+              error: errorState,
+              state: cloneSerializable(currentState, "state"),
+            };
+          }
+        },
+
+        canUndo: function () {
+          return undoStack.length > 0;
+        },
+
+        canRedo: function () {
+          return redoStack.length > 0;
+        },
+
+        undo: function () {
+          if (undoStack.length === 0) return { ok: false, reason: "nothing_to_undo" };
+          var entry = undoStack.pop();
+          for (var i = entry.steps.length - 1; i >= 0; i--) {
+            var step = entry.steps[i];
+            try {
+              revertStep(step.type, step.payload);
+            } catch (err) {
+              errorState = {
+                phase: "undo",
+                commandType: step.type,
+                message: err && err.message ? err.message : String(err),
+              };
+              return { ok: false, error: errorState };
+            }
+          }
+          redoStack.push(entry);
+          return { ok: true, state: cloneSerializable(currentState, "state") };
+        },
+
+        redo: function () {
+          if (redoStack.length === 0) return { ok: false, reason: "nothing_to_redo" };
+          var entry = redoStack.pop();
+          var applied = [];
+          for (var i = 0; i < entry.steps.length; i++) {
+            var step = entry.steps[i];
+            try {
+              applyStep(step.type, step.payload);
+              applied.push(step);
+            } catch (err) {
+              rollbackSteps(applied);
+              errorState = {
+                phase: "redo",
+                commandType: step.type,
+                message: err && err.message ? err.message : String(err),
+              };
+              return { ok: false, error: errorState };
+            }
+          }
+          undoStack.push(entry);
+          return { ok: true, state: cloneSerializable(currentState, "state") };
+        },
+
+        createCheckpoint: function (label) {
+          var id = "chk-" + nextCheckpointSeq++;
+          checkpoints.set(id, {
+            id: id,
+            label: label || id,
+            state: cloneSerializable(currentState, "checkpoint"),
+            undoStack: cloneSerializable(undoStack, "checkpoint"),
+            redoStack: cloneSerializable(redoStack, "checkpoint"),
+            hash: fnv1aHash(canonicalize(currentState)),
+          });
+          return id;
+        },
+
+        restoreCheckpoint: function (checkpointId) {
+          var chk = checkpoints.get(checkpointId);
+          if (!chk) {
+            throw new Error('Unknown checkpoint "' + checkpointId + '"');
+          }
+          currentState = cloneSerializable(chk.state, "checkpoint");
+          undoStack = cloneSerializable(chk.undoStack, "checkpoint");
+          redoStack = cloneSerializable(chk.redoStack, "checkpoint");
+          errorState = null;
+          return { ok: true, hash: chk.hash };
+        },
+
+        getCounts: function () {
+          return { undoCount: undoStack.length, redoCount: redoStack.length };
+        },
+
+        exportHistory: function () {
+          return cloneSerializable(
+            {
+              state: currentState,
+              undoStack: undoStack,
+              redoStack: redoStack,
+            },
+            "history",
+          );
+        },
+      };
+    },
+
+    /**
      * Cancellable Web Worker Job Pool with Backpressure & Session-Safe Teardown (#2025)
      */
     createWorkerJobPool: function (options) {
