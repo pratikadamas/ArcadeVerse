@@ -1,0 +1,140 @@
+.zdf-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.86);
+    backdrop-filter: blur(6px);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e2e8f0;
+    padding: 16px;
+}
+
+.zdf-panel {
+    width: min(900px, 100%);
+    background: #0f172a;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.zdf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #0b1220;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.zdf-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.zdf-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.zdf-close {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fda4af;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.zdf-close:hover {
+    background: rgba(244, 63, 94, 0.28);
+}
+
+.zdf-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 20px;
+    background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.8rem;
+}
+
+.zdf-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #cbd5e1;
+}
+
+.zdf-control select {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+.zdf-control input[type="range"] {
+    width: 88px;
+    accent-color: #38bdf8;
+}
+
+.zdf-btn {
+    margin-left: auto;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.48);
+    color: #a7f3d0;
+    border-radius: 7px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.zdf-btn:hover {
+    background: rgba(52, 211, 153, 0.28);
+}
+
+.zdf-canvases {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #0b1220;
+}
+
+#zdf-bode-canvas,
+#zdf-pole-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.zdf-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 20px;
+    background: #0b1220;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.zdf-stats strong {
+    color: #38bdf8;
+    font-variant-numeric: tabular-nums;
+}
