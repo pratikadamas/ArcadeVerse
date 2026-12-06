@@ -1,0 +1,15 @@
+{
+  "title": "Turnstile Lock",
+  "category": "Puzzle",
+  "lucideIcon": "refresh-cw",
+  "description": "Revolving-spoke pedestrian and barge flow-metering puzzle. Toggle one-way turnstile ratchets, sector gates, and emergency bypass valves across 14 concourse stages to prevent station-platform bottlenecks.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "Click Turnstile / 1-6: Toggle Ratchet Direction | B: Emergency Bypass Valve | Space: Pause/Resume | R: Reset Stage | H: How to Play",
+  "tags": [
+    "Puzzle",
+    "Simulation",
+    "Strategy",
+    "Routing"
+  ]
+}
