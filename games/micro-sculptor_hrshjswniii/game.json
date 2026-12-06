@@ -1,0 +1,20 @@
+{
+  "title": "Micro-Sculptor",
+  "category": "Arcade",
+  "lucideIcon": "crosshair",
+  "description": "Precision laser etching and steady-hand tolerance-corridor arcade. Guide a micro-CNC beam along tight silicon wafer traces while managing emitter heat and timed plasma shutters.",
+  "author": "Harsh Jeswani",
+  "github": "hrshjswniii",
+  "role": "Contributor",
+  "tags": [
+    "arcade",
+    "precision",
+    "skill",
+    "laser",
+    "steady-hand"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-05"
+}
