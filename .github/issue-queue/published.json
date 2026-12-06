@@ -3844,5 +3844,65 @@
     "title": "[Feature/Tools]: Interactive Finite-State Transducer (FST) & Levenshtein Edit-Automaton Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2621",
     "published_at": "2026-12-06T14:12:49.595Z"
+  },
+  {
+    "number": 2622,
+    "title": "[Enhancement/UI]: Compact Keyboard-Accessible Game Category Quick-Jump Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2622",
+    "published_at": "2026-12-06T14:14:49.988Z"
+  },
+  {
+    "number": 2623,
+    "title": "[Enhancement/UX]: Arcade Game Card Random 'Surprise Me' Dice-Roll Filter Widget",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2623",
+    "published_at": "2026-12-06T14:14:55.469Z"
+  },
+  {
+    "number": 2624,
+    "title": "[Enhancement/A11y]: Dyslexia-Friendly Typography & Line-Spacing Accessibility Preset Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2624",
+    "published_at": "2026-12-06T14:15:01.006Z"
+  },
+  {
+    "number": 2625,
+    "title": "[Enhancement/UI]: Game Modal Live Frame-Rate (FPS) & Frame-Time Jitter Micro-Badge",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2625",
+    "published_at": "2026-12-06T14:15:06.524Z"
+  },
+  {
+    "number": 2626,
+    "title": "[Enhancement/Catalog]: Contributor Spotlight Filter & Author Game-Count Breakdown Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2626",
+    "published_at": "2026-12-06T14:15:12.064Z"
+  },
+  {
+    "number": 2627,
+    "title": "[Enhancement/UX]: Persistent 'Play Queue / Up Next' 5-Game Session Playlist Strip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2627",
+    "published_at": "2026-12-06T14:15:17.651Z"
+  },
+  {
+    "number": 2628,
+    "title": "[Enhancement/A11y]: Color-Blindness Palette Simulator (Protanopia/Deuteranopia/Tritanopia) Preview",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2628",
+    "published_at": "2026-12-06T14:15:23.124Z"
+  },
+  {
+    "number": 2629,
+    "title": "[Enhancement/UI]: Smooth Back-to-Top Scroll Progress Ring Button with Reduced-Motion Support",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2629",
+    "published_at": "2026-12-06T14:15:28.681Z"
+  },
+  {
+    "number": 2630,
+    "title": "[Enhancement/Catalog]: Newest Releases 'Fresh This Week' Badge & Date-Sort Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2630",
+    "published_at": "2026-12-06T14:15:34.232Z"
+  },
+  {
+    "number": 2631,
+    "title": "[Enhancement/UX]: Safe LocalStorage Backup Export & JSON Integrity Checker Widget",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2631",
+    "published_at": "2026-12-06T14:15:39.752Z"
   }
 ]
