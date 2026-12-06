@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helix Stair</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="helix-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <path d="M6 20h12M8 16h8M10 12h6M12 8h6"/>
+        </svg>
+        <div>
+          <h1>Helix Stair</h1>
+          <span id="tower-label">Tower 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="stress-label">Cantilever Stress: Safe</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="helix-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Step Overlap (cm)
+          <input id="overlap-slider" type="range" min="2" max="20" step="1" value="10">
+        </label>
+        <button id="build-btn" type="button">Set Masonry Steps</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Set step overlap to transfer cantilever tread loads cleanly into the spiral tower.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Helix Stair</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Step Overlap (cm)</strong> to meet the tower's minimum cantilever bearing.</li>
+        <li>Click <strong>Set Masonry Steps</strong> across all 10 spiral towers.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
