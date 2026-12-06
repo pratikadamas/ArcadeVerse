@@ -3664,5 +3664,65 @@
     "title": "[New Game]: 'Turbine Weir' — Kaplan Runner-Blade Pitch & Variable-Head Hydro Generator",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2591",
     "published_at": "2026-12-06T14:00:13.644Z"
+  },
+  {
+    "number": 2592,
+    "title": "[New Game]: 'Uplink Dish' — Deep-Space Parabolic Tracking & Doppler Carrier Lock",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2592",
+    "published_at": "2026-12-06T14:02:56.998Z"
+  },
+  {
+    "number": 2593,
+    "title": "[New Game]: 'Valve Manifold' — Rocket Propellant Purge, Chilldown & Ignition Sequencing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2593",
+    "published_at": "2026-12-06T14:03:02.635Z"
+  },
+  {
+    "number": 2594,
+    "title": "[New Game]: 'Waterwheel Forge' — Trip-Hammer Tailrace Sluice & Damascus Billet Drawing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2594",
+    "published_at": "2026-12-06T14:03:08.235Z"
+  },
+  {
+    "number": 2595,
+    "title": "[New Game]: 'Xenon Thruster' — Hall-Effect Grid Voltage & Station-Keeping Orbit Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2595",
+    "published_at": "2026-12-06T14:03:13.775Z"
+  },
+  {
+    "number": 2596,
+    "title": "[New Game]: 'Yardarm Signal' — Fleet Flag-Hoist Halyard Puzzle & Naval Line-of-Battle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2596",
+    "published_at": "2026-12-06T14:03:19.393Z"
+  },
+  {
+    "number": 2597,
+    "title": "[Feature/Audio]: Polyphonic Buchla-Style West-Coast Wavefolder & Lowpass-Gate (LPG) Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2597",
+    "published_at": "2026-12-06T14:03:25.414Z"
+  },
+  {
+    "number": 2598,
+    "title": "[Feature/Audio]: Real-Time Spectral Flux Beat-Slicer & Zero-Crossing Transient Chopper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2598",
+    "published_at": "2026-12-06T14:03:31.082Z"
+  },
+  {
+    "number": 2599,
+    "title": "[Feature/Audio]: Digital Chamber-Resonator & Convolution Early-Reflection Impulse Designer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2599",
+    "published_at": "2026-12-06T14:03:36.780Z"
+  },
+  {
+    "number": 2600,
+    "title": "[Feature/Audio]: Web Audio Multiband Stereo Imager & Haas-Correlation Phase Scope",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2600",
+    "published_at": "2026-12-06T14:03:42.642Z"
+  },
+  {
+    "number": 2601,
+    "title": "[Feature/Audio]: Polyphonic Physical-Modeling Reed-Clarinet Waveguide Synthesizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2601",
+    "published_at": "2026-12-06T14:03:48.281Z"
   }
 ]
