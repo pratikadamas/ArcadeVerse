@@ -1,0 +1,48 @@
+.ts-lab {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ts-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #38bdf8;
+}
+.ts-btn {
+  background: #38bdf8;
+  color: #082f49;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ts-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.ts-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+.ts-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+}
