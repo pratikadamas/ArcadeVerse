@@ -1,0 +1,159 @@
+.pst-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.86);
+    backdrop-filter: blur(6px);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e2e8f0;
+    padding: 16px;
+}
+
+.pst-panel {
+    width: min(900px, 100%);
+    background: #0f172a;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pst-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #0b1220;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.pst-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.pst-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.pst-close {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fda4af;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pst-close:hover {
+    background: rgba(244, 63, 94, 0.28);
+}
+
+.pst-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 10px 20px;
+    background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.8rem;
+}
+
+.pst-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #cbd5e1;
+}
+
+.pst-control input {
+    width: 56px;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+}
+
+.pst-btn {
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: #e2e8f0;
+    border-radius: 7px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pst-btn-accent {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #bae6fd;
+}
+
+.pst-versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 20px;
+    background: #0b1220;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.pst-ver-btn {
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pst-ver-btn.active {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #f8fafc;
+}
+
+.pst-canvas-wrap {
+    background: #060a13;
+}
+
+#pst-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.pst-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 20px;
+    background: #0b1220;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.pst-stats strong {
+    color: #38bdf8;
+    font-variant-numeric: tabular-nums;
+}
