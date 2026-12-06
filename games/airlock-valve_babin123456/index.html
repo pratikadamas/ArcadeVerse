@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airlock Valve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="airlock-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v10M7 12h10"/>
+        </svg>
+        <div>
+          <h1>Airlock Valve</h1>
+          <span id="eva-label">EVA 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="press-label">Chamber: 101.3 kPa</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="airlock-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Target Pressure (kPa)
+          <input id="press-slider" type="range" min="0" max="105" step="5" value="100">
+        </label>
+        <button id="cycle-btn" type="button">Cycle Airlock</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Equalize chamber pressure to match the EVA target before cycling.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Airlock Valve</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Set <strong>Target Pressure (kPa)</strong> to match the EVA suit or station module pressure.</li>
+        <li>Click <strong>Cycle Airlock</strong> across all 10 EVA missions.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
