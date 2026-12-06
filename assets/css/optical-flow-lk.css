@@ -1,0 +1,14 @@
+.lk-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+.lk-lab-shell h2 { margin: 0; font-size: 1.1rem; }
+.lk-lab-shell p { margin: 0; font-size: 0.85rem; color: #8b949e; }
+.lk-lab-canvas { width: 100%; max-width: 320px; height: auto; border-radius: 8px; border: 1px solid #263042; background: #0d1117; }
