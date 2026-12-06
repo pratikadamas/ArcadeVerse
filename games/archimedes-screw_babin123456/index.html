@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archimedes Screw</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="screw-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <path d="M4 20L20 4M7 13l4 4M11 9l4 4"/>
+        </svg>
+        <div>
+          <h1>Archimedes Screw</h1>
+          <span id="stage-label">Terrace 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="basin-label">Basin: 0 / 100 L</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="screw-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Screw Pitch (deg)
+          <input id="pitch-slider" type="range" min="15" max="60" step="5" value="30">
+        </label>
+        <button id="crank-btn" type="button">Crank Screw</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Set screw pitch angle and crank water up to fill the terrace basin.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Archimedes Screw</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Screw Pitch (deg)</strong> within the optimal 20-40 deg lift window.</li>
+        <li>Click <strong>Crank Screw</strong> to fill the terrace basin across all 10 stages.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
