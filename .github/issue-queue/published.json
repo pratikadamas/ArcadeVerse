@@ -3784,5 +3784,65 @@
     "title": "[Feature/Physics]: Relativistic Minkowski Spacetime Diagram & Twin-Paradox Lorentz Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2611",
     "published_at": "2026-12-06T14:09:14.045Z"
+  },
+  {
+    "number": 2612,
+    "title": "[Feature/Algorithms]: Wavelet Tree (Succinct Range K-th & Frequency Query) Interactive Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2612",
+    "published_at": "2026-12-06T14:11:59.220Z"
+  },
+  {
+    "number": 2613,
+    "title": "[Feature/Algorithms]: Centroid Decomposition of Trees & All-Pairs Distance Query Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2613",
+    "published_at": "2026-12-06T14:12:04.702Z"
+  },
+  {
+    "number": 2614,
+    "title": "[Feature/Algorithms]: Convex Hull Trick (Li Chao Segment Tree) DP Envelope Optimizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2614",
+    "published_at": "2026-12-06T14:12:10.427Z"
+  },
+  {
+    "number": 2615,
+    "title": "[Feature/Algorithms]: Zobrist Hashing & Alpha-Beta Transposition Table Chess/Grid Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2615",
+    "published_at": "2026-12-06T14:12:16.025Z"
+  },
+  {
+    "number": 2616,
+    "title": "[Feature/Algorithms]: Simulated Annealing vs. 2-Opt TSP Tour Convergence Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2616",
+    "published_at": "2026-12-06T14:12:21.599Z"
+  },
+  {
+    "number": 2617,
+    "title": "[Feature/Tools]: Pure-JS TOML / INI Config Parser, AST Validator & JSON Diff Exporter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2617",
+    "published_at": "2026-12-06T14:12:27.179Z"
+  },
+  {
+    "number": 2618,
+    "title": "[Feature/Tools]: Deterministic QR/DataMatrix Reed-SolomonGF(256) Barcode Matrix Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2618",
+    "published_at": "2026-12-06T14:12:32.735Z"
+  },
+  {
+    "number": 2619,
+    "title": "[Feature/Tools]: Pure-JS Ed25519 / X25519 Curve25519 Montgomery Ladder BigInt Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2619",
+    "published_at": "2026-12-06T14:12:38.463Z"
+  },
+  {
+    "number": 2620,
+    "title": "[Feature/Tools]: Pure-JS SQLite / B-Tree Page Binary Layout & Varint Record Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2620",
+    "published_at": "2026-12-06T14:12:44.067Z"
+  },
+  {
+    "number": 2621,
+    "title": "[Feature/Tools]: Interactive Finite-State Transducer (FST) & Levenshtein Edit-Automaton Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2621",
+    "published_at": "2026-12-06T14:12:49.595Z"
   }
 ]
