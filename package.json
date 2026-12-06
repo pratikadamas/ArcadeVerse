@@ -56,7 +56,7 @@
     "build:registry": "node scripts/build-registry.js",
     "create-game": "node scripts/create-game.js",
     "test:loop": "node scripts/test-game-loop-engine.mjs",
-    "test:sw": "node scripts/test-service-worker-syntax.js",
+    "test:sw": "node scripts/test-service-worker-syntax.js && node --test scripts/test-shell-generation.js",
     "test:volume-hotkeys": "node --test scripts/test-volume-hotkeys.js",
     "test:playtime-tracker": "node --test scripts/test-playtime-tracker.js",
     "test:a11y-live-announcer": "node --test scripts/test-a11y-live-announcer.js",
