@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inclined Plane</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="incline-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <path d="M3 20L21 6"/>
+          <rect x="7" y="11" width="6" height="4"/>
+        </svg>
+        <div>
+          <h1>Inclined Plane</h1>
+          <span id="shift-label">Haul 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="ballast-label">Ballast: 20 t</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="incline-canvas" width="760" height="340"></canvas>
+      <div class="controls-bar">
+        <label>Water Ballast (tons)
+          <input id="ballast-slider" type="range" min="10" max="60" step="2" value="20">
+        </label>
+        <button id="haul-btn" type="button">Release Brake &amp; Haul</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Fill the counterweight tank to exceed the canal boat cradle weight.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Inclined Plane</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Set <strong>Water Ballast (tons)</strong> to counterbalance the canal boat cradle.</li>
+        <li>Click <strong>Release Brake &amp; Haul</strong> to complete all 12 hillside canal-haul shifts.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

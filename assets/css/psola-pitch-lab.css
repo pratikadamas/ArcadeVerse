@@ -1,0 +1,43 @@
+.psola-lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161f;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: 1px solid #263042;
+}
+
+.psola-lab-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.psola-lab-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.psola-lab-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.psola-status {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #7ee787;
+}
+
+.psola-lab-canvas {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #263042;
+  background: #0d1117;
+}

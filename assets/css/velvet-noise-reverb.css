@@ -1,0 +1,36 @@
+.vn-reverb {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vn-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vn-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #a78bfa;
+}
+.vn-btn {
+  background: #a78bfa;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vn-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+}

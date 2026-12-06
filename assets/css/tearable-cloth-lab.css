@@ -1,0 +1,219 @@
+/**
+ * Tearable Cloth Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.tcl-lab {
+  --tcl-bg: #0b1220;
+  --tcl-panel: #111a2e;
+  --tcl-field: #1e293b;
+  --tcl-text: #e2e8f0;
+  --tcl-muted: #a8b3c7;
+  --tcl-accent: #facc15;
+  --tcl-focus: #38bdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--tcl-bg);
+  color: var(--tcl-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.tcl-lab *,
+.tcl-lab *::before,
+.tcl-lab *::after {
+  box-sizing: border-box;
+}
+
+.tcl-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.tcl-intro,
+.tcl-help {
+  margin: 0;
+  color: var(--tcl-muted);
+  font-size: 0.9rem;
+}
+
+.tcl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tcl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--tcl-muted);
+}
+
+.tcl-field select,
+.tcl-field input[type="range"] {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 6px 8px;
+  background: var(--tcl-field);
+  color: var(--tcl-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.tcl-field input[type="range"] {
+  width: 150px;
+  padding: 0 4px;
+  accent-color: var(--tcl-accent);
+}
+
+.tcl-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tcl-btn:hover {
+  background: #2563eb;
+}
+
+.tcl-fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  min-width: 0;
+  padding: 6px 10px 8px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+}
+
+.tcl-fieldset legend {
+  padding: 0 4px;
+  font-size: 0.8rem;
+  color: var(--tcl-muted);
+}
+
+.tcl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tcl-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--tcl-accent);
+}
+
+.tcl-lab button:focus-visible,
+.tcl-lab input:focus-visible,
+.tcl-lab select:focus-visible,
+.tcl-canvas:focus-visible {
+  outline: 3px solid var(--tcl-focus);
+  outline-offset: 2px;
+}
+
+.tcl-stage {
+  width: 100%;
+  min-width: 0;
+}
+
+.tcl-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 440;
+  background: var(--tcl-bg);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tcl-canvas.tcl-cut {
+  cursor: crosshair;
+}
+
+.tcl-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--tcl-muted);
+}
+
+.tcl-ramp {
+  flex: 0 1 220px;
+  min-width: 60px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #2563eb, #22d3ee, #4ade80, #facc15, #ef4444);
+}
+
+.tcl-readout {
+  min-height: 2.6em;
+  padding: 8px 10px;
+  background: var(--tcl-panel);
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .tcl-lab {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .tcl-controls {
+    gap: 8px;
+  }
+
+  .tcl-field,
+  .tcl-field select,
+  .tcl-field input[type="range"] {
+    width: 100%;
+  }
+
+  .tcl-btn {
+    flex: 1 1 140px;
+  }
+
+  .tcl-fieldset {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcl-btn {
+    transition: none;
+  }
+}

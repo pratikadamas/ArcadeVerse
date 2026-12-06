@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jackscrew Lift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="jack-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0883e" stroke-width="2">
+          <path d="M4 10h16M7 10v9M17 10v9M4 19h16"/>
+        </svg>
+        <div>
+          <h1>Jackscrew Lift</h1>
+          <span id="contract-label">Contract 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="torsion-label">Torsion: 0.0 mm</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="jack-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Left Jack (mm)
+          <input id="left-slider" type="range" min="0" max="120" step="2" value="40">
+        </label>
+        <label>Right Jack (mm)
+          <input id="right-slider" type="range" min="0" max="120" step="2" value="40">
+        </label>
+        <button id="shim-btn" type="button">Lock Cribbing Shims</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Raise both piers evenly to the target elevation while keeping differential tilt &lt;= 6 mm.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Jackscrew Lift</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Left Jack</strong> and <strong>Right Jack</strong> to reach the target bridge elevation.</li>
+        <li>Keep differential tilt &lt;= 6 mm and click <strong>Lock Cribbing Shims</strong> across all 10 contracts.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

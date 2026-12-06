@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gantry Crane</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crane-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0883e" stroke-width="2">
+          <path d="M3 21h18M5 21V5h14v4M12 9v6"/>
+          <rect x="9" y="15" width="6" height="4"/>
+        </svg>
+        <div>
+          <h1>Gantry Crane</h1>
+          <span id="shift-label">Manifest 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="sway-label">Sway: 0.0 deg</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="crane-canvas" width="760" height="390"></canvas>
+      <div class="controls-bar">
+        <label>Trolley X
+          <input id="trolley-slider" type="range" min="100" max="660" step="2" value="380">
+        </label>
+        <label>Cable Length
+          <input id="cable-slider" type="range" min="60" max="220" step="2" value="140">
+        </label>
+        <button id="drop-btn" type="button">Release Container</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Position the trolley over the rocking barge target and dampen pendulum sway before dropping.</p>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Gantry Crane</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Move <strong>Trolley X</strong> to position the crane over the cargo barge target bay.</li>
+        <li>Adjust <strong>Cable Length</strong> — shorter cables oscillate faster, longer cables slower.</li>
+        <li>Click <strong>Release Container</strong> when aligned with the barge bay across all 12 port manifest shifts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

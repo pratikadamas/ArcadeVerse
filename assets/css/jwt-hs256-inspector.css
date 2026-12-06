@@ -1,0 +1,125 @@
+/* jwt-hs256-inspector.css */
+#jwt-hs256-inspector, .jwt-root {
+  --jwt-bg: #0b1017;
+  --jwt-panel: #111a27;
+  --jwt-line: #1e293b;
+  --jwt-text: #e2e8f0;
+  --jwt-muted: #94a3b8;
+  --jwt-accent: #38bdf8;
+  --jwt-ok: #4ade80;
+  --jwt-bad: #f87171;
+  --jwt-warn: #fbbf24;
+  background: var(--jwt-bg);
+  color: var(--jwt-text);
+  border: 1px solid var(--jwt-line);
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 880px;
+  margin: 16px auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.jwt-root *, .jwt-root *::before, .jwt-root *::after { box-sizing: border-box; }
+
+.jwt-title { font-size: 20px; margin: 0 0 12px; font-weight: 700; }
+.jwt-sub { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jwt-muted); margin: 18px 0 8px; font-weight: 600; }
+
+.jwt-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; min-width: 0; }
+.jwt-label { font-size: 12px; color: var(--jwt-muted); font-weight: 600; }
+
+.jwt-input {
+  width: 100%;
+  background: var(--jwt-panel);
+  color: var(--jwt-text);
+  border: 1px solid var(--jwt-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  resize: vertical;
+}
+.jwt-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; overflow-wrap: anywhere; }
+textarea.jwt-input.jwt-mono { word-break: break-all; }
+
+.jwt-input:focus-visible, .jwt-btn:focus-visible {
+  outline: 2px solid var(--jwt-accent);
+  outline-offset: 2px;
+}
+
+.jwt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.jwt-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--jwt-line);
+  border-left-width: 4px;
+  margin-bottom: 14px;
+  background: var(--jwt-panel);
+}
+.jwt-status-title { font-size: 15px; }
+.jwt-status-reason { color: var(--jwt-muted); font-size: 13px; overflow-wrap: anywhere; }
+.jwt-status-valid { border-left-color: var(--jwt-ok); }
+.jwt-status-valid .jwt-status-title { color: var(--jwt-ok); }
+.jwt-status-invalid, .jwt-status-malformed { border-left-color: var(--jwt-bad); }
+.jwt-status-invalid .jwt-status-title, .jwt-status-malformed .jwt-status-title { color: var(--jwt-bad); }
+.jwt-status-unsupported { border-left-color: var(--jwt-warn); }
+.jwt-status-unsupported .jwt-status-title { color: var(--jwt-warn); }
+
+.jwt-error { color: var(--jwt-bad); font-size: 13px; min-height: 0; margin: 0 0 8px; }
+.jwt-error:empty { display: none; }
+
+.jwt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.jwt-btn {
+  background: var(--jwt-accent);
+  color: #04202e;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.jwt-btn:hover { filter: brightness(1.1); }
+.jwt-btn-quiet { background: transparent; color: var(--jwt-text); border: 1px solid var(--jwt-line); }
+
+.jwt-times { display: flex; flex-direction: column; gap: 6px; }
+.jwt-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 10px;
+  background: var(--jwt-panel);
+  border: 1px solid var(--jwt-line);
+  border-radius: 6px;
+}
+.jwt-time-name { font-family: ui-monospace, Consolas, monospace; color: var(--jwt-accent); min-width: 34px; font-weight: 700; }
+.jwt-time-value { overflow-wrap: anywhere; }
+.jwt-chip { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--jwt-warn); color: var(--jwt-warn); }
+.jwt-time-expired .jwt-chip { border-color: var(--jwt-bad); color: var(--jwt-bad); }
+.jwt-muted { color: var(--jwt-muted); margin: 0; }
+
+.jwt-sig {
+  display: block;
+  padding: 8px 10px;
+  background: var(--jwt-panel);
+  border: 1px solid var(--jwt-line);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--jwt-muted);
+}
+
+@media (max-width: 640px) {
+  .jwt-grid { grid-template-columns: 1fr; gap: 0; }
+  #jwt-hs256-inspector, .jwt-root { padding: 12px; margin: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jwt-btn { transition: none; }
+}

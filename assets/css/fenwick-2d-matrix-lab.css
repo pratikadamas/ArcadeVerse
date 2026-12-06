@@ -1,0 +1,211 @@
+/**
+ * Fenwick 2D Matrix Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.f2d-lab {
+  --f2d-bg: #0b1220;
+  --f2d-panel: #111a2e;
+  --f2d-node: #1e293b;
+  --f2d-text: #e2e8f0;
+  --f2d-muted: #a8b3c7;
+  --f2d-accent: #38bdf8;
+  --f2d-focus: #fbbf24;
+  --f2d-good: #34d399;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--f2d-bg);
+  color: var(--f2d-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+.f2d-lab *,
+.f2d-lab *::before,
+.f2d-lab *::after {
+  box-sizing: border-box;
+}
+
+.f2d-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.f2d-intro,
+.f2d-help {
+  margin: 0;
+  color: var(--f2d-muted);
+  font-size: 0.9rem;
+}
+
+.f2d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.f2d-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--f2d-muted);
+}
+
+.f2d-field input,
+.f2d-field select {
+  min-height: 40px;
+  padding: 6px 8px;
+  background: var(--f2d-node);
+  color: var(--f2d-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.f2d-field input {
+  width: 76px;
+}
+
+.f2d-treesel select {
+  max-width: 100%;
+}
+
+.f2d-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.f2d-btn:hover {
+  background: #2563eb;
+}
+
+.f2d-lab button:focus-visible,
+.f2d-lab input:focus-visible,
+.f2d-lab select:focus-visible,
+.f2d-canvas:focus-visible {
+  outline: 3px solid var(--f2d-focus);
+  outline-offset: 2px;
+}
+
+.f2d-canvas {
+  display: block;
+  width: 100%;
+  height: 400px;
+  background: var(--f2d-bg);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.f2d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f2d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--f2d-panel);
+  border: 1px solid #1e293b;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.f2d-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.f2d-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.f2d-stat {
+  padding: 10px 12px;
+  background: var(--f2d-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.f2d-stat strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--f2d-good);
+}
+
+.f2d-log-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.f2d-log {
+  margin: 0;
+  padding: 8px 8px 8px 32px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: var(--f2d-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--f2d-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .f2d-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .f2d-lab {
+    padding: 12px;
+  }
+
+  .f2d-controls .f2d-btn {
+    flex: 1 1 130px;
+  }
+
+  .f2d-treesel {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f2d-btn {
+    transition: none;
+  }
+}

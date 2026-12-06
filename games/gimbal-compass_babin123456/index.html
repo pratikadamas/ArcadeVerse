@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gimbal Compass</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="compass-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <div>
+          <h1>Gimbal Compass</h1>
+          <span id="ship-label">Vessel 1 / 12</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="err-label">Max Deviation: 12.0 deg</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="compass-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Flinders Bar (B)
+          <input id="b-slider" type="range" min="-20" max="20" step="1" value="0">
+        </label>
+        <label>Quadrantal Spheres (D)
+          <input id="d-slider" type="range" min="-15" max="15" step="1" value="0">
+        </label>
+        <button id="swing-btn" type="button">Swing Ship</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Flatten the harmonic deviation curve below 2.0 deg using Flinders bar and spheres.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Gimbal Compass</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Flinders Bar (B)</strong> and <strong>Quadrantal Spheres (D)</strong> to cancel the ship's magnetic deviation.</li>
+        <li>Click <strong>Swing Ship</strong> when max deviation is &lt;= 2.0 deg across all 12 vessels.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

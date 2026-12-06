@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ballast Trim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="trim-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
+          <ellipse cx="12" cy="13" rx="9" ry="4"/>
+          <path d="M10 9V6h4v3"/>
+        </svg>
+        <div>
+          <h1>Ballast Trim</h1>
+          <span id="mission-label">Trench 1 / 10</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="pitch-label">Pitch: 0.0 deg</span>
+        <button id="help-btn" type="button" aria-label="How to Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="trim-canvas" width="760" height="320"></canvas>
+      <div class="controls-bar">
+        <label>Trim Tank Balance
+          <input id="trim-slider" type="range" min="-20" max="20" step="1" value="0">
+        </label>
+        <button id="thread-btn" type="button">Thread Canyon Arch</button>
+      </div>
+      <p id="feedback-msg" class="feedback">Match the submarine's pitch angle to the underwater canyon arch.</p>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>How to Play — Ballast Trim</h2>
+        <button id="close-help" type="button" aria-label="Close">X</button>
+      </div>
+      <ul>
+        <li>Adjust <strong>Trim Tank Balance</strong> to set submarine pitch.</li>
+        <li>Click <strong>Thread Canyon Arch</strong> when aligned within +/- 3 deg across all 10 missions.</li>
+      </ul>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #100d09; color: #f3ead8; font-family: system-ui, -apple-system, sans-serif; display: flex; justify-content: center; padding: 16px; }
+.bridge-shell { width: 100%; max-width: 820px; background: #1c1610; border: 1px solid #3d3022; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.hud-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { margin: 0; font-size: 1.1rem; color: #d4af37; }
+.brand span { font-size: 0.8rem; color: #a89984; }
+.hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.85rem; }
+button { display: inline-flex; align-items: center; gap: 6px; background: #2b2117; color: #f3ead8; border: 1px solid #4d3b28; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 0.85rem; }
+#bridge-canvas { width: 100%; height: auto; border-radius: 10px; border: 1px solid #3d3022; background: #0e0a06; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+.feedback { margin: 8px 0 0 0; font-size: 0.85rem; color: #9ece6a; }
+.modal { position: fixed; inset: 0; background: rgba(8, 6, 4, 0.82); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal.hidden { display: none; }
+.modal-card { max-width: 460px; width: 100%; background: #231b12; border: 1px solid #4d3b28; border-radius: 12px; padding: 18px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; }
+.modal-head h2 { margin: 0; font-size: 1rem; color: #d4af37; }

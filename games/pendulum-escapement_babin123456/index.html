@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendulum Escapement — Horology &amp; Chime-Train Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="10" r="7" />
+          <path d="M12 6v4l3 2" />
+          <path d="M12 17v5" />
+          <circle cx="12" cy="21" r="1.5" />
+        </svg>
+        <div>
+          <h1>Pendulum Escapement</h1>
+          <p class="subtitle">Weight-Drive &amp; Chime-Train Horology Puzzle</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Level</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Beat Error</span><span id="hud-beat" class="value">0.0%</span></div>
+        <div class="stat"><span class="label">Chimes</span><span id="hud-chimes" class="value">0 / 4</span></div>
+        <div class="stat"><span class="label">Weight</span><span id="hud-weight" class="value">100%</span></div>
+        <button id="btn-help" class="btn secondary" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
+            <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="clock-canvas" width="840" height="540"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Regulator &amp; Drive</h2>
+          <label class="control-row">
+            <span>Pendulum Length: <strong id="val-length">1.00 m</strong></span>
+            <input id="ctrl-length" type="range" min="0.40" max="1.60" step="0.01" value="1.00" />
+          </label>
+          <label class="control-row">
+            <span>Anchor Pallet Bias: <strong id="val-bias">0.0 deg</strong></span>
+            <input id="ctrl-bias" type="range" min="-8" max="8" step="0.2" value="0" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-wind" class="btn primary" type="button">Wind Weights</button>
+            <button id="btn-chime" class="btn accent" type="button">Release Chime</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-reset" class="btn secondary" type="button">Reset Level</button>
+            <button id="btn-next" class="btn secondary" type="button" disabled>Next Level</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Target Specification</h2>
+          <p id="target-desc" class="target-text">Match 60 BPM (1.00 Hz) beat and strike 4 chimes before weight runs down.</p>
+          <div id="status-banner" class="status-banner">Regulate pendulum length and pallet bias.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Pendulum Escapement</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Pendulum Length:</strong> Longer pendulums swing slower (T = 2*pi*sqrt(L/g)). Tune length to match the target frequency.</li>
+          <li><strong>Anchor Pallet Bias:</strong> Center the escapement pallet so tick and tock intervals are equal (Beat Error &lt; 2%).</li>
+          <li><strong>Wind Weights:</strong> Keep the driving weight above 0% so the escape wheel has torque.</li>
+          <li><strong>Release Chime:</strong> Once the clock is in-beat, release the chime rack at the quarter-hour marks to complete all required chimes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarry Winch — Inclined-Cableway Braking Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="7" cy="7" r="4" />
+          <path d="M10.5 9.5L21 20" />
+          <rect x="14" y="15" width="6" height="5" rx="1" />
+        </svg>
+        <div>
+          <h1>Quarry Winch</h1>
+          <p class="subtitle">Inclined-Cableway Slate-Wagon Braking &amp; Counterweight Sim</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Slope</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Speed</span><span id="hud-speed" class="value">0.0 m/s</span></div>
+        <div class="stat"><span class="label">Brake Temp</span><span id="hud-temp" class="value">25 C</span></div>
+        <div class="stat"><span class="label">Tension</span><span id="hud-tension" class="value">0 kN</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="winch-canvas" width="840" height="520"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Winch House Controls</h2>
+          <label class="control-row">
+            <span>Drum Brake: <strong id="val-brake">40%</strong></span>
+            <input id="ctrl-brake" type="range" min="0" max="100" step="1" value="40" />
+          </label>
+          <label class="control-row">
+            <span>Counterweight: <strong id="val-ballast">1200 kg</strong></span>
+            <input id="ctrl-ballast" type="range" min="400" max="3200" step="50" value="1200" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-release" class="btn primary" type="button">Release Latch</button>
+            <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Slope</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Dispatch Brief</h2>
+          <p id="target-desc" class="target-text">Lower the loaded slate wagon to the bottom landing without exceeding 6.5 m/s or overheating the drum brake.</p>
+          <div id="status-banner" class="status-banner">Set counterweight and release latch.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Quarry Winch</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Counterweight:</strong> Match ballast to the loaded slate wagon so gravity does not overwhelm the cable.</li>
+          <li><strong>Drum Brake:</strong> Feather the brake to keep speed under the landing limit while avoiding brake fade above 260 C.</li>
+          <li><strong>Cable Tension:</strong> Excessive tension snaps the haulage cable.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
