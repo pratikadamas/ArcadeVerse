@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monorail Gyro — Flywheel-Stabilized Curve-Banking Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="6" width="16" height="9" rx="3" />
+          <path d="M2 19h20" />
+          <circle cx="12" cy="10.5" r="2.5" />
+        </svg>
+        <div>
+          <h1>Monorail Gyro</h1>
+          <p class="subtitle">Single-Rail Flywheel-Stabilized Train &amp; Curve-Banking Arcade</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Route</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Roll</span><span id="hud-roll" class="value">0.0 deg</span></div>
+        <div class="stat"><span class="label">Distance</span><span id="hud-dist" class="value">0 / 500 m</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="gyro-canvas" width="800" height="500"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Cab &amp; Gyro Controls</h2>
+          <label class="control-row">
+            <span>Traction Throttle: <strong id="val-throttle">45%</strong></span>
+            <input id="ctrl-throttle" type="range" min="0" max="100" step="1" value="45" />
+          </label>
+          <label class="control-row">
+            <span>Gyro Precession Lean: <strong id="val-lean">0.0 deg</strong></span>
+            <input id="ctrl-lean" type="range" min="-20" max="20" step="0.5" value="0" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-start" class="btn primary" type="button">Depart</button>
+            <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Route</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Route Telemetry</h2>
+          <div id="status-banner" class="status-banner">Lean into curves to counter centrifugal torque and keep roll within +/- 18 deg.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Monorail Gyro</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Gyro Precession:</strong> Bank into curves to counteract lateral centrifugal force.</li>
+          <li><strong>Roll Limit:</strong> If roll exceeds +/- 18 deg, the monorail derails off the single rail.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "monorail-gyro_babin123456",
+  "title": "Monorail Gyro",
+  "description": "Single-rail flywheel-stabilized train and curve-banking arcade. Spin up twin gyroscopes, bank into tight elevated curves, and reach the terminal.",
+  "category": "Arcade",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust throttle and gyro precession lean to keep the monorail upright through curves.",
+  "tags": ["arcade", "physics", "monorail", "gyroscope", "train"]
+}
