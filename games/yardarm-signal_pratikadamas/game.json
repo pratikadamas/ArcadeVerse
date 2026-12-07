@@ -1,0 +1,15 @@
+{
+  "title": "Yardarm Signal",
+  "category": "Puzzle",
+  "lucideIcon": "flag",
+  "description": "Naval signal-flag hoist puzzle. Combine numbered Popham code pennants across three yardarm halyards under gale winds to execute tactical fleet-formation maneuvers across 12 naval dispatch missions.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "1/2/3 or Click Halyard: Cycle Pennant | Space: Hoist Signal | R: Reset | H: How to Play",
+  "tags": [
+    "Puzzle",
+    "Naval",
+    "Strategy",
+    "Cipher"
+  ]
+}
