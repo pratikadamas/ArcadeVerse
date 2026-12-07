@@ -1,0 +1,120 @@
+.wad-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.86);
+    backdrop-filter: blur(6px);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e2e8f0;
+    padding: 16px;
+}
+
+.wad-panel {
+    width: min(880px, 100%);
+    background: #0f172a;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.wad-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #0b1220;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.wad-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.wad-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.wad-close {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fda4af;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wad-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 20px;
+    background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.8rem;
+}
+
+.wad-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+}
+
+.wad-control select {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+.wad-control input[type="range"] {
+    width: 96px;
+    accent-color: #38bdf8;
+}
+
+.wad-canvases {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #0b1220;
+}
+
+#wad-wave-canvas,
+#wad-scalo-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.wad-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 20px;
+    background: #0b1220;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.wad-stats strong {
+    color: #38bdf8;
+    font-variant-numeric: tabular-nums;
+}
