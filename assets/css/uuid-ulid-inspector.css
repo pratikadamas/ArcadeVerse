@@ -1,0 +1,100 @@
+/* uuid-ulid-inspector.css - dark lab layout for the UUID / ULID inspector */
+.uui, .uui *, .uui *::before, .uui *::after { box-sizing: border-box; }
+
+.uui {
+  --uui-bg: #0b1017;
+  --uui-panel: #111827;
+  --uui-line: #1e293b;
+  --uui-text: #e2e8f0;
+  --uui-muted: #94a3b8;
+  --uui-timestamp: #38bdf8;
+  --uui-version: #fbbf24;
+  --uui-variant: #f472b6;
+  --uui-random: #34d399;
+  --uui-other: #94a3b8;
+  background: var(--uui-bg);
+  color: var(--uui-text);
+  border: 1px solid var(--uui-line);
+  border-radius: 8px;
+  padding: 14px;
+  max-width: 760px;
+  margin: 16px auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.uui-title { font-size: 1.15rem; margin-bottom: 12px; }
+
+.uui-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.uui-btn {
+  background: var(--uui-panel);
+  color: var(--uui-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 40px;
+}
+.uui-btn:hover { border-color: var(--uui-timestamp); }
+.uui-btn:focus-visible,
+.uui-input:focus-visible { outline: 2px solid var(--uui-timestamp); outline-offset: 2px; }
+
+.uui-label { display: block; color: var(--uui-muted); font-size: 0.85rem; margin-bottom: 4px; }
+
+.uui-input {
+  width: 100%;
+  background: var(--uui-panel);
+  color: var(--uui-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 10px;
+  font: 0.95rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.uui-legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; font-size: 0.85rem; color: var(--uui-muted); }
+.uui-legend li { display: flex; align-items: center; gap: 6px; }
+.uui-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.uui-timestamp { --uui-c: var(--uui-timestamp); }
+.uui-version { --uui-c: var(--uui-version); }
+.uui-variant { --uui-c: var(--uui-variant); }
+.uui-random { --uui-c: var(--uui-random); }
+.uui-other { --uui-c: var(--uui-other); }
+.uui-swatch { background: var(--uui-c); }
+
+.uui-status { min-height: 1.4em; font-size: 0.9rem; color: var(--uui-muted); margin-bottom: 8px; }
+.uui-status.uui-error { color: #fca5a5; }
+
+.uui-bits { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.uui-seg {
+  border-left: 4px solid var(--uui-c);
+  background: var(--uui-panel);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.uui-seg-name { display: block; color: var(--uui-c); font-size: 0.8rem; font-weight: 600; }
+.uui-seg-bits {
+  display: block;
+  color: var(--uui-c);
+  font: 0.8rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+  letter-spacing: 0.04em;
+}
+
+.uui-fields { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 0.9rem; }
+.uui-fields dt { color: var(--uui-muted); }
+.uui-fields dd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-width: 0; word-break: break-all; }
+
+@media (max-width: 480px) {
+  .uui { padding: 10px; }
+  .uui-fields { grid-template-columns: 1fr; }
+  .uui-fields dd { margin-bottom: 6px; }
+  .uui-btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uui * { transition: none !important; animation: none !important; }
+}
