@@ -1,0 +1,11 @@
+{
+  "id": "enigma-rotor_babin123456",
+  "title": "Enigma Rotor",
+  "description": "Stepped-gear substitution cipher and cribs-cracking puzzle. Align 3 stepped rotors and reflector to decrypt intercepted messages.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust rotor ring positions and test crib decryption.",
+  "tags": ["puzzle", "cipher", "enigma", "cryptography", "logic"]
+}

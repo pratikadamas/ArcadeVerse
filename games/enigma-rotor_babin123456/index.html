@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enigma Rotor — Stepped-Gear Cipher &amp; Cribs Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+        </svg>
+        <div>
+          <h1>Enigma Rotor</h1>
+          <p class="subtitle">Stepped-Gear Substitution Cipher &amp; Cribs-Cracking Puzzle</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Intercept</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Crib</span><span id="hud-crib" class="value">WEATHER</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="rotor-board">
+        <div class="rotors-row">
+          <div class="rotor-box">
+            <span class="rotor-label">Rotor I (Slow)</span>
+            <div class="rotor-ctrl">
+              <button class="btn secondary" data-rotor="0" data-dir="-1" type="button">-</button>
+              <span id="r-val-0" class="rotor-letter">A</span>
+              <button class="btn secondary" data-rotor="0" data-dir="1" type="button">+</button>
+            </div>
+          </div>
+          <div class="rotor-box">
+            <span class="rotor-label">Rotor II (Mid)</span>
+            <div class="rotor-ctrl">
+              <button class="btn secondary" data-rotor="1" data-dir="-1" type="button">-</button>
+              <span id="r-val-1" class="rotor-letter">A</span>
+              <button class="btn secondary" data-rotor="1" data-dir="1" type="button">+</button>
+            </div>
+          </div>
+          <div class="rotor-box">
+            <span class="rotor-label">Rotor III (Fast)</span>
+            <div class="rotor-ctrl">
+              <button class="btn secondary" data-rotor="2" data-dir="-1" type="button">-</button>
+              <span id="r-val-2" class="rotor-letter">A</span>
+              <button class="btn secondary" data-rotor="2" data-dir="1" type="button">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cipher-card">
+          <h3>Ciphertext</h3>
+          <p id="ciphertext-box" class="mono-box"></p>
+          <h3>Live Decrypted Output</h3>
+          <p id="plaintext-box" class="mono-box accent"></p>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-hint" class="btn secondary" type="button">Sweep Rotor III</button>
+          <button id="btn-next" class="btn primary" type="button" disabled>Next Intercept</button>
+        </div>
+        <div id="status-banner" class="status-banner">Align the 3 rotors until the crib appears in the decrypted output.</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Enigma Rotor</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Stepped Rotors:</strong> Each letter steps Rotor III by 1, and notches carry to Rotor II and Rotor I.</li>
+          <li><strong>Crib Cracking:</strong> Adjust the starting rotor positions until the known crib word appears cleanly in the decrypted text.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
