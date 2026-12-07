@@ -1,0 +1,11 @@
+{
+  "id": "furnace-bessemer_babin123456",
+  "title": "Furnace Bessemer",
+  "description": "Blast-air oxygen-blow and carbon-burnout steelmaking arcade. Control tuyere air blast, monitor flame spectroscopy, and pour molten steel at target carbon%.",
+  "category": "Arcade",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust tuyere air blast, add spiegeleisen, and tap converter at target carbon%.",
+  "tags": ["arcade", "metallurgy", "steel", "simulation", "timing"]
+}
