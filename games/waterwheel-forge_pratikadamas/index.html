@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waterwheel Forge — Trip-Hammer Sluice &amp; Damascus Billet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wf-shell">
+    <header class="wf-header">
+      <div class="wf-brand">
+        <span class="wf-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 12l-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/>
+            <path d="M17.64 15L22 10.64"/>
+            <path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="wf-title">Waterwheel Forge</h1>
+          <p class="wf-sub" id="wf-stage-title">Order 1: Camp Knife</p>
+        </div>
+      </div>
+
+      <div class="wf-hud">
+        <div class="wf-metric">
+          <span class="wf-metric-label">Billet Temp</span>
+          <strong id="wf-temp">1150 C</strong>
+        </div>
+        <div class="wf-metric">
+          <span class="wf-metric-label">Accuracy</span>
+          <strong id="wf-acc">0%</strong>
+        </div>
+        <div class="wf-metric">
+          <span class="wf-metric-label">Wheel RPM</span>
+          <strong id="wf-rpm">0</strong>
+        </div>
+      </div>
+
+      <div class="wf-actions">
+        <button type="button" id="wf-reheat-btn" class="wf-btn wf-btn-amber" title="Reheat in Hearth (F)">
+          <span>[F] Reheat</span>
+        </button>
+        <button type="button" id="wf-finish-btn" class="wf-btn wf-btn-emerald" title="Finish Blade (Space)">
+          <span>Finish Blade</span>
+        </button>
+        <button type="button" id="wf-reset-btn" class="wf-btn" title="Reset Billet (R)">
+          <span>Reset</span>
+        </button>
+        <button type="button" id="wf-levels-btn" class="wf-btn" title="Select Order">
+          <span>Orders (12)</span>
+        </button>
+        <button type="button" id="wf-help-btn" class="wf-btn wf-btn-accent" title="How to Play (H)">
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="wf-controls-bar">
+      <label class="wf-slider">Headrace Sluice (W/S): <strong id="wf-sluice-val">55%</strong>
+        <input id="wf-sluice" type="range" min="0" max="100" step="5" value="55">
+      </label>
+      <div class="wf-pos-badge">
+        Anvil Segment (A/D): <strong id="wf-seg">6 / 12</strong>
+      </div>
+    </div>
+
+    <main class="wf-stage-wrap">
+      <canvas id="wf-canvas" width="960" height="480"></canvas>
+      <div id="wf-overlay" class="wf-overlay wf-hidden" role="status" aria-live="polite">
+        <div class="wf-overlay-card">
+          <h2 id="wf-overlay-title">Blade Forged</h2>
+          <p id="wf-overlay-desc">Damascus profile drawn cleanly.</p>
+          <div class="wf-overlay-actions">
+            <button type="button" id="wf-next-btn" class="wf-btn wf-btn-accent">Next Order</button>
+            <button type="button" id="wf-retry-btn" class="wf-btn">Reforge</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="wf-footer">
+      <span>Slide billet (<strong>A/D</strong>) under the trip-hammer, regulate sluice (<strong>W/S</strong>), and reheat (<strong>F</strong>) before steel cools below 720 C.</span>
+      <span><strong>Space</strong> Finish | <strong>R</strong> Reset | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="wf-help-modal" class="wf-modal wf-hidden" role="dialog" aria-modal="true" aria-labelledby="wf-help-heading">
+    <div class="wf-modal-card">
+      <div class="wf-modal-head">
+        <h2 id="wf-help-heading">How to Play — Waterwheel Forge</h2>
+        <button type="button" id="wf-help-close" class="wf-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="wf-modal-body">
+        <p>Forge 12 master-blade Damascus profiles using a waterwheel-driven trip-hammer.</p>
+        <ul>
+          <li><strong>Headrace Sluice (W/S):</strong> Controls waterwheel RPM and trip-hammer blow cadence.</li>
+          <li><strong>Billet Position (A/D or Arrows):</strong> Slides the 12-segment steel billet across the anvil to draw out specific sections to match the cyan target profile.</li>
+          <li><strong>Black-Body Cooling &amp; Reheat (F):</strong> Hot steel (&ge;720 C) draws smoothly. Cold hammering causes cracks—press <code>F</code> to reheat in the hearth.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Selector Modal -->
+  <div id="wf-levels-modal" class="wf-modal wf-hidden" role="dialog" aria-modal="true" aria-labelledby="wf-levels-heading">
+    <div class="wf-modal-card">
+      <div class="wf-modal-head">
+        <h2 id="wf-levels-heading">Select Master-Blade Order (12 Commissions)</h2>
+        <button type="button" id="wf-levels-close" class="wf-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="wf-levels-grid" class="wf-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
