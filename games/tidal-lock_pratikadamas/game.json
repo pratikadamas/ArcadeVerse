@@ -1,0 +1,15 @@
+{
+  "title": "Tidal Lock",
+  "category": "Simulation",
+  "lucideIcon": "orbit",
+  "description": "Binary planet orbital sling and fuel-scoop slingshot arcade. Use Velocity-Verlet gravity, atmospheric aerobraking, and apoapsis/periapsis trajectory previews to skim fuel rings and reach extraction beacons across 12 challenges.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "WASD / Arrow Keys or Touch Pad: Fire Thrusters | Space: Pause | R: Reset | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Space",
+    "Physics",
+    "Orbital"
+  ]
+}

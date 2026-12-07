@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tidal Lock — Binary Planet Orbital Sling &amp; Fuel-Scoop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="tlk-shell">
+    <header class="tlk-header">
+      <div class="tlk-brand">
+        <span class="tlk-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="tlk-title">Tidal Lock</h1>
+          <p class="tlk-sub" id="tlk-stage-title">Challenge 1: Twin Dawn</p>
+        </div>
+      </div>
+
+      <div class="tlk-hud">
+        <div class="tlk-metric">
+          <span class="tlk-metric-label">Fuel</span>
+          <strong id="tlk-fuel">25 / 60%</strong>
+        </div>
+        <div class="tlk-metric">
+          <span class="tlk-metric-label">Speed</span>
+          <strong id="tlk-speed">0</strong>
+        </div>
+        <div class="tlk-metric">
+          <span class="tlk-metric-label">Scoop</span>
+          <strong id="tlk-scoop">Idle</strong>
+        </div>
+      </div>
+
+      <div class="tlk-actions">
+        <button type="button" id="tlk-pause-btn" class="tlk-btn" title="Pause / Resume (Space)">
+          <span id="tlk-pause-label">Pause</span>
+        </button>
+        <button type="button" id="tlk-reset-btn" class="tlk-btn" title="Reset Challenge (R)">
+          <span>Reset</span>
+        </button>
+        <button type="button" id="tlk-levels-btn" class="tlk-btn" title="Select Challenge">
+          <span>Challenges (12)</span>
+        </button>
+        <button type="button" id="tlk-help-btn" class="tlk-btn tlk-btn-accent" title="How to Play (H)">
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="tlk-stage-wrap">
+      <canvas id="tlk-canvas" width="960" height="520"></canvas>
+
+      <!-- Touch Thruster Pad -->
+      <div class="tlk-touch-pad" aria-label="Touch Thruster Controls">
+        <button type="button" class="tlk-pad-btn" data-dir="up" aria-label="Thrust Up">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+        <div class="tlk-pad-mid">
+          <button type="button" class="tlk-pad-btn" data-dir="left" aria-label="Thrust Left">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="tlk-pad-btn" data-dir="down" aria-label="Thrust Down">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button type="button" class="tlk-pad-btn" data-dir="right" aria-label="Thrust Right">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="tlk-overlay" class="tlk-overlay tlk-hidden" role="status" aria-live="polite">
+        <div class="tlk-overlay-card">
+          <h2 id="tlk-overlay-title">Extraction Complete</h2>
+          <p id="tlk-overlay-desc">Orbital slingshot and fuel scoop succeeded.</p>
+          <div class="tlk-overlay-actions">
+            <button type="button" id="tlk-next-btn" class="tlk-btn tlk-btn-accent">Next Challenge</button>
+            <button type="button" id="tlk-retry-btn" class="tlk-btn">Replay</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="tlk-footer">
+      <span>Skim cyan atmospheric rings to scoop fuel, then enter the green Extraction Beacon.</span>
+      <span><strong>WASD / Arrows</strong> Thrusters | <strong>Space</strong> Pause | <strong>R</strong> Reset | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="tlk-help-modal" class="tlk-modal tlk-hidden" role="dialog" aria-modal="true" aria-labelledby="tlk-help-heading">
+    <div class="tlk-modal-card">
+      <div class="tlk-modal-head">
+        <h2 id="tlk-help-heading">How to Play — Tidal Lock</h2>
+        <button type="button" id="tlk-help-close" class="tlk-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tlk-modal-body">
+        <p>Navigate a spacecraft through moving binary planet gravity wells across 12 orbital slingshot challenges.</p>
+        <ul>
+          <li><strong>Thrusters (WASD / Arrows / Touch Pad):</strong> Fire RCS thrusters to shape your orbit. Firing consumes a small amount of fuel.</li>
+          <li><strong>Fuel-Scoop Rings:</strong> Skim the glowing cyan upper-atmosphere rings around either binary planet to scoop fuel while aerobraking.</li>
+          <li><strong>Trajectory Preview:</strong> The dashed arc predicts your Velocity-Verlet path, marking Periapsis (Pe) and Apoapsis (Ap).</li>
+          <li><strong>Extraction:</strong> Once your fuel meets the target quota, fly into the green Extraction Beacon while avoiding planet surfaces and debris belts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Challenge Selector Modal -->
+  <div id="tlk-levels-modal" class="tlk-modal tlk-hidden" role="dialog" aria-modal="true" aria-labelledby="tlk-levels-heading">
+    <div class="tlk-modal-card">
+      <div class="tlk-modal-head">
+        <h2 id="tlk-levels-heading">Select Orbital Challenge (12 Missions)</h2>
+        <button type="button" id="tlk-levels-close" class="tlk-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="tlk-levels-grid" class="tlk-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
