@@ -1,0 +1,15 @@
+{
+  "title": "Waterwheel Forge",
+  "category": "Simulation",
+  "lucideIcon": "hammer",
+  "description": "Water-powered trip-hammer smithy game. Regulate headrace sluice cadence, position glowing steel billets under cam hammers, manage black-body cooling, and draw 12 Damascus blade profiles.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "A/D or Left/Right: Position Billet | W/S: Sluice Gate | F: Reheat in Hearth | Space: Finish Blade | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Crafting",
+    "Physics",
+    "Timing"
+  ]
+}
