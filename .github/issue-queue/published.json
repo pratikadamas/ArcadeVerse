@@ -4264,5 +4264,65 @@
     "title": "[Enhancement/UI]: Clean Network Offline / Online Status Banner Pill for PWA Sessions",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2715",
     "published_at": "2026-12-07T14:19:37.778Z"
+  },
+  {
+    "number": 2716,
+    "title": "[Enhancement/UX]: Game Session Mute-All Quick Toggle Button with Persistent State",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2716",
+    "published_at": "2026-12-07T14:29:38.555Z"
+  },
+  {
+    "number": 2717,
+    "title": "[Enhancement/Catalog]: Interactive Category Distribution Mini-Stats Bar Above Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2717",
+    "published_at": "2026-12-07T14:29:44.304Z"
+  },
+  {
+    "number": 2718,
+    "title": "[Enhancement/UI]: Game Card 'Copy Share Link' Button with Toast Feedback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2718",
+    "published_at": "2026-12-07T14:29:50.154Z"
+  },
+  {
+    "number": 2719,
+    "title": "[Enhancement/A11y]: High-Visibility Keyboard Focus Ring Customization Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2719",
+    "published_at": "2026-12-07T14:29:55.801Z"
+  },
+  {
+    "number": 2720,
+    "title": "[Enhancement/UX]: Recent Search History Chips (Max 5) with One-Click Clear",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2720",
+    "published_at": "2026-12-07T14:30:01.556Z"
+  },
+  {
+    "number": 2721,
+    "title": "[Enhancement/Catalog]: Empty Search State 'Suggested Top Games' Fallback Cards",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2721",
+    "published_at": "2026-12-07T14:30:07.324Z"
+  },
+  {
+    "number": 2722,
+    "title": "[Enhancement/UI]: Leaderboard Top-3 Podium Highlight & Rank Delta Badges",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2722",
+    "published_at": "2026-12-07T14:30:13.251Z"
+  },
+  {
+    "number": 2723,
+    "title": "[Enhancement/UX]: In-Modal Game Controls Quick-Reference Drawer Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2723",
+    "published_at": "2026-12-07T14:30:18.932Z"
+  },
+  {
+    "number": 2724,
+    "title": "[Enhancement/A11y]: Smooth Font-Size Stepper (100% / 115% / 130%) in Accessibility Hub",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2724",
+    "published_at": "2026-12-07T14:30:24.828Z"
+  },
+  {
+    "number": 2725,
+    "title": "[Enhancement/UI]: Game Card Favorite Heart Pop Micro-Animation (Reduced-Motion Safe)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2725",
+    "published_at": "2026-12-07T14:30:30.579Z"
   }
 ]
