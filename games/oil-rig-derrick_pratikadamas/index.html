@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oil Rig Derrick — Mud-Pump Pressure &amp; Drill-String Torque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ord-shell">
+    <header class="ord-header">
+      <div class="ord-brand">
+        <span class="ord-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L6 22h12L12 2z"/>
+            <line x1="8.5" y1="14" x2="15.5" y2="14"/>
+            <line x1="12" y1="2" x2="12" y2="22"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="ord-title">Oil Rig Derrick</h1>
+          <p class="ord-sub" id="ord-stage-title">Borehole 1: Shallow Sandstone</p>
+        </div>
+      </div>
+
+      <div class="ord-hud">
+        <div class="ord-metric">
+          <span class="ord-metric-label">Depth</span>
+          <strong id="ord-depth">0 / 800 m</strong>
+        </div>
+        <div class="ord-metric">
+          <span class="ord-metric-label">Bit Temp</span>
+          <strong id="ord-temp">25%</strong>
+        </div>
+        <div class="ord-metric">
+          <span class="ord-metric-label">Gas Kick</span>
+          <strong id="ord-kick">0%</strong>
+        </div>
+      </div>
+
+      <div class="ord-actions">
+        <button type="button" id="ord-choke-btn" class="ord-btn ord-btn-amber" title="Choke Manifold (C)">
+          <span>[C] Choke: OFF</span>
+        </button>
+        <button type="button" id="ord-pause-btn" class="ord-btn" title="Pause / Resume (Space)">
+          <span id="ord-pause-label">Pause</span>
+        </button>
+        <button type="button" id="ord-reset-btn" class="ord-btn" title="Reset Borehole (R)">
+          <span>Reset</span>
+        </button>
+        <button type="button" id="ord-levels-btn" class="ord-btn" title="Select Borehole">
+          <span>Boreholes (12)</span>
+        </button>
+        <button type="button" id="ord-help-btn" class="ord-btn ord-btn-accent" title="How to Play (H)">
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="ord-controls-bar">
+      <label class="ord-slider">Bit Weight (W/S): <strong id="ord-wob-val">40%</strong>
+        <input id="ord-wob" type="range" min="0" max="100" step="2" value="40">
+      </label>
+      <label class="ord-slider">Mud Pressure (A/D): <strong id="ord-mud-val">45 bar</strong>
+        <input id="ord-mud" type="range" min="10" max="120" step="2" value="45">
+      </label>
+      <div class="ord-window-badge">
+        Safe Window: <strong id="ord-window">25 - 65 bar</strong>
+      </div>
+    </div>
+
+    <main class="ord-stage-wrap">
+      <canvas id="ord-canvas" width="960" height="480"></canvas>
+      <div id="ord-overlay" class="ord-overlay ord-hidden" role="status" aria-live="polite">
+        <div class="ord-overlay-card">
+          <h2 id="ord-overlay-title">Target Depth Reached</h2>
+          <p id="ord-overlay-desc">Borehole cased safely without kick or strata fracture.</p>
+          <div class="ord-overlay-actions">
+            <button type="button" id="ord-next-btn" class="ord-btn ord-btn-accent">Next Borehole</button>
+            <button type="button" id="ord-retry-btn" class="ord-btn">Re-Drill</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="ord-footer">
+      <span>Keep Mud Pressure inside the Safe Window to prevent Gas Kicks (too low) or Strata Fracture (too high).</span>
+      <span><strong>W/S</strong> Bit Weight | <strong>A/D</strong> Mud Pressure | <strong>C</strong> Choke | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="ord-help-modal" class="ord-modal ord-hidden" role="dialog" aria-modal="true" aria-labelledby="ord-help-heading">
+    <div class="ord-modal-card">
+      <div class="ord-modal-head">
+        <h2 id="ord-help-heading">How to Play — Oil Rig Derrick</h2>
+        <button type="button" id="ord-help-close" class="ord-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="ord-modal-body">
+        <p>Drill through multi-strata geological formations to reach target depth across 12 borehole sites.</p>
+        <ul>
+          <li><strong>Bit Weight (W/S):</strong> Higher weight drills faster through hard rock, but heats up the drill bit. Ease off if Bit Temp approaches 100%.</li>
+          <li><strong>Mud-Pump Pressure (A/D):</strong> Must stay within the current stratum's Safe Window (above Pore Pressure, below Fracture Limit).</li>
+          <li><strong>Choke Manifold (C):</strong> If Mud Pressure drops below Pore Pressure, a Gas Kick builds up. Engage the Choke Manifold to bleed off kick pressure before a blowout!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Borehole Selector Modal -->
+  <div id="ord-levels-modal" class="ord-modal ord-hidden" role="dialog" aria-modal="true" aria-labelledby="ord-levels-heading">
+    <div class="ord-modal-card">
+      <div class="ord-modal-head">
+        <h2 id="ord-levels-heading">Select Borehole Target (12 Sites)</h2>
+        <button type="button" id="ord-levels-close" class="ord-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="ord-levels-grid" class="ord-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
