@@ -1,0 +1,11 @@
+{
+  "id": "kite-reel_babin123456",
+  "title": "Kite Reel",
+  "description": "Crosswind lift-to-drag tension and stunt-looping line arcade. Trim bridle angle, manage spool tension, and fly through aerial rings.",
+  "category": "Arcade",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust bridle angle and reel spool in/out to hit target rings without snapping the line.",
+  "tags": ["arcade", "physics", "kite", "aerodynamics", "wind"]
+}
