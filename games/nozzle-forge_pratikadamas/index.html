@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nozzle Forge — Waterjet Abrasive Cutting &amp; Tracing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="nf-shell">
+    <header class="nf-header">
+      <div class="nf-brand">
+        <span class="nf-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="22" y1="12" x2="18" y2="12"/>
+            <line x1="6" y1="12" x2="2" y2="12"/>
+            <line x1="12" y1="6" x2="12" y2="2"/>
+            <line x1="12" y1="22" x2="12" y2="18"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="nf-title">Nozzle Forge</h1>
+          <p class="nf-sub" id="nf-stage-title">Part 1: Gusset Plate</p>
+        </div>
+      </div>
+
+      <div class="nf-hud">
+        <div class="nf-metric">
+          <span class="nf-metric-label">Cut Progress</span>
+          <strong id="nf-prog">0%</strong>
+        </div>
+        <div class="nf-metric">
+          <span class="nf-metric-label">Kerf Accuracy</span>
+          <strong id="nf-acc">100%</strong>
+        </div>
+        <div class="nf-metric">
+          <span class="nf-metric-label">Garnet</span>
+          <strong id="nf-garnet">100%</strong>
+        </div>
+      </div>
+
+      <div class="nf-actions">
+        <button type="button" id="nf-finish-btn" class="nf-btn nf-btn-emerald" title="Inspect &amp; Finish (Space)">
+          <span>Inspect Cut</span>
+        </button>
+        <button type="button" id="nf-reset-btn" class="nf-btn" title="Reset Plate (R)">
+          <span>Reset</span>
+        </button>
+        <button type="button" id="nf-levels-btn" class="nf-btn" title="Select Part Template">
+          <span>Parts (12)</span>
+        </button>
+        <button type="button" id="nf-help-btn" class="nf-btn nf-btn-accent" title="How to Play (H)">
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nf-controls-bar">
+      <label class="nf-slider">Garnet Feed (W/S): <strong id="nf-feed-val">100%</strong>
+        <input id="nf-feed" type="range" min="50" max="150" step="10" value="100">
+      </label>
+      <div class="nf-lag-badge">
+        Stream Lag: <strong id="nf-lag">0.0 px</strong>
+      </div>
+    </div>
+
+    <main class="nf-stage-wrap">
+      <canvas id="nf-canvas" width="960" height="480"></canvas>
+      <div id="nf-overlay" class="nf-overlay nf-hidden" role="status" aria-live="polite">
+        <div class="nf-overlay-card">
+          <h2 id="nf-overlay-title">Part Cut Approved</h2>
+          <p id="nf-overlay-desc">Kerf tolerance matched within spec.</p>
+          <div class="nf-overlay-actions">
+            <button type="button" id="nf-next-btn" class="nf-btn nf-btn-accent">Next Part</button>
+            <button type="button" id="nf-retry-btn" class="nf-btn">Re-Cut</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="nf-footer">
+      <span>Click and drag along the cyan template path; slow down around tight corners to minimize bottom stream-lag!</span>
+      <span><strong>W/S</strong> Garnet Feed | <strong>Space</strong> Inspect | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="nf-help-modal" class="nf-modal nf-hidden" role="dialog" aria-modal="true" aria-labelledby="nf-help-heading">
+    <div class="nf-modal-card">
+      <div class="nf-modal-head">
+        <h2 id="nf-help-heading">How to Play — Nozzle Forge</h2>
+        <button type="button" id="nf-help-close" class="nf-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="nf-modal-body">
+        <p>Trace 12 titanium and steel part templates using a high-pressure CNC abrasive waterjet.</p>
+        <ul>
+          <li><strong>Precision Tracing:</strong> Click and drag the nozzle along the cyan template outline until Cut Progress reaches 100%.</li>
+          <li><strong>Stream-Lag Physics:</strong> Moving too fast causes the bottom kerf stream (amber) to lag behind the nozzle, cutting inside tight corners. Slow down on corners!</li>
+          <li><strong>Garnet Feed (W/S):</strong> Higher garnet feed reduces stream lag, but consumes hopper garnet faster.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part Selector Modal -->
+  <div id="nf-levels-modal" class="nf-modal nf-hidden" role="dialog" aria-modal="true" aria-labelledby="nf-levels-heading">
+    <div class="nf-modal-card">
+      <div class="nf-modal-head">
+        <h2 id="nf-levels-heading">Select Part Template (12 Designs)</h2>
+        <button type="button" id="nf-levels-close" class="nf-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="nf-levels-grid" class="nf-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
