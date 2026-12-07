@@ -1,0 +1,15 @@
+{
+  "title": "Lathe Turner",
+  "category": "Simulation",
+  "lucideIcon": "scissors",
+  "description": "High-speed woodturning chisel and spindle-contour crafting game. Guide gouge and skew chisels along a spinning hardwood blank, manage RPM and chisel-catch kickback, and match 12 architectural baluster blueprints.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "Drag on Blank: Carve Wood | 1/2: Gouge / Skew Chisel | W/S: RPM | Space: Finish & Score | R: Reset | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Crafting",
+    "Physics",
+    "Arcade"
+  ]
+}
