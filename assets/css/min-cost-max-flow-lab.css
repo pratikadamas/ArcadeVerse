@@ -1,0 +1,244 @@
+/**
+ * Min-Cost Max-Flow Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.mcmf-lab {
+  --mcmf-bg: #0b1220;
+  --mcmf-panel: #111a2e;
+  --mcmf-edge: #64748b;
+  --mcmf-node: #1e293b;
+  --mcmf-text: #e2e8f0;
+  --mcmf-path: #38bdf8;
+  --mcmf-refund: #fbbf24;
+  --mcmf-saturated: #34d399;
+  --mcmf-source: #34d399;
+  --mcmf-muted: #a8b3c7;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--mcmf-bg);
+  color: var(--mcmf-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+.mcmf-lab *,
+.mcmf-lab *::before,
+.mcmf-lab *::after {
+  box-sizing: border-box;
+}
+
+.mcmf-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.mcmf-intro,
+.mcmf-help,
+.mcmf-note {
+  margin: 0;
+  color: var(--mcmf-muted);
+  font-size: 0.9rem;
+}
+
+.mcmf-note {
+  color: var(--mcmf-refund);
+}
+
+.mcmf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.mcmf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--mcmf-muted);
+}
+
+.mcmf-field input,
+.mcmf-field select,
+.mcmf-table input {
+  min-height: 40px;
+  padding: 6px 8px;
+  background: var(--mcmf-node);
+  color: var(--mcmf-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.mcmf-field input {
+  width: 84px;
+}
+
+.mcmf-field select {
+  max-width: 100%;
+}
+
+.mcmf-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mcmf-btn:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.mcmf-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mcmf-small {
+  padding: 4px 10px;
+  background: #334155;
+  border-color: #475569;
+}
+
+.mcmf-lab button:focus-visible,
+.mcmf-lab input:focus-visible,
+.mcmf-lab select:focus-visible,
+.mcmf-canvas:focus-visible {
+  outline: 3px solid var(--mcmf-refund);
+  outline-offset: 2px;
+}
+
+.mcmf-canvas {
+  display: block;
+  width: 100%;
+  height: 420px;
+  background: var(--mcmf-bg);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+
+.mcmf-readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mcmf-stat {
+  padding: 10px 12px;
+  background: var(--mcmf-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.mcmf-stat strong {
+  display: block;
+  color: var(--mcmf-saturated);
+}
+
+.mcmf-big {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.mcmf-sub {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mcmf-table-wrap {
+  max-height: 260px;
+  overflow: auto;
+  background: var(--mcmf-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+}
+
+.mcmf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.mcmf-table th,
+.mcmf-table td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+  white-space: nowrap;
+}
+
+.mcmf-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--mcmf-panel);
+  color: var(--mcmf-muted);
+}
+
+.mcmf-table input {
+  width: 72px;
+}
+
+.mcmf-log {
+  margin: 0;
+  padding: 8px 8px 8px 36px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: var(--mcmf-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--mcmf-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .mcmf-lab {
+    padding: 12px;
+  }
+
+  .mcmf-readout {
+    grid-template-columns: 1fr;
+  }
+
+  .mcmf-canvas {
+    height: 380px;
+  }
+
+  .mcmf-controls .mcmf-btn {
+    flex: 1 1 140px;
+  }
+
+  .mcmf-controls .mcmf-field {
+    flex: 1 1 120px;
+  }
+
+  .mcmf-field input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcmf-btn {
+    transition: none;
+  }
+}
