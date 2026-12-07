@@ -4024,5 +4024,65 @@
     "title": "[New Game]: 'Telescope Mirror' — Hexagonal Segmented-Optics Phasing & Adaptive Wavefront",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2675",
     "published_at": "2026-12-07T10:41:06.721Z"
+  },
+  {
+    "number": 2676,
+    "title": "[New Game]: 'Undersea Cable' — Telegraph Trencher Plow Tension & Repeater Laying Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2676",
+    "published_at": "2026-12-07T11:03:47.916Z"
+  },
+  {
+    "number": 2677,
+    "title": "[New Game]: 'Venturi Carburetor' — Jet-Needle Fuel-Air Mixture & Manifold Icing Engine Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2677",
+    "published_at": "2026-12-07T11:03:53.703Z"
+  },
+  {
+    "number": 2678,
+    "title": "[New Game]: 'Waveguide Tuner' — Sliding-Short Impedance Matching & Magnetron Pulse Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2678",
+    "published_at": "2026-12-07T11:03:59.475Z"
+  },
+  {
+    "number": 2679,
+    "title": "[New Game]: 'Yagi Antenna' — Directional Boom Element-Spacing & Azimuth Foxhunt Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2679",
+    "published_at": "2026-12-07T11:04:05.126Z"
+  },
+  {
+    "number": 2680,
+    "title": "[New Game]: 'Zeppelin Trim' — Rigid-Airship Helium Cell Buoyancy & Elevator-Pitch Flight",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2680",
+    "published_at": "2026-12-07T11:04:10.978Z"
+  },
+  {
+    "number": 2681,
+    "title": "[Feature/Audio]: Polyphonic Buchla-Style Random-Source Sample-and-Hold & Slew-Limiter Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2681",
+    "published_at": "2026-12-07T11:04:17.088Z"
+  },
+  {
+    "number": 2682,
+    "title": "[Feature/Audio]: Real-Time Spectral Phase-Vocoder Pitch & Robotization Effects Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2682",
+    "published_at": "2026-12-07T11:04:22.776Z"
+  },
+  {
+    "number": 2683,
+    "title": "[Feature/Audio]: Dynamic Psychoacoustic Schroeder-Phase Harmonic Crest-Factor Minimizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2683",
+    "published_at": "2026-12-07T11:04:28.658Z"
+  },
+  {
+    "number": 2684,
+    "title": "[Feature/Audio]: Polyphonic Nonlinear Moog-Style Diode-Clipper & Asymmetric Bias Overdrive",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2684",
+    "published_at": "2026-12-07T11:04:34.326Z"
+  },
+  {
+    "number": 2685,
+    "title": "[Feature/Audio]: Interactive Binaural HRTF ITD/ILD Azimuth & Elevation Headphone Panner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2685",
+    "published_at": "2026-12-07T11:04:40.087Z"
   }
 ]
