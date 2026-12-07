@@ -1,0 +1,185 @@
+/**
+ * Disjoint-Set Union (Union-Find) Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.dsu-lab {
+  --dsu-bg: #0b1220;
+  --dsu-panel: #111a2e;
+  --dsu-edge: #64748b;
+  --dsu-node: #1e293b;
+  --dsu-text: #e2e8f0;
+  --dsu-root: #34d399;
+  --dsu-path: #38bdf8;
+  --dsu-rewired: #fbbf24;
+  --dsu-select: #f8fafc;
+  --dsu-muted: #a8b3c7;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--dsu-bg);
+  color: var(--dsu-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+.dsu-lab *,
+.dsu-lab *::before,
+.dsu-lab *::after {
+  box-sizing: border-box;
+}
+
+.dsu-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.dsu-intro,
+.dsu-help {
+  margin: 0;
+  color: var(--dsu-muted);
+  font-size: 0.9rem;
+}
+
+.dsu-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.dsu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--dsu-muted);
+}
+
+.dsu-field input,
+.dsu-field select {
+  min-height: 40px;
+  padding: 6px 8px;
+  background: var(--dsu-node);
+  color: var(--dsu-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.dsu-field input {
+  width: 72px;
+}
+
+.dsu-strategy select {
+  max-width: 100%;
+}
+
+.dsu-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dsu-btn:hover {
+  background: #2563eb;
+}
+
+.dsu-lab button:focus-visible,
+.dsu-lab input:focus-visible,
+.dsu-lab select:focus-visible,
+.dsu-canvas:focus-visible {
+  outline: 3px solid var(--dsu-rewired);
+  outline-offset: 2px;
+}
+
+.dsu-canvas {
+  display: block;
+  width: 100%;
+  height: 520px;
+  background: var(--dsu-bg);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+
+.dsu-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dsu-stat {
+  padding: 10px 12px;
+  background: var(--dsu-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.dsu-stat strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--dsu-root);
+}
+
+.dsu-log-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.dsu-log {
+  margin: 0;
+  padding: 8px 8px 8px 32px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: var(--dsu-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--dsu-muted);
+}
+
+@media (max-width: 600px) {
+  .dsu-lab {
+    padding: 12px;
+  }
+
+  .dsu-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dsu-canvas {
+    height: 480px;
+  }
+
+  .dsu-controls .dsu-btn {
+    flex: 1 1 140px;
+  }
+
+  .dsu-strategy {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsu-btn {
+    transition: none;
+  }
+}
