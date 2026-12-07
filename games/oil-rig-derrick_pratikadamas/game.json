@@ -1,0 +1,15 @@
+{
+  "title": "Oil Rig Derrick",
+  "category": "Simulation",
+  "lucideIcon": "gauge",
+  "description": "Deep-drilling engineering arcade. Balance rotary bit weight, drilling-mud hydrostatic pressure, bit temperature, and choke-manifold kick control across 12 geological borehole targets.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "W/S: Bit Weight (WOB) | A/D: Mud Pump Pressure | C: Choke Manifold | Space: Pause | R: Reset | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Engineering",
+    "Arcade",
+    "Physics"
+  ]
+}
