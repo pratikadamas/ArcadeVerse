@@ -1,0 +1,15 @@
+{
+  "title": "Noria Wheel",
+  "category": "Simulation",
+  "lucideIcon": "droplets",
+  "description": "Historic hydraulic waterwheel puzzle. Space bamboo lifting-buckets, balance river-paddle impulse against bucket-load torque, and align aqueduct troughs to irrigate terraced hillside crops across 14 river-valley farms.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "Click Rim Slot: Toggle Bamboo Bucket | A/D or Left/Right: Align Trough | W/S: Weir Flow | Tab: Switch Terrace Sluice | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Puzzle",
+    "Physics",
+    "Hydraulics"
+  ]
+}
