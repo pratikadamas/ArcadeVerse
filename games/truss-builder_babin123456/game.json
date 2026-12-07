@@ -1,0 +1,11 @@
+{
+  "id": "truss-builder_babin123456",
+  "title": "Truss Builder",
+  "description": "Warren-girder tension/compression and dynamic train-load test puzzle. Construct triangulated bridge trusses and carry heavy locomotives across the canyon.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Click truss joints to place steel members, then run the dynamic train-load test.",
+  "tags": ["puzzle", "physics", "bridge", "truss", "engineering"]
+}
