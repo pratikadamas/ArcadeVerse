@@ -1,0 +1,163 @@
+/* png-chunk-inspector.css */
+#png-chunk-inspector, .pci-root {
+  --pci-bg: #0b1017;
+  --pci-panel: #111a27;
+  --pci-line: #1e293b;
+  --pci-text: #e2e8f0;
+  --pci-muted: #94a3b8;
+  --pci-accent: #38bdf8;
+  --pci-ok: #4ade80;
+  --pci-bad: #f87171;
+  --pci-warn: #fbbf24;
+  background: var(--pci-bg);
+  color: var(--pci-text);
+  border: 1px solid var(--pci-line);
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 880px;
+  margin: 16px auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.pci-root *, .pci-root *::before, .pci-root *::after { box-sizing: border-box; }
+
+.pci-title { font-size: 20px; margin: 0 0 12px; font-weight: 700; }
+.pci-sub { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pci-muted); margin: 20px 0 8px; font-weight: 600; }
+.pci-minor { font-size: 13px; margin: 12px 0 6px; color: var(--pci-text); }
+.pci-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.pci-empty { color: var(--pci-muted); margin: 0; }
+
+.pci-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--pci-panel);
+  border: 2px dashed var(--pci-line);
+  border-radius: 8px;
+  min-width: 0;
+}
+.pci-drop-active { border-color: var(--pci-accent); }
+.pci-label { font-size: 12px; color: var(--pci-muted); font-weight: 600; }
+.pci-hint { margin: 0; font-size: 12px; color: var(--pci-muted); }
+.pci-file {
+  width: 100%;
+  max-width: 100%;
+  color: var(--pci-text);
+  font-size: 13px;
+}
+.pci-file:focus-visible, .pci-btn:focus-visible, .pci-rows:focus-visible {
+  outline: 2px solid var(--pci-accent);
+  outline-offset: 2px;
+}
+
+.pci-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pci-btn {
+  background: var(--pci-accent);
+  color: #04202e;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.pci-btn:hover { filter: brightness(1.1); }
+.pci-btn-quiet { background: transparent; color: var(--pci-text); border: 1px solid var(--pci-line); }
+
+.pci-status {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--pci-line);
+  border-left-width: 4px;
+  background: var(--pci-panel);
+  overflow-wrap: anywhere;
+}
+.pci-status-ok { border-left-color: var(--pci-ok); }
+.pci-status-bad { border-left-color: var(--pci-bad); color: var(--pci-bad); }
+
+.pci-results { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pci-row {
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--pci-panel);
+  border: 1px solid var(--pci-line);
+  border-radius: 6px;
+}
+.pci-term { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pci-muted); overflow-wrap: anywhere; }
+.pci-value { margin: 2px 0 0; font-size: 14px; }
+
+.pci-chunks, .pci-issues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pci-chunk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 6px 10px;
+  background: var(--pci-panel);
+  border: 1px solid var(--pci-line);
+  border-left-width: 4px;
+  border-radius: 6px;
+  min-width: 0;
+}
+.pci-chunk-ok { border-left-color: var(--pci-ok); }
+.pci-chunk-bad { border-left-color: var(--pci-bad); }
+.pci-chunk-type { font-weight: 700; min-width: 4ch; }
+.pci-chunk-meta { color: var(--pci-muted); white-space: pre-wrap; }
+.pci-chip {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--pci-ok);
+  color: var(--pci-ok);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.pci-chip-bad { border-color: var(--pci-bad); color: var(--pci-bad); }
+
+.pci-extra { min-width: 0; }
+.pci-swatches { display: flex; flex-wrap: wrap; gap: 2px; }
+.pci-swatch { width: 14px; height: 14px; border-radius: 2px; border: 1px solid var(--pci-line); }
+
+.pci-zline { margin: 0 0 8px; color: var(--pci-muted); font-size: 13px; }
+.pci-bar-line { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; min-width: 0; }
+.pci-bar-name { flex: 0 0 96px; font-size: 13px; }
+.pci-bar-track { flex: 1 1 auto; min-width: 0; height: 10px; background: var(--pci-panel); border: 1px solid var(--pci-line); border-radius: 5px; overflow: hidden; }
+.pci-bar-fill { display: block; height: 100%; background: var(--pci-accent); transition: width 0.2s ease; }
+.pci-bar-count { flex: 0 0 4ch; text-align: right; }
+
+.pci-rows {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--pci-panel);
+  border: 1px solid var(--pci-line);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.pci-issue { padding: 6px 10px; border: 1px solid var(--pci-line); border-left-width: 4px; border-radius: 6px; background: var(--pci-panel); overflow-wrap: anywhere; }
+.pci-issue-error { border-left-color: var(--pci-bad); }
+.pci-issue-warning { border-left-color: var(--pci-warn); }
+.pci-issue-ok { border-left-color: var(--pci-ok); }
+
+@media (max-width: 640px) {
+  .pci-results { grid-template-columns: 1fr; }
+  #png-chunk-inspector, .pci-root { padding: 12px; margin: 8px; }
+  .pci-bar-name { flex-basis: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pci-bar-fill, .pci-btn { transition: none; }
+}
