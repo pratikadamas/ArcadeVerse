@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydrofoil Craft — Foil-Lift &amp; Wave-Skipping Racer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
+          <path d="M4 12h13l3-4H7z" />
+          <path d="M10 12v4M15 12v4" />
+        </svg>
+        <div>
+          <h1>Hydrofoil Craft</h1>
+          <p class="subtitle">Foil-Lift Takeoff Speed &amp; Wave-Skipping Archipelago Racer</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Leg</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Speed</span><span id="hud-speed" class="value">0 kts</span></div>
+        <div class="stat"><span class="label">Ride Height</span><span id="hud-height" class="value">0.0 m</span></div>
+        <div class="stat"><span class="label">Distance</span><span id="hud-dist" class="value">0 / 600 m</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="foil-canvas" width="840" height="500"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Helm &amp; Foil Trim</h2>
+          <label class="control-row">
+            <span>Throttle: <strong id="val-throttle">45%</strong></span>
+            <input id="ctrl-throttle" type="range" min="0" max="100" step="1" value="45" />
+          </label>
+          <label class="control-row">
+            <span>Foil Pitch Trim: <strong id="val-pitch">+2.5 deg</strong></span>
+            <input id="ctrl-pitch" type="range" min="-4" max="10" step="0.5" value="2.5" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-start" class="btn primary" type="button">Launch Run</button>
+            <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Leg</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Race Telemetry</h2>
+          <p id="target-desc" class="target-text">Reach takeoff speed (18 kts) to lift the hull clear of wave drag and finish 600 m.</p>
+          <div id="status-banner" class="status-banner">Set throttle and foil pitch, then launch!</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Hydrofoil Craft</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Foil Lift:</strong> Above 18 kts, positive foil pitch lifts the hull out of the water, slashing drag.</li>
+          <li><strong>Wave Skipping:</strong> Keep ride height between 0.3 m and 1.8 m so the foil stays submerged without breaching.</li>
+          <li><strong>Cavitation:</strong> Excessive pitch at high speed causes ventilation; trim back to 2-4 deg once airborne.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
