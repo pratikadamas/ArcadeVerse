@@ -4144,5 +4144,65 @@
     "title": "[Feature/Physics]: 2D Orbital Lambert-Problem Targeting & Hohmann Transfer Planner",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2695",
     "published_at": "2026-12-07T13:21:00.315Z"
+  },
+  {
+    "number": 2696,
+    "title": "[Feature/Physics]: 2D Coupled Pendulum-Cart & Double-Well Duffing Chaos Attractor Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2696",
+    "published_at": "2026-12-07T13:29:13.906Z"
+  },
+  {
+    "number": 2697,
+    "title": "[Feature/Physics]: 2D Elastic-Collision Billiard Dynamics & Sinai Chaos Divergence Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2697",
+    "published_at": "2026-12-07T13:29:19.468Z"
+  },
+  {
+    "number": 2698,
+    "title": "[Feature/Physics]: 2D Active-Matter Vicsek Flocking & Topological Phase-Transition Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2698",
+    "published_at": "2026-12-07T13:29:25.276Z"
+  },
+  {
+    "number": 2699,
+    "title": "[Feature/Algorithms]: A* vs. D* Lite Incremental Dynamic Replanning Maze Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2699",
+    "published_at": "2026-12-07T13:29:31.408Z"
+  },
+  {
+    "number": 2700,
+    "title": "[Feature/Algorithms]: Splay Tree Self-Adjusting Zig-Zig / Zig-Zag Rotation Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2700",
+    "published_at": "2026-12-07T13:29:37.030Z"
+  },
+  {
+    "number": 2701,
+    "title": "[Feature/Algorithms]: Ford-Fulkerson / Stoer-Wagner Global Min-Cut Graph Contraction Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2701",
+    "published_at": "2026-12-07T13:29:42.675Z"
+  },
+  {
+    "number": 2702,
+    "title": "[Feature/Algorithms]: R-Tree Spatial Bounding-Box Index & Nearest-Rectangle Query Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2702",
+    "published_at": "2026-12-07T13:29:48.267Z"
+  },
+  {
+    "number": 2703,
+    "title": "[Feature/Algorithms]: Earley & CYK Context-Free Grammar (CFG) Parse-Chart Table Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2703",
+    "published_at": "2026-12-07T13:29:53.978Z"
+  },
+  {
+    "number": 2704,
+    "title": "[Feature/Algorithms]: Van Emde Boas (vEB) Tree O(log log U) Successor & Predecessor Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2704",
+    "published_at": "2026-12-07T13:29:59.525Z"
+  },
+  {
+    "number": 2705,
+    "title": "[Feature/Tools]: Pure-JS MIDI Standard File (SMF) Track Chunk & Delta-Time VLQ Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2705",
+    "published_at": "2026-12-07T13:30:05.114Z"
   }
 ]
