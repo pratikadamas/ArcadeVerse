@@ -1,0 +1,11 @@
+{
+  "id": "lockbox-dial_babin123456",
+  "title": "Lockbox Dial",
+  "description": "Safe-cracking vernier-flywheel and contact-point click arcade. Feel gate notches, align 3 tumbler wheels, and pop the bolt.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Spin the vernier dial left/right, lock each tumbler gate, and pull the safe handle.",
+  "tags": ["puzzle", "safe", "dial", "arcade", "precision"]
+}
