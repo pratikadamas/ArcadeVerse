@@ -1,0 +1,15 @@
+{
+  "title": "Nozzle Forge",
+  "category": "Simulation",
+  "lucideIcon": "crosshair",
+  "description": "Industrial CNC waterjet cutting arcade. Balance garnet abrasive feed, traverse speed, and stream-lag kerf compensation around tight corners across 12 titanium and steel part templates.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "Drag Mouse: Cut Along Template | W/S: Garnet Feed | Space: Inspect & Finish | R: Reset | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Precision",
+    "CNC",
+    "Arcade"
+  ]
+}
