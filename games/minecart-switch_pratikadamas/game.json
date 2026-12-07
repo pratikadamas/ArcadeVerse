@@ -1,0 +1,15 @@
+{
+  "title": "Minecart Switch",
+  "category": "Puzzle",
+  "lucideIcon": "git-branch",
+  "description": "Underground gravity-rail routing game. Manage handbrake thermal fade and throw spring-loaded track switches to deliver ore carts to matching smelters across 12 mine-shaft networks.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "Click Switch or 1-4: Throw Track Switch | Hold Space: Handbrake | R: Reset | H: How to Play",
+  "tags": [
+    "Puzzle",
+    "Physics",
+    "Routing",
+    "Arcade"
+  ]
+}
