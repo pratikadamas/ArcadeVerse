@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xenon Thruster — Hall-Effect Station-Keeping Orbit Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="xt-shell">
+    <header class="xt-header">
+      <div class="xt-brand">
+        <span class="xt-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="xt-title">Xenon Thruster</h1>
+          <p class="xt-sub" id="xt-stage-title">Shift 1: Equinox Slot</p>
+        </div>
+      </div>
+
+      <div class="xt-hud">
+        <div class="xt-metric">
+          <span class="xt-metric-label">Xenon</span>
+          <strong id="xt-xenon">100%</strong>
+        </div>
+        <div class="xt-metric">
+          <span class="xt-metric-label">Battery</span>
+          <strong id="xt-batt">100%</strong>
+        </div>
+        <div class="xt-metric">
+          <span class="xt-metric-label">Solar</span>
+          <strong id="xt-solar">Sunlit</strong>
+        </div>
+        <div class="xt-metric">
+          <span class="xt-metric-label">Shift Left</span>
+          <strong id="xt-timer">24.0s</strong>
+        </div>
+      </div>
+
+      <div class="xt-actions">
+        <button type="button" id="xt-pause-btn" class="xt-btn" title="Pause / Resume (Space)">
+          <span id="xt-pause-label">Pause</span>
+        </button>
+        <button type="button" id="xt-reset-btn" class="xt-btn" title="Reset Shift (R)">
+          <span>Reset</span>
+        </button>
+        <button type="button" id="xt-levels-btn" class="xt-btn" title="Select Shift">
+          <span>Shifts (12)</span>
+        </button>
+        <button type="button" id="xt-help-btn" class="xt-btn xt-btn-accent" title="How to Play (H)">
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="xt-controls-bar">
+      <label class="xt-slider">Anode Voltage (Q/E): <strong id="xt-volt-val">350 V</strong>
+        <input id="xt-volt" type="range" min="200" max="600" step="25" value="350">
+      </label>
+      <div class="xt-isp-badge">
+        Isp: <strong id="xt-isp">1850 s</strong> | Power Draw: <strong id="xt-pwr">1.0x</strong>
+      </div>
+    </div>
+
+    <main class="xt-stage-wrap">
+      <canvas id="xt-canvas" width="960" height="480"></canvas>
+      <div id="xt-overlay" class="xt-overlay xt-hidden" role="status" aria-live="polite">
+        <div class="xt-overlay-card">
+          <h2 id="xt-overlay-title">Shift Complete</h2>
+          <p id="xt-overlay-desc">Satellite held inside geostationary slot-box.</p>
+          <div class="xt-overlay-actions">
+            <button type="button" id="xt-next-btn" class="xt-btn xt-btn-accent">Next Shift</button>
+            <button type="button" id="xt-retry-btn" class="xt-btn">Replay Shift</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="xt-footer">
+      <span>Use <strong>WASD / Arrows</strong> to fire Hall thrusters and keep the satellite inside the cyan slot-box.</span>
+      <span><strong>Q/E</strong> Anode Voltage | <strong>Space</strong> Pause | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="xt-help-modal" class="xt-modal xt-hidden" role="dialog" aria-modal="true" aria-labelledby="xt-help-heading">
+    <div class="xt-modal-card">
+      <div class="xt-modal-head">
+        <h2 id="xt-help-heading">How to Play — Xenon Thruster</h2>
+        <button type="button" id="xt-help-close" class="xt-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="xt-modal-body">
+        <p>Maintain geostationary satellite station-keeping across 12 multi-week orbital shifts.</p>
+        <ul>
+          <li><strong>Orbital Slot-Box (WASD / Arrows):</strong> Counter East-West and North-South drift to stay inside the cyan slot-box.</li>
+          <li><strong>Anode Voltage (Q/E):</strong> Higher voltage boosts Specific Impulse (Isp) to save Xenon propellant, but draws more electrical power.</li>
+          <li><strong>Eclipse &amp; Battery DoD:</strong> During Earth Eclipse windows, firing the thruster drains the battery. Keep Battery above <strong>20%</strong> to avoid bus brownout!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shift Selector Modal -->
+  <div id="xt-levels-modal" class="xt-modal xt-hidden" role="dialog" aria-modal="true" aria-labelledby="xt-levels-heading">
+    <div class="xt-modal-card">
+      <div class="xt-modal-head">
+        <h2 id="xt-levels-heading">Select Station-Keeping Shift (12 Missions)</h2>
+        <button type="button" id="xt-levels-close" class="xt-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="xt-levels-grid" class="xt-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
