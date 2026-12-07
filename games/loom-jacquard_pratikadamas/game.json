@@ -1,0 +1,15 @@
+{
+  "title": "Loom Jacquard",
+  "category": "Puzzle",
+  "lucideIcon": "grid",
+  "description": "Jacquard-loom textile puzzle. Punch binary warp-lift cards and time flying-shuttle throws to weave 12 brocade pattern commissions with a live interlaced thread preview.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "Click Card Cell: Punch/Unpunch Hole | Space or Throw Shuttle: Weave Active Row | R: Reset Loom | H: How to Play",
+  "tags": [
+    "Puzzle",
+    "Rhythm",
+    "Pattern",
+    "Arcade"
+  ]
+}
