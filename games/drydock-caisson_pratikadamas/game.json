@@ -1,0 +1,15 @@
+{
+  "title": "Drydock Caisson",
+  "category": "Simulation",
+  "lucideIcon": "ship",
+  "description": "Naval drydock engineering puzzle. Position keel-crib blocks, trim port/starboard ballast, and sequence dewatering pumps to settle listing hulls upright across 12 ship-refit dockings.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "Click Floor Slot: Place/Remove Keel Block | 1: Port Ballast | 2: Main Dewater Pump | 3: Starboard Ballast | R: Reset | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Puzzle",
+    "Physics",
+    "Naval"
+  ]
+}
