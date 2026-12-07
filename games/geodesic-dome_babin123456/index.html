@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geodesic Dome — Strut-Length Hub Assembly &amp; Wind-Load Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 21 8.5 18 20 6 20 3 8.5" />
+          <path d="M12 2v18M3 8.5h18M6 20l6-11.5L18 20" />
+        </svg>
+        <div>
+          <h1>Geodesic Dome</h1>
+          <p class="subtitle">Triangulated Strut-Length Hub Assembly &amp; Wind-Load Sim</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Dome</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Struts</span><span id="hud-struts" class="value">0 / 12</span></div>
+        <div class="stat"><span class="label">Max Stress</span><span id="hud-stress" class="value">0%</span></div>
+        <div class="stat"><span class="label">Budget</span><span id="hud-budget" class="value">100</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="dome-canvas" width="840" height="540"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Strut &amp; Hub Controls</h2>
+          <label class="control-row">
+            <span>Strut Grade</span>
+            <select id="ctrl-grade">
+              <option value="alu">Aluminum 6061 (Light, Cost 8)</option>
+              <option value="steel">Chromoly Steel (Strong, Cost 14)</option>
+              <option value="ti">Titanium Alloy (Ultra, Cost 22)</option>
+            </select>
+          </label>
+          <label class="control-row">
+            <span>Wind Gust: <strong id="val-wind">65 km/h</strong></span>
+            <input id="ctrl-wind" type="range" min="20" max="180" step="5" value="65" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-test" class="btn primary" type="button">Run Wind Test</button>
+            <button id="btn-auto" class="btn secondary" type="button">Auto-Triangulate</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-reset" class="btn secondary" type="button">Reset Dome</button>
+            <button id="btn-next" class="btn accent" type="button" disabled>Next Dome</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Structural Brief</h2>
+          <p id="target-desc" class="target-text">Connect hub nodes into triangulated bays and survive the target wind gust below 95% stress.</p>
+          <div id="status-banner" class="status-banner">Click two hubs on the canvas to place a strut.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Geodesic Dome</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Triangulation:</strong> Click any hub node, then click an adjacent hub to add a strut. Triangles distribute wind loads evenly.</li>
+          <li><strong>Strut Grades:</strong> Aluminum is cheap; Chromoly Steel and Titanium resist higher wind-load stress.</li>
+          <li><strong>Wind Test:</strong> Run the wind-load simulation. Keep peak strut stress under 95% to certify the dome.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
