@@ -1,0 +1,22 @@
+.gc-synth {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gc-synth h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #38bdf8;
+}
+.gc-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+}
