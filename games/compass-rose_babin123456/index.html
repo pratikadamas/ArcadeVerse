@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compass Rose — Dead-Reckoning &amp; Reef Triangulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="12 5 14.5 12 12 19 9.5 12" />
+        </svg>
+        <div>
+          <h1>Compass Rose</h1>
+          <p class="subtitle">Dead-Reckoning Leeway-Drift &amp; Reef-Bearing Triangulation</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Chart</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Current</span><span id="hud-current" class="value">1.5 kts E</span></div>
+        <div class="stat"><span class="label">Distance</span><span id="hud-dist" class="value">0 nm</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="chart-canvas" width="800" height="520"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Helm &amp; Dead Reckoning</h2>
+          <label class="control-row">
+            <span>Compass Heading: <strong id="val-hdg">090 deg</strong></span>
+            <input id="ctrl-hdg" type="range" min="0" max="359" step="1" value="90" />
+          </label>
+          <label class="control-row">
+            <span>Boat Speed: <strong id="val-spd">6.0 kts</strong></span>
+            <input id="ctrl-spd" type="range" min="2" max="12" step="0.5" value="6" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-sail" class="btn primary" type="button">Set Sail</button>
+            <button id="btn-reset" class="btn secondary" type="button">Reset Chart</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Chart</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Navigator Log</h2>
+          <p id="target-desc" class="target-text">Reach the green harbor buoy while avoiding red reef shoals.</p>
+          <div id="status-banner" class="status-banner">Crab your heading into the current to compensate for leeway drift.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Compass Rose</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Leeway Drift:</strong> Tidal current pushes your vessel sideways. Aim slightly up-current of the harbor buoy.</li>
+          <li><strong>Reef Shoals:</strong> Avoid red reef circles; striking a shoal ends the leg.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
