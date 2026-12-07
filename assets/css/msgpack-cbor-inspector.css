@@ -1,0 +1,172 @@
+/* ArcadeVerse - MessagePack & CBOR Binary Stream Inspector Styles (Issue #2338) */
+
+.mci-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.mci-modal.is-open {
+  display: flex;
+}
+
+.mci-dialog {
+  width: min(940px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.mci-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.mci-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.mci-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.mci-close-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mci-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  overflow: auto;
+}
+
+.mci-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #1e293b;
+  color: #f8fafc;
+  font-family: monospace;
+  font-size: 0.84rem;
+}
+
+.mci-error {
+  color: #fda4af;
+  font-size: 0.8rem;
+}
+
+.mci-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mci-stat {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mci-stat span {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.mci-stat strong {
+  font-size: 0.86rem;
+  color: #38bdf8;
+}
+
+.mci-hover {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #34d399;
+}
+
+.mci-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mci-pane {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #020617;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.mci-pane h3 {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.mci-hex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-family: monospace;
+}
+
+.mci-byte {
+  padding: 3px 5px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  background: #1e293b;
+}
+
+.mci-kind-container { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
+.mci-kind-tag { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; }
+.mci-kind-str { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; }
+.mci-kind-int { background: rgba(245, 158, 11, 0.24); color: #fde68a; }
+.mci-kind-float { background: rgba(244, 63, 94, 0.25); color: #fecdd3; }
+.mci-kind-prim { background: rgba(20, 184, 166, 0.24); color: #99f6e4; }
+
+@media (max-width: 760px) {
+  .mci-grid {
+    grid-template-columns: 1fr;
+  }
+}
