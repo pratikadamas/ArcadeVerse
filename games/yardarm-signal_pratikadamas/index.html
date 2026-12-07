@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yardarm Signal — Fleet Flag-Hoist Halyard Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ys-shell">
+    <header class="ys-header">
+      <div class="ys-brand">
+        <span class="ys-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+            <line x1="4" y1="22" x2="4" y2="15"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="ys-title">Yardarm Signal</h1>
+          <p class="ys-sub" id="ys-stage-title">Dispatch 1: Line Ahead</p>
+        </div>
+      </div>
+
+      <div class="ys-hud">
+        <div class="ys-metric">
+          <span class="ys-metric-label">Orders</span>
+          <strong id="ys-orders">0 / 2</strong>
+        </div>
+        <div class="ys-metric">
+          <span class="ys-metric-label">Gale Haze</span>
+          <strong id="ys-haze">15%</strong>
+        </div>
+        <div class="ys-metric">
+          <span class="ys-metric-label">Cohesion</span>
+          <strong id="ys-cohesion">100%</strong>
+        </div>
+      </div>
+
+      <div class="ys-actions">
+        <button type="button" id="ys-hoist-btn" class="ys-btn ys-btn-amber" title="Hoist Signal (Space)">
+          <span>[Space] Hoist Signal</span>
+        </button>
+        <button type="button" id="ys-reset-btn" class="ys-btn" title="Reset Dispatch (R)">
+          <span>Reset</span>
+        </button>
+        <button type="button" id="ys-levels-btn" class="ys-btn" title="Select Dispatch">
+          <span>Dispatches (12)</span>
+        </button>
+        <button type="button" id="ys-help-btn" class="ys-btn ys-btn-accent" title="How to Play (H)">
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="ys-halyard-bar">
+      <button type="button" id="ys-hal-0" class="ys-btn ys-hal-btn">[1] Port Halyard: <strong id="ys-p0">0</strong></button>
+      <button type="button" id="ys-hal-1" class="ys-btn ys-hal-btn">[2] Main Halyard: <strong id="ys-p1">0</strong></button>
+      <button type="button" id="ys-hal-2" class="ys-btn ys-hal-btn">[3] Stbd Halyard: <strong id="ys-p2">0</strong></button>
+      <div class="ys-target-badge">Target Order: <strong id="ys-target-name">Turn 90 Port</strong> (<span id="ys-target-code">1 - 3 - 2</span>)</div>
+    </div>
+
+    <main class="ys-stage-wrap">
+      <canvas id="ys-canvas" width="960" height="480"></canvas>
+      <div id="ys-overlay" class="ys-overlay ys-hidden" role="status" aria-live="polite">
+        <div class="ys-overlay-card">
+          <h2 id="ys-overlay-title">Dispatch Executed</h2>
+          <p id="ys-overlay-desc">Fleet completed all formation maneuvers.</p>
+          <div class="ys-overlay-actions">
+            <button type="button" id="ys-next-btn" class="ys-btn ys-btn-accent">Next Dispatch</button>
+            <button type="button" id="ys-retry-btn" class="ys-btn">Replay</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="ys-footer">
+      <span>Cycle the three yardarm halyards (1, 2, 3) to match the Popham code, then press <strong>Space</strong> to hoist!</span>
+      <span><strong>R</strong> Reset | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="ys-help-modal" class="ys-modal ys-hidden" role="dialog" aria-modal="true" aria-labelledby="ys-help-heading">
+    <div class="ys-modal-card">
+      <div class="ys-modal-head">
+        <h2 id="ys-help-heading">How to Play — Yardarm Signal</h2>
+        <button type="button" id="ys-help-close" class="ys-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="ys-modal-body">
+        <p>Command a 5-ship naval line-of-battle across 12 dispatches by hoisting 3-pennant Popham signal codes.</p>
+        <ul>
+          <li><strong>Three Yardarm Halyards (1, 2, 3):</strong> Click any halyard button or press keys <code>1</code>, <code>2</code>, <code>3</code> to cycle numbered pennants (0-5).</li>
+          <li><strong>Hoist Signal (Space):</strong> Once your three pennants match the Target Order code, press <code>Space</code> or click <strong>Hoist Signal</strong> to turn the fleet!</li>
+          <li><strong>Gale Wind Haze:</strong> Rolling sea-spray haze reduces visibility; wrong hoists cost fleet cohesion.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dispatch Selector Modal -->
+  <div id="ys-levels-modal" class="ys-modal ys-hidden" role="dialog" aria-modal="true" aria-labelledby="ys-levels-heading">
+    <div class="ys-modal-card">
+      <div class="ys-modal-head">
+        <h2 id="ys-levels-heading">Select Naval Dispatch (12 Missions)</h2>
+        <button type="button" id="ys-levels-close" class="ys-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="ys-levels-grid" class="ys-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
