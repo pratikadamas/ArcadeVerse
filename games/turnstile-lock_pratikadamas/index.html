@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turnstile Lock — Flow-Metering &amp; Gate-Timing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="tl-shell">
+    <header class="tl-header">
+      <div class="tl-brand">
+        <span class="tl-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="tl-title">Turnstile Lock</h1>
+          <p class="tl-sub" id="tl-stage-title">Stage 1: Twin Concourse</p>
+        </div>
+      </div>
+
+      <div class="tl-hud">
+        <div class="tl-metric">
+          <span class="tl-metric-label">Routed</span>
+          <strong id="tl-routed">0 / 20</strong>
+        </div>
+        <div class="tl-metric">
+          <span class="tl-metric-label">Peak Surge</span>
+          <strong id="tl-surge">12.0s</strong>
+        </div>
+        <div class="tl-metric">
+          <span class="tl-metric-label">Bottleneck</span>
+          <strong id="tl-congestion">0%</strong>
+        </div>
+      </div>
+
+      <div class="tl-actions">
+        <button type="button" id="tl-bypass-btn" class="tl-btn tl-btn-amber" title="Emergency Bypass Valve (B)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span id="tl-bypass-label">Bypass Ready</span>
+        </button>
+        <button type="button" id="tl-pause-btn" class="tl-btn" title="Pause / Resume (Space)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16"/>
+            <rect x="14" y="4" width="4" height="16"/>
+          </svg>
+          <span id="tl-pause-label">Pause</span>
+        </button>
+        <button type="button" id="tl-reset-btn" class="tl-btn" title="Reset Stage (R)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+        <button type="button" id="tl-levels-btn" class="tl-btn" title="Select Stage">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Stages (14)</span>
+        </button>
+        <button type="button" id="tl-help-btn" class="tl-btn tl-btn-accent" title="How to Play (H)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="tl-stage-wrap">
+      <canvas id="tl-canvas" width="960" height="540"></canvas>
+      <div id="tl-overlay" class="tl-overlay tl-hidden" role="status" aria-live="polite">
+        <div class="tl-overlay-card">
+          <h2 id="tl-overlay-title">Stage Complete</h2>
+          <p id="tl-overlay-desc">Concourse flow cleared without gridlock.</p>
+          <div class="tl-overlay-actions">
+            <button type="button" id="tl-next-btn" class="tl-btn tl-btn-accent">Next Stage</button>
+            <button type="button" id="tl-retry-btn" class="tl-btn">Replay Stage</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="tl-footer">
+      <span>Click any revolving turnstile or sector diverter (or press keys 1-6) to flip flow direction.</span>
+      <span>Press <strong>B</strong> for Emergency Bypass Valve | <strong>Space</strong> Pause | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="tl-help-modal" class="tl-modal tl-hidden" role="dialog" aria-modal="true" aria-labelledby="tl-help-heading">
+    <div class="tl-modal-card">
+      <div class="tl-modal-head">
+        <h2 id="tl-help-heading">How to Play — Turnstile Lock</h2>
+        <button type="button" id="tl-help-close" class="tl-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tl-modal-body">
+        <p>Manage multi-lane commuter and barge traffic through revolving-spoke turnstiles, sector diverters, and bypass valves across 14 concourse puzzles.</p>
+        <ul>
+          <li><strong>Turnstile Ratchets:</strong> Click a numbered turnstile (or press keys <code>1-6</code>) to cycle its one-way ratchet direction (Forward, Reverse, or Locked).</li>
+          <li><strong>Throughput Metering:</strong> Each turnstile has a finite spoke rotation rate. Splitting traffic across parallel lanes prevents queue overflow.</li>
+          <li><strong>Sector Diverters:</strong> Diamond diverter gates route incoming agents between upper and lower platform corridors.</li>
+          <li><strong>Peak-Surge Waves:</strong> Watch the Peak Surge countdown. High-density waves arrive when the timer hits zero.</li>
+          <li><strong>Emergency Bypass Valve:</strong> Press <code>B</code> or click <strong>Bypass</strong> to temporarily boost turnstile RPM and open relief flow for 4.5 seconds.</li>
+          <li><strong>Bottleneck Limit:</strong> Keep platform queues below 100% capacity until all required agents reach their exits.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage Selector Modal -->
+  <div id="tl-levels-modal" class="tl-modal tl-hidden" role="dialog" aria-modal="true" aria-labelledby="tl-levels-heading">
+    <div class="tl-modal-card">
+      <div class="tl-modal-head">
+        <h2 id="tl-levels-heading">Select Concourse Stage (14 Puzzles)</h2>
+        <button type="button" id="tl-levels-close" class="tl-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="tl-levels-grid" class="tl-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
