@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Loom — Jacquard Punch-Tape Synthesizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+        </svg>
+        <div>
+          <h1>Neon Loom</h1>
+          <p class="subtitle">Jacquard Punch-Tape Synthesizer &amp; Polyphonic Step-Weave Puzzle</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Pattern</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Match</span><span id="hud-match" class="value">0%</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="loom-board">
+        <div class="grid-pair">
+          <div>
+            <h3>Target Weave</h3>
+            <div id="target-grid" class="weave-grid"></div>
+          </div>
+          <div>
+            <h3>Your Jacquard Punch-Tape</h3>
+            <div id="player-grid" class="weave-grid interactive"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-play" class="btn primary" type="button">Play Weave</button>
+          <button id="btn-clear" class="btn secondary" type="button">Clear Tape</button>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Pattern</button>
+        </div>
+        <div id="status-banner" class="status-banner">Click cells in your Jacquard tape to match the Target Weave.</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Neon Loom</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Jacquard Punch-Tape:</strong> Each row is a pentatonic pitch; each column is a 16th-note step.</li>
+          <li><strong>Step-Weave:</strong> Toggle cells in your tape to match the Target Weave 100%, then press Play Weave to audition the synth.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

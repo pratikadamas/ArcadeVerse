@@ -1,0 +1,11 @@
+{
+  "id": "neon-loom_babin123456",
+  "title": "Neon Loom",
+  "description": "Jacquard punch-tape synthesizer and polyphonic step-weave puzzle. Punch warp/weft matrix cards to weave target harmonic textile patterns.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Click grid cells to punch Jacquard cards and press Play Weave to match the target pattern.",
+  "tags": ["puzzle", "music", "synthesizer", "jacquard", "sequencer"]
+}
