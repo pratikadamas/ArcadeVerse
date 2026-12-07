@@ -1,0 +1,11 @@
+{
+  "id": "derrick-barge_babin123456",
+  "title": "Derrick Barge",
+  "description": "Floating-crane counter-ballast and salvage-lift stability simulation. Pump stern ballast tanks, set boom angle, and hoist sunken cargo without capsizing.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust counter-ballast, boom angle, and hoist cable to lift salvage safely.",
+  "tags": ["simulation", "physics", "crane", "maritime", "stability"]
+}
