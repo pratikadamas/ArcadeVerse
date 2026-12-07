@@ -1,0 +1,15 @@
+{
+  "title": "Xenon Thruster",
+  "category": "Simulation",
+  "lucideIcon": "zap",
+  "description": "Geostationary satellite station-keeping arcade. Balance Hall-thruster anode voltage (Isp vs. power), solar-array eclipse batteries, and lunar-solar drift inside the orbital slot-box across 12 shifts.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "controls": "WASD / Arrows: Fire Hall Thruster | Q/E: Anode Voltage | Space: Pause | R: Reset | H: How to Play",
+  "tags": [
+    "Simulation",
+    "Space",
+    "Physics",
+    "Orbital"
+  ]
+}
