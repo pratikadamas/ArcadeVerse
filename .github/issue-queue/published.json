@@ -4084,5 +4084,65 @@
     "title": "[Feature/Audio]: Interactive Binaural HRTF ITD/ILD Azimuth & Elevation Headphone Panner",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2685",
     "published_at": "2026-12-07T11:04:40.087Z"
+  },
+  {
+    "number": 2686,
+    "title": "[Feature/Audio]: Algorithmic Physical-Modeling Marimba & Vibraphone Bar-Resonator Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2686",
+    "published_at": "2026-12-07T13:20:09.329Z"
+  },
+  {
+    "number": 2687,
+    "title": "[Feature/Graphics]: Real-Time 2D Radiosity Spectral Color-Bleeding & Progressive Shooting Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2687",
+    "published_at": "2026-12-07T13:20:14.981Z"
+  },
+  {
+    "number": 2688,
+    "title": "[Feature/Graphics]: Interactive 2D/3D Bezier Patch (Bicubic Tensor-Product) Surface & Normal Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2688",
+    "published_at": "2026-12-07T13:20:20.713Z"
+  },
+  {
+    "number": 2689,
+    "title": "[Feature/Graphics]: Real-Time Morphological Image Processing (Erosion, Dilation, Top-Hat & Watershed)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2689",
+    "published_at": "2026-12-07T13:20:26.451Z"
+  },
+  {
+    "number": 2690,
+    "title": "[Feature/Graphics]: Interactive 2D Photon-Mapping & Bidirectional Path-Tracing Cornell Box",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2690",
+    "published_at": "2026-12-07T13:20:32.109Z"
+  },
+  {
+    "number": 2691,
+    "title": "[Feature/Graphics]: Real-Time Histogram Equalization, CLAHE & Tone-Mapping Curve Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2691",
+    "published_at": "2026-12-07T13:20:37.636Z"
+  },
+  {
+    "number": 2692,
+    "title": "[Feature/Graphics]: Interactive 2D/3D Marching-Tetrahedra & Metaball Polygonizer Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2692",
+    "published_at": "2026-12-07T13:20:43.286Z"
+  },
+  {
+    "number": 2693,
+    "title": "[Feature/Physics]: 2D Position-Based Fluids (Macklin & Muller PBF) Tensile-Instability Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2693",
+    "published_at": "2026-12-07T13:20:48.899Z"
+  },
+  {
+    "number": 2694,
+    "title": "[Feature/Physics]: 2D Spring-Mass Wave & Chladni Plate Finite-Difference Eigenmode Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2694",
+    "published_at": "2026-12-07T13:20:54.497Z"
+  },
+  {
+    "number": 2695,
+    "title": "[Feature/Physics]: 2D Orbital Lambert-Problem Targeting & Hohmann Transfer Planner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2695",
+    "published_at": "2026-12-07T13:21:00.315Z"
   }
 ]
