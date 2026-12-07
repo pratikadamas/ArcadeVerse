@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecart Switch — Gravity-Grade Ore-Cart Routing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ms-shell">
+    <header class="ms-header">
+      <div class="ms-brand">
+        <span class="ms-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="3" x2="6" y2="15"/>
+            <circle cx="18" cy="6" r="3"/>
+            <circle cx="6" cy="18" r="3"/>
+            <path d="M18 9a9 9 0 0 1-9 9"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="ms-title">Minecart Switch</h1>
+          <p class="ms-sub" id="ms-stage-title">Shaft 1: Upper Drift</p>
+        </div>
+      </div>
+
+      <div class="ms-hud">
+        <div class="ms-metric">
+          <span class="ms-metric-label">Delivered</span>
+          <strong id="ms-delivered">0 / 8</strong>
+        </div>
+        <div class="ms-metric">
+          <span class="ms-metric-label">Brake Heat</span>
+          <strong id="ms-heat">25%</strong>
+        </div>
+      </div>
+
+      <div class="ms-actions">
+        <button type="button" id="ms-brake-btn" class="ms-btn ms-btn-amber" title="Hold Space for Handbrake">
+          <span>[Space] Handbrake</span>
+        </button>
+        <button type="button" id="ms-reset-btn" class="ms-btn" title="Reset Shaft (R)">
+          <span>Reset</span>
+        </button>
+        <button type="button" id="ms-levels-btn" class="ms-btn" title="Select Shaft">
+          <span>Shafts (12)</span>
+        </button>
+        <button type="button" id="ms-help-btn" class="ms-btn ms-btn-accent" title="How to Play (H)">
+          <span>How to Play</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="ms-stage-wrap">
+      <canvas id="ms-canvas" width="960" height="500"></canvas>
+      <div id="ms-overlay" class="ms-overlay ms-hidden" role="status" aria-live="polite">
+        <div class="ms-overlay-card">
+          <h2 id="ms-overlay-title">Shaft Cleared</h2>
+          <p id="ms-overlay-desc">All ore carts delivered to matching smelters.</p>
+          <div class="ms-overlay-actions">
+            <button type="button" id="ms-next-btn" class="ms-btn ms-btn-accent">Next Shaft</button>
+            <button type="button" id="ms-retry-btn" class="ms-btn">Replay</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="ms-footer">
+      <span>Click track switches (or press <strong>1-4</strong>) to route Gold &amp; Iron carts | Hold <strong>Space</strong> to brake on steep grades</span>
+      <span><strong>R</strong> Reset | <strong>H</strong> Rules</span>
+    </footer>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="ms-help-modal" class="ms-modal ms-hidden" role="dialog" aria-modal="true" aria-labelledby="ms-help-heading">
+    <div class="ms-modal-card">
+      <div class="ms-modal-head">
+        <h2 id="ms-help-heading">How to Play — Minecart Switch</h2>
+        <button type="button" id="ms-help-close" class="ms-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="ms-modal-body">
+        <p>Route gravity-accelerated ore carts to matching Gold and Iron smelters across 12 mine-shaft networks.</p>
+        <ul>
+          <li><strong>Track Switches (Click or 1-4):</strong> Toggle spring-loaded junction switches between upper and lower rails.</li>
+          <li><strong>Handbrake &amp; Thermal Fade (Space):</strong> Hold Space to slow carts on steep downhill grades. Overheating brakes (&gt;75%) suffer thermal fade!</li>
+          <li><strong>Collision Avoidance:</strong> Prevent carts from colliding on shared rails or entering the wrong smelter.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shaft Selector Modal -->
+  <div id="ms-levels-modal" class="ms-modal ms-hidden" role="dialog" aria-modal="true" aria-labelledby="ms-levels-heading">
+    <div class="ms-modal-card">
+      <div class="ms-modal-head">
+        <h2 id="ms-levels-heading">Select Mine-Shaft Network (12 Stages)</h2>
+        <button type="button" id="ms-levels-close" class="ms-icon-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="ms-levels-grid" class="ms-levels-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
