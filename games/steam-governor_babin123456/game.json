@@ -1,0 +1,11 @@
+{
+  "id": "steam-governor_babin123456",
+  "title": "Steam Governor",
+  "description": "Centrifugal flyball-throttle and boiler-pressure engine simulation. Tune damper spring tension and firebox stoking to hold steady target RPM under changing load.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust firebox damper and governor spring tension to stabilize RPM.",
+  "tags": ["simulation", "physics", "steam", "governor", "control"]
+}
