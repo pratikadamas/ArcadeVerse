@@ -1,0 +1,230 @@
+/**
+ * A* vs. Jump Point Search Grid Pathfinder Lab Stylesheet
+ * ArcadeVerse
+ */
+
+.jps-lab {
+  --jps-bg: #0b1220;
+  --jps-panel: #111a2e;
+  --jps-node: #1e293b;
+  --jps-text: #e2e8f0;
+  --jps-muted: #a8b3c7;
+  --jps-accent: #34d399;
+  --jps-path: #fbbf24;
+  --jps-forced: #f472b6;
+  --jps-jump: #38bdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--jps-bg);
+  color: var(--jps-text);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.jps-lab *,
+.jps-lab *::before,
+.jps-lab *::after {
+  box-sizing: border-box;
+}
+
+.jps-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.jps-intro,
+.jps-rule,
+.jps-help {
+  margin: 0;
+  color: var(--jps-muted);
+  font-size: 0.9rem;
+}
+
+.jps-rule {
+  padding: 8px 10px;
+  background: var(--jps-panel);
+  border-left: 3px solid var(--jps-path);
+  border-radius: 4px;
+}
+
+.jps-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.jps-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jps-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--jps-muted);
+}
+
+.jps-field select {
+  min-height: 40px;
+  padding: 6px 8px;
+  max-width: 100%;
+  background: var(--jps-node);
+  color: var(--jps-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.jps-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: var(--jps-node);
+  color: var(--jps-text);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.jps-btn:hover {
+  background: #2b3a52;
+}
+
+.jps-btn[aria-pressed="true"] {
+  background: #14532d;
+  border-color: var(--jps-accent);
+  color: #ecfdf5;
+}
+
+.jps-primary {
+  background: #1d4ed8;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.jps-primary:hover {
+  background: #2563eb;
+}
+
+.jps-lab button:focus-visible,
+.jps-lab select:focus-visible,
+.jps-canvas:focus-visible {
+  outline: 3px solid var(--jps-path);
+  outline-offset: 2px;
+}
+
+.jps-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jps-panel {
+  margin: 0;
+  min-width: 0;
+}
+
+.jps-caption {
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--jps-accent);
+}
+
+.jps-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  background: var(--jps-bg);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+
+.jps-stat {
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: var(--jps-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.jps-summary {
+  padding: 10px 12px;
+  background: var(--jps-panel);
+  border: 1px solid #1e293b;
+  border-left: 3px solid var(--jps-jump);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.jps-log-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.jps-log {
+  margin: 0;
+  padding: 8px 8px 8px 32px;
+  max-height: 170px;
+  overflow-y: auto;
+  background: var(--jps-panel);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--jps-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .jps-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .jps-lab {
+    padding: 12px;
+  }
+
+  .jps-controls > .jps-btn,
+  .jps-controls > .jps-field {
+    flex: 1 1 140px;
+  }
+
+  .jps-tools {
+    flex: 1 1 100%;
+  }
+
+  .jps-tools .jps-btn {
+    flex: 1 1 70px;
+    padding: 6px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-btn {
+    transition: none;
+  }
+}
