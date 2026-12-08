@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octant Drift — Balloon-Sextant &amp; Trade-Wind Voyage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="9" r="6" />
+          <path d="M9 14l1 5h4l1-5" />
+          <path d="M12 19v3" />
+        </svg>
+        <div>
+          <h1>Octant Drift</h1>
+          <p class="subtitle">Balloon-Sextant Solar Altitude &amp; Trade-Wind Voyage Puzzle</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Voyage</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Altitude</span><span id="hud-alt" class="value">3,000 m</span></div>
+        <div class="stat"><span class="label">Ballast</span><span id="hud-ballast" class="value">100%</span></div>
+        <div class="stat"><span class="label">Helium</span><span id="hud-helium" class="value">100%</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="voyage-canvas" width="780" height="480"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Envelope &amp; Ballast</h2>
+          <div class="btn-row">
+            <button id="btn-ballast" class="btn primary" type="button">Drop Ballast (+Alt)</button>
+            <button id="btn-vent" class="btn accent" type="button">Vent Helium (-Alt)</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sextant" class="btn secondary" type="button">Solar Sextant Fix</button>
+            <button id="btn-launch" class="btn secondary" type="button">Launch / Pause</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-reset" class="btn secondary" type="button">Reset Voyage</button>
+            <button id="btn-next" class="btn primary" type="button" disabled>Next Voyage</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Stratified Wind Layers</h2>
+          <ul class="wind-legend">
+            <li><strong>High (6,000 - 9,000 m):</strong> Fast Eastward Jet</li>
+            <li><strong>Mid (3,000 - 6,000 m):</strong> Gentle South-East Trade</li>
+            <li><strong>Low (500 - 3,000 m):</strong> North-East Coastal Breeze</li>
+          </ul>
+          <div id="status-banner" class="status-banner">Drop ballast or vent helium to switch wind layers and steer into the green landing zone.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Octant Drift</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Altitude Steering:</strong> Different altitude bands carry different wind vectors. Drop ballast to climb or vent helium to descend.</li>
+          <li><strong>Solar Sextant Fix:</strong> Click Solar Sextant Fix to compute your exact latitude/longitude offset to the target island.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

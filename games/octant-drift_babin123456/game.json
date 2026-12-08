@@ -1,0 +1,12 @@
+{
+  "id": "octant-drift_babin123456",
+  "title": "Octant Drift",
+  "description": "High-altitude transoceanic balloon navigation puzzle combining solar-altitude sextant readings with multi-layer jet-stream wind steering.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Drop ballast or vent helium to change altitude band and ride stratified trade winds to the landing zone.",
+  "tags": ["puzzle", "navigation", "balloon", "wind", "sextant"]
+}
