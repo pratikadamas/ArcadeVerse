@@ -1,0 +1,12 @@
+{
+  "id": "flume-ride",
+  "title": "Flume Ride",
+  "category": "Puzzle",
+  "lucideIcon": "waves",
+  "description": "A mountain logging-flume puzzle arcade. Open feeder sluices, prod crosswise logs with a pike pole, and time flood surges to break logjams before the water head overtops the trough. 12 canyon runs.",
+  "controls": "1/2/3: Sluice gates | Click or tap: Pike-pole prod | Arrows or WASD + X: Move pole and prod | Space: Flood surge | P: Pause | R: Restart | H: How to Play",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Physics", "Arcade", "Timber"]
+}
