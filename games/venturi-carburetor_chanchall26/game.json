@@ -1,0 +1,15 @@
+{
+  "title": "Venturi Carburetor: Mixture and Icing Engine Sim",
+  "category": "Simulation",
+  "lucideIcon": "flame",
+  "description": "Fly a bush plane through twelve mountain passes on a carbureted piston engine. Lean the jet-needle mixture against the altitude density curve, hold EGT just rich of peak, keep cylinder-head temperature in check and trade power for carb heat to melt Venturi throat ice.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Simulation",
+    "Aviation",
+    "Engine",
+    "NSOC26"
+  ]
+}

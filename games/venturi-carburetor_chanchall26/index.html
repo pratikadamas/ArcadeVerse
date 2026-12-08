@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Venturi Carburetor: lean the mixture with altitude, watch EGT and cylinder-head temperature, and fight carburetor ice on mountain-pass flights.">
+  <title>Venturi Carburetor | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1 class="game-title">Venturi <span class="accent">Carburetor</span> <span class="subtitle">Mixture and Icing Engine Sim</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart the whole run" title="Restart (R)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="scoreboard-bar" aria-label="Scoreboard">
+      <div class="score-card"><span class="label">FLIGHT</span><span class="value" id="hud-leg">1/12</span></div>
+      <div class="score-card highlight"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="score-card"><span class="label">BEST</span><span class="value" id="hud-best">0</span></div>
+      <div class="score-card"><span class="label">AIRFRAMES</span><span class="value" id="hud-lives">3</span></div>
+      <div class="score-card"><span class="label">TO GO</span><span class="value" id="hud-togo">0</span></div>
+    </section>
+
+    <main class="stage" id="stage">
+      <canvas id="sky" width="960" height="540" role="img" aria-label="Side view of the aircraft, the mountain pass terrain ahead and the moist cloud layer"></canvas>
+      <canvas id="map" width="960" height="64" role="img" aria-label="Whole-flight terrain profile with aircraft position and moist layer"></canvas>
+
+      <div class="overlay" id="overlay" role="dialog" aria-modal="false" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title">Venturi Carburetor</h2>
+          <p id="ov-text"></p>
+          <p id="ov-stats" class="ov-stats"></p>
+          <div class="ov-actions">
+            <button id="ov-primary" class="btn btn-primary" type="button">Start flying</button>
+            <button id="ov-help" class="btn" type="button">How to play</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-modal hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="help-card">
+          <div class="help-head">
+            <h2 id="help-title">How to Play: Controls and Rules</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close help">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>Fly a bush plane with a carbureted piston engine through 12 mountain passes. Climb over the ridge, keep the engine healthy and arrive with fuel left. Time is compressed so a flight takes about a minute or two.</p>
+
+            <h3>Controls</h3>
+            <ul>
+              <li><kbd>W</kbd> / <kbd>S</kbd>: throttle up or down.</li>
+              <li><kbd>D</kbd> / <kbd>A</kbd>: enrich or lean the mixture needle.</li>
+              <li><kbd>Up</kbd> / <kbd>Down</kbd>: climb or descend command (pitch).</li>
+              <li><kbd>C</kbd> or <kbd>Space</kbd>: carburetor heat on or off.</li>
+              <li><kbd>P</kbd> or <kbd>Esc</kbd>: pause. <kbd>R</kbd>: restart. <kbd>H</kbd>: this screen.</li>
+              <li>Touch or mouse: three sliders and the Carb heat button.</li>
+            </ul>
+
+            <h3>Altitude and the mixture</h3>
+            <p>Air gets thinner as you climb (density ratio shown), but the jet needle meters fuel without knowing that. The same mixture setting that was right in the valley is too rich at altitude: power falls and fuel is wasted. Lean the mixture as you climb.</p>
+
+            <h3>EGT and peak lean</h3>
+            <ul>
+              <li>Exhaust gas temperature peaks at the chemically correct mixture. The white marker on the EGT bar is the peak for your current power.</li>
+              <li>Best power is a little rich of peak: the EGT needle about 50 to 120 degrees F below the marker. Scoring ticks while you hold that band.</li>
+              <li>Lean past the peak and power falls quickly. Lean far enough and the engine quits until you enrich again.</li>
+            </ul>
+
+            <h3>Cylinder-head temperature and damage</h3>
+            <ul>
+              <li>Head temperature climbs with power and when the mixture is lean. Above 400 F the engine takes damage.</li>
+              <li>Running lean at high power also causes detonation damage.</li>
+              <li>Damage never heals. At 100 percent the engine seizes and the airframe is lost.</li>
+            </ul>
+
+            <h3>Carburetor ice</h3>
+            <ul>
+              <li>In the moist cloud layer (shaded band) and with outside air between about minus 10 and plus 18 C, ice builds in the venturi throat. It builds faster at low throttle.</li>
+              <li>Ice chokes the air: power drops and the mixture goes rich.</li>
+              <li>Carb heat melts the ice but warms the intake air, which costs about 12 percent of the power and also enriches the mixture. Use it in the cloud and turn it off in dry air.</li>
+            </ul>
+
+            <h3>Fuel, terrain and scoring</h3>
+            <ul>
+              <li>Fuel burn follows the mixture and throttle. Full rich all the way will not reach the other side.</li>
+              <li>Touch the terrain and the airframe is lost. You can only climb as fast as engine power allows.</li>
+              <li>A flight is complete when you reach the far end. Bonuses for fuel left, engine health and ridge clearance.</li>
+              <li>You have 3 airframes. Lose them all and the run ends. Finish flight 12 to win.</li>
+            </ul>
+          </div>
+          <button id="help-done" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+    </main>
+
+    <p id="status-line" class="status-line" role="status" aria-live="polite">Press Start flying to begin.</p>
+
+    <section class="panel flight-data" aria-label="Flight data">
+      <div><span>ALT </span><b id="fd-alt">0</b> ft</div>
+      <div><span>AGL </span><b id="fd-agl">0</b> ft</div>
+      <div><span>OAT </span><b id="fd-oat">0</b> C</div>
+      <div><span>VS </span><b id="fd-vs">0</b> ft/s</div>
+      <div><span>DENSITY </span><b id="fd-sigma">1.00</b></div>
+      <div><span>MIX F/A </span><b id="fd-phi">1.00</b></div>
+    </section>
+
+    <section class="panel controls" aria-label="Pilot controls">
+      <div class="ctrl">
+        <label for="thr-slider"><span>Throttle</span><b id="thr-read">75%</b></label>
+        <div class="slider-wrap"><input id="thr-slider" type="range" min="0" max="1" step="0.005" value="0.75"></div>
+      </div>
+      <div class="ctrl">
+        <label for="mix-slider"><span>Mixture needle</span><b id="mix-read">80%</b></label>
+        <div class="slider-wrap"><input id="mix-slider" type="range" min="0" max="1" step="0.005" value="0.8"></div>
+      </div>
+      <div class="ctrl">
+        <label for="pit-slider"><span>Climb command</span><b id="pit-read">0</b></label>
+        <div class="slider-wrap"><input id="pit-slider" type="range" min="-1" max="1" step="0.01" value="0"></div>
+      </div>
+      <button id="heat-btn" class="toggle-btn" type="button" aria-pressed="false" aria-label="Carburetor heat">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 2 2 3-4z"></path></svg>
+        <span id="heat-label">Carb heat OFF</span>
+      </button>
+    </section>
+
+    <section class="panel gauges" aria-label="Engine gauges">
+      <div class="gauge">
+        <div class="g-head"><span>Power</span><b id="pw-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill" id="pw-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>EGT</span><b id="egt-read">0 F</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill egt-fill" id="egt-fill"></i><i class="peak-mark" id="egt-peak"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Head temp (CHT)</span><b id="cht-read">0 F</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill egt-fill" id="cht-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Venturi ice</span><b id="ice-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill ice-fill" id="ice-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Fuel</span><b id="fuel-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill fuel-fill" id="fuel-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Engine damage</span><b id="dmg-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill dmg-fill" id="dmg-fill"></i></div>
+      </div>
+    </section>
+
+    <p class="hint-text">W/S throttle, A/D mixture, Up/Down climb, C carb heat, P pause, R restart.</p>
+  </div>
+
+  <script src="../../assets/js/arcadeverse-sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
