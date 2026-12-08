@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1209">
+  <title>Odometer Gear | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-left">
+        <a href="../../index.html" class="back" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1>Odometer <span>Gear</span></h1>
+      </div>
+      <button id="help-btn" class="icon-btn" type="button" aria-label="Open How to Play" title="How to Play (H)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+    </header>
+
+    <section class="hud" aria-label="Workshop status">
+      <div class="stat"><span class="lab">Puzzle</span><span class="val" id="hud-puz">1/12</span></div>
+      <div class="stat"><span class="lab">Crank energy</span><span class="val" id="hud-en" aria-live="polite">0</span></div>
+      <div class="stat"><span class="lab">Mechanics</span><span class="val" id="hud-lives" aria-live="polite">3</span></div>
+      <div class="stat hl"><span class="lab">Score</span><span class="val" id="hud-score">0</span></div>
+      <div class="stat"><span class="lab">Best</span><span class="val" id="hud-best">0</span></div>
+    </section>
+    <p class="brief" id="brief" aria-live="polite"></p>
+
+    <section class="panel board" aria-labelledby="pb">
+      <h2 id="pb">Counter mechanism</h2>
+      <p class="targets"><span class="lab">Target</span> <b id="target"></b></p>
+      <div class="wheels" id="wheels"></div>
+      <p class="targets"><span class="lab">Counter now</span> <b id="now" aria-live="polite"></b></p>
+      <div class="meter" aria-hidden="true"><span>Crank energy</span><div><i id="en-bar"></i></div></div>
+      <div id="steps-wrap" class="ctl" hidden>
+        <span class="lab">Input gearing</span>
+        <div class="chips" id="steps" role="group" aria-label="Digits advanced per crank turn"></div>
+      </div>
+      <div class="actions">
+        <button id="c1" class="primary" type="button">Crank x1 (C)</button>
+        <button id="c10" class="primary" type="button">x10 (X)</button>
+        <button id="c100" class="primary" type="button">x100 (V)</button>
+        <button id="final" class="primary alt" type="button">Final run</button>
+      </div>
+      <div class="actions">
+        <button id="reset" class="ghost" type="button">Reset drums (R)</button>
+        <button id="clear" class="ghost" type="button">Remove all teeth</button>
+        <button id="restart" class="ghost" type="button">Restart run</button>
+      </div>
+    </section>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="overlay" id="result" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <h2 id="res-title"></h2>
+      <p id="res-text"></p>
+      <button id="res-btn" class="primary" type="button">Continue</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" hidden>
+    <div class="card help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to Play: Controls and Rules</h2>
+      <p>You are building a mechanical counter. A crank turns the first (units) drum. Between drums sit intermittent carry gears: a tooth on a drum's gear nudges the next drum forward one digit each time the drum steps past that tooth.</p>
+      <ol>
+        <li><b>Place carry teeth.</b> Each drum gear has a ring of slots, one per digit. Click or tap a slot to add or remove a tooth, or focus the ring and use the arrow keys and Enter. A tooth at slot t carries when the drum moves from t to t + 1. A normal decimal odometer has one tooth at 9. You can only place as many teeth as the badge shows.</li>
+        <li><b>Pick bases and gearing.</b> Some puzzles let you tap a drum's base button to choose decimal, dozenal, hexadecimal or sexagesimal. Some let you choose how many digits the input drum moves per crank turn.</li>
+        <li><b>Test with the crank.</b> Crank x1, x10 or x100 to watch where the carries land. Every turn uses crank energy and energy is limited, so reason first. Reset drums returns them to the start digits without refunding energy.</li>
+        <li><b>Final run.</b> The final run resets the drums to the start digits, spends the puzzle's full turn count, and checks the counter against the target. If it reads true you win the puzzle. If not, you lose a mechanic and the energy resets.</li>
+      </ol>
+      <p><b>Scoring.</b> Points for each solved puzzle, plus a bonus for spare energy, for solving on the first or second final run, and for deeper puzzles. Lose all 3 mechanics and the run ends. Your best score is saved.</p>
+      <p><b>Controls.</b> Mouse or touch for rings and buttons. Keyboard: C, X, V crank 1, 10, 100 turns, F final run, R reset drums, H help, Escape closes it.</p>
+      <button id="help-close" class="primary" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

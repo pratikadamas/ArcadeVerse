@@ -1,0 +1,15 @@
+{
+  "title": "Odometer Gear",
+  "category": "Puzzle",
+  "lucideIcon": "cog",
+  "description": "A mechanical calculator puzzle. Place carry teeth on mutilated drum gears, pick decimal, dozenal, hexadecimal or sexagesimal drums and the crank gearing, then turn the input shaft so the counter shows the exact target across 12 puzzles.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "Mechanical",
+    "Logic",
+    "Math"
+  ]
+}
