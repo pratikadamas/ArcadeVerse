@@ -1,0 +1,12 @@
+{
+  "id": "dam-spillway_babin123456",
+  "title": "Dam Spillway",
+  "description": "Hydroelectric surge-tank and downstream flood-wave timing game. Stagger radial tainter-gate openings so tributary flood crests arrive out of phase.",
+  "category": "Strategy",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust Gate A/B release delays and run flood-routing simulation.",
+  "tags": ["strategy", "hydrology", "dam", "flood", "simulation"]
+}

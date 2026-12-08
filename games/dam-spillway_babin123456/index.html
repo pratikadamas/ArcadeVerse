@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dam Spillway — Flood-Wave Timing &amp; Hydrograph Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 18h18M4 18l3-12h4l2 12M13 10h6l2 8" />
+        </svg>
+        <div>
+          <h1>Dam Spillway</h1>
+          <p class="subtitle">Hydroelectric Surge-Tank &amp; Downstream Flood-Wave Timing</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Storm</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Peak Flow</span><span id="hud-peak" class="value">0 m3/s</span></div>
+        <div class="stat"><span class="label">Power</span><span id="hud-mw" class="value">0 MW</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="hydro-canvas" width="760" height="460"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Tainter-Gate Timing</h2>
+          <label class="control-row">
+            <span>Gate A Delay: <strong id="val-ga">0.0 h</strong></span>
+            <input id="ctrl-ga" type="range" min="0" max="12" step="0.5" value="0" />
+          </label>
+          <label class="control-row">
+            <span>Gate B Delay: <strong id="val-gb">4.0 h</strong></span>
+            <input id="ctrl-gb" type="range" min="0" max="12" step="0.5" value="4" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-route" class="btn primary" type="button">Route Flood</button>
+            <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Storm</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Hydrograph Brief</h2>
+          <div id="status-banner" class="status-banner">Stagger Gate A and Gate B so downstream peak stays below 420 m3/s.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Dam Spillway</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Phase Desynchronization:</strong> Tributary A and B have different travel lags. Stagger gate releases so their crests do not overlap downstream.</li>
+          <li><strong>Levee Limit:</strong> Keep combined downstream peak flow below the levee capacity.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
