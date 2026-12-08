@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0b14">
+  <title>Lens Grinder | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-left">
+        <a href="../../index.html" class="back" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1>Lens <span>Grinder</span></h1>
+      </div>
+      <button id="help-btn" class="icon-btn" type="button" aria-label="Open How to Play" title="How to Play (H)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+    </header>
+
+    <section class="hud" aria-label="Workshop status">
+      <div class="stat"><span class="lab">Commission</span><span class="val" id="hud-com">1/12</span></div>
+      <div class="stat"><span class="lab">Minutes left</span><span class="val" id="hud-min" aria-live="polite">0</span></div>
+      <div class="stat"><span class="lab">Reputation</span><span class="val" id="hud-hull" aria-live="polite">3</span></div>
+      <div class="stat hl"><span class="lab">Score</span><span class="val" id="hud-score">0</span></div>
+      <div class="stat"><span class="lab">Best</span><span class="val" id="hud-best">0</span></div>
+    </section>
+    <p class="brief" id="brief" aria-live="polite"></p>
+
+    <main class="grid">
+      <section class="panel" aria-labelledby="p1">
+        <h2 id="p1">Foucault knife-edge test</h2>
+        <canvas id="foucault" class="cv" role="img" aria-label="Foucault shadowgram of your mirror next to a true paraboloid. Drag up or down to move the knife edge."></canvas>
+        <div class="ctl">
+          <label for="knife">Knife edge position <output id="knife-out">0</output></label>
+          <input id="knife" type="range" min="-1.4" max="0.4" step="0.01" value="0">
+        </div>
+        <p class="note">A sphere reads flat grey when the knife is at its focus. A paraboloid shows a raised and shadowed ring, and the grey zone moves outward as you push the knife in.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="p2">
+        <h2 id="p2">Pitch lap and Preston profile</h2>
+        <canvas id="profile" class="cv" role="img" aria-label="Figure error against radius and removal profile of the current stroke"></canvas>
+        <div class="ctl">
+          <label for="stroke">W-stroke length (overhang) <output id="stroke-out"></output></label>
+          <input id="stroke" type="range" min="0" max="50" step="1" value="10">
+        </div>
+        <div class="ctl">
+          <label for="lap">Pitch lap size <output id="lap-out"></output></label>
+          <input id="lap" type="range" min="30" max="100" step="1" value="80">
+        </div>
+        <div class="ctl">
+          <label for="mins">Grinding time <output id="mins-out"></output></label>
+          <input id="mins" type="range" min="0.5" max="4" step="0.5" value="2">
+        </div>
+        <div class="actions">
+          <button id="grind" class="primary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+            Grind (G)
+          </button>
+        </div>
+      </section>
+
+      <section class="panel wide" aria-labelledby="p3">
+        <h2 id="p3">Zonal Strehl meter</h2>
+        <canvas id="zones" class="cv short" role="img" aria-label="Wavefront error for six annular zones of the mirror"></canvas>
+        <div class="strehl-row">
+          <div><span class="lab">Strehl ratio</span> <span id="strehl" class="big">0</span> <small id="target"></small></div>
+          <div class="bar" aria-hidden="true"><i id="strehl-bar"></i><b id="strehl-tgt"></b></div>
+        </div>
+        <div class="actions">
+          <button id="submit" class="primary" type="button">Submit for testing (S)</button>
+          <button id="restart" class="ghost" type="button">Restart run</button>
+        </div>
+      </section>
+    </main>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="overlay" id="result" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <h2 id="res-title"></h2>
+      <p id="res-text"></p>
+      <button id="res-btn" class="primary" type="button">Continue</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" hidden>
+    <div class="card help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to Play: Controls and Rules</h2>
+      <p>You start each commission with a spherical mirror blank. A telescope needs a paraboloid, so the centre must be ground deeper than the rim. Removal only goes one way: glass you take off cannot be put back.</p>
+      <ol>
+        <li><b>Pick a stroke.</b> Short strokes with a small lap grind mostly the centre. Long strokes and a lap that hangs over the edge raise pressure near the rim and wear it down. The blue curve shows the removal profile of the stroke you have set, the amber curve is the figure error that remains.</li>
+        <li><b>Grind.</b> Choose a grinding time of 0.5 to 4 minutes and press Grind. Your minute budget is limited for each commission.</li>
+        <li><b>Read the Foucault test.</b> Move the knife edge. Your mirror (left) should look like the true paraboloid (right) at every knife position when it is finished.</li>
+        <li><b>Watch the zonal meter.</b> Each bar is the wavefront error of one annular zone, after piston and defocus are removed. The big number is the Strehl ratio. Submit once it beats the target.</li>
+      </ol>
+      <p><b>Rules.</b> Submitting below the target, or running out of minutes, rejects the mirror and costs one reputation point. Lose all three and the workshop closes. Score is 300 per mirror plus 15 per spare minute, a margin bonus and a commission bonus.</p>
+      <p><b>Controls.</b> Mouse or touch: sliders, buttons, and drag on the shadowgram to move the knife. Keyboard: Tab to a slider and use the arrow keys, G grinds, S submits, H opens this help, Escape closes it.</p>
+      <button id="help-close" class="primary" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

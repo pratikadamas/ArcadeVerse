@@ -1,0 +1,15 @@
+{
+  "title": "Lens Grinder",
+  "category": "Simulation",
+  "lucideIcon": "telescope",
+  "description": "Figure a telescope mirror from a sphere into a true paraboloid. Choose pitch-lap stroke overhang and tool size, watch the Preston glass-removal profile and a live Foucault knife-edge shadowgram, and push the zonal Strehl ratio past each of 12 aperture commissions.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Optics",
+    "Simulation",
+    "Science",
+    "Puzzle"
+  ]
+}
