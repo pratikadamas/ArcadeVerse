@@ -4624,5 +4624,65 @@
     "title": "[Feature/Tools]: Pure-JS Protocol Buffers Wire-Format Varint, ZigZag & Field-Tag Decoder",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2846",
     "published_at": "2026-12-08T16:38:26.123Z"
+  },
+  {
+    "number": 2847,
+    "title": "[Feature/Tools]: SQLite B-Tree Page Cell-Pointer Array & Serial-Type Record Format Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2847",
+    "published_at": "2026-12-08T16:42:23.776Z"
+  },
+  {
+    "number": 2848,
+    "title": "[Feature/Tools]: HTTP/2 Binary Frame Header, Stream-State & Static Huffman HPACK Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2848",
+    "published_at": "2026-12-08T16:42:29.482Z"
+  },
+  {
+    "number": 2849,
+    "title": "[Feature/Tools]: Pure-JS CSS Selector Tokenizer, Combinator AST & Specificity `(A, B, C)` Calculator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2849",
+    "published_at": "2026-12-08T16:42:35.144Z"
+  },
+  {
+    "number": 2850,
+    "title": "[Feature/Tools]: Spec-Compliant TOML v1.0 Key-Table, Inline Array & ISO-Date Lexer/Parser Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2850",
+    "published_at": "2026-12-08T16:42:40.747Z"
+  },
+  {
+    "number": 2851,
+    "title": "[Feature/Tools]: Pure-JS WebP / RIFF Chunk Container, VP8/VP8L Header & Alpha-Bit Extractor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2851",
+    "published_at": "2026-12-08T16:42:46.446Z"
+  },
+  {
+    "number": 2852,
+    "title": "[Enhancement/UI]: Compact Game Card Tag-Pill Overflow Counter (+N Badge with Tooltip)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2852",
+    "published_at": "2026-12-08T16:42:52.023Z"
+  },
+  {
+    "number": 2853,
+    "title": "[Enhancement/UI]: Game Modal Aspect-Ratio Frame Presets (4:3 CRT, 16:9 Wide, Fit-Fill)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2853",
+    "published_at": "2026-12-08T16:42:57.649Z"
+  },
+  {
+    "number": 2854,
+    "title": "[Enhancement/UI]: Scroll-Aware Sticky Navbar Elevation & Backdrop Contrast Enhancer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2854",
+    "published_at": "2026-12-08T16:43:03.391Z"
+  },
+  {
+    "number": 2855,
+    "title": "[Enhancement/UI]: Progressive Thumbnail Decode Placeholder & Broken-Image Fallback Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2855",
+    "published_at": "2026-12-08T16:43:09.005Z"
+  },
+  {
+    "number": 2856,
+    "title": "[Enhancement/UI]: Footer PWA Cache & Service-Worker Ready Status Pill with Manual Refresh",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2856",
+    "published_at": "2026-12-08T16:43:14.719Z"
   }
 ]
