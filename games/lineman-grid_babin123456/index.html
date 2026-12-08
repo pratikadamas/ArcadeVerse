@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lineman Grid — High-Voltage Phase-Sync Strategy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+        </svg>
+        <div>
+          <h1>Lineman Grid</h1>
+          <p class="subtitle">High-Voltage Phase-Sync &amp; Storm-Line Reclosure Strategy</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Feeder</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Grid Freq</span><span id="hud-gfreq" class="value">60.00 Hz</span></div>
+        <div class="stat"><span class="label">Gen Freq</span><span id="hud-lfreq" class="value">59.50 Hz</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="sync-canvas" width="520" height="460"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Substation Synchroscope</h2>
+          <label class="control-row">
+            <span>Generator Governor (Hz): <strong id="val-freq">59.50 Hz</strong></span>
+            <input id="ctrl-freq" type="range" min="58.0" max="62.0" step="0.05" value="59.5" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-close" class="btn primary" type="button">Close Breaker</button>
+            <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Feeder</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Dispatch Brief</h2>
+          <div id="status-banner" class="status-banner">Match generator frequency to grid frequency and close breaker when the needle is at 12 o'clock!</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Lineman Grid</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Synchroscope:</strong> The needle rotates at the beat frequency (Gen Hz - Grid Hz).</li>
+          <li><strong>Close Breaker:</strong> Match frequencies closely and click Close Breaker when the needle passes the green 12 o'clock window.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

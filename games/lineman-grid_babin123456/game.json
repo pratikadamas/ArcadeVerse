@@ -1,0 +1,12 @@
+{
+  "id": "lineman-grid_babin123456",
+  "title": "Lineman Grid",
+  "description": "High-voltage phase-sync and storm-line reclosure strategy game. Match generator synchroscope phase and frequency needles before closing tie-breakers.",
+  "category": "Strategy",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust generator governor frequency and close the tie-breaker at 12 o'clock phase sync.",
+  "tags": ["strategy", "electrical", "grid", "synchroscope", "power"]
+}
