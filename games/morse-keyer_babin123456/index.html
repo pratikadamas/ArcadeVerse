@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morse Keyer — Straight-Key Cadence &amp; Storm-Radio Relay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 18h16M7 18v-4h10v4M12 14V6M9 6h6" />
+          <circle cx="12" cy="4" r="1.5" fill="currentColor" />
+        </svg>
+        <div>
+          <h1>Morse Keyer</h1>
+          <p class="subtitle">Straight-Key Dit-Dah Cadence &amp; Storm-Radio Relay Arcade</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Relay</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">WPM</span><span id="hud-wpm" class="value">14</span></div>
+        <div class="stat"><span class="label">Accuracy</span><span id="hud-acc" class="value">100%</span></div>
+        <div class="stat"><span class="label">Static</span><span id="hud-static" class="value">20%</span></div>
+        <button id="btn-cheat" class="btn secondary" type="button">Cheat Sheet</button>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="radio-panel">
+        <div class="card-block">
+          <div class="row-head">
+            <h2>Incoming Coastal Rescue Transmission</h2>
+            <button id="btn-listen" class="btn secondary" type="button">Audition CW</button>
+          </div>
+          <div id="target-text" class="target-text">SOS</div>
+          <div id="target-morse" class="target-morse">... --- ...</div>
+        </div>
+
+        <div class="card-block">
+          <h2>Live Keyer Buffer &amp; Decoded Output</h2>
+          <div class="buffer-row">
+            <span>Current Symbols:</span>
+            <strong id="live-symbols" class="live-symbols">--</strong>
+          </div>
+          <div class="buffer-row">
+            <span>Decoded Text:</span>
+            <strong id="decoded-text" class="decoded-text"></strong>
+          </div>
+          <canvas id="scope-canvas" width="760" height="140"></canvas>
+        </div>
+
+        <div class="keyer-controls">
+          <button id="btn-key" class="straight-key" type="button">HOLD TO KEY (SPACE)</button>
+          <div class="sub-controls">
+            <label>Target WPM: <strong id="val-wpm">14</strong>
+              <input id="ctrl-wpm" type="range" min="8" max="24" step="1" value="14" />
+            </label>
+            <label>Sidetone (Hz): <strong id="val-tone">680</strong>
+              <input id="ctrl-tone" type="range" min="450" max="950" step="10" value="680" />
+            </label>
+            <label>Static Filter: <strong id="val-static">20%</strong>
+              <input id="ctrl-static" type="range" min="0" max="80" step="5" value="20" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="btn-backspace" class="btn secondary" type="button">Backspace</button>
+            <button id="btn-clear" class="btn secondary" type="button">Clear</button>
+            <button id="btn-next" class="btn primary" type="button" disabled>Next Relay</button>
+          </div>
+        </div>
+
+        <div id="status-banner" class="status-banner">Hold Space or the Straight Key button to tap dits (short) and dahs (long).</div>
+      </section>
+
+      <aside id="cheat-panel" class="cheat-panel hidden">
+        <h2>International Morse Code</h2>
+        <div id="cheat-grid" class="cheat-grid"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Morse Keyer</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Dit vs. Dah:</strong> Tap briefly for a <strong>dit (.)</strong>; hold ~3x longer for a <strong>dah (-)</strong>.</li>
+          <li><strong>Letter Gap:</strong> Pause briefly after a character's symbols to commit it to the decoded output.</li>
+          <li><strong>WPM &amp; Sidetone:</strong> Adjust WPM speed, CW sidetone pitch, and atmospheric static level.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

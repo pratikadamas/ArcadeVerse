@@ -1,0 +1,12 @@
+{
+  "id": "morse-keyer_babin123456",
+  "title": "Morse Keyer",
+  "description": "Straight-key dit-dah cadence and storm-radio relay arcade. Key coastal rescue transmissions with adaptive WPM timing, Web Audio CW sidetone, and bandpass static filter.",
+  "category": "Arcade",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Hold Space or Straight Key button to key dits and dahs; pause to commit each character.",
+  "tags": ["arcade", "morse", "radio", "telegraphy", "audio"]
+}
