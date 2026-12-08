@@ -1,0 +1,12 @@
+{
+  "id": "jetty-dredger_babin123456",
+  "title": "Jetty Dredger",
+  "description": "Harbor sandbar suction-boom and tide-channel maintenance strategy game. Clear silting sandbars before deep-draft cargo ships run aground on low tide.",
+  "category": "Strategy",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Click channel cells to dredge sandbars and keep depth above ship draft.",
+  "tags": ["strategy", "harbor", "dredger", "maritime", "tide"]
+}

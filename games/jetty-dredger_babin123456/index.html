@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jetty Dredger — Harbor Sandbar &amp; Tide-Channel Maintenance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
+          <path d="M4 13h10l3-4H7z" />
+          <path d="M14 13l5 4" />
+        </svg>
+        <div>
+          <h1>Jetty Dredger</h1>
+          <p class="subtitle">Harbor Sandbar Suction-Boom &amp; Tide-Channel Maintenance</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Shift</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Min Depth</span><span id="hud-min" class="value">8.0 m</span></div>
+        <div class="stat"><span class="label">Ship Draft</span><span id="hud-draft" class="value">9.0 m</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="channel-wrap">
+        <div id="channel-grid" class="channel-grid"></div>
+        <div class="btn-row">
+          <button id="btn-sail" class="btn primary" type="button">Dispatch Cargo Ship</button>
+          <button id="btn-reset" class="btn secondary" type="button">Reset Shift</button>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Shift</button>
+        </div>
+        <div id="status-banner" class="status-banner">Click shallow sandbar cells (amber/red) to suction-dredge them deeper than the ship draft.</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Jetty Dredger</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Suction Dredging:</strong> Click any channel cell to dredge +2.5 m of sand.</li>
+          <li><strong>Littoral Drift:</strong> Sand slowly silts back in over time; keep every cell deeper than the incoming ship's draft before dispatching!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
