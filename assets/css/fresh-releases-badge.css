@@ -1,0 +1,14 @@
+.frb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #064e3b;
+  color: #34d399;
+  border: 1px solid #10b981;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: system-ui, -apple-system, sans-serif;
+}
