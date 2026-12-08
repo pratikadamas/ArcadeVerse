@@ -1,0 +1,125 @@
+.tbs-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.86);
+    backdrop-filter: blur(6px);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e2e8f0;
+    padding: 16px;
+}
+
+.tbs-panel {
+    width: min(880px, 100%);
+    background: #0f172a;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.tbs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #0b1220;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.tbs-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.tbs-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.tbs-close {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fda4af;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tbs-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 20px;
+    background: #111827;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.8rem;
+}
+
+.tbs-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+}
+
+.tbs-control input[type="range"] {
+    width: 120px;
+    accent-color: #38bdf8;
+}
+
+.tbs-badge strong {
+    color: #fbbf24;
+}
+
+.tbs-canvas-wrap {
+    background: #060a13;
+}
+
+#tbs-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.tbs-pads {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 20px;
+    background: #0b1220;
+}
+
+.tbs-pad {
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #64748b;
+    border-radius: 8px;
+    padding: 10px 8px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: default;
+}
+
+.tbs-pad.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #e0f2fe;
+    cursor: pointer;
+}
+
+.tbs-pad.active:hover {
+    background: rgba(56, 189, 248, 0.28);
+}
