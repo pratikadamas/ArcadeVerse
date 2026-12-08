@@ -1,0 +1,16 @@
+{
+  "title": "Anchor Drop: Harbor Anchoring Watch",
+  "category": "Simulation",
+  "lucideIcon": "anchor",
+  "description": "Storm anchoring seamanship: pick a seabed, set rode scope on a catenary chain, watch holding power against shifting wind and keep the swing circle clear of the reefs through 12 shifts.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Simulation",
+    "Strategy",
+    "Physics",
+    "Sailing",
+    "NSOC26"
+  ]
+}

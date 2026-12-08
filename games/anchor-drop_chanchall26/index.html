@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anchor Drop: Harbor Anchoring Watch | ArcadeVerse</title>
+  <meta name="description" content="Pick a seabed, set your rode scope and hold the anchor through a shifting storm. Catenary rode, seabed holding power and a GPS swing-circle reef alarm. 12 anchorage shifts.">
+  <meta name="theme-color" content="#06141f">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-block">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Arcade Hub</span></a>
+        <h1 class="game-title">Anchor Drop <span class="accent">Harbor Anchoring Watch</span></h1>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Game controls">
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg></button>
+        <button id="btn-restart" class="icon-btn" type="button" aria-label="Restart shift" title="Restart (R)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+        <button id="btn-help" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Status gauges">
+      <div class="hud-cell"><span class="k">Time left</span><span class="v" id="hud-time">0</span></div>
+      <div class="hud-cell"><span class="k">Wind</span><span class="v" id="hud-wind">0</span></div>
+      <div class="hud-cell"><span class="k">Rode load</span><span class="v" id="hud-load">0</span></div>
+      <div class="hud-cell"><span class="k">Holding</span><span class="v" id="hud-hold">0</span></div>
+      <div class="hud-cell"><span class="k">Scope</span><span class="v" id="hud-scope">0</span></div>
+      <div class="hud-cell"><span class="k">Dragged</span><span class="v" id="hud-drag">0</span></div>
+      <div class="hud-cell"><span class="k">Engine fuel</span><span class="v" id="hud-fuel">0</span></div>
+      <div class="hud-cell"><span class="k">Reef alarm</span><span class="v" id="hud-alarm">0</span></div>
+    </section>
+
+    <main class="stage">
+      <div class="canvas-wrap">
+        <div id="stage-focus" tabindex="0" role="group" aria-label="Harbor chart. Click or tap to choose an anchor spot, or use the arrow keys, then drop the anchor.">
+          <canvas id="cv" width="960" height="600" aria-hidden="true"></canvas>
+        </div>
+
+        <div id="overlay-start" class="overlay">
+          <div class="overlay-card">
+            <span class="hero-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"></circle><line x1="12" y1="22" x2="12" y2="8"></line><path d="M5 12H2a10 10 0 0 0 20 0h-3"></path></svg></span>
+            <h2 class="overlay-title">Anchor Drop</h2>
+            <p class="overlay-desc">A gale is coming. Choose where to drop, pay out the right amount of rode and keep the boat off the reefs while the wind builds and veers.</p>
+            <div class="shift-pick">
+              <label for="shift-select">Shift</label>
+              <select id="shift-select"></select>
+            </div>
+            <p id="shift-brief" class="brief"></p>
+            <div class="btn-row">
+              <button id="btn-start" class="btn btn-primary" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg> Start</button>
+              <button id="btn-howto" class="btn" type="button">How to Play</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-pause" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 class="overlay-title">Paused</h2>
+            <p class="overlay-desc">The simulation is frozen.</p>
+            <div class="btn-col">
+              <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+              <button id="btn-menu2" class="btn" type="button">Shift Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-over" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="over-title" class="overlay-title">Result</h2>
+            <div id="over-stars" class="stars" role="img" aria-label="Stars"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+            <p class="final-score" id="over-score">0</p>
+            <p class="overlay-desc" id="over-note"></p>
+            <div class="btn-col">
+              <button id="btn-next" class="btn btn-primary" type="button">Next Shift</button>
+              <button id="btn-retry" class="btn" type="button">Try Again</button>
+              <button id="btn-menu" class="btn btn-ghost" type="button">Shift Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-help" class="overlay overlay-help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+          <div class="overlay-card help-card">
+            <div class="help-head">
+              <h2 id="help-title" class="overlay-title">How to Play: Controls &amp; Rules</h2>
+              <button id="btn-help-close" class="icon-btn" type="button" aria-label="Close how to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="help-body">
+              <h3>Objective</h3>
+              <p>Keep the boat afloat until the shift timer ends. The wind builds to a peak, gusts and veers (swings round) as the tide turns. If the hull touches a reef or shoal, the shift is lost.</p>
+              <h3>Plan, then ride it out</h3>
+              <ul>
+                <li><strong>Pick a spot</strong> on the chart. Colours show the seabed (mud, sand, kelp, rock) and red hatching shows reefs. The info box lists depth, holding power and the forecast peak load.</li>
+                <li><strong>Set the scope</strong>, the rode length divided by the depth plus 2 m of bow height. More scope lets the chain lie flat on the bottom, so the pull on the anchor stays horizontal.</li>
+                <li><strong>Drop anchor.</strong> The anchor buries for a few seconds, then the storm starts.</li>
+              </ul>
+              <h3>The physics</h3>
+              <ul>
+                <li><strong>Catenary rode:</strong> wind load pulls the chain off the bottom. If the lifted chain needs more rode than you have paid out, the anchor is pulled upward and its holding collapses.</li>
+                <li><strong>Seabed holding:</strong> mud 11, sand 16, kelp 5 and rock 8 kN, times the anchor size of the shift. Kelp and rock are poor holding.</li>
+                <li><strong>Dragging:</strong> if the load beats the holding, the anchor drags downwind and may bring the boat onto a reef or onto new bottom.</li>
+                <li><strong>Swing circle:</strong> the GPS ring around the anchor is the farthest the boat can reach. The alarm turns amber near a reef and red when the ring touches one.</li>
+              </ul>
+              <h3>Controls</h3>
+              <ul class="control-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path></svg><span><strong>Pointer:</strong> click or tap the chart to choose the anchor spot (planning only).</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="7" y1="14" x2="17" y2="14"></line></svg><span><strong>Keyboard:</strong> arrows move the spot while planning; <kbd>Up</kbd>/<kbd>Down</kbd> or <kbd>+</kbd>/<kbd>-</kbd> change scope; <kbd>Enter</kbd> drops; hold <kbd>E</kbd> or <kbd>Space</kbd> for engine assist; <kbd>X</kbd> re-sets the anchor at the boat.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span><strong>Engine assist</strong> cuts the load by about a third while it lasts, but fuel is limited. <strong>Re-set</strong> lifts the anchor and drops it again where the boat is (the boat drifts for 4 s, then the anchor must bury again; 12 s cooldown).</span></li>
+              </ul>
+              <h3>Scoring</h3>
+              <p>Survive to earn 1 star. 2 stars for dragging less than 40 m. 3 stars for no more than 8 m of drag, always more than 15 m from a reef and at least 25% fuel left. Score adds clearance, fuel and a stars bonus.</p>
+              <p><kbd>P</kbd> or <kbd>Esc</kbd> pauses, <kbd>R</kbd> restarts the shift, <kbd>H</kbd> opens this guide.</p>
+            </div>
+            <button id="btn-help-done" class="btn btn-primary" type="button">Got it</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="panel" aria-label="Anchor controls">
+      <div class="field">
+        <label for="scope-range">Rode scope <output id="scope-out">5.0 : 1</output></label>
+        <input id="scope-range" type="range" min="3" max="10" step="0.1" value="5">
+      </div>
+      <div class="btn-row">
+        <button id="btn-drop" class="btn btn-primary" type="button">Drop anchor</button>
+        <button id="btn-engine" class="btn" type="button" aria-pressed="false" title="Hold: engine ahead takes load off the rode (E)">Engine assist</button>
+        <button id="btn-reset" class="btn" type="button" title="Re-drop at the boat's position (X)">Re-set anchor</button>
+      </div>
+      <p id="plan-info" class="brief" style="flex:1 1 100%"></p>
+      <div class="legend" aria-label="Chart legend">
+        <span><i style="background:#6b5a46"></i>Mud</span><span><i style="background:#c8b27a"></i>Sand</span><span><i style="background:#2f7d4f"></i>Kelp</span><span><i style="background:#7a8088"></i>Rock</span><span><i style="background:#b3412f"></i>Reef / shoal</span>
+      </div>
+    </section>
+
+    <p id="status" class="status-line" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="hint-line"><span>Click the chart (or arrows) to pick a spot, <kbd>Enter</kbd> drops.</span><span><kbd>Up</kbd>/<kbd>Down</kbd> or <kbd>+</kbd>/<kbd>-</kbd> scope, hold <kbd>E</kbd> engine, <kbd>X</kbd> re-set.</span><span><kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>H</kbd> help.</span></p>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
