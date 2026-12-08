@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Solar Sail: pitch a mylar sail to tack inward or spiral outward and rendezvous with a moving planet.">
+  <title>Solar Sail | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Arcade Hub</span></a>
+        <h1 class="game-title">Solar <span class="accent">Sail</span> <span class="subtitle">Heliocentric Orbit-Raising</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Choose mission" title="Missions (L)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause" title="Pause (P or Space)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg></button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart mission" title="Restart (R)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Flight instruments">
+      <div class="hud-card hl"><span class="label">Mission</span><span class="value" id="hud-mission">1/12</span></div>
+      <div class="hud-card"><span class="label">Year / limit</span><span class="value" id="hud-time">0.00</span></div>
+      <div class="hud-card"><span class="label">Sun dist AU</span><span class="value" id="hud-r">1.000</span></div>
+      <div class="hud-card" id="card-d"><span class="label">To target AU</span><span class="value" id="hud-d">0</span></div>
+      <div class="hud-card" id="card-v"><span class="label">Rel speed AU/yr</span><span class="value" id="hud-v">0</span></div>
+      <div class="hud-card"><span class="label">Sail pitch</span><span class="value" id="hud-alpha">0 deg</span></div>
+      <div class="hud-card" id="card-heat"><span class="label">Sail heat</span><span class="value" id="hud-heat">0%</span><div class="bar"><i id="bar-heat"></i></div></div>
+      <div class="hud-card"><span class="label">Time warp</span><span class="value" id="hud-warp">1x</span></div>
+    </section>
+
+    <div class="stage" id="stage">
+      <canvas id="game-canvas" role="img" aria-label="Top-down map of the inner solar system with the Sun, planet orbits, the target planet with its capture ring, the sail and its predicted path"></canvas>
+      <div id="banner" class="banner hidden" aria-hidden="true"></div>
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title" class="overlay-title"></h2>
+          <p id="ov-desc" class="overlay-desc"></p>
+          <div id="ov-body"></div>
+          <div id="ov-btns" class="btn-row"></div>
+        </div>
+      </div>
+      <div id="help-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="overlay-card help-card">
+          <div class="help-head">
+            <h2 id="help-title" class="overlay-title">How to Play</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close how to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>Sail from one planet's orbit to another and rendezvous: get within the green capture ring of the moving target planet with a low enough relative speed and hold it briefly. Twelve missions run from Mercury out to Jupiter. The planets keep moving, so the green dotted arc ahead of the target shows where it will be.</p>
+            <h3>How the sail works</h3>
+            <ul>
+              <li>Sunlight pushes on the mylar along the sail normal. The pitch angle is measured between the Sun line and the sail normal. The force scales with cos squared of the pitch and with the inverse square of the distance to the Sun, so it fades quickly as you leave.</li>
+              <li>The lightness number beta is the ratio of that push to the Sun's gravity. It is the same at every distance, so it works like a cut in gravity. A bigger beta means faster missions.</li>
+              <li>A positive pitch (sail turned to push forward along your orbit) adds speed and spirals you outward. A negative pitch pushes backward, slows you and drops you toward the Sun. Zero pitch pushes straight away from the Sun. The best tangential push is about 35 degrees; the orange arrow shows the thrust.</li>
+              <li>The dashed blue line is a prediction with the current pitch held. Near the Sun the flux heats the sail. The heat gauge shows load against the limit: above 100% it accumulates damage, which weakens the sail and eventually destroys it, so tilt the sail away from the Sun on deep dives.</li>
+            </ul>
+            <h3>Controls</h3>
+            <ul>
+              <li><kbd>A</kbd>/<kbd>Left</kbd> and <kbd>D</kbd>/<kbd>Right</kbd> pitch the sail, or drag the pitch slider. <kbd>1</kbd> sets the best prograde pitch, <kbd>2</kbd> the best retrograde pitch, <kbd>3</kbd> faces the Sun.</li>
+              <li><kbd>F</kbd> furls or unfurls the sail so the craft coasts. <kbd>[</kbd> and <kbd>]</kbd> change time warp. <kbd>Space</kbd> or <kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>L</kbd> mission list, <kbd>H</kbd> this screen. On touch use the buttons under the map.</li>
+            </ul>
+            <h3>Tips</h3>
+            <ul>
+              <li>Spiral steadily, then watch the green ring and the relative speed readout as you reach the target orbit. Furl to coast when you are lined up.</li>
+              <li>Losing the mission: falling into the Sun, drifting far out, overheating the sail or running past the mission window.</li>
+            </ul>
+          </div>
+          <div class="btn-row"><button id="help-ok" class="btn btn-primary" type="button">Got it</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="pitch-box"><label for="pitch">Pitch</label><input id="pitch" type="range" min="-85" max="85" step="1" value="0" aria-describedby="pitch-val"><b id="pitch-val">0 deg</b></div>
+    </div>
+    <div id="status" class="status-line" role="status" aria-live="polite"></div>
+    <div class="touch-pad" id="touch-pad" aria-label="Touch controls">
+<button class="pad-btn" type="button" data-key="pitchDown" aria-label="Pitch down">Pitch -</button>
+<button class="pad-btn" type="button" data-key="pitchUp" aria-label="Pitch up">Pitch +</button>
+<button class="pad-btn" type="button" data-key="raise" aria-label="Best prograde pitch, spiral outward">Outward</button>
+<button class="pad-btn" type="button" data-key="lower" aria-label="Best retrograde pitch, spiral inward">Inward</button>
+<button class="pad-btn" type="button" data-key="face" aria-label="Face the Sun">Face Sun</button>
+<button id="furl-btn" class="pad-btn" type="button" data-key="furl" aria-label="Furl or unfurl the sail" aria-pressed="false">Furl</button>
+<button class="pad-btn" type="button" data-key="warpDown" aria-label="Slower time">Warp -</button>
+<button class="pad-btn" type="button" data-key="warpUp" aria-label="Faster time">Warp +</button>
+    </div>
+    <p class="hint-text">A/D pitch, 1 and 2 best push, F furl, brackets for warp. H for the full rules.</p>
+    <span id="hud-route" class="hidden"></span>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "title": "Solar Sail",
+  "category": "Physics",
+  "lucideIcon": "compass",
+  "description": "Pitch a reflective mylar sail to tack inward toward Mercury or spiral outward toward Mars. Photon pressure follows cos squared of the pitch angle and the inverse-square solar flux, the lightness number cuts effective gravity, and each of 12 missions ends in a rendezvous with a moving planet.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Physics", "Space", "Orbital Mechanics", "NSOC26"]
+}
