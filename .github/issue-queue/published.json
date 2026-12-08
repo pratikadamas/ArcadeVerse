@@ -4684,5 +4684,65 @@
     "title": "[Enhancement/UI]: Footer PWA Cache & Service-Worker Ready Status Pill with Manual Refresh",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2856",
     "published_at": "2026-12-08T16:43:14.719Z"
+  },
+  {
+    "number": 2857,
+    "title": "[Enhancement/UX]: Ctrl+K / Alt+R Quick-Launch Recent & Fuzzy Game Switcher Palette",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2857",
+    "published_at": "2026-12-08T16:47:37.392Z"
+  },
+  {
+    "number": 2858,
+    "title": "[Enhancement/UX]: Tab-Switch Auto-Mute & Resume Overlay Prompt Inside Active Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2858",
+    "published_at": "2026-12-08T16:47:43.219Z"
+  },
+  {
+    "number": 2859,
+    "title": "[Enhancement/UX]: Catalog Filter, Sort & Search Query URL Hash Synchronization Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2859",
+    "published_at": "2026-12-08T16:47:50.968Z"
+  },
+  {
+    "number": 2860,
+    "title": "[Enhancement/UX]: Per-Game Local Strategy Notes & Code Scratchpad Popover in Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2860",
+    "published_at": "2026-12-08T16:47:56.702Z"
+  },
+  {
+    "number": 2861,
+    "title": "[Enhancement/A11y]: Keyboard Landmark & Heading Quick-Jump Menu (`Alt+M`) for Screen Readers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2861",
+    "published_at": "2026-12-08T16:48:02.355Z"
+  },
+  {
+    "number": 2862,
+    "title": "[Enhancement/A11y]: Visual Audio-Event Closed-Caption Toast Indicators for Mute/Deaf Players",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2862",
+    "published_at": "2026-12-08T16:48:08.289Z"
+  },
+  {
+    "number": 2863,
+    "title": "[Enhancement/A11y]: Toggleable Translucent Reading Ruler & Focus Line Guide for Dyslexia Comfort",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2863",
+    "published_at": "2026-12-08T16:48:14.137Z"
+  },
+  {
+    "number": 2864,
+    "title": "[Enhancement/Catalog]: Quick Sort Option & Card Badge for Estimated Playtime Duration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2864",
+    "published_at": "2026-12-08T16:48:19.688Z"
+  },
+  {
+    "number": 2865,
+    "title": "[Enhancement/Catalog]: Highlighted \"Fresh Additions\" Quick Filter Toggle for Latest 14 Days of Games",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2865",
+    "published_at": "2026-12-08T16:48:25.282Z"
+  },
+  {
+    "number": 2866,
+    "title": "[Enhancement/Catalog]: Filter-Aware \"Random Match\" Picker Respecting Active Category & Tags",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2866",
+    "published_at": "2026-12-08T16:48:30.937Z"
   }
 ]
