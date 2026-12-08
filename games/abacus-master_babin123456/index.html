@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abacus Master — Soroban Bead-Arithmetic Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 10h18M8 4v16M16 4v16" />
+          <circle cx="8" cy="7" r="1.2" fill="currentColor" />
+          <circle cx="16" cy="14" r="1.2" fill="currentColor" />
+        </svg>
+        <div>
+          <h1>Abacus Master</h1>
+          <p class="subtitle">Soroban Bead-Arithmetic Speed &amp; Mental-Carry Challenge</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Wave</span><span id="hud-wave" class="value">1</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hud-score" class="value">0</span></div>
+        <div class="stat"><span class="label">Time</span><span id="hud-time" class="value">60s</span></div>
+        <div class="stat"><span class="label">Soroban</span><span id="hud-val" class="value">0</span></div>
+        <button id="btn-mode" class="btn secondary" type="button">Mode: Timed</button>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="prompt-card">
+        <div class="prompt-row">
+          <span class="prompt-label">Target Expression:</span>
+          <strong id="target-expr" class="target-expr">14 + 28 = ?</strong>
+        </div>
+        <div id="carry-hint" class="carry-hint">Complement Hint: Flick beads toward the center reckoning bar.</div>
+      </section>
+
+      <section id="soroban-board" class="soroban-board" aria-label="7-column Japanese Soroban"></section>
+
+      <div class="actions-row">
+        <button id="btn-clear" class="btn secondary" type="button">Clear Beads</button>
+        <button id="btn-check" class="btn primary" type="button">Submit Answer</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Abacus Master</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Heaven Bead (Top):</strong> Worth <strong>5</strong> units in its column when slid down to the center bar.</li>
+          <li><strong>Earth Beads (Bottom):</strong> Each bead is worth <strong>1</strong> unit when slid up to the center bar.</li>
+          <li><strong>7 Columns:</strong> From right to left: 1s, 10s, 100s, 1,000s, 10,000s, 100,000s, 1,000,000s.</li>
+          <li><strong>Timed vs. Zen:</strong> Solve expressions before the timer expires, or switch to Zen mode for untimed practice.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
