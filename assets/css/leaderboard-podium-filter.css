@@ -1,0 +1,29 @@
+.lpf-wrap {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 14px;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lpf-search {
+  background: #0b1120;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.lpf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lpf-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #1e293b;
+}
+.lpf-gold { border-left: 4px solid #fbbf24; }
+.lpf-silver { border-left: 4px solid #cbd5e1; }
+.lpf-bronze { border-left: 4px solid #d97706; }
