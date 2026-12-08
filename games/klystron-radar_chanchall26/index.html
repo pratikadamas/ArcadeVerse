@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04120b">
+  <title>Klystron Radar | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-left">
+        <a href="../../index.html" class="back" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1>Klystron <span>Radar</span></h1>
+      </div>
+      <button id="help-btn" class="icon-btn" type="button" aria-label="Open How to Play" title="How to Play (H)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+    </header>
+
+    <section class="hud" aria-label="Mission status">
+      <div class="stat"><span class="lab">Stage</span><span class="val"><span id="hud-stage">1</span>/12</span></div>
+      <div class="stat"><span class="lab">Shots</span><span class="val" id="hud-shots" aria-live="polite">3</span></div>
+      <div class="stat"><span class="lab">Hull</span><span class="val" id="hud-hull" aria-live="polite">3</span></div>
+      <div class="stat hl"><span class="lab">Score</span><span class="val" id="hud-score">0</span></div>
+      <div class="stat"><span class="lab">Best</span><span class="val" id="hud-best">0</span></div>
+    </section>
+
+    <p class="brief" id="brief" aria-live="polite"></p>
+
+    <main class="panels">
+      <section class="panel" aria-labelledby="p1">
+        <h2 id="p1">1. Cavity tuner <small id="vswr-read">VSWR 9.9</small></h2>
+        <canvas id="smith" class="cv" width="320" height="320" tabindex="0" role="img" aria-label="Smith chart. Drag to move the cavity impedance point toward the centre. Arrow keys also work."></canvas>
+        <div class="ctl">
+          <label for="plunger">Plunger (reactance)</label>
+          <input id="plunger" type="range" min="-1.5" max="1.5" step="0.01" value="0">
+        </div>
+        <div class="ctl">
+          <label for="iris">Iris (coupling)</label>
+          <input id="iris" type="range" min="-1" max="1" step="0.01" value="0">
+        </div>
+        <p class="note" id="eff-read">Power delivered 0%</p>
+      </section>
+
+      <section class="panel" aria-labelledby="p2">
+        <h2 id="p2">2. Pulse compression <small id="res-read">res 0 m</small></h2>
+        <canvas id="profile" class="cv wide" width="420" height="260" role="img" aria-label="Matched filter range profile showing two targets and the detection threshold"></canvas>
+        <div class="ctl">
+          <label for="bw">Chirp bandwidth <output id="bw-out">4 MHz</output></label>
+          <input id="bw" type="range" min="0" max="5" step="1" value="2">
+        </div>
+        <div class="ctl row">
+          <span class="lab2">Window</span>
+          <div class="seg" role="group" aria-label="Matched filter weighting">
+            <button type="button" id="win-0" class="on" aria-pressed="true">Uniform</button>
+            <button type="button" id="win-1" aria-pressed="false">Hamming</button>
+          </div>
+        </div>
+        <p class="note" id="prof-read"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="p3">
+        <h2 id="p3">3. PRF stagger <small id="dop-read">Doppler</small></h2>
+        <canvas id="doppler" class="cv wide" width="420" height="200" role="img" aria-label="Moving target indicator response against radial speed with blind speeds"></canvas>
+        <div class="chips" id="prf-chips" role="group" aria-label="Pulse repetition frequencies (choose up to three)"></div>
+        <p class="note" id="prf-read"></p>
+      </section>
+    </main>
+
+    <div class="actions">
+      <button id="fire" class="primary" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg>
+        Transmit pulse (Space)
+      </button>
+      <button id="restart" class="ghost" type="button">Restart run</button>
+    </div>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="overlay" id="result" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <h2 id="res-title">Stage clear</h2>
+      <p id="res-text"></p>
+      <button id="res-btn" class="primary" type="button">Next stage</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" hidden>
+    <div class="card help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to Play: Controls and Rules</h2>
+      <p>Each stage hides two targets close together in range. Set up the radar so a pulse resolves both of them.</p>
+      <ol>
+        <li><b>Tune the cavity.</b> The dot on the Smith chart is the klystron output cavity. Drag it, or move the Plunger and Iris sliders, to the centre. A lower VSWR means more power leaves the antenna and the range peaks grow taller.</li>
+        <li><b>Pick the chirp bandwidth.</b> Range resolution is c / 2B. The two peaks must show a clear dip between them. Hamming weighting kills sidelobes that cause false targets, but widens the main lobe and costs 1.3 dB.</li>
+        <li><b>Stagger the PRF.</b> Every PRF has blind speeds where a moving target is cancelled. Select up to three PRFs to average the nulls away. Each extra PRF splits the dwell, so use as few as you can. A PRF whose unambiguous range is shorter than the target range folds the echo and is rejected.</li>
+        <li><b>Transmit.</b> You have 3 shots per stage. A bad shot shows its cause. Running out of shots costs one hull point and resets the stage. Lose all 3 hull points and the run ends.</li>
+      </ol>
+      <p><b>Controls.</b> Mouse or touch: drag the Smith chart, sliders, chips and buttons. Keyboard: Tab to a control, arrow keys adjust sliders, Space or Enter transmits, 1 to 6 toggle PRFs, W toggles the window, H opens this help, Escape closes it.</p>
+      <p><b>Scoring.</b> Clearing a stage pays 200, plus up to 300 for a tight VSWR, 50 per unused shot, and a stage bonus. Cavity drift appears from stage 5, so re-check the chart before you transmit.</p>
+      <button id="help-close" class="primary" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "title": "Klystron Radar",
+  "category": "Puzzle",
+  "lucideIcon": "radar",
+  "description": "A microwave radar engineering puzzle. Tune a klystron cavity on a live Smith chart to cut VSWR, pick a chirp bandwidth and window for pulse compression, and stagger the PRF around blind speeds to resolve two masked targets across 12 range stages.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Radar",
+    "Physics",
+    "Engineering",
+    "Puzzle"
+  ]
+}
