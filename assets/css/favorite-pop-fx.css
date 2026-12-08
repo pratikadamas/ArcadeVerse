@@ -1,0 +1,13 @@
+@keyframes fpfPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+.fpf-pop {
+  animation: fpfPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fpf-pop {
+    animation: none !important;
+  }
+}
