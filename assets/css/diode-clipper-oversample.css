@@ -1,0 +1,131 @@
+/* diode-clipper-oversample.css - styles for the diode clipper and 4x oversampling lab (prefix: dco-) */
+.dco-root {
+  --dco-bg: #0b1017;
+  --dco-panel: #111a27;
+  --dco-line: #334155;
+  --dco-text: #e2e8f0;
+  --dco-muted: #94a3b8;
+  --dco-accent: #22d3ee;
+  --dco-amber: #fbbf24;
+  --dco-red: #f87171;
+  background: var(--dco-bg);
+  color: var(--dco-text);
+  border: 1px solid var(--dco-line);
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 920px;
+  margin: 16px auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.dco-root *, .dco-root *::before, .dco-root *::after { box-sizing: border-box; }
+
+.dco-title { font-size: 20px; margin: 0 0 4px; font-weight: 700; }
+.dco-intro { margin: 0 0 12px; color: var(--dco-muted); }
+
+.dco-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.dco-btn, .dco-key {
+  background: var(--dco-panel);
+  color: var(--dco-text);
+  border: 1px solid var(--dco-line);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 40px;
+}
+.dco-btn:hover, .dco-key:hover { border-color: var(--dco-accent); }
+.dco-btn[aria-pressed="true"] { background: #0e3a47; border-color: var(--dco-accent); }
+.dco-btn:focus-visible, .dco-key:focus-visible, .dco-range:focus-visible, .dco-select:focus-visible,
+.dco-check:focus-visible {
+  outline: 2px solid var(--dco-amber);
+  outline-offset: 2px;
+}
+
+.dco-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+.dco-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  background: var(--dco-panel);
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.dco-label { font-size: 12px; color: var(--dco-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.dco-value { font-variant-numeric: tabular-nums; color: var(--dco-accent); font-size: 13px; text-align: right; }
+.dco-range { grid-column: 1 / -1; width: 100%; min-height: 28px; accent-color: var(--dco-accent); }
+.dco-range:disabled { opacity: 0.4; }
+.dco-select {
+  grid-column: 1 / -1;
+  width: 100%;
+  background: var(--dco-bg);
+  color: var(--dco-text);
+  border: 1px solid var(--dco-line);
+  border-radius: 4px;
+  padding: 6px;
+  font: inherit;
+  min-height: 36px;
+}
+
+.dco-keyrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+.dco-keys { display: grid; grid-template-columns: repeat(8, minmax(40px, 64px)); gap: 6px; touch-action: none; }
+.dco-key { position: relative; padding: 14px 0 6px; min-height: 56px; text-align: center; user-select: none; }
+.dco-key-hint { position: absolute; top: 3px; left: 0; right: 0; font-size: 10px; color: var(--dco-muted); }
+.dco-key-on { background: #3a2a05; border-color: var(--dco-amber); color: var(--dco-amber); }
+.dco-dim { opacity: 0.55; }
+.dco-check { width: 20px; height: 20px; accent-color: var(--dco-accent); }
+.dco-latch { font-size: 13px; color: var(--dco-muted); }
+
+.dco-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 280;
+  background: #060b12;
+  border: 1px solid var(--dco-line);
+  border-radius: 6px;
+}
+
+.dco-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0; font-size: 12px; color: var(--dco-muted); }
+.dco-key-h::before, .dco-key-a::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.dco-key-h::before { background: var(--dco-accent); }
+.dco-key-a::before { background: var(--dco-red); }
+
+.dco-readout {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  background: var(--dco-panel);
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 2.6em;
+}
+
+@media (max-width: 480px) {
+  .dco-root { padding: 10px; margin: 8px 0; border-radius: 0; }
+  .dco-keys { grid-template-columns: repeat(4, 1fr); width: 100%; }
+  .dco-canvas { aspect-ratio: 3 / 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dco-root * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
