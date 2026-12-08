@@ -1,0 +1,12 @@
+{
+  "id": "cartographer-contour_babin123456",
+  "title": "Cartographer Contour",
+  "description": "Elevation benchmark interpolation and topographic map puzzle. Survey spot-heights, sketch continuous contour lines, and preview 3D terrain cross-sections.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Select contour elevation and click-drag on the survey map to sketch contour lines.",
+  "tags": ["puzzle", "topography", "mapping", "contours", "terrain"]
+}
