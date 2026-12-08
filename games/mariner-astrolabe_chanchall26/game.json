@@ -1,0 +1,15 @@
+{
+  "title": "Mariner Astrolabe",
+  "category": "Simulation",
+  "lucideIcon": "compass",
+  "description": "A cross-staff noon-sight navigation sim. Slide the transom until its tips meet the horizon and the sun's limb, time the shutter against the ship's pitch, reduce the sight with a declination table and steer along the trade winds to the port's latitude across 12 voyages.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Navigation",
+    "Simulation",
+    "History",
+    "Puzzle"
+  ]
+}

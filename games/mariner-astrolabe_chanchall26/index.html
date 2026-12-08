@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Mariner Astrolabe | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-left">
+        <a href="../../index.html" class="back" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1>Mariner <span>Astrolabe</span></h1>
+      </div>
+      <button id="help-btn" class="icon-btn" type="button" aria-label="Open How to Play" title="How to Play (H)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+    </header>
+
+    <section class="hud" aria-label="Voyage status">
+      <div class="stat"><span class="lab">Voyage</span><span class="val" id="hud-voy">1/12</span></div>
+      <div class="stat"><span class="lab">Day</span><span class="val" id="hud-day">1</span></div>
+      <div class="stat"><span class="lab">Retakes</span><span class="val" id="hud-ret" aria-live="polite">3</span></div>
+      <div class="stat"><span class="lab">Ships</span><span class="val" id="hud-ships" aria-live="polite">3</span></div>
+      <div class="stat hl"><span class="lab">Score</span><span class="val" id="hud-score">0</span></div>
+      <div class="stat"><span class="lab">Best</span><span class="val" id="hud-best">0</span></div>
+    </section>
+    <p class="brief" id="brief" aria-live="polite"></p>
+
+    <main class="grid">
+      <section class="panel" id="step-1" aria-labelledby="p1">
+        <h2 id="p1"><span class="n">1</span> Cross-staff sight</h2>
+        <canvas id="staff" class="cv staff" role="img" aria-label="Cross-staff. Drag along it to slide the transom, or use the sliders and arrow keys."></canvas>
+        <canvas id="view" class="cv view" role="img" aria-label="Sight picture: the upper vane tip against the sun's lower limb, and the lower tip against the swaying horizon"></canvas>
+        <div class="ctl">
+          <label for="coarse">Transom position <output id="d-out"></output></label>
+          <input id="coarse" type="range" min="30" max="170" step="0.1" value="100">
+        </div>
+        <div class="ctl">
+          <label for="fine">Vernier fine slide (cm)</label>
+          <input id="fine" type="range" min="-1" max="1" step="0.01" value="0">
+        </div>
+        <div class="actions">
+          <button id="shutter" class="primary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+            Shutter (Space)
+          </button>
+          <button id="retake" class="ghost" type="button">Retake sight</button>
+        </div>
+        <p class="note">Staff scale reads <output id="alt-out"></output> (2 x atan(60 / 2d)). Both tips must touch at the same instant, so press when the swell is level.</p>
+      </section>
+
+      <section class="panel" id="step-2" aria-labelledby="p2">
+        <h2 id="p2"><span class="n">2</span> Reduce the sight</h2>
+        <p class="note" id="sunside"></p>
+        <div class="table" id="table" role="group" aria-label="Declination table"></div>
+        <div class="seg" role="group" aria-label="Latitude formula">
+          <button type="button" id="f0" aria-pressed="false">Sun South: dec + (90 - H)</button>
+          <button type="button" id="f1" aria-pressed="false">Sun North: dec - (90 - H)</button>
+        </div>
+        <div class="actions"><button id="reduce" class="primary" type="button">Work out latitude</button></div>
+        <p class="note fix" id="fix-read" aria-live="polite"></p>
+      </section>
+
+      <section class="panel wide" id="step-3" aria-labelledby="p3">
+        <h2 id="p3"><span class="n">3</span> Steer for the parallel</h2>
+        <div class="ctl">
+          <label for="steer">Latitude to make today <output id="steer-out"></output></label>
+          <input id="steer" type="range" min="-2" max="2" step="0.1" value="0">
+        </div>
+        <div class="actions">
+          <button id="sail" class="primary" type="button">Sail to next noon</button>
+          <button id="run" class="primary alt" type="button">Run down the latitude</button>
+          <button id="restart" class="ghost" type="button">Restart run</button>
+        </div>
+        <ul id="log" class="log" aria-label="Ship's log"></ul>
+      </section>
+    </main>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="overlay" id="result" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <h2 id="res-title"></h2>
+      <p id="res-text"></p>
+      <button id="res-btn" class="primary" type="button">Continue</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" hidden>
+    <div class="card help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to Play: Controls and Rules</h2>
+      <p>You are a navigator without a clock. Each voyage runs from a known latitude to a port you can only find by sailing to its latitude and then running down the parallel.</p>
+      <ol>
+        <li><b>Sight the sun.</b> The cross-staff transom is 60 cm long. Slide it out along the staff until its upper tip rests on the sun's lower limb and its lower tip rests on the horizon. The altitude is 2 x atan(60 / 2d), so the scale gives the angle directly. Use the coarse slider, then the vernier.</li>
+        <li><b>Time the swell.</b> The ship pitches, so the horizon sways. Watch the green marks: press the shutter when the swell is level and the tip is tangent to the sun. A mistimed shutter bakes the swell into your reading.</li>
+        <li><b>Reduce the sight.</b> Add the sun's 0.27 degree semi-diameter (done for you), pick today's row in the declination table, and choose the formula for the sun's side. Zenith distance is 90 minus altitude.</li>
+        <li><b>Steer.</b> Choose up to 2 degrees of latitude to make today and sail on, or commit to Run down the latitude. The trade wind pushes you off by a different amount each day, so re-check your fix every noon. If your fix is within the voyage tolerance of the port latitude when you commit, you make landfall.</li>
+      </ol>
+      <p><b>Rules.</b> You have 3 ships and 3 sight retakes per voyage. Missing the port latitude or running out of days loses a ship and restarts the voyage. With reduced motion enabled, the swell is smaller and slower.</p>
+      <p><b>Controls.</b> Mouse or touch: drag along the staff, use the sliders and buttons. Keyboard: left and right arrows slide the transom, up and down the vernier, Space is the shutter, H opens help, Escape closes it.</p>
+      <button id="help-close" class="primary" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
