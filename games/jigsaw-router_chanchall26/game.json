@@ -1,0 +1,17 @@
+{
+  "id": "jigsaw-router",
+  "title": "Jigsaw Router",
+  "category": "Simulation",
+  "lucideIcon": "scissors",
+  "description": "A scroll-saw marquetry simulator. Steer a blade along a pencil line through 13 inlay patterns, balance feed against stroke rate, and use relief cuts at sharp corners before blade stress snaps your three blades.",
+  "controls": "Up/Down: Feed | Left/Right: Steer | Space (hold): Relief cut | Q/E: Stroke rate | P: Pause | R: Restart | M: Pattern select | H: How to Play",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Simulation",
+    "Crafts",
+    "Precision",
+    "Skill"
+  ]
+}

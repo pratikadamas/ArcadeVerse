@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a120b">
+  <title>Jigsaw Router | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <a class="back" href="../../index.html" aria-label="Return to ArcadeVerse Hub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Arcade Hub</span>
+      </a>
+      <h1>Jigsaw <span>Router</span></h1>
+      <div class="tools">
+        <button id="pauseBtn" class="ibtn" type="button" aria-label="Pause or resume (P)" aria-pressed="false" title="Pause (P)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg></button>
+        <button id="restartBtn" class="ibtn" type="button" aria-label="Restart this pattern (R)" title="Restart (R)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 4 3 10 9 10"></polyline></svg></button>
+        <button id="menuBtn" class="ibtn" type="button" aria-label="Choose a pattern (M)" title="Pattern select (M)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg></button>
+        <button id="soundBtn" class="ibtn" type="button" aria-label="Toggle sound" aria-pressed="true" title="Sound on or off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button>
+        <button id="helpBtn" class="ibtn" type="button" aria-label="How to play (H)" title="How to play (H)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Cut status">
+      <div class="cell wide"><span class="k">Pattern</span><span class="v" id="hudPattern">-</span></div>
+      <div class="cell"><span class="k">Blades</span><span class="v" id="hudBlades">3</span></div>
+      <div class="cell"><span class="k">Cut</span><span class="v" id="hudCut">0%</span></div>
+      <div class="cell"><span class="k">Fit</span><span class="v" id="hudFit">100%</span></div>
+      <div class="cell"><span class="k">Time left</span><span class="v" id="hudTime">-</span></div>
+      <div class="cell"><span class="k">Stroke rate</span><span class="v" id="hudRpm">-</span></div>
+      <div class="cell wide"><span class="k">Feed</span><span class="v" id="hudFeed">-</span></div>
+    </section>
+
+    <section class="meters" aria-label="Blade meters">
+      <div class="meter">
+        <span class="k">Blade stress</span>
+        <div id="stressBar" class="bar" role="meter" aria-label="Blade stress" aria-valuemin="0" aria-valuemax="130" aria-valuenow="0"><div id="stressFill"></div><i class="mark" aria-hidden="true"></i></div>
+      </div>
+      <div class="meter">
+        <span class="k">Feed against stroke rate</span>
+        <div id="balBar" class="bar center" role="meter" aria-label="Feed balance, 100 is ideal" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"><div id="balFill"></div><i class="mid" aria-hidden="true"></i></div>
+        <span id="balText" class="note">Blade idle</span>
+      </div>
+    </section>
+
+    <div class="stage-wrap">
+      <canvas id="stage" width="1800" height="1120" tabindex="0" role="img" aria-label="Marquetry veneer sheet"></canvas>
+
+      <div id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">Choose a marquetry pattern</h2>
+          <p class="lead">Steer a scroll-saw blade along the pencil line without snapping it. Slow into the sharp corners and use relief cuts to turn tight.</p>
+          <div id="levelGrid" class="grid"></div>
+          <div class="row"><button id="menuHelp" class="btn" type="button">How to play</button></div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+        <div class="card small">
+          <h2 id="pauseTitle">Paused</h2>
+          <div class="row"><button id="resumeBtn" class="btn primary" type="button">Resume</button><button id="pauseMenu" class="btn" type="button">Pattern select</button></div>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resTitle" hidden>
+        <div class="card small">
+          <h2 id="resTitle">Inlay cut</h2>
+          <p id="resBody" class="lead"></p>
+          <div class="row">
+            <button id="resNext" class="btn primary" type="button">Next pattern</button>
+            <button id="resRetry" class="btn" type="button">Retry</button>
+            <button id="resMenu" class="btn" type="button">Pattern select</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="controls" aria-label="Saw controls">
+      <div class="pad" role="group" aria-label="Steer">
+        <button id="steerL" class="ctl" type="button" aria-label="Steer left (Left arrow or A), hold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg> </button>
+        <button id="steerR" class="ctl" type="button" aria-label="Steer right (Right arrow or D), hold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg> </button>
+      </div>
+      <div class="pad" role="group" aria-label="Feed">
+        <button id="feedUp" class="ctl" type="button" aria-label="Feed faster (Up arrow or W), hold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg> Feed <kbd>Up</kbd></button>
+        <button id="feedDown" class="ctl" type="button" aria-label="Feed slower (Down arrow or S), hold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg> Slow <kbd>Down</kbd></button>
+      </div>
+      <div class="pad" role="group" aria-label="Stroke rate">
+        <button id="rpmDown" class="ctl" type="button" aria-label="Slower strokes (Q)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg> Strokes <kbd>Q</kbd></button>
+        <button id="rpmUp" class="ctl" type="button" aria-label="Faster strokes (E)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> <kbd>E</kbd></button>
+      </div>
+      <button id="reliefBtn" class="act" type="button" aria-pressed="false">Relief cut <kbd>Space</kbd></button>
+      <p class="hint">Hold Up to feed the wood into the blade and Left/Right to turn. Hold Space for a relief cut at sharp corners (tight turn, slow feed, low stress). Q and E change the stroke rate. P pause, R restart, M pattern select.</p>
+    </section>
+
+    <p id="status" class="sr-live" role="status" aria-live="polite"></p>
+  </main>
+
+  <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="sheet">
+      <h2 id="helpTitle">How to play - Controls and Rules</h2>
+      <h3>Goal</h3>
+      <p>Cut the whole pencil outline of a marquetry pattern out of a veneer sheet with a scroll saw. Cover at least 97% of the line before time runs out, keep the kerf on the line for a good inlay fit, and do not run out of blades.</p>
+      <h3>The saw</h3>
+      <ul>
+        <li>The wood feeds forward only along the blade. You choose how fast (feed) and how fast the blade strokes (stroke rate). The feed meter shows the ideal feed for the current stroke rate: too fast bends the blade, too slow scorches the wood and leaves burn marks.</li>
+        <li>Turning bends the blade. Blade stress rises with feed times steering, and a stress over the red mark for a quarter of a second snaps the blade. You have 3 blades; a snap costs time and sets you back along the line.</li>
+        <li>Fast strokes lower bend stress but need more feed. Slow strokes are gentler on the corners but cut slowly.</li>
+        <li>Hold <b>relief cut</b> to back-cut: feed is limited, the blade can pivot almost on the spot and stress barely rises. It still cuts the line but does not count toward fit, so use it only at the circled sharp corners.</li>
+      </ul>
+      <h3>Controls</h3>
+      <ul>
+        <li><b>Up / Down</b> (or W / S) raise or lower the feed. <b>Left / Right</b> (or A / D) steer, hold to turn. <b>Space</b> hold for relief cut. <b>Q / E</b> change stroke rate.</li>
+        <li><b>P</b> pause, <b>R</b> restart, <b>M</b> pattern select, <b>H</b> this help. On touch use the on-screen buttons (hold them).</li>
+      </ul>
+      <h3>Scoring</h3>
+      <ul>
+        <li>Fit is how close your kerf stays to the line. 3 stars need fit 88% or better and no snapped blades, 2 stars need 72% and at most one snap. 13 patterns, each unlocked by finishing the last.</li>
+      </ul>
+      <div class="row"><button id="helpClose" class="btn primary" type="button">Close</button></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
