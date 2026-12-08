@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06141c">
+  <title>Nitrogen Purge | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-left">
+        <a href="../../index.html" class="back" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1>Nitrogen <span>Purge</span></h1>
+      </div>
+      <div class="top-right">
+        <button id="pause" class="ghost small" type="button">Pause</button>
+        <div class="seg" role="group" aria-label="Simulation speed">
+          <button type="button" id="spd-1" aria-pressed="false">x1</button>
+          <button type="button" id="spd-2" class="on" aria-pressed="true">x2</button>
+          <button type="button" id="spd-4" aria-pressed="false">x4</button>
+        </div>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="Open How to Play" title="How to Play (H)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Shift status">
+      <div class="stat"><span class="lab">Shift</span><span class="val" id="hud-shift">1/12</span></div>
+      <div class="stat"><span class="lab">Clock</span><span class="val" id="hud-clock">0 s</span></div>
+      <div class="stat"><span class="lab">N2 supply</span><span class="val" id="hud-n2">0</span></div>
+      <div class="stat"><span class="lab">Permits</span><span class="val" id="hud-permits" aria-live="polite">3</span></div>
+      <div class="stat hl"><span class="lab">Score</span><span class="val" id="hud-score">0</span></div>
+      <div class="stat"><span class="lab">Best</span><span class="val" id="hud-best">0</span></div>
+    </section>
+    <p class="brief" id="brief" aria-live="polite"></p>
+    <p class="phase" id="phase"></p>
+    <div class="alarm" id="alarm" role="alert" aria-live="assertive"></div>
+
+    <main class="grid">
+      <section class="panel" aria-labelledby="p1">
+        <h2 id="p1"><span class="n">1</span> Nitrogen inerting <b id="o2-read">21 %</b></h2>
+        <canvas id="o2cv" class="cv" role="img" aria-label="Oxygen concentration falling over time against the safe limit"></canvas>
+        <div class="ctl">
+          <label for="n2">Nitrogen purge flow <output id="n2-out"></output></label>
+          <input id="n2" type="range" min="0" max="100" step="1" value="40">
+        </div>
+        <div class="meter" aria-hidden="true"><span>N2 supply</span><div><i id="n2-bar"></i></div></div>
+        <div class="actions"><button id="start-cool" class="primary" type="button">Start cool-down (C)</button></div>
+        <p class="note">Fast purging channels the gas and wastes nitrogen. Cold LNG in more than the limit of oxygen is a flammable mixture.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="p2">
+        <h2 id="p2"><span class="n">2</span> Spray cool-down</h2>
+        <canvas id="tcv" class="cv" role="img" aria-label="Skin and hull temperature trends"></canvas>
+        <div class="ctl">
+          <label for="spray">LNG spray valve <output id="spray-out"></output></label>
+          <input id="spray" type="range" min="0" max="100" step="1" value="0">
+        </div>
+        <dl class="reads">
+          <div><dt>Skin / hull</dt><dd><span id="tin-read"></span> / <span id="tout-read"></span></dd></div>
+          <div><dt>Wall gradient</dt><dd id="grad-read"></dd></div>
+          <div><dt>Skin dT/dt</dt><dd id="rate-read"></dd></div>
+        </dl>
+        <div class="meter" aria-hidden="true"><span>Thermal stress</span><div><i id="stress-bar"></i></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="p3">
+        <h2 id="p3"><span class="n">3</span> Boil-off and vapor header</h2>
+        <canvas id="pcv" class="cv" role="img" aria-label="Tank pressure and vapor header pressure trends"></canvas>
+        <div class="ctl">
+          <label for="comp">Vapor return compressor <output id="comp-out"></output></label>
+          <input id="comp" type="range" min="0" max="100" step="1" value="50">
+        </div>
+        <dl class="reads">
+          <div><dt>Tank pressure</dt><dd id="p-read"></dd></div>
+          <div><dt>Header pressure</dt><dd id="ph-read"></dd></div>
+        </dl>
+        <div class="meter" aria-hidden="true"><span>Tank pressure</span><div><i id="p-bar"></i></div></div>
+        <div class="meter" aria-hidden="true"><span>Header</span><div><i id="ph-bar"></i></div></div>
+        <p class="note">Spray makes boil-off. The compressor loses capacity as the header pressure rises, so cool in measured steps.</p>
+      </section>
+    </main>
+    <div class="actions"><button id="restart" class="ghost" type="button">Restart run</button></div>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="overlay" id="result" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <h2 id="res-title"></h2>
+      <p id="res-text"></p>
+      <button id="res-btn" class="primary" type="button">Continue</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" hidden>
+    <div class="card help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to Play: Controls and Rules</h2>
+      <p>Prepare a warm LNG tanker tank for cargo. Each shift has three jobs, in order.</p>
+      <ol>
+        <li><b>Inert the tank.</b> Open the nitrogen purge. Oxygen falls along a dilution curve. Fast flow channels the gas and wastes nitrogen, slow flow burns the shift clock. Your nitrogen supply is limited. When oxygen is under the limit, press Start cool-down. Starting early is a flammable mixture and ends the shift.</li>
+        <li><b>Cool the wall.</b> Open the LNG spray valve. The thin inner skin cools first and the heavy hull follows, so a temperature gradient builds across the wall. If the gradient or the skin cooling rate stays over its limit for about 3 seconds, the liner cracks. Watch the stress meter.</li>
+        <li><b>Hold the pressure.</b> Spray boils off and raises tank pressure. The vapor return compressor sends it to the shore header, but the header pressure rises and cuts compressor capacity. Keep the tank between 1.03 and 1.25 bar. Over 1.35 bar the relief valve lifts, under 1.00 bar air is drawn in.</li>
+      </ol>
+      <p><b>Winning.</b> Bring the hull to the target temperature with the tank pressure in the green band for 2 seconds before the clock runs out. Score rewards spare time, unused nitrogen and a low peak stress. Three failed shifts lose all permits.</p>
+      <p><b>Controls.</b> Mouse or touch: sliders and buttons. Keyboard: Q and A raise and lower nitrogen, W and S the spray, E and D the compressor, C starts cool-down, Space pauses, H opens this help, Escape closes it. The x1 x2 x4 buttons set simulation speed.</p>
+      <button id="help-close" class="primary" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

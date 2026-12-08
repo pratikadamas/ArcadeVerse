@@ -1,0 +1,15 @@
+{
+  "title": "Nitrogen Purge",
+  "category": "Simulation",
+  "lucideIcon": "snowflake",
+  "description": "A cryogenic LNG tanker loading simulator. Dilute the tank atmosphere below the oxygen limit with nitrogen, spray-cool the wall without exceeding its thermal gradient limit, and hold boil-off pressure on a vapor return header across 12 terminal shifts.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Cryogenics",
+    "Simulation",
+    "Engineering",
+    "Strategy"
+  ]
+}
