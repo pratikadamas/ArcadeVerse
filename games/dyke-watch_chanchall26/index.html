@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dyke Watch: Storm-Surge Patrol | ArcadeVerse</title>
+  <meta name="description" content="Patrol an earthen sea dyke during a storm surge. Ring sand-boil seepage pipes with sandbags to equalise the water head, raise low crests and keep your crews rested. 12 coastal gale watches.">
+  <meta name="theme-color" content="#0a1520">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-block">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Arcade Hub</span></a>
+        <h1 class="game-title">Dyke Watch <span class="accent">Storm-Surge Patrol</span></h1>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Game controls">
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg></button>
+        <button id="btn-restart" class="icon-btn" type="button" aria-label="Restart shift" title="Restart (R)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+        <button id="btn-help" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Status gauges">
+      <div class="hud-cell"><span class="k">Time left</span><span class="v" id="hud-time">0</span></div>
+      <div class="hud-cell"><span class="k">Sea level</span><span class="v" id="hud-sea">0</span></div>
+      <div class="hud-cell"><span class="k">Polder flood</span><span class="v" id="hud-flood">0</span></div>
+      <div class="hud-cell"><span class="k">Sandbags</span><span class="v" id="hud-bags">0</span></div>
+      <div class="hud-cell"><span class="k">Crews ready</span><span class="v" id="hud-crews">0</span></div>
+      <div class="hud-cell"><span class="k">Breaches</span><span class="v" id="hud-breach">0</span></div>
+      <div class="hud-cell"><span class="k">Worst boil</span><span class="v" id="hud-worst">0</span></div>
+    </section>
+
+    <main class="stage">
+      <div class="canvas-wrap">
+        <div id="stage-focus" tabindex="0" role="group" aria-label="Plan view of the dyke with sixteen numbered sections. Use the left and right arrow keys to choose a section and Space to send a crew.">
+          <canvas id="cv" width="960" height="540" aria-hidden="true"></canvas>
+        </div>
+
+        <div id="overlay-start" class="overlay">
+          <div class="overlay-card">
+            <span class="hero-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path><path d="M4 8l4-5 4 5 4-5 4 5"></path></svg></span>
+            <h2 class="overlay-title">Dyke Watch</h2>
+            <p class="overlay-desc">The sea is rising against an old earth dyke. Find the seepage boils and low crests before they fail, and send your crews with sandbags where the danger is greatest.</p>
+            <div class="shift-pick">
+              <label for="shift-select">Watch</label>
+              <select id="shift-select"></select>
+            </div>
+            <p id="shift-brief" class="brief"></p>
+            <div class="btn-row">
+              <button id="btn-start" class="btn btn-primary" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg> Start</button>
+              <button id="btn-howto" class="btn" type="button">How to Play</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-pause" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 class="overlay-title">Paused</h2>
+            <p class="overlay-desc">The simulation is frozen.</p>
+            <div class="btn-col">
+              <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+              <button id="btn-menu2" class="btn" type="button">Shift Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-over" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="over-title" class="overlay-title">Result</h2>
+            <div id="over-stars" class="stars" role="img" aria-label="Stars"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+            <p class="final-score" id="over-score">0</p>
+            <p class="overlay-desc" id="over-note"></p>
+            <div class="btn-col">
+              <button id="btn-next" class="btn btn-primary" type="button">Next Watch</button>
+              <button id="btn-retry" class="btn" type="button">Try Again</button>
+              <button id="btn-menu" class="btn btn-ghost" type="button">Watch Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-help" class="overlay overlay-help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+          <div class="overlay-card help-card">
+            <div class="help-head">
+              <h2 id="help-title" class="overlay-title">How to Play: Controls &amp; Rules</h2>
+              <button id="btn-help-close" class="icon-btn" type="button" aria-label="Close how to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="help-body">
+              <h3>Objective</h3>
+              <p>Hold the dyke until the end of the watch. The polder behind it floods if water goes over a low crest or a seepage pipe breaks through. If the flood meter reaches 100%, the watch is lost.</p>
+              <h3>The two ways a dyke fails</h3>
+              <ul>
+                <li><strong>Seepage piping:</strong> sea water pushes through the dyke body. When the head (sea level minus the water level behind it) is high and the soil is leaky, a sand boil bubbles up behind the dyke and its erosion progress grows. At 100% the pipe breaks through and the dyke is breached, which floods the polder fast.</li>
+                <li><strong>Overtopping:</strong> waves ride on the surge. Where the crest (plus any sandbags) is lower than the wave crest, water pours over, erodes the crest and floods the polder.</li>
+              </ul>
+              <h3>Your tools</h3>
+              <ul>
+                <li><strong>Ring-dike:</strong> a ring of sandbags round a boil lets the water inside the ring rise. That raises the counter-head on the pipe, so the head across the dyke drops. When the ring is as high as the sea the head is zero and the erosion stops. As the surge keeps rising, so must the ring (6 bags make a 0.35 m course).</li>
+                <li><strong>Crest raise:</strong> 4 bags lift a low crest 0.25 m (up to 1 m).</li>
+                <li><strong>Crews:</strong> each crew walks along the crest, works with its stamina, and rests when exhausted. A rested crew builds faster. Sandbags are limited; a truck delivers more every few seconds.</li>
+              </ul>
+              <h3>Controls</h3>
+              <ul class="control-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="7" y1="14" x2="17" y2="14"></line></svg><span><strong>Keyboard:</strong> <kbd>Left</kbd>/<kbd>Right</kbd> (or <kbd>A</kbd>/<kbd>D</kbd>) choose a section; <kbd>Space</kbd> or <kbd>Enter</kbd> sends the nearest rested crew to the most urgent job there; <kbd>1</kbd> forces a ring-dike, <kbd>2</kbd> a crest raise.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path></svg><span><strong>Pointer or touch:</strong> tap a section to select it and send a crew; the buttons below the chart choose the job.</span></li>
+              </ul>
+              <h3>Scoring</h3>
+              <p>Surviving the watch earns 1 star. 2 stars if the dyke was never breached. 3 stars if also the flood stayed under 10%. Score is 200 plus 3 per percent of the polder kept dry, plus the bags left.</p>
+              <p><kbd>P</kbd> or <kbd>Esc</kbd> pauses, <kbd>R</kbd> restarts the watch, <kbd>H</kbd> opens this guide.</p>
+            </div>
+            <button id="btn-help-done" class="btn btn-primary" type="button">Got it</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="panel" aria-label="Dispatch controls">
+      <div class="field" style="flex:1 1 240px">
+        <div class="lab"><span>Selected section</span><output id="sel-out">1</output></div>
+        <p id="sel-info" class="brief" style="margin:0"></p>
+      </div>
+      <div class="btn-row">
+        <button id="btn-prev" class="btn" type="button" aria-label="Select previous section">Prev</button>
+        <button id="btn-next-seg" class="btn" type="button" aria-label="Select next section">Next</button>
+        <button id="btn-send" class="btn btn-primary" type="button" title="Send a crew to the best job here (Space)">Send crew</button>
+        <button id="btn-ring" class="btn" type="button" title="Build a ring-dike round the boil (1)">Ring the boil</button>
+        <button id="btn-raise" class="btn" type="button" title="Raise the crest with sandbags (2)">Raise crest</button>
+      </div>
+      <div class="legend" aria-label="Chart legend">
+        <span><i style="background:#6aa6d8"></i>Sea level</span><span><i style="background:#e8b45a"></i>Sandbag raise</span><span><i style="background:#8a6a45"></i>Sand boil (muddy)</span><span><i style="background:#ff6b57"></i>Over the crest</span>
+      </div>
+    </section>
+
+    <p id="status" class="status-line" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="hint-line"><span><kbd>Left</kbd>/<kbd>Right</kbd> choose a section, <kbd>Space</kbd> sends a crew, <kbd>1</kbd> ring the boil, <kbd>2</kbd> raise the crest. Or tap a section.</span><span><kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>H</kbd> help.</span></p>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

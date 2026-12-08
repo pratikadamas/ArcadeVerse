@@ -1,0 +1,16 @@
+{
+  "title": "Dyke Watch: Storm-Surge Patrol",
+  "category": "Strategy",
+  "lucideIcon": "waves",
+  "description": "Patrol an earthen sea dyke through a storm surge: ring sand-boil seepage pipes with sandbag ring-dikes to cancel the water head, raise low crests and manage crew stamina across 12 coastal gale watches.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Strategy",
+    "Simulation",
+    "Physics",
+    "Disaster Response",
+    "NSOC26"
+  ]
+}
