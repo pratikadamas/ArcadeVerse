@@ -1,0 +1,12 @@
+{
+  "id": "boiler-stoker_babin123456",
+  "title": "Boiler Stoker",
+  "description": "Steam-locomotive fireman simulator. Shovel coal, regulate firebox dampers, balance boiler water-glass levels, and climb mountain grades.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Shovel coal, adjust firebox damper, water injector, and regulator cutoff.",
+  "tags": ["simulation", "physics", "locomotive", "steam", "railway"]
+}
