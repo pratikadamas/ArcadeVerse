@@ -1,0 +1,22 @@
+.a11y-reading-comfort,
+.a11y-reading-comfort body,
+.a11y-reading-comfort .card,
+.a11y-reading-comfort .modal {
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.75 !important;
+}
+.arc-toggle-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.arc-toggle-btn[aria-pressed="true"] {
+  background: #34d399;
+  color: #052e16;
+  border-color: #34d399;
+}
