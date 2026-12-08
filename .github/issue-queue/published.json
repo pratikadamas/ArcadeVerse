@@ -4504,5 +4504,65 @@
     "title": "[Feature/Audio]: Nonlinear Pressure-Controlled Single-Reed Clarinet & Bore Waveguide Synth",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2826",
     "published_at": "2026-12-08T16:20:14.637Z"
+  },
+  {
+    "number": 2827,
+    "title": "[Feature/Audio]: Early-Reflections Tapped Delay & Moorer Damped-Comb Algorithmic Stereo Reverb",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2827",
+    "published_at": "2026-12-08T16:23:22.194Z"
+  },
+  {
+    "number": 2828,
+    "title": "[Feature/Graphics]: Catmull-Clark Quad Subdivision Surface Mesh Refiner & Crease-Weight Editor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2828",
+    "published_at": "2026-12-08T16:23:27.906Z"
+  },
+  {
+    "number": 2829,
+    "title": "[Feature/Graphics]: Horizon-Based Ambient Occlusion (HBAO) Heightfield Ray-Marching Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2829",
+    "published_at": "2026-12-08T16:23:33.619Z"
+  },
+  {
+    "number": 2830,
+    "title": "[Feature/Graphics]: Recursive Bayer Matrix Ordered Dithering & Quantized Threshold Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2830",
+    "published_at": "2026-12-08T16:23:39.291Z"
+  },
+  {
+    "number": 2831,
+    "title": "[Feature/Graphics]: Centripetal Catmull-Rom Spline Parameterizer & Constant-Speed Arc-Length Sampler",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2831",
+    "published_at": "2026-12-08T16:23:45.325Z"
+  },
+  {
+    "number": 2832,
+    "title": "[Feature/Graphics]: Thin-Film Interference Spectral Iridescence & Soap-Bubble Fresnel BRDF Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2832",
+    "published_at": "2026-12-08T16:23:50.966Z"
+  },
+  {
+    "number": 2833,
+    "title": "[Feature/Graphics]: Pure-Canvas Flat vs. Gouraud vs. Blinn-Phong Per-Pixel Normal Interpolation Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2833",
+    "published_at": "2026-12-08T16:23:56.805Z"
+  },
+  {
+    "number": 2834,
+    "title": "[Feature/Physics]: 2D Double-Population Rayleigh-Benard Thermal Convection Fluid Cell Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2834",
+    "published_at": "2026-12-08T16:24:02.686Z"
+  },
+  {
+    "number": 2835,
+    "title": "[Feature/Physics]: Euler-Bernoulli Cantilever & Simply-Supported Beam Deflection Finite-Element Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2835",
+    "published_at": "2026-12-08T16:24:08.369Z"
+  },
+  {
+    "number": 2836,
+    "title": "[Feature/Physics]: 2D Kelvin Ship-Wake Froude-Number Dispersion & Wave-Resistance Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2836",
+    "published_at": "2026-12-08T16:24:14.265Z"
   }
 ]
