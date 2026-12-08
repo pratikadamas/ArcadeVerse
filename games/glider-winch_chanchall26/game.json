@@ -1,0 +1,12 @@
+{
+  "id": "glider-winch",
+  "title": "Glider Winch",
+  "category": "Simulation",
+  "lucideIcon": "plane",
+  "description": "Winch-launched sailplane soaring. Climb on the tow without snapping the weak link, work ridge lift with a variometer tone, hop ridge gates across 12 mountain tasks and spot-land with airbrakes.",
+  "controls": "Up/Down: Pitch or trim speed | Left/Right: Face direction | Space: Release cable (tow) or airbrakes (flight) | B: Airbrakes | L: Lift overlay | P: Pause | R: Restart | H: How to Play",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Physics", "Flight", "Soaring"]
+}

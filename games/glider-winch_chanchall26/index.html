@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1722">
+  <title>Glider Winch | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <a class="back" href="../../index.html" aria-label="Return to ArcadeVerse Hub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Arcade Hub</span>
+      </a>
+      <h1>Glider <span>Winch</span></h1>
+      <div class="tools">
+        <button id="pauseBtn" class="ibtn" type="button" aria-label="Pause or resume (P)" aria-pressed="false" title="Pause (P)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <button id="restartBtn" class="ibtn" type="button" aria-label="Restart this task (R)" title="Restart (R)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 4 3 10 9 10"></polyline></svg>
+        </button>
+        <button id="menuBtn" class="ibtn" type="button" aria-label="Choose a task (M)" title="Run select (M)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+        </button>
+        <button id="soundBtn" class="ibtn" type="button" aria-label="Toggle sound" aria-pressed="true" title="Sound on or off">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <button id="helpBtn" class="ibtn" type="button" aria-label="How to play (H)" title="How to play (H)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Instruments">
+      <div class="cell wide"><span class="k">Task</span><span class="v" id="hudTask">-</span></div>
+      <div class="cell"><span class="k">Gates</span><span class="v" id="hudGates">0</span></div>
+      <div class="cell"><span class="k">Height</span><span class="v" id="hudAlt">0 m</span></div>
+      <div class="cell"><span class="k">Airspeed</span><span class="v" id="hudSpeed">0</span></div>
+      <div class="cell"><span class="k">Vario</span><span class="v" id="hudVario">0</span></div>
+      <div class="cell"><span class="k">To field</span><span class="v" id="hudDist">0 m</span></div>
+    </section>
+
+    <section class="meters" aria-label="Gauges">
+      <div class="meter">
+        <label id="varioLabel">Variometer (climb / sink)</label>
+        <div class="bar vario" id="varioBar" role="meter" aria-labelledby="varioLabel" aria-valuemin="-5" aria-valuemax="5" aria-valuenow="0"><div id="varioFill"></div></div>
+      </div>
+      <div class="meter" id="tensionWrap">
+        <label id="tensionLabel">Cable tension (red line is the weak link)</label>
+        <div class="bar tension" id="tensionBar" role="meter" aria-labelledby="tensionLabel" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"><div id="tensionFill"></div></div>
+      </div>
+    </section>
+
+    <div class="stage-wrap">
+      <canvas id="stage" width="1800" height="1120" tabindex="0" role="img" aria-label="Glider task"></canvas>
+
+      <div id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">Choose a soaring task</h2>
+          <p class="lead">Survive the winch launch, hop the ridge gates on slope lift and put the sailplane down on the spot.</p>
+          <div id="levelGrid" class="grid"></div>
+          <div class="row"><button id="menuHelp" class="btn" type="button">How to play</button></div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+        <div class="card small">
+          <h2 id="pauseTitle">Paused</h2>
+          <div class="row"><button id="resumeBtn" class="btn primary" type="button">Resume</button><button id="pauseMenu" class="btn" type="button">Task select</button></div>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resTitle" hidden>
+        <div class="card small">
+          <h2 id="resTitle">Task complete</h2>
+          <p id="resBody" class="lead"></p>
+          <div class="row">
+            <button id="resNext" class="btn primary" type="button">Next task</button>
+            <button id="resRetry" class="btn" type="button">Retry</button>
+            <button id="resMenu" class="btn" type="button">Task select</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="controls" aria-label="Flight controls">
+      <div class="pad" role="group" aria-label="Pitch and heading">
+        <button id="pitchUp" class="ctl" type="button" aria-label="Pitch up: steeper climb on the winch, slower in flight (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg> Pitch up</button>
+        <button id="pitchDown" class="ctl" type="button" aria-label="Nose down: faster flight (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg> Nose down</button>
+        <button id="turnL" class="ctl" type="button" aria-label="Turn to face left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg> Face left</button>
+        <button id="turnR" class="ctl" type="button" aria-label="Turn to face right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg> Face right</button>
+      </div>
+      <button id="brakeBtn" class="act" type="button" aria-pressed="false" aria-label="Airbrakes (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg> Airbrakes <kbd>B</kbd></button>
+      <button id="releaseBtn" class="act" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 12h16"></path></svg> Release cable <kbd>Space</kbd></button>
+      <button id="ffBtn" class="act" type="button" aria-pressed="false" aria-label="Fast forward when high above the ground (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><polygon points="13 4 23 12 13 20 13 4"></polygon></svg> Fast <kbd>F</kbd></button>
+      <p id="pitchRow" class="readout">Hold pitch up to climb on the winch.</p>
+      <p class="hint">Keys: Up/Down pitch, Left/Right face direction, B or Space airbrakes, Space releases the cable on the tow, L toggles the lift overlay, F fast-forwards while you are high.</p>
+    </section>
+
+    <p id="status" class="sr-live" role="status" aria-live="polite"></p>
+  </main>
+
+  <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="sheet">
+      <h2 id="helpTitle">How to play - Controls and Rules</h2>
+      <h3>Goal</h3>
+      <p>Launch on the winch, clear every ridge gate above its dashed floor line, then land on the field and stop as close to the red flag as you can.</p>
+      <h3>Winch launch</h3>
+      <ul>
+        <li>Hold <b>Up</b> to raise the climb angle (Down lowers it). A steeper climb gains height faster but raises cable tension.</li>
+        <li>If tension stays over the red weak-link line for about half a second the link snaps and you are in free flight with whatever height you have. Changing the angle quickly adds a tension spike.</li>
+        <li>Press <b>Space</b> to release at your chosen height, or the cable releases itself when it runs out.</li>
+      </ul>
+      <h3>Soaring</h3>
+      <ul>
+        <li>Wind blows from the right. Air rises on the right-facing windward slopes (green arrows) and sinks on the lee side (red arrows).</li>
+        <li><b>Up/Down</b> trims airspeed: nose down is faster with more sink, nose up is slower. Below the stall speed the sink rate rises sharply, above the never-exceed speed the wings fail.</li>
+        <li><b>Left/Right</b> turns you round (about 1.4 seconds with extra sink). Facing the wind slows your ground speed, which lets you work the lift band back and forth to climb.</li>
+        <li>The variometer tone beeps faster as lift gets stronger and drones low in heavy sink. Toggle sound with the speaker button.</li>
+        <li>Cross each gate above its floor line to score it. Crossing low does not count.</li>
+      </ul>
+      <h3>Landing</h3>
+      <ul>
+        <li>Hold <b>B</b> (or Space in flight) for airbrakes: they steepen the descent so you can burn extra height without gaining speed.</li>
+        <li>Touch down gently (under about 3 m/s sink) on the field. Hard landings, rising slopes and out-landings fail the task. Closer to the flag scores more stars.</li>
+        <li><b>F</b> fast-forwards (2x) while you are more than 150 m above the ground, so long glides go quicker. Each task has a daylight time limit shown by the task difficulty; stay efficient.</li>
+        <li><b>P</b> pause, <b>R</b> restart, <b>M</b> task select, <b>H</b> this help. 12 tasks, each unlocked by finishing the last.</li>
+      </ul>
+      <div class="row"><button id="helpClose" class="btn primary" type="button">Close</button></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
