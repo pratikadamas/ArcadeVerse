@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1620">
+  <title>Isostasy Mantle | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <a class="back" href="../../index.html" aria-label="Return to ArcadeVerse Hub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Arcade Hub</span>
+      </a>
+      <h1>Isostasy <span>Mantle</span></h1>
+      <div class="tools">
+        <button id="pauseBtn" class="ibtn" type="button" aria-label="Pause or resume (P)" aria-pressed="false" title="Pause (P)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <button id="restartBtn" class="ibtn" type="button" aria-label="Restart this puzzle (R)" title="Restart (R)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 4 3 10 9 10"></polyline></svg>
+        </button>
+        <button id="menuBtn" class="ibtn" type="button" aria-label="Choose a puzzle (M)" title="Run select (M)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+        </button>
+        <button id="soundBtn" class="ibtn" type="button" aria-label="Toggle sound" aria-pressed="true" title="Sound on or off">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <button id="helpBtn" class="ibtn" type="button" aria-label="How to play (H)" title="How to play (H)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Puzzle status">
+      <div class="cell wide"><span class="k">Puzzle</span><span class="v" id="hudPuzzle">-</span></div>
+      <div class="cell"><span class="k">Moves left</span><span class="v" id="hudMoves">0</span></div>
+      <div class="cell"><span class="k">Sea level</span><span class="v" id="hudSea">0</span></div>
+      <div class="cell"><span class="k">Targets met</span><span class="v" id="hudMet">0</span></div>
+      <div class="cell"><span class="k">Crust</span><span class="v" id="hudSettle">-</span></div>
+      <div class="cell"><span class="k">Time</span><span class="v"><button id="fastBtn" class="mini" type="button" aria-pressed="false">Time: 1x</button></span></div>
+    </section>
+
+    <ul id="targets" class="targets" aria-label="Elevation targets"></ul>
+
+    <div class="stage-wrap">
+      <canvas id="stage" width="1800" height="1120" tabindex="0" role="img" aria-label="Cross-section of the crust"></canvas>
+
+      <div id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">Choose an equilibrium puzzle</h2>
+          <p class="lead">Load and unload the crust with ice, sediment and volcanoes, then let the mantle flow until every shoreline sits in its target band.</p>
+          <div id="levelGrid" class="grid"></div>
+          <div class="row"><button id="menuHelp" class="btn" type="button">How to play</button></div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+        <div class="card small">
+          <h2 id="pauseTitle">Paused</h2>
+          <div class="row"><button id="resumeBtn" class="btn primary" type="button">Resume</button><button id="pauseMenu" class="btn" type="button">Puzzle select</button></div>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resTitle" hidden>
+        <div class="card small">
+          <h2 id="resTitle">Equilibrium reached</h2>
+          <p id="resBody" class="lead"></p>
+          <div class="row">
+            <button id="resNext" class="btn primary" type="button">Next puzzle</button>
+            <button id="resRetry" class="btn" type="button">Retry</button>
+            <button id="resMenu" class="btn" type="button">Puzzle select</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="controls" aria-label="Load tools">
+      <div class="pad" role="group" aria-label="Load type">
+        <button id="tool-ice" class="ctl" type="button" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"></path></svg> Ice <kbd>1</kbd></button>
+        <button id="tool-sed" class="ctl" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 14h14M8 10h8"></path></svg> Sediment <kbd>2</kbd></button>
+        <button id="tool-vol" class="ctl" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20L10 6h4l7 14z"></path></svg> Volcano <kbd>3</kbd></button>
+        <button id="modeBtn" class="ctl mode" type="button" aria-pressed="false">Mode: Add</button>
+      </div>
+      <div class="pad" role="group" aria-label="Column cursor">
+        <button id="curL" class="ctl" type="button" aria-label="Move cursor left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+        <button id="curR" class="ctl" type="button" aria-label="Move cursor right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        <button id="undoBtn" class="ctl" type="button" aria-label="Undo last move (Z)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 4 3 10 9 10"></polyline></svg> Undo</button>
+      </div>
+      <button id="applyBtn" class="act" type="button">Add ice at column 25</button>
+      <p class="hint">Click a column on the cross-section, or use Left/Right (Shift for 4 columns) and Space. 1, 2, 3 choose the load, X toggles add or remove, Shift-click does the opposite, Z undo, F fast time.</p>
+    </section>
+
+    <p id="status" class="sr-live" role="status" aria-live="polite"></p>
+  </main>
+
+  <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="sheet">
+      <h2 id="helpTitle">How to play - Controls and Rules</h2>
+      <h3>Goal</h3>
+      <p>Bring every numbered shoreline target (T1, T2, ...) into its elevation band above sea level and hold it there while the crust is settled, using no more than the moves you are given.</p>
+      <h3>The physics</h3>
+      <ul>
+        <li>The crust is an elastic plate floating on viscous mantle. Weight on the surface pushes it down; its root displaces mantle in proportion to the load (Archimedes buoyancy), spread out sideways by the plate stiffness. Stiffer plates (larger flexural number) smear a load over a wider area.</li>
+        <li>The mantle flows slowly, so the crust rebounds exponentially after a change. The orange arrows show mantle flow toward the sinking or rising zones. Wait for the crust to read settled.</li>
+        <li>Melting ice lifts the land (post-glacial rebound) but also raises the global sea level, so a shoreline can move both ways. Heavier rock and sediment sink the crust, erosion lets it float up.</li>
+      </ul>
+      <h3>Controls</h3>
+      <ul>
+        <li><b>1, 2, 3</b> pick Ice, Sediment or Volcano. <b>X</b> or the mode button switches between add and remove (melt, erode, remove cone). Shift-click does the opposite of the mode.</li>
+        <li><b>Click or tap</b> a column, or move with <b>Left/Right</b> (hold Shift for 4 columns) and press <b>Space</b>. Each application changes a bell-shaped patch around the column and costs one move.</li>
+        <li><b>Z</b> undoes the last move and refunds it. <b>F</b> runs time at 4x. <b>P</b> pause, <b>R</b> restart, <b>M</b> puzzle select, <b>H</b> this help.</li>
+      </ul>
+      <h3>Rules</h3>
+      <ul>
+        <li>Win when all targets are inside their bands and the crust has settled for a moment. Fewer moves earn more stars (par is the count shown in the result). 14 puzzles, each unlocked by finishing the last. You lose if you run out of moves with the crust settled and a target still missed.</li>
+      </ul>
+      <div class="row"><button id="helpClose" class="btn primary" type="button">Close</button></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "id": "isostasy-mantle",
+  "title": "Isostasy Mantle",
+  "category": "Puzzle",
+  "lucideIcon": "mountain",
+  "description": "A geophysical isostasy puzzle. Load and unload a flexing crustal plate with ice, sediment and volcanoes, watch viscous mantle rebound and shifting sea level, and settle every shoreline into its target band across 14 puzzles.",
+  "controls": "Click or Left/Right + Space: Apply load | 1/2/3: Ice, Sediment, Volcano | X: Add or remove | Z: Undo | F: Fast time | P: Pause | R: Restart | H: How to Play",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Geophysics", "Simulation", "Science"]
+}
