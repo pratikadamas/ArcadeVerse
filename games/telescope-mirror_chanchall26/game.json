@@ -1,0 +1,10 @@
+{
+  "title": "Telescope Mirror",
+  "category": "Puzzle",
+  "lucideIcon": "radar",
+  "description": "Phase an 18-segment hexagonal telescope mirror: read tip and tilt from a Shack-Hartmann spot grid, piston each segment against the live Airy-disk sharpness meter, and watch scattered speckles collapse into a diffraction-limited star across 12 observatory alignment targets.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Optics", "Science", "NSOC26"]
+}
