@@ -4564,5 +4564,65 @@
     "title": "[Feature/Physics]: 2D Kelvin Ship-Wake Froude-Number Dispersion & Wave-Resistance Visualizer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2836",
     "published_at": "2026-12-08T16:24:14.265Z"
+  },
+  {
+    "number": 2837,
+    "title": "[Feature/Physics]: 2D Resistive Alfven Wave & Magnetic Flux-Rope Reconnection Plasma Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2837",
+    "published_at": "2026-12-08T16:37:35.008Z"
+  },
+  {
+    "number": 2838,
+    "title": "[Feature/Physics]: 2D Polydisperse Vibrated Granular Bed Convection & Size-Segregation Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2838",
+    "published_at": "2026-12-08T16:37:40.667Z"
+  },
+  {
+    "number": 2839,
+    "title": "[Feature/Physics]: 2D Finite-Difference Helmholtz Cavity Resonance & Bass-Trap Absorption Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2839",
+    "published_at": "2026-12-08T16:37:46.324Z"
+  },
+  {
+    "number": 2840,
+    "title": "[Feature/Algorithms]: Fibonacci Heap Cascading-Cut Decrease-Key & Amortized Potential Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2840",
+    "published_at": "2026-12-08T16:37:52.020Z"
+  },
+  {
+    "number": 2841,
+    "title": "[Feature/Algorithms]: Immutable Binary Rope Text-Buffer & Split/Concatenate Undo History Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2841",
+    "published_at": "2026-12-08T16:37:57.809Z"
+  },
+  {
+    "number": 2842,
+    "title": "[Feature/Algorithms]: Cooley-Tukey Number-Theoretic Transform (NTT) & Modular Polynomial Multiplier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2842",
+    "published_at": "2026-12-08T16:38:03.478Z"
+  },
+  {
+    "number": 2843,
+    "title": "[Feature/Algorithms]: Two-Phase Simplex Linear Programming Pivot Tableau & Feasible Polytope Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2843",
+    "published_at": "2026-12-08T16:38:09.106Z"
+  },
+  {
+    "number": 2844,
+    "title": "[Feature/Algorithms]: Conflict-Driven Clause Learning (CDCL) DPLL Implication-Graph SAT Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2844",
+    "published_at": "2026-12-08T16:38:14.813Z"
+  },
+  {
+    "number": 2845,
+    "title": "[Feature/Algorithms]: Boyer-Moore Bad-Character & Good-Suffix Shift-Table String Matcher Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2845",
+    "published_at": "2026-12-08T16:38:20.543Z"
+  },
+  {
+    "number": 2846,
+    "title": "[Feature/Tools]: Pure-JS Protocol Buffers Wire-Format Varint, ZigZag & Field-Tag Decoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2846",
+    "published_at": "2026-12-08T16:38:26.123Z"
   }
 ]
