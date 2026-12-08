@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Parachute Canopy: stage the reefed opening, ride the wind-shear layers and flare onto the drop-zone.">
+  <title>Parachute Canopy | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1 class="game-title">Parachute <span class="accent">Canopy</span> <span class="subtitle">Spot-Landing Sim</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Choose drop-zone" title="Drop-zones (L)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+        </button>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause" title="Pause (P)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart jump" title="Restart (R)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Flight instruments">
+      <div class="hud-card hl"><span class="label">Zone</span><span class="value" id="hud-zone">1/12</span></div>
+      <div class="hud-card"><span class="label">Altitude m</span><span class="value" id="hud-alt">0</span></div>
+      <div class="hud-card" id="card-sink"><span class="label">Sink m/s</span><span class="value" id="hud-sink">0</span></div>
+      <div class="hud-card gmeter" aria-label="Opening shock meter">
+        <div class="glabel"><span>SHOCK</span><span><b id="hud-g">1.0</b> g, peak <b id="hud-peak">1.0</b></span></div>
+        <div class="gbar" id="gbar"><div class="gmask" id="gmask"></div><div class="gpeak" id="gpeak"></div></div>
+      </div>
+      <div class="hud-card" id="card-dist"><span class="label">To target m</span><span class="value" id="hud-dist">0</span></div>
+    </section>
+
+    <div class="stage" id="stage">
+      <canvas id="game-canvas" aria-label="Plan view of the drop-zone with the jumper, target rings and a wind-layer ladder" role="img"></canvas>
+      <div id="banner" class="banner hidden" aria-hidden="true"></div>
+
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title" class="overlay-title"></h2>
+          <p id="ov-desc" class="overlay-desc"></p>
+          <div id="ov-body"></div>
+          <div id="ov-btns" class="btn-row"></div>
+        </div>
+      </div>
+
+      <div id="help-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="overlay-card help-card">
+          <div class="help-head">
+            <h2 id="help-title" class="overlay-title">How to Play</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close how to play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>Jump, open your canopy without breaking it, fly to the target rings and flare so you touch down softly inside the outer ring. Twelve drop-zones get windier, tighter and lower.</p>
+            <h3>Controls</h3>
+            <ul>
+              <li><kbd>Space</kbd> in freefall: first press opens the reefed canopy (stage 1), second press releases the reefing lines (stage 2, full canopy). Under canopy, <kbd>Space</kbd> or <kbd>S</kbd> or <kbd>Down</kbd> is the flare.</li>
+              <li><kbd>Left</kbd>/<kbd>A</kbd> and <kbd>Right</kbd>/<kbd>D</kbd>: in freefall track sideways; under canopy pull the left or right toggle to turn.</li>
+              <li><kbd>Up</kbd>/<kbd>W</kbd>: half brakes. Slows the canopy and stretches or shortens your glide.</li>
+              <li><kbd>P</kbd> pause, <kbd>R</kbd> restart the jump, <kbd>L</kbd> drop-zone list, <kbd>H</kbd> this screen. On touch use the buttons under the view.</li>
+            </ul>
+            <h3>Opening shock</h3>
+            <ul>
+              <li>The meter shows the load factor in g. The canopy is damaged above the amber mark (glides worse, sinks faster) and fails above the red mark.</li>
+              <li>Opening straight to stage 2 at full speed is a hard jolt. Open stage 1 first, let the speed fall, then release stage 2.</li>
+              <li>If you have not opened by 220 m the automatic device fires the full canopy at once, which is a violent opening.</li>
+            </ul>
+            <h3>Wind layers and the flare</h3>
+            <ul>
+              <li>The ladder on the right lists each altitude layer with a wind sock. A stiffer sock means stronger wind. The arrow shows the compass direction the wind blows toward. Your ground track is your heading plus the wind of the layer you are in.</li>
+              <li>The flare (toggles pulled down) briefly trades forward speed for lift and cuts your sink rate. Start about 4 to 8 m up and hold it. Too early and the canopy runs out of speed and drops, too late and you hit at full sink speed.</li>
+              <li>Score: ring accuracy, touchdown softness and a gentle opening. Landing outside the outer ring does not clear the zone.</li>
+            </ul>
+          </div>
+          <div class="btn-row"><button id="help-ok" class="btn btn-primary" type="button">Got it</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="status" class="status-line" role="status" aria-live="polite"></div>
+
+    <div class="touch-pad" id="touch-pad" aria-label="Touch controls">
+      <button class="pad-btn" type="button" data-key="left" aria-label="Pull left toggle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>Left</button>
+      <button class="pad-btn" type="button" data-key="brake" aria-label="Half brakes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"></polyline></svg>Brakes</button>
+      <button class="pad-btn big" type="button" data-key="action" id="action-btn" aria-label="Deploy or flare">Deploy</button>
+      <button class="pad-btn" type="button" data-key="right" aria-label="Pull right toggle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>Right</button>
+    </div>
+    <p class="hint-text">Space opens stage 1, then stage 2, then flares. Arrow keys steer. H for the full rules.</p>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

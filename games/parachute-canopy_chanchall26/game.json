@@ -1,0 +1,10 @@
+{
+  "title": "Parachute Canopy",
+  "category": "Simulation",
+  "lucideIcon": "target",
+  "description": "High-altitude spot-landing sim: stage the drogue and reefed canopy to keep opening shock under the G limit, steer through wind-shear layers read from wind socks, and time the toggle flare to touch down gently inside 12 accuracy drop-zones.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Physics", "Skydiving", "NSOC26"]
+}
