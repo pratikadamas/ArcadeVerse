@@ -1,0 +1,12 @@
+{
+  "id": "gearbox-shift_babin123456",
+  "title": "Gearbox Shift",
+  "description": "Manual clutch-rev-match and torque-curve hill-climb racer. Balance engine RPM torque bands, 5-speed gear ratios, and climb steep mountain passes without stalling.",
+  "category": "Racing",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust throttle and shift gears 1-5 to stay in the peak torque band.",
+  "tags": ["racing", "physics", "gearbox", "transmission", "hill-climb"]
+}
