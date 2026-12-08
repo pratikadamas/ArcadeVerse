@@ -1,0 +1,26 @@
+.smp-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.smp-btn, .smp-launch {
+  background: #38bdf8;
+  color: #082f49;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.smp-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #f8fafc;
+}
+.smp-preview.smp-hidden { display: none; }
