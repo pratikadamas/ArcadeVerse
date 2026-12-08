@@ -1,0 +1,16 @@
+{
+  "title": "Bale Press: Hydraulic Baler Shift",
+  "category": "Arcade",
+  "lucideIcon": "package",
+  "description": "Run an industrial hydraulic baler: press fibre to a target density against a springback curve, keep the relief-valve heat in check, avoid jams and lace wire ties on the beat across 12 harvest and mill shifts.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Arcade",
+    "Rhythm",
+    "Physics",
+    "Simulation",
+    "NSOC26"
+  ]
+}

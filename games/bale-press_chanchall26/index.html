@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bale Press: Hydraulic Baler Shift | ArcadeVerse</title>
+  <meta name="description" content="Run a hydraulic baler: press the ram to the target density, watch the relief-valve heat and the material springback, and thread the wire ties on the beat. 12 harvest and mill shifts.">
+  <meta name="theme-color" content="#14110a">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-block">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Arcade Hub</span></a>
+        <h1 class="game-title">Bale Press <span class="accent">Hydraulic Baler Shift</span></h1>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Game controls">
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg></button>
+        <button id="btn-restart" class="icon-btn" type="button" aria-label="Restart shift" title="Restart (R)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+        <button id="btn-help" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Status gauges">
+      <div class="hud-cell"><span class="k">Time left</span><span class="v" id="hud-time">0</span></div>
+      <div class="hud-cell"><span class="k">Good bales</span><span class="v" id="hud-bales">0</span></div>
+      <div class="hud-cell"><span class="k">Score</span><span class="v" id="hud-score">0</span></div>
+      <div class="hud-cell"><span class="k">Pressure</span><span class="v" id="hud-press">0</span></div>
+      <div class="hud-cell"><span class="k">Oil heat</span><span class="v" id="hud-heat">0</span></div>
+      <div class="hud-cell"><span class="k">Density</span><span class="v" id="hud-dens">0</span></div>
+      <div class="hud-cell"><span class="k">Ties</span><span class="v" id="hud-ties">0</span></div>
+    </section>
+
+    <main class="stage">
+      <div class="canvas-wrap">
+        <div id="stage-focus" tabindex="0" role="group" aria-label="Baler chamber. Hold Space to press the ram, press T to fire a wire tie when the needle lines up with a slot.">
+          <canvas id="cv" width="960" height="540" aria-hidden="true"></canvas>
+        </div>
+
+        <div id="overlay-start" class="overlay">
+          <div class="overlay-card">
+            <span class="hero-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg></span>
+            <h2 class="overlay-title">Bale Press</h2>
+            <p class="overlay-desc">Feed loose fibre into the chamber, press it to the target density without cooking the hydraulics, then lace the steel wire ties before the bale springs back.</p>
+            <div class="shift-pick">
+              <label for="shift-select">Shift</label>
+              <select id="shift-select"></select>
+            </div>
+            <p id="shift-brief" class="brief"></p>
+            <div class="btn-row">
+              <button id="btn-start" class="btn btn-primary" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg> Start</button>
+              <button id="btn-howto" class="btn" type="button">How to Play</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-pause" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 class="overlay-title">Paused</h2>
+            <p class="overlay-desc">The simulation is frozen.</p>
+            <div class="btn-col">
+              <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+              <button id="btn-menu2" class="btn" type="button">Shift Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-over" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="over-title" class="overlay-title">Result</h2>
+            <div id="over-stars" class="stars" role="img" aria-label="Stars"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+            <p class="final-score" id="over-score">0</p>
+            <p class="overlay-desc" id="over-note"></p>
+            <div class="btn-col">
+              <button id="btn-next" class="btn btn-primary" type="button">Next Shift</button>
+              <button id="btn-retry" class="btn" type="button">Try Again</button>
+              <button id="btn-menu" class="btn btn-ghost" type="button">Shift Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-help" class="overlay overlay-help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+          <div class="overlay-card help-card">
+            <div class="help-head">
+              <h2 id="help-title" class="overlay-title">How to Play: Controls &amp; Rules</h2>
+              <button id="btn-help-close" class="icon-btn" type="button" aria-label="Close how to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="help-body">
+              <h3>Objective</h3>
+              <p>Make the shift quota of good bales before the clock runs out. A bale is good when its final density lands inside the green target band after it springs back, and it has all of its wire ties.</p>
+              <h3>The press</h3>
+              <ul>
+                <li><strong>Hold</strong> the press control. Hydraulic pressure builds and the ram pushes the fibre. The density at which the ram stops is where the material pushes back as hard as the ram pushes (the stress curve on the right).</li>
+                <li><strong>Release</strong> and the ram holds, but the pressure leaks slowly and the fibre springs back, so the density drifts down. Holding the load also lets the fibre relax a little, so it gets easier to compress.</li>
+                <li><strong>Relief valve and heat:</strong> pressure is capped at the relief setting. Holding at the cap heats the oil. At 100% the pump shuts down for 3 s and the bale is lost.</li>
+                <li><strong>Jam:</strong> pressing far past the target (density above 112% of the reference) wedges the chamber. Tap <kbd>B</kbd> or Retract 6 times to clear it. The bale is lost.</li>
+              </ul>
+              <h3>Wire ties</h3>
+              <p>A needle sweeps along the bale. Each tie slot is a small gap marked above the chamber. Press the tie control when the needle sits inside a slot. Ties are only valid while the density is inside the tie window (the target band corrected for springback), and a bale that is too tight snaps the wire. A miss wastes wire and locks the needle for half a second. When every slot is tied the bale is ejected and scored.</p>
+              <h3>Controls</h3>
+              <ul class="control-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="7" y1="14" x2="17" y2="14"></line></svg><span><strong>Keyboard:</strong> hold <kbd>Space</kbd> (or <kbd>Right</kbd>) to press; <kbd>T</kbd> or <kbd>Enter</kbd> fires a tie; <kbd>B</kbd> or <kbd>Down</kbd> retracts and clears jams.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path></svg><span><strong>Pointer or touch:</strong> hold the Hold to press button; tap Fire tie and Retract. Both hands work at once on a touch screen.</span></li>
+              </ul>
+              <h3>Scoring</h3>
+              <p>A good bale scores 60 to 100 for how close its density is to the centre of the band, plus up to 40 for tie timing, minus wasted wire. Left-over time adds 2 points per second. 1 star for meeting the quota, 2 stars if no bale was rejected, 3 stars if there was also no jam or overheat.</p>
+              <p><kbd>P</kbd> or <kbd>Esc</kbd> pauses, <kbd>R</kbd> restarts the shift, <kbd>H</kbd> opens this guide.</p>
+            </div>
+            <button id="btn-help-done" class="btn btn-primary" type="button">Got it</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="panel" aria-label="Baler controls">
+      <div class="btn-row" style="flex:1 1 100%">
+        <button id="btn-press" class="btn btn-primary" type="button" style="min-width:140px" title="Hold to press the ram (Space)">Hold to press</button>
+        <button id="btn-tie" class="btn" type="button" title="Fire the wire needle (T)">Fire tie</button>
+        <button id="btn-retract" class="btn" type="button" title="Retract the ram and dump the bale (Down or B)">Retract / clear jam</button>
+      </div>
+      <p id="bale-info" class="brief" style="flex:1 1 100%"></p>
+    </section>
+
+    <p id="status" class="status-line" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="hint-line"><span>Hold <kbd>Space</kbd> to press, <kbd>T</kbd> or <kbd>Enter</kbd> fires a tie, <kbd>B</kbd> or <kbd>Down</kbd> retracts and clears a jam.</span><span><kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>H</kbd> help.</span></p>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
