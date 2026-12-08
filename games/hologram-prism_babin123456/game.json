@@ -1,0 +1,12 @@
+{
+  "id": "hologram-prism_babin123456",
+  "title": "Hologram Prism",
+  "description": "Michelson-interferometer optics puzzle. Nudge piezo mirrors by half-wavelengths to lock constructive interference fringes on detectors.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust Piezo Mirror A/B path length and tilt to maximize constructive fringe intensity.",
+  "tags": ["puzzle", "optics", "interferometer", "laser", "physics"]
+}
