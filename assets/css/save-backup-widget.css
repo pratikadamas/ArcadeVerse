@@ -1,0 +1,21 @@
+.sbw-widget {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #e2e8f0;
+}
+.sbw-btn {
+  background: #38bdf8;
+  color: #082f49;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sbw-status {
+  font-size: 0.85rem;
+  color: #34d399;
+}
