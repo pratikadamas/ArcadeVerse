@@ -1,0 +1,12 @@
+{
+  "id": "nexus-pinwheel_babin123456",
+  "title": "Nexus Pinwheel",
+  "description": "Power-plant steam-turbine nozzle-valve and grid-frequency balancer. Sequence governor nozzle valves to hold 50.00 Hz grid frequency during city demand spikes.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Sequence steam nozzle valves 1-4 and condenser cooling to lock grid frequency at 50.00 Hz.",
+  "tags": ["simulation", "power", "turbine", "steam", "grid"]
+}
