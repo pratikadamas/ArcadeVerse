@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foghorn Beacon — Acoustic Echo-Time Piloting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M19 5a10 10 0 0 1 0 14" />
+        </svg>
+        <div>
+          <h1>Foghorn Beacon</h1>
+          <p class="subtitle">Acoustic Echo-Time Distance &amp; Coastal Buoy Piloting</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Fjord</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Echo Delay</span><span id="hud-echo" class="value">-- ms</span></div>
+        <div class="stat"><span class="label">Range</span><span id="hud-range" class="value">0 m</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="fog-canvas" width="760" height="480"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Bridge &amp; Foghorn</h2>
+          <label class="control-row">
+            <span>Helm Heading: <strong id="val-hdg">090 deg</strong></span>
+            <input id="ctrl-hdg" type="range" min="0" max="359" step="1" value="90" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-horn" class="btn primary" type="button">Sound Foghorn</button>
+            <button id="btn-sail" class="btn accent" type="button">Ahead Slow</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+            <button id="btn-next" class="btn secondary" type="button" disabled>Next Fjord</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Acoustic Log</h2>
+          <div id="status-banner" class="status-banner">Sound the foghorn to reveal nearby sea stacks via returning echo rings.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Foghorn Beacon</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Echo Timing:</strong> Sounding the foghorn emits an expanding acoustic pulse. Sea stacks reflect echoes back after a delay proportional to distance.</li>
+          <li><strong>Pilot Blind:</strong> Steer around red sea-stack echoes to reach the green harbor beacon.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

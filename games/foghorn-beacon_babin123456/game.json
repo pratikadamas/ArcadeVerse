@@ -1,0 +1,12 @@
+{
+  "id": "foghorn-beacon_babin123456",
+  "title": "Foghorn Beacon",
+  "description": "Acoustic echo-time distance and coastal buoy piloting game. Sound the ship's foghorn, time returning cliff echoes, and steer through zero-visibility sea stacks.",
+  "category": "Arcade",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Sound foghorn to ping sea stacks, adjust helm heading, and pilot to the harbor beacon.",
+  "tags": ["arcade", "acoustics", "navigation", "foghorn", "echo"]
+}
