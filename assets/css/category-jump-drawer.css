@@ -1,0 +1,59 @@
+.cjd-drawer {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  width: 280px;
+  max-height: 70vh;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.cjd-drawer.cjd-hidden { display: none; }
+.cjd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #1f2937;
+  font-weight: 700;
+}
+.cjd-close {
+  background: #1f2937;
+  color: #f8fafc;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.cjd-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cjd-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.cjd-item.active, .cjd-item:hover { background: #1e293b; }
+.cjd-badge {
+  background: #38bdf8;
+  color: #082f49;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
