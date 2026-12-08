@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Quill Cipher: cut a Cardano grille so four quarter-turns reveal the hidden courier message.">
+  <title>Quill Cipher | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1 class="game-title">Quill <span class="accent">Cipher</span> <span class="subtitle">Cardano Grille</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Choose dispatch" title="Dispatches (L)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart dispatch" title="Restart dispatch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Dispatch status">
+      <div class="hud-card hl"><span class="label">Dispatch</span><span class="value" id="hud-dispatch">1/15</span></div>
+      <div class="hud-card"><span class="label">Grille</span><span class="value" id="hud-grid">4x4</span></div>
+      <div class="hud-card"><span class="label">Holes</span><span class="value" id="hud-holes">0/4</span></div>
+      <div class="hud-card" id="card-gaps"><span class="label">Uncovered</span><span class="value" id="hud-gaps">16</span></div>
+      <div class="hud-card" id="card-over"><span class="label">Overlaps</span><span class="value" id="hud-over">0</span></div>
+      <div class="hud-card good"><span class="label">Total score</span><span class="value" id="hud-score">0</span></div>
+    </section>
+
+    <div class="stage" id="stage">
+      <div class="layout">
+        <section class="panel" aria-label="Parchment and grille">
+          <h2>Parchment</h2>
+          <div class="grid-wrap"><div id="grid" class="grid" role="grid"></div></div>
+          <div class="legend" aria-hidden="true">
+            <span><i style="background:var(--r0)"></i>Turn I</span><span><i style="background:var(--r1)"></i>Turn II</span>
+            <span><i style="background:var(--r2)"></i>Turn III</span><span><i style="background:var(--r3)"></i>Turn IV</span>
+            <span><i style="background:repeating-linear-gradient(45deg,#6b5a45 0 3px,#d9c9a6 3px 6px)"></i>Uncovered</span><span><i style="background:#c82828"></i>Overlap</span>
+          </div>
+        </section>
+        <section class="panel" aria-label="Reading and tools">
+          <h2>Dispatch</h2>
+          <p class="note"><b id="brief-from"></b>: <span id="brief-text"></span></p>
+          <p class="note">Message: <b id="brief-len"></b>. Reading order: <b id="brief-mode"></b>.</p>
+          <h2>Reading through the grille</h2>
+          <div id="reading" class="reading" aria-live="polite"></div>
+          <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+          <p class="note" id="meter-text"></p>
+          <div class="tools">
+            <button id="rot-btn" class="tool-btn" type="button" title="Turn the whole mask 90 degrees (R)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg> Rotate mask</button>
+            <button id="flip-btn" class="tool-btn" type="button" title="Flip the mask left to right (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><polyline points="8 7 3 12 8 17"></polyline><polyline points="16 7 21 12 16 17"></polyline></svg> Flip mask</button>
+            <button id="undo-btn" class="tool-btn" type="button" title="Undo (Z)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg> Undo</button>
+            <button id="clear-btn" class="tool-btn" type="button" title="Clear the grille (C)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Clear</button>
+            <button id="hint-btn" class="tool-btn" type="button" title="Set one true hole, costs 45 points (T)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> Hint</button>
+            <button id="seal-btn" class="tool-btn primary" type="button" title="Seal the dispatch (S)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Seal dispatch</button>
+          </div>
+          <p id="msg" class="msg" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title" class="overlay-title"></h2>
+          <p id="ov-desc" class="overlay-desc"></p>
+          <div id="ov-body"></div>
+          <div id="ov-btns" class="btn-row"></div>
+        </div>
+      </div>
+
+      <div id="help-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="overlay-card help-card">
+          <div class="help-head">
+            <h2 id="help-title" class="overlay-title">How to Play</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close how to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>A courier's parchment is a square of letters. Cut a Cardano grille, a mask with holes, so that when you read through it and turn it a quarter-turn four times, the exposed letters spell the hidden message, followed by decoy prose. Fifteen dispatches grow from 4 by 4 to 8 by 8.</p>
+            <h3>Cutting the grille</h3>
+            <ul>
+              <li>Press a cell to punch a hole in it, press again to fill it. A grille for an N by N parchment needs exactly N squared divided by 4 holes.</li>
+              <li>Each cell has three partners that land on it when the mask is turned. Every cell must be exposed by exactly one of the four turns. Cells with no turn are hatched, cells covered twice are red.</li>
+              <li>The badge on each cell tells you which turn (I to IV) exposes it. The reading panel lists the letters turn by turn, in the dispatch's reading order, and the bar counts letters already in the right place.</li>
+              <li>Rotate mask turns your whole grille 90 degrees clockwise, which shifts which turn reads first. Flip mask mirrors it left to right. Both keep the coverage clean.</li>
+            </ul>
+            <h3>Decoy prose and sealing</h3>
+            <ul>
+              <li>The real message comes first. After it the grille reads decoy prose (dimmer letters), a courtesy close to the letter. A correct grille turns that into sensible prose too, so use it to check your work.</li>
+              <li>Seal dispatch checks that the coverage is clean and the reading matches the true message. Failed seals and hints reduce the score; clean quick seals earn three stars.</li>
+            </ul>
+            <h3>Controls</h3>
+            <ul>
+              <li>Arrow keys move around the parchment, <kbd>Space</kbd> or <kbd>Enter</kbd> punches or fills a hole. On touch, tap cells and use the buttons.</li>
+              <li><kbd>R</kbd> rotate mask, <kbd>F</kbd> flip, <kbd>Z</kbd> undo, <kbd>C</kbd> clear, <kbd>T</kbd> hint, <kbd>S</kbd> seal, <kbd>L</kbd> dispatch list, <kbd>H</kbd> this screen, <kbd>Esc</kbd> closes dialogs.</li>
+            </ul>
+          </div>
+          <div class="btn-row"><button id="help-ok" class="btn btn-primary" type="button">Got it</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint-text">Punch holes so the four turns read the message. Press H for the full rules.</p>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

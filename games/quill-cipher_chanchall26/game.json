@@ -1,0 +1,10 @@
+{
+  "title": "Quill Cipher",
+  "category": "Puzzle",
+  "lucideIcon": "lock",
+  "description": "Cut a Cardano grille: punch holes so four quarter-turns cover every parchment cell exactly once, read the hidden courier message out of the decoy prose, and seal 15 diplomatic dispatches.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Cipher", "Steganography", "NSOC26"]
+}
