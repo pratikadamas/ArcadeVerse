@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electromagnet Crane — Scrapyard Iron-Sorting Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 13v-3a8 8 0 0 1 16 0v3" />
+          <path d="M4 13h4v4H4zM16 13h4v4h-4z" />
+        </svg>
+        <div>
+          <h1>Electromagnet Crane</h1>
+          <p class="subtitle">Scrapyard Polarity Switching &amp; Iron-Sorting Arcade</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Shift</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Iron Sorted</span><span id="hud-sorted" class="value">0 / 4</span></div>
+        <div class="stat"><span class="label">Coil Temp</span><span id="hud-temp" class="value">30 C</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="crane-canvas" width="760" height="460"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Gantry &amp; Coil Controls</h2>
+          <label class="control-row">
+            <span>Trolley X: <strong id="val-x">220</strong></span>
+            <input id="ctrl-x" type="range" min="80" max="680" step="4" value="220" />
+          </label>
+          <label class="control-row">
+            <span>Cable Depth: <strong id="val-y">160</strong></span>
+            <input id="ctrl-y" type="range" min="80" max="360" step="4" value="160" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-mag" class="btn primary" type="button">Magnet: OFF</button>
+            <button id="btn-reset" class="btn secondary" type="button">Reset Shift</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Shift</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Yard Brief</h2>
+          <div id="status-banner" class="status-banner">Energize magnet over blue ferrous scrap and drop into the right-hand rail hopper.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Electromagnet Crane</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Ferrous vs. Aluminum:</strong> Only blue steel/iron blocks respond to the DC electromagnet; gray aluminum blocks are non-ferrous.</li>
+          <li><strong>Coil Heating:</strong> Leaving the magnet energized heats the coil. Switch it off over the hopper to drop scrap and cool down.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

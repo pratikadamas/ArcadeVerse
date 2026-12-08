@@ -1,0 +1,12 @@
+{
+  "id": "electromagnet-crane_babin123456",
+  "title": "Electromagnet Crane",
+  "description": "Scrapyard polarity switching and iron-sorting arcade. Vary DC coil current to pick ferrous scrap away from aluminum and drop loads into rail hoppers.",
+  "category": "Arcade",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Move trolley left/right, lower/raise hoist, and toggle DC magnet coil.",
+  "tags": ["arcade", "physics", "magnet", "crane", "sorting"]
+}
