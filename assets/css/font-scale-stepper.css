@@ -1,0 +1,23 @@
+:root {
+  --av-font-scale: 1;
+}
+.fss-group {
+  display: inline-flex;
+  gap: 6px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fss-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fss-btn.active {
+  background: #38bdf8;
+  color: #082f49;
+  border-color: #38bdf8;
+}
