@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic Loom — Mechanical Fly-Shuttle Rhythm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 18h16M7 6v12M12 6v12M17 6v12" />
+        </svg>
+        <div>
+          <h1>Kinetic Loom</h1>
+          <p class="subtitle">Mechanical Fly-Shuttle Tension &amp; Jacquard Pattern Racing</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Order</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Rows</span><span id="hud-rows" class="value">0 / 8</span></div>
+        <div class="stat"><span class="label">Warp Tension</span><span id="hud-tens" class="value">50%</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="loom-canvas" width="760" height="440"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Shuttle &amp; Reed Controls</h2>
+          <div class="btn-row">
+            <button id="btn-pick" class="btn primary" type="button">Pick Shuttle</button>
+            <button id="btn-beat" class="btn accent" type="button">Beat Reed</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-reset" class="btn secondary" type="button">Reset Order</button>
+            <button id="btn-next" class="btn secondary" type="button" disabled>Next Order</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Mill Brief</h2>
+          <div id="status-banner" class="status-banner">Alternate Pick Shuttle and Beat Reed when the rhythm marker enters the green zone!</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Kinetic Loom</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Pick &amp; Beat:</strong> Click Pick Shuttle when the timing needle is in the green zone, then Beat Reed to lock the weft row.</li>
+          <li><strong>Warp Tension:</strong> Mistimed picks spike warp tension; keep it below 100% to avoid snapping threads.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

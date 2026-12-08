@@ -1,0 +1,12 @@
+{
+  "id": "kinetic-loom_babin123456",
+  "title": "Kinetic Loom",
+  "description": "Mechanical fly-shuttle tension and Jacquard pattern racing game. Time shuttle picks and reed beats in rhythm without snapping warp threads.",
+  "category": "Arcade",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Press Pick Shuttle and Beat Reed in rhythm with the loom cycle.",
+  "tags": ["arcade", "rhythm", "weaving", "loom", "mechanical"]
+}
