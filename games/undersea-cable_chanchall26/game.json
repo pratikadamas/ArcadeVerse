@@ -1,0 +1,15 @@
+{
+  "title": "Undersea Cable: Trencher and Repeater Laying",
+  "category": "Simulation",
+  "lucideIcon": "radar",
+  "description": "Captain a cable ship across twelve transoceanic legs. Match stern drum payout to ship speed and seabed slope with a live catenary touchdown solver, keep slack inside the target window over seamounts and trenches, and splice optical repeaters before the weather closes in.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Simulation",
+    "Physics",
+    "Ocean",
+    "NSOC26"
+  ]
+}

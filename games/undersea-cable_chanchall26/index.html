@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Undersea Cable: lay a transoceanic telegraph cable by matching ship speed to drum payout over seamounts and trenches.">
+  <title>Undersea Cable | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1 class="game-title">Undersea <span class="accent">Cable</span> <span class="subtitle">Trencher and Repeater Laying</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart the whole run" title="Restart (R)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="scoreboard-bar" aria-label="Scoreboard">
+      <div class="score-card"><span class="label">LEG</span><span class="value" id="hud-leg">1/12</span></div>
+      <div class="score-card highlight"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="score-card"><span class="label">BEST</span><span class="value" id="hud-best">0</span></div>
+      <div class="score-card"><span class="label">REELS</span><span class="value" id="hud-reels">3</span></div>
+      <div class="score-card"><span class="label">TIME</span><span class="value" id="hud-time">0</span></div>
+    </section>
+
+    <main class="stage" id="stage">
+      <canvas id="sea" width="960" height="540" role="img" aria-label="Side view of the cable ship, the suspended cable and the seabed profile"></canvas>
+      <canvas id="map" width="960" height="64" role="img" aria-label="Whole-leg bathymetry strip with progress and repeater positions"></canvas>
+
+      <div class="overlay" id="overlay" role="dialog" aria-modal="false" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title">Undersea Cable</h2>
+          <p id="ov-text">Lay twelve transoceanic legs. Keep the stern drum payout matched to ship speed and the seabed slope.</p>
+          <p id="ov-stats" class="ov-stats"></p>
+          <div class="ov-actions">
+            <button id="ov-primary" class="btn btn-primary" type="button">Start laying</button>
+            <button id="ov-help" class="btn" type="button">How to play</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-modal hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="help-card">
+          <div class="help-head">
+            <h2 id="help-title">How to Play: Controls and Rules</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close help">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>Lay a telegraph cable across 12 transoceanic legs. The ship drags a cable from the stern drum. Where it lands on the seabed is the touchdown point. Get the cable down with the right amount of slack, splice the repeaters and arrive before the weather closes in.</p>
+
+            <h3>Controls</h3>
+            <ul>
+              <li><kbd>W</kbd> / <kbd>S</kbd> or <kbd>Up</kbd> / <kbd>Down</kbd>: raise or lower ship speed.</li>
+              <li><kbd>D</kbd> / <kbd>A</kbd> or <kbd>Right</kbd> / <kbd>Left</kbd>: raise or lower the drum payout rate.</li>
+              <li>Hold <kbd>Space</kbd> (or the Splice button): splice a repeater while the ship is inside its zone.</li>
+              <li><kbd>P</kbd> or <kbd>Esc</kbd>: pause. <kbd>R</kbd>: restart the run. <kbd>H</kbd>: this screen.</li>
+              <li>Touch or mouse: drag the two sliders and hold the Splice button.</li>
+            </ul>
+
+            <h3>Slack</h3>
+            <p>Slack is the extra cable laid on the bottom compared with the length of the seabed itself: <b>slack = payout / (ship speed x slope factor) - 1</b>. The slope factor is the seabed length per horizontal distance at the touchdown point, so steep flanks need more payout than flat plain at the same ship speed. The green band on the slack gauge is the target window. The tick on the payout slider shows the rate that would give the middle of the window right now.</p>
+
+            <h3>Tension and snapping</h3>
+            <ul>
+              <li>Too little payout (negative slack) pulls the cable tight. Tension also rises with ship speed and water depth.</li>
+              <li>Tension above 100 for about half a second snaps the cable. That costs one spare reel and the leg restarts.</li>
+              <li>The suspended cable is a catenary. More tension straightens it and pushes the touchdown point further astern.</li>
+            </ul>
+
+            <h3>Coiling</h3>
+            <ul>
+              <li>Paying out much more than the seabed needs (slack above about 20 percent) piles cable into loops. The kink meter fills while that happens and drains slowly otherwise.</li>
+              <li>A full kink meter ruins the cable. This is most likely in a trench after a steep descent, if you forget to cut payout.</li>
+            </ul>
+
+            <h3>Repeaters</h3>
+            <p>Each leg has amber repeater markers on the surface. While the ship is inside the zone, slow to 4 knots or less and hold Space until the splice bar fills. A missed repeater costs quality and points.</p>
+
+            <h3>Drum, time and scoring</h3>
+            <ul>
+              <li>The drum holds only about 10 percent more cable than the seabed needs. Overpaying will run it dry before landfall.</li>
+              <li>Each leg has a time limit. Reach the landing before it runs out.</li>
+              <li>Cable laid inside the slack window scores points with a growing streak multiplier. Cable laid near the window scores less.</li>
+              <li>A leg is accepted when at least 55 percent of it was laid in the window. You also earn bonuses for repeaters, time left and spare cable.</li>
+              <li>You have 3 spare reels. Lose them all and the run ends. Finish leg 12 to complete the transoceanic link.</li>
+            </ul>
+          </div>
+          <button id="help-done" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+    </main>
+
+    <p id="status-line" class="status-line" role="status" aria-live="polite">Press Start laying to begin.</p>
+
+    <section class="panel controls" aria-label="Ship controls">
+      <div class="ctrl">
+        <label for="speed-slider"><span>Ship speed</span><b id="speed-read">6.0 kn</b></label>
+        <div class="slider-wrap">
+          <input id="speed-slider" type="range" min="0" max="0.6" step="0.005" value="0.3">
+        </div>
+      </div>
+      <div class="ctrl">
+        <label for="pay-slider"><span>Drum payout</span><b id="pay-read">6.3 kn</b></label>
+        <div class="slider-wrap">
+          <input id="pay-slider" type="range" min="0" max="0.9" step="0.005" value="0.315">
+          <span class="target-tick" id="pay-tick" aria-hidden="true"></span>
+        </div>
+      </div>
+      <button id="splice-btn" class="splice-btn" type="button" aria-label="Hold to splice repeater">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <span>Hold to splice</span>
+      </button>
+    </section>
+
+    <section class="panel gauges" aria-label="Cable gauges">
+      <div class="gauge">
+        <div class="g-head"><span>Slack at touchdown</span><b id="slack-read">--</b></div>
+        <div class="bar slack-bar" aria-hidden="true"><i class="win" id="slack-win"></i><i class="needle" id="slack-needle"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Tension</span><b id="tension-read">0</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill tension-fill" id="tension-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Kink damage</span><b id="kink-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill kink-fill" id="kink-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Drum cable left</span><b id="drum-read">0 km</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill drum-fill" id="drum-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Splice</span><b id="splice-read">no zone</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill splice-fill" id="splice-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Seabed slope</span><b id="slope-read">flat</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill slope-fill" id="slope-fill"></i></div>
+      </div>
+    </section>
+
+    <p class="hint-text">W/S ship speed, A/D drum payout, hold Space to splice, P to pause, R to restart.</p>
+  </div>
+
+  <script src="../../assets/js/arcadeverse-sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
