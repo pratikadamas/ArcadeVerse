@@ -1,0 +1,129 @@
+/* vocoder-robotize-lab.css - styles for the phase vocoder robotize / whisperize workbench (prefix: vrl-) */
+.vrl-root {
+  --vrl-bg: #0b1017;
+  --vrl-panel: #111a27;
+  --vrl-line: #334155;
+  --vrl-text: #e2e8f0;
+  --vrl-muted: #94a3b8;
+  --vrl-accent: #22d3ee;
+  --vrl-amber: #fbbf24;
+  background: var(--vrl-bg);
+  color: var(--vrl-text);
+  border: 1px solid var(--vrl-line);
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 920px;
+  margin: 16px auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.vrl-root *, .vrl-root *::before, .vrl-root *::after { box-sizing: border-box; }
+
+.vrl-title { font-size: 20px; margin: 0 0 4px; font-weight: 700; }
+.vrl-intro { margin: 0 0 12px; color: var(--vrl-muted); }
+
+.vrl-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+
+.vrl-btn {
+  background: var(--vrl-panel);
+  color: var(--vrl-text);
+  border: 1px solid var(--vrl-line);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 40px;
+}
+.vrl-btn:hover { border-color: var(--vrl-accent); }
+.vrl-btn[aria-pressed="true"] { background: #0e3a47; border-color: var(--vrl-accent); }
+
+.vrl-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.vrl-mode {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--vrl-panel);
+  border: 1px solid var(--vrl-line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.vrl-mode input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.vrl-mode:has(input:checked) { background: #3a2a05; border-color: var(--vrl-amber); color: var(--vrl-amber); }
+.vrl-mode:has(input:focus-visible), .vrl-btn:focus-visible {
+  outline: 2px solid var(--vrl-amber);
+  outline-offset: 2px;
+}
+
+.vrl-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+.vrl-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  background: var(--vrl-panel);
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.vrl-label { font-size: 12px; color: var(--vrl-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.vrl-value { font-variant-numeric: tabular-nums; color: var(--vrl-accent); font-size: 13px; text-align: right; }
+.vrl-range { grid-column: 1 / -1; width: 100%; min-height: 28px; accent-color: var(--vrl-accent); }
+.vrl-select {
+  grid-column: 1 / -1;
+  width: 100%;
+  background: var(--vrl-bg);
+  color: var(--vrl-text);
+  border: 1px solid var(--vrl-line);
+  border-radius: 4px;
+  padding: 6px;
+  font: inherit;
+  min-height: 36px;
+}
+.vrl-range:focus-visible, .vrl-select:focus-visible { outline: 2px solid var(--vrl-amber); outline-offset: 2px; }
+
+.vrl-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #060b12;
+  border: 1px solid var(--vrl-line);
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.vrl-canvas:not(.vrl-wave) { aspect-ratio: 900 / 260; }
+.vrl-wave { aspect-ratio: 900 / 140; }
+
+.vrl-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 8px; font-size: 12px; color: var(--vrl-muted); }
+.vrl-key::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; }
+.vrl-key-in::before { background: #64748b; }
+.vrl-key-out::before { background: var(--vrl-amber); }
+
+.vrl-readout {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  background: var(--vrl-panel);
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 2.6em;
+}
+
+@media (max-width: 480px) {
+  .vrl-root { padding: 10px; margin: 8px 0; border-radius: 0; }
+  .vrl-mode { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vrl-root * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
