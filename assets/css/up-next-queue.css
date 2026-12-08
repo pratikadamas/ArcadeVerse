@@ -1,0 +1,41 @@
+.unq-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.unq-label { font-weight: 700; font-size: 0.85rem; color: #38bdf8; }
+.unq-slots { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.unq-empty { font-size: 0.82rem; color: #94a3b8; }
+.unq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e293b;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+}
+.unq-chip button {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-weight: 700;
+}
+.unq-play {
+  background: #34d399;
+  color: #052e16;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.unq-play:disabled { opacity: 0.45; cursor: not-allowed; }
