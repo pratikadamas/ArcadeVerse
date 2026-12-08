@@ -1,0 +1,12 @@
+{
+  "id": "inkblot-press_babin123456",
+  "title": "Inkblot Press",
+  "description": "Letterpress type-setting mirror-reverse and ink-roller craft game. Compose mirrored lead-type blocks, tune ink viscosity and platen pressure, and print crisp broadsheets.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Arrange mirrored type blocks, set ink coverage and impression pressure, and pull the press.",
+  "tags": ["puzzle", "printing", "letterpress", "typography", "craft"]
+}

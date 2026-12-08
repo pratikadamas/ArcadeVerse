@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkblot Press — Letterpress Type-Setting &amp; Print Craft</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="4" width="16" height="6" rx="1" />
+          <path d="M6 10v9h12v-9M9 14h6" />
+        </svg>
+        <div>
+          <h1>Inkblot Press</h1>
+          <p class="subtitle">Letterpress Type-Setting Mirror-Reverse &amp; Ink-Roller Craft</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Edition</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Quality</span><span id="hud-qual" class="value">0%</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="press-board">
+        <div class="card-block">
+          <h3>Target Headline</h3>
+          <p id="target-headline" class="headline-box">EXTRA</p>
+        </div>
+        <div class="card-block">
+          <h3>Mirrored Type Chase (Click letters to compose)</h3>
+          <div id="chase-row" class="chase-row"></div>
+          <div id="tray-row" class="tray-row"></div>
+        </div>
+        <div class="controls-grid">
+          <label class="control-row">
+            <span>Ink Viscosity: <strong id="val-ink">65%</strong></span>
+            <input id="ctrl-ink" type="range" min="10" max="100" step="1" value="65" />
+          </label>
+          <label class="control-row">
+            <span>Platen Pressure: <strong id="val-press">70%</strong></span>
+            <input id="ctrl-press" type="range" min="10" max="100" step="1" value="70" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-print" class="btn primary" type="button">Pull Press</button>
+          <button id="btn-clear" class="btn secondary" type="button">Clear Chase</button>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Edition</button>
+        </div>
+        <div id="status-banner" class="status-banner">Set the mirrored type in reverse order, tune ink &amp; pressure, then Pull Press.</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Inkblot Press</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Mirror-Reverse Chase:</strong> Letterpress blocks print in mirror-reverse! Compose the target headline backwards in the chase.</li>
+          <li><strong>Ink &amp; Pressure:</strong> Keep Ink Viscosity near 65-75% and Platen Pressure near 68-78% for a crisp broadsheet without smudging.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
