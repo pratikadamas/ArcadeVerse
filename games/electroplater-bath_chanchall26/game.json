@@ -1,0 +1,16 @@
+{
+  "title": "Electroplater Bath: Current-Density Craft",
+  "category": "Puzzle",
+  "lucideIcon": "flask-conical",
+  "description": "An electroplating tank puzzle: place anodes, shields and thieves while a live 2D Laplace solver shows the current density, then plate 13 parts without edge burn or starved recesses.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "Physics",
+    "Simulation",
+    "Chemistry",
+    "NSOC26"
+  ]
+}
