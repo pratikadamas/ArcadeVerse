@@ -1,0 +1,15 @@
+{
+  "title": "Waveguide Tuner: Sliding-Short Impedance Matching",
+  "category": "Puzzle",
+  "lucideIcon": "radar",
+  "description": "Slide three short-circuited stubs along a waveguide to cancel the reflected power of 14 mismatched loads. Watch live forward and reflected wave superposition, follow the Smith chart admittance trajectory to the centre, and keep the standing-wave peak under the arc-breakdown voltage when the magnetron fires.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "RF",
+    "Physics",
+    "NSOC26"
+  ]
+}

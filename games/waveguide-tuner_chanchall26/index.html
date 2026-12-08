@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Waveguide Tuner: slide three stubs to cancel reflected power, follow the Smith chart admittance trajectory and stay under the arc-breakdown limit.">
+  <title>Waveguide Tuner | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1 class="game-title">Waveguide <span class="accent">Tuner</span> <span class="subtitle">Sliding-Short Impedance Matching</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart the whole run" title="Restart (R)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="scoreboard-bar" aria-label="Scoreboard">
+      <div class="score-card"><span class="label">PUZZLE</span><span class="value" id="hud-leg">1/14</span></div>
+      <div class="score-card highlight"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="score-card"><span class="label">BEST</span><span class="value" id="hud-best">0</span></div>
+      <div class="score-card"><span class="label">TUBES</span><span class="value" id="hud-lives">3</span></div>
+      <div class="score-card"><span class="label">TIME</span><span class="value" id="hud-time">0</span></div>
+    </section>
+
+    <main class="stage" id="stage">
+      <div class="pair">
+        <canvas id="smith" width="560" height="560" role="img" aria-label="Smith chart showing the admittance trajectory through the line sections and the three stubs"></canvas>
+        <canvas id="wave" width="560" height="560" role="img" aria-label="Forward, reflected and total voltage waves along the line with the arc limit"></canvas>
+      </div>
+
+      <div class="overlay" id="overlay" role="dialog" aria-modal="false" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title">Waveguide Tuner</h2>
+          <p id="ov-text"></p>
+          <p id="ov-stats" class="ov-stats"></p>
+          <div class="ov-actions">
+            <button id="ov-primary" class="btn btn-primary" type="button">Start tuning</button>
+            <button id="ov-help" class="btn" type="button">How to play</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-modal hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="help-card">
+          <div class="help-head">
+            <h2 id="help-title">How to Play: Controls and Rules</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close help">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>A magnetron feeds a waveguide that ends in a mismatched load. Slide three short-circuited stubs until almost no power is reflected, so the load looks like a perfect match. Solve all 14 matching puzzles without losing your tubes.</p>
+
+            <h3>Controls</h3>
+            <ul>
+              <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>: choose a stub. <kbd>Left</kbd> / <kbd>Right</kbd> (or <kbd>A</kbd> / <kbd>D</kbd>): slide it. Hold <kbd>Shift</kbd> for fine steps.</li>
+              <li>Touch or mouse: drag the three stub sliders.</li>
+              <li><kbd>P</kbd> or <kbd>Esc</kbd>: pause. <kbd>R</kbd>: restart the run. <kbd>H</kbd>: this screen.</li>
+            </ul>
+
+            <h3>Stubs</h3>
+            <p>Each stub is a short-circuited side branch with a sliding short. Its depth <b>d</b> (in wavelengths) sets its susceptance <b>b = -cot(2 pi d)</b>. At 0.25 the stub is invisible. Shorter than 0.25 adds negative susceptance, longer adds positive. The stubs sit one eighth of a wavelength apart, a triple-stub tuner, which can match any load.</p>
+
+            <h3>Smith chart</h3>
+            <ul>
+              <li>The chart is an admittance chart. The centre is a perfect match.</li>
+              <li>The cyan path is the line: moving along it rotates the point around the centre. The orange path is a stub: it slides the point along a constant-conductance circle.</li>
+              <li>Chain the three stubs so the final point lands inside the green lock circle at the centre.</li>
+            </ul>
+
+            <h3>Travelling waves</h3>
+            <p>The right-hand plot shows, at the generator side of the tuner, the forward wave (blue), the reflected wave (pink) and their sum (white). A mismatch makes a standing wave. The dashed lines are the envelope. A perfect match gives a flat envelope.</p>
+
+            <h3>Arc-breakdown limit</h3>
+            <ul>
+              <li>The peak voltage is the forward voltage times (1 + reflection coefficient). The magnetron fires a full-power pulse on a timer (the pulse bar).</li>
+              <li>If the peak voltage is above the arc limit when a pulse fires, the waveguide arcs. That is one strike.</li>
+              <li>Three strikes, or running out of time, burns out the tube and you retry. You have 3 tubes.</li>
+            </ul>
+
+            <h3>Locking and scoring</h3>
+            <ul>
+              <li>Hold the reflection coefficient under the target (the marker on the gauge) for 1.5 seconds to lock the match.</li>
+              <li>Score: a base for each puzzle, a time bonus, and a bonus for every strike you did not take.</li>
+              <li>Later puzzles have bigger mismatches, a lower arc limit and a tighter lock target.</li>
+            </ul>
+          </div>
+          <button id="help-done" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+    </main>
+
+    <p id="status-line" class="status-line" role="status" aria-live="polite">Press Start tuning to begin.</p>
+
+    <section class="panel controls" aria-label="Stub controls">
+      <div class="ctrl" id="ctrl-0">
+        <label for="stub0"><span>Stub 1 depth</span><b id="stub0-read">0.250</b></label>
+        <div class="slider-wrap"><input id="stub0" type="range" min="0.03" max="0.47" step="0.002" value="0.25"></div>
+      </div>
+      <div class="ctrl" id="ctrl-1">
+        <label for="stub1"><span>Stub 2 depth</span><b id="stub1-read">0.250</b></label>
+        <div class="slider-wrap"><input id="stub1" type="range" min="0.03" max="0.47" step="0.002" value="0.25"></div>
+      </div>
+      <div class="ctrl" id="ctrl-2">
+        <label for="stub2"><span>Stub 3 depth</span><b id="stub2-read">0.250</b></label>
+        <div class="slider-wrap"><input id="stub2" type="range" min="0.03" max="0.47" step="0.002" value="0.25"></div>
+      </div>
+    </section>
+
+    <section class="panel gauges" aria-label="Line gauges">
+      <div class="gauge">
+        <div class="g-head"><span>Reflection |G|</span><b id="gam-read">0.00</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill gam-fill" id="gam-fill"></i><i class="lim-mark" id="gam-target"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>VSWR / RL</span><b id="vswr-read">1.0</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill pulse-fill" id="rl-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Peak voltage vs arc limit</span><b id="volt-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill volt-fill" id="volt-fill"></i><i class="lim-mark" id="volt-limit"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Magnetron pulse</span><b id="pulse-read">charging</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill pulse-fill" id="pulse-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Match lock</span><b id="lock-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill lock-fill" id="lock-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Arc strikes</span><b id="strike-read">0 / 3</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill volt-fill" id="strike-fill"></i></div>
+      </div>
+    </section>
+
+    <p class="hint-text">1/2/3 pick a stub, Left/Right slide it, Shift for fine steps, P pause, R restart.</p>
+  </div>
+
+  <script src="../../assets/js/arcadeverse-sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
