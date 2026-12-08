@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Zeppelin Trim: balance eight helium cells and water ballast, ride out squalls and moor a rigid airship at the mast.">
+  <title>Zeppelin Trim | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1 class="game-title">Zeppelin <span class="accent">Trim</span> <span class="subtitle">Helium Cells and Mast Mooring</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart the whole run" title="Restart (R)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="scoreboard-bar" aria-label="Scoreboard">
+      <div class="score-card"><span class="label">LEG</span><span class="value" id="hud-leg">1/12</span></div>
+      <div class="score-card highlight"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="score-card"><span class="label">BEST</span><span class="value" id="hud-best">0</span></div>
+      <div class="score-card"><span class="label">AIRSHIPS</span><span class="value" id="hud-lives">3</span></div>
+      <div class="score-card"><span class="label">TO MAST</span><span class="value" id="hud-togo">0</span></div>
+    </section>
+
+    <main class="stage" id="stage">
+      <canvas id="sky" width="960" height="400" role="img" aria-label="Side view of the airship, squall lines and the mooring mast"></canvas>
+      <canvas id="hull" width="960" height="150" role="img" aria-label="Eight helium cells with net load and the longitudinal bending moment along the hull"></canvas>
+
+      <div class="overlay" id="overlay" role="dialog" aria-modal="false" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title">Zeppelin Trim</h2>
+          <p id="ov-text"></p>
+          <p id="ov-stats" class="ov-stats"></p>
+          <div class="ov-actions">
+            <button id="ov-primary" class="btn btn-primary" type="button">Cast off</button>
+            <button id="ov-help" class="btn" type="button">How to play</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-modal hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="help-card">
+          <div class="help-head">
+            <h2 id="help-title">How to Play: Controls and Rules</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close help">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>You are the flight engineer of a rigid airship with 8 helium gas cells. Fly each transoceanic leg, deal with squall lines and moor at the mast at the far end. Keep the ship in trim and the hull from breaking. 12 legs, 3 airships.</p>
+
+            <h3>Controls</h3>
+            <ul>
+              <li><kbd>W</kbd> / <kbd>S</kbd>: throttle. <kbd>Up</kbd> / <kbd>Down</kbd>: elevator. <kbd>A</kbd> / <kbd>D</kbd>: rudder.</li>
+              <li><kbd>1</kbd> to <kbd>8</kbd> (or tap a cell): select a gas cell. Hold <kbd>V</kbd> (or the Vent button): vent helium from it.</li>
+              <li><kbd>Q</kbd> / <kbd>E</kbd>: pump trim water aft or forward. Hold <kbd>Space</kbd> (or Dump ballast): drop water from both tanks.</li>
+              <li><kbd>G</kbd>: open or close the rain catchers. <kbd>P</kbd> or <kbd>Esc</kbd>: pause. <kbd>R</kbd>: restart. <kbd>H</kbd>: this screen.</li>
+              <li>Touch or mouse: the four sliders and the buttons.</li>
+            </ul>
+
+            <h3>Buoyancy and pressure height</h3>
+            <ul>
+              <li>Each cell lifts in proportion to the helium it holds. As the air thins with altitude the gas expands. At the pressure height a cell is full, and the automatic valve vents the extra helium for good. Lift is lost and does not come back.</li>
+              <li>Fuel burns off and the ship gets lighter. Water ballast can be dropped to get lighter, but only the rain brings it back.</li>
+              <li>Superheat: sun on the hull warms the gas and adds lift, up to about 7 percent. A squall or cloud cools it fast and the ship sinks.</li>
+            </ul>
+
+            <h3>Trim and bending moment</h3>
+            <ul>
+              <li>Lift from the cells and weight from the hull, fuel, cargo and ballast act at different places. The difference tips the ship nose-up or nose-down (pitch torque). Keep pitch near zero.</li>
+              <li>The pump moves water between the fore and aft tanks to trim without changing weight. Venting a cell near the bow or the stern also changes the trim.</li>
+              <li>Uneven loads along the hull bend the girders. The lower panel shows the net load on each cell and the bending moment profile against the limit. Above the limit the hull takes damage, and a broken hull loses the ship.</li>
+            </ul>
+
+            <h3>Squalls</h3>
+            <ul>
+              <li>Squall lines have a top altitude. Inside one there is a downdraft, gusty loads, rain and a collapse of superheat. You can fly over the top if you have the pressure height, or go through.</li>
+              <li>With the rain catchers open, rain fills the water tanks. Catchers are only useful in rain.</li>
+            </ul>
+
+            <h3>Mooring at the mast</h3>
+            <ul>
+              <li>The mast has a wind vane. The ship must point into the wind (heading within 10 degrees of the vane), be within 40 feet of the mast-top height, nearly level, with a vertical speed under 4 ft/s and a ground speed under 8 knots. Hold all of that for 2 seconds inside the mooring zone.</li>
+              <li>Overshoot the mast, hit the sea, break the hull or run out of time and you lose an airship.</li>
+            </ul>
+
+            <h3>Scoring</h3>
+            <p>A base per leg, plus bonuses for fuel, helium and water left and for a low hull stress. Later legs have more squalls, stronger wind, heavier cargo and slow leaks.</p>
+          </div>
+          <button id="help-done" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+    </main>
+
+    <p id="status-line" class="status-line" role="status" aria-live="polite">Press Cast off to begin.</p>
+
+    <section class="panel controls" aria-label="Flight controls">
+      <div class="ctrl">
+        <label for="thr"><span>Throttle</span><b id="thr-read">50%</b></label>
+        <div class="slider-wrap"><input id="thr" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+      </div>
+      <div class="ctrl">
+        <label for="elev"><span>Elevator</span><b id="elev-read">0.00</b></label>
+        <div class="slider-wrap"><input id="elev" type="range" min="-1" max="1" step="0.01" value="0"></div>
+      </div>
+      <div class="ctrl">
+        <label for="rud"><span>Rudder</span><b id="rud-read">0.00</b></label>
+        <div class="slider-wrap"><input id="rud" type="range" min="-1" max="1" step="0.01" value="0"></div>
+      </div>
+      <div class="ctrl">
+        <label for="pump"><span>Trim pump (aft / fore)</span><b id="pump-read">0.00</b></label>
+        <div class="slider-wrap"><input id="pump" type="range" min="-1" max="1" step="0.01" value="0"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Gas cells">
+      <div class="g-head"><span>Gas cells (aft to fore), tap to select</span><b id="sel-read">cell 1</b></div>
+      <div class="cells" id="cells"></div>
+      <div class="btn-row" style="margin-top: 8px">
+        <button id="vent-btn" class="btn hold-btn" type="button">Hold to vent cell</button>
+        <button id="dump-btn" class="btn hold-btn" type="button">Hold to dump ballast</button>
+        <button id="rain-btn" class="btn tog" type="button" aria-pressed="false">Rain catchers: closed</button>
+      </div>
+    </section>
+
+    <section class="panel gauges" aria-label="Airship gauges">
+      <div class="gauge">
+        <div class="g-head"><span>Altitude / pressure height</span><b id="alt-read">0 ft</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill gain-fill" id="alt-fill"></i><i class="lim-mark" id="ph-mark"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Vertical speed</span><b id="vs-read">0 ft/s</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill" id="vs-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Pitch</span><b id="pitch-read">0 deg</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill" id="pitch-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Hull stress</span><b id="stress-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill stress-fill" id="stress-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Superheat</span><b id="heat-read">0 K</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill heat-fill" id="heat-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Fuel</span><b id="fuel-read">0%</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill fuel-fill" id="fuel-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Water fore / aft</span><b id="water-read">0 / 0</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill water-fill" id="water-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Wind vane / heading</span><b id="wind-read">0</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill" id="wind-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Mooring hold</span><b id="moor-read">no zone</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill lock-fill" id="moor-fill"></i></div>
+      </div>
+    </section>
+
+    <p class="hint-text">W/S throttle, Up/Down elevator, A/D rudder, 1-8 cell, V vent, Q/E pump, Space dump, G rain, P pause.</p>
+  </div>
+
+  <script src="../../assets/js/arcadeverse-sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

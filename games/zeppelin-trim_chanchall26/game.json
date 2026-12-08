@@ -1,0 +1,15 @@
+{
+  "title": "Zeppelin Trim: Rigid Airship Flight Engineer",
+  "category": "Simulation",
+  "lucideIcon": "plane",
+  "description": "Run the gas cells, water ballast and elevators of a rigid airship: manage pressure height and superheat, keep the hull bending moment under its limit, ride out squalls and moor at a wind-vane mast across 12 transatlantic legs.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Simulation",
+    "Physics",
+    "Airship",
+    "NSOC26"
+  ]
+}
