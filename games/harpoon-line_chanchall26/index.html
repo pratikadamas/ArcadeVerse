@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1620">
+  <title>Harpoon Line | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <a class="back" href="../../index.html" aria-label="Return to ArcadeVerse Hub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Arcade Hub</span>
+      </a>
+      <h1>Harpoon <span>Line</span></h1>
+      <div class="tools">
+        <button id="pauseBtn" class="ibtn" type="button" aria-label="Pause or resume (P)" aria-pressed="false" title="Pause (P)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <button id="restartBtn" class="ibtn" type="button" aria-label="Restart this call (R)" title="Restart (R)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 4 3 10 9 10"></polyline></svg>
+        </button>
+        <button id="menuBtn" class="ibtn" type="button" aria-label="Choose a rescue call (M)" title="Run select (M)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+        </button>
+        <button id="soundBtn" class="ibtn" type="button" aria-label="Toggle sound" aria-pressed="true" title="Sound on or off">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <button id="helpBtn" class="ibtn" type="button" aria-label="How to play (H)" title="How to play (H)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Gun settings">
+      <div class="cell wide"><span class="k">Call</span><span class="v" id="hudCall">-</span></div>
+      <div class="cell"><span class="k">Shot lines</span><span class="v" id="hudShots">0</span></div>
+      <div class="cell"><span class="k">Elevation</span><span class="v" id="hudElev">0</span></div>
+      <div class="cell"><span class="k">Aim</span><span class="v" id="hudAzim">0</span></div>
+      <div class="cell"><span class="k">Charge</span><span class="v" id="hudCharge">0</span></div>
+      <div class="cell"><span class="k">Wreck range</span><span class="v" id="hudRange">0</span></div>
+    </section>
+
+    <section class="meters" id="haulWrap" aria-label="Breeches buoy haul">
+      <div class="meter"><label id="tLabel">Line tension (red line parts it)</label><div class="bar tension" id="tensionBar" role="meter" aria-labelledby="tLabel" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"><div id="tensionFill"></div></div></div>
+      <div class="meter"><label id="sLabel">Swell strain (ease off at the peak)</label><div class="bar"><div id="swellFill"></div></div></div>
+      <div class="meter"><label id="hLabel">Buoy progress</label><div class="bar" id="haulBar" role="progressbar" aria-labelledby="hLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="haulFill"></div></div></div>
+    </section>
+
+    <div class="stage-wrap">
+      <canvas id="stage" width="1800" height="1120" tabindex="0" role="img" aria-label="Rescue call"></canvas>
+
+      <div id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">Choose a rescue call</h2>
+          <p class="lead">Time the roll of the deck, fire the line over the wreck through the wind and haul the survivors ashore.</p>
+          <div id="levelGrid" class="grid"></div>
+          <div class="row"><button id="menuHelp" class="btn" type="button">How to play</button></div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+        <div class="card small">
+          <h2 id="pauseTitle">Paused</h2>
+          <div class="row"><button id="resumeBtn" class="btn primary" type="button">Resume</button><button id="pauseMenu" class="btn" type="button">Call select</button></div>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resTitle" hidden>
+        <div class="card small">
+          <h2 id="resTitle">Crew rescued</h2>
+          <p id="resBody" class="lead"></p>
+          <div class="row">
+            <button id="resNext" class="btn primary" type="button">Next call</button>
+            <button id="resRetry" class="btn" type="button">Retry</button>
+            <button id="resMenu" class="btn" type="button">Call select</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="controls" aria-label="Gun controls">
+      <div class="pad" role="group" aria-label="Elevation and aim">
+        <button id="elevUp" class="ctl" type="button" aria-label="Raise elevation (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg> Elev up</button>
+        <button id="elevDown" class="ctl" type="button" aria-label="Lower elevation (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg> Elev down</button>
+        <button id="aimL" class="ctl" type="button" aria-label="Aim left (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg> Aim left</button>
+        <button id="aimR" class="ctl" type="button" aria-label="Aim right (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg> Aim right</button>
+        <button id="chDown" class="ctl" type="button" aria-label="Less powder charge (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg> Charge <kbd>Q</kbd></button>
+        <button id="chUp" class="ctl" type="button" aria-label="More powder charge (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Charge <kbd>E</kbd></button>
+      </div>
+      <button id="fireBtn" class="act" type="button" aria-label="Fire the line gun, or hold to haul the buoy">Fire</button>
+      <p id="msg" class="readout">Match the roll, set elevation, aim and charge, then fire.</p>
+      <p class="hint">Keys: Up/Down elevation, Left/Right aim, Q/E charge, Space fire (hold to haul), P pause, R restart.</p>
+    </section>
+
+    <p id="status" class="sr-live" role="status" aria-live="polite"></p>
+  </main>
+
+  <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="sheet">
+      <h2 id="helpTitle">How to play - Controls and Rules</h2>
+      <h3>Goal</h3>
+      <p>Fire a shot line from your Lyle gun over the rigging of the wrecked vessel, then haul the breeches buoy across to bring the crew ashore. Each call gives a limited number of shot lines.</p>
+      <h3>Firing</h3>
+      <ul>
+        <li><b>Up/Down</b> set elevation, <b>Left/Right</b> aim sideways, <b>Q/E</b> set the powder charge, <b>Space</b> fires.</li>
+        <li>Your deck rolls. The roll at the instant you fire is added to the barrel elevation, so wait for the roll gauge to line up (the dotted guide is a no-wind, no-drag arc at zero roll).</li>
+        <li>The shot is pulled by gravity, air drag, the line paying out behind it (more line out means more drag) and the wind. The wind is stronger aloft (shear) and has a crosswind that bends the shot sideways, shown in the plan view in the corner.</li>
+        <li>The line must cross the wreck inside the dashed window around the yellow spar, both in height and sideways. The wreck heaves and drifts, so each miss shows a red ghost of the path to correct from.</li>
+      </ul>
+      <h3>Hauling</h3>
+      <ul>
+        <li>Hold <b>Space</b> (or the Haul button) to pull the buoy across. Hauling adds tension on top of the swell strain from the pitching vessels.</li>
+        <li>Release when the swell strain bar peaks. If tension stays over the red mark for about half a second the line parts and you need another shot line.</li>
+      </ul>
+      <h3>Rules</h3>
+      <ul>
+        <li>The call is lost when you run out of shot lines. Fewer shot lines used earns more stars (1 shot, 3 stars). 12 calls, each unlocked by finishing the last.</li>
+        <li><b>P</b> pause, <b>R</b> restart, <b>M</b> call select, <b>H</b> this help.</li>
+      </ul>
+      <div class="row"><button id="helpClose" class="btn primary" type="button">Close</button></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

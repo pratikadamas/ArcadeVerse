@@ -1,0 +1,12 @@
+{
+  "id": "harpoon-line",
+  "title": "Harpoon Line",
+  "category": "Simulation",
+  "lucideIcon": "life-buoy",
+  "description": "A maritime rescue line-throwing arcade. Time the deck roll, fire a Lyle-gun shot line through wind shear and crosswind over a drifting wreck, then haul the breeches buoy without parting the line. 12 storm calls.",
+  "controls": "Up/Down: Elevation | Left/Right: Aim | Q/E: Powder charge | Space: Fire, hold to haul | P: Pause | R: Restart | H: How to Play",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Physics", "Maritime", "Ballistics"]
+}
