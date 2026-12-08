@@ -1,0 +1,16 @@
+{
+  "title": "Cloud Seeder: Drought-Relief Flight",
+  "category": "Simulation",
+  "lucideIcon": "cloud-rain",
+  "description": "Fly a cloud-seeding aircraft through updraft and downdraft shear, drop silver-iodide flares into supercooled cumulus without over-seeding, and steer wind-drifted rain onto a reservoir across 12 sorties.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Simulation",
+    "Physics",
+    "Flight",
+    "Weather",
+    "NSOC26"
+  ]
+}
