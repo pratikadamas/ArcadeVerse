@@ -1,0 +1,10 @@
+{
+  "title": "River Dredge",
+  "category": "Simulation",
+  "lucideIcon": "layers",
+  "description": "Run a bucket-ladder gold dredge: swing the hull around its stern spud-pole to cut arcs through the pay-streak gravel, tune the trommel feed, keep the pond level and the tailings stacker balanced, and fill the gold quota of 12 alluvial claims before the fuel runs out.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Mining", "Management", "NSOC26"]
+}

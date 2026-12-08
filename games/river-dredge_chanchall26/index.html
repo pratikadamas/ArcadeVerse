@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="River Dredge: swing a bucket-ladder gold dredge on its spud-pole, feed the trommel and balance the tailings.">
+  <title>River Dredge | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Arcade Hub</span></a>
+        <h1 class="game-title">River <span class="accent">Dredge</span> <span class="subtitle">Bucket-Ladder Sim</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Choose claim" title="Claims (L)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause" title="Pause (P)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg></button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart claim" title="Restart (R)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Dredge instruments">
+      <div class="hud-card hl"><span class="label">Claim</span><span class="value" id="hud-claim">1/12</span></div>
+      <div class="hud-card"><span class="label">Gold oz</span><span class="value" id="hud-gold">0/0</span><div class="bar"><i id="bar-gold"></i></div></div>
+      <div class="hud-card"><span class="label">Fuel</span><span class="value" id="hud-fuel">100%</span><div class="bar fuel"><i id="bar-fuel"></i></div></div>
+      <div class="hud-card" id="card-water"><span class="label">Pond level</span><span class="value" id="hud-water">60%</span><div class="bar water"><i id="bar-water"></i><span class="band"></span></div></div>
+      <div class="hud-card" id="card-list"><span class="label">Hull list</span><span class="value" id="hud-list">0 deg</span><div class="list-gauge"><i id="list-needle"></i></div></div>
+      <div class="hud-card"><span class="label">Trommel feed</span><span class="value" id="hud-feed">3</span></div>
+      <div class="hud-card"><span class="label">Intake gate</span><span class="value" id="hud-gate">2</span></div>
+    </section>
+
+    <div class="stage" id="stage">
+      <canvas id="game-canvas" role="img" aria-label="Top-down view of the dredge pond, the gravel bank with gold flecks, the ladder sweeping around the spud-pole and the tailings piles"></canvas>
+      <div id="banner" class="banner hidden" aria-hidden="true"></div>
+
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title" class="overlay-title"></h2>
+          <p id="ov-desc" class="overlay-desc"></p>
+          <div id="ov-body"></div>
+          <div id="ov-btns" class="btn-row"></div>
+        </div>
+      </div>
+
+      <div id="help-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="overlay-card help-card">
+          <div class="help-head">
+            <h2 id="help-title" class="overlay-title">How to Play</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close how to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>Recover the gold quota of each of the 12 alluvial claims before the fuel runs out. The streak of gold-bearing gravel (the pay-streak, flecked with gold) winds across the claim. Cut it, but keep the pond, the trommel and the hull in order.</p>
+            <h3>Cutting with the spud pole</h3>
+            <ul>
+              <li>The dredge pivots about its stern spud-pole (the black pin). The ladder at the bow cuts gravel along an arc as you swing. Swing with <kbd>A</kbd>/<kbd>Left</kbd> and <kbd>D</kbd>/<kbd>Right</kbd>; digging slows the swing when the bank is hard.</li>
+              <li><kbd>Space</kbd> steps the spud-pole one cell forward along the hull, <kbd>B</kbd> steps back. The hull needs open water, so cut ahead first. Bedrock (dark) cannot be cut and stops the ladder; boulders (round) take longer. Overlap your arcs so no ridge is left.</li>
+              <li><kbd>V</kbd> toggles assay view, which shades the gravel by gold grade.</li>
+            </ul>
+            <h3>Trommel, pond and fuel</h3>
+            <ul>
+              <li><kbd>W</kbd>/<kbd>Up</kbd> and <kbd>S</kbd>/<kbd>Down</kbd> set the trommel feed from 1 to 5. A higher feed digs faster but above 3 the screen overloads and recovers less gold. It also burns fuel and uses water faster.</li>
+              <li>The pond level is shown in the Pond level gauge. The trommel uses water and the pond seeps. <kbd>X</kbd> opens and <kbd>Z</kbd> closes the intake gate (0 to 4). Below 30% the digging slows, below 6% for four seconds the dredge grounds, above 92% the water spills and recovery drops.</li>
+            </ul>
+            <h3>Tailings stacker balance</h3>
+            <ul>
+              <li>Spoil leaves the stacker boom behind the dredge. Move the boom with <kbd>Q</kbd> (port) and <kbd>E</kbd> (starboard). Piles of cobbles build up where the boom drops them; too much in one place chokes the stacker.</li>
+              <li>Dumping on one side makes the hull list. Past 6 degrees the swing slows and recovery drops, past 12 the ladder skids, and at 18 degrees for 2.5 seconds the dredge capsizes. Alternate sides to stay level.</li>
+            </ul>
+            <h3>Other keys</h3>
+            <ul><li><kbd>P</kbd> pause, <kbd>R</kbd> restart the claim, <kbd>L</kbd> claim list, <kbd>H</kbd> this screen. On touch use the buttons under the view.</li></ul>
+          </div>
+          <div class="btn-row"><button id="help-ok" class="btn btn-primary" type="button">Got it</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="status" class="status-line" role="status" aria-live="polite"></div>
+
+    <div class="touch-pad" id="touch-pad" aria-label="Touch controls">
+<button class="pad-btn" type="button" data-key="left" aria-label="Swing left">Swing L</button>
+<button class="pad-btn" type="button" data-key="right" aria-label="Swing right">Swing R</button>
+<button class="pad-btn" type="button" data-key="step" aria-label="Step spud forward">Step</button>
+<button class="pad-btn" type="button" data-key="back" aria-label="Step spud back">Back</button>
+<button class="pad-btn" type="button" data-key="boomL" aria-label="Stacker boom port">Boom L</button>
+<button class="pad-btn" type="button" data-key="boomR" aria-label="Stacker boom starboard">Boom R</button>
+<button class="pad-btn" type="button" data-key="feedUp" aria-label="Feed up">Feed +</button>
+<button class="pad-btn" type="button" data-key="feedDown" aria-label="Feed down">Feed -</button>
+<button class="pad-btn" type="button" data-key="gateUp" aria-label="Gate open">Gate +</button>
+<button class="pad-btn" type="button" data-key="gateDown" aria-label="Gate close">Gate -</button>
+<button class="pad-btn" type="button" data-key="assay" aria-label="Toggle assay view">Assay</button>
+    </div>
+    <p class="hint-text">A/D swing, Space step, W/S feed, Q/E boom, Z/X gate. H for the full rules.</p>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
