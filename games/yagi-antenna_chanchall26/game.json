@@ -1,0 +1,15 @@
+{
+  "title": "Yagi Antenna: Azimuth Foxhunt",
+  "category": "Puzzle",
+  "lucideIcon": "radar",
+  "description": "Tune a Yagi-Uda antenna's reflector, directors and boom spacing against a live polar pattern, sweep the azimuth while Web Audio S-meter chirps rise and fall, and triangulate a hidden transmitter across a city of buildings and hills in 12 foxhunts.",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "Radio",
+    "Audio",
+    "NSOC26"
+  ]
+}

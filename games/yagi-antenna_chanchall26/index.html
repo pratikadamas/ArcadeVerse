@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Yagi Antenna: tune parasitic element lengths and spacing, sweep azimuth nulls and triangulate a hidden beacon across a city.">
+  <title>Yagi Antenna | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="../../assets/public/favicon.ico">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Return to ArcadeVerse Hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Hub</span>
+        </a>
+        <h1 class="game-title">Yagi <span class="accent">Antenna</span> <span class="subtitle">Azimuth Foxhunt</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart the whole run" title="Restart (R)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Mute beacon audio" aria-pressed="false" title="Sound (M)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path id="snd-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to play (H)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="scoreboard-bar" aria-label="Scoreboard">
+      <div class="score-card"><span class="label">HUNT</span><span class="value" id="hud-leg">1/12</span></div>
+      <div class="score-card highlight"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="score-card"><span class="label">BEST</span><span class="value" id="hud-best">0</span></div>
+      <div class="score-card"><span class="label">BATTERIES</span><span class="value" id="hud-lives">3</span></div>
+      <div class="score-card"><span class="label">TIME</span><span class="value" id="hud-time">0</span></div>
+    </section>
+
+    <main class="stage" id="stage">
+      <div class="pair">
+        <canvas id="city" width="560" height="560" tabindex="0" role="img" aria-label="Top-down city map with buildings and hills. Click open ground to place a receiving station."></canvas>
+        <canvas id="polar" width="560" height="560" role="img" aria-label="Polar radiation pattern of the Yagi on a compass. Drag to point the antenna."></canvas>
+      </div>
+
+      <div class="overlay" id="overlay" role="dialog" aria-modal="false" aria-labelledby="ov-title">
+        <div class="overlay-card">
+          <h2 id="ov-title">Yagi Antenna</h2>
+          <p id="ov-text"></p>
+          <p id="ov-stats" class="ov-stats"></p>
+          <div class="ov-actions">
+            <button id="ov-primary" class="btn btn-primary" type="button">Start hunting</button>
+            <button id="ov-help" class="btn" type="button">How to play</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-modal hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="help-card">
+          <div class="help-head">
+            <h2 id="help-title">How to Play: Controls and Rules</h2>
+            <button id="help-close" class="icon-btn" type="button" aria-label="Close help">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="help-body">
+            <h3>Objective</h3>
+            <p>A hidden transmitter (the fox) is chirping somewhere in the city. Find it with a Yagi-Uda direction-finding antenna: take bearings from different spots, let the lines cross, and declare where the fox is. 12 hunts, 3 batteries.</p>
+
+            <h3>Controls</h3>
+            <ul>
+              <li>Click or tap open ground on the map to place a receiving station (you have 3 per hunt). Buildings block placement.</li>
+              <li><kbd>A</kbd> / <kbd>D</kbd> or <kbd>Left</kbd> / <kbd>Right</kbd>: rotate the antenna. <kbd>Shift</kbd>: fine steps. You can also drag on the polar plot or use the Azimuth slider.</li>
+              <li><kbd>Space</kbd> or the Log bearing button: record the current azimuth as this station's bearing line.</li>
+              <li><kbd>Enter</kbd> or the Declare button: guess the fox at the crossing of your bearing lines (needs 2 bearings).</li>
+              <li><kbd>M</kbd>: mute the beacon chirps. <kbd>P</kbd> or <kbd>Esc</kbd>: pause. <kbd>R</kbd>: restart. <kbd>H</kbd>: this screen.</li>
+            </ul>
+
+            <h3>Beacon and S-meter</h3>
+            <p>The fox chirps. The chirp rate and pitch rise with the signal strength, and the S-meter shows it. Signal falls with distance, drops about 5 dB for each building the direct path crosses, and about 8 dB through a hill. It also depends on how well the antenna points at the fox and how good the antenna is.</p>
+
+            <h3>Tuning the Yagi</h3>
+            <ul>
+              <li>The polar plot shows the radiation pattern: the main lobe, and the back lobe behind it.</li>
+              <li>The reflector sits behind the driven element and the directors in front. Each parasitic element carries a current whose phase depends on its length relative to resonance.</li>
+              <li>The reflector should be longer than resonance and the directors a little shorter. The best lengths depend on the spacing.</li>
+              <li>Spacing sets how those phases add. Around 0.2 wavelengths a well-tuned pair narrows the main lobe and suppresses the back lobe. Too tight or too wide and the pattern gets fat or lopsided.</li>
+              <li>More directors give a narrower beam and more gain, but they need the right lengths.</li>
+              <li>The gauges show gain, beamwidth and front-to-back ratio. A narrow beam with a deep back lobe makes the peak easy to find and removes the 180 degree ambiguity.</li>
+            </ul>
+
+            <h3>Triangulation, scoring and losing</h3>
+            <ul>
+              <li>Sweep the azimuth, find the peak of the S-meter, log the bearing. Move to another station and repeat. The estimate is where your lines cross.</li>
+              <li>Declare inside the hunt tolerance of the real position to win the hunt. You can declare twice per hunt.</li>
+              <li>Score: a base, a bonus for unused stations, an accuracy bonus and a time bonus.</li>
+              <li>Two wrong declarations or running out of time uses a battery. Finish hunt 12 to win. Later hunts have a weaker fox, denser buildings and a smaller tolerance.</li>
+            </ul>
+          </div>
+          <button id="help-done" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+    </main>
+
+    <p id="status-line" class="status-line" role="status" aria-live="polite">Press Start hunting to begin.</p>
+
+    <section class="panel controls" aria-label="Antenna controls">
+      <div class="ctrl">
+        <label for="refl"><span>Reflector length</span><b id="refl-read">1.05</b></label>
+        <div class="slider-wrap"><input id="refl" type="range" min="0.95" max="1.3" step="0.002" value="1.05"></div>
+      </div>
+      <div class="ctrl">
+        <label for="dirl"><span>Director length</span><b id="dirl-read">0.95</b></label>
+        <div class="slider-wrap"><input id="dirl" type="range" min="0.85" max="1.1" step="0.002" value="0.95"></div>
+      </div>
+      <div class="ctrl">
+        <label for="spac"><span>Boom spacing</span><b id="spac-read">0.20 wl</b></label>
+        <div class="slider-wrap"><input id="spac" type="range" min="0.08" max="0.4" step="0.002" value="0.2"></div>
+      </div>
+      <div class="ctrl">
+        <label for="azi"><span>Azimuth</span><b id="azi-read">0 deg</b></label>
+        <div class="slider-wrap"><input id="azi" type="range" min="0" max="359.5" step="0.5" value="0"></div>
+      </div>
+    </section>
+
+    <section class="panel controls" aria-label="Actions">
+      <div class="ctrl">
+        <label><span>Directors</span><b id="dir-n-read">2</b></label>
+        <div class="stepper">
+          <button id="dir-minus" class="btn" type="button" aria-label="Fewer directors">-</button>
+          <button id="dir-plus" class="btn" type="button" aria-label="More directors">+</button>
+        </div>
+      </div>
+      <div class="btn-row" style="grid-column: span 3">
+        <button id="log-btn" class="btn btn-primary" type="button">Log bearing</button>
+        <button id="declare-btn" class="btn" type="button">Declare fox</button>
+      </div>
+    </section>
+
+    <section class="panel gauges" aria-label="Receiver gauges">
+      <div class="gauge">
+        <div class="g-head"><span>S-meter</span><b id="s-read">S0</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill s-fill" id="s-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Antenna gain</span><b id="gain-read">0 dB</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill gain-fill" id="gain-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Front-to-back</span><b id="fb-read">0 dB</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill fb-fill" id="fb-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Beamwidth (3 dB)</span><b id="bw-read">360 deg</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill bw-fill" id="bw-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Stations left</span><b id="stn-read">3</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill gain-fill" id="stn-fill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="g-head"><span>Bearings logged</span><b id="brg-read">0</b></div>
+        <div class="bar" aria-hidden="true"><i class="fill gain-fill" id="brg-fill"></i></div>
+      </div>
+    </section>
+
+    <p class="hint-text">Click the map for a station, A/D rotate, Space log bearing, Enter declare, M mute.</p>
+  </div>
+
+  <script src="../../assets/js/arcadeverse-sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
