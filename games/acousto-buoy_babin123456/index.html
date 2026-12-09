@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acousto Buoy — Hydrophone Triangulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <circle cx="12" cy="12" r="8" stroke-dasharray="4 3" />
+        </svg>
+        <div>
+          <h1>Acousto Buoy</h1>
+          <p class="subtitle">Sonar Hydrophone Array Triangulation &amp; Whale-Pod Corridor</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Corridor</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Buoys</span><span id="hud-buoys" class="value">0 / 3</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="sonar-canvas" width="760" height="460"></canvas>
+      </section>
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Array Controls</h2>
+          <div class="btn-row">
+            <button id="btn-reset" class="btn secondary" type="button">Clear Buoys</button>
+            <button id="btn-next" class="btn primary" type="button" disabled>Next Corridor</button>
+          </div>
+          <div id="status-banner" class="status-banner">Click 3 locations to deploy hydrophone buoys, then click the triangulated target!</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Acousto Buoy</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>TDOA Triangulation:</strong> Deploy 3 hydrophone buoys; their range rings intersect at the hidden acoustic vessel.</li>
+          <li><strong>Confirm Fix:</strong> Click the intersection point to lock the vessel and clear the corridor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
