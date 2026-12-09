@@ -1816,6 +1816,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const diffB = getDifficultyRank(b);
         if (diffA !== diffB) return diffA - diffB;
         return a.title.localeCompare(b.title);
+      } else if (currentSort === "duration" && window.ArcadeCatalogDurationSort) {
+        return window.ArcadeCatalogDurationSort.compareByDuration(a, b);
       } else if (currentSort === "difficulty-desc") {
         const diffA = getDifficultyRank(a);
         const diffB = getDifficultyRank(b);

@@ -1,0 +1,75 @@
+/* ArcadeVerse - Catalog playtime tier pills (#2864) */
+
+.duration-tier-pill {
+  --tier-color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tier-color) 55%, transparent);
+  background: color-mix(in srgb, var(--tier-color) 14%, transparent);
+  color: var(--text-primary, #f8fafc);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+.duration-tier-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tier-color);
+  flex: 0 0 auto;
+}
+
+.duration-tier-quick {
+  --tier-color: #10b981;
+}
+
+.duration-tier-standard {
+  --tier-color: #3b82f6;
+}
+
+.duration-tier-deep {
+  --tier-color: #f59e0b;
+}
+
+/* Dedicated row when the card has no rating row to share */
+.game-card-body > .duration-tier-pill {
+  margin: 8px 0 0;
+  align-self: flex-start;
+}
+
+@media (max-width: 480px) {
+  .duration-tier-pill {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+  }
+}
+
+@media (forced-colors: active) {
+  .duration-tier-pill {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .duration-tier-dot {
+    background: CanvasText;
+  }
+}
+
+html.light-mode .duration-tier-pill {
+  color: #0f172a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duration-tier-pill {
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+}
