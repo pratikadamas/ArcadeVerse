@@ -1,0 +1,10 @@
+{
+  "title": "Beam Compass",
+  "slug": "beam-compass",
+  "category": "puzzle",
+  "description": "Tune trammel shuttle arm lengths and cycloid cam ratios to draft exact target ellipses and epitrochoid curves.",
+  "controls": "Adjust Major/Minor arm sliders and Cam Ratio; click Trace Curve to check match; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
