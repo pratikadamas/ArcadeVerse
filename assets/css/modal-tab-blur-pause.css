@@ -1,0 +1,10 @@
+.av-blur-resume-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  z-index: 50;
+}
