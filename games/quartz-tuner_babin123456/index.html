@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quartz Tuner — Crystal-Lapping &amp; RF Trimming</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 19 7 19 17 12 22 5 17 5 7" />
+          <path d="M12 2v20M5 7l14 10M19 7L5 17" />
+        </svg>
+        <div>
+          <h1>Quartz Tuner</h1>
+          <p class="subtitle">Piezoelectric Crystal-Lapping &amp; Radio-Frequency Trimming</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Blank</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Thickness</span><span id="hud-thick" class="value">220.0 um</span></div>
+        <div class="stat"><span class="label">Freq</span><span id="hud-freq" class="value">7.59 MHz</span></div>
+        <div class="stat"><span class="label">Target</span><span id="hud-target" class="value">10.00 MHz</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="scope-canvas" width="760" height="440"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Lapping Wheel &amp; Slurry</h2>
+          <label class="control-row">
+            <span>Abrasive Grit</span>
+            <select id="ctrl-grit">
+              <option value="2.5">Coarse Alumina (-2.5 um/pass)</option>
+              <option value="0.8">Medium Silicon (-0.8 um/pass)</option>
+              <option value="0.15" selected>Fine Cerium (-0.15 um/pass)</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button id="btn-lap" class="btn primary" type="button">Lap 1 Pass</button>
+            <button id="btn-reset" class="btn secondary" type="button">New Blank</button>
+          </div>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Blank</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>Lissajous Beat Scope</h2>
+          <div id="status-banner" class="status-banner">Polish the quartz wafer thinner to raise resonant frequency (f = K / t).</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Quartz Tuner</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Inverse Thickness:</strong> Resonant frequency scales inversely with wafer thickness (f = 1670 / t_um MHz).</li>
+          <li><strong>Irreversible Lapping:</strong> Once ground too thin, frequency overshoots! Switch to Fine Cerium near the target.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
