@@ -1,0 +1,15 @@
+.av-offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #cbd5e1;
+}
+.av-offline-pill.ok {
+  border-color: #22c55e;
+  color: #bbf7d0;
+}
