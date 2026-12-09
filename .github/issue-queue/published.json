@@ -5014,5 +5014,65 @@
     "title": "[Feature/Algorithms]: Miller-Rabin Witness Trace & Pollard's Rho Brent Cycle Integer Factorizer Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3011",
     "published_at": "2026-12-09T13:28:10.060Z"
+  },
+  {
+    "number": 3014,
+    "title": "[Feature/Algorithms]: Fortune's O(N log N) Sweep-Line Parabolic Beachline & Circle-Event Voronoi Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3014",
+    "published_at": "2026-12-09T13:29:31.277Z"
+  },
+  {
+    "number": 3015,
+    "title": "[Feature/Algorithms]: Hidden Markov Model (HMM) Viterbi Path & Forward-Backward Baum-Welch Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3015",
+    "published_at": "2026-12-09T13:29:36.844Z"
+  },
+  {
+    "number": 3016,
+    "title": "[Feature/Algorithms]: Gale-Shapley Stable Marriage, Top Trading Cycles & Blocking-Pair Verifier Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3016",
+    "published_at": "2026-12-09T13:29:42.630Z"
+  },
+  {
+    "number": 3017,
+    "title": "[Feature/Algorithms]: Untyped Lambda Calculus Normal-Order Beta-Reduction & De Bruijn Indexer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3017",
+    "published_at": "2026-12-09T13:29:48.196Z"
+  },
+  {
+    "number": 3018,
+    "title": "[Feature/Tools]: Pure-JS FLAC Audio STREAMINFO, Rice Residual Subframe & CRC-16 Frame Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3018",
+    "published_at": "2026-12-09T13:29:53.818Z"
+  },
+  {
+    "number": 3019,
+    "title": "[Feature/Tools]: Pure-JS JPEG/APP1 EXIF & TIFF Endian Tag/IFD Directory Pointer Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3019",
+    "published_at": "2026-12-09T13:29:59.388Z"
+  },
+  {
+    "number": 3020,
+    "title": "[Feature/Tools]: Pure-JS OpenType / TrueType SFNT Table Directory, cmap & glyf Contour Viewer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3020",
+    "published_at": "2026-12-09T13:30:04.979Z"
+  },
+  {
+    "number": 3021,
+    "title": "[Feature/Tools]: Pure-JS PCAP / PCAPNG Link-Layer Ethernet, IPv4 Checksum & TCP Flag Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3021",
+    "published_at": "2026-12-09T13:30:10.885Z"
+  },
+  {
+    "number": 3022,
+    "title": "[Feature/Tools]: Pure-JS Git Loose Object Header, Tree Entry & Packfile OFS_DELTA Decoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3022",
+    "published_at": "2026-12-09T13:30:17.012Z"
+  },
+  {
+    "number": 3023,
+    "title": "[Feature/Tools]: Pure-JS GraphQL Query/Schema Lexer, Typed AST Explorer & Depth-Limit Auditor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3023",
+    "published_at": "2026-12-09T13:30:22.650Z"
   }
 ]
