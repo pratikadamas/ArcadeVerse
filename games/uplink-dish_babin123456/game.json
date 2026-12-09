@@ -1,0 +1,12 @@
+{
+  "id": "uplink-dish_babin123456",
+  "title": "Uplink Dish",
+  "description": "Deep-space parabolic tracking and Doppler carrier lock game. Slew the dish azimuth/elevation, track Doppler frequency shift, and lock weak probe packets.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Slew dish azimuth/elevation and tune PLL Doppler offset to lock SNR.",
+  "tags": ["simulation", "space", "radar", "doppler", "telemetry"]
+}
