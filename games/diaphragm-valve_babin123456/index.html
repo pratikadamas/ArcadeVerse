@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diaphragm Valve - Pneumatic Tube Routing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 12h16"></path>
+          <path d="M12 12l5-5h3"></path>
+          <path d="M12 12l5 5h3"></path>
+          <circle cx="12" cy="12" r="2"></circle>
+        </svg>
+        <h1>Diaphragm Valve</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Network</span><strong id="net-label">1 / 12</strong></div>
+        <div class="stat"><span>Target</span><strong id="target-val">Station B</strong></div>
+        <div class="stat"><span>Vacuum</span><strong id="vac-val">-42 kPa</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="tube-canvas" width="760" height="440"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>Mailroom Diverters</h2>
+        <div class="valve-list" id="valve-list"></div>
+        <button id="btn-dispatch" class="btn primary large">Dispatch Brass Canister</button>
+        <div id="status-banner" class="status-banner">Set diverter valves to route the canister to the highlighted station.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Network</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Diaphragm Valve</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Route brass pneumatic canisters from the central mailroom to the requested floor station.</p>
+        <ul>
+          <li><strong>Diverter Valves:</strong> Toggle Junction 1 and Junction 2 between Upper and Lower branches.</li>
+          <li><strong>Dispatch:</strong> Launch the canister through the vacuum tube to verify the route.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

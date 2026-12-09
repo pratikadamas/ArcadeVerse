@@ -1,0 +1,10 @@
+{
+  "title": "Diaphragm Valve",
+  "slug": "diaphragm-valve",
+  "category": "puzzle",
+  "description": "Flip vacuum blower diverter valves and bleed air cushions to route brass canisters across multi-station pneumatic tube networks.",
+  "controls": "Click Junction Valve toggles; click Dispatch Canister; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
