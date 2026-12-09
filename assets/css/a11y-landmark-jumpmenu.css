@@ -1,0 +1,11 @@
+.av-landmark-menu {
+  position: fixed;
+  top: 64px;
+  right: 20px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  border-radius: 10px;
+  padding: 10px;
+  color: #f8fafc;
+  z-index: 1500;
+}
