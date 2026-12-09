@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valve Manifold — Cryogenic Propellant Sequencing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 12h16M12 4v16" />
+          <circle cx="12" cy="12" r="4" />
+        </svg>
+        <div>
+          <h1>Valve Manifold</h1>
+          <p class="subtitle">Rocket Propellant Purge, Chilldown &amp; Ignition Sequencing</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stand</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">LOX Temp</span><span id="hud-temp" class="value">290 K</span></div>
+        <div class="stat"><span class="label">Pressure</span><span id="hud-psi" class="value">15 PSI</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="manifold-board">
+        <div class="valve-grid">
+          <button id="v-he" class="valve-btn" type="button">1. Helium Purge: CLOSED</button>
+          <button id="v-chill" class="valve-btn" type="button">2. LOX Chilldown: CLOSED</button>
+          <button id="v-lox" class="valve-btn" type="button">3. LOX Main: CLOSED</button>
+          <button id="v-rp1" class="valve-btn" type="button">4. RP-1 Main: CLOSED</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-ignite" class="btn primary" type="button">Fire Ignition</button>
+          <button id="btn-reset" class="btn secondary" type="button">Reset Stand</button>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Stand</button>
+        </div>
+        <div id="status-banner" class="status-banner">Sequence: 1) Helium Purge, 2) Chilldown below 100 K, 3) Open LOX &amp; RP-1 Mains, 4) Fire Ignition!</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Valve Manifold</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Interlock Sequence:</strong> Purge lines with Helium first, chilldown LOX turbopump below 100 K, then open LOX &amp; RP-1 mains before ignition.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

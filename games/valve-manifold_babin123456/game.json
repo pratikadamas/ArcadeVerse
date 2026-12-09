@@ -1,0 +1,12 @@
+{
+  "id": "valve-manifold_babin123456",
+  "title": "Valve Manifold",
+  "description": "Cryogenic propellant-manifold puzzle. Purge helium lines, chilldown LOX/RP-1 turbopumps, and fire ignition sequences without water-hammer spikes.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Toggle helium purge, LOX chilldown, RP-1 main valve, and igniter in safe sequence.",
+  "tags": ["puzzle", "rocket", "cryogenic", "valves", "sequencing"]
+}
