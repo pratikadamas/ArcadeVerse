@@ -67,6 +67,7 @@
     "test:unplayed-filter": "node --test scripts/test-unplayed-filter.js",
     "test:footer-trivia": "node --test scripts/test-footer-trivia-ticker.js",
     "test:a11y-flat-borders": "node --test scripts/test-a11y-flat-borders.js",
+    "test:a11y-reading-ruler": "node --test scripts/test-a11y-reading-ruler.js",
     "test:sticky-subbar": "node --test scripts/test-sticky-catalog-subbar.js"
   },
   "keywords": [
