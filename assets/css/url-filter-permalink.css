@@ -1,0 +1,11 @@
+.av-permalink-toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  font-size: 0.82rem;
+}
