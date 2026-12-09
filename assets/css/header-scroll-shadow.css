@@ -1,0 +1,6 @@
+#navbar.av-navbar-elevated {
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 180ms ease, backdrop-filter 180ms ease;
+}
