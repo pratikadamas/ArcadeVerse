@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echolocator Bat - Ultrasonic Moth Intercept</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12c3-5 7-5 10 0 3-5 7-5 10 0"></path>
+          <circle cx="12" cy="14" r="2"></circle>
+        </svg>
+        <h1>Echolocator Bat</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Wave</span><strong id="wave-label">1 / 10</strong></div>
+        <div class="stat"><span>Moths</span><strong id="moth-val">0 / 3</strong></div>
+        <div class="stat"><span>Chirp Rate</span><strong id="rate-val">12 Hz</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="cave-canvas" width="760" height="440"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>Sonar Controls</h2>
+        <div class="control-group">
+          <label for="rate-slider">Chirp Rate (Hz): <span id="rate-readout">12</span></label>
+          <input id="rate-slider" type="range" min="4" max="30" step="2" value="12">
+        </div>
+        <button id="btn-pulse" class="btn primary large">Emit Sonar Chirp (Space)</button>
+        <div id="status-banner" class="status-banner">Steer with W/S or mouse, pulse sonar to reveal moths, and intercept them!</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Cavern Wave</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Echolocator Bat</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Navigate a dark twilight cavern using ultrasonic echolocation to catch evasive moths.</p>
+        <ul>
+          <li><strong>Steer:</strong> Move mouse over the cavern or use <code>W / S</code> keys.</li>
+          <li><strong>Chirp Rate:</strong> Higher Hz sharpens short-range target locks; press <code>Space</code> or click Emit to ping.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

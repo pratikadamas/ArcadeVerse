@@ -1,0 +1,10 @@
+{
+  "title": "Echolocator Bat",
+  "slug": "echolocator-bat",
+  "category": "arcade",
+  "description": "Sweep ultrasonic chirp intervals to lock onto evasive moths while filtering misleading cave-wall clutter echoes.",
+  "controls": "Move mouse or W/S to steer bat; adjust Chirp Rate slider or Space to pulse sonar; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
