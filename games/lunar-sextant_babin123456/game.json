@@ -1,0 +1,10 @@
+{
+  "title": "Lunar Sextant",
+  "slug": "lunar-sextant",
+  "category": "puzzle",
+  "description": "Align dual-mirror sextant verniers, correct atmospheric dip/refraction, and clear lunar-distance arcs for open-ocean longitude fixes.",
+  "controls": "Adjust Sextant Arc & Vernier sliders; click Take Sight Fix; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
