@@ -1,0 +1,12 @@
+{
+  "id": "rocket-gimbal_babin123456",
+  "title": "Rocket Gimbal",
+  "description": "Thrust-vector nozzle control and Max-Q pitch-over ascent simulator. Stabilize gravity-turn pitch, throttle through Max-Q, and hit orbital insertion.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust thrust-vector gimbal angle and throttle to follow the gravity-turn corridor.",
+  "tags": ["simulation", "physics", "rocket", "gimbal", "orbital"]
+}
