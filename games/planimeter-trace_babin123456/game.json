@@ -1,0 +1,10 @@
+{
+  "title": "Planimeter Trace",
+  "slug": "planimeter-trace",
+  "category": "puzzle",
+  "description": "Trace irregular topographic map boundaries with a pivoting polar planimeter arm to integrate enclosed land acreage via Green's theorem.",
+  "controls": "Drag or click along the parcel boundary to sweep the tracer; click Verify Acreage; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}

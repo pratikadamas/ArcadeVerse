@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planimeter Trace - Polar Area Integration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 6 19 4 20 18 7 19"></polygon>
+          <circle cx="5" cy="6" r="2"></circle>
+        </svg>
+        <h1>Planimeter Trace</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Tract</span><strong id="tract-label">1 / 12</strong></div>
+        <div class="stat"><span>Measured</span><strong id="area-val">0.00 ha</strong></div>
+        <div class="stat"><span>Target</span><strong id="target-val">0.00 ha</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card"><canvas id="map-canvas" width="760" height="440"></canvas></section>
+      <aside class="controls-card">
+        <h2>Surveyor's Planimeter</h2>
+        <button id="btn-sweep" class="btn secondary large">Auto-Sweep Next Vertex</button>
+        <button id="btn-verify" class="btn primary large">Verify Parcel Acreage</button>
+        <div id="status-banner" class="status-banner">Trace around the parcel boundary (or click Auto-Sweep) to integrate enclosed area.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Cadastral Tract</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head"><h2>How to Play — Planimeter Trace</h2><button id="btn-close-help" class="btn secondary">Close</button></div>
+      <div class="modal-body">
+        <p>A polar planimeter integrates closed-loop boundary area using Green's theorem.</p>
+        <ul><li><strong>Trace Boundary:</strong> Move pointer around the polygon vertices or click <em>Auto-Sweep Next Vertex</em> to complete the loop.</li><li><strong>Verify Acreage:</strong> Confirm the integrated area matches the cadastral target.</li></ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
