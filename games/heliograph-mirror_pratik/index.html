@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heliograph Mirror</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hm-app">
+    <header class="hm-header">
+      <div class="hm-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+        </svg>
+        <h1>Heliograph Mirror</h1>
+      </div>
+      <div class="hm-hud">
+        <span id="hm-mission">Relay 1 / 12</span>
+        <span id="hm-score">Score: 0</span>
+        <button id="hm-help-btn" class="hm-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hm-main">
+      <canvas id="hm-canvas" width="560" height="300"></canvas>
+      <section class="hm-controls">
+        <div class="hm-panel">
+          <div class="hm-panel-title">Duplex Mirror Alignment</div>
+          <div class="hm-control">
+            <label>Mirror Azimuth: <span id="hm-az-val">45</span> deg</label>
+            <input type="range" id="hm-az" min="0" max="90" value="45">
+          </div>
+          <div class="hm-control">
+            <label>Sighting Vane Lock: <span id="hm-lock-val">LOCKED</span></label>
+          </div>
+        </div>
+
+        <div class="hm-panel">
+          <div class="hm-panel-title">Morse Shutter Key</div>
+          <div class="hm-dispatch">Target: <strong id="hm-target-code">.-</strong> (<span id="hm-target-char">A</span>)</div>
+          <div class="hm-sent">Sent: <span id="hm-sent-code">_</span></div>
+          <div class="hm-btn-row">
+            <button id="hm-dot-btn" class="hm-btn hm-btn-primary">Dot (.)</button>
+            <button id="hm-dash-btn" class="hm-btn hm-btn-primary">Dash (-)</button>
+            <button id="hm-clear-btn" class="hm-btn">Clear</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="hm-modal" id="hm-help-modal" hidden>
+    <div class="hm-modal-card">
+      <div class="hm-modal-head">
+        <h2>How to Play - Heliograph Mirror</h2>
+        <button id="hm-close-help" class="hm-btn-icon">x</button>
+      </div>
+      <div class="hm-modal-body">
+        <p>1. The sun's elevation drifts across the ridge. Adjust the <strong>Mirror Azimuth</strong> slider to keep the reflected beam locked on the distant peak.</p>
+        <p>2. While the Sighting Vane is <strong>LOCKED</strong>, tap <strong>Dot (.)</strong> and <strong>Dash (-)</strong> (or press `.` and `-` keys) to transmit the target Morse letter.</p>
+        <p>3. Complete all 12 mountain-peak relay dispatches!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

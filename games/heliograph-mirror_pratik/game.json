@@ -1,0 +1,10 @@
+{
+  "id": "heliograph-mirror_pratik",
+  "title": "Heliograph Mirror",
+  "description": "Track shifting solar azimuth with duplex mirrors and shutter-key Morse dispatches to distant mountain peaks.",
+  "category": "puzzle",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Adjust Sun-Mirror and Duplex-Mirror sliders to keep the sighting vane aligned, then tap Dot (.) or Dash (-) to transmit Morse dispatches.",
+  "tags": ["optics", "morse", "simulation", "puzzle"]
+}
