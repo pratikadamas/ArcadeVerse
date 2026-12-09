@@ -1,0 +1,12 @@
+{
+  "id": "pontoon-span_babin123456",
+  "title": "Pontoon Span",
+  "description": "Floating-bridge buoyancy sectioning and convoy-weight simulation. Space inflatable/steel pontoons and anchor cables to carry heavy trucks across swift rivers.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Select pontoon grade, click river bays to place floats, and dispatch the convoy.",
+  "tags": ["puzzle", "physics", "buoyancy", "bridge", "river"]
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pontoon Span — Floating-Bridge Buoyancy Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
+          <path d="M3 11h18M6 11v4M12 11v4M18 11v4" />
+        </svg>
+        <div>
+          <h1>Pontoon Span</h1>
+          <p class="subtitle">Floating-Bridge Buoyancy Sectioning &amp; Convoy-Weight Sim</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Crossing</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Pontoons</span><span id="hud-count" class="value">0 / 6</span></div>
+        <div class="stat"><span class="label">Min Freeboard</span><span id="hud-free" class="value">1.0 m</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="river-canvas" width="800" height="460"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Pontoon &amp; Cable Controls</h2>
+          <label class="control-row">
+            <span>Pontoon Type</span>
+            <select id="ctrl-type">
+              <option value="inflatable">Inflatable Float (Buoyancy 18 t)</option>
+              <option value="steel">Steel Barge (Buoyancy 34 t)</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button id="btn-drive" class="btn primary" type="button">Drive Convoy</button>
+            <button id="btn-auto" class="btn secondary" type="button">Auto-Space</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+            <button id="btn-next" class="btn accent" type="button" disabled>Next Crossing</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Crossing Brief</h2>
+          <div id="status-banner" class="status-banner">Click river bays to place pontoons, then click Drive Convoy.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Pontoon Span</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Archimedes Buoyancy:</strong> Place pontoons across all 6 river bays to support the moving truck's axle load.</li>
+          <li><strong>Freeboard Limit:</strong> Keep minimum pontoon freeboard above 0.10 m so the deck does not swamp.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
