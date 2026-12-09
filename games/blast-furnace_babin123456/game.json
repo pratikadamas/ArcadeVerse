@@ -1,0 +1,10 @@
+{
+  "title": "Blast Furnace",
+  "slug": "blast-furnace",
+  "category": "simulation",
+  "description": "Layer coke, iron ore, and limestone flux burdens, regulate hot-blast tuyere pressure, and tap molten pig iron and slag before hearth freeze-up.",
+  "controls": "Click Charge Coke/Ore/Flux buttons; adjust Tuyere Hot-Blast slider; click Tap Slag / Tap Iron; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}

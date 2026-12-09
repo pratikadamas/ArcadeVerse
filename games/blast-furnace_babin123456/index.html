@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blast Furnace - Burden Layering & Tapping Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3h8l2 9-2 9H8l-2-9 2-9z"></path>
+          <path d="M9 15c1.5-2 4.5-2 6 0"></path>
+        </svg>
+        <h1>Blast Furnace</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Campaign</span><strong id="camp-label">1 / 12</strong></div>
+        <div class="stat"><span>Hearth Temp</span><strong id="temp-val">1480 C</strong></div>
+        <div class="stat"><span>Pig Iron</span><strong id="iron-val">0 t</strong></div>
+        <div class="stat"><span>Slag Level</span><strong id="slag-val">20%</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="furnace-canvas" width="760" height="460"></canvas>
+      </section>
+
+      <aside class="controls-card">
+        <h2>Top Bell &amp; Tuyere Deck</h2>
+        <div class="btn-row">
+          <button id="btn-coke" class="btn secondary">Charge Coke</button>
+          <button id="btn-ore" class="btn secondary">Charge Ore</button>
+          <button id="btn-flux" class="btn secondary">Charge Flux</button>
+        </div>
+        <div class="control-group">
+          <label for="blast-slider">Hot-Blast Tuyere Flow: <span id="blast-readout">65</span>%</label>
+          <input id="blast-slider" type="range" min="20" max="100" value="65">
+        </div>
+        <div class="btn-row2">
+          <button id="btn-tap-slag" class="btn secondary">Tap Slag Notch</button>
+          <button id="btn-tap-iron" class="btn primary">Tap Pig Iron</button>
+        </div>
+        <div id="status-banner" class="status-banner">Alternate Coke, Ore, and Flux layers, keep hearth at 1400-1600 C, and tap pig iron to hit campaign tonnage.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Campaign</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Blast Furnace</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Operate an ironmaking blast furnace by charging alternating burden layers from the top bell and regulating hot-blast air at the tuyeres.</p>
+        <ul>
+          <li><strong>Burden Layering:</strong> Charge Coke (fuel), Iron Ore (metal), and Limestone Flux (slag binder).</li>
+          <li><strong>Hot-Blast Flow:</strong> Higher blast raises hearth temperature; keep between 1350 C and 1650 C.</li>
+          <li><strong>Tapping:</strong> Tap Slag before it overflows 90%, and tap Pig Iron to reach the campaign target.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
