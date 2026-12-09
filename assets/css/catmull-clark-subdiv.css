@@ -1,0 +1,19 @@
+.cc-subdiv-lab {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+}
+.cc-subdiv-lab h3 {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  color: #38bdf8;
+}
+.cc-subdiv-lab canvas {
+  width: 100%;
+  background: #020617;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+}
