@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arch Keystone - Roman Voussoir Masonry Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 20V12a8 8 0 0 1 16 0v8"></path>
+          <path d="M9 20v-6a3 3 0 0 1 6 0v6"></path>
+          <line x1="12" y1="4" x2="12" y2="8"></line>
+        </svg>
+        <h1>Arch Keystone</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Span</span><strong id="span-label">1 / 12</strong></div>
+        <div class="stat"><span>Thrust Margin</span><strong id="margin-val">100%</strong></div>
+        <div class="stat"><span>Centering</span><strong id="frame-val">LOCKED</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="arch-canvas" width="760" height="460"></canvas>
+        <div class="legend">
+          <span>Gold Line: Catenary Thrust Line</span>
+          <span>Click any arch slot to cycle stone taper</span>
+        </div>
+      </section>
+
+      <aside class="controls-card">
+        <h2>Mason's Bench</h2>
+        <p id="level-brief">Balance voussoir tapers symmetrically so the thrust line stays inside the middle third.</p>
+        <div class="slot-list" id="slot-list"></div>
+        <button id="btn-strike" class="btn primary large">Strike Timber Centering</button>
+        <div id="status-banner" class="status-banner">Adjust voussoir blocks, then strike centering to test load.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Span</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Arch Keystone</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Roman masonry arches stand in pure compression when the catenary thrust line remains within the middle third of every voussoir.</p>
+        <ul>
+          <li><strong>Tune Voussoirs:</strong> Click any slot on the arch or in the bench list to cycle its taper/weight.</li>
+          <li><strong>Strike Centering:</strong> Remove the wooden falsework. If the thrust line exits the masonry, the arch collapses!</li>
+          <li><strong>Controls:</strong> Click slots to adjust, click <em>Strike Timber Centering</em> to test, or press <code>R</code> to reset.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

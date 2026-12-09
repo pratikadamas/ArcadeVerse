@@ -1,0 +1,10 @@
+{
+  "title": "Arch Keystone",
+  "slug": "arch-keystone",
+  "category": "puzzle",
+  "description": "Place tapered voussoir stones and a central keystone over timber centering, then strike the falsework while keeping the thrust line inside the masonry.",
+  "controls": "Click slots to place/swap voussoirs; click Strike Centering to test stability; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
