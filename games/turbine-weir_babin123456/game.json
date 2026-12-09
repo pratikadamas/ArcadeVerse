@@ -1,0 +1,12 @@
+{
+  "id": "turbine-weir_babin123456",
+  "title": "Turbine Weir",
+  "description": "Kaplan double-regulated hydro-turbine arcade game. Match wicket-gate opening and runner-blade pitch to fluctuating river head for peak hill-chart efficiency.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust wicket-gate opening and runner-blade pitch to track peak hill-chart efficiency.",
+  "tags": ["simulation", "hydro", "turbine", "kaplan", "energy"]
+}

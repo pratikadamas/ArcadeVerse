@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turbine Weir — Kaplan Runner-Blade &amp; Hydro Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4v8l5 5M12 12l-5 5" />
+        </svg>
+        <div>
+          <h1>Turbine Weir</h1>
+          <p class="subtitle">Kaplan Runner-Blade Pitch &amp; Variable-Head Hydro Generator</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Shift</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">Head</span><span id="hud-head" class="value">14.0 m</span></div>
+        <div class="stat"><span class="label">Efficiency</span><span id="hud-eff" class="value">78%</span></div>
+        <div class="stat"><span class="label">Output</span><span id="hud-mw" class="value">42 MW</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="hill-canvas" width="720" height="440"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Double-Regulated Controls</h2>
+          <label class="control-row">
+            <span>Wicket Gate: <strong id="val-gate">55%</strong></span>
+            <input id="ctrl-gate" type="range" min="10" max="100" step="1" value="55" />
+          </label>
+          <label class="control-row">
+            <span>Runner Blade Pitch: <strong id="val-pitch">18 deg</strong></span>
+            <input id="ctrl-pitch" type="range" min="4" max="36" step="1" value="18" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-lock" class="btn primary" type="button">Lock On-Cam</button>
+            <button id="btn-next" class="btn accent" type="button" disabled>Next Shift</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Hill-Chart Brief</h2>
+          <div id="status-banner" class="status-banner">Align wicket gate and blade pitch onto the bright green efficiency peak (&gt;= 92%).</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Turbine Weir</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Hill Chart:</strong> The 2D heatmap plots efficiency across Wicket Gate (X) and Blade Pitch (Y).</li>
+          <li><strong>On-Cam Lock:</strong> Steer the crosshair into the peak efficiency zone (&gt;= 92%) and click Lock On-Cam.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
