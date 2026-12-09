@@ -1,0 +1,10 @@
+{
+  "title": "Chronometer Cage",
+  "slug": "chronometer-cage",
+  "category": "puzzle",
+  "description": "Wind helical fusee chains, trim bimetallic balance weights, and hold sub-second daily rate across changing cabin temperatures.",
+  "controls": "Adjust Trim Screw & Fusee Tension sliders; click Wind Fusee & Calibrate; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
