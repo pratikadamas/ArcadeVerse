@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sextant Watch — Lunar-Distance &amp; Chronometer Calibration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19L12 4l8 15" />
+          <path d="M6.5 14.5a7.5 7.5 0 0 0 11 0" />
+          <circle cx="12" cy="4" r="1.5" fill="currentColor" />
+        </svg>
+        <div>
+          <h1>Sextant Watch</h1>
+          <p class="subtitle">Lunar-Distance Longitude &amp; Marine Chronometer Calibration</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Expedition</span><span id="hud-level" class="value">1 / 10</span></div>
+        <div class="stat"><span class="label">GMT</span><span id="hud-gmt" class="value">14:20</span></div>
+        <div class="stat"><span class="label">Longitude</span><span id="hud-lon" class="value">0.0 W</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap">
+        <canvas id="sextant-canvas" width="520" height="460"></canvas>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="panel-card">
+          <h2>Sextant &amp; Chronometer</h2>
+          <label class="control-row">
+            <span>Mirror Index Angle: <strong id="val-ang">30.0 deg</strong></span>
+            <input id="ctrl-ang" type="range" min="10" max="80" step="0.5" value="30" />
+          </label>
+          <label class="control-row">
+            <span>Chronometer Drift (min): <strong id="val-drift">0 min</strong></span>
+            <input id="ctrl-drift" type="range" min="-30" max="30" step="1" value="0" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-fix" class="btn primary" type="button">Log Sight Fix</button>
+            <button id="btn-next" class="btn accent" type="button" disabled>Next Voyage</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Navigator Almanac</h2>
+          <div id="status-banner" class="status-banner">Align the sun disc onto the sea horizon, then log your sight fix.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Sextant Watch</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Split-Mirror Horizon:</strong> Adjust Mirror Index Angle until the golden solar limb rests tangentially on the sea horizon line.</li>
+          <li><strong>Chronometer Drift:</strong> Compensate for spring drift minutes to compute Greenwich-vs-local-noon longitude (15 deg per hour).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

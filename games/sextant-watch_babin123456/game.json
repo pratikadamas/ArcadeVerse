@@ -1,0 +1,12 @@
+{
+  "id": "sextant-watch_babin123456",
+  "title": "Sextant Watch",
+  "description": "18th-century longitude-at-sea game. Align split-mirror sextant horizon/limb observations, calibrate marine chronometer drift, and compute longitude fixes.",
+  "category": "Puzzle",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust sextant mirror angle and chronometer offset to log accurate longitude.",
+  "tags": ["puzzle", "navigation", "sextant", "chronometer", "maritime"]
+}
