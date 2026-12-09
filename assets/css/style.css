@@ -1376,6 +1376,8 @@ textarea:focus-visible,
 .category-pills-bar {
   display: flex;
   align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
   margin-bottom: 2.2rem;
   padding-bottom: 1.1rem;
   border-bottom: 1px solid var(--border-subtle);
@@ -3505,7 +3507,7 @@ body.modal-pseudo-fullscreen-active #game-frame {
 }
 
 .footer-cta-wrapper {
-  margin-top: 0.9rem;
+  margin-top: 1.4rem;
 }
 
 @media (max-width: 768px) {
@@ -8270,14 +8272,16 @@ html {
   color: #0f172a;
 }
 
-[data-theme="light"] .category-pills .pill {
+[data-theme="light"] .category-pills .pill,
+[data-theme="light"] .category-pills-bar .pill-playlists {
   background: #ffffff;
   color: #1e293b;
   border: 1px solid #cbd5e1;
   font-weight: 700;
 }
 
-[data-theme="light"] .category-pills .pill:hover {
+[data-theme="light"] .category-pills .pill:hover,
+[data-theme="light"] .category-pills-bar .pill-playlists:hover {
   background: #f0f9ff;
   color: #0284c7;
   border-color: #0284c7;
@@ -8729,6 +8733,8 @@ html.light-mode .trophy-modal-title {
 
   /* Horizontal swipeable category carousel */
   .category-pills-bar {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -8748,7 +8754,8 @@ html.light-mode .trophy-modal-title {
     padding: 0 0.25rem;
   }
 
-  .category-pills .pill {
+  .category-pills .pill,
+  .category-pills-bar .pill-playlists {
     flex-shrink: 0;
     white-space: nowrap;
     padding: 0.45rem 0.9rem;
@@ -10209,6 +10216,7 @@ html.a11y-reduced-motion svg * {
 /* Additional accessible motion rules for buttons, chips, and modals */
 html.a11y-reduced-motion .filter-btn,
 html.a11y-reduced-motion .category-pills .pill,
+html.a11y-reduced-motion .category-pills-bar .pill-playlists,
 html.a11y-reduced-motion .pill-count-badge,
 html.a11y-reduced-motion .favorites-count-badge,
 html.a11y-reduced-motion .smart-suggestion-chip,
@@ -10408,7 +10416,7 @@ html.a11y-reduced-motion .badge-count {
 
 /* Dynamic Active Filter Tags Indicator */
 .active-filters-summary {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 8px;
   font-size: 0.76rem;
@@ -13238,6 +13246,59 @@ body.light-theme .mutator-ribbon-btn:hover {
   color: var(--text-muted, #64748b);
   margin: 0 0 0.5rem;
   flex-grow: 1;
+}
+
+#mobile-favorites-link .mobile-nav-icon {
+  color: #f43f5e;
+}
+
+.mobile-nav-content .mobile-nav-item.theme-toggle-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.75rem 1rem;
+}
+
+.tag-filter-count {
+  display: none;
+}
+
+.footer-inner-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-admin-badge svg,
+.footer-admin-badge [data-lucide] {
+  width: 13px;
+  height: 13px;
+}
+
+.footer-admin-right .btn-github-highlight.btn-sm {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.footer-admin-right .btn-github-highlight svg,
+.footer-admin-right .btn-github-highlight [data-lucide] {
+  width: 13px;
+  height: 13px;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+#backup-file-input {
+  display: none;
 }
 }
 
