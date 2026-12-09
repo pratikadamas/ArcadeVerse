@@ -1,0 +1,10 @@
+{
+  "title": "Hydraulic Ram",
+  "slug": "hydraulic-ram",
+  "category": "simulation",
+  "description": "Tune clack-valve stroke weights and recharge air-chamber cushions to lift spring water uphill using zero electricity.",
+  "controls": "Adjust Clack Stroke slider; click Recharge Snifter Air / Pump Pulse; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
