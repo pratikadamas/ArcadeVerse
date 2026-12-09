@@ -1,0 +1,10 @@
+{
+  "title": "Barograph Drum",
+  "slug": "barograph-drum",
+  "category": "simulation",
+  "description": "Wind the clockwork barograph drum, keep the ink stylus inked, and dispatch accurate monsoon pressure-tendency warnings before squalls hit.",
+  "controls": "Click Wind Drum / Refill Ink; select pressure tendency dispatch (Falling Rapidly / Steady / Rising); R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}

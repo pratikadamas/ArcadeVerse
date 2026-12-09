@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barograph Drum - Clockwork Pressure Dispatch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+          <polyline points="5 14 9 10 13 15 19 8"></polyline>
+        </svg>
+        <h1>Barograph Drum</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Shift</span><strong id="shift-label">1 / 12</strong></div>
+        <div class="stat"><span>Pressure</span><strong id="hpa-val">1012 hPa</strong></div>
+        <div class="stat"><span>Spring</span><strong id="spring-val">100%</strong></div>
+        <div class="stat"><span>Ink</span><strong id="ink-val">100%</strong></div>
+        <div class="stat"><span>Score</span><strong id="score-val">0</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="drum-canvas" width="760" height="440"></canvas>
+      </section>
+
+      <aside class="controls-card">
+        <h2>Observatory Desk</h2>
+        <div class="btn-row">
+          <button id="btn-wind" class="btn secondary">Wind Clockwork</button>
+          <button id="btn-ink" class="btn secondary">Refill Ink Nib</button>
+        </div>
+        <h3>Issue Pressure-Tendency Dispatch</h3>
+        <div class="dispatch-col">
+          <button class="btn primary dispatch-btn" data-type="falling">Falling Rapidly (Gale)</button>
+          <button class="btn primary dispatch-btn" data-type="steady">Steady (Fair)</button>
+          <button class="btn primary dispatch-btn" data-type="rising">Rising (Clearing)</button>
+        </div>
+        <div id="status-banner" class="status-banner">Observe the stylus trace on the rotating drum and dispatch the correct tendency.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Shift</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Barograph Drum</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Keep the mechanical barograph running by winding its mainspring and refilling the ink nib. Watch the trace slope over time and telegraph the right weather dispatch.</p>
+        <ul>
+          <li><strong>Wind Clockwork:</strong> Prevents the drum from stalling.</li>
+          <li><strong>Refill Ink Nib:</strong> Ensures the pressure curve remains visible.</li>
+          <li><strong>Dispatch:</strong> Match the current barometric trend (Falling, Steady, or Rising).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
