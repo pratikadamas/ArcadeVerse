@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monotype Caster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mc-app">
+    <header class="mc-header">
+      <div class="mc-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <path d="M7 8h10M7 12h10M7 16h6"></path>
+        </svg>
+        <h1>Monotype Caster</h1>
+      </div>
+      <div class="mc-hud">
+        <span id="mc-edition">Edition 1 / 12</span>
+        <span id="mc-score">Score: 0</span>
+        <span id="mc-timer">Time: 60s</span>
+        <button id="mc-help-btn" class="mc-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="mc-main">
+      <section class="mc-left">
+        <div class="mc-panel">
+          <div class="mc-panel-title">Target Copy &amp; Galley Proof</div>
+          <div class="mc-target" id="mc-target-word">PRESS</div>
+          <div class="mc-galley" id="mc-galley"></div>
+        </div>
+        <div class="mc-panel">
+          <div class="mc-panel-title">Brass Matrix Case (X/Y Pneumatic Index)</div>
+          <div class="mc-matrix" id="mc-matrix"></div>
+        </div>
+      </section>
+
+      <section class="mc-right">
+        <div class="mc-panel">
+          <div class="mc-panel-title">Justification Wedges &amp; Crucible</div>
+          <div class="mc-control">
+            <label>Wedge Spacing (Units): <span id="mc-wedge-val">12</span> / <span id="mc-wedge-target">12</span></label>
+            <input type="range" id="mc-wedge" min="4" max="24" value="12">
+          </div>
+          <div class="mc-control">
+            <label>Crucible Nozzle Temp: <span id="mc-temp-val">710</span> F (Optimal 680-740 F)</label>
+            <input type="range" id="mc-temp" min="600" max="820" step="5" value="710">
+          </div>
+          <div class="mc-actions">
+            <button id="mc-cast-btn" class="mc-btn mc-btn-primary">Cast Line</button>
+            <button id="mc-clear-btn" class="mc-btn">Clear Galley</button>
+          </div>
+          <div class="mc-status" id="mc-status">Index characters from the brass matrix case, then Cast Line.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="mc-modal" id="mc-help-modal" hidden>
+    <div class="mc-modal-card">
+      <div class="mc-modal-head">
+        <h2>How to Play - Monotype Caster</h2>
+        <button id="mc-close-help" class="mc-btn-icon">x</button>
+      </div>
+      <div class="mc-modal-body">
+        <p>1. Read the <strong>Target Copy</strong> word for the current historic newspaper edition.</p>
+        <p>2. Click characters in the <strong>Brass Matrix Case</strong> (or type letters) to punch the 31-channel ribbon.</p>
+        <p>3. Match the <strong>Wedge Spacing</strong> to the target unit width and keep <strong>Crucible Nozzle Temp</strong> between 680 F and 740 F.</p>
+        <p>4. Press <strong>Cast Line</strong> before the press deadline timer runs out!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
