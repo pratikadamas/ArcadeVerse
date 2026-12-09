@@ -1,0 +1,10 @@
+{
+  "title": "Cofferdam Pump",
+  "slug": "cofferdam-pump",
+  "category": "simulation",
+  "description": "Stage centrifugal wellpoint pumps and brace timber walers against rising river seepage and piping boils inside a sheet-pile cofferdam.",
+  "controls": "Adjust Wellpoint Pump Speed & Strut Bracing; click Excavate Pier; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}

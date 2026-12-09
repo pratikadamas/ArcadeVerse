@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cofferdam Pump - Dewatering & Boil Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 20V8h16v12"></path>
+          <path d="M4 14c4-2 8 2 12 0s4-2 4-2"></path>
+        </svg>
+        <h1>Cofferdam Pump</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Stage</span><strong id="stage-label">1 / 10</strong></div>
+        <div class="stat"><span>Water Head</span><strong id="head-val">1.2 m</strong></div>
+        <div class="stat"><span>Boil Risk</span><strong id="boil-val">LOW</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="dam-canvas" width="760" height="440"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>Dewatering Deck</h2>
+        <div class="control-group">
+          <label for="pump-slider">Wellpoint Pump Output: <span id="pump-readout">60</span>%</label>
+          <input id="pump-slider" type="range" min="0" max="100" step="5" value="60">
+        </div>
+        <div class="control-group">
+          <label for="strut-slider">Timber Waler Bracing: <span id="strut-readout">50</span>%</label>
+          <input id="strut-slider" type="range" min="0" max="100" step="5" value="50">
+        </div>
+        <button id="btn-excavate" class="btn primary large">Excavate Pier Footing</button>
+        <div id="status-banner" class="status-banner">Keep water head under 0.6 m and bracing above 60% to excavate safely.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Pier Stage</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Cofferdam Pump</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Keep the sheet-pile cofferdam dry while excavating bridge pier footings.</p>
+        <ul>
+          <li><strong>Wellpoint Pumps:</strong> Draw down groundwater seepage head below 0.6 m.</li>
+          <li><strong>Timber Waler Bracing:</strong> Resist external river pressure as excavation deepens.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
