@@ -1,0 +1,22 @@
+.mms-synth {
+  background: #14100d;
+  border: 1px solid #3d2e22;
+  border-radius: 12px;
+  padding: 16px;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mms-synth h2 { margin: 0; font-size: 1.05rem; color: #f59e0b; }
+.mms-keys { display: flex; gap: 8px; flex-wrap: wrap; }
+.mms-key {
+  background: #78350f;
+  color: #fef3c7;
+  border: 1px solid #b45309;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
