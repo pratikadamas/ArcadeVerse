@@ -5074,5 +5074,65 @@
     "title": "[Feature/Tools]: Pure-JS GraphQL Query/Schema Lexer, Typed AST Explorer & Depth-Limit Auditor",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3023",
     "published_at": "2026-12-09T13:30:22.650Z"
+  },
+  {
+    "number": 3025,
+    "title": "[Enhancement/UI]: Scroll-Spy Active Section Underline & aria-current Navbar Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3025",
+    "published_at": "2026-12-09T13:33:36.097Z"
+  },
+  {
+    "number": 3026,
+    "title": "[Enhancement/UI]: Bounded Accessible Notification Toast Stacker with Pause-on-Hover",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3026",
+    "published_at": "2026-12-09T13:33:41.785Z"
+  },
+  {
+    "number": 3027,
+    "title": "[Enhancement/UI]: Contributor Leaderboard Filtered Roster CSV & JSON Snapshot Exporter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3027",
+    "published_at": "2026-12-09T13:33:47.535Z"
+  },
+  {
+    "number": 3028,
+    "title": "[Enhancement/UI]: Toggleable Freeform Corner-Drag Frame Resizer Inside Active Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3028",
+    "published_at": "2026-12-09T13:33:53.202Z"
+  },
+  {
+    "number": 3029,
+    "title": "[Enhancement/UI]: Interactive Section Heading Anchor Permalink Copy Buttons on Docs Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3029",
+    "published_at": "2026-12-09T13:33:58.862Z"
+  },
+  {
+    "number": 3030,
+    "title": "[Enhancement/UX]: Catalog \"Resume Last Scroll Row\" Floating Pill After Modal Close or Reload",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3030",
+    "published_at": "2026-12-09T13:34:04.595Z"
+  },
+  {
+    "number": 3031,
+    "title": "[Enhancement/UX]: Structured Search Operators (`tag:`, `author:`, Quoted Phrase) Helper & Hint Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3031",
+    "published_at": "2026-12-09T13:34:10.205Z"
+  },
+  {
+    "number": 3032,
+    "title": "[Enhancement/UX]: Mobile Portrait/Landscape Aspect Hint Banner Inside Active Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3032",
+    "published_at": "2026-12-09T13:34:15.885Z"
+  },
+  {
+    "number": 3033,
+    "title": "[Enhancement/UX]: Instant Keyword Filter Input & Expand/Collapse-All Controls on FAQs Page",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3033",
+    "published_at": "2026-12-09T13:34:21.500Z"
+  },
+  {
+    "number": 3034,
+    "title": "[Enhancement/A11y]: Always-Underline Hyperlinks & High-Contrast Link Distinction Toggle (WCAG 1.4.1)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3034",
+    "published_at": "2026-12-09T13:34:27.215Z"
   }
 ]
