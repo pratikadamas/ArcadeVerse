@@ -1,0 +1,60 @@
+/* ArcadeVerse - Sound Captions (visual captions for audio cues) */
+
+.sound-captions-host {
+  position: fixed;
+  left: 50%;
+  top: 4.75rem;
+  transform: translateX(-50%);
+  z-index: 10080;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  pointer-events: none;
+}
+
+.sound-caption-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  animation: sound-caption-in 0.18s ease-out;
+}
+
+.sound-caption-pill svg {
+  flex: none;
+  color: #facc15;
+}
+
+.sound-caption-text {
+  overflow-wrap: anywhere;
+}
+
+@keyframes sound-caption-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-caption-pill { animation: none; }
+}
+
+html.a11y-reduced-motion .sound-caption-pill {
+  animation: none;
+}
+
+@media (max-width: 480px) {
+  .sound-captions-host { top: 4.25rem; }
+  .sound-caption-pill { font-size: 0.9rem; padding: 0.45rem 0.75rem; }
+}
