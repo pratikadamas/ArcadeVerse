@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calender Roll - Paper Nip-Pressure Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="7" r="4"></circle>
+          <circle cx="12" cy="17" r="4"></circle>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+        </svg>
+        <h1>Calender Roll</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Grade</span><strong id="grade-label">1 / 10</strong></div>
+        <div class="stat"><span>Gloss</span><strong id="gloss-val">75 GU</strong></div>
+        <div class="stat"><span>Web Tension</span><strong id="tens-val">OK</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="roll-canvas" width="760" height="440"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>Calender Stack</h2>
+        <div class="control-group">
+          <label for="nip-slider">Nip Pressure (kN/m): <span id="nip-readout">120</span></label>
+          <input id="nip-slider" type="range" min="40" max="220" step="5" value="120">
+        </div>
+        <div class="control-group">
+          <label for="crown-slider">Crown Camber: <span id="crown-readout">50</span>%</label>
+          <input id="crown-slider" type="range" min="0" max="100" step="5" value="50">
+        </div>
+        <div class="control-group">
+          <label for="tens-slider">Dancer Tension: <span id="tens-readout">60</span>%</label>
+          <input id="tens-slider" type="range" min="20" max="100" step="5" value="60">
+        </div>
+        <button id="btn-run" class="btn primary large">Verify Sheet Profile</button>
+        <div id="status-banner" class="status-banner">Match target gloss without exceeding web-break tension.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Paper Grade</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Calender Roll</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Calender stacks smooth and gloss paper webs between heavy steel rollers.</p>
+        <ul>
+          <li><strong>Nip Pressure:</strong> Higher pressure increases gloss but raises web stress.</li>
+          <li><strong>Crown Camber:</strong> Equalizes cross-web thickness between center and edges.</li>
+          <li><strong>Dancer Tension:</strong> Keep below 88% to prevent web breaks!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
