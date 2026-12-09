@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alembic Still — Fractional Distillation Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />
+        </svg>
+        <div>
+          <h1>Alembic Still</h1>
+          <p class="subtitle">Fractional Condenser Coil Cooling &amp; Azeotrope Vapor Cut Sim</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Run</span><span id="hud-level" class="value">1 / 12</span></div>
+        <div class="stat"><span class="label">Vapor Temp</span><span id="hud-temp" class="value">65 C</span></div>
+        <div class="stat"><span class="label">Purity</span><span id="hud-pur" class="value">0%</span></div>
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="still-panel">
+        <div class="controls-grid">
+          <label class="control-row">
+            <span>Boiler Heat: <strong id="val-heat">55%</strong></span>
+            <input id="ctrl-heat" type="range" min="10" max="100" step="1" value="55" />
+          </label>
+          <label class="control-row">
+            <span>Condenser Coolant: <strong id="val-cool">60%</strong></span>
+            <input id="ctrl-cool" type="range" min="10" max="100" step="1" value="60" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-heads" class="btn secondary" type="button">Flask: Heads</button>
+          <button id="btn-hearts" class="btn primary" type="button">Collect Hearts</button>
+          <button id="btn-next" class="btn accent" type="button" disabled>Next Run</button>
+        </div>
+        <div id="status-banner" class="status-banner">Heat boiler to target boiling point and collect Hearts!</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>How to Play — Alembic Still</h2>
+        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Vapor Cut:</strong> Tune Boiler Heat and Condenser Coolant until Vapor Temp matches the target heart fraction, then click Collect Hearts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

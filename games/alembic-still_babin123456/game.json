@@ -1,0 +1,12 @@
+{
+  "id": "alembic-still_babin123456",
+  "title": "Alembic Still",
+  "description": "Fractional distillation game. Balance boiler heat, condenser water flow, and receiver-flask cut points to isolate pure aromatic heart fractions.",
+  "category": "Simulation",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Adjust boiler heat and condenser flow, then switch receiver flask to Hearts at the target boiling point.",
+  "tags": ["simulation", "chemistry", "distillation", "alembic", "physics"]
+}
