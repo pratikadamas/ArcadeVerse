@@ -1,0 +1,10 @@
+{
+  "title": "Cairn Trail",
+  "slug": "cairn-trail",
+  "category": "arcade",
+  "description": "Sight magnetic compass bearings, stack stone cairns between whiteout squalls, and guide alpine stragglers down the safe ridge.",
+  "controls": "Adjust Bearing slider or A/D; click Advance Leg / Stack Cairn; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}

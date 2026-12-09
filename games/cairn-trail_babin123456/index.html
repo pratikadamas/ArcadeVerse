@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cairn Trail - Whiteout Ridge Navigation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="14 10 10 14 9 9 15 15"></polygon>
+        </svg>
+        <h1>Cairn Trail</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Leg</span><strong id="leg-label">1 / 10</strong></div>
+        <div class="stat"><span>Cairns</span><strong id="cairn-val">8</strong></div>
+        <div class="stat"><span>Warmth</span><strong id="warmth-val">100%</strong></div>
+        <div class="stat"><span>Visibility</span><strong id="vis-val">CLEAR</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="ridge-canvas" width="760" height="440"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>Compass &amp; Cairn Kit</h2>
+        <div class="control-group">
+          <label for="bearing-slider">Compass Bearing: <span id="bearing-readout">90</span> deg</label>
+          <input id="bearing-slider" type="range" min="0" max="180" step="5" value="90">
+        </div>
+        <div class="btn-row">
+          <button id="btn-cairn" class="btn secondary">Stack Cairn</button>
+          <button id="btn-march" class="btn primary">March Along Bearing</button>
+        </div>
+        <div id="status-banner" class="status-banner">Sight the target ridge bearing, stack a cairn, and march toward the summit hut.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Ridge Leg</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Cairn Trail</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Navigate a whiteout alpine ridge using your magnetic compass and stone cairns.</p>
+        <ul>
+          <li><strong>Stack Cairn:</strong> Marks your current safe position before a whiteout squall hits.</li>
+          <li><strong>March Along Bearing:</strong> Align your compass bearing within 15 deg of the next waypoint to advance safely without losing warmth.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
