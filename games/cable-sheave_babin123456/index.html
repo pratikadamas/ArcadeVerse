@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cable Sheave - Aerial Tramway Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="2" y1="6" x2="22" y2="10"></line>
+          <rect x="9" y="11" width="6" height="7" rx="1"></rect>
+          <line x1="12" y1="8" x2="12" y2="11"></line>
+        </svg>
+        <h1>Cable Sheave</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Shift</span><strong id="shift-label">1 / 10</strong></div>
+        <div class="stat"><span>Progress</span><strong id="prog-val">0%</strong></div>
+        <div class="stat"><span>Cabin Sway</span><strong id="sway-val">0.0 deg</strong></div>
+        <div class="stat"><span>Wind</span><strong id="wind-val">18 kt</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="tram-canvas" width="760" height="440"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>Bullwheel Console</h2>
+        <div class="control-group">
+          <label for="speed-slider">Haul-Rope Speed: <span id="speed-readout">5.0</span> m/s</label>
+          <input id="speed-slider" type="range" min="0" max="10" step="0.5" value="5">
+        </div>
+        <button id="btn-brake" class="btn primary large">Engage Saddle Wind Brake</button>
+        <div id="status-banner" class="status-banner">Slow down through tower sheaves (33% and 66%) to keep cabin sway under 14 deg.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Shift</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Cable Sheave</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Guide the aerial tramway cabin from the valley station to the summit across two support towers.</p>
+        <ul>
+          <li><strong>Tower Sheaves:</strong> Slow haul speed below 4.0 m/s when crossing towers (33% and 66%) to prevent derailment.</li>
+          <li><strong>Wind Sway:</strong> Crosswinds oscillate the cabin. Engage the Saddle Wind Brake or modulate speed to damp swing below 14 deg.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

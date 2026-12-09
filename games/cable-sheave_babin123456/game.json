@@ -1,0 +1,10 @@
+{
+  "title": "Cable Sheave",
+  "slug": "cable-sheave",
+  "category": "simulation",
+  "description": "Operate an alpine aerial tramway by modulating haul-rope speed, damping wind-induced cabin swing, and clearing tower sheaves safely.",
+  "controls": "Adjust Haul Speed slider or press W/S; click Apply Saddle Brake to damp swing; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
