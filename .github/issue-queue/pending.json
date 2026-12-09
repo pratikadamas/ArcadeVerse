@@ -1,45 +1,5 @@
 [
   {
-    "title": "[New Game]: 'Muon Chamber' — Vapor Cloud Track Condensation & Magnetic Deflection Classifier",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no particle-detector puzzle game where players tune supersaturated vapor chambers and magnetic coils to identify cosmic tracks.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/muon-chamber_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Lorentz radius-of-curvature track classification (alpha, beta, positron, muon), alcohol vapor chill cooling, and clearing-field timing.\n   - 10+ high-energy beamline & cosmic-ray decay events with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/muon-chamber_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Curvature direction and ionization trail thickness uniquely distinguish simulated particle species.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Apiary Frame' — Smoker Puff Timing, Hive-Gate Patrol & Capped Comb Puzzle",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no beekeeping management arcade game balancing gentle smoker calm pulses with brood-nest preservation.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/apiary-frame_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `arcade`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Colony agitation thermo-meter, wax-moth & wasp gate defense, and clean capped-honeycomb frame extraction Grid.\n   - 10+ seasonal nectar-flow & swarm-split apiary seasons with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/apiary-frame_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Over-smoking degrades honey flavor while balanced inspection maximizes capped yield.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Cooperage Hoop' — Steam-Bent Oak Stave Croze Seating & Barrel Hooping Craft",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a traditional barrel-cooperage craft puzzle combining bevel-angle stave fitting and iron hoop driving.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/cooperage-hoop_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Circular circumference stave-width summation, steam-windlass bending heat timer, and diagonal hoop-driver knock-down balance.\n   - 10+ oak cask sizes & pressure-tight leak tests with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/cooperage-hoop_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Precise stave angle sums and balanced hoop blows seal barrels completely watertight.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Cyanotype Press' — Ferric UV Exposure Timing & Negative Contact-Print Studio",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no darkroom contact-printing game capturing Prussian-blue UV actinic exposure curves and acid-bath contrast.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/cyanotype-press_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Cloud-modulated solar UV irradiance meter, botanical/stencil mask registration, hydrogen-peroxide oxidation wash timer.\n   - 10+ botanical & blueprint archival print plates with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/cyanotype-press_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Highlight retention and shadow depth directly reflect cumulative UV actinic dose and rinse timing.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Derrick Rig' — Lattice-Boom Luffing, Counterweight Radius & Blind-Signal Lift",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a heavy crane rigging simulation enforcing load-moment radius charts and anti-two-block hoisting.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/derrick-rig_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `action`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Swing pendulum damping via slewing counter-steer, tipping-moment load-chart curve, and radio flagger blind-drop cues.\n   - 10+ steel-erection & turbine nacelle heavy lifts with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/derrick-rig_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Operating inside load-moment limits prevents boom buckle while damping hook sway.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
     "title": "[New Game]: 'Drydock Blocks' — Keel-Bilge Crib Placement & Caisson Flood-Trim Stability Puzzle",
     "labels": [
       "nsoc26",
