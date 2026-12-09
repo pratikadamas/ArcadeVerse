@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apogee Kick - Geostationary Transfer Burn Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-25 12 12)"></ellipse>
+          <circle cx="17" cy="8" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <h1>Apogee Kick</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Mission</span><strong id="mission-label">1 / 12</strong></div>
+        <div class="stat"><span>Apogee</span><strong id="apogee-val">35,786 km</strong></div>
+        <div class="stat"><span>Perigee</span><strong id="perigee-val">220 km</strong></div>
+        <div class="stat"><span>Eccentricity</span><strong id="ecc-val">0.731</strong></div>
+        <div class="stat"><span>Delta-V</span><strong id="dv-val">1,480 m/s</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" title="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          How to Play
+        </button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="orbit-canvas" width="760" height="480"></canvas>
+        <div class="telemetry-strip">
+          <span>Phase: <strong id="phase-label">COAST TO APOGEE</strong></span>
+          <span>Spin RPM: <strong id="spin-label">60 RPM</strong></span>
+          <span>Pitch Error: <strong id="pitch-label">0.0 deg</strong></span>
+          <span>Inclination: <strong id="inc-label">7.0 deg</strong></span>
+        </div>
+      </section>
+
+      <aside class="controls-card">
+        <h2>Flight Deck</h2>
+        <div class="control-group">
+          <label for="spin-slider">Spin Stabilization (RPM)</label>
+          <input id="spin-slider" type="range" min="20" max="120" value="60">
+        </div>
+        <div class="control-group">
+          <label for="pitch-slider">Prograde Pitch Trim (deg)</label>
+          <input id="pitch-slider" type="range" min="-25" max="25" step="0.5" value="0">
+        </div>
+        <div class="control-group">
+          <label for="warp-select">Time Warp</label>
+          <select id="warp-select">
+            <option value="1">1x Real-Time</option>
+            <option value="5" selected>5x Coast</option>
+            <option value="15">15x Fast</option>
+          </select>
+        </div>
+        <button id="btn-burn" class="btn primary large">Ignite Apogee Kick Motor</button>
+        <div id="status-banner" class="status-banner">Wait for apogee window, align pitch to 0 deg, then ignite.</div>
+        <div class="mission-list">
+          <h3>Mission Brief</h3>
+          <p id="mission-brief">Circularize GTO into GEO (35,786 km, e &lt; 0.02).</p>
+          <button id="btn-next" class="btn secondary" disabled>Next Mission</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Apogee Kick</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>You command a geostationary transfer stage coasting toward apogee. Your goal is to fire the solid-fuel Apogee Kick Motor (AKM) at the exact apogee window to circularize the orbit.</p>
+        <ul>
+          <li><strong>Timing:</strong> Ignite near apogee (top of the ellipse) for maximum circularization efficiency.</li>
+          <li><strong>Spin &amp; Pitch:</strong> Keep spin around 60-90 RPM for gyroscopic stability and trim pitch near 0 deg.</li>
+          <li><strong>Controls:</strong> Press <code>Space</code> or click <em>Ignite Apogee Kick Motor</em> to burn; use <code>A/D</code> or sliders to trim pitch and spin; <code>R</code> to reset.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
