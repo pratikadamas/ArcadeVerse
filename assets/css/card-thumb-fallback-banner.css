@@ -1,0 +1,9 @@
+.av-thumb-shimmer {
+  background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
+  background-size: 200% 100%;
+  animation: avShimmer 1.4s infinite;
+}
+@keyframes avShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
