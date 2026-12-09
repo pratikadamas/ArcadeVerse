@@ -1,0 +1,9 @@
+.ctl-lab {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.ctl-lab h2 { margin: 0 0 8px 0; font-size: 1.05rem; color: #38bdf8; }
