@@ -20,6 +20,12 @@
   const tAction = document.getElementById('tAction');
 
   let animationId = null;
+  let lastFrameTime = null;
+  let frameAccumulator = 0;
+  const FIXED_STEP = 1 / 60;
+  const MAX_FRAME_DELTA = 0.1;
+  const MAX_SUBSTEPS = 12;
+  let gameSpeedMultiplier = 1;
   let isPlaying = false;
   let score = 0;
   let ballsLeft = 3;
@@ -116,6 +122,7 @@
   }
 
   function startGame() {
+    stopGameLoop();
     overlayScreen.classList.add('hidden');
     isPlaying = true;
     score = 0;
@@ -123,11 +130,12 @@
     particles = [];
     resetBall();
     updateHUD();
-    gameLoop();
+    startGameLoop();
   }
 
   function gameOver() {
     isPlaying = false;
+    stopGameLoop();
     overlayHeading.textContent = 'TABLE DRAINFOUT';
     overlayDesc.textContent = 'All cybernetic balls drained! High Arcade Score: ' + score;
     btnActionStart.textContent = 'INSERT COIN / PLAY';
@@ -139,12 +147,13 @@
     levelVal.textContent = ballsLeft + ' Balls';
   }
 
-  function update() {
+  function update(dt) {
     if (!isPlaying) return;
 
     // Flipper interpolation
-    leftFlipper.angle += (leftFlipper.targetAngle - leftFlipper.angle) * 0.45;
-    rightFlipper.angle += (rightFlipper.targetAngle - rightFlipper.angle) * 0.45;
+    const flipperBlend = 1 - Math.pow(1 - 0.45, dt * 60);
+    leftFlipper.angle += (leftFlipper.targetAngle - leftFlipper.angle) * flipperBlend;
+    rightFlipper.angle += (rightFlipper.targetAngle - rightFlipper.angle) * flipperBlend;
 
     // Ball gravity & physics
     ball.vy += gravity;
@@ -304,23 +313,88 @@
     ctx.globalAlpha = 1.0;
   }
 
-  function gameLoop() {
+  function stopGameLoop() {
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+    lastFrameTime = null;
+    frameAccumulator = 0;
+  }
+
+  function startGameLoop() {
+    stopGameLoop();
+    if (isPlaying) animationId = requestAnimationFrame(gameLoop);
+  }
+
+  function getGameSpeedMultiplier() {
+    const sdk = window.ArcadeVerse;
+    if (sdk && typeof sdk.getGameSpeed === 'function') {
+      const speed = Number(sdk.getGameSpeed());
+      if (Number.isFinite(speed) && speed > 0) {
+        return Math.max(0.25, Math.min(2, speed));
+      }
+    }
+    return gameSpeedMultiplier;
+  }
+
+  function handleGameSpeedMessage(event) {
+    const message = event.data;
+    if (!message || typeof message !== 'object') return;
+    if (message.type !== 'AV_SET_GAME_SPEED' && message.type !== 'ARCADEVERSE_SET_SPEED') return;
+
+    const speed = Number(message.speed ?? message.value ?? message.multiplier);
+    if (Number.isFinite(speed) && speed > 0) {
+      gameSpeedMultiplier = Math.max(0.25, Math.min(2, speed));
+      frameAccumulator = 0;
+      lastFrameTime = null;
+    }
+  }
+
+  function gameLoop(timestamp) {
+    animationId = null;
     if (!isPlaying) return;
-    update();
+
+    if (lastFrameTime === null) lastFrameTime = timestamp;
+    const elapsed = Math.max(0, Math.min((timestamp - lastFrameTime) / 1000, MAX_FRAME_DELTA));
+    lastFrameTime = timestamp;
+    frameAccumulator += elapsed * getGameSpeedMultiplier();
+
+    let steps = 0;
+    while (frameAccumulator >= FIXED_STEP && steps < MAX_SUBSTEPS && isPlaying) {
+      update(FIXED_STEP);
+      frameAccumulator -= FIXED_STEP;
+      steps++;
+    }
+
     render();
-    animationId = requestAnimationFrame(gameLoop);
+    if (isPlaying) animationId = requestAnimationFrame(gameLoop);
   }
 
   // Lifecycle Bridge
   if (window.ArcadeVerse) {
-    ArcadeVerse.onPause(() => { isPlaying = false; });
-    ArcadeVerse.onResume(() => { if (overlayScreen.classList.contains('hidden')) { isPlaying = true; gameLoop(); } });
+    ArcadeVerse.onPause(() => {
+      isPlaying = false;
+      stopGameLoop();
+    });
+    ArcadeVerse.onResume(() => {
+      if (overlayScreen.classList.contains('hidden')) {
+        isPlaying = true;
+        startGameLoop();
+      }
+    });
     ArcadeVerse.onTeardown(() => {
       isPlaying = false;
-      if (animationId) cancelAnimationFrame(animationId);
+      stopGameLoop();
       if (audioCtx) audioCtx.close().catch(() => {});
     });
   }
+
+  document.addEventListener('visibilitychange', () => {
+    lastFrameTime = null;
+    frameAccumulator = 0;
+  });
+  window.addEventListener('message', handleGameSpeedMessage);
 
   initInputs();
 })();
