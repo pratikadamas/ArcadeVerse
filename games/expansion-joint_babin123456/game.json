@@ -1,0 +1,10 @@
+{
+  "title": "Expansion Joint",
+  "slug": "expansion-joint",
+  "category": "simulation",
+  "description": "Grease seized rocker bearings and shim finger expansion joints across extreme diurnal heat swings to prevent railway viaduct kinks.",
+  "controls": "Click Grease Rocker Bearings / Shim Finger Joint; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
