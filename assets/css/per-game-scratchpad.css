@@ -1,0 +1,16 @@
+.av-scratchpad-drawer {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px;
+  color: #f8fafc;
+}
+.av-scratchpad-drawer textarea {
+  width: 100%;
+  min-height: 120px;
+  background: #020617;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 8px;
+}
