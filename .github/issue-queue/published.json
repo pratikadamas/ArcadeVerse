@@ -4954,5 +4954,65 @@
     "title": "[Feature/Graphics]: Steep Parallax-Occlusion & Relief Self-Shadow Heightmap Ray-Stepper",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2999",
     "published_at": "2026-12-09T13:25:55.831Z"
+  },
+  {
+    "number": 3001,
+    "title": "[Feature/Graphics]: Planckian Blackbody Radiator & Filmic ACES / AgX Display Tone-Mapping Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3001",
+    "published_at": "2026-12-09T13:27:19.126Z"
+  },
+  {
+    "number": 3002,
+    "title": "[Feature/Graphics]: Linearly Transformed Cosines (LTC) Analytic Polygonal Area-Light BRDF Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3002",
+    "published_at": "2026-12-09T13:27:24.736Z"
+  },
+  {
+    "number": 3003,
+    "title": "[Feature/Physics]: Kapitza Inverted Pendulum High-Frequency Vertical Drive Stabilization Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3003",
+    "published_at": "2026-12-09T13:27:30.348Z"
+  },
+  {
+    "number": 3004,
+    "title": "[Feature/Physics]: 2D Cahn-Hilliard Fourth-Order Spinodal Decomposition & Alloy Coarsening Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3004",
+    "published_at": "2026-12-09T13:27:36.084Z"
+  },
+  {
+    "number": 3005,
+    "title": "[Feature/Physics]: 2D Material Point Method (MPM) Elastoplastic Snow & Mud Continuum Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3005",
+    "published_at": "2026-12-09T13:27:41.821Z"
+  },
+  {
+    "number": 3007,
+    "title": "[Feature/Physics]: 2D Lagrangian Biot-Savart Vortex-Particle Aerofoil Wake & Circulation Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3007",
+    "published_at": "2026-12-09T13:27:47.509Z"
+  },
+  {
+    "number": 3008,
+    "title": "[Feature/Physics]: Relativistic Boris Charged-Particle Pusher in Magnetic Mirror Bottle & ExB Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3008",
+    "published_at": "2026-12-09T13:27:53.097Z"
+  },
+  {
+    "number": 3009,
+    "title": "[Feature/Physics]: Calculus of Variations Brachistochrone Cycloid, Tautochrone & Fermat Race Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3009",
+    "published_at": "2026-12-09T13:27:58.766Z"
+  },
+  {
+    "number": 3010,
+    "title": "[Feature/Algorithms]: Adaptive Arithmetic Range Coder & Asymmetric Numeral Systems (rANS) Entropy Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3010",
+    "published_at": "2026-12-09T13:28:04.468Z"
+  },
+  {
+    "number": 3011,
+    "title": "[Feature/Algorithms]: Miller-Rabin Witness Trace & Pollard's Rho Brent Cycle Integer Factorizer Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3011",
+    "published_at": "2026-12-09T13:28:10.060Z"
   }
 ]
