@@ -1,0 +1,10 @@
+{
+  "title": "Cryostat Trap",
+  "slug": "cryostat-trap",
+  "category": "simulation",
+  "description": "Pre-cool nitrogen shields, refill liquid helium reservoirs, and ramp superconducting magnet current without triggering a thermal quench.",
+  "controls": "Click Refill LN2 / Refill LHe / Pump Vacuum; adjust Magnet Current slider; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
