@@ -1,0 +1,19 @@
+.av-aspect-presets {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.av-aspect-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.av-aspect-btn.active {
+  background: #38bdf8;
+  color: #082f49;
+  border-color: transparent;
+}
