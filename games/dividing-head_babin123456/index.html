@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dividing Head - 40:1 Worm-Gear Milling Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="7"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+          <line x1="12" y1="2" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="22" y2="12"></line>
+        </svg>
+        <h1>Dividing Head</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Job</span><strong id="job-label">1 / 12</strong></div>
+        <div class="stat"><span>Target Teeth</span><strong id="teeth-val">8</strong></div>
+        <div class="stat"><span>Milled</span><strong id="milled-val">0 / 8</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary">How to Play</button>
+        <button id="btn-reset" class="btn secondary">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="gear-canvas" width="760" height="440"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>40:1 Indexing Plate</h2>
+        <div class="control-group">
+          <label for="turns-input">Full Crank Turns (T)</label>
+          <input id="turns-input" type="number" min="0" max="40" value="5">
+        </div>
+        <div class="control-group">
+          <label for="circle-select">Hole Circle (N)</label>
+          <select id="circle-select">
+            <option value="15">15-hole circle</option>
+            <option value="16">16-hole circle</option>
+            <option value="18">18-hole circle</option>
+            <option value="20" selected>20-hole circle</option>
+            <option value="24">24-hole circle</option>
+            <option value="27">27-hole circle</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="holes-input">Sector-Arm Holes (H)</label>
+          <input id="holes-input" type="number" min="0" max="26" value="0">
+        </div>
+        <button id="btn-mill" class="btn primary large">Index &amp; Mill Blank</button>
+        <div id="status-banner" class="status-banner">Formula: Crank Turns = 40 / Target Teeth.</div>
+        <button id="btn-next" class="btn secondary" disabled>Next Gear Job</button>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>How to Play — Dividing Head</h2>
+        <button id="btn-close-help" class="btn secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>A 40:1 dividing head requires <code>40 / N</code> crank turns per tooth to mill an N-tooth gear.</p>
+        <ul>
+          <li><strong>Full Turns + Fraction:</strong> For 12 teeth, <code>40 / 12 = 3 + 1/3</code> turns (e.g. 3 turns + 6 holes on an 18-hole circle).</li>
+          <li><strong>Index &amp; Mill:</strong> Cuts all teeth at your calculated angular step.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
