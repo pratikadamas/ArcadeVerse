@@ -1,0 +1,84 @@
+/* ArcadeVerse - "Fresh Additions" quick filter toggle (#2865) */
+
+.cnb-fresh-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px 0 2px;
+}
+
+.cnb-fresh-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cnb-fresh-toggle:hover {
+  color: #f8fafc;
+  border-color: rgba(34, 211, 238, 0.6);
+}
+
+.cnb-fresh-toggle:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.cnb-fresh-toggle.active {
+  background: #0e7490;
+  border-color: #22d3ee;
+  color: #ffffff;
+}
+
+.cnb-fresh-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+}
+
+.cnb-fresh-toggle.active .cnb-fresh-count {
+  background: #22d3ee;
+  color: #04202a;
+}
+
+.game-card.cnb-fresh-card {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+}
+
+.cnb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .cnb-fresh-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cnb-fresh-toggle {
+    transition: none;
+  }
+}

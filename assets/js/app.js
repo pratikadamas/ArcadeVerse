@@ -1743,8 +1743,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const matchesDifficulty = !window.ArcadeDifficultyFilter || window.ArcadeDifficultyFilter.matchesGame(item);
       const matchesMultiTag = !window.ArcadeMultiTagFilter || window.ArcadeMultiTagFilter.matchesGame(item);
+      const matchesFreshBatch = !window.CatalogNewBatchPill || window.CatalogNewBatchPill.matchesGame(item);
 
-      return matchesCategory && matchesTag && matchesDuration && matchesControls && matchesLetter && matchesCuratedMix && matchesDifficulty && matchesMultiTag;
+      return matchesCategory && matchesTag && matchesDuration && matchesControls && matchesLetter && matchesCuratedMix && matchesDifficulty && matchesMultiTag && matchesFreshBatch;
     });
 
     const cleanSearch = searchQuery.replace(/^by\s+@?/, "").replace(/^@/, "").trim();
@@ -4944,6 +4945,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   window.addEventListener("arcadeverse:multi-tag-changed", () => {
+    renderGames();
+  });
+
+  window.addEventListener("arcadeverse:fresh-additions-changed", () => {
     renderGames();
   });
 
