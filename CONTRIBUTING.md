@@ -240,6 +240,30 @@ npx -y live-server --port=5500
 
 Open: `http://localhost:5500`
 
+### 🔹 Lighthouse CI (Performance, Accessibility, Best Practices, SEO)
+
+Pull requests that change `*.html`, `assets/**`, `sw.js` or the manifests run the **Lighthouse CI** workflow (`.github/workflows/lighthouse.yml`). It serves the repository root locally, audits `index.html` and `leaderboard.html` three times each, uses the median run, and posts the scores with a link to each full report as a comment on the PR.
+
+Target scores (from `.lighthouserc.json`):
+
+| Category | Target | Check fails below |
+| --- | --- | --- |
+| Performance | 80 | Warning only. Scores vary a lot between runs and machines, and `index.html` is currently far below target because of the large games registry, so a hard floor would fail unrelated PRs |
+| Accessibility | 90 | 85 on `index.html`, 90 on `leaderboard.html` |
+| Best practices | 85 | 85 |
+| SEO | 85 | 85 |
+
+Scores under the target but above the failing floor show as warnings. The floors were set from the scores at the time the check was added so it does not block every PR on day one; raise them as pages improve. Do not lower them to get a PR through.
+
+Run it locally (Node 20+ and Chrome or Chromium required):
+
+```bash
+npm install
+npx lhci autorun --upload.target=filesystem --upload.outputDir=.lighthouseci/reports
+```
+
+`npm run lighthouse` runs the same thing with the default upload target (temporary public storage, which gives you a shareable report link). Delete the `.lighthouseci` folder before committing.
+
 ---
 
 ## 📂 Directory Architecture

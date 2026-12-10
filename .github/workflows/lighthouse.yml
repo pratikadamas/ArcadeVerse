@@ -1,0 +1,121 @@
+name: Lighthouse CI
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '*.html'
+      - 'assets/**'
+      - 'sw.js'
+      - 'manifest.json'
+      - 'manifest.webmanifest'
+      - '.lighthouserc.json'
+      - '.github/workflows/lighthouse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Lighthouse CI
+        run: npm install --no-audit --no-fund
+
+      - name: Collect (serves the repository root locally)
+        run: npx lhci collect
+
+      - name: Assert thresholds
+        id: assert
+        continue-on-error: true
+        run: npx lhci assert
+
+      - name: Upload full reports
+        if: always()
+        continue-on-error: true
+        run: npx lhci upload
+
+      - name: Build score table
+        if: always()
+        id: table
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const dir = '.lighthouseci';
+            const readJson = (f) => {
+              try { return JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')); } catch (e) { return null; }
+            };
+            const links = readJson('links.json') || {};
+            const byUrl = {};
+            for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+              if (!/^lhr-.*\.json$/.test(f)) continue;
+              const lhr = readJson(f);
+              if (!lhr || !lhr.categories) continue;
+              (byUrl[lhr.finalUrl || lhr.requestedUrl] = byUrl[lhr.finalUrl || lhr.requestedUrl] || []).push(lhr);
+            }
+            const median = (arr) => {
+              const v = arr.filter((x) => typeof x === 'number').sort((x, y) => x - y);
+              return v.length ? v[Math.floor(v.length / 2)] : null;
+            };
+            const pct = (v) => (typeof v === 'number' ? Math.round(v * 100) : 'n/a');
+            const rows = Object.entries(byUrl).map(([url, runs]) => {
+              const score = (cat) => pct(median(runs.map((r) => r.categories[cat] && r.categories[cat].score)));
+              const link = links[url] ? `[full report](${links[url]})` : 'n/a';
+              return `| \`${new URL(url).pathname}\` | ${score('performance')} | ${score('accessibility')} | ${score('best-practices')} | ${score('seo')} | ${link} |`;
+            });
+            const status = '${{ steps.assert.outcome }}' === 'success' ? 'All thresholds met.' : 'One or more thresholds failed. Open the full report links and the job log for details.';
+            const body = [
+              '<!-- lighthouse-ci-scores -->',
+              '### Lighthouse CI scores',
+              '',
+              '| Page | Performance | Accessibility | Best practices | SEO | Report |',
+              '| --- | --- | --- | --- | --- | --- |',
+              ...(rows.length ? rows : ['| no results | | | | | |']),
+              '',
+              status,
+              '',
+              'Thresholds are set in `.lighthouserc.json` and described in CONTRIBUTING.md.',
+            ].join('\n');
+            fs.writeFileSync('lighthouse-comment.md', body);
+            await core.summary.addRaw(body).write();
+
+      - name: Post score comment on the pull request
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('lighthouse-comment.md')) return;
+            const body = fs.readFileSync('lighthouse-comment.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body && c.body.includes('<!-- lighthouse-ci-scores -->'));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Fail if a threshold was missed
+        if: steps.assert.outcome == 'failure'
+        run: |
+          echo "Lighthouse scores are below the thresholds in .lighthouserc.json."
+          exit 1
