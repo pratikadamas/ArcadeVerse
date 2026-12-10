@@ -1581,6 +1581,10 @@ document.addEventListener("DOMContentLoaded", () => {
       window.ArcadeCardFlipManual.bindCard(card, game);
     }
 
+    if (window.ArcadeEmbed) {
+      window.ArcadeEmbed.bindCard(card, game);
+    }
+
     const ratingBadge = card.querySelector(".rating-badge");
     if (ratingBadge) {
       ratingBadge.style.cursor = "pointer";

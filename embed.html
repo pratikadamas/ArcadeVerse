@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ArcadeVerse game</title>
+  <script>
+    /* Served at /games/<id>/embed (see vercel.json) or embed.html?game=<id>.
+       Pin <base> to the site root, then load the stylesheet, so relative paths
+       resolve the same way on both URLs. */
+    (function () {
+      var p = location.pathname;
+      var m = /(^|\/)games\/[^\/?#]+\/embed\/?$/.exec(p);
+      var base = (m ? p.slice(0, m.index + m[1].length) : p.replace(/[^\/]*$/, '')) || '/';
+      document.write('<base href="' + base + '"><link rel="stylesheet" href="assets/css/embed-game.css">');
+    })();
+  </script>
+</head>
+<body class="embed-page">
+  <main id="embed-stage" class="embed-stage">
+    <noscript><p class="embed-message">JavaScript is required to play this game.</p></noscript>
+  </main>
+  <a id="embed-credit" class="embed-credit" href="./" target="_blank" rel="noopener" hidden>Play more on ArcadeVerse</a>
+  <script>
+    document.write('<script src="assets/js/games-registry.js"><\/script><script src="assets/js/embed-game.js"><\/script>');
+  </script>
+</body>
+</html>
