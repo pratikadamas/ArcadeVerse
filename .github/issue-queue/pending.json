@@ -1,1 +1,562 @@
-[]
+[
+  {
+    "title": "[New Game]: 'Terracotta Glaze' — Reduction-Kiln Oxygen Atmosphere & Copper-Red Firing Curve Craft",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no ceramic kiln thermodynamics craft game balancing wood-damper reduction smoke against copper-oxide glaze vitrification curves.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/terracotta-glaze_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Simulation`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Cones pyrometric temperature-soak curve coupled to damper O2 starvation pulses, craze-crack cooling stress, and glaze color shift.\n   - 10+ stoneware tea-bowl, celadon & oxblood vase firing recipes with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/terracotta-glaze_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Hitting peak cone soak with timed reduction windows avoids crawling/crazing defects.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Astrolabe Sight' — Alidade Altitude Reading, Tympan Latitude Plate & Star-Pointer Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a planispheric astrolabe astronomical puzzle matching stereographic tympan altitude circles with rotating rete star pointers.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/astrolabe-sight_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Interactive rotating brass rete ecliptic ring, alidade sighting rule, and local sidereal solar-hour alignment over latitude almucantars.\n   - 10+ classical Mediterranean, Baghdad & Samarkand latitude challenges with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/astrolabe-sight_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Aligning measured star altitude with the local tympan almucantar solves true solar time.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Lockjaw Truss' — Bascule Drawbridge Counterweight Pit & Pin-Shear Timing Arcade",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no Scherzer rolling-lift bascule bridge mechanics arcade balancing rack-pinion motor torque, wind uplift, and tall-mast river convoys.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/lockjaw-truss_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Physics`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Counterweight center-of-mass torque solver driving leaf elevation angle, tail-lock pin seating, and barge/clipper clearance timers.\n   - 10+ misty harbor swing-shift & squall-gust river crossings with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/lockjaw-truss_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Raising leaves smoothly without exceeding pinion stall clears ships before road backups.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Reed Thatcher' — Eaves Course Pitch, Sway-Rod Lashing & Storm-Water Shedding Craft",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a vernacular roofing puzzle modeling bundle reed density, hazel spar-stitching intervals, and driving-rain runoff routing.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/reed-thatcher_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Strategy`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Sectional roof-pitch cross-section solver simulating capillary rain penetration vs. legget-dressed reed overlap and ridge-cap pinning.\n   - 10+ Fenland cottage, circular pavilion & dormer valley roofs with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/reed-thatcher_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Properly overlapped courses and pinned hazel ledgers shed heavy downpours with zero interior leaks.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Prism Heliostat' — Clockwork Equator Mirror Tracking & Solar Furnace Focus Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no concentrating solar-tower mirror puzzle computing bisecting incidence normals across a moving diurnal sun arc.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/prism-heliostat_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Dual-axis heliostat mirror array tracking shifting solar azimuth/altitude onto a central crucible target while dodging cloud-shadow attenuation.\n   - 10+ Odeillo-style parabolic collector & optical smelter layouts with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/prism-heliostat_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Bisecting sun-to-target angles keeps receiver flux inside peak smelting range.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Coffer Dam' — Sheet-Pile Dewatering Cutoff & Piping Seepage Strategy",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no civil-hydraulics cofferdam excavation game balancing sheet-pile embedment depth against under-seepage piping blowout.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/coffer-dam_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Strategy`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Flow-net hydraulic exit gradient calculator coupled to dewatering wellpoint pump capacity and braced strut stages inside rising tidal river waters.\n   - 10+ estuarine bridge pier & tidal drydock excavation pits with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/coffer-dam_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Driving cutoff piles deep into low-permeability clay keeps seepage uplift below quicksand failure.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Camphor Skiff' — Surface-Tension Marangoni Boat Propulsion & Soap-Film Maze Race",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no microfluidics surface-tension puzzle exploiting Marangoni thrust gradients and surfactant-contaminated wake Avoidance.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/camphor-skiff_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Physics`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Balsa skiff rudder steered across shallow water troughs where dissolved surfactant lowers local surface tension and stalls rearward wakes.\n   - 10+ ripple-tank gate slalom & timed canal runs with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/camphor-skiff_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Plotting fresh-water lanes preserves clean bow-to-stern surface tension gradient thrust.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Stained Lead' — Copper-Foil H-Came Glazing, Grozing Pliers & Rose Window Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no cathedral glazing puzzle uniting sharp concave cut geometry, H-profile lead came joints, and structural saddle-bar bracing.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/stained-lead_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Piece-cut path validator avoiding impossible acute inside curves, paired with continuous H-came spline assembly and solder-joint strength.\n   - 10+ lancet trefoil, medallion & rose-window tracery commissions with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/stained-lead_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Avoiding stress-riser inside cuts and anchoring saddle bars holds wind-load tests cleanly.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Brine Shrimp' — Salinity Halocline Stratified Lagoon & Filter-Feed Current Sim",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a hypersaline ecology simulation balancing Artemia phototaxis, evaporative salt-crust density, and micro-algae blooms.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/brine-shrimp_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Simulation`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Layered depth column tracking ppt salinity, dissolved oxygen saturation, cyst dormancy triggers, and flamingo grazing balance.\n   - 10+ arid desert playa seasonal Monsoon-to-Drought scenarios with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/brine-shrimp_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Stabilizing halocline mixing sustains brine-shrimp hatches across shifting evaporation cycles.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Slate Splitter' — Cleavage-Plane Chisel Blow, Feather Wedges & Shingle Yield Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no geological foliation stone-splitting puzzle balancing metamorphic cleavage dip angles with broad-chisel mallet impulse.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/slate-splitter_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Anisotropic shear fracture solver evaluating moisture line propagation across banded Ordovician slate blocks to maximize uniform roof tiles.\n   - 10+ Welsh quarry gallery veins & thick coping slab blocks with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/slate-splitter_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Halving wet blocks progressively along true grain yields crisp uniform roof slates without shattered rejects.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Kelvin Dropper' — Electrostatic Water-Droplet Inductor Spark Gap & Charge Balance",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a Kelvin water-dropper electrostatic physics puzzle tuning cross-coupled copper induction rings, nozzle breakup, and neon spark gaps.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/kelvin-dropper_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Physics`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Rayleigh plateau droplet breakup drip rate charging opposing collector cans until potential breaks down across calibrated spark spheres.\n   - 10+ high-humidity leak, insulator creep & spark-frequency puzzles with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/kelvin-dropper_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Balancing twin laminar-jet breakup drips triggers steady periodic electrostatic arcs.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Lacquer Comb' — Ebru Carrageenan Sizing, Ox-Gall Drop Spread & Comb-Wave Marbling",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks an Ebru paper-marbling fluid-advection puzzle replicating historic nonpareil, bouquet, and stone-vein comb passes.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/lacquer-comb_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - 2D incompressible comb-tine area-preserving warp simulation computing pigment ring expansion as a function of ox-gall surfactant drops.\n   - 10+ archival endpaper nonpareil, chevron & peacock marbling patterns with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/lacquer-comb_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Sequencing surfactant drop radii and rake passes matches reference marbled bookbinding targets.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Plumb Sextant' — Horizon Dip Correction, Index Mirror Vernier & Shoal Reef Pilotage",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no celestial marine navigation puzzle teaching rocking-deck limb tangency, index-error vernier reading, and Marcq St. Hilaire circles of position.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/plumb-sextant_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Simulation`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Interactive split-horizon drum micrometer aligning solar lower limb to an undulating sea horizon under roll pitch, plus intercept chart plotting.\n   - 10+ North Atlantic fog-break noon-sight & twilight star-fix charts with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/plumb-sextant_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Timing horizon-kiss sights and applying dip/index corrections fixes vessel coordinates within tolerance.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Trestle Pile' — Drop-Hammer Peat Consolidation, Bent-Cap Leveling & Timber Drain",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no wooden viaduct foundation puzzle managing pile refusal blow-counts across uneven alluvial silt and bedrock lenses.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/trestle-pile_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Strategy`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Steam pile-driver drop height timing vs. wood-brooming head damage across heterogeneous soil strata profiles beneath heavy locomotive axles.\n   - 10+ marshland canyon, tidal creek & boggy floodplain crossings with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/trestle-pile_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Driving each bent to target bearing capacity keeps rail-deck deflection within safe tolerances.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Koto Bridge' — Movable Ji Bridge Fret Tension, Silk-String Harmonics & Modal Pluck",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a traditional thirteen-string koto pitch-layout & pentatonic Hirajoshi bridge-shifting rhythm game.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/koto-bridge_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Rhythm`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Interactive draggable ivory-style bridge positions altering string length ratios alongside downstream left-hand pitch-bend presses on beat.\n   - 10+ classic Sakuragawa & Rokudan pentatonic phrasing challenges with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/koto-bridge_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Pre-positioning movable bridges and executing timed string bends hits target modal melody phrases.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Charcoal Clamp' — Earthen Turf Flue Venting, Pyrolysis Front Control & Kiln Smolder",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a forest-burner slow-pyrolysis strategy game managing peripheral vent holes and smoke color transitions over multi-day burns.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/charcoal-clamp_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Strategy`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Radial thermal stack heat-map controlled by opening/choking turf vents to pull the exothermic carbonization wave downward without ash runaway.\n   - 10+ windy hillside coppice & rain-soaked clamp burns with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/charcoal-clamp_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Steering the smolder front from crown to apron maximizes lump charcoal yield without ignition.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Pewter Spin' — Wood-Chuck Lathe Burnishing, Tool-Rest Fulcrum & Rim-Curl Timing",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a metal-spinning lathe craft game modeling gradual work-hardening passes over a collapsible hardwood chuck.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/pewter-spin_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Action`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Lever-arm burnishing spoon sweeping pewter disc sectors radially onto spinning mandrel ribs while keeping sheet thinning above tear limits.\n   - 10+ goblet, candlestick saucer & flared lantern reflector profiles with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/pewter-spin_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Progressive center-outward sweeping passes seat pewter cleanly against mandrel contours without wrinkling.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Sand Clock' — Beverloo Hoppering Orifice Slope, Sieve Grit Sort & Surge Jam Clear",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a granular hopper-flow puzzle balancing quartz grain angle of repose, orifice diameter choking, and moisture clumping.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/sand-clock_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Discrete-particle granular arch jam visualizer where sieve mesh grading and conical neck taper govern steady mass discharge.\n   - 10+ precision maritime sandglass & silo splitter calibration stages with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/sand-clock_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Grading particle diameter below arching threshold produces smooth target duration timing.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Cork Bark' — Convex Quercitron Stripping Wedge, Lenticel Grain & Regeneration Sim",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no agroforestry harvesting craft simulation modeling summer sap ease, horizontal axe girdling depth, and 9-year oak bark recovery.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/cork-bark_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Simulation`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Precision blade depth gauge slicing virgin/reproduction outer phellem slabs around gnarled oak trunks without scoring fragile crimson mother layer.\n   - 10+ montado grove seasonal harvest & high-density wine-stopper punches with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/cork-bark_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Lifting intact large bark planks without cambium scars preserves tree longevity across harvest cycles.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Gyro Monowheel' — Internal Rim-Drive Precession Torques & Gerbiling Oscillation Recovery",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a single-wheel monowheel racing & balance game accurately modeling internal carriage gerbiling spin-up under sudden braking.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/gyro-monowheel_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Racing`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Coupled outer-wheel vs. inner-rider pendulum dynamics forcing gentle throttle feathering and rider lean shifts to prevent 360-degree tumbling.\n   - 10+ salt-flat banked oval & cobbled hairpin time-trial courses with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/gyro-monowheel_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Modulating braking torque prevents inner-frame gerbiling while hitting clean apex lean angles.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Bog Iron' — Bloomery Tuyere Bellows Cadence, Slag Tap & Sponge Hammer Arcade",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no early-iron-age bloomery smelting arcade balancing double-bellows airflow rhythm, charcoal charge layers, and liquid fayalite slag tapping.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/bog-iron_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Action`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Dual foot-bellows pump rhythm controlling clay-shaft hearth CO reduction zone alongside timing slag tap holes to coalesce an intact iron bloom.\n   - 10+ Viking fjord & peat-moor expedition smelting quotas with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/bog-iron_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Maintaining reducing hearth temperatures yields cohesive consolidated iron blooms cleanly.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Shingle Riven' — Froe-and-Mallet Cedar Split Runout, Shake Taper & Roof Overlap Craft",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no traditional wood-splitting froe craft puzzle balancing grain runout lever twists against knot splits.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/shingle-riven_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Bolt-grain fiber ray trace allowing slight froe lever flex toward the stiffer side to keep split cracks running dead center down seasoned billets.\n   - 10+ twisty-grain western red cedar billets & gable roofing layouts with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/shingle-riven_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Counter-flexing the froe blade steers cracks around knots to split uniform straight shakes.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Sonar Buoy' — Deep Sound Channel SOFAR Thermocline Refraction & Subsurface Triangulation",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks an underwater acoustic Snell-law ray-tracing puzzle finding acoustic shadow zones and crossing bearings in a thermocline channel.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/sonar-buoy_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Strategy`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Depth-dependent sound-speed profile solver bending ping rays across cold/warm layers to deploy hydrophone buoys at intersecting arrival delays.\n   - 10+ continental shelf canyon, polar halocline & trench relay scenarios with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/sonar-buoy_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Placing buoys along refracted sound paths localizes silent targets using hyperbolic TDOA fixes.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Lantern Slide' — Limelight Oxyhydrogen Glow, Condenser Rack & Dissolving-View Cue",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a Victorian magic-lantern dual-projector showmanship arcade juggling dual limelight gas valves and rack-focus crossfades.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/lantern-slide_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Arcade`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Twin-lens cat-eye iris shutter fades coordinated with lime-cylinder rotation and oxyhydrogen flame mix so transitions stay bright without soot cracks.\n   - 10+ illustrated travelogue & Phantasmagoria theatre programs with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/lantern-slide_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Hitting smooth crossfade cues and balanced limelight pressure earns flawless audience applause.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Dry Stone' — Through-Stone Batter Wall, Hearting Fill & Frost-Heave Drain Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no mortarless fieldstone masonry puzzle modeling running-joint stagger, pinning wedges, and lateral soil frost-heave thrust.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/dry-stone_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `Puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - 2D rigid-polygon stone stacking solver penalizing running vertical joints and hollow voids until hearting wedges lock every course tight.\n   - 10+ Pennine terraced slope, stile step & cheek-end field wall challenges with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `lucideIcon`, `description`, `author`, `github`, `role`, `tags`, `featured`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/dry-stone_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Breaking vertical joints, placing long through-stones, and wedging hearting prevents wall slump.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[Feature/Audio]: 2D Bilinear Wavetable Spectral Frame Morphing & Phase-Aligned Synth",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **2D Bilinear Wavetable Spectral Morphing** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/wavetable-morph-2d.js` and `assets/css/wavetable-morph-2d.css` (300+ LOC combined):\n   - Implement 2D grid (`frames X x frames Y`) bilinear wave interpolation, FFT additive band-limited harmonic mipmap tables (preventing Nyquist aliasing at high pitches), real-time 2D XY pad + 3D stacked waveform canvas, and Web Audio ScriptProcessor/AudioWorklet fallback oscillator.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-wavetable-morph-2d.js` (`node:test`) verifying bilinear frame interpolation exactness, band-limited harmonic truncation at Nyquist, and zero NaN sample output.\n\n## Acceptance Criteria\n- [ ] Dragging the XY morph pad smoothly morphs harmonics on a 3D waterfall waveform plot with live sound.\n- [ ] Unit test `scripts/test-wavetable-morph-2d.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Audio]: Band-Limited FM Through-Zero Phase Modulation & Bessel Harmonic Explorer",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Through-Zero FM & Bessel Spectrum Explorer** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/through-zero-fm.js` and `assets/css/through-zero-fm.css` (300+ LOC combined):\n   - Implement negative-frequency-capable through-zero phase modulation engine, theoretical $J_n(\\beta)$ Bessel function sideband predictor overlay, feedback stability clipper, and interactive operator index vs. frequency-ratio canvas.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-through-zero-fm.js` (`node:test`) verifying exact phase sign reversal continuity across zero instantaneous frequency and Bessel sideband amplitude sum accuracy.\n\n## Acceptance Criteria\n- [ ] Modulation index sliders match theoretical Bessel sideband bars cleanly against live FFT spectrum peaks.\n- [ ] Unit test `scripts/test-through-zero-fm.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Audio]: Cubic Farrow-Structure Fractional Delay & Sub-Sample Pitch Interpolator",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Farrow Polynomial Fractional Delay Interpolator** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/farrow-fractional-delay.js` and `assets/css/farrow-fractional-delay.css` (300+ LOC combined):\n   - Implement 4-tap cubic Lagrange polynomial Farrow FIR matrix (`c0 + mu*(c1 + mu*(c2 + mu*c3))`), continuous sub-sample modulation (`tau = N + mu`) eliminating zipper noise in swept comb/chorus lines, magnitude-error vs. allpass Thiran overlay, and Web Audio chorus/flange auditioner.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-farrow-fractional-delay.js` (`node:test`) verifying exact unity DC sum across arbitrary `mu in [0, 1)`, linear-ramp group-delay fractional shift check, and bounded filter output.\n\n## Acceptance Criteria\n- [ ] Modulating fractional delay displays smooth sub-sample waveform interpolation alongside a live phase/magnitude error plot and Web Audio comb sweep.\n- [ ] Unit test `scripts/test-farrow-fractional-delay.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Audio]: Cytomic TPT Zero-Delay-Feedback State-Variable Filter Morph & Pole Plotter",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **TPT Zero-Delay-Feedback State-Variable Filter** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/zdf-svf-filter.js` and `assets/css/zdf-svf-filter.css` (300+ LOC combined):\n   - Implement Andrew Simper trapezoidal-integration (TPT) topology-preserving transform SVF with continuous LP->BP->HP morphing, Nyquist-stable high-Q self-oscillation, complex z-plane pole-zero plot, and magnitude/phase Bode curve.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-zdf-svf-filter.js` (`node:test`) verifying trapezoidal state-variable passband conservation, resonance boundedness across sample-rate sweep, and LP+HP=allpass energy relations.\n\n## Acceptance Criteria\n- [ ] Morphing cutoff and Q smoothly bends the z-plane poles and real-time audio sweep without blowup at Nyquist.\n- [ ] Unit test `scripts/test-zdf-svf-filter.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Audio]: Mel-Frequency Cepstral Coefficient (MFCC) Triangular Filterbank Analyzer",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **MFCC Mel-Scale Filterbank & Liftering Analyzer** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/mfcc-mel-cepstrum.js` and `assets/css/mfcc-mel-cepstrum.css` (300+ LOC combined):\n   - Implement pre-emphasis high-pass filter, Hann STFT power spectrum, 26 overlapping triangular Mel-warped bandpass filters (`2595*log10(1+f/700)`), log-energy DCT-II transform extracting MFCCs `c0..c12`, sinusoidal cepstral liftering, and Web Audio synth test tones.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-mfcc-mel-cepstrum.js` (`node:test`) verifying strict triangular filter sum/overlap weights, exact DCT-II energy conservation, and monotonic Hz-to-Mel bijection.\n\n## Acceptance Criteria\n- [ ] Playing vocal/percussive test tones renders the 26 triangular Mel filters alongside live MFCC coefficient heatmap bars.\n- [ ] Unit test `scripts/test-mfcc-mel-cepstrum.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Audio]: Polyphase Multirate Halfband FIR Decimator & Noble-Identity Sample-Rate Converter",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Polyphase Multirate Decimator & Noble-Identity SRC** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/polyphase-multirate-src.js` and `assets/css/polyphase-multirate-src.css` (300+ LOC combined):\n   - Implement `M`-branch polyphase FIR commutator bank applying Noble Identities to perform zero-MAC-waste integer/rational `L/M` resampling alongside halfband symmetric zero-coefficient FIR design, Nyquist imaging/aliasing spectrum overlay, and Web Audio downsampling demo.\n2. Pure Vanilla JS + Web Audio API, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-polyphase-multirate-src.js` (`node:test`) verifying strict bitwise equivalence between naive filter-then-downsample and commutative polyphase branch output plus halfband even-zero coeff symmetry.\n\n## Acceptance Criteria\n- [ ] Toggling Direct Downsample vs. Polyphase Anti-Alias clearly suppresses Nyquist imaging foldback spikes on swept chirp tones.\n- [ ] Unit test `scripts/test-polyphase-multirate-src.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Graphics]: Non-Uniform B-Spline Cox-de Boor Evaluation & Knot Insertion Canvas",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Cox-de Boor Non-Uniform B-Spline Studio** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/bspline-deboor-studio.js` and `assets/css/bspline-deboor-studio.css` (300+ LOC combined):\n   - Implement Cox-de Boor basis functions (`N_{i,p}(u)`), Boehm single knot insertion (splitting control hulls while keeping the curve identical), clamped vs. periodic uniform knot vector builders, and interactive degree `p=1..4` control-polygon canvas.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-bspline-deboor-studio.js` (`node:test`) verifying partition-of-unity sum (`sum(N_{i,p}(u)) == 1`), invariance of curve points before/after Boehm knot insertion, and clamped endpoint interpolation.\n\n## Acceptance Criteria\n- [ ] Clicking Insert Knot adds a new draggable control point while the evaluated B-spline curve stays geometrically pixel-identical.\n- [ ] Unit test `scripts/test-bspline-deboor-studio.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Graphics]: Halton vs. Sobol Low-Discrepancy Blue-Noise Sampler & Star-Discrepancy Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Sobol, Halton & Blue-Noise Monte Carlo Sampler** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/sobol-discrepancy-lab.js` and `assets/css/sobol-discrepancy-lab.css` (300+ LOC combined):\n   - Implement Sobol Gray-code bit-XOR direction-number generator, prime-base van der Corput Halton sequence, Mitchell Best-Candidate blue-noise solver, L2 star-discrepancy evaluator, and Monte Carlo integration convergence chart.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-sobol-discrepancy-lab.js` (`node:test`) verifying exact Gray-code Sobol bit orthogonality, lower star-discrepancy vs. uniform PRNG, and deterministic sequence repeatability.\n\n## Acceptance Criteria\n- [ ] Comparing PRNG vs. Halton vs. Sobol vs. Blue Noise plots sample distributions, FFT power rings, and convergence curves.\n- [ ] Unit test `scripts/test-sobol-discrepancy-lab.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Graphics]: Bicubic Hermite & Transfinite Coons Patch Surface Blending Grid",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Bilinear & Bicubic Coons Patch Interpolator** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/coons-patch-tessellator.js` and `assets/css/coons-patch-tessellator.css` (300+ LOC combined):\n   - Implement four-boundary bilinear and bicubic Hermite Coons Patch interpolation (`P_u + P_v - P_uv`) across interactively sculpted cubic boundary splines, isometric wireframe projector, Gaussian curvature color map, and UV grid slider.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-coons-patch-tessellator.js` (`node:test`) verifying exact boundary curve agreement at `u=0,1` and `v=0,1`, corner twist term consistency, and bounded tessellation indices.\n\n## Acceptance Criteria\n- [ ] Dragging any of the four perimeter spline handles smoothly warps the interior transfinite Coons surface mesh.\n- [ ] Unit test `scripts/test-coons-patch-tessellator.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Graphics]: Jump-Flooding Weighted Centroidal Voronoi (JFA-LBG) Stippling Studio",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Jump-Flooding Lloyd Centroidal Voronoi Stippler** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/jfa-voronoi-stippler.js` and `assets/css/jfa-voronoi-stippler.css` (300+ LOC combined):\n   - Implement `O(log N)` Jump-Flooding Algorithm (JFA) discrete Euclidean Voronoi diagram generator paired with weighted Lloyd relaxation steps (`+1`, `+10`, `Auto-Converge`) producing crisp stipple portraits from luminance density maps.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-jfa-voronoi-stippler.js` (`node:test`) verifying accurate Voronoi cell seed assignment convergence vs. brute-force distance checks on test grid and monotonically decreasing energy.\n\n## Acceptance Criteria\n- [ ] Stepping JFA + Lloyd iterations visibly relaxes cluttered dots into organic stipple engraving patterns.\n- [ ] Unit test `scripts/test-jfa-voronoi-stippler.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Graphics]: Greiner-Hormann Concave Self-Intersecting Polygon Boolean Clipper",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Greiner-Hormann Arbitrary Polygon Boolean Engine** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/greiner-hormann-clipper.js` and `assets/css/greiner-hormann-clipper.css` (300+ LOC combined):\n   - Implement Greiner-Hormann doubly-linked intersection-node insertion with entry/exit polarity toggling (`Union`, `Intersection`, `Difference A-B`, `XOR`), perturbed degenerate vertex-edge tie-breaking, and multi-hole interactive draggable polygon editor.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-greiner-hormann-clipper.js` (`node:test`) verifying signed area preservation (`Area(A u B) + Area(A n B) = Area(A) + Area(B)`), winding consistency, and star/bowtie self-intersection support.\n\n## Acceptance Criteria\n- [ ] Dragging non-convex multi-point polygons live reveals intersection nodes with entry/exit labels and shaded Boolean results.\n- [ ] Unit test `scripts/test-greiner-hormann-clipper.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Graphics]: EPX / Scale2x & HQ2x Pattern-Edge Pixel-Art Upscaling Kernel Bench",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **EPX / Scale2x Pixel-Art Edge Scaling Workbench** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/pixel-epx-scale2x.js` and `assets/css/pixel-epx-scale2x.css` (300+ LOC combined):\n   - Implement Eric Johnston EPX (`2x`), AdvMAME `Scale2x` / `Scale3x`, and gradient-threshold diagonal-interpolation 2x scaler operating on editable 16x16 / 32x32 sprite canvases with Nearest-Neighbor vs. EPX vs. Split-Slider split comparison.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-pixel-epx-scale2x.js` (`node:test`) verifying exact `2W x 2H` output buffer dimensions, flat-region color preservation, and clean 45-deg diagonal stair-step smoothing.\n\n## Acceptance Criteria\n- [ ] Drawing stair-step diagonal pixel sprites live reveals rounded razor-clean EPX vector-like curves beside raw pixels.\n- [ ] Unit test `scripts/test-pixel-epx-scale2x.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Physics]: Clothoid Euler Spiral Curvature Transition & Lateral G-Force Rollercoaster Designer",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Clothoid Euler Spiral Transition Designer** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/clothoid-track-builder.js` and `assets/css/clothoid-track-builder.css` (300+ LOC combined):\n   - Implement high-accuracy Fresnel sine/cosine Taylor-rational series integrator solving Cornu clothoid tangents (`kappa(s) = k * s`), track continuity joiner between straights and circular arcs, and animated coaster-car lateral jerk gauge.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-clothoid-track-builder.js` (`node:test`) verifying Fresnel `C(t), S(t)` symmetry/limit convergence toward `0.5`, C2 curvature continuity at clothoid joins, and bounded speed profiles.\n\n## Acceptance Criteria\n- [ ] Swapping circular corners for clothoid spirals visibly eliminates lateral G-force jerk spikes on the live cart telemetry plot.\n- [ ] Unit test `scripts/test-clothoid-track-builder.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Physics]: Hele-Shaw Viscous Fingering Saffman-Taylor Instability Diffusion Front Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Saffman-Taylor Viscous Fingering DLA Simulator** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/viscous-fingering-lab.js` and `assets/css/viscous-fingering-lab.css` (300+ LOC combined):\n   - Implement coupled Poisson pressure-Laplacian SOR solver + curvature-regulated surface tension DLA/interface growth across radial & rectilinear Hele-Shaw channels comparing low vs. high viscosity ratio (`mu1/mu2`) branching.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-viscous-fingering-lab.js` (`node:test`) verifying harmonic Laplace pressure residual decay under SOR relaxation and deterministic branching fractal dimension estimates.\n\n## Acceptance Criteria\n- [ ] Raising viscosity contrast fractures smooth circular fluid injection into fractal branching Saffman-Taylor fingers.\n- [ ] Unit test `scripts/test-viscous-fingering-lab.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Physics]: Bunimovich Stadium & Sinai Billiard Phase-Space Poincare Section Explorer",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Chaotic Billiard & Birkhoff Poincare Section Lab** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/chaotic-billiard-poincare.js` and `assets/css/chaotic-billiard-poincare.css` (300+ LOC combined):\n   - Implement analytical circle/line billiard collision finder across Circle, Elliptical, Sinai-dispersing, and Bunimovich Stadium boundaries, plotting dual trajectory trails vs. live Birkhoff boundary `(arcLength s, sin(alpha))` Poincare phase-space map.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-chaotic-billiard-poincare.js` (`node:test`) verifying exact specular reflection normal dot preservation, perimeter arc-length parameterization `[0, 1)`, and kinetic energy invariance.\n\n## Acceptance Criteria\n- [ ] Switching from Ellipse (smooth KAM curves) to Stadium (ergodic chaos) fills the Birkhoff phase map before your eyes.\n- [ ] Unit test `scripts/test-chaotic-billiard-poincare.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Physics]: Ornstein-Uhlenbeck Mean-Reverting Brownian Drift & Fokker-Planck Envelope Sim",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Ornstein-Uhlenbeck Stochastic Process & Fokker-Planck Lab** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/ornstein-uhlenbeck-drift.js` and `assets/css/ornstein-uhlenbeck-drift.css` (300+ LOC combined):\n   - Implement exact analytical Euler-Maruyama & stationary Gaussian transition sampler (`dX = theta*(mu - X)*dt + sigma*dW`) generating 64 simultaneous ensemble paths alongside theoretical `+/- 2 sigma_eq` Fokker-Planck stationary probability density histogram.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-ornstein-uhlenbeck-drift.js` (`node:test`) verifying stationary mean convergence to `mu` and variance convergence to `sigma^2 / (2 * theta)` across large ensembles.\n\n## Acceptance Criteria\n- [ ] Adjusting mean-reversion rate theta squeezes ensemble paths rapidly inside the analytical Gaussian stationary bell curve.\n- [ ] Unit test `scripts/test-ornstein-uhlenbeck-drift.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Physics]: Halbach Magnet Array Field-Line Canceller & Levitating Eddy-Brake Drag Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Halbach Magnet Array & Eddy-Current Brake Lab** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/halbach-field-solver.js` and `assets/css/halbach-field-solver.css` (300+ LOC combined):\n   - Implement analytic 2D magnetic dipole Biot-Savart superposition kernel computing flux vector field `B(x,y)`, interactive magnet polarization angle wheels demonstrating one-sided Halbach flux concentration, and speed-dependent `F ~ -v*B^2` copper-plate eddy braking.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-halbach-field-solver.js` (`node:test`) verifying measurable one-sided Halbach flux enhancement ratio (`>2.0x` strong-side vs. canceled-side magnitude) and finite dipole singularity guard.\n\n## Acceptance Criteria\n- [ ] Rotating Halbach magnet poles 90 degrees visibly cancels the top magnetic field while doubling flux below.\n- [ ] Unit test `scripts/test-halbach-field-solver.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Physics]: Form-Finding Force-Density Tensegrity Bar-Strut Equilibrium Relaxation Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Force-Density Method Tensegrity Solver** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/tensegrity-force-density.js` and `assets/css/tensegrity-force-density.css` (300+ LOC combined):\n   - Implement Schek linear force-density matrix equilibrium solver (`L_q * x = p`) alongside explicit Verlet damped spring/strut relaxation for 2D/3D-projected Snelson X-modules and 3-strut tensegrity prisms with live external load poking.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-tensegrity-force-density.js` (`node:test`) verifying exact equilibrium residual minimization (`||F_net|| < eps`), positive tension cable invariants, and strut length preservation.\n\n## Acceptance Criteria\n- [ ] Adjusting cable force-densities snaps floating compression struts into crisp self-stressed equilibrium geometry.\n- [ ] Unit test `scripts/test-tensegrity-force-density.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Algorithms]: Welzl Expected O(n) Randomized Minimal Enclosing Disc Recursion Visualizer",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Welzl Expected O(n) Smallest Enclosing Circle Solver** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/welzl-min-disc.js` and `assets/css/welzl-min-disc.css` (300+ LOC combined):\n   - Implement Fisher-Yates randomized incremental Welzl algorithm with exact 2-point diameter & 3-point circumcircle boundary predicates (`|R| <= 3`), interactive step-through recursion stack inspector, and live point drag/add canvas.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-welzl-min-disc.js` (`node:test`) verifying containment invariant (`dist(p_i, center) <= radius + 1e-6` for all points) and minimal radius optimality vs. exhaustive triple search.\n\n## Acceptance Criteria\n- [ ] Stepping Welzl recursion highlights shifting boundary constraint pairs/triples as points toggle inside or expand the circle.\n- [ ] Unit test `scripts/test-welzl-min-disc.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Algorithms]: Dual-Table Cuckoo Hashing Stash Overflow, Kick Cycles & Load Threshold Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Dual-Table Cuckoo Hashing Eviction & Stash Visualizer** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/cuckoo-hashing-tables.js` and `assets/css/cuckoo-hashing-tables.css` (300+ LOC combined):\n   - Implement twin-table (`h1(k)`, `h2(k)`) open-addressing Cuckoo hash table with configurable loop bound, optional constant-size overflow stash, animated bounce-kick chain arrows between buckets, and empirical rehash load-factor threshold plotter.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-cuckoo-hashing-tables.js` (`node:test`) verifying strict `O(1)` lookup membership invariant across 1000 randomized insert/delete keys, cycle trigger detection, and clean table rehash growth.\n\n## Acceptance Criteria\n- [ ] Inserting collisions triggers visible ping-pong eviction arrows across Table 1 and Table 2 until slots settle or rehash.\n- [ ] Unit test `scripts/test-cuckoo-hashing-tables.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Algorithms]: Johnson All-Pairs Shortest Paths Bellman-Ford Potential Reweighting & Sparse Dijkstra",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Johnson Negative-Weight Reweighting APSP Engine** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/johnson-reweight-apsp.js` and `assets/css/johnson-reweight-apsp.css` (300+ LOC combined):\n   - Implement super-source Bellman-Ford potential calculation (`h[v]`) detecting negative cycles cleanly, non-negative edge reweighting transform (`w' = w + h[u] - h[v]`), per-vertex sparse Dijkstra passes, original distance un-shifting, and step-by-step potential overlay graph.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-johnson-reweight-apsp.js` (`node:test`) verifying exact APSP distance matrix agreement against Floyd-Warshall across signed graphs and explicit negative-cycle rejection.\n\n## Acceptance Criteria\n- [ ] Toggling Original vs. Reweighted views visually turns negative edges positive without changing shortest-path trees.\n- [ ] Unit test `scripts/test-johnson-reweight-apsp.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Algorithms]: Height-Balanced AVL Tree Single LL/RR & Double LR/RL Rotation Animator",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **AVL Self-Balancing Binary Tree Rotation Bench** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/avl-rotation-balance.js` and `assets/css/avl-rotation-balance.css` (300+ LOC combined):\n   - Implement recursive height & balance-factor AVL insertion/deletion distinguishing all four imbalance cases (`LL`, `RR`, `LR`, `RL`) with explicit rotation queue trace events, interactive balance-factor node badges (`-1, 0, +1`), and binary SVG/Canvas tree layout.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-avl-rotation-balance.js` (`node:test`) verifying strict BST sorted in-order traversal plus `|h(L) - h(R)| <= 1` AVL invariant after 500 mixed random insertions and deletions.\n\n## Acceptance Criteria\n- [ ] Inserting keys violating `|bf| <= 1` triggers labeled `LL/RR/LR/RL` rotation snapshots you can scrub backward and forward.\n- [ ] Unit test `scripts/test-avl-rotation-balance.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Algorithms]: Monotone Chain vs. Chan Output-Sensitive O(n log h) Convex Hull Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Chan Output-Sensitive O(n log h) Convex Hull** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/chan-convex-hull.js` and `assets/css/chan-convex-hull.css` (300+ LOC combined):\n   - Implement Timothy Chan hybrid hull solver combining `m`-sized Graham-scan mini-hulls with Jarvis binary-search tangent steps (`m = 2^(2^t)` doubling), stepping through mini-hull tangent rays vs. Andrew Monotone Chain side-by-side.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-chan-convex-hull.js` (`node:test`) verifying exact hull vertex equality with Andrew Monotone Chain across collinear boundaries, duplicates, and interior dense clusters.\n\n## Acceptance Criteria\n- [ ] Placing 500 interior points shows Chan algorithm finding small outer hulls cleanly without wasting work inside.\n- [ ] Unit test `scripts/test-chan-convex-hull.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Algorithms]: Tarjan Low-Link Undirected Bridges, Articulation Points & Biconnected Block-Cut Tree",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Tarjan Bridges & Articulation Points Analyzer** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/bridges-articulation-dfs.js` and `assets/css/bridges-articulation-dfs.css` (300+ LOC combined):\n   - Implement DFS discovery-time (`tin`) and low-link (`low`) tracker finding every undirected cut-edge (bridge), cut-vertex (articulation point), and edge-biconnected / block-cut component over an interactive node-edge graph canvas with edge-delete fragility testing.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-bridges-articulation-dfs.js` (`node:test`) verifying exhaustive verification removing each flagged bridge increases connected components whereas non-bridge removal preserves connectivity.\n\n## Acceptance Criteria\n- [ ] Clicking any highlighted red bridge edge severs the graph cleanly into disconnected islands while cycle edges hold fast.\n- [ ] Unit test `scripts/test-bridges-articulation-dfs.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Tools]: Pure-JS Windows BMP BITMAPFILEHEADER, BITMAPV5HEADER & Bottom-Up Row Padding Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **Pure-JS BMP/DIB Header & Scanline Alignment Lab** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/bmp-dib-header-lab.js` and `assets/css/bmp-dib-header-lab.css` (300+ LOC combined):\n   - Implement zero-dependency BMP parser supporting `BM` magic, BITMAPINFOHEADER (`40B`) vs. V4/V5 headers, 4-byte scanline stride padding math, BI_BITFIELDS RGBA channel bit-shift extraction, synthetic minimal 4x4 BMP generator, and pixel/hex map UI.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-bmp-dib-header-lab.js` (`node:test`) verifying exact 4-byte scanline padding formula (`Math.floor((bpp*w + 31)/32)*4`), top-down vs. bottom-up negative height handling, and 24/32bpp parsing.\n\n## Acceptance Criteria\n- [ ] Inspecting BMP buffers maps every header byte offset alongside the decoded DIB geometry and rendered pixel canvas.\n- [ ] Unit test `scripts/test-bmp-dib-header-lab.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Tools]: Pure-JS UTF-8 Overlong/Surrogate Validator, UTF-16BE/LE BOM & Grapheme Inspector",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **UTF-8 Byte Stream & UTF-16 Surrogate Debugger** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/utf8-codepoint-validator.js` and `assets/css/utf8-codepoint-validator.css` (300+ LOC combined):\n   - Implement RFC 3629 strict UTF-8 state-machine decoder flagging invalid continuation bytes, overlong encodings (`0xC0 0xAF`), out-of-range >`U+10FFFF` sequences, and UTF-16 surrogate pairs, alongside bit-level `10xxxxxx` layout breakdown.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-utf8-codepoint-validator.js` (`node:test`) verifying rejection of overlong/lone-surrogate byte vectors and exact multi-byte codepoint roundtrips for ASCII, BMP, and supplementary planes.\n\n## Acceptance Criteria\n- [ ] Pasting raw hex byte streams highlights valid multi-byte leaders vs. exact byte offsets of RFC 3629 UTF-8 violations.\n- [ ] Unit test `scripts/test-utf8-codepoint-validator.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Tools]: Pure-JS XML 1.0 Streaming State-Machine Tokenizer, Entity Ref & Closing-Tag Validator",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **XML 1.0 Streaming Lexer & Well-Formedness Lab** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/xml-tokenizer-wellformed.js` and `assets/css/xml-tokenizer-wellformed.css` (300+ LOC combined):\n   - Implement zero-dependency character-by-character XML 1.0 lexer emitting `PROLOG`, `OPEN_TAG`, `ATTR`, `CDATA`, `COMMENT`, `TEXT`, `CLOSE_TAG` tokens, mismatched nesting tag stack diagnostics with line/column pointers, and predefined entity resolver (`&lt;`, `&#x...`).\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-xml-tokenizer-wellformed.js` (`node:test`) verifying exact unclosed-tag/mismatched-tag line reporting, strict duplicate-attribute detection, and literal CDATA preservation.\n\n## Acceptance Criteria\n- [ ] Editing XML highlights matched tag pairs, tokenizes attributes/CDATA blocks cleanly, and flags unbalanced trees.\n- [ ] Unit test `scripts/test-xml-tokenizer-wellformed.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Tools]: Pure-JS JSON5 Trailing-Comma, Unquoted Identifier Key & Block-Comment AST Transpiler",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **JSON5 Lexer, AST & Strict-JSON Transpiler** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/json5-comments-lexer.js` and `assets/css/json5-comments-lexer.css` (300+ LOC combined):\n   - Implement recursive-descent JSON5 parser supporting single/multi-line comments, trailing commas, single-quoted & multi-line strings, ECMAScript identifier keys, hex numbers/Infinity/NaN literals, and live JSON5-to-strict-JSON diff transpiler.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-json5-comments-lexer.js` (`node:test`) verifying exact error reporting on unterminated block comments, roundtrip preservation of nested arrays/objects, and strict JSON sanitization output.\n\n## Acceptance Criteria\n- [ ] Typing relaxed JSON5 syntax renders live syntax-token badges on the left and clean RFC 8259 strict JSON on the right.\n- [ ] Unit test `scripts/test-json5-comments-lexer.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Tools]: Pure-JS RFC 7693 BLAKE2s 10-Round Quarter-Round G-Mixing & Keyed MAC Debugger",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **RFC 7693 BLAKE2s 10-Round Quarter-Round Workbench** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/blake2s-compression-lab.js` and `assets/css/blake2s-compression-lab.css` (300+ LOC combined):\n   - Implement pure-JS RFC 7693 BLAKE2s (`32-bit` words, `SIGMA` permutation schedule, unkeyed/keyed MAC + personalization parameter block), interactive round `0..9` state vector `v[0..15]` XOR diff heatmap, and RFC 7693 self-test vector checker.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-blake2s-compression-lab.js` (`node:test`) verifying exact RFC 7693 known-answer digests (`\"\"`, `\"abc\"`, keyed 32-byte vector) and single-bit avalanche diffusion counts.\n\n## Acceptance Criteria\n- [ ] Stepping through BLAKE2s rounds visualizes `v[0..15]` quarter-round mixing bits flip across messages in real time.\n- [ ] Unit test `scripts/test-blake2s-compression-lab.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/Tools]: Polynomial Bit-Shift CRC-8/CRC-16-CCITT/CRC-32 Table Generator & Hamming Syndrome Lab",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a pure-Vanilla interactive **CRC Polynomial Bit-Shift & Error Syndrome Lab** workbench for arcade engineers and contributors.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/crc-polynomial-syndrome.js` and `assets/css/crc-polynomial-syndrome.css` (300+ LOC combined):\n   - Implement parameterized GF(2) CRC calculator supporting arbitrary generator polynomials (`CRC-8`, `CRC-16-MODBUS`, `CRC-16-CCITT-FALSE`, `CRC-32`), 256-entry lookup table exporter, bit-flip fault injector proving single/burst error detection, and step-by-step XOR shift trace UI.\n2. Pure Vanilla JS + Canvas/DOM/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-crc-polynomial-syndrome.js` (`node:test`) verifying canonical `\"123456789\"` check vectors for CRC-8 (`0xF4`), CRC-16/CCITT-FALSE (`0x29B1`), and MODBUS (`0x4B37`), plus single-bit error detection.\n\n## Acceptance Criteria\n- [ ] Flipping any bit in the payload highlights the nonzero CRC remainder syndrome and polynomial division XOR steps.\n- [ ] Unit test `scripts/test-crc-polynomial-syndrome.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UI]: Hover/Click Quick Specs Strip Showing Estimated Session Length & Save Status on Cards",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nBrowsing cards gives no immediate visual cue on whether a game saves high scores locally or fits a quick 2-minute vs. longer session.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/card-session-badge.js` and `assets/css/card-session-badge.css` (150-230 LOC combined):\n   - Implement lightweight deterministic card metadata badge builder inspecting category, difficulty/controls, and existing local score keys to format clean session & save-status pills.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-card-session-badge.js` (`node:test`) verifying deterministic session-duration bucket classification, saved-score detection, and HTML-safe attribute rendering.\n\n## Acceptance Criteria\n- [ ] Cards cleanly display compact SVG-badged indicators (`Quick Play`, `High Score Saved`) without visual clutter.\n- [ ] Unit test `scripts/test-card-session-badge.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UI]: Inline Non-Blocking \"Copied!\" Tooltip Anchor Beside Shareable URL & Playlist Buttons",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nCopy buttons currently lack localized visual confirmation right beside the clicked button, forcing users to scan down for floating toasts.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/inline-copy-tooltip.js` and `assets/css/inline-copy-tooltip.css` (150-230 LOC combined):\n   - Implement accessible transient inline copy-confirmation popover helper attaching near any copy trigger (`Copied!`, `aria-live=\"polite\"`) with automatic timeout cleanup and overlap prevention.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-inline-copy-tooltip.js` (`node:test`) verifying timer reset on rapid repeated clicks, DOM element cleanup, and fallback when Clipboard API rejects.\n\n## Acceptance Criteria\n- [ ] Clicking any Copy Link or Playlist Code button shows a crisp `\"Copied!\"` bubble anchored right above the trigger.\n- [ ] Unit test `scripts/test-inline-copy-tooltip.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UI]: Crisp Inline SVG Arcade Cabinet Empty-State Artwork When Saved/Recent Lists Are Empty",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nEmpty Favorites or Recent Play sections show plain unstyled text instead of cohesive themed empty-state guidance.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/empty-shelf-artwork.js` and `assets/css/empty-shelf-artwork.css` (150-230 LOC combined):\n   - Implement pure inline-SVG (zero-emoji) vector arcade-cabinet empty-state renderer with context-aware headline and one-click `\"Explore Popular\"` action hook.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-empty-shelf-artwork.js` (`node:test`) verifying valid SVG markup generation per shelf type (`favorites`, `recent`, `search`), XSS escaping, and zero Unicode emojis.\n\n## Acceptance Criteria\n- [ ] Empty Favorites or filter results show a clean crisp arcade vector illustration with a working call-to-action button.\n- [ ] Unit test `scripts/test-empty-shelf-artwork.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UI]: Game Modal Viewport Stage Percent Zoom Stepper (`75%` / `100%` / `125%` / `Fit`)",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nCanvas games rendered at fixed low pixel dimensions can feel too cramped on 4K displays or too tall on compact netbook screens.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/modal-viewport-zoom.js` and `assets/css/modal-viewport-zoom.css` (150-230 LOC combined):\n   - Implement persisted scale-preset stepper (`75%`, `100%`, `125%`, `Fit`) transforming the active game stage wrapper cleanly without breaking iframe pointer alignment.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-modal-viewport-zoom.js` (`node:test`) verifying preset cycle ordering, invalid scale fallback to `Fit`, and `localStorage` persistence.\n\n## Acceptance Criteria\n- [ ] Stepping Zoom Scale inside the game modal header smoothly scales the game frame with live percentage badge feedback.\n- [ ] Unit test `scripts/test-modal-viewport-zoom.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UI]: Header \"What's New\" Unread Build Dot Indicator with Dismissible Release Summary Drawer",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nReturning players miss newly landed platform tools, shortcuts, or major waves unless an explicit subtle changelog cue highlights recent milestones.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/whats-new-drawer.js` and `assets/css/whats-new-drawer.css` (150-230 LOC combined):\n   - Implement versioned `localStorage` seen-milestone tracker powering a small unread pulse dot and clean dismissible modal/drawer listing concise milestone highlights.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-whats-new-drawer.js` (`node:test`) verifying version comparison unread logic, mark-as-read persistence, and Escape/backdrop close handling.\n\n## Acceptance Criteria\n- [ ] New milestone versions show an unobtrusive header dot that clears permanently once the changelog drawer is viewed.\n- [ ] Unit test `scripts/test-whats-new-drawer.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UX]: Press-and-Hold (800ms) Radial Progress Guard on Destructive Clear/Reset Buttons",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nAccidental single clicks on \"Clear Favorites\" or \"Reset Scores\" can wipe user progress even when users skim past fast confirmations.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/hold-to-reset-guard.js` and `assets/css/hold-to-reset-guard.css` (150-230 LOC combined):\n   - Implement pointer/keyboard hold-to-confirm (`Space`/`Enter`/Pointer) progress controller requiring 800ms sustained hold to fire destructive callbacks and canceling cleanly on early release.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-hold-to-reset-guard.js` (`node:test`) verifying fractional progress computation `0..1`, early pointerup cancellation, and exact threshold callback execution.\n\n## Acceptance Criteria\n- [ ] Holding a destructive button fills an SVG ring over 800ms before triggering; releasing early safely aborts.\n- [ ] Unit test `scripts/test-hold-to-reset-guard.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UX]: Preserve Category Filter & Scroll Position Snapshot Across Single-Game Modal Trips",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nOpening and exiting a game midway down the 350+ catalog grid or switching back from subpages loses exact filter and vertical scroll context.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/catalog-scroll-memory.js` and `assets/css/catalog-scroll-memory.css` (150-230 LOC combined):\n   - Implement lightweight session-scoped filter + scroll-Y snapshot serializer storing/restoring category, search query, and `scrollY` safely with staleness expiry.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-catalog-scroll-memory.js` (`node:test`) verifying TTL snapshot expiration check, invalid numeric coordinate clamping, and corrupted `sessionStorage` recovery.\n\n## Acceptance Criteria\n- [ ] Closing a game modal or returning from Docs restores the exact previous filter state and scroll position cleanly.\n- [ ] Unit test `scripts/test-catalog-scroll-memory.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UX]: Did-You-Mean Damerau-Levenshtein Single-Typo Suggestion Chip for Zero-Match Queries",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nMisspelling a single letter in a game name (`\"monotpye\"`, `\"lazer\"`) shows zero matches instead of suggesting the closest real title.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/search-typo-suggest.js` and `assets/css/search-typo-suggest.css` (150-230 LOC combined):\n   - Implement fast bounded Damerau-Levenshtein / optimal-string-alignment finder scanning registry titles & authors to return up to 3 closest suggestions (`edit distance <= 2`).\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-search-typo-suggest.js` (`node:test`) verifying exact transposition distance (`\"ab\" <-> \"ba\" = 1`), distance threshold pruning, and zero-match ranking stability.\n\n## Acceptance Criteria\n- [ ] Misspelling a title surfaces clickable `\"Did you mean: ...\"` suggestion pills that apply the corrected search instantly.\n- [ ] Unit test `scripts/test-search-typo-suggest.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/UX]: Lightweight Recently Used Tag Strip Below Search Input for Rapid Re-Filtering",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nPlayers hopping between favorite genres (`Physics`, `Puzzle`, `Rhythm`) repeatedly re-open tag drawers instead of clicking recent tag shortcuts.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/recent-tags-rail.js` and `assets/css/recent-tags-rail.css` (150-230 LOC combined):\n   - Implement deduplicated FIFO/LRU queue (`max 6` items) persisting recently clicked category/tag chips with individual dismiss (`x`) and instant re-apply triggers.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-recent-tags-rail.js` (`node:test`) verifying case-insensitive deduplication moving reused tags to front, strict 6-item cap, and single-item removal.\n\n## Acceptance Criteria\n- [ ] Filtering by a tag pins it cleanly in a subtle 6-chip recent rail for effortless one-click toggling later.\n- [ ] Unit test `scripts/test-recent-tags-rail.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/A11y]: Windows High-Contrast Forced-Colors (`forced-colors: active`) Card & SVG Adapter",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nIn OS High Contrast / Forced Colors mode, transparent borders and box-shadow card edges vanish, leaving game cards and modal buttons visually blended.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/a11y-forced-colors-sync.js` and `assets/css/a11y-forced-colors-sync.css` (150-230 LOC combined):\n   - Implement media-query listener (`(forced-colors: active)`) and opt-in simulation toggle applying `@media (forced-colors: active)`-safe `CanvasText`/`Highlight`/`ButtonText` explicit 1px borders and SVG `currentColor` inheritance.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-a11y-forced-colors-sync.js` (`node:test`) verifying media query mock listener sync, preview toggle persistence, and clean stylesheet class cleanup.\n\n## Acceptance Criteria\n- [ ] Under OS Forced Colors or simulation toggle, every game card, chip, and SVG icon retains crisp visible system borders.\n- [ ] Unit test `scripts/test-a11y-forced-colors-sync.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/A11y]: Comfortable 65ch Reading Measure Limiter Toggle on Docs, FAQ & About Pages",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nWide 1440px+ monitors stretch prose lines on Docs and Contribution guidelines past 120 characters, causing line-tracking eye strain.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/a11y-reading-measure.js` and `assets/css/a11y-reading-measure.css` (150-230 LOC combined):\n   - Implement persisted `a11y-reading-measure` class constraining prose paragraphs and guide lists to optimal `62ch-68ch` centered columns without shrinking code/tables.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-a11y-reading-measure.js` (`node:test`) verifying default off vs. enabled state persistence, safe multi-page init without target DOM crashes, and class toggling.\n\n## Acceptance Criteria\n- [ ] Enabling Reading Measure narrows long documentation blocks to comfortable book-width columns while keeping tables intact.\n- [ ] Unit test `scripts/test-a11y-reading-measure.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/A11y]: Global Ambient Motion Freeze Toggle Halting Background Starfields & Hover Shimmers",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nVestibular-sensitive users sometimes want active playable games unblocked while freezing decorative hub glow pulses, hero slides, and floating backgrounds.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/a11y-freeze-ambient.js` and `assets/css/a11y-freeze-ambient.css` (150-230 LOC combined):\n   - Implement persisted `a11y-freeze-ambient` controller exposing a `shouldAnimateAmbient()` guard plus CSS animation-play-state pause rules scoped strictly to decorative hub chrome.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-a11y-freeze-ambient.js` (`node:test`) verifying reduced-motion inheritance, explicit override precedence, and CSS/JS pause hook subscription notifications.\n\n## Acceptance Criteria\n- [ ] Turning on Freeze Ambient immediately stills pulsing background glows and hero slides without affecting launched games.\n- [ ] Unit test `scripts/test-a11y-freeze-ambient.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/Catalog]: Multi-Tag Jaccard Related Games Recommender Carousel Computed From Registry",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nGame info panels do not leverage weighted tag + category + mechanics keyword overlap to surface closely related hidden gems.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/catalog-tag-affinity.js` and `assets/css/catalog-tag-affinity.css` (150-230 LOC combined):\n   - Implement pure Jaccard + category-boost similarity scorer ranking candidate games by shared normalized tags and excluding the current game.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-catalog-tag-affinity.js` (`node:test`) verifying exact Jaccard `|A ∩ B| / |A ∪ B|` scoring accuracy, self-exclusion invariant, and stable alphabetical tie-breaking.\n\n## Acceptance Criteria\n- [ ] Opening any game info sheet cleanly shows top 4 related games ranked by shared genre & tag affinity.\n- [ ] Unit test `scripts/test-catalog-tag-affinity.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/Catalog]: Contributor Portfolio Summary Popover & Instant Author Filter Trigger",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nSeeing a game author name on a card does not summarize how many total ArcadeVerse titles that creator built or let players inspect their mini-portfolio.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/author-portfolio-filter.js` and `assets/css/author-portfolio-filter.css` (150-230 LOC combined):\n   - Implement pure author aggregation helper indexing total games, categories breakdown, and top-starred title per `github` handle (case-insensitive) powering a filterable portfolio pill.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-author-portfolio-filter.js` (`node:test`) verifying case-insensitive author grouping, deterministic category histogram counts, and safe missing-github fallback.\n\n## Acceptance Criteria\n- [ ] Clicking an author handle reveals their full portfolio stats and lets players filter the grid to all of their games.\n- [ ] Unit test `scripts/test-author-portfolio-filter.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/Catalog]: Smart Discovery Spin Button Prioritizing Unplayed & Non-Favorited Catalog Titles",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nGeneric random roulette can repeatedly pick titles a player already beat or bookmarked instead of prioritizing unplayed catalog gems.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/discovery-unplayed-spin.js` and `assets/css/discovery-unplayed-spin.css` (150-230 LOC combined):\n   - Implement pure weighted random picker excluding locally played (`arcadeverse_game_plays_*`) and favorited IDs first, falling back gracefully when all titles have been visited.\n2. Pure Vanilla JS/CSS3, zero external libs, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-discovery-unplayed-spin.js` (`node:test`) verifying strict exclusion of played/favorited IDs when unplayed candidates exist, seeded RNG determinism, and full-visited fallback.\n\n## Acceptance Criteria\n- [ ] Clicking Discovery Spin consistently launches fresh unplayed titles first without mutating the registry.\n- [ ] Unit test `scripts/test-discovery-unplayed-spin.js` passes cleanly under `node`."
+  }
+]
