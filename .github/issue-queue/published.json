@@ -5944,5 +5944,65 @@
     "title": "[Feature/Audio]: Mel-Frequency Cepstral Coefficient (MFCC) Triangular Filterbank Analyzer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3247",
     "published_at": "2026-12-13T17:06:42.152Z"
+  },
+  {
+    "number": 3248,
+    "title": "[Feature/Audio]: Polyphase Multirate Halfband FIR Decimator & Noble-Identity Sample-Rate Converter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3248",
+    "published_at": "2026-12-13T17:07:50.141Z"
+  },
+  {
+    "number": 3249,
+    "title": "[Feature/Graphics]: Non-Uniform B-Spline Cox-de Boor Evaluation & Knot Insertion Canvas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3249",
+    "published_at": "2026-12-13T17:07:55.760Z"
+  },
+  {
+    "number": 3250,
+    "title": "[Feature/Graphics]: Halton vs. Sobol Low-Discrepancy Blue-Noise Sampler & Star-Discrepancy Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3250",
+    "published_at": "2026-12-13T17:08:01.658Z"
+  },
+  {
+    "number": 3251,
+    "title": "[Feature/Graphics]: Bicubic Hermite & Transfinite Coons Patch Surface Blending Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3251",
+    "published_at": "2026-12-13T17:08:07.353Z"
+  },
+  {
+    "number": 3252,
+    "title": "[Feature/Graphics]: Jump-Flooding Weighted Centroidal Voronoi (JFA-LBG) Stippling Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3252",
+    "published_at": "2026-12-13T17:08:13.078Z"
+  },
+  {
+    "number": 3253,
+    "title": "[Feature/Graphics]: Greiner-Hormann Concave Self-Intersecting Polygon Boolean Clipper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3253",
+    "published_at": "2026-12-13T17:08:18.627Z"
+  },
+  {
+    "number": 3254,
+    "title": "[Feature/Graphics]: EPX / Scale2x & HQ2x Pattern-Edge Pixel-Art Upscaling Kernel Bench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3254",
+    "published_at": "2026-12-13T17:08:24.430Z"
+  },
+  {
+    "number": 3255,
+    "title": "[Feature/Physics]: Clothoid Euler Spiral Curvature Transition & Lateral G-Force Rollercoaster Designer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3255",
+    "published_at": "2026-12-13T17:08:30.012Z"
+  },
+  {
+    "number": 3256,
+    "title": "[Feature/Physics]: Hele-Shaw Viscous Fingering Saffman-Taylor Instability Diffusion Front Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3256",
+    "published_at": "2026-12-13T17:08:35.643Z"
+  },
+  {
+    "number": 3257,
+    "title": "[Feature/Physics]: Bunimovich Stadium & Sinai Billiard Phase-Space Poincare Section Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3257",
+    "published_at": "2026-12-13T17:08:41.178Z"
   }
 ]
