@@ -5554,5 +5554,65 @@
     "title": "[Feature/Graphics]: Dual-Filter Kawase Pyramid HDR Bloom & Anamorphic Lens Ghosting Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3181",
     "published_at": "2026-12-13T06:20:03.567Z"
+  },
+  {
+    "number": 3182,
+    "title": "[Feature/Graphics]: Edge Tangent Flow (ETF) Structure Tensor & Flow-Guided DoG Painterly Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3182",
+    "published_at": "2026-12-13T06:56:49.078Z"
+  },
+  {
+    "number": 3183,
+    "title": "[Feature/Graphics]: Concave Polygon-with-Holes Bridge Merger & O(N^2) Ear-Clipping Triangulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3183",
+    "published_at": "2026-12-13T06:56:54.711Z"
+  },
+  {
+    "number": 3184,
+    "title": "[Feature/Physics]: Rotating Reference Frame Coriolis, Centrifugal & Inertial Observer Dual-View Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3184",
+    "published_at": "2026-12-13T06:57:00.217Z"
+  },
+  {
+    "number": 3185,
+    "title": "[Feature/Physics]: Hinged-Counterweight Trebuchet Generalized-Coordinate Lagrangian Solver Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3185",
+    "published_at": "2026-12-13T06:57:05.708Z"
+  },
+  {
+    "number": 3186,
+    "title": "[Feature/Physics]: Archimedes Polygon Hull Buoyancy, Submerged Centroid & Metacentric Stability Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3186",
+    "published_at": "2026-12-13T06:57:11.207Z"
+  },
+  {
+    "number": 3187,
+    "title": "[Feature/Physics]: Uniform Linear Phased-Array Acoustic Beamformer & Sidelobe Polar Plotter Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3187",
+    "published_at": "2026-12-13T06:57:16.777Z"
+  },
+  {
+    "number": 3188,
+    "title": "[Feature/Physics]: 2D Anisotropic Thermal Conduction Crank-Nicolson ADI Tridiagonal & Isotherm Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3188",
+    "published_at": "2026-12-13T06:57:22.339Z"
+  },
+  {
+    "number": 3189,
+    "title": "[Feature/Physics]: Kutta-Joukowski Conformal Mapping Airfoil Streamlines & Lift Circulation Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3189",
+    "published_at": "2026-12-13T06:57:27.844Z"
+  },
+  {
+    "number": 3190,
+    "title": "[Feature/Algorithms]: Karatsuba vs. Toom-Cook 3-Way Polynomial Split-Multiply Recursion Tree Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3190",
+    "published_at": "2026-12-13T06:57:33.365Z"
+  },
+  {
+    "number": 3191,
+    "title": "[Feature/Algorithms]: Boruvka's Parallel Component Contraction vs. Kruskal & Prim MST Arena",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3191",
+    "published_at": "2026-12-13T06:57:38.901Z"
   }
 ]
