@@ -4168,9 +4168,10 @@ document.addEventListener("DOMContentLoaded", () => {
       window.scrollTo(0, 0);
 
       // Notify game iframe about fullscreen status change
-      if (gameFrame && gameFrame.contentWindow) {
+      const targetIframe = gameIframe || document.getElementById("game-iframe");
+      if (targetIframe && targetIframe.contentWindow) {
         try {
-          gameFrame.contentWindow.postMessage({
+          targetIframe.contentWindow.postMessage({
             type: "AV_FULLSCREEN_CHANGE",
             payload: { isFullscreen: true, mode: "pseudo" }
           }, getTrustedTargetOrigin());
@@ -4185,9 +4186,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (gameModal) gameModal.classList.remove("pseudo-fullscreen-overlay");
 
       // Notify game iframe about fullscreen status change
-      if (gameFrame && gameFrame.contentWindow) {
+      const targetIframe = gameIframe || document.getElementById("game-iframe");
+      if (targetIframe && targetIframe.contentWindow) {
         try {
-          gameFrame.contentWindow.postMessage({
+          targetIframe.contentWindow.postMessage({
             type: "AV_FULLSCREEN_CHANGE",
             payload: { isFullscreen: false, mode: "pseudo" }
           }, getTrustedTargetOrigin());
