@@ -5494,5 +5494,65 @@
     "title": "[New Game]: 'Vellum Frame' — Lime-Cured Parchment Tension Pins, Pumice Burnish & Oak-Gall Craft",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3171",
     "published_at": "2026-12-12T18:17:34.650Z"
+  },
+  {
+    "number": 3172,
+    "title": "[Feature/Audio]: Harmonic-Percussive Source Separation (HPSS) 2D STFT Median Mask Audio Splitter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3172",
+    "published_at": "2026-12-13T06:19:14.520Z"
+  },
+  {
+    "number": 3173,
+    "title": "[Feature/Audio]: Zero-Crossing Flip-Flop Subharmonic Octave Divider (-1/-2 Oct) & Gate Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3173",
+    "published_at": "2026-12-13T06:19:19.945Z"
+  },
+  {
+    "number": 3174,
+    "title": "[Feature/Audio]: Dattorro Figure-8 Infinite-Tank Algorithmic Plate Reverb & Excursion Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3174",
+    "published_at": "2026-12-13T06:19:25.435Z"
+  },
+  {
+    "number": 3175,
+    "title": "[Feature/Audio]: Sawari Buzzing-Bridge String Waveguide (Koto/Sitar/Shamisen) Resonance Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3175",
+    "published_at": "2026-12-13T06:19:30.902Z"
+  },
+  {
+    "number": 3176,
+    "title": "[Feature/Audio]: Balanced 4-Diode Bridge Ring Modulator & Envelope Carrier Synth Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3176",
+    "published_at": "2026-12-13T06:19:36.352Z"
+  },
+  {
+    "number": 3177,
+    "title": "[Feature/Audio]: MDCT 50%-Overlap Princen-Bradley Transform & Bark Psychoacoustic Quantizer Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3177",
+    "published_at": "2026-12-13T06:19:41.792Z"
+  },
+  {
+    "number": 3178,
+    "title": "[Feature/Graphics]: Anisotropic Spherical Gaussians (ASG) Analytic Lighting & Lobes Integrator Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3178",
+    "published_at": "2026-12-13T06:19:47.234Z"
+  },
+  {
+    "number": 3179,
+    "title": "[Feature/Graphics]: Ramer-Douglas-Peucker vs. Visvalingam-Whyatt Vector Coastline Simplifier Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3179",
+    "published_at": "2026-12-13T06:19:52.699Z"
+  },
+  {
+    "number": 3180,
+    "title": "[Feature/Graphics]: Complex Mobius Transformations, Ford Circles & Poincare Disk `{p, q}` Tiling Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3180",
+    "published_at": "2026-12-13T06:19:58.143Z"
+  },
+  {
+    "number": 3181,
+    "title": "[Feature/Graphics]: Dual-Filter Kawase Pyramid HDR Bloom & Anamorphic Lens Ghosting Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3181",
+    "published_at": "2026-12-13T06:20:03.567Z"
   }
 ]
