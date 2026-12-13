@@ -5734,5 +5734,35 @@
     "title": "[Enhancement/A11y]: Reduced-Transparency Solid Surface & Backdrop Blur Override Toggle",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3211",
     "published_at": "2026-12-13T07:06:49.916Z"
+  },
+  {
+    "number": 3212,
+    "title": "[Enhancement/A11y]: Arrow-Key Roving Tabindex Spatial Navigation Across Catalog Cards",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3212",
+    "published_at": "2026-12-13T07:18:39.096Z"
+  },
+  {
+    "number": 3213,
+    "title": "[Enhancement/A11y]: WCAG 2.1.4 Character-Key Shortcut Suppression & Modifier-Only Guard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3213",
+    "published_at": "2026-12-13T07:18:44.588Z"
+  },
+  {
+    "number": 3214,
+    "title": "[Enhancement/Catalog]: Release Era & Quarter Grouping Chips (`Retro Classics`, `2025`, `2026`) Filter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3214",
+    "published_at": "2026-12-13T07:18:50.132Z"
+  },
+  {
+    "number": 3215,
+    "title": "[Enhancement/Catalog]: Personal Play-Frequency Sort Comparator (`My Most Played` / `Unvisited`)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3215",
+    "published_at": "2026-12-13T07:18:55.634Z"
+  },
+  {
+    "number": 3216,
+    "title": "[Enhancement/Catalog]: Smart Single-Constraint Relaxation Pills When Combined Filters Return Zero",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3216",
+    "published_at": "2026-12-13T07:19:01.249Z"
   }
 ]
