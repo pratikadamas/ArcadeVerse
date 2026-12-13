@@ -6064,5 +6064,65 @@
     "title": "[Feature/Tools]: Pure-JS Windows BMP BITMAPFILEHEADER, BITMAPV5HEADER & Bottom-Up Row Padding Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3267",
     "published_at": "2026-12-13T17:13:11.701Z"
+  },
+  {
+    "number": 3268,
+    "title": "[Feature/Tools]: Pure-JS UTF-8 Overlong/Surrogate Validator, UTF-16BE/LE BOM & Grapheme Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3268",
+    "published_at": "2026-12-13T17:14:30.354Z"
+  },
+  {
+    "number": 3269,
+    "title": "[Feature/Tools]: Pure-JS XML 1.0 Streaming State-Machine Tokenizer, Entity Ref & Closing-Tag Validator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3269",
+    "published_at": "2026-12-13T17:14:35.896Z"
+  },
+  {
+    "number": 3270,
+    "title": "[Feature/Tools]: Pure-JS JSON5 Trailing-Comma, Unquoted Identifier Key & Block-Comment AST Transpiler",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3270",
+    "published_at": "2026-12-13T17:14:41.474Z"
+  },
+  {
+    "number": 3271,
+    "title": "[Feature/Tools]: Pure-JS RFC 7693 BLAKE2s 10-Round Quarter-Round G-Mixing & Keyed MAC Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3271",
+    "published_at": "2026-12-13T17:14:46.900Z"
+  },
+  {
+    "number": 3272,
+    "title": "[Feature/Tools]: Polynomial Bit-Shift CRC-8/CRC-16-CCITT/CRC-32 Table Generator & Hamming Syndrome Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3272",
+    "published_at": "2026-12-13T17:14:52.375Z"
+  },
+  {
+    "number": 3273,
+    "title": "[Enhancement/UI]: Hover/Click Quick Specs Strip Showing Estimated Session Length & Save Status on Cards",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3273",
+    "published_at": "2026-12-13T17:14:57.878Z"
+  },
+  {
+    "number": 3274,
+    "title": "[Enhancement/UI]: Inline Non-Blocking \"Copied!\" Tooltip Anchor Beside Shareable URL & Playlist Buttons",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3274",
+    "published_at": "2026-12-13T17:15:03.435Z"
+  },
+  {
+    "number": 3275,
+    "title": "[Enhancement/UI]: Crisp Inline SVG Arcade Cabinet Empty-State Artwork When Saved/Recent Lists Are Empty",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3275",
+    "published_at": "2026-12-13T17:15:09.033Z"
+  },
+  {
+    "number": 3276,
+    "title": "[Enhancement/UI]: Game Modal Viewport Stage Percent Zoom Stepper (`75%` / `100%` / `125%` / `Fit`)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3276",
+    "published_at": "2026-12-13T17:15:14.655Z"
+  },
+  {
+    "number": 3277,
+    "title": "[Enhancement/UI]: Header \"What's New\" Unread Build Dot Indicator with Dismissible Release Summary Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3277",
+    "published_at": "2026-12-13T17:15:20.169Z"
   }
 ]
