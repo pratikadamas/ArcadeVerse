@@ -5674,5 +5674,65 @@
     "title": "[Feature/Tools]: Pure-JS RFC 6455 WebSocket Binary Frame Opcode, Mask-Key XOR & Unmask Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3201",
     "published_at": "2026-12-13T07:03:19.278Z"
+  },
+  {
+    "number": 3202,
+    "title": "[Enhancement/UI]: Clickable Contributor Quick-Profile Drawer on Game Cards & Leaderboard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3202",
+    "published_at": "2026-12-13T07:06:00.467Z"
+  },
+  {
+    "number": 3203,
+    "title": "[Enhancement/UI]: Color-Coded Genre Top-Border Ribbon & Micro-Badge on Catalog Game Cards",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3203",
+    "published_at": "2026-12-13T07:06:05.929Z"
+  },
+  {
+    "number": 3204,
+    "title": "[Enhancement/UI]: Priority+ Responsive Navbar Overflow \"More\" Dropdown for Tablet Breakpoints",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3204",
+    "published_at": "2026-12-13T07:06:11.411Z"
+  },
+  {
+    "number": 3205,
+    "title": "[Enhancement/UI]: Collapsible Slim-HUD Mode Toggle Inside Active Game Modal Header",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3205",
+    "published_at": "2026-12-13T07:06:17.025Z"
+  },
+  {
+    "number": 3206,
+    "title": "[Enhancement/UI]: Leaderboard Contributor Percentile Badge & Next-Tier Points Gap Meter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3206",
+    "published_at": "2026-12-13T07:06:22.584Z"
+  },
+  {
+    "number": 3207,
+    "title": "[Enhancement/UX]: Pin-to-Top \"Quick Slot\" Shelf for Up to 3 Active Favorite Games",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3207",
+    "published_at": "2026-12-13T07:06:28.066Z"
+  },
+  {
+    "number": 3208,
+    "title": "[Enhancement/UX]: Opt-In Gentle Session Break Wellness Nudge Inside Active Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3208",
+    "published_at": "2026-12-13T07:06:33.513Z"
+  },
+  {
+    "number": 3209,
+    "title": "[Enhancement/UX]: Floating Documentation Table-of-Contents & Reading-Time Estimator Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3209",
+    "published_at": "2026-12-13T07:06:38.936Z"
+  },
+  {
+    "number": 3210,
+    "title": "[Enhancement/UX]: Selective Local Data Clear Wizard (Split History, Scores, Preferences)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3210",
+    "published_at": "2026-12-13T07:06:44.416Z"
+  },
+  {
+    "number": 3211,
+    "title": "[Enhancement/A11y]: Reduced-Transparency Solid Surface & Backdrop Blur Override Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3211",
+    "published_at": "2026-12-13T07:06:49.916Z"
   }
 ]
