@@ -5884,5 +5884,65 @@
     "title": "[New Game]: 'Gyro Monowheel' — Internal Rim-Drive Precession Torques & Gerbiling Oscillation Recovery",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3237",
     "published_at": "2026-12-13T16:59:29.128Z"
+  },
+  {
+    "number": 3238,
+    "title": "[New Game]: 'Bog Iron' — Bloomery Tuyere Bellows Cadence, Slag Tap & Sponge Hammer Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3238",
+    "published_at": "2026-12-13T17:05:52.249Z"
+  },
+  {
+    "number": 3239,
+    "title": "[New Game]: 'Shingle Riven' — Froe-and-Mallet Cedar Split Runout, Shake Taper & Roof Overlap Craft",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3239",
+    "published_at": "2026-12-13T17:05:57.755Z"
+  },
+  {
+    "number": 3240,
+    "title": "[New Game]: 'Sonar Buoy' — Deep Sound Channel SOFAR Thermocline Refraction & Subsurface Triangulation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3240",
+    "published_at": "2026-12-13T17:06:03.300Z"
+  },
+  {
+    "number": 3241,
+    "title": "[New Game]: 'Lantern Slide' — Limelight Oxyhydrogen Glow, Condenser Rack & Dissolving-View Cue",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3241",
+    "published_at": "2026-12-13T17:06:08.861Z"
+  },
+  {
+    "number": 3242,
+    "title": "[New Game]: 'Dry Stone' — Through-Stone Batter Wall, Hearting Fill & Frost-Heave Drain Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3242",
+    "published_at": "2026-12-13T17:06:14.350Z"
+  },
+  {
+    "number": 3243,
+    "title": "[Feature/Audio]: 2D Bilinear Wavetable Spectral Frame Morphing & Phase-Aligned Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3243",
+    "published_at": "2026-12-13T17:06:20.001Z"
+  },
+  {
+    "number": 3244,
+    "title": "[Feature/Audio]: Band-Limited FM Through-Zero Phase Modulation & Bessel Harmonic Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3244",
+    "published_at": "2026-12-13T17:06:25.512Z"
+  },
+  {
+    "number": 3245,
+    "title": "[Feature/Audio]: Cubic Farrow-Structure Fractional Delay & Sub-Sample Pitch Interpolator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3245",
+    "published_at": "2026-12-13T17:06:31.116Z"
+  },
+  {
+    "number": 3246,
+    "title": "[Feature/Audio]: Cytomic TPT Zero-Delay-Feedback State-Variable Filter Morph & Pole Plotter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3246",
+    "published_at": "2026-12-13T17:06:36.648Z"
+  },
+  {
+    "number": 3247,
+    "title": "[Feature/Audio]: Mel-Frequency Cepstral Coefficient (MFCC) Triangular Filterbank Analyzer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3247",
+    "published_at": "2026-12-13T17:06:42.152Z"
   }
 ]
