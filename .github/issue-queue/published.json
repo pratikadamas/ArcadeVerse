@@ -5614,5 +5614,65 @@
     "title": "[Feature/Algorithms]: Boruvka's Parallel Component Contraction vs. Kruskal & Prim MST Arena",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3191",
     "published_at": "2026-12-13T06:57:38.901Z"
+  },
+  {
+    "number": 3192,
+    "title": "[Feature/Algorithms]: LZW / LZ78 Adaptive Prefix-Trie Codebook Growth & Variable-Bit Width Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3192",
+    "published_at": "2026-12-13T07:02:28.908Z"
+  },
+  {
+    "number": 3193,
+    "title": "[Feature/Algorithms]: Markov Web-Graph PageRank Power Iteration & Dead-End Teleport Eigen-Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3193",
+    "published_at": "2026-12-13T07:02:34.331Z"
+  },
+  {
+    "number": 3194,
+    "title": "[Feature/Algorithms]: 0/1 Knapsack Meet-in-the-Middle vs. LP-Relaxation Branch-and-Bound Tree Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3194",
+    "published_at": "2026-12-13T07:02:39.832Z"
+  },
+  {
+    "number": 3195,
+    "title": "[Feature/Algorithms]: PRNG Spectral Lattice & Hyperplane Plane Tester (LCG vs. Xorshift vs. PCG32)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3195",
+    "published_at": "2026-12-13T07:02:45.259Z"
+  },
+  {
+    "number": 3196,
+    "title": "[Feature/Tools]: Pure-JS GIF89a Color Table, Graphic Control Extension & LZW Frame Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3196",
+    "published_at": "2026-12-13T07:02:51.403Z"
+  },
+  {
+    "number": 3197,
+    "title": "[Feature/Tools]: Pure-JS ISO BMFF / MP4 Atom Box Hierarchy (`ftyp`, `moov`, `trak`, `stbl`) Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3197",
+    "published_at": "2026-12-13T07:02:56.843Z"
+  },
+  {
+    "number": 3198,
+    "title": "[Feature/Tools]: Pure-JS MongoDB BSON Binary Document, Type-Tag & ObjectId Timestamp Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3198",
+    "published_at": "2026-12-13T07:03:02.323Z"
+  },
+  {
+    "number": 3199,
+    "title": "[Feature/Tools]: Pure-JS YAML Indentation Block-Scalar (`|`, `>`), Anchor/Alias `&*` & AST Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3199",
+    "published_at": "2026-12-13T07:03:07.978Z"
+  },
+  {
+    "number": 3200,
+    "title": "[Feature/Tools]: Pure-JS MP3 MPEG-1/2 Sync-Word Frame Bitrate, Xing VBR & ID3v2 Tag Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3200",
+    "published_at": "2026-12-13T07:03:13.725Z"
+  },
+  {
+    "number": 3201,
+    "title": "[Feature/Tools]: Pure-JS RFC 6455 WebSocket Binary Frame Opcode, Mask-Key XOR & Unmask Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3201",
+    "published_at": "2026-12-13T07:03:19.278Z"
   }
 ]
