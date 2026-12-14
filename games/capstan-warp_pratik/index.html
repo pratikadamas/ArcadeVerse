@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capstan Warp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cw-app">
+    <header class="cw-header">
+      <div class="cw-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="5" r="3"></circle>
+          <line x1="12" y1="22" x2="12" y2="8"></line>
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+        </svg>
+        <h1>Capstan Warp</h1>
+      </div>
+      <div class="cw-hud">
+        <span id="cw-berth">Berth 1 / 12</span>
+        <span id="cw-score">Score: 0</span>
+        <button id="cw-help-btn" class="cw-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="cw-main">
+      <canvas id="cw-canvas" width="420" height="300"></canvas>
+      <section class="cw-controls">
+        <div class="cw-panel">
+          <div class="cw-panel-title" id="cw-berth-name">Slipway 1 (Tide: 1.5 kn)</div>
+          <div class="cw-stat">Capstan Wraps: <span id="cw-wraps-val">2</span> turns</div>
+          <input type="range" id="cw-wraps" min="1" max="5" step="1" value="2">
+          <div class="cw-stat">Hold Force: <span id="cw-hold-val">0</span> kN</div>
+          <div class="cw-stat">Tidal Load: <span id="cw-load-val">0</span> kN (Max Hawser: 180 kN)</div>
+          <button id="cw-warp-btn" class="cw-btn cw-btn-primary">Warp &amp; Berth Ship</button>
+          <div class="cw-status" id="cw-status">Add capstan wraps so Hold Force &gt;= Tidal Load without snapping.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="cw-modal" id="cw-help-modal" hidden>
+    <div class="cw-modal-card">
+      <div class="cw-modal-head">
+        <h2>How to Play - Capstan Warp</h2>
+        <button id="cw-close-help" class="cw-btn-icon">x</button>
+      </div>
+      <div class="cw-modal-body">
+        <p>1. Each capstan rope turn multiplies holding friction exponentially via the <strong>Euler-Eytelwein</strong> equation.</p>
+        <p>2. Adjust <strong>Capstan Wraps</strong> so Hold Force meets or exceeds the Tidal Load.</p>
+        <p>3. Click <strong>Warp &amp; Berth Ship</strong> across 12 slipway &amp; storm-berth maneuvers!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

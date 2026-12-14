@@ -1,0 +1,10 @@
+{
+  "id": "capstan-warp_pratik",
+  "title": "Capstan Warp",
+  "description": "Use Euler-Eytelwein capstan friction wraps and spring-line bollards to dock ships against tidal cross-currents without snapping hawsers.",
+  "category": "puzzle",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Adjust Capstan Rope Wraps and Spring-Line Tension sliders to hold ship drift safely, then click Warp & Berth Ship.",
+  "tags": ["nautical", "physics", "puzzle", "docking"]
+}
