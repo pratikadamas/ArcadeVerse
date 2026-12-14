@@ -1,0 +1,203 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0b0f17;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.bf-app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #131c2e;
+  border: 1px solid #23304a;
+  border-radius: 12px;
+}
+
+.bf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f59e0b;
+}
+
+.bf-brand h1 {
+  margin: 0;
+  font-size: 18px;
+  color: #f8fafc;
+}
+
+.bf-hud {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bf-main {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .bf-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bf-mural-wrap {
+  background: #131c2e;
+  border: 1px solid #23304a;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.bf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.bf-tile {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 3px solid #334155;
+  background: #e2e8f0;
+  cursor: pointer;
+}
+
+.bf-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bf-panel {
+  background: #131c2e;
+  border: 1px solid #23304a;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bf-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.bf-pigments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.bf-pig-btn {
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bf-pig-btn.bf-active {
+  border-color: #ffffff;
+}
+
+.bf-btn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bf-btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.bf-btn-icon {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bf-status {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.bf-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.bf-modal[hidden] {
+  display: none;
+}
+
+.bf-modal-card {
+  max-width: 440px;
+  width: 100%;
+  background: #131c2e;
+  border: 1px solid #23304a;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.bf-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bf-modal-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.bf-modal-body p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}

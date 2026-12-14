@@ -1,0 +1,10 @@
+{
+  "id": "buon-fresco_pratik",
+  "title": "Buon Fresco",
+  "description": "Paint mineral-earth pigments onto wet slaked-lime intonaco plaster before the giornata moisture window dries.",
+  "category": "puzzle",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Select a mineral pigment, click Lay Fresh Intonaco if plaster dries, and paint mural tiles to match the Sinopia target.",
+  "tags": ["fresco", "art", "puzzle", "renaissance"]
+}

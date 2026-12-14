@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buon Fresco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bf-app">
+    <header class="bf-header">
+      <div class="bf-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+        </svg>
+        <h1>Buon Fresco</h1>
+      </div>
+      <div class="bf-hud">
+        <span id="bf-panel">Panel 1 / 12</span>
+        <span id="bf-score">Score: 0</span>
+        <span id="bf-moist">Moisture: 100%</span>
+        <button id="bf-help-btn" class="bf-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="bf-main">
+      <section class="bf-mural-wrap">
+        <div class="bf-grid" id="bf-grid"></div>
+      </section>
+      <section class="bf-controls">
+        <div class="bf-panel">
+          <div class="bf-panel-title">Mineral Pigments</div>
+          <div class="bf-pigments" id="bf-pigments"></div>
+          <button id="bf-plaster-btn" class="bf-btn bf-btn-primary">Lay Fresh Intonaco</button>
+          <div class="bf-status" id="bf-status">Paint each tile to match its Sinopia border while Moisture &gt;= 30%.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="bf-modal" id="bf-help-modal" hidden>
+    <div class="bf-modal-card">
+      <div class="bf-modal-head">
+        <h2>How to Play - Buon Fresco</h2>
+        <button id="bf-close-help" class="bf-btn-icon">x</button>
+      </div>
+      <div class="bf-modal-body">
+        <p>1. Select a mineral-earth pigment from the palette.</p>
+        <p>2. Click mural tiles to paint them to match their colored <strong>Sinopia</strong> target border.</p>
+        <p>3. Keep <strong>Intonaco Moisture &gt;= 30%</strong> so calcium carbonate bonds the pigment cleanly. Click <strong>Lay Fresh Intonaco</strong> if it dries!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
