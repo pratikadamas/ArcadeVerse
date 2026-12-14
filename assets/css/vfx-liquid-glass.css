@@ -1,0 +1,15 @@
+.av-liquid-glass {
+  --av-glass-angle: 135deg;
+  --av-glass-spec: 0.45;
+  position: relative;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  background: linear-gradient(
+    var(--av-glass-angle),
+    rgba(255, 255, 255, calc(0.16 + var(--av-glass-spec) * 0.14)),
+    rgba(255, 255, 255, 0.04)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: border-radius 180ms ease, box-shadow 180ms ease;
+}
