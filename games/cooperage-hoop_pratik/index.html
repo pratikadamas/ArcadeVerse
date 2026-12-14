@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooperage Hoop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ch-app">
+    <header class="ch-header">
+      <div class="ch-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <ellipse cx="12" cy="5" rx="7" ry="3"></ellipse>
+          <path d="M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5"></path>
+        </svg>
+        <h1>Cooperage Hoop</h1>
+      </div>
+      <div class="ch-hud">
+        <span id="ch-cask">Cask 1 / 12</span>
+        <span id="ch-score">Score: 0</span>
+        <button id="ch-help-btn" class="ch-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="ch-main">
+      <canvas id="ch-canvas" width="360" height="320"></canvas>
+      <section class="ch-controls">
+        <div class="ch-panel">
+          <div class="ch-panel-title" id="ch-cask-name">Cask: Firkin (36 cm)</div>
+          <div class="ch-stat">Stave Sum: <span id="ch-sum">0</span> / <span id="ch-target">36</span> cm</div>
+          <div class="ch-btn-row">
+            <button class="ch-btn" data-stave="4">+4 cm</button>
+            <button class="ch-btn" data-stave="6">+6 cm</button>
+            <button class="ch-btn" data-stave="8">+8 cm</button>
+            <button class="ch-btn" id="ch-reset-staves">Reset</button>
+          </div>
+          <div class="ch-stat">Steam Heat: <span id="ch-heat-val">80</span> C (65-95 C)</div>
+          <input type="range" id="ch-heat" min="40" max="110" value="80">
+          <div class="ch-stat">Hoop Balance (N/S/E/W): <span id="ch-hoop-val">0,0,0,0</span></div>
+          <div class="ch-btn-row">
+            <button class="ch-btn" data-hoop="0">Drive N</button>
+            <button class="ch-btn" data-hoop="1">Drive S</button>
+            <button class="ch-btn" data-hoop="2">Drive E</button>
+            <button class="ch-btn" data-hoop="3">Drive W</button>
+          </div>
+          <button id="ch-test-btn" class="ch-btn ch-btn-primary">Run Watertight Leak Test</button>
+          <div class="ch-status" id="ch-status">Match stave sum, set steam heat, and drive hoops evenly.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="ch-modal" id="ch-help-modal" hidden>
+    <div class="ch-modal-card">
+      <div class="ch-modal-head">
+        <h2>How to Play - Cooperage Hoop</h2>
+        <button id="ch-close-help" class="ch-btn-icon">x</button>
+      </div>
+      <div class="ch-modal-body">
+        <p>1. Add oak staves (+4, +6, +8 cm) until <strong>Stave Sum</strong> equals the cask circumference.</p>
+        <p>2. Keep <strong>Steam Heat</strong> between 65 C and 95 C for supple bending.</p>
+        <p>3. Drive the iron hoop evenly on all four sides (N, S, E, W >= 2 blows, max difference <= 1).</p>
+        <p>4. Click <strong>Run Watertight Leak Test</strong> across all 12 oak casks!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

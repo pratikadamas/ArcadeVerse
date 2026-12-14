@@ -1,0 +1,10 @@
+{
+  "id": "cooperage-hoop_pratik",
+  "title": "Cooperage Hoop",
+  "description": "Fit steam-bent oak staves to exact barrel circumference, balance diagonal iron hoop blows, and pass watertight pressure tests.",
+  "category": "puzzle",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Select oak stave widths to match target circumference, set Steam Heat, and drive N/S/E/W iron hoops evenly before Pressure Test.",
+  "tags": ["cooperage", "craft", "puzzle", "woodworking"]
+}
