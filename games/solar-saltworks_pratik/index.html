@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Saltworks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ss-app">
+    <header class="ss-header">
+      <div class="ss-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg>
+        <h1>Solar Saltworks</h1>
+      </div>
+      <div class="ss-hud">
+        <span id="ss-campaign">Campaign 1 / 12</span>
+        <span id="ss-score">Halite: 0 t</span>
+        <span id="ss-weather">Evap: 1.0x</span>
+        <button id="ss-help-btn" class="ss-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="ss-ponds">
+      <div class="ss-pond">
+        <div class="ss-pond-title">1. Concentrator Pond</div>
+        <div class="ss-baume" id="ss-b1">3.5 Be</div>
+        <div class="ss-vol" id="ss-v1">Vol: 100%</div>
+        <button id="ss-intake-btn" class="ss-btn">Open Tidal Gate</button>
+        <button id="ss-to-gyp-btn" class="ss-btn ss-btn-primary">Route to Gypsum (&gt;=16 Be)</button>
+      </div>
+
+      <div class="ss-pond">
+        <div class="ss-pond-title">2. Gypsum Settling Pond</div>
+        <div class="ss-baume" id="ss-b2">0.0 Be</div>
+        <div class="ss-vol" id="ss-v2">Vol: 0%</div>
+        <button id="ss-to-hal-btn" class="ss-btn ss-btn-primary">Route to Crystallizer (&gt;=24 Be)</button>
+      </div>
+
+      <div class="ss-pond">
+        <div class="ss-pond-title">3. Halite Crystallizer</div>
+        <div class="ss-baume" id="ss-b3">0.0 Be</div>
+        <div class="ss-vol" id="ss-v3">Vol: 0%</div>
+        <button id="ss-harvest-btn" class="ss-btn ss-btn-primary">Harvest Halite Crust (&gt;=26 Be)</button>
+      </div>
+    </main>
+
+    <div class="ss-status" id="ss-status">Evaporate seawater in Pond 1 to 16 Be before routing to Gypsum.</div>
+  </div>
+
+  <div class="ss-modal" id="ss-help-modal" hidden>
+    <div class="ss-modal-card">
+      <div class="ss-modal-head">
+        <h2>How to Play - Solar Saltworks</h2>
+        <button id="ss-close-help" class="ss-btn-icon">x</button>
+      </div>
+      <div class="ss-modal-body">
+        <p>1. <strong>Concentrator Pond</strong>: Seawater enters at 3.5 Be. Let solar wind evaporate it to <strong>16+ Be</strong>, then route to Gypsum.</p>
+        <p>2. <strong>Gypsum Settling Pond</strong>: Calcium-sulfate precipitates between 16 and 24 Be. Route to Crystallizer at <strong>24+ Be</strong>.</p>
+        <p>3. <strong>Halite Crystallizer</strong>: Pure sodium chloride crust forms at <strong>26+ Be</strong>. Click <strong>Harvest Halite Crust</strong> across 12 coastal campaigns!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

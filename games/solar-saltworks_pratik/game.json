@@ -1,0 +1,10 @@
+{
+  "id": "solar-saltworks_pratik",
+  "title": "Solar Saltworks",
+  "description": "Manage coastal evaporation ponds, route brine by Baume density, isolate gypsum impurities, and harvest pure halite salt crystals.",
+  "category": "strategy",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Click Open Tidal Gate to fill Concentrator, Transfer to Gypsum at 16 Be, Transfer to Crystallizer at 24 Be, and Harvest Halite at 26+ Be.",
+  "tags": ["strategy", "evaporation", "chemistry", "management"]
+}
