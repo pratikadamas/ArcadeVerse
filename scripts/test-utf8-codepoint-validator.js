@@ -13,3 +13,14 @@ test('RFC 3629 UTF-8 validator rejects overlong and surrogate sequences and deco
   const surrogate = utf8.decodeUtf8([0xed, 0xa0, 0x80]);
   assert.equal(surrogate.valid, false);
 });
+
+test('utf8-codepoint-validator exposes modal UI helpers and contains zero emojis', () => {
+  const m = require('../assets/js/utf8-codepoint-validator.js');
+  assert.equal(typeof m.openModal, 'function');
+  assert.equal(typeof m.closeModal, 'function');
+  const f = require('node:fs');
+  const p = require('node:path');
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/js/utf8-codepoint-validator.js'), 'utf8')), false);
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/css/utf8-codepoint-validator.css'), 'utf8')), false);
+});

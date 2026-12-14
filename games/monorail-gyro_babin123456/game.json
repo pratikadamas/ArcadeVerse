@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust throttle and gyro precession lean to keep the monorail upright through curves.",
-  "tags": ["arcade", "physics", "monorail", "gyroscope", "train"]
+  "tags": [
+    "arcade",
+    "physics",
+    "monorail",
+    "gyroscope",
+    "train"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

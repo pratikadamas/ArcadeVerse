@@ -85,5 +85,27 @@
     return { tokens, errors, wellFormed: errors.length === 0 };
   }
 
-  return { decodeEntities, tokenizeAndValidate };
+  var _modal = null;
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    _modal = document.createElement('div');
+    _modal.className = 'av-xml-lab-modal';
+    _modal.innerHTML = '<div class="av-xml-lab"><div class="av-xml-lab-head"><h2 class="av-xml-lab-title">XML 1.0 Streaming Tokenizer &amp; Validator</h2><button class="av-xml-lab-close" aria-label="Close">x</button></div><div class="av-xml-lab-body"><textarea class="av-xml-lab-input" id="av-xml-in" rows="4"><arcade id="1"><title>Derrick Rig</title></arcade></textarea><pre class="av-xml-lab-out" id="av-xml-out"></pre></div><div class="av-xml-lab-stats"><span>Tag-Stack Balance Audit</span><span>CDATA &amp; Entity Support</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-xml-lab-close').addEventListener('click', closeModal);
+    var inp = _modal.querySelector('#av-xml-in');
+    var out = _modal.querySelector('#av-xml-out');
+    function update() {
+      var res = tokenizeAndValidate(inp.value);
+      out.textContent = 'wellFormed: ' + res.wellFormed + '\ntokens: ' + res.tokens.length + '\nerrors: ' + JSON.stringify(res.errors);
+    }
+    inp.addEventListener('input', update);
+    update();
+  }
+
+  return { decodeEntities, tokenizeAndValidate, openModal, closeModal };
 }));

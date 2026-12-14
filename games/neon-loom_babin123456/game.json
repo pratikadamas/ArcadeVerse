@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Click grid cells to punch Jacquard cards and press Play Weave to match the target pattern.",
-  "tags": ["puzzle", "music", "synthesizer", "jacquard", "sequencer"]
+  "tags": [
+    "puzzle",
+    "music",
+    "synthesizer",
+    "jacquard",
+    "sequencer"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

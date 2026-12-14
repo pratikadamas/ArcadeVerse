@@ -91,5 +91,31 @@
     return Math.abs(bf(node)) <= 1 && isBalanced(node.left) && isBalanced(node.right);
   }
 
-  return { insert, remove, inorder, isBalanced, height, bf };
+  var _modal = null;
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    var rootNode = null;
+    var trace = [];
+    [30, 20, 40, 10, 25, 22].forEach(function (k) { rootNode = insert(rootNode, k, trace); });
+    _modal = document.createElement('div');
+    _modal.className = 'av-avl-lab-modal';
+    _modal.innerHTML = '<div class="av-avl-lab"><div class="av-avl-lab-head"><h2 class="av-avl-lab-title">Height-Balanced AVL Rotation Workbench</h2><button class="av-avl-lab-close" aria-label="Close">x</button></div><div class="av-avl-lab-body"><div class="av-avl-lab-controls"><input type="number" id="av-avl-k" value="15"><button class="av-avl-lab-btn" id="av-avl-ins">Insert Key</button></div><pre class="av-avl-lab-out" id="av-avl-out"></pre></div><div class="av-avl-lab-stats"><span>Strict |bf| &lt;= 1 Invariant</span><span>Single &amp; Double Rotation Log</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-avl-lab-close').addEventListener('click', closeModal);
+    function update() {
+      _modal.querySelector('#av-avl-out').textContent = 'Inorder: ' + JSON.stringify(inorder(rootNode)) + '\nBalanced: ' + isBalanced(rootNode) + '\nRotations: ' + JSON.stringify(trace);
+    }
+    _modal.querySelector('#av-avl-ins').addEventListener('click', function () {
+      var val = Number(_modal.querySelector('#av-avl-k').value) || 0;
+      rootNode = insert(rootNode, val, trace);
+      update();
+    });
+    update();
+  }
+
+  return { insert, remove, inorder, isBalanced, height, bf, openModal, closeModal };
 }));

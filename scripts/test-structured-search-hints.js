@@ -1,17 +1,24 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/structured-search-hints.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const ssh = require('../assets/js/structured-search-hints.js');
 
-test('structured-search-hints sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'structured-search-hints');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('parseStructuredQuery extracts tag:, author:, quoted phrases, and free terms', () => {
+  const parsed = ssh.parseStructuredQuery('tag:physics author:pratik "crane rigging" boom');
+  assert.deepEqual(parsed.tags, ['physics']);
+  assert.deepEqual(parsed.authors, ['pratik']);
+  assert.deepEqual(parsed.phrases, ['crane rigging']);
+  assert.deepEqual(parsed.terms, ['boom']);
+
+  const game = { title: 'Derrick Rig', description: 'Heavy boom crane rigging', author: 'Pratik', github: 'pratikadamas', tags: ['physics', 'action'] };
+  assert.equal(ssh.matchesStructuredQuery(game, parsed), true);
+  assert.equal(ssh.matchesStructuredQuery({ ...game, tags: ['puzzle'] }, parsed), false);
+});
+
+test('zero Unicode emojis across structured-search-hints files', () => {
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const rel of ['../assets/js/structured-search-hints.js', '../assets/css/structured-search-hints.css']) {
+    assert.equal(rx.test(fs.readFileSync(path.join(__dirname, rel), 'utf8')), false);
+  }
 });

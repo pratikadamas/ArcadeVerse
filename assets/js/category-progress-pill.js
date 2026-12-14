@@ -5,46 +5,36 @@
     root.ArcadeVerseFeature_3040 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'category-progress-pill';
-  const STORAGE_KEY = 'av_category_progress_pill';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
-  }
+var FEATURE_ID = 'category-progress-pill';
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
+  function computeCategoryProgress(catalog, playedIds, category) {
+    var list = Array.isArray(catalog) ? catalog : [];
+    var playedSet = playedIds instanceof Set ? playedIds : new Set(Array.isArray(playedIds) ? playedIds : []);
+    var catNorm = String(category || 'all').trim().toLowerCase();
 
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
+    var subset = (!catNorm || catNorm === 'all')
+      ? list
+      : list.filter(function (g) { return String((g && g.category) || '').trim().toLowerCase() === catNorm; });
+
+    var total = subset.length;
+    var played = 0;
+    for (var i = 0; i < subset.length; i++) {
+      if (subset[i] && playedSet.has(subset[i].id)) played++;
     }
-  }
-
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
-    }
-  }
-
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
+    var percent = total > 0 ? Math.round((played / total) * 100) : 0;
     return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
+      category: category || 'All',
+      played: played,
+      total: total,
+      percent: percent,
+      label: 'Played ' + played + ' / ' + total + ' Games'
     };
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    computeCategoryProgress: computeCategoryProgress
+  };
 }));

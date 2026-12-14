@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Set compass heading and speed, then sail dead-reckoning leg to the harbor buoy.",
-  "tags": ["puzzle", "navigation", "maritime", "compass", "triangulation"]
+  "tags": [
+    "puzzle",
+    "navigation",
+    "maritime",
+    "compass",
+    "triangulation"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

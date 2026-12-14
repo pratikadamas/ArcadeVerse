@@ -65,5 +65,46 @@
     return andrewMonotoneChain(uniq);
   }
 
-  return { cross, andrewMonotoneChain, chanHull };
+  var _modal = null;
+  function renderHull(canvas) {
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var pts = [];
+    for (var i = 0; i < 40; i++) {
+      pts.push({ x: 80 + ((i * 137) % (w - 160)), y: 40 + ((i * 97) % (h - 80)) });
+    }
+    var hull = chanHull(pts);
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    hull.forEach(function (p, idx) {
+      if (idx === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    pts.forEach(function (p) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    _modal = document.createElement('div');
+    _modal.className = 'av-chan-lab-modal';
+    _modal.innerHTML = '<div class="av-chan-lab"><div class="av-chan-lab-head"><h2 class="av-chan-lab-title">Chan Output-Sensitive O(n log h) Convex Hull</h2><button class="av-chan-lab-close" aria-label="Close">x</button></div><div class="av-chan-lab-body"><canvas class="av-chan-lab-canvas" width="660" height="260"></canvas></div><div class="av-chan-lab-stats"><span>Mini-Hull Partitioning</span><span>Jarvis Tangent Wrapping</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-chan-lab-close').addEventListener('click', closeModal);
+    renderHull(_modal.querySelector('canvas'));
+  }
+
+  return { cross, andrewMonotoneChain, chanHull, openModal, closeModal };
 }));

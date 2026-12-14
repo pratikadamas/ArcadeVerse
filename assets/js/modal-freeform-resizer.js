@@ -5,46 +5,59 @@
     root.ArcadeVerseFeature_3028 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'modal-freeform-resizer';
-  const STORAGE_KEY = 'av_modal_freeform_resizer';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
+var FEATURE_ID = 'modal-freeform-resizer';
+  var STORAGE_KEY = 'arcadeverse_modal_custom_size';
+
+  function clampModalBounds(width, height, viewportW, viewportH, minW, minH) {
+    var loW = Math.max(240, Number(minW) || 360);
+    var loH = Math.max(200, Number(minH) || 280);
+    var maxW = Math.max(loW, (Number(viewportW) || 1280) - 32);
+    var maxH = Math.max(loH, (Number(viewportH) || 800) - 48);
+    var w = Math.min(maxW, Math.max(loW, Math.round(Number(width) || loW)));
+    var h = Math.min(maxH, Math.max(loH, Math.round(Number(height) || loH)));
+    return { width: w, height: h };
   }
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
+  function stepResize(current, dx, dy, viewport) {
+    var vp = viewport || { width: 1280, height: 800 };
+    return clampModalBounds(
+      (current.width || 640) + (Number(dx) || 0),
+      (current.height || 480) + (Number(dy) || 0),
+      vp.width,
+      vp.height
+    );
   }
 
-  function loadState(storage) {
+  function saveModalSize(storage, bounds) {
+    if (!storage || typeof storage.setItem !== 'function') return false;
     try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
+      storage.setItem(STORAGE_KEY, JSON.stringify({ width: bounds.width, height: bounds.height }));
+      return true;
     } catch (_) {
-      return { enabled: true };
+      return false;
     }
   }
 
-  function saveState(storage, patch) {
+  function loadModalSize(storage, viewport) {
+    if (!storage || typeof storage.getItem !== 'function') return null;
     try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
+      var raw = storage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return clampModalBounds(parsed.width, parsed.height, viewport && viewport.width, viewport && viewport.height);
     } catch (_) {
-      return { enabled: true };
+      return null;
     }
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
-  }
-
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    STORAGE_KEY: STORAGE_KEY,
+    clampModalBounds: clampModalBounds,
+    stepResize: stepResize,
+    saveModalSize: saveModalSize,
+    loadModalSize: loadModalSize
+  };
 }));

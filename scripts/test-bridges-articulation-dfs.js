@@ -12,3 +12,14 @@ test('Tarjan bridges and articulation points match component-split verification'
     assert.ok(tarjan.countComponents(5, edges, bIdx) > baseComps);
   });
 });
+
+test('bridges-articulation-dfs exposes modal UI helpers and contains zero emojis', () => {
+  const m = require('../assets/js/bridges-articulation-dfs.js');
+  assert.equal(typeof m.openModal, 'function');
+  assert.equal(typeof m.closeModal, 'function');
+  const f = require('node:fs');
+  const p = require('node:path');
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/js/bridges-articulation-dfs.js'), 'utf8')), false);
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/css/bridges-articulation-dfs.css'), 'utf8')), false);
+});

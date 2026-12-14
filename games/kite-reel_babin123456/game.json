@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust bridle angle and reel spool in/out to hit target rings without snapping the line.",
-  "tags": ["arcade", "physics", "kite", "aerodynamics", "wind"]
+  "tags": [
+    "arcade",
+    "physics",
+    "kite",
+    "aerodynamics",
+    "wind"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Select strut grade, click nodes to link triangles, and run wind-load test.",
-  "tags": ["puzzle", "physics", "geodesic", "engineering", "structures"]
+  "tags": [
+    "puzzle",
+    "physics",
+    "geodesic",
+    "engineering",
+    "structures"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

@@ -66,5 +66,45 @@
     return comps;
   }
 
-  return { analyzeGraph, countComponents };
+  var _modal = null;
+  function renderBridges(canvas) {
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var edges = [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4]];
+    var res = analyzeGraph(5, edges);
+    var pts = [[120, 90], [240, 140], [120, 190], [380, 140], [520, 140]];
+    edges.forEach(function (e, idx) {
+      var isBridge = res.bridges.indexOf(idx) !== -1;
+      ctx.strokeStyle = isBridge ? '#ef4444' : '#38bdf8';
+      ctx.lineWidth = isBridge ? 4 : 2;
+      ctx.beginPath();
+      ctx.moveTo(pts[e[0]][0], pts[e[0]][1]);
+      ctx.lineTo(pts[e[1]][0], pts[e[1]][1]);
+      ctx.stroke();
+    });
+    pts.forEach(function (p, i) {
+      var isArt = res.articulationPoints.indexOf(i) !== -1;
+      ctx.fillStyle = isArt ? '#f59e0b' : '#e2e8f0';
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], 12, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    _modal = document.createElement('div');
+    _modal.className = 'av-bridges-lab-modal';
+    _modal.innerHTML = '<div class="av-bridges-lab"><div class="av-bridges-lab-head"><h2 class="av-bridges-lab-title">Tarjan Bridges &amp; Articulation Points Lab</h2><button class="av-bridges-lab-close" aria-label="Close">x</button></div><div class="av-bridges-lab-body"><canvas class="av-bridges-lab-canvas" width="660" height="260"></canvas></div><div class="av-bridges-lab-stats"><span>Red: Cut-Edge Bridges</span><span>Amber: Articulation Vertices</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-bridges-lab-close').addEventListener('click', closeModal);
+    renderBridges(_modal.querySelector('canvas'));
+  }
+
+  return { analyzeGraph, countComponents, openModal, closeModal };
 }));

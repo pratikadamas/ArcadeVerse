@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust counter-ballast, boom angle, and hoist cable to lift salvage safely.",
-  "tags": ["simulation", "physics", "crane", "maritime", "stability"]
+  "tags": [
+    "simulation",
+    "physics",
+    "crane",
+    "maritime",
+    "stability"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

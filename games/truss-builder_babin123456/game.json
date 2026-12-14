@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Click truss joints to place steel members, then run the dynamic train-load test.",
-  "tags": ["puzzle", "physics", "bridge", "truss", "engineering"]
+  "tags": [
+    "puzzle",
+    "physics",
+    "bridge",
+    "truss",
+    "engineering"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

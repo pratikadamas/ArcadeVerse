@@ -5,46 +5,46 @@
     root.ArcadeVerseFeature_3038 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'multi-category-or';
-  const STORAGE_KEY = 'av_multi_category_or';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
+var FEATURE_ID = 'multi-category-or';
+
+  function filterCatalogByCategories(games, selectedCategories) {
+    var list = Array.isArray(games) ? games : [];
+    var sel = Array.isArray(selectedCategories)
+      ? selectedCategories.map(function (c) { return String(c).trim().toLowerCase(); }).filter(Boolean)
+      : [];
+    if (sel.length === 0 || sel.indexOf('all') !== -1) return list.slice();
+    return list.filter(function (g) {
+      var cat = String((g && g.category) || '').trim().toLowerCase();
+      return sel.indexOf(cat) !== -1;
+    });
   }
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
-    }
-  }
-
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
-    }
-  }
-
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
+  function createMultiCategoryState(initial) {
+    var selected = new Set((initial || []).map(function (c) { return String(c).trim().toLowerCase(); }).filter(Boolean));
     return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
+      toggle: function (category) {
+        var norm = String(category || '').trim().toLowerCase();
+        if (!norm || norm === 'all') {
+          selected.clear();
+          return [];
+        }
+        if (selected.has(norm)) selected.delete(norm);
+        else selected.add(norm);
+        return Array.from(selected);
+      },
+      clear: function () {
+        selected.clear();
+        return [];
+      },
+      getSelected: function () { return Array.from(selected); }
     };
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    filterCatalogByCategories: filterCatalogByCategories,
+    createMultiCategoryState: createMultiCategoryState
+  };
 }));

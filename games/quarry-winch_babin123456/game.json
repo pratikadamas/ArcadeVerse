@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust drum brake pressure, counterweight ballast, and release latch.",
-  "tags": ["simulation", "physics", "winch", "quarry", "braking"]
+  "tags": [
+    "simulation",
+    "physics",
+    "winch",
+    "quarry",
+    "braking"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

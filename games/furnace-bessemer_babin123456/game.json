@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust tuyere air blast, add spiegeleisen, and tap converter at target carbon%.",
-  "tags": ["arcade", "metallurgy", "steel", "simulation", "timing"]
+  "tags": [
+    "arcade",
+    "metallurgy",
+    "steel",
+    "simulation",
+    "timing"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

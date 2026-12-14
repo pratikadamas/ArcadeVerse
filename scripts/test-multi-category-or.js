@@ -1,17 +1,26 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/multi-category-or.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const mc = require('../assets/js/multi-category-or.js');
 
-test('multi-category-or sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'multi-category-or');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('multi-category OR filter returns union of selected genres cleanly', () => {
+  const catalog = [
+    { id: '1', category: 'Puzzle' },
+    { id: '2', category: 'Action' },
+    { id: '3', category: 'Strategy' }
+  ];
+  const st = mc.createMultiCategoryState();
+  st.toggle('puzzle');
+  st.toggle('strategy');
+  const filtered = mc.filterCatalogByCategories(catalog, st.getSelected());
+  assert.deepEqual(filtered.map((g) => g.id), ['1', '3']);
+  assert.equal(mc.filterCatalogByCategories(catalog, st.clear()).length, 3);
+});
+
+test('zero Unicode emojis across multi-category-or files', () => {
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const rel of ['../assets/js/multi-category-or.js', '../assets/css/multi-category-or.css']) {
+    assert.equal(rx.test(fs.readFileSync(path.join(__dirname, rel), 'utf8')), false);
+  }
 });

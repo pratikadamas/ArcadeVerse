@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust firebox damper and governor spring tension to stabilize RPM.",
-  "tags": ["simulation", "physics", "steam", "governor", "control"]
+  "tags": [
+    "simulation",
+    "physics",
+    "steam",
+    "governor",
+    "control"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

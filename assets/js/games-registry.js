@@ -1,5 +1,25 @@
 const GAMES_REGISTRY = [
   {
+    "id": "abacus-master_babin123456",
+    "title": "Abacus Master",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Soroban bead-arithmetic speed and mental-carry challenge. Flick 7-column heaven-and-earth beads against timed arithmetic waves or practice in Zen mode.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/abacus-master_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "math",
+      "soroban",
+      "abacus",
+      "arcade"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "acoustic-echo",
     "title": "Acoustic Echo",
     "category": "Puzzle",
@@ -16,6 +36,133 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "acousto-buoy_babin123456",
+    "title": "Acousto Buoy",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Sonar hydrophone array triangulation and whale-pod corridor arcade. Deploy drifting sonar buoys to locate tagged vessels and steer ships clear of migrating whales.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/acousto-buoy_babin123456/index.html",
+    "tags": [
+      "strategy",
+      "sonar",
+      "triangulation",
+      "maritime",
+      "acoustics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "airlock-valve_babin123456",
+    "title": "Airlock Valve",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Equalize orbital station airlock chamber pressures and patch micrometeoroid hull leaks across 10 EVA cycles.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/airlock-valve_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "alembic-still_babin123456",
+    "title": "Alembic Still",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Fractional distillation game. Balance boiler heat, condenser water flow, and receiver-flask cut points to isolate pure aromatic heart fractions.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/alembic-still_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "chemistry",
+      "distillation",
+      "alembic",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "anchor-drop_chanchall26",
+    "title": "Anchor Drop: Harbor Anchoring Watch",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Storm anchoring seamanship: pick a seabed, set rode scope on a catenary chain, watch holding power against shifting wind and keep the swing circle clear of the reefs through 12 shifts.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/anchor-drop_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Strategy",
+      "Physics",
+      "Sailing",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "anemometer-watch_babin123456",
+    "title": "Anemometer Watch",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Calibrate cup-anemometer damping, log barometric pressure drops, and hoist coastal gale-warning flags across 10 squall-front shifts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/anemometer-watch_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "apiary-frame_pratik",
+    "title": "Apiary Frame",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance gentle smoker calm pulses, defend the hive gate from wasps, and harvest capped honeycomb frames without disturbing brood.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/apiary-frame_pratik/index.html",
+    "tags": [
+      "beekeeping",
+      "arcade",
+      "management",
+      "nature"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "apogee-kick_babin123456",
+    "title": "Apogee Kick",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Time spin-stabilized solid-motor apogee kick burns to circularize geostationary transfer orbits within fuel and inclination tolerances.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/apogee-kick_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "aqueduct-siphon_babin",
     "title": "Aqueduct Siphon",
     "category": "Puzzle",
@@ -25,6 +172,38 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Arcade Developer",
     "path": "games/aqueduct-siphon_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "arch-keystone_babin123456",
+    "title": "Arch Keystone",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Place tapered voussoir stones and a central keystone over timber centering, then strike the falsework while keeping the thrust line inside the masonry.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/arch-keystone_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "archimedes-screw_babin123456",
+    "title": "Archimedes Screw",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Angle and crank helical Archimedes screws across stepped irrigation terraces without overflowing catchment basins across 10 hillside stages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/archimedes-screw_babin123456/index.html",
     "tags": [
       "Arcade"
     ],
@@ -116,6 +295,106 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-23"
   },
   {
+    "id": "astrolabe-navigator_babin123456",
+    "title": "Astrolabe Navigator",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Sight Polaris and horizon stars with a rotating brass mariner's astrolabe, correct for deck-roll sway, and plot latitude/longitude fixes across 12 ocean voyages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/astrolabe-navigator_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "autogyro-mail_babin123456",
+    "title": "Autogyro Mail",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Spin up the pre-rotator clutch, take off from short rooftops, and drop mail parcels onto harbor & airstrip targets in crosswinds.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/autogyro-mail_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bale-press_chanchall26",
+    "title": "Bale Press: Hydraulic Baler Shift",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Run an industrial hydraulic baler: press fibre to a target density against a springback curve, keep the relief-valve heat in check, avoid jams and lace wire ties on the beat across 12 harvest and mill shifts.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/bale-press_chanchall26/index.html",
+    "tags": [
+      "Arcade",
+      "Rhythm",
+      "Physics",
+      "Simulation",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "ballast-trim_babin123456",
+    "title": "Ballast Trim",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance forward and aft trim tanks and bow-plane pitch to thread narrow underwater canyon arches across 10 trench-navigation missions.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/ballast-trim_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "barograph-drum_babin123456",
+    "title": "Barograph Drum",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Wind the clockwork barograph drum, keep the ink stylus inked, and dispatch accurate monsoon pressure-tendency warnings before squalls hit.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/barograph-drum_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bascule-ferry_babin123456",
+    "title": "Bascule Ferry",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance submerged guide-chain tension against cross-river tidal surges and dock at the approach apron across 10 schedules.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bascule-ferry_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bastion-siege",
     "title": "Bastion Siege",
     "category": "Action",
@@ -153,6 +432,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bathytherm-drop_babin123456",
+    "title": "Bathytherm Drop",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Drop expendable bathythermograph probes to map ocean thermoclines, locate acoustic shadow zones, and pinpoint submerged targets.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bathytherm-drop_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "beacon-buoy_babin",
     "title": "Beacon Buoy",
     "category": "Simulation",
@@ -169,6 +464,38 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "beam-compass_babin123456",
+    "title": "Beam Compass",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune trammel shuttle arm lengths and cycloid cam ratios to draft exact target ellipses and epitrochoid curves.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/beam-compass_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bell-foundry_babin123456",
+    "title": "Bell Foundry",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Cast molten bronze church bells, skim slag impurities, and lathe-shave inner sound-bow profiles to tune Web Audio harmonic partials across 10 cathedral commissions.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bell-foundry_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bellows-anvil",
     "title": "Bellows & Anvil",
     "category": "Arcade",
@@ -178,6 +505,38 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Arcade Developer",
     "path": "games/bellows-anvil_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bellows-carillon_babin123456",
+    "title": "Bellows Carillon",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Pump the pneumatic bellows windchest and strike 4-lane bronze carillon batons in time with bell-tower compositions.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bellows-carillon_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bellows-organ_babin123456",
+    "title": "Bellows Organ",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pump the steam-calliope windchest bellows and open brass valve pipes to play melodies across 10 carnival organ tunes.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bellows-organ_babin123456/index.html",
     "tags": [
       "Arcade"
     ],
@@ -202,6 +561,22 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "blast-furnace_babin123456",
+    "title": "Blast Furnace",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Layer coke, iron ore, and limestone flux burdens, regulate hot-blast tuyere pressure, and tap molten pig iron and slag before hearth freeze-up.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/blast-furnace_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "boid-shepherd",
     "title": "Boid Shepherd",
     "category": "Simulation",
@@ -213,6 +588,26 @@ const GAMES_REGISTRY = [
     "path": "games/boid-shepherd_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "boiler-stoker_babin123456",
+    "title": "Boiler Stoker",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Steam-locomotive fireman simulator. Shovel coal, regulate firebox dampers, balance boiler water-glass levels, and climb mountain grades.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/boiler-stoker_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "physics",
+      "locomotive",
+      "steam",
+      "railway"
     ],
     "stars": 25,
     "featured": false
@@ -275,6 +670,25 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "buon-fresco_pratik",
+    "title": "Buon Fresco",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Paint mineral-earth pigments onto wet slaked-lime intonaco plaster before the giornata moisture window dries.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/buon-fresco_pratik/index.html",
+    "tags": [
+      "fresco",
+      "art",
+      "puzzle",
+      "renaissance"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "cable-car_babin",
     "title": "Cable Car",
     "category": "Simulation",
@@ -284,6 +698,70 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Arcade Developer",
     "path": "games/cable-car_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cable-sheave_babin123456",
+    "title": "Cable Sheave",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate an alpine aerial tramway by modulating haul-rope speed, damping wind-induced cabin swing, and clearing tower sheaves safely.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cable-sheave_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cairn-trail_babin123456",
+    "title": "Cairn Trail",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Sight magnetic compass bearings, stack stone cairns between whiteout squalls, and guide alpine stragglers down the safe ridge.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cairn-trail_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "calender-roll_babin123456",
+    "title": "Calender Roll",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance crowned roller nip pressure, moisture showers, and web tension across high-speed paper grades without snapping the sheet.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/calender-roll_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "canal-sluice_babin123456",
+    "title": "Canal Sluice",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Equalize stepped multi-chamber canal lock basins and schedule timber raft dispatches without draining the summit reservoir across 12 hillside lock flights.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/canal-sluice_babin123456/index.html",
     "tags": [
       "Arcade"
     ],
@@ -307,6 +785,41 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "capstan-warp_pratik",
+    "title": "Capstan Warp",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Use Euler-Eytelwein capstan friction wraps and spring-line bollards to dock ships against tidal cross-currents without snapping hawsers.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/capstan-warp_pratik/index.html",
+    "tags": [
+      "nautical",
+      "physics",
+      "puzzle",
+      "docking"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "capstan-winch_babin123456",
+    "title": "Capstan Winch",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Coordinate rhythmic crew-bar heave torque, pawl-ratchet engagement, and band-brake cooling to weigh anchor across 10 departures.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/capstan-winch_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cargo-crane",
     "title": "Cargo Crane",
     "category": "Physics",
@@ -322,6 +835,77 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Medium"
+  },
+  {
+    "id": "cartographer-contour_babin123456",
+    "title": "Cartographer Contour",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Elevation benchmark interpolation and topographic map puzzle. Survey spot-heights, sketch continuous contour lines, and preview 3D terrain cross-sections.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cartographer-contour_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "topography",
+      "mapping",
+      "contours",
+      "terrain"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "catapult-counterpoise_babin",
+    "title": "Catapult Counterpoise",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Torsion-skein tensioner and siege wall trajectory tactics. Tune rope-skein tension and stop-bar elevation angle to breach fortress weakpoints.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/catapult-counterpoise_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "catenary-bridge_babin123456",
+    "title": "Catenary Bridge",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Anchor main suspension cables, space vertical suspender ropes, and guide pack-mules across swaying gorges across 12 canyon crossings.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/catenary-bridge_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "channel-buoy_pratik",
+    "title": "Channel Buoy",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate a buoy-tender crane in ocean swells, calculate sinker-chain scope, and drop spar buoys inside safe radar channel corridors.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/channel-buoy_pratik/index.html",
+    "tags": [
+      "maritime",
+      "strategy",
+      "simulation",
+      "navigation"
+    ],
+    "stars": 25,
+    "featured": true
   },
   {
     "id": "chrono-breakout_babin",
@@ -449,6 +1033,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "chronometer-cage_babin123456",
+    "title": "Chronometer Cage",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Wind helical fusee chains, trim bimetallic balance weights, and hold sub-second daily rate across changing cabin temperatures.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/chronometer-cage_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cipher-garden_joitapaul",
     "title": "Cipher Garden",
     "category": "Puzzle",
@@ -543,6 +1143,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "clockwork-beacon_babin123456",
+    "title": "Clockwork Beacon",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Wind the lighthouse weight drive, regulate mercury-float governor RPM, and match coastal flash-code periods for passing ships.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/clockwork-beacon_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "clockwork-escapement_your-name",
     "title": "Clockwork Escapement",
     "category": "Puzzle",
@@ -554,6 +1170,26 @@ const GAMES_REGISTRY = [
     "path": "games/clockwork-escapement_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cloud-seeder_chanchall26",
+    "title": "Cloud Seeder: Drought-Relief Flight",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Fly a cloud-seeding aircraft through updraft and downdraft shear, drop silver-iodide flares into supercooled cumulus without over-seeding, and steer wind-drifted rain onto a reservoir across 12 sorties.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/cloud-seeder_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Physics",
+      "Flight",
+      "Weather",
+      "NSOC26"
     ],
     "stars": 25,
     "featured": false
@@ -579,6 +1215,42 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "cofferdam-pump_babin123456",
+    "title": "Cofferdam Pump",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Stage centrifugal wellpoint pumps and brace timber walers against rising river seepage and piping boils inside a sheet-pile cofferdam.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cofferdam-pump_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "compass-rose_babin123456",
+    "title": "Compass Rose",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Dead-reckoning leeway-drift and reef-bearing triangulation navigation puzzle. Compensate for cross-currents, magnetic variation, and sail into harbor.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/compass-rose_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "navigation",
+      "maritime",
+      "compass",
+      "triangulation"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "coolant-flow_babin",
     "title": "Coolant Flow",
     "category": "Puzzle",
@@ -597,6 +1269,44 @@ const GAMES_REGISTRY = [
       "arcade"
     ],
     "stars": 24,
+    "featured": true
+  },
+  {
+    "id": "cooperage-hoop_pratik",
+    "title": "Cooperage Hoop",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Fit steam-bent oak staves to exact barrel circumference, balance diagonal iron hoop blows, and pass watertight pressure tests.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/cooperage-hoop_pratik/index.html",
+    "tags": [
+      "cooperage",
+      "craft",
+      "puzzle",
+      "woodworking"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "core-sampler_pratik",
+    "title": "Core Sampler",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Manage diamond-bit RPM, drilling-mud weight, and subsurface strata torque to recover intact geological core barrels.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/core-sampler_pratik/index.html",
+    "tags": [
+      "geology",
+      "drilling",
+      "puzzle",
+      "simulation"
+    ],
+    "stars": 25,
     "featured": true
   },
   {
@@ -641,6 +1351,41 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-28"
   },
   {
+    "id": "cream-separator_pratik",
+    "title": "Cream Separator",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Steer centrifugal disc-stack rotors through critical RPM bands, balance inlet feed rate, and maximize cream/skim phase purity.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/cream-separator_pratik/index.html",
+    "tags": [
+      "centrifuge",
+      "arcade",
+      "physics",
+      "simulation"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "cryostat-trap_babin123456",
+    "title": "Cryostat Trap",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Pre-cool nitrogen shields, refill liquid helium reservoirs, and ramp superconducting magnet current without triggering a thermal quench.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cryostat-trap_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cryptic-wordle_babin",
     "title": "Cryptic Wordle Hack",
     "category": "Puzzle",
@@ -657,6 +1402,41 @@ const GAMES_REGISTRY = [
       "Logic"
     ],
     "stars": 34,
+    "featured": true
+  },
+  {
+    "id": "culvert-surge_babin123456",
+    "title": "Culvert Surge",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Rake clogged culvert trash racks and regulate retention-pond flap gates as urban cloudburst hydrographs peak.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/culvert-surge_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cyanotype-press_pratik",
+    "title": "Cyanotype Press",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Expose ferric-sensitized paper under cloud-modulated UV light, register botanical stencils, and oxidize Prussian-blue contact prints.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/cyanotype-press_pratik/index.html",
+    "tags": [
+      "darkroom",
+      "photography",
+      "puzzle",
+      "cyanotype"
+    ],
+    "stars": 25,
     "featured": true
   },
   {
@@ -1353,6 +2133,26 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-01"
   },
   {
+    "id": "dam-spillway_babin123456",
+    "title": "Dam Spillway",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Hydroelectric surge-tank and downstream flood-wave timing game. Stagger radial tainter-gate openings so tributary flood crests arrive out of phase.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/dam-spillway_babin123456/index.html",
+    "tags": [
+      "strategy",
+      "hydrology",
+      "dam",
+      "flood",
+      "simulation"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "deep-bore",
     "title": "Deep Bore",
     "category": "Action",
@@ -1416,6 +2216,45 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "derrick-barge_babin123456",
+    "title": "Derrick Barge",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Floating-crane counter-ballast and salvage-lift stability simulation. Pump stern ballast tanks, set boom angle, and hoist sunken cargo without capsizing.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/derrick-barge_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "physics",
+      "crane",
+      "maritime",
+      "stability"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "derrick-rig_pratik",
+    "title": "Derrick Rig",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate a lattice-boom crane within tipping-moment load-chart limits, damp pendulum hook sway, and land blind-signal heavy lifts.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/derrick-rig_pratik/index.html",
+    "tags": [
+      "crane",
+      "physics",
+      "rigging",
+      "action"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "detective-mystery_babin",
     "title": "Detective Mystery: Neo-Tokyo Syndicate",
     "category": "Adventure",
@@ -1431,6 +2270,22 @@ const GAMES_REGISTRY = [
       "Mystery",
       "Detective",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "diaphragm-valve_babin123456",
+    "title": "Diaphragm Valve",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Flip vacuum blower diverter valves and bleed air cushions to route brass canisters across multi-station pneumatic tube networks.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/diaphragm-valve_babin123456/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -1458,6 +2313,70 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-03"
   },
   {
+    "id": "diopter-lens_babin123456",
+    "title": "Diopter Lens",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Slide convex and concave lenses along an optical bench to focus multi-wavelength beams onto photodiodes using 1/f = 1/do + 1/di across 12 puzzles.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/diopter-lens_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "dividing-head_babin123456",
+    "title": "Dividing Head",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Select hole circles, set 40:1 worm-gear crank turns and sector-arm holes, and mill evenly spaced spur-gear teeth.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/dividing-head_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "diving-bell_babin123456",
+    "title": "Diving Bell",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance air-hose compressor pressure against ambient water depth using Boyle's Law while swinging a grapple claw across 10 wreck-salvage dives.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/diving-bell_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "double-action-harp_babin123456",
+    "title": "Double-Action Harp",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Shift 7 concert harp pedals between Flat, Natural, and Sharp notches and pluck strings with Web Audio synthesis.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/double-action-harp_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "drawbridge-keeper_babin",
     "title": "Drawbridge Keeper",
     "category": "Simulation",
@@ -1469,6 +2388,61 @@ const GAMES_REGISTRY = [
     "path": "games/drawbridge-keeper_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "drydock-blocks_babin123456",
+    "title": "Drydock Blocks",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Place keel and bilge crib blocks, pump out the drydock caisson, and keep hull list and trim within safe structural limits.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/drydock-blocks_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "drydock-caisson_pratikadamas",
+    "title": "Drydock Caisson",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Naval drydock engineering puzzle. Position keel-crib blocks, trim port/starboard ballast, and sequence dewatering pumps to settle listing hulls upright across 12 ship-refit dockings.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/drydock-caisson_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Puzzle",
+      "Physics",
+      "Naval"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "dyke-watch_chanchall26",
+    "title": "Dyke Watch: Storm-Surge Patrol",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Patrol an earthen sea dyke through a storm surge: ring sand-boil seepage pipes with sandbag ring-dikes to cancel the water head, raise low crests and manage crew stamina across 12 coastal gale watches.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/dyke-watch_chanchall26/index.html",
+    "tags": [
+      "Strategy",
+      "Simulation",
+      "Physics",
+      "Disaster Response",
+      "NSOC26"
     ],
     "stars": 25,
     "featured": false
@@ -1511,6 +2485,114 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "echolocator-bat_babin123456",
+    "title": "Echolocator Bat",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Sweep ultrasonic chirp intervals to lock onto evasive moths while filtering misleading cave-wall clutter echoes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/echolocator-bat_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "eddy-current_babin123456",
+    "title": "Eddy Current",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Modulate copper-rotor eddy-current coils to decelerate high-speed maglev test sleds without overheating across 10 test-track runs.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/eddy-current_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "electromagnet-crane_babin123456",
+    "title": "Electromagnet Crane",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Scrapyard polarity switching and iron-sorting arcade. Vary DC coil current to pick ferrous scrap away from aluminum and drop loads into rail hoppers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/electromagnet-crane_babin123456/index.html",
+    "tags": [
+      "arcade",
+      "physics",
+      "magnet",
+      "crane",
+      "sorting"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "electroplater-bath_chanchall26",
+    "title": "Electroplater Bath: Current-Density Craft",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "An electroplating tank puzzle: place anodes, shields and thieves while a live 2D Laplace solver shows the current density, then plate 13 parts without edge burn or starved recesses.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/electroplater-bath_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "Physics",
+      "Simulation",
+      "Chemistry",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "enigma-rotor_babin123456",
+    "title": "Enigma Rotor",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Stepped-gear substitution cipher and cribs-cracking puzzle. Align 3 stepped rotors and reflector to decrypt intercepted messages.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/enigma-rotor_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "cipher",
+      "enigma",
+      "cryptography",
+      "logic"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "erosion-weir_babin123456",
+    "title": "Erosion Weir",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Place permeable gabion check-dams along steep gullies to slow flash-flood runoff and trap fertile silt across 12 monsoon valley maps.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/erosion-weir_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "escape-room_debasmita",
     "title": "Halloween Escape: Witch's Crypt",
     "category": "Adventure",
@@ -1533,6 +2615,54 @@ const GAMES_REGISTRY = [
     "featured": true,
     "difficulty": "Medium",
     "releaseDate": "2026-10-31"
+  },
+  {
+    "id": "escapement-watch_babin123456",
+    "title": "Escapement Watch",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate a mechanical watch's pallet-fork escapement, balance-wheel inertia, and mainspring torque against temperature drift across 12 chronometer challenges.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/escapement-watch_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "expansion-joint_babin123456",
+    "title": "Expansion Joint",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Grease seized rocker bearings and shim finger expansion joints across extreme diurnal heat swings to prevent railway viaduct kinks.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/expansion-joint_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "ferryman-cross_babin123456",
+    "title": "Ferryman Cross",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Angle a reaction-ferry rudder against non-uniform parabolic river currents to dodge floating logs and dock passengers safely across 10 shifts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/ferryman-cross_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "fishing-frenzy_mistu7debnath",
@@ -1574,6 +2704,61 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "flume-ride",
+    "title": "Flume Ride",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "A mountain logging-flume puzzle arcade. Open feeder sluices, prod crosswise logs with a pike pole, and time flood surges to break logjams before the water head overtops the trough. 12 canyon runs.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/flume-ride_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "Physics",
+      "Arcade",
+      "Timber"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "flywheel-bus_babin123456",
+    "title": "Flywheel Bus",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Spin up a gyrobus kinetic flywheel at charging poles and manage regenerative downhill braking across 10 steep-hill route stages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/flywheel-bus_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "foghorn-beacon_babin123456",
+    "title": "Foghorn Beacon",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic echo-time distance and coastal buoy piloting game. Sound the ship's foghorn, time returning cliff echoes, and steer through zero-visibility sea stacks.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/foghorn-beacon_babin123456/index.html",
+    "tags": [
+      "arcade",
+      "acoustics",
+      "navigation",
+      "foghorn",
+      "echo"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "fossil-frontiers_joitapaul",
     "title": "Fossil Frontiers: Dig Site Puzzle",
     "category": "Puzzle",
@@ -1588,6 +2773,22 @@ const GAMES_REGISTRY = [
       "Archaeology",
       "Strategy",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "foundry-ladle_babin123456",
+    "title": "Foundry Ladle",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Skim dross slag, time superheat cooling windows, and fill sand-cast molds without cold-shut defects across 10 casting floor shifts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/foundry-ladle_babin123456/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -1614,6 +2815,114 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "furnace-bessemer_babin123456",
+    "title": "Furnace Bessemer",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Blast-air oxygen-blow and carbon-burnout steelmaking arcade. Control tuyere air blast, monitor flame spectroscopy, and pour molten steel at target carbon%.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/furnace-bessemer_babin123456/index.html",
+    "tags": [
+      "arcade",
+      "metallurgy",
+      "steel",
+      "simulation",
+      "timing"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "gantry-crane_babin123456",
+    "title": "Gantry Crane",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Dampen variable-cable-length container pendulum sway and stack cargo onto rocking barges across 12 port manifest shifts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/gantry-crane_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "gearbox-shift_babin123456",
+    "title": "Gearbox Shift",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Manual clutch-rev-match and torque-curve hill-climb racer. Balance engine RPM torque bands, 5-speed gear ratios, and climb steep mountain passes without stalling.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/gearbox-shift_babin123456/index.html",
+    "tags": [
+      "racing",
+      "physics",
+      "gearbox",
+      "transmission",
+      "hill-climb"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "geodesic-dome_babin123456",
+    "title": "Geodesic Dome",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Triangulated strut-length hub assembly and wind-load simulation puzzle. Assemble icosahedral dome struts, tension hubs, and survive gale-force wind gusts.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/geodesic-dome_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "physics",
+      "geodesic",
+      "engineering",
+      "structures"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "gimbal-compass_babin123456",
+    "title": "Gimbal Compass",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Place soft-iron Flinders bars and quadrantal spheres to cancel steel-hull magnetic deviation across 12 iron-ship calibration puzzles.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/gimbal-compass_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "glacier-core_babin123456",
+    "title": "Glacier Core",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate an ice-sheet thermal drill to extract intact paleoclimate bubble-sample cores across 10 polar ice-cap depths.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/glacier-core_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "glassblower-loop",
     "title": "Glassblower Loop",
     "category": "Arcade",
@@ -1630,6 +2939,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "glider-winch",
+    "title": "Glider Winch",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Winch-launched sailplane soaring. Climb on the tow without snapping the weak link, work ridge lift with a variometer tone, hop ridge gates across 12 mountain tasks and spot-land with airbrakes.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/glider-winch_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Physics",
+      "Flight",
+      "Soaring"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "glyph-weaver_your-name",
     "title": "Glyph Weaver",
     "category": "Arcade",
@@ -1639,6 +2967,22 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Arcade Developer",
     "path": "games/glyph-weaver_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "grain-auger_babin123456",
+    "title": "Grain Auger",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance screw auger RPM, aeration fan airflow, and silo chute gates to dry grain below 14% moisture without jamming.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/grain-auger_babin123456/index.html",
     "tags": [
       "Arcade"
     ],
@@ -1705,6 +3049,57 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "halyard-hoist_babin123456",
+    "title": "Halyard Hoist",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Haul halyards, tie reef points, and ease sheets before sudden squall gusts heel the mast past critical angle across 10 passage legs.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/halyard-hoist_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "harbor-pilot_babin123456",
+    "title": "Harbor Pilot",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Coordinate main-screw thrust, rudder wash, and bow thrusters to dock supertankers in tight cross-tide slips across 10 harbor berthing charts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/harbor-pilot_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "harpoon-line",
+    "title": "Harpoon Line",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "A maritime rescue line-throwing arcade. Time the deck roll, fire a Lyle-gun shot line through wind shear and crosswind over a drifting wreck, then haul the breeches buoy without parting the line. 12 storm calls.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/harpoon-line_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Physics",
+      "Maritime",
+      "Ballistics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "haunted-house_debasmita",
     "title": "Haunted House: The Curse Within",
     "category": "Adventure",
@@ -1727,6 +3122,25 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "heliograph-mirror_pratik",
+    "title": "Heliograph Mirror",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Track shifting solar azimuth with duplex mirrors and shutter-key Morse dispatches to distant mountain peaks.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/heliograph-mirror_pratik/index.html",
+    "tags": [
+      "optics",
+      "morse",
+      "simulation",
+      "puzzle"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "heliostat-array_babin",
     "title": "Heliostat Array",
     "category": "Strategy",
@@ -1736,6 +3150,22 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Arcade Developer",
     "path": "games/heliostat-array_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "helix-stair_babin123456",
+    "title": "Helix Stair",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance spiral-tower cantilever step-load moments and masonry arch compression across 10 tower staircase stages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/helix-stair_babin123456/index.html",
     "tags": [
       "Arcade"
     ],
@@ -1782,6 +3212,62 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "hologram-prism_babin123456",
+    "title": "Hologram Prism",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Michelson-interferometer optics puzzle. Nudge piezo mirrors by half-wavelengths to lock constructive interference fringes on detectors.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/hologram-prism_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "optics",
+      "interferometer",
+      "laser",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "hydraulic-ram_babin123456",
+    "title": "Hydraulic Ram",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune clack-valve stroke weights and recharge air-chamber cushions to lift spring water uphill using zero electricity.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/hydraulic-ram_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "hydrofoil-craft_babin123456",
+    "title": "Hydrofoil Craft",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Foil-lift takeoff speed and wave-skipping archipelago racer. Trim hydrofoil angle of attack, manage cavitation, and skim over ocean swells.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/hydrofoil-craft_babin123456/index.html",
+    "tags": [
+      "racing",
+      "physics",
+      "hydrofoil",
+      "maritime",
+      "arcade"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "hyper-spin-blaster_babin",
     "title": "Hyper Spin Blaster",
     "category": "Action",
@@ -1801,6 +3287,90 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "icebreaker-hull_babin123456",
+    "title": "Icebreaker Hull",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Build ramming momentum to fracture polar pressure ridges and escort convoy ships through refreezing Arctic leads across 10 missions.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/icebreaker-hull_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "inclined-plane_babin123456",
+    "title": "Inclined Plane",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Fill counterweight water-ballast tanks to haul heavy canal-boat cradles up steep hillside rails across 12 haul shifts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/inclined-plane_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "inkblot-press_babin123456",
+    "title": "Inkblot Press",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Letterpress type-setting mirror-reverse and ink-roller craft game. Compose mirrored lead-type blocks, tune ink viscosity and platen pressure, and print crisp broadsheets.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/inkblot-press_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "printing",
+      "letterpress",
+      "typography",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "interlock-frame_babin123456",
+    "title": "Interlock Frame",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Pull color-coded mechanical signal-box levers in strict tappet-locked sequences to clear conflicting railway junction routes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/interlock-frame_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "ion-thruster_babin123456",
+    "title": "Ion Thruster",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Manage low-thrust spiral trajectory burns and xenon-propellant budgets to transfer between planetary orbits across 10 missions.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/ion-thruster_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "island-survival_debasmita",
@@ -1826,6 +3396,192 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-10-31"
   },
   {
+    "id": "isostasy-mantle",
+    "title": "Isostasy Mantle",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "A geophysical isostasy puzzle. Load and unload a flexing crustal plate with ice, sediment and volcanoes, watch viscous mantle rebound and shifting sea level, and settle every shoreline into its target band across 14 puzzles.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/isostasy-mantle_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "Geophysics",
+      "Simulation",
+      "Science"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "jackscrew-lift_babin123456",
+    "title": "Jackscrew Lift",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Synchronize four hydraulic/screw jacks under a heavy truss span without inducing torsion-twist cracks across 10 bridge-raising contracts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/jackscrew-lift_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "jacquard-cards_babin123456",
+    "title": "Jacquard Cards",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Punch pasteboard Jacquard loom cards to lift warp needles and weave matching brocade textile rows.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/jacquard-cards_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "jetty-dredger_babin123456",
+    "title": "Jetty Dredger",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Harbor sandbar suction-boom and tide-channel maintenance strategy game. Clear silting sandbars before deep-draft cargo ships run aground on low tide.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/jetty-dredger_babin123456/index.html",
+    "tags": [
+      "strategy",
+      "harbor",
+      "dredger",
+      "maritime",
+      "tide"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "jib-derrick_babin123456",
+    "title": "Jib Derrick",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance boom luffing angle, sliding counterweight ballast, and moment-arm torque to lift granite blocks onto quarry wagons across 12 contracts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/jib-derrick_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "jigsaw-router",
+    "title": "Jigsaw Router",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "A scroll-saw marquetry simulator. Steer a blade along a pencil line through 13 inlay patterns, balance feed against stroke rate, and use relief cuts at sharp corners before blade stress snaps your three blades.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/jigsaw-router_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Crafts",
+      "Precision",
+      "Skill"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "joust-lance_babin123456",
+    "title": "Joust Lance",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Time tilting-yard gallop cadence, lance elevation, and shield-angle deflection across 10 tournament jousts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/joust-lance_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "karst-siphon_babin123456",
+    "title": "Karst Siphon",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Inject fluorescent dye pulses into limestone sinkholes and trace phreatic cave conduits to locate resurgent springs.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/karst-siphon_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "keelhauler-reef_babin123456",
+    "title": "Keelhauler Reef",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Cast a sounding lead line to read hidden sandbars, monitor tide-height cycles, and thread a shallow-draft schooner through shifting shoals across 10 passages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/keelhauler-reef_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "kelp-harvester_babin123456",
+    "title": "Kelp Harvester",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Steer a kelp-harvesting barge through coastal surge currents, set sickle cut depth, and harvest canopy without uprooting holdfasts.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/kelp-harvester_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "kiln-draft_babin123456",
+    "title": "Kiln Draft",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Stoke hardwood, adjust chimney flue-dampers, and alternate oxidation/reduction cycles for prized ceramic glazes across 10 firing schedules.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/kiln-draft_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "kiln-master_babin",
     "title": "Kiln Master",
     "category": "Arcade",
@@ -1837,6 +3593,26 @@ const GAMES_REGISTRY = [
     "path": "games/kiln-master_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "kinetic-loom_babin123456",
+    "title": "Kinetic Loom",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Mechanical fly-shuttle tension and Jacquard pattern racing game. Time shuttle picks and reed beats in rhythm without snapping warp threads.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/kinetic-loom_babin123456/index.html",
+    "tags": [
+      "arcade",
+      "rhythm",
+      "weaving",
+      "loom",
+      "mechanical"
     ],
     "stars": 25,
     "featured": false
@@ -1865,6 +3641,45 @@ const GAMES_REGISTRY = [
     "releaseDate": "2026-11-08"
   },
   {
+    "id": "kite-reel_babin123456",
+    "title": "Kite Reel",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Crosswind lift-to-drag tension and stunt-looping line arcade. Trim bridle angle, manage spool tension, and fly through aerial rings.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/kite-reel_babin123456/index.html",
+    "tags": [
+      "arcade",
+      "physics",
+      "kite",
+      "aerodynamics",
+      "wind"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "klystron-radar_chanchall26",
+    "title": "Klystron Radar",
+    "category": "Puzzle",
+    "lucideIcon": "radar",
+    "description": "A microwave radar engineering puzzle. Tune a klystron cavity on a live Smith chart to cut VSWR, pick a chirp bandwidth and window for pulse compression, and stagger the PRF around blind speeds to resolve two masked targets across 12 range stages.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/klystron-radar_chanchall26/index.html",
+    "tags": [
+      "Radar",
+      "Physics",
+      "Engineering",
+      "Puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "laser-loom",
     "title": "Laser Loom",
     "category": "Rhythm",
@@ -1880,6 +3695,60 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Hard"
+  },
+  {
+    "id": "lathe-turner_pratikadamas",
+    "title": "Lathe Turner",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "High-speed woodturning chisel and spindle-contour crafting game. Guide gouge and skew chisels along a spinning hardwood blank, manage RPM and chisel-catch kickback, and match 12 architectural baluster blueprints.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/lathe-turner_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Crafting",
+      "Physics",
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lehr-anneal_babin123456",
+    "title": "Lehr Anneal",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Control annealing lehr kiln zones and cooling soak ramps to relieve internal glass stress without thermal shock.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lehr-anneal_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lens-grinder_chanchall26",
+    "title": "Lens Grinder",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Figure a telescope mirror from a sphere into a true paraboloid. Choose pitch-lap stroke overhang and tool size, watch the Preston glass-removal profile and a live Foucault knife-edge shadowgram, and push the zonal Strehl ratio past each of 12 aperture commissions.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/lens-grinder_chanchall26/index.html",
+    "tags": [
+      "Optics",
+      "Simulation",
+      "Science",
+      "Puzzle"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "lighthouse-lens_babin",
@@ -1898,6 +3767,46 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "lineman-grid_babin123456",
+    "title": "Lineman Grid",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "High-voltage phase-sync and storm-line reclosure strategy game. Match generator synchroscope phase and frequency needles before closing tie-breakers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lineman-grid_babin123456/index.html",
+    "tags": [
+      "strategy",
+      "electrical",
+      "grid",
+      "synchroscope",
+      "power"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lockbox-dial_babin123456",
+    "title": "Lockbox Dial",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Safe-cracking vernier-flywheel and contact-point click arcade. Feel gate notches, align 3 tumbler wheels, and pop the bolt.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lockbox-dial_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "safe",
+      "dial",
+      "arcade",
+      "precision"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "locksmith-gears_babin",
     "title": "Locksmith Gears",
     "category": "Puzzle",
@@ -1908,6 +3817,25 @@ const GAMES_REGISTRY = [
     "role": "Arcade Developer",
     "path": "games/locksmith-gears_babin/index.html",
     "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "loom-jacquard_pratikadamas",
+    "title": "Loom Jacquard",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Jacquard-loom textile puzzle. Punch binary warp-lift cards and time flying-shuttle throws to weave 12 brocade pattern commissions with a live interlaced thread preview.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/loom-jacquard_pratikadamas/index.html",
+    "tags": [
+      "Puzzle",
+      "Rhythm",
+      "Pattern",
       "Arcade"
     ],
     "stars": 25,
@@ -1929,6 +3857,22 @@ const GAMES_REGISTRY = [
       "Space",
       "Simulation",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lunar-sextant_babin123456",
+    "title": "Lunar Sextant",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Align dual-mirror sextant verniers, correct atmospheric dip/refraction, and clear lunar-distance arcs for open-ocean longitude fixes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lunar-sextant_babin123456/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -1962,6 +3906,25 @@ const GAMES_REGISTRY = [
     "path": "games/magnetic-drift_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "mariner-astrolabe_chanchall26",
+    "title": "Mariner Astrolabe",
+    "category": "Simulation",
+    "lucideIcon": "compass",
+    "description": "A cross-staff noon-sight navigation sim. Slide the transom until its tips meet the horizon and the sun's limb, time the shutter against the ship's pitch, reduce the sight with a declination table and steer along the trade winds to the port's latitude across 12 voyages.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/mariner-astrolabe_chanchall26/index.html",
+    "tags": [
+      "Navigation",
+      "Simulation",
+      "History",
+      "Puzzle"
     ],
     "stars": 25,
     "featured": false
@@ -2026,6 +3989,28 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "micro-sculptor_hrshjswniii",
+    "title": "Micro-Sculptor",
+    "category": "Arcade",
+    "lucideIcon": "crosshair",
+    "description": "Precision laser etching and steady-hand tolerance-corridor arcade. Guide a micro-CNC beam along tight silicon wafer traces while managing emitter heat and timed plasma shutters.",
+    "author": "Harsh Jaiswani",
+    "github": "hrshjswniii",
+    "role": "Contributor",
+    "path": "games/micro-sculptor_hrshjswniii/index.html",
+    "tags": [
+      "arcade",
+      "precision",
+      "skill",
+      "laser",
+      "steady-hand"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-05"
+  },
+  {
     "id": "microbe-medics_joitapaul",
     "title": "Microbe Medics: Outbreak Protocol",
     "category": "Puzzle",
@@ -2080,6 +4065,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "minecart-switch_pratikadamas",
+    "title": "Minecart Switch",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Underground gravity-rail routing game. Manage handbrake thermal fade and throw spring-loaded track switches to deliver ore carts to matching smelters across 12 mine-shaft networks.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/minecart-switch_pratikadamas/index.html",
+    "tags": [
+      "Puzzle",
+      "Physics",
+      "Routing",
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "mirror-sanctum",
     "title": "Mirror Sanctum",
     "category": "Puzzle",
@@ -2095,6 +4099,103 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Medium"
+  },
+  {
+    "id": "monorail-gyro_babin123456",
+    "title": "Monorail Gyro",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Single-rail flywheel-stabilized train and curve-banking arcade. Spin up twin gyroscopes, bank into tight elevated curves, and reach the terminal.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/monorail-gyro_babin123456/index.html",
+    "tags": [
+      "arcade",
+      "physics",
+      "monorail",
+      "gyroscope",
+      "train"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "monotype-caster_pratik",
+    "title": "Monotype Caster",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Feed 31-channel perforated ribbons to index brass matrix cases, calculate justification wedges, and cast molten lead newspaper columns.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/monotype-caster_pratik/index.html",
+    "tags": [
+      "typesetting",
+      "puzzle",
+      "simulation",
+      "history"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "mooring-dolphin_pratikadamas",
+    "title": "Mooring Dolphin",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Harbor-mooring line-management puzzle. Tend bow, stern, and spring hawsers, adjust bollard wraps, and counter tidal range and passing-ship wake surges across 12 berth-keeping shifts.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/mooring-dolphin_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Puzzle",
+      "Physics",
+      "Maritime"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "morse-keyer_babin123456",
+    "title": "Morse Keyer",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Straight-key dit-dah cadence and storm-radio relay arcade. Key coastal rescue transmissions with adaptive WPM timing, Web Audio CW sidetone, and bandpass static filter.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/morse-keyer_babin123456/index.html",
+    "tags": [
+      "arcade",
+      "morse",
+      "radio",
+      "telegraphy",
+      "audio"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "muon-chamber_pratik",
+    "title": "Muon Chamber",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune supersaturated vapor chambers and magnetic coils to classify alpha, beta, positron, and muon particle tracks by Lorentz curvature.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/muon-chamber_pratik/index.html",
+    "tags": [
+      "physics",
+      "particles",
+      "puzzle",
+      "detector"
+    ],
+    "stars": 25,
+    "featured": true
   },
   {
     "id": "mycelium-web_your-name",
@@ -2359,6 +4460,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "neon-loom_babin123456",
+    "title": "Neon Loom",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Jacquard punch-tape synthesizer and polyphonic step-weave puzzle. Punch warp/weft matrix cards to weave target harmonic textile patterns.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/neon-loom_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "music",
+      "synthesizer",
+      "jacquard",
+      "sequencer"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "neon-lunar-lander_babin",
     "title": "Neon Lunar Lander",
     "category": "Physics",
@@ -2561,6 +4682,157 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "nexus-pinwheel_babin123456",
+    "title": "Nexus Pinwheel",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Power-plant steam-turbine nozzle-valve and grid-frequency balancer. Sequence governor nozzle valves to hold 50.00 Hz grid frequency during city demand spikes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/nexus-pinwheel_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "power",
+      "turbine",
+      "steam",
+      "grid"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "nitrogen-purge_chanchall26",
+    "title": "Nitrogen Purge",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "A cryogenic LNG tanker loading simulator. Dilute the tank atmosphere below the oxygen limit with nitrogen, spray-cool the wall without exceeding its thermal gradient limit, and hold boil-off pressure on a vapor return header across 12 terminal shifts.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/nitrogen-purge_chanchall26/index.html",
+    "tags": [
+      "Cryogenics",
+      "Simulation",
+      "Engineering",
+      "Strategy"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "noria-wheel_pratikadamas",
+    "title": "Noria Wheel",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Historic hydraulic waterwheel puzzle. Space bamboo lifting-buckets, balance river-paddle impulse against bucket-load torque, and align aqueduct troughs to irrigate terraced hillside crops across 14 river-valley farms.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/noria-wheel_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Puzzle",
+      "Physics",
+      "Hydraulics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "nozzle-forge_pratikadamas",
+    "title": "Nozzle Forge",
+    "category": "Simulation",
+    "lucideIcon": "crosshair",
+    "description": "Industrial CNC waterjet cutting arcade. Balance garnet abrasive feed, traverse speed, and stream-lag kerf compensation around tight corners across 12 titanium and steel part templates.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/nozzle-forge_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Precision",
+      "CNC",
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "octant-drift_babin123456",
+    "title": "Octant Drift",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "High-altitude transoceanic balloon navigation puzzle combining solar-altitude sextant readings with multi-layer jet-stream wind steering.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/octant-drift_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "navigation",
+      "balloon",
+      "wind",
+      "sextant"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "odometer-gear_chanchall26",
+    "title": "Odometer Gear",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "A mechanical calculator puzzle. Place carry teeth on mutilated drum gears, pick decimal, dozenal, hexadecimal or sexagesimal drums and the crank gearing, then turn the input shaft so the counter shows the exact target across 12 puzzles.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/odometer-gear_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "Mechanical",
+      "Logic",
+      "Math"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "oil-rig-derrick_pratikadamas",
+    "title": "Oil Rig Derrick",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Deep-drilling engineering arcade. Balance rotary bit weight, drilling-mud hydrostatic pressure, bit temperature, and choke-manifold kick control across 12 geological borehole targets.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/oil-rig-derrick_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Engineering",
+      "Arcade",
+      "Physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "optical-telegraph_babin123456",
+    "title": "Optical Telegraph",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Encode Chappe-tower semaphore shutter-arm positions and relay dispatches across line-of-sight hilltop stations in 10 stages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/optical-telegraph_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "orbital-gravity-lasso_babin",
     "title": "Orbital Gravity Lasso",
     "category": "Physics",
@@ -2599,6 +4871,54 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "ore-stamp_babin123456",
+    "title": "Ore Stamp",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Time cam-lifted stamp hammers and regulate sluice-riffle water flow to separate heavy gold dust from quartz across 10 milling contracts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/ore-stamp_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "organ-tuner_babin",
+    "title": "Pipe Organ Tuner",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Bellows wind-pressure and harmonic rank tuning arcade. Pump wind-chest bellows steadily while sliding pipe tuning sleeves to eliminate beat-frequency wobble.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/organ-tuner_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "orrery-clock_babin",
+    "title": "Orrery Clock",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Planetary epicycle gear-ratio alignment and eclipse puzzle. Assemble meshing brass gear ratios to synchronize planetary orbits into exact syzygy alignments.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/orrery-clock_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "packet-storm",
     "title": "Packet Storm",
     "category": "Strategy",
@@ -2614,6 +4934,41 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Hard"
+  },
+  {
+    "id": "pantograph-drafter_babin123456",
+    "title": "Pantograph Drafter",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Configure pantograph arm ratios and trace architectural glyphs at exact scaled magnifications across 12 blueprint drafting challenges.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pantograph-drafter_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "parachute-canopy_chanchall26",
+    "title": "Parachute Canopy",
+    "category": "Simulation",
+    "lucideIcon": "target",
+    "description": "High-altitude spot-landing sim: stage the drogue and reefed canopy to keep opening shock under the G limit, steer through wind-shear layers read from wind socks, and time the toggle flare to touch down gently inside 12 accuracy drop-zones.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/parachute-canopy_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Physics",
+      "Skydiving",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "parcel-panic_joitapaul",
@@ -2633,6 +4988,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": false
+  },
+  {
+    "id": "pendulum-escapement_babin123456",
+    "title": "Pendulum Escapement",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Grandfather clock weight-drive and chime-train horology puzzle. Regulate anchor escapement beat, bob length, and chime rack release.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pendulum-escapement_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "physics",
+      "horology",
+      "clockwork",
+      "simulation"
+    ],
+    "stars": 25,
+    "featured": true
   },
   {
     "id": "pendulum-swing",
@@ -2689,6 +5064,22 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pile-driver_babin123456",
+    "title": "Pile Driver",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate steam-hammer stroke height to drive timber and steel piles to bedrock refusal without buckling across 12 bridge-pier foundations.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pile-driver_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pixel-bakery-rush_joitapaul",
     "title": "Pixel Bakery Rush",
     "category": "Arcade",
@@ -2702,6 +5093,77 @@ const GAMES_REGISTRY = [
       "Arcade",
       "Time Management",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "planimeter-trace_babin123456",
+    "title": "Planimeter Trace",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Trace irregular topographic map boundaries with a pivoting polar planimeter arm to integrate enclosed land acreage via Green's theorem.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/planimeter-trace_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "plumb-theodolite_babin",
+    "title": "Plumb & Theodolite",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Triangulation land-surveyor and cliff-bridge angle puzzle. Align dual-station vernier theodolite angles to triangulate inaccessible canyon piers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/plumb-theodolite_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pneumatic-caisson_pratik",
+    "title": "Pneumatic Caisson",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance compressed-air chamber pressure against hydrostatic river head, excavate silt evenly, and sink bridge piers plumb to bedrock.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/pneumatic-caisson_pratik/index.html",
+    "tags": [
+      "engineering",
+      "strategy",
+      "simulation",
+      "excavation"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "pontoon-span_babin123456",
+    "title": "Pontoon Span",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Floating-bridge buoyancy sectioning and convoy-weight simulation. Space inflatable/steel pontoons and anchor cables to carry heavy trucks across swift rivers.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pontoon-span_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "physics",
+      "buoyancy",
+      "bridge",
+      "river"
     ],
     "stars": 25,
     "featured": false
@@ -2820,6 +5282,22 @@ const GAMES_REGISTRY = [
       "Puzzle",
       "Railway",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "quadrant-sight_babin123456",
+    "title": "Quadrant Sight",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Measure target range, set brass gunner's quadrant elevation, and compensate for crosswind shear across 12 ballistic challenges.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/quadrant-sight_babin123456/index.html",
+    "tags": [
+      "Arcade"
     ],
     "stars": 25,
     "featured": false
@@ -3024,6 +5502,101 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "quarry-blaster_babin123456",
+    "title": "Quarry Blaster",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Wire millisecond delay-cap fuses into rock-face boreholes to fracture ore benches away from protected structures across 12 quarry puzzles.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/quarry-blaster_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "quarry-winch_babin123456",
+    "title": "Quarry Winch",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Inclined-cableway slate-wagon braking and counterweight simulation. Balance drum brake heat, cable tension, and counterweight ballast.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/quarry-winch_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "physics",
+      "winch",
+      "quarry",
+      "braking"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "quartz-tuner_babin123456",
+    "title": "Quartz Tuner",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Piezoelectric crystal-lapping and radio-frequency trimming puzzle. Polish quartz wafers to micron thickness to hit exact MHz carrier frequencies.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/quartz-tuner_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "electronics",
+      "quartz",
+      "radio",
+      "frequency"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "quill-cipher_chanchall26",
+    "title": "Quill Cipher",
+    "category": "Puzzle",
+    "lucideIcon": "lock",
+    "description": "Cut a Cardano grille: punch holes so four quarter-turns cover every parchment cell exactly once, read the hidden courier message out of the decoy prose, and seal 15 diplomatic dispatches.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/quill-cipher_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "Cipher",
+      "Steganography",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "radar-sweep_babin123456",
+    "title": "Radar Sweep",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Rotating PPI phosphor-persistence and clutter-gate air traffic control game. Tune sweep RPM, gain/STC clutter gate, and vector aircraft safely.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/radar-sweep_babin123456/index.html",
+    "tags": [
+      "radar",
+      "atc",
+      "strategy",
+      "simulation",
+      "phosphor"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "rail-handcar_babin",
     "title": "Rail Handcar",
     "category": "Racing",
@@ -3094,6 +5667,41 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "river-dredge_chanchall26",
+    "title": "River Dredge",
+    "category": "Simulation",
+    "lucideIcon": "layers",
+    "description": "Run a bucket-ladder gold dredge: swing the hull around its stern spud-pole to cut arcs through the pay-streak gravel, tune the trommel feed, keep the pond level and the tailings stacker balanced, and fill the gold quota of 12 alluvial claims before the fuel runs out.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/river-dredge_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Mining",
+      "Management",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "rivet-forge_babin123456",
+    "title": "Rivet Forge",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Heat steel rivets, arc-toss them into a catcher's cone against high-altitude crosswind, and hammer-peen them before cooling across 10 shifts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rivet-forge_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "robo-factory_mistu7debnath",
     "title": "Robo Factory",
     "category": "Puzzle",
@@ -3115,6 +5723,90 @@ const GAMES_REGISTRY = [
     "featured": true,
     "difficulty": "All Skill Levels",
     "releaseDate": "2026-11-07"
+  },
+  {
+    "id": "rocket-gimbal_babin123456",
+    "title": "Rocket Gimbal",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Thrust-vector nozzle control and Max-Q pitch-over ascent simulator. Stabilize gravity-turn pitch, throttle through Max-Q, and hit orbital insertion.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rocket-gimbal_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "physics",
+      "rocket",
+      "gimbal",
+      "orbital"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "rope-walk_babin123456",
+    "title": "Rope Walk",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate counter-rotating strand hooks and traveling top-cart speed to lay uniform marine hawser without kinking across 10 cordage orders.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rope-walk_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "rotor-relay_babin123456",
+    "title": "Rotor Relay",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Configure three stepped cipher rotors and reflector offsets to decrypt intercepted dispatch messages.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rotor-relay_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "sand-pendulum_babin",
+    "title": "Sand Pendulum",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Lissajous funnel swing and gravity-chute pattern sculptor. Calibrate dual-axis pendulum cord frequencies and phase to trace target silica sand motifs.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sand-pendulum_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "sawmill-carriage_babin123456",
+    "title": "Sawmill Carriage",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Position irregular logs on a headrig carriage, dodge embedded knots and nails, and maximize grade-A lumber yield across 12 timber-yard orders.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sawmill-carriage_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "seismo-trace_babin",
@@ -3144,6 +5836,26 @@ const GAMES_REGISTRY = [
     "path": "games/semaphore-post_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "sextant-watch_babin123456",
+    "title": "Sextant Watch",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "18th-century longitude-at-sea game. Align split-mirror sextant horizon/limb observations, calibrate marine chronometer drift, and compute longitude fixes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sextant-watch_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "navigation",
+      "sextant",
+      "chronometer",
+      "maritime"
     ],
     "stars": 25,
     "featured": false
@@ -3180,6 +5892,22 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "medium"
+  },
+  {
+    "id": "siphon-spillway_babin123456",
+    "title": "Siphon Spillway",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Design hooded-crest profiles and air-vent breakers to prime floodways smoothly without cavitation across 12 reservoir-dam stages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/siphon-spillway_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "skyline-relic_hrshjswniii",
@@ -3241,6 +5969,44 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "solar-sail_chanchall26",
+    "title": "Solar Sail",
+    "category": "Physics",
+    "lucideIcon": "compass",
+    "description": "Pitch a reflective mylar sail to tack inward toward Mercury or spiral outward toward Mars. Photon pressure follows cos squared of the pitch angle and the inverse-square solar flux, the lightness number cuts effective gravity, and each of 12 missions ends in a rendezvous with a moving planet.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/solar-sail_chanchall26/index.html",
+    "tags": [
+      "Physics",
+      "Space",
+      "Orbital Mechanics",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "solar-saltworks_pratik",
+    "title": "Solar Saltworks",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Manage coastal evaporation ponds, route brine by Baume density, isolate gypsum impurities, and harvest pure halite salt crystals.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/solar-saltworks_pratik/index.html",
+    "tags": [
+      "strategy",
+      "evaporation",
+      "chemistry",
+      "management"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "space-invaders_babin",
     "title": "Space Invaders 2026",
     "category": "Action",
@@ -3258,6 +6024,42 @@ const GAMES_REGISTRY = [
       "Shooter"
     ],
     "stars": 35,
+    "featured": true
+  },
+  {
+    "id": "spreader-twist_babin123456",
+    "title": "Spreader Twist",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate a ship-to-shore container crane trolley, damp cable sway, and engage twistlocks to stack containers on the bay.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/spreader-twist_babin123456/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "steam-governor_babin123456",
+    "title": "Steam Governor",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Centrifugal flyball-throttle and boiler-pressure engine simulation. Tune damper spring tension and firebox stoking to hold steady target RPM under changing load.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/steam-governor_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "physics",
+      "steam",
+      "governor",
+      "control"
+    ],
+    "stars": 25,
     "featured": true
   },
   {
@@ -3456,6 +6258,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "telescope-mirror_chanchall26",
+    "title": "Telescope Mirror",
+    "category": "Puzzle",
+    "lucideIcon": "radar",
+    "description": "Phase an 18-segment hexagonal telescope mirror: read tip and tilt from a Shack-Hartmann spot grid, piston each segment against the live Airy-disk sharpness meter, and watch scattered speckles collapse into a diffraction-limited star across 12 observatory alignment targets.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/telescope-mirror_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "Optics",
+      "Science",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tethered-rover",
     "title": "Tethered Rover",
     "category": "Physics",
@@ -3481,6 +6302,41 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Arcade Developer",
     "path": "games/thermal-updraft_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "tidal-lock_pratikadamas",
+    "title": "Tidal Lock",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Binary planet orbital sling and fuel-scoop slingshot arcade. Use Velocity-Verlet gravity, atmospheric aerobraking, and apoapsis/periapsis trajectory previews to skim fuel rings and reach extraction beacons across 12 challenges.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/tidal-lock_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Space",
+      "Physics",
+      "Orbital"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "tidal-mill_babin123456",
+    "title": "Tidal Mill",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Time estuary flood-gates with semi-diurnal ocean tides to trap high-water heads and power undershot millwheels across 10 flour contracts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tidal-mill_babin123456/index.html",
     "tags": [
       "Arcade"
     ],
@@ -3524,6 +6380,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tilting-express_pratik",
+    "title": "Tilting Express",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance active hydraulic railcar cant-angle against centrifugal lateral G-forces on high-speed mountain switchbacks.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/tilting-express_pratik/index.html",
+    "tags": [
+      "rail",
+      "physics",
+      "action",
+      "simulation"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
     "id": "timber-truss_your-name",
     "title": "Timber Truss",
     "category": "Simulation",
@@ -3561,6 +6436,124 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "truss-builder_babin123456",
+    "title": "Truss Builder",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Warren-girder tension/compression and dynamic train-load test puzzle. Construct triangulated bridge trusses and carry heavy locomotives across the canyon.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/truss-builder_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "physics",
+      "bridge",
+      "truss",
+      "engineering"
+    ],
+    "stars": 25,
+    "featured": true
+  },
+  {
+    "id": "turbine-weir_babin123456",
+    "title": "Turbine Weir",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Kaplan double-regulated hydro-turbine arcade game. Match wicket-gate opening and runner-blade pitch to fluctuating river head for peak hill-chart efficiency.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/turbine-weir_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "hydro",
+      "turbine",
+      "kaplan",
+      "energy"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "turnstile-lock_pratikadamas",
+    "title": "Turnstile Lock",
+    "category": "Puzzle",
+    "lucideIcon": "refresh-cw",
+    "description": "Revolving-spoke pedestrian and barge flow-metering puzzle. Toggle one-way turnstile ratchets, sector gates, and emergency bypass valves across 14 concourse stages to prevent station-platform bottlenecks.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/turnstile-lock_pratikadamas/index.html",
+    "tags": [
+      "Puzzle",
+      "Simulation",
+      "Strategy",
+      "Routing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "undersea-cable_chanchall26",
+    "title": "Undersea Cable: Trencher and Repeater Laying",
+    "category": "Simulation",
+    "lucideIcon": "radar",
+    "description": "Captain a cable ship across twelve transoceanic legs. Match stern drum payout to ship speed and seabed slope with a live catenary touchdown solver, keep slack inside the target window over seamounts and trenches, and splice optical repeaters before the weather closes in.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/undersea-cable_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Physics",
+      "Ocean",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "uplink-dish_babin123456",
+    "title": "Uplink Dish",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Deep-space parabolic tracking and Doppler carrier lock game. Slew the dish azimuth/elevation, track Doppler frequency shift, and lock weak probe packets.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/uplink-dish_babin123456/index.html",
+    "tags": [
+      "simulation",
+      "space",
+      "radar",
+      "doppler",
+      "telemetry"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "valve-manifold_babin123456",
+    "title": "Valve Manifold",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Cryogenic propellant-manifold puzzle. Purge helium lines, chilldown LOX/RP-1 turbopumps, and fire ignition sequences without water-hammer spikes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/valve-manifold_babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "rocket",
+      "cryogenic",
+      "valves",
+      "sequencing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "vault-cracker_your-name",
     "title": "Vault Cracker",
     "category": "Puzzle",
@@ -3593,6 +6586,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "venturi-carburetor_chanchall26",
+    "title": "Venturi Carburetor: Mixture and Icing Engine Sim",
+    "category": "Simulation",
+    "lucideIcon": "flame",
+    "description": "Fly a bush plane through twelve mountain passes on a carbureted piston engine. Lean the jet-needle mixture against the altitude density curve, hold EGT just rich of peak, keep cylinder-head temperature in check and trade power for carb heat to melt Venturi throat ice.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/venturi-carburetor_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Aviation",
+      "Engine",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "volt-vector",
     "title": "Volt Vector",
     "category": "Action",
@@ -3609,6 +6621,25 @@ const GAMES_REGISTRY = [
       "runner",
       "arcade",
       "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "waterwheel-forge_pratikadamas",
+    "title": "Waterwheel Forge",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Water-powered trip-hammer smithy game. Regulate headrace sluice cadence, position glowing steel billets under cam hammers, manage black-body cooling, and draw 12 Damascus blade profiles.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/waterwheel-forge_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Crafting",
+      "Physics",
+      "Timing"
     ],
     "stars": 25,
     "featured": false
@@ -3634,6 +6665,25 @@ const GAMES_REGISTRY = [
     "stars": 15,
     "featured": true,
     "difficulty": "Medium"
+  },
+  {
+    "id": "waveguide-tuner_chanchall26",
+    "title": "Waveguide Tuner: Sliding-Short Impedance Matching",
+    "category": "Puzzle",
+    "lucideIcon": "radar",
+    "description": "Slide three short-circuited stubs along a waveguide to cancel the reflected power of 14 mismatched loads. Watch live forward and reflected wave superposition, follow the Smith chart admittance trajectory to the centre, and keep the standing-wave peak under the arc-breakdown voltage when the magnetron fires.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/waveguide-tuner_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "RF",
+      "Physics",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "weir-gate_babin",
@@ -3671,6 +6721,22 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "windmill-millstone_babin",
+    "title": "Windmill Millstone",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Canvas-sail reefing and gust-torque grain grinding arcade. Reef windmill sails and adjust stone-gap pressure to grind flour smoothly through shifting squalls.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/windmill-millstone_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "windward-tack",
     "title": "Windward Tack",
     "category": "Simulation",
@@ -3685,6 +6751,82 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": false
+  },
+  {
+    "id": "xenon-thruster_pratikadamas",
+    "title": "Xenon Thruster",
+    "category": "Simulation",
+    "lucideIcon": "zap",
+    "description": "Geostationary satellite station-keeping arcade. Balance Hall-thruster anode voltage (Isp vs. power), solar-array eclipse batteries, and lunar-solar drift inside the orbital slot-box across 12 shifts.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/xenon-thruster_pratikadamas/index.html",
+    "tags": [
+      "Simulation",
+      "Space",
+      "Physics",
+      "Orbital"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "yagi-antenna_chanchall26",
+    "title": "Yagi Antenna: Azimuth Foxhunt",
+    "category": "Puzzle",
+    "lucideIcon": "radar",
+    "description": "Tune a Yagi-Uda antenna's reflector, directors and boom spacing against a live polar pattern, sweep the azimuth while Web Audio S-meter chirps rise and fall, and triangulate a hidden transmitter across a city of buildings and hills in 12 foxhunts.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/yagi-antenna_chanchall26/index.html",
+    "tags": [
+      "Puzzle",
+      "Radio",
+      "Audio",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "yardarm-signal_pratikadamas",
+    "title": "Yardarm Signal",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Naval signal-flag hoist puzzle. Combine numbered Popham code pennants across three yardarm halyards under gale winds to execute tactical fleet-formation maneuvers across 12 naval dispatch missions.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "role": "Arcade Developer",
+    "path": "games/yardarm-signal_pratikadamas/index.html",
+    "tags": [
+      "Puzzle",
+      "Naval",
+      "Strategy",
+      "Cipher"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "zeppelin-trim_chanchall26",
+    "title": "Zeppelin Trim: Rigid Airship Flight Engineer",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Run the gas cells, water ballast and elevators of a rigid airship: manage pressure height and superheat, keep the hull bending moment under its limit, ride out squalls and moor at a wind-vane mast across 12 transatlantic legs.",
+    "author": "Chanchal Gupta",
+    "github": "chanchall26",
+    "role": "Arcade Developer",
+    "path": "games/zeppelin-trim_chanchall26/index.html",
+    "tags": [
+      "Simulation",
+      "Physics",
+      "Airship",
+      "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
   }
 ];
 
@@ -3696,7 +6838,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 994,
+    "commits": 1014,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -3716,40 +6858,63 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 855,
-    "gamesCount": 136,
+    "commits": 1166,
+    "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
     "bonusPts": 0,
     "contributions": [
+      "Abacus Master",
       "Acoustic Echo",
+      "Acousto Buoy",
+      "Alembic Still",
+      "Apogee Kick",
       "Aqueduct Siphon",
+      "Arch Keystone",
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
+      "Autogyro Mail",
+      "Barograph Drum",
       "Bastion Siege",
       "Bathyscaphe Dive",
+      "Bathytherm Drop",
       "Beacon Buoy",
+      "Beam Compass",
       "Bellows & Anvil",
+      "Bellows Carillon",
       "Bio Hazard",
+      "Blast Furnace",
       "Boid Shepherd",
+      "Boiler Stoker",
       "Borehole Miner",
       "Cable Car",
+      "Cable Sheave",
+      "Cairn Trail",
+      "Calender Roll",
       "Canal Tug",
       "Cargo Crane",
+      "Cartographer Contour",
+      "Catapult Counterpoise",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Domino Fall",
       "Chrono Heist",
       "Chrono Laser Mirror",
       "Chrono Portal Jump",
       "Chrono-Shift: Temporal Paradox",
+      "Chronometer Cage",
       "Cipher Signal",
       "Circuit Hashi",
+      "Clockwork Beacon",
       "Clockwork Escapement",
+      "Cofferdam Pump",
+      "Compass Rose",
       "Coolant Flow",
       "Cosmic Orbit Slingshot",
+      "Cryostat Trap",
       "Cryptic Code Breaker: Mastermind Terminal",
       "Cryptic Wordle Hack",
+      "Culvert Surge",
       "Cyber Block Matrix",
       "Cyber Brick Breaker: Precision Breakout",
       "Cyber Circuit Scramble",
@@ -3774,27 +6939,59 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber Traffic Control",
       "Cyber-Katana: Neon Deflector",
       "Cyber-Sudoku: Neon Matrix 9x9",
+      "Dam Spillway",
       "Deep Bore",
+      "Derrick Barge",
       "Detective Mystery: Neo-Tokyo Syndicate",
+      "Diaphragm Valve",
+      "Dividing Head",
+      "Double-Action Harp",
       "Drawbridge Keeper",
+      "Drydock Blocks",
       "Echo Cavern",
       "Echo Chamber",
+      "Echolocator Bat",
+      "Electromagnet Crane",
+      "Enigma Rotor",
+      "Expansion Joint",
+      "Foghorn Beacon",
+      "Furnace Bessemer",
+      "Gearbox Shift",
+      "Geodesic Dome",
       "Glassblower Loop",
       "Glyph Weaver",
+      "Grain Auger",
       "Gravity Well: Singularity Slingshot",
       "Gyro Courier",
       "Heliostat Array",
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
+      "Hologram Prism",
+      "Hydraulic Ram",
+      "Hydrofoil Craft",
       "Hyper Spin Blaster",
+      "Inkblot Press",
+      "Interlock Frame",
+      "Jacquard Cards",
+      "Jetty Dredger",
+      "Karst Siphon",
+      "Kelp Harvester",
       "Kiln Master",
+      "Kinetic Loom",
+      "Kite Reel",
       "Laser Loom",
+      "Lehr Anneal",
       "Lighthouse Fresnel",
+      "Lineman Grid",
+      "Lockbox Dial",
       "Locksmith Gears",
+      "Lunar Sextant",
       "Magma Forge",
       "Magnetic Drift",
       "Microgrid Balance",
       "Mirror Sanctum",
+      "Monorail Gyro",
+      "Morse Keyer",
       "Mycelium Web",
       "Neon Beat Runner",
       "Neon Bowling DX",
@@ -3803,6 +7000,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Gravity Rush",
       "Neon Infiltration",
       "Neon Laser Pathfinder",
+      "Neon Loom",
       "Neon Lunar Lander",
       "Neon Missile Command",
       "Neon Pinball DX: Cybernetic Table",
@@ -3812,12 +7010,20 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Rhythm Blaster",
       "Neon Solitaire",
       "Neon Wave Matcher",
+      "Nexus Pinwheel",
+      "Octant Drift",
       "Orbital Gravity Lasso",
       "Orbital Tug",
+      "Orrery Clock",
       "Packet Storm",
+      "Pendulum Escapement",
       "Pendulum Swing",
       "Periscope Hunt",
       "Phantom Ricochet",
+      "Pipe Organ Tuner",
+      "Planimeter Trace",
+      "Plumb & Theodolite",
+      "Pontoon Span",
       "Prism Foundry",
       "Quantum 2048",
       "Quantum Match Matrix",
@@ -3827,17 +7033,26 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Quarry Winch",
+      "Quartz Tuner",
+      "Radar Sweep",
       "Rail Handcar",
       "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
+      "Rocket Gimbal",
+      "Rotor Relay",
+      "Sand Pendulum",
       "Seismo Trace",
       "Semaphore Post",
+      "Sextant Watch",
       "Signal Forge",
       "Signal Relay",
       "Sluice Lock",
       "Solar Flare: Stellar Shield Defense",
       "Space Invaders 2026",
+      "Spreader Twist",
+      "Steam Governor",
       "Stellar Echo Catcher",
       "Stellar Miner Probe",
       "Stellar Warp Runner",
@@ -3852,13 +7067,165 @@ const CONTRIBUTORS_REGISTRY = [
       "Thermal Updraft",
       "Tide Sculptor",
       "Timber Truss",
+      "Truss Builder",
+      "Turbine Weir",
+      "Uplink Dish",
+      "Valve Manifold",
       "Vault Cracker",
       "Vector Interceptor",
       "Volt Vector",
       "Wave Rider: Frequency Pulse Surfer",
       "Weir Gate",
       "Whack-A-Bug Panic",
+      "Windmill Millstone",
       "Windward Tack"
+    ]
+  },
+  {
+    "name": "Pratik Giri",
+    "github": "pratikadamas",
+    "avatarInitial": "P",
+    "role": "Contributor (NSOC '26)",
+    "commits": 308,
+    "gamesCount": 29,
+    "mechanicsBonus": 0,
+    "platformPRs": 1,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Apiary Frame",
+      "Buon Fresco",
+      "Capstan Warp",
+      "Channel Buoy",
+      "Cooperage Hoop",
+      "Core Sampler",
+      "Cream Separator",
+      "Cyanotype Press",
+      "Derrick Rig",
+      "Drydock Caisson",
+      "Heliograph Mirror",
+      "Lathe Turner",
+      "Loom Jacquard",
+      "Math Blitz: 60s Arithmetic Sprint",
+      "Minecart Switch",
+      "Monotype Caster",
+      "Mooring Dolphin",
+      "Muon Chamber",
+      "Noria Wheel",
+      "Nozzle Forge",
+      "Oil Rig Derrick",
+      "Pneumatic Caisson",
+      "Solar Saltworks",
+      "Tidal Lock",
+      "Tilting Express",
+      "Turnstile Lock",
+      "Waterwheel Forge",
+      "Xenon Thruster",
+      "Yardarm Signal"
+    ]
+  },
+  {
+    "name": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "avatarInitial": "B",
+    "role": "Arcade Developer",
+    "commits": 1,
+    "gamesCount": 44,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Airlock Valve",
+      "Anemometer Watch",
+      "Archimedes Screw",
+      "Astrolabe Navigator",
+      "Ballast Trim",
+      "Bascule Ferry",
+      "Bell Foundry",
+      "Bellows Organ",
+      "Canal Sluice",
+      "Capstan Winch",
+      "Catenary Bridge",
+      "Diopter Lens",
+      "Diving Bell",
+      "Eddy Current",
+      "Erosion Weir",
+      "Escapement Watch",
+      "Ferryman Cross",
+      "Flywheel Bus",
+      "Foundry Ladle",
+      "Gantry Crane",
+      "Gimbal Compass",
+      "Glacier Core",
+      "Halyard Hoist",
+      "Harbor Pilot",
+      "Helix Stair",
+      "Icebreaker Hull",
+      "Inclined Plane",
+      "Ion Thruster",
+      "Jackscrew Lift",
+      "Jib Derrick",
+      "Joust Lance",
+      "Keelhauler Reef",
+      "Kiln Draft",
+      "Optical Telegraph",
+      "Ore Stamp",
+      "Pantograph Drafter",
+      "Pile Driver",
+      "Quadrant Sight",
+      "Quarry Blaster",
+      "Rivet Forge",
+      "Rope Walk",
+      "Sawmill Carriage",
+      "Siphon Spillway",
+      "Tidal Mill"
+    ]
+  },
+  {
+    "name": "Chanchal Gupta",
+    "github": "chanchall26",
+    "avatarInitial": "C",
+    "role": "Arcade Developer",
+    "commits": 65,
+    "gamesCount": 32,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Anchor Drop: Harbor Anchoring Watch",
+      "Bale Press: Hydraulic Baler Shift",
+      "Cloud Seeder: Drought-Relief Flight",
+      "Cyber Bomber Grid: Blast Protocol",
+      "Cyber Connect Four",
+      "Cyber Maze Runner",
+      "Cyber Trajectory Bow",
+      "Dyke Watch: Storm-Surge Patrol",
+      "Electroplater Bath: Current-Density Craft",
+      "Flume Ride",
+      "Glider Winch",
+      "Harpoon Line",
+      "Isostasy Mantle",
+      "Jigsaw Router",
+      "Klystron Radar",
+      "Lens Grinder",
+      "Mariner Astrolabe",
+      "Neon Air Hockey: Plasma Puck Arena",
+      "Neon Highway Hopper",
+      "Nitrogen Purge",
+      "Odometer Gear",
+      "Parachute Canopy",
+      "Quantum Lunar Lander",
+      "Quill Cipher",
+      "River Dredge",
+      "Solar Sail",
+      "Telescope Mirror",
+      "Undersea Cable: Trencher and Repeater Laying",
+      "Venturi Carburetor: Mixture and Icing Engine Sim",
+      "Waveguide Tuner: Sliding-Short Impedance Matching",
+      "Yagi Antenna: Azimuth Foxhunt",
+      "Zeppelin Trim: Rigid Airship Flight Engineer"
     ]
   },
   {
@@ -3922,27 +7289,12 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "Pratik Giri",
-    "github": "pratikadamas",
-    "avatarInitial": "P",
-    "role": "Contributor (NSOC '26)",
-    "commits": 176,
-    "gamesCount": 1,
-    "mechanicsBonus": 0,
-    "platformPRs": 1,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Math Blitz: 60s Arithmetic Sprint"
-    ]
-  },
-  {
     "name": "Harsh Jaiswani",
     "github": "hrshjswniii",
     "avatarInitial": "H",
     "role": "Active Contributor (NSOC '26)",
-    "commits": 44,
-    "gamesCount": 6,
+    "commits": 50,
+    "gamesCount": 7,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 1,
@@ -3952,29 +7304,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber Grapple: Neon Chasm Swinger",
       "Cyber Logic Gates: Boolean Circuit Forge",
       "Cyber Typer: Terminal Hacker",
+      "Micro-Sculptor",
       "Protocol Rogue: Cyberdeck Tactics",
       "Skyline Relic: The Sunken City"
-    ]
-  },
-  {
-    "name": "Chanchal Gupta",
-    "github": "chanchall26",
-    "avatarInitial": "C",
-    "role": "Arcade Developer",
-    "commits": 8,
-    "gamesCount": 7,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Cyber Bomber Grid: Blast Protocol",
-      "Cyber Connect Four",
-      "Cyber Maze Runner",
-      "Cyber Trajectory Bow",
-      "Neon Air Hockey: Plasma Puck Arena",
-      "Neon Highway Hopper",
-      "Quantum Lunar Lander"
     ]
   },
   {
@@ -4042,7 +7374,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Anshuu2004",
     "avatarInitial": "A",
     "role": "Contributor (NSOC '26)",
-    "commits": 19,
+    "commits": 21,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -4057,7 +7389,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "trunalpatil",
     "avatarInitial": "T",
     "role": "Contributor (NSOC '26)",
-    "commits": 12,
+    "commits": 16,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -4143,9 +7475,39 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
+    "name": "sutanjoybhattacharjee",
+    "github": "sutanjoybhattacharjee",
+    "avatarInitial": "S",
+    "role": "Contributor (NSOC '26)",
+    "commits": 2,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
     "name": "khushishah0307",
     "github": "khushishah0307",
     "avatarInitial": "K",
+    "role": "Contributor (NSOC '26)",
+    "commits": 2,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "sutanjoyb",
+    "github": "sutanjoyb",
+    "avatarInitial": "S",
     "role": "Contributor (NSOC '26)",
     "commits": 2,
     "gamesCount": 0,

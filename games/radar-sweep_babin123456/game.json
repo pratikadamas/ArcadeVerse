@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Click an aircraft blip to assign heading/altitude, and tune radar gain & clutter gate.",
-  "tags": ["radar", "atc", "strategy", "simulation", "phosphor"]
+  "tags": [
+    "radar",
+    "atc",
+    "strategy",
+    "simulation",
+    "phosphor"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

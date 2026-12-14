@@ -5,46 +5,49 @@
     root.ArcadeVerseFeature_3030 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'resume-scroll-pill';
-  const STORAGE_KEY = 'av_resume_scroll_pill';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
-  }
+var FEATURE_ID = 'resume-scroll-pill';
+  var STORAGE_KEY = 'arcadeverse_resume_scroll_y';
+  var TTL_MS = 30 * 60 * 1000;
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
+  function saveScrollRow(storage, scrollY, nowMs) {
+    if (!storage || typeof storage.setItem !== 'function') return false;
+    var y = Math.max(0, Math.round(Number(scrollY) || 0));
     try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
+      storage.setItem(STORAGE_KEY, JSON.stringify({ scrollY: y, ts: nowMs || Date.now() }));
+      return true;
     } catch (_) {
-      return { enabled: true };
+      return false;
     }
   }
 
-  function saveState(storage, patch) {
+  function readScrollRow(storage, nowMs) {
+    if (!storage || typeof storage.getItem !== 'function') return null;
     try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
+      var raw = storage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.scrollY !== 'number' || parsed.scrollY < 0) return null;
+      var age = (nowMs || Date.now()) - (Number(parsed.ts) || 0);
+      if (age > TTL_MS || age < 0) return null;
+      return parsed.scrollY;
     } catch (_) {
-      return { enabled: true };
+      return null;
     }
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
+  function shouldShowResumePill(savedY, currentY, minThreshold) {
+    var threshold = Math.max(100, Number(minThreshold) || 360);
+    return typeof savedY === 'number' && savedY >= threshold && (Number(currentY) || 0) < 160;
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    STORAGE_KEY: STORAGE_KEY,
+    TTL_MS: TTL_MS,
+    saveScrollRow: saveScrollRow,
+    readScrollRow: readScrollRow,
+    shouldShowResumePill: shouldShowResumePill
+  };
 }));

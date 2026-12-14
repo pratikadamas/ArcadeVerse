@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Spin the vernier dial left/right, lock each tumbler gate, and pull the safe handle.",
-  "tags": ["puzzle", "safe", "dial", "arcade", "precision"]
+  "tags": [
+    "puzzle",
+    "safe",
+    "dial",
+    "arcade",
+    "precision"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

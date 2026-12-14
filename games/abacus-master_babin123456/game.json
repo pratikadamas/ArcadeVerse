@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Click or tap heaven (5) and earth (1) beads to set column values; use Zen or Timed mode.",
-  "tags": ["puzzle", "math", "soroban", "abacus", "arcade"]
+  "tags": [
+    "puzzle",
+    "math",
+    "soroban",
+    "abacus",
+    "arcade"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

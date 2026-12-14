@@ -5,46 +5,55 @@
     root.ArcadeVerseFeature_3027 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'leaderboard-exporter';
-  const STORAGE_KEY = 'av_leaderboard_exporter';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
-  }
+var FEATURE_ID = 'leaderboard-exporter';
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
+  function sanitizeCsvCell(value) {
+    var s = value === null || value === undefined ? '' : String(value);
+    if (/^[=+\-@]/.test(s)) {
+      s = "'" + s;
     }
-  }
-
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
     }
+    return s;
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
+  function exportRosterCsv(rows) {
+    var list = Array.isArray(rows) ? rows : [];
+    var headers = ['Rank', 'Name', 'GitHub', 'Role', 'Games', 'Commits', 'Score'];
+    var lines = [headers.join(',')];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i] || {};
+      var row = [
+        r.rank !== undefined ? r.rank : i + 1,
+        r.name || '',
+        r.github || '',
+        r.role || '',
+        Number(r.gamesCount !== undefined ? r.gamesCount : r.games) || 0,
+        Number(r.commits) || 0,
+        Number(r.score !== undefined ? r.score : r.points) || 0
+      ];
+      lines.push(row.map(sanitizeCsvCell).join(','));
+    }
+    return lines.join('\n');
+  }
+
+  function exportRosterJson(rows, meta) {
+    var list = Array.isArray(rows) ? rows : [];
+    return JSON.stringify({
+      exportedAt: (meta && meta.exportedAt) || new Date().toISOString(),
+      filter: (meta && meta.filter) || 'all',
       count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
+      contributors: list
+    }, null, 2);
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    sanitizeCsvCell: sanitizeCsvCell,
+    exportRosterCsv: exportRosterCsv,
+    exportRosterJson: exportRosterJson
+  };
 }));

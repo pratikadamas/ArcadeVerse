@@ -2,9 +2,18 @@
   "id": "channel-buoy_pratik",
   "title": "Channel Buoy",
   "description": "Operate a buoy-tender crane in ocean swells, calculate sinker-chain scope, and drop spar buoys inside safe radar channel corridors.",
-  "category": "strategy",
+  "category": "Strategy",
   "author": "pratik",
   "version": "1.0.0",
   "controls": "Adjust Crane Position and Chain Scope sliders to align with the channel corridor, then click Drop Sinker during a calm swell trough.",
-  "tags": ["maritime", "strategy", "simulation", "navigation"]
+  "tags": [
+    "maritime",
+    "strategy",
+    "simulation",
+    "navigation"
+  ],
+  "github": "pratikadamas",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

@@ -5,46 +5,33 @@
     root.ArcadeVerseFeature_3032 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'mobile-aspect-hint';
-  const STORAGE_KEY = 'av_mobile_aspect_hint';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
-  }
+var FEATURE_ID = 'mobile-aspect-hint';
+  var DISMISS_KEY = 'arcadeverse_aspect_hint_dismissed';
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
+  function evaluateAspectHint(preferredOrientation, viewportW, viewportH, dismissedIds, gameId) {
+    var w = Number(viewportW) || 0;
+    var h = Number(viewportH) || 0;
+    if (w <= 0 || h <= 0) return { show: false, reason: 'invalid-viewport' };
+    if (w > 960 && h > 520) return { show: false, reason: 'desktop-viewport' };
+    if (dismissedIds && gameId && dismissedIds.indexOf(gameId) !== -1) {
+      return { show: false, reason: 'dismissed' };
     }
-  }
-
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
+    var pref = String(preferredOrientation || 'any').toLowerCase();
+    var isPortrait = h > w;
+    if (pref === 'landscape' && isPortrait) {
+      return { show: true, recommended: 'landscape', message: 'Rotate to landscape for optimal view.' };
     }
+    if (pref === 'portrait' && !isPortrait) {
+      return { show: true, recommended: 'portrait', message: 'Rotate to portrait for optimal view.' };
+    }
+    return { show: false, reason: 'matched' };
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
-  }
-
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    DISMISS_KEY: DISMISS_KEY,
+    evaluateAspectHint: evaluateAspectHint
+  };
 }));

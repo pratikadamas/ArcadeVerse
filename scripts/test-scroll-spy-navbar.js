@@ -1,17 +1,44 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/scroll-spy-navbar.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const spy = require('../assets/js/scroll-spy-navbar.js');
 
-test('scroll-spy-navbar sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'scroll-spy-navbar');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('computeActiveSectionId selects the deepest section above scroll + offset', () => {
+  const sections = [
+    { id: 'hero', top: 0 },
+    { id: 'catalog', top: 420 },
+    { id: 'leaderboard', top: 1200 }
+  ];
+  assert.equal(spy.computeActiveSectionId(sections, 0, 100), 'hero');
+  assert.equal(spy.computeActiveSectionId(sections, 350, 100), 'catalog');
+  assert.equal(spy.computeActiveSectionId(sections, 1150, 100), 'leaderboard');
+  assert.equal(spy.computeActiveSectionId([], 0, 100), null);
+});
+
+test('applyActiveNavState toggles is-active and aria-current accurately', () => {
+  const mkLink = (href) => {
+    const cls = new Set();
+    const attrs = { href };
+    return {
+      getAttribute: (k) => attrs[k] || null,
+      setAttribute: (k, v) => { attrs[k] = v; },
+      removeAttribute: (k) => { delete attrs[k]; },
+      classList: { toggle: (c, on) => (on ? cls.add(c) : cls.delete(c)) },
+      _attrs: attrs,
+      _cls: cls
+    };
+  };
+  const links = [mkLink('#hero'), mkLink('#catalog')];
+  assert.equal(spy.applyActiveNavState(links, 'catalog'), 1);
+  assert.equal(links[0]._attrs['aria-current'], undefined);
+  assert.equal(links[1]._attrs['aria-current'], 'page');
+  assert.equal(links[1]._cls.has('is-active'), true);
+});
+
+test('zero Unicode emojis across scroll-spy-navbar files', () => {
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const rel of ['../assets/js/scroll-spy-navbar.js', '../assets/css/scroll-spy-navbar.css']) {
+    assert.equal(rx.test(fs.readFileSync(path.join(__dirname, rel), 'utf8')), false);
+  }
 });

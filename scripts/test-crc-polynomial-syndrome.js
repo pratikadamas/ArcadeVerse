@@ -12,3 +12,14 @@ test('CRC canonical 123456789 check vectors and single-bit error detection', () 
   const flipped = crc.computeCrc(crc.flipBit(bytes, 13), crc.PRESETS['CRC-32']);
   assert.notEqual(orig, flipped);
 });
+
+test('crc-polynomial-syndrome exposes modal UI helpers and contains zero emojis', () => {
+  const m = require('../assets/js/crc-polynomial-syndrome.js');
+  assert.equal(typeof m.openModal, 'function');
+  assert.equal(typeof m.closeModal, 'function');
+  const f = require('node:fs');
+  const p = require('node:path');
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/js/crc-polynomial-syndrome.js'), 'utf8')), false);
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/css/crc-polynomial-syndrome.css'), 'utf8')), false);
+});

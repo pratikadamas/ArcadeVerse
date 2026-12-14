@@ -12,3 +12,14 @@ test('RFC 7693 BLAKE2s known-answer digests for empty and abc inputs', () => {
     '508c5e8c327c14e2e1a72ba34eeb452f37458b209ed63a294d999b4c86675982'
   );
 });
+
+test('blake2s-compression-lab exposes modal UI helpers and contains zero emojis', () => {
+  const m = require('../assets/js/blake2s-compression-lab.js');
+  assert.equal(typeof m.openModal, 'function');
+  assert.equal(typeof m.closeModal, 'function');
+  const f = require('node:fs');
+  const p = require('node:path');
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/js/blake2s-compression-lab.js'), 'utf8')), false);
+  assert.equal(rx.test(f.readFileSync(p.join(__dirname, '../assets/css/blake2s-compression-lab.css'), 'utf8')), false);
+});

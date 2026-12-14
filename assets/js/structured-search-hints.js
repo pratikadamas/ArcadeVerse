@@ -5,46 +5,58 @@
     root.ArcadeVerseFeature_3031 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'structured-search-hints';
-  const STORAGE_KEY = 'av_structured_search_hints';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
+var FEATURE_ID = 'structured-search-hints';
+
+  function parseStructuredQuery(rawQuery) {
+    var tags = [];
+    var authors = [];
+    var phrases = [];
+    var text = String(rawQuery || '');
+
+    text = text.replace(/"([^"]+)"/g, function (_, ph) {
+      var clean = ph.trim().toLowerCase();
+      if (clean) phrases.push(clean);
+      return ' ';
+    });
+
+    text = text.replace(/\b(tag|author):([^\s]+)/gi, function (_, key, val) {
+      var v = val.trim().toLowerCase();
+      if (!v) return ' ';
+      if (key.toLowerCase() === 'tag') tags.push(v);
+      else authors.push(v);
+      return ' ';
+    });
+
+    var terms = text.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return { tags: tags, authors: authors, phrases: phrases, terms: terms };
   }
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
+  function matchesStructuredQuery(game, parsed) {
+    if (!game || !parsed) return false;
+    var gameTags = Array.isArray(game.tags) ? game.tags.map(function (t) { return String(t).toLowerCase(); }) : [];
+    var authorStr = (String(game.author || '') + ' ' + String(game.github || '')).toLowerCase();
+    var hay = (String(game.title || '') + ' ' + String(game.description || '') + ' ' + String(game.category || '')).toLowerCase();
 
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
+    for (var i = 0; i < parsed.tags.length; i++) {
+      if (gameTags.indexOf(parsed.tags[i]) === -1) return false;
     }
-  }
-
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
+    for (var j = 0; j < parsed.authors.length; j++) {
+      if (authorStr.indexOf(parsed.authors[j]) === -1) return false;
     }
+    for (var k = 0; k < parsed.phrases.length; k++) {
+      if (hay.indexOf(parsed.phrases[k]) === -1) return false;
+    }
+    for (var m = 0; m < parsed.terms.length; m++) {
+      if (hay.indexOf(parsed.terms[m]) === -1 && authorStr.indexOf(parsed.terms[m]) === -1) return false;
+    }
+    return true;
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
-  }
-
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    parseStructuredQuery: parseStructuredQuery,
+    matchesStructuredQuery: matchesStructuredQuery
+  };
 }));

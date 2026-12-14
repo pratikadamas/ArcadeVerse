@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust throttle and foil pitch trim to lift off and clear archipelago buoys.",
-  "tags": ["racing", "physics", "hydrofoil", "maritime", "arcade"]
+  "tags": [
+    "racing",
+    "physics",
+    "hydrofoil",
+    "maritime",
+    "arcade"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

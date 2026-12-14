@@ -105,5 +105,28 @@
     return Array.from(out).map((b) => b.toString(16).padStart(2, '0')).join('');
   }
 
-  return { IV, SIGMA, gMix, blake2sHex };
+  var _modal = null;
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    _modal = document.createElement('div');
+    _modal.className = 'av-blake2s-lab-modal';
+    _modal.innerHTML = '<div class="av-blake2s-lab"><div class="av-blake2s-lab-head"><h2 class="av-blake2s-lab-title">RFC 7693 BLAKE2s Quarter-Round Digest Lab</h2><button class="av-blake2s-lab-close" aria-label="Close">x</button></div><div class="av-blake2s-lab-body"><input class="av-blake2s-lab-input" id="av-b2-msg" value="abc"><pre class="av-blake2s-lab-out" id="av-b2-out"></pre></div><div class="av-blake2s-lab-stats"><span>10-Round ARX Mixing</span><span>32-Byte RFC 7693 Digest</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-blake2s-lab-close').addEventListener('click', closeModal);
+    var inp = _modal.querySelector('#av-b2-msg');
+    var out = _modal.querySelector('#av-b2-out');
+    function update() {
+      var s = inp.value || '';
+      var bytes = new TextEncoder ? new TextEncoder().encode(s) : new Uint8Array([]);
+      out.textContent = 'BLAKE2s-256("' + s + '") =\n' + blake2sHex(bytes, 32);
+    }
+    inp.addEventListener('input', update);
+    update();
+  }
+
+  return { IV, SIGMA, gMix, blake2sHex, openModal, closeModal };
 }));

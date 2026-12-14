@@ -50,5 +50,32 @@
     return { codepoints, errors, valid: errors.length === 0 };
   }
 
-  return { decodeUtf8 };
+  var _modal = null;
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    _modal = document.createElement('div');
+    _modal.className = 'av-utf8-lab-modal';
+    _modal.innerHTML = '<div class="av-utf8-lab"><div class="av-utf8-lab-head"><h2 class="av-utf8-lab-title">RFC 3629 UTF-8 Stream Validator</h2><button class="av-utf8-lab-close" aria-label="Close">x</button></div><div class="av-utf8-lab-body"><input class="av-utf8-lab-input" id="av-u8-in" value="41 E2 82 AC F0 9F 9A 80"><pre class="av-utf8-lab-out" id="av-u8-out"></pre></div><div class="av-utf8-lab-stats"><span>Overlong &amp; Surrogate Guard</span><span>Bit-Level Multi-Byte Decoder</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-utf8-lab-close').addEventListener('click', closeModal);
+    var inp = _modal.querySelector('#av-u8-in');
+    var out = _modal.querySelector('#av-u8-out');
+    function update() {
+      var hex = inp.value.trim().split(/\s+/).filter(Boolean).map(function (h) { return parseInt(h, 16) & 0xff; });
+      var res = decodeUtf8(hex);
+      out.textContent = JSON.stringify({
+        valid: res.valid,
+        codepoints: res.codepoints.map(function (cp) { return 'U+' + cp.toString(16).toUpperCase().padStart(4, '0'); }),
+        errors: res.errors
+      }, null, 2);
+    }
+    inp.addEventListener('input', update);
+    update();
+  }
+
+  return { decodeUtf8, openModal, closeModal };
 }));

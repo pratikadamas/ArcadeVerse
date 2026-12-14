@@ -7,5 +7,15 @@
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust pendulum bob length, wind drive weights, and toggle chime-train governor.",
-  "tags": ["puzzle", "physics", "horology", "clockwork", "simulation"]
+  "tags": [
+    "puzzle",
+    "physics",
+    "horology",
+    "clockwork",
+    "simulation"
+  ],
+  "github": "Babin123456",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

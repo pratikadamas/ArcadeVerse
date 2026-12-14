@@ -1,17 +1,25 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/category-progress-pill.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('../assets/js/category-progress-pill.js');
 
-test('category-progress-pill sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'category-progress-pill');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('computeCategoryProgress counts played titles accurately per genre', () => {
+  const catalog = [
+    { id: 'g1', category: 'Puzzle' },
+    { id: 'g2', category: 'Puzzle' },
+    { id: 'g3', category: 'Action' }
+  ];
+  const res = cp.computeCategoryProgress(catalog, new Set(['g1', 'g3']), 'Puzzle');
+  assert.equal(res.played, 1);
+  assert.equal(res.total, 2);
+  assert.equal(res.percent, 50);
+  assert.equal(res.label, 'Played 1 / 2 Games');
+});
+
+test('zero Unicode emojis across category-progress-pill files', () => {
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const rel of ['../assets/js/category-progress-pill.js', '../assets/css/category-progress-pill.css']) {
+    assert.equal(rx.test(fs.readFileSync(path.join(__dirname, rel), 'utf8')), false);
+  }
 });

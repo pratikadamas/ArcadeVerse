@@ -67,5 +67,29 @@
     return { insert, remove, has, stats: () => ({ cap, rehashes, stashSize: stash.length }) };
   }
 
-  return { createCuckooTable };
+  var _modal = null;
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    var tbl = createCuckooTable(16, 4);
+    for (var i = 0; i < 18; i++) tbl.insert(i * 17 + 3);
+    _modal = document.createElement('div');
+    _modal.className = 'av-cuckoo-lab-modal';
+    _modal.innerHTML = '<div class="av-cuckoo-lab"><div class="av-cuckoo-lab-head"><h2 class="av-cuckoo-lab-title">Dual-Table Cuckoo Hashing &amp; Stash Lab</h2><button class="av-cuckoo-lab-close" aria-label="Close">x</button></div><div class="av-cuckoo-lab-body"><div class="av-cuckoo-lab-controls"><input type="number" id="av-ck-k" value="99"><button class="av-cuckoo-lab-btn" id="av-ck-ins">Insert Key</button></div><pre class="av-cuckoo-lab-out" id="av-ck-out"></pre></div><div class="av-cuckoo-lab-stats"><span>O(1) Worst-Case Lookup</span><span>Overflow Stash &amp; Rehash Counter</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-cuckoo-lab-close').addEventListener('click', closeModal);
+    function update(lastRes) {
+      _modal.querySelector('#av-ck-out').textContent = JSON.stringify({ stats: tbl.stats(), lastInsert: lastRes || null }, null, 2);
+    }
+    _modal.querySelector('#av-ck-ins').addEventListener('click', function () {
+      var res = tbl.insert(Number(_modal.querySelector('#av-ck-k').value) || 0);
+      update(res);
+    });
+    update();
+  }
+
+  return { createCuckooTable, openModal, closeModal };
 }));

@@ -1,17 +1,23 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/docs-heading-anchors.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const anchors = require('../assets/js/docs-heading-anchors.js');
 
-test('docs-heading-anchors sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'docs-heading-anchors');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('slugifyHeading deduplicates collisions deterministically', () => {
+  const counts = {};
+  assert.equal(anchors.slugifyHeading('Quick Setup!', counts), 'quick-setup');
+  assert.equal(anchors.slugifyHeading('Quick Setup!', counts), 'quick-setup-2');
+  assert.equal(anchors.slugifyHeading('Quick Setup!', counts), 'quick-setup-3');
+  assert.equal(
+    anchors.buildPermalinkUrl('https://example.com/docs.html#old', 'quick-setup-2'),
+    'https://example.com/docs.html#quick-setup-2'
+  );
+});
+
+test('zero Unicode emojis across docs-heading-anchors files', () => {
+  const rx = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const rel of ['../assets/js/docs-heading-anchors.js', '../assets/css/docs-heading-anchors.css']) {
+    assert.equal(rx.test(fs.readFileSync(path.join(__dirname, rel), 'utf8')), false);
+  }
 });

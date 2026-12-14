@@ -119,5 +119,26 @@
     return JSON.stringify(parseJson5(src), null, 2);
   }
 
-  return { parseJson5, toStrictJson };
+  var _modal = null;
+  function closeModal() {
+    if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal);
+    _modal = null;
+  }
+  function openModal() {
+    if (typeof document === 'undefined' || _modal) return;
+    _modal = document.createElement('div');
+    _modal.className = 'av-json5-lab-modal';
+    _modal.innerHTML = '<div class="av-json5-lab"><div class="av-json5-lab-head"><h2 class="av-json5-lab-title">JSON5 Comments &amp; Trailing-Comma AST Transpiler</h2><button class="av-json5-lab-close" aria-label="Close">x</button></div><div class="av-json5-lab-body"><textarea class="av-json5-lab-input" id="av-j5-in" rows="5">{ /* block */ key: \'ok\', hex: 0x10, list: [1, 2,], }</textarea><pre class="av-json5-lab-out" id="av-j5-out"></pre></div><div class="av-json5-lab-stats"><span>Recursive-Descent JSON5</span><span>RFC 8259 Strict Output</span></div></div>';
+    document.body.appendChild(_modal);
+    _modal.querySelector('.av-json5-lab-close').addEventListener('click', closeModal);
+    var inp = _modal.querySelector('#av-j5-in');
+    var out = _modal.querySelector('#av-j5-out');
+    function update() {
+      try { out.textContent = toStrictJson(inp.value); } catch (e) { out.textContent = 'Syntax Error: ' + e.message; }
+    }
+    inp.addEventListener('input', update);
+    update();
+  }
+
+  return { parseJson5, toStrictJson, openModal, closeModal };
 }));

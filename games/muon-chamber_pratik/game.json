@@ -2,9 +2,18 @@
   "id": "muon-chamber_pratik",
   "title": "Muon Chamber",
   "description": "Tune supersaturated vapor chambers and magnetic coils to classify alpha, beta, positron, and muon particle tracks by Lorentz curvature.",
-  "category": "puzzle",
+  "category": "Puzzle",
   "author": "pratik",
   "version": "1.0.0",
   "controls": "Adjust Magnetic Field (B) slider to bend particle tracks, then click Alpha, Beta-, Positron, or Muon to classify the cosmic event.",
-  "tags": ["physics", "particles", "puzzle", "detector"]
+  "tags": [
+    "physics",
+    "particles",
+    "puzzle",
+    "detector"
+  ],
+  "github": "pratikadamas",
+  "lucideIcon": "gamepad-2",
+  "role": "Arcade Developer",
+  "featured": true
 }

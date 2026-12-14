@@ -5,46 +5,54 @@
     root.ArcadeVerseFeature_3039 = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'similar-games-strip';
-  const STORAGE_KEY = 'av_similar_games_strip';
+  'use strict';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
-  }
+var FEATURE_ID = 'similar-games-strip';
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
+  function normSet(arr) {
+    var out = new Set();
+    if (!Array.isArray(arr)) return out;
+    for (var i = 0; i < arr.length; i++) {
+      var v = String(arr[i] || '').trim().toLowerCase();
+      if (v) out.add(v);
     }
+    return out;
   }
 
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
+  function scoreSimilarity(target, candidate) {
+    if (!target || !candidate) return 0;
+    var score = 0;
+    if (String(target.category || '').toLowerCase() === String(candidate.category || '').toLowerCase()) {
+      score += 2;
     }
+    var a = normSet(target.tags);
+    var b = normSet(candidate.tags);
+    var inter = 0;
+    a.forEach(function (t) { if (b.has(t)) inter++; });
+    var uni = a.size + b.size - inter;
+    if (uni > 0) score += (inter / uni) * 3;
+    return Number(score.toFixed(4));
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
+  function getSimilarGames(target, catalog, limit) {
+    if (!target || !Array.isArray(catalog)) return [];
+    var cap = Math.max(1, Number(limit) || 4);
+    var targetId = String(target.id || '');
+    return catalog
+      .filter(function (g) { return g && String(g.id || '') !== targetId; })
+      .map(function (g) { return { game: g, score: scoreSimilarity(target, g) }; })
+      .filter(function (item) { return item.score > 0; })
+      .sort(function (x, y) {
+        if (y.score !== x.score) return y.score - x.score;
+        return String(x.game.title || '').localeCompare(String(y.game.title || ''));
+      })
+      .slice(0, cap)
+      .map(function (item) { return item.game; });
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return {
+    FEATURE_ID: FEATURE_ID,
+    scoreSimilarity: scoreSimilarity,
+    getSimilarGames: getSimilarGames
+  };
 }));
