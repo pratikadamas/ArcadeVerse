@@ -1,0 +1,10 @@
+{
+  "id": "tilting-express_pratik",
+  "title": "Tilting Express",
+  "description": "Balance active hydraulic railcar cant-angle against centrifugal lateral G-forces on high-speed mountain switchbacks.",
+  "category": "action",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Adjust Speed (km/h) and Body Tilt (deg) sliders to keep Lateral G-Force in the safe green zone, then click Clear Curve.",
+  "tags": ["rail", "physics", "action", "simulation"]
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tilting Express</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="te-app">
+    <header class="te-header">
+      <div class="te-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="14" rx="2"></rect>
+          <path d="M4 11h16M8 21l2-4M16 21l-2-4"></path>
+        </svg>
+        <h1>Tilting Express</h1>
+      </div>
+      <div class="te-hud">
+        <span id="te-corridor">Corridor 1 / 12</span>
+        <span id="te-score">Score: 0</span>
+        <button id="te-help-btn" class="te-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="te-main">
+      <canvas id="te-canvas" width="360" height="300"></canvas>
+      <section class="te-controls">
+        <div class="te-panel">
+          <div class="te-panel-title" id="te-curve-name">Curve: Right +0.18 G</div>
+          <div class="te-stat">Speed: <span id="te-spd-val">140</span> km/h</div>
+          <input type="range" id="te-spd" min="60" max="220" step="10" value="140">
+          <div class="te-stat">Body Tilt: <span id="te-tilt-val">0</span> deg</div>
+          <input type="range" id="te-tilt" min="-10" max="10" step="1" value="0">
+          <div class="te-stat">Lateral Comfort G: <span id="te-lat-val">0.12 G</span></div>
+          <button id="te-clear-btn" class="te-btn te-btn-primary">Clear Switchback Curve</button>
+          <div class="te-status" id="te-status">Tilt into the curve to keep Lateral G below 0.12 G.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="te-modal" id="te-help-modal" hidden>
+    <div class="te-modal-card">
+      <div class="te-modal-head">
+        <h2>How to Play - Tilting Express</h2>
+        <button id="te-close-help" class="te-btn-icon">x</button>
+      </div>
+      <div class="te-modal-body">
+        <p>1. High speed through mountain curves generates centrifugal lateral G-force.</p>
+        <p>2. Tilt the railcar body into the curve (positive for Right, negative for Left) to cancel lateral G.</p>
+        <p>3. Keep <strong>Lateral Comfort G &lt;= 0.12 G</strong> and click <strong>Clear Switchback Curve</strong> across 12 corridors!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
