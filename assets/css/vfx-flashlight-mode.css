@@ -1,0 +1,7 @@
+.av-flashlight-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition: opacity 150ms ease;
+}
