@@ -1,0 +1,10 @@
+{
+  "id": "monotype-caster_pratik",
+  "title": "Monotype Caster",
+  "description": "Feed 31-channel perforated ribbons to index brass matrix cases, calculate justification wedges, and cast molten lead newspaper columns.",
+  "category": "puzzle",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Click matrix cells or use Arrow Keys + Space to index characters, adjust Justification Wedges and Crucible Heat, then Cast Line.",
+  "tags": ["typesetting", "puzzle", "simulation", "history"]
+}
