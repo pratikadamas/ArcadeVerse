@@ -1,0 +1,17 @@
+.av-origami-container {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.av-origami-panel {
+  transform-origin: top center;
+  backface-visibility: hidden;
+  will-change: transform, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-origami-panel {
+    transform: none !important;
+    filter: none !important;
+  }
+}
