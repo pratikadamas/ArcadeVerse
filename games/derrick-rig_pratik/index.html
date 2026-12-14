@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Derrick Rig</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dr-app">
+    <header class="dr-header">
+      <div class="dr-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 20h16M8 20V6l10-2v6"></path>
+          <circle cx="18" cy="14" r="2"></circle>
+        </svg>
+        <h1>Derrick Rig</h1>
+      </div>
+      <div class="dr-hud">
+        <span id="dr-lift">Lift 1 / 12</span>
+        <span id="dr-score">Score: 0</span>
+        <span id="dr-moment">Moment: 0%</span>
+        <button id="dr-help-btn" class="dr-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="dr-main">
+      <canvas id="dr-canvas" width="560" height="340"></canvas>
+      <section class="dr-controls">
+        <div class="dr-panel">
+          <div class="dr-panel-title">Radio Flagger &amp; Rigging</div>
+          <div class="dr-cue" id="dr-cue">ALIGN BOOM OVER DROP ZONE</div>
+          <div class="dr-btn-grid">
+            <button id="dr-luff-up" class="dr-btn">Boom Up (Left)</button>
+            <button id="dr-luff-dn" class="dr-btn">Boom Out (Right)</button>
+            <button id="dr-hoist-up" class="dr-btn">Hoist Up (Up)</button>
+            <button id="dr-hoist-dn" class="dr-btn">Lower (Down)</button>
+          </div>
+          <button id="dr-drop-btn" class="dr-btn dr-btn-primary">Land Load (Space)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="dr-modal" id="dr-help-modal" hidden>
+    <div class="dr-modal-card">
+      <div class="dr-modal-head">
+        <h2>How to Play - Derrick Rig</h2>
+        <button id="dr-close-help" class="dr-btn-icon">x</button>
+      </div>
+      <div class="dr-modal-body">
+        <p>1. Use <strong>Left / Right Arrows</strong> to luff the lattice boom and counter-steer pendulum sway.</p>
+        <p>2. Use <strong>Up / Down Arrows</strong> to hoist or lower the cable without two-blocking.</p>
+        <p>3. Keep <strong>Load Moment</strong> below 100% to prevent boom buckle, then press <strong>Space</strong> when the load settles in the green drop zone.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

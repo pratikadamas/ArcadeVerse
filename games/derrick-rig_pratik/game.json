@@ -1,0 +1,10 @@
+{
+  "id": "derrick-rig_pratik",
+  "title": "Derrick Rig",
+  "description": "Operate a lattice-boom crane within tipping-moment load-chart limits, damp pendulum hook sway, and land blind-signal heavy lifts.",
+  "category": "action",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Use Left/Right Arrows to luff boom, Up/Down Arrows to hoist cable, and Space to release load inside the radio flagger drop zone.",
+  "tags": ["crane", "physics", "rigging", "action"]
+}
