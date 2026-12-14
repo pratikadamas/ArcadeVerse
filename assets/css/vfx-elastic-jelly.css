@@ -1,0 +1,10 @@
+.av-jelly-target {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-jelly-target {
+    transform: none !important;
+  }
+}
