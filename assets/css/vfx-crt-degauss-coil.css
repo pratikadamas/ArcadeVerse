@@ -1,0 +1,10 @@
+.av-crt-degauss-target {
+  will-change: transform, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-crt-degauss-target {
+    transform: none !important;
+    filter: none !important;
+  }
+}
