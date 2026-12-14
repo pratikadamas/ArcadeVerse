@@ -1,0 +1,10 @@
+{
+  "id": "pneumatic-caisson_pratik",
+  "title": "Pneumatic Caisson",
+  "description": "Balance compressed-air chamber pressure against hydrostatic river head, excavate silt evenly, and sink bridge piers plumb to bedrock.",
+  "category": "strategy",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Adjust Chamber Air Pressure slider to match Hydrostatic Head, and click Muck Left / Muck Right to keep the cutting edge level.",
+  "tags": ["engineering", "strategy", "simulation", "excavation"]
+}

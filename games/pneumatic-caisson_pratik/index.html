@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pneumatic Caisson</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pc-app">
+    <header class="pc-header">
+      <div class="pc-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 20h18M6 20V8l6-4 6 4v12"></path>
+        </svg>
+        <h1>Pneumatic Caisson</h1>
+      </div>
+      <div class="pc-hud">
+        <span id="pc-stage">Pier 1 / 12</span>
+        <span id="pc-score">Score: 0</span>
+        <button id="pc-help-btn" class="pc-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="pc-main">
+      <canvas id="pc-canvas" width="380" height="320"></canvas>
+      <section class="pc-controls">
+        <div class="pc-panel">
+          <div class="pc-panel-title">Air-Lock &amp; Excavation</div>
+          <div class="pc-stat">Depth: <span id="pc-depth">2.0</span> / <span id="pc-target">12.0</span> m</div>
+          <div class="pc-stat">Hydrostatic Head: <span id="pc-hydro">17</span> PSI</div>
+          <div class="pc-stat">Chamber Air: <span id="pc-air-val">17</span> PSI</div>
+          <input type="range" id="pc-air" min="10" max="45" step="1" value="17">
+          <div class="pc-stat">Cutting-Edge Tilt: <span id="pc-tilt">0.0</span> deg</div>
+          <div class="pc-btn-row">
+            <button id="pc-muck-l" class="pc-btn pc-btn-primary">Muck Left</button>
+            <button id="pc-muck-r" class="pc-btn pc-btn-primary">Muck Right</button>
+          </div>
+          <div class="pc-status" id="pc-status">Match Chamber Air to Hydrostatic Head and muck evenly.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="pc-modal" id="pc-help-modal" hidden>
+    <div class="pc-modal-card">
+      <div class="pc-modal-head">
+        <h2>How to Play - Pneumatic Caisson</h2>
+        <button id="pc-close-help" class="pc-btn-icon">x</button>
+      </div>
+      <div class="pc-modal-body">
+        <p>1. Keep <strong>Chamber Air (PSI)</strong> within +/- 2 PSI of <strong>Hydrostatic Head</strong> to prevent water blow-in.</p>
+        <p>2. Alternate <strong>Muck Left</strong> and <strong>Muck Right</strong> to sink the caisson while keeping <strong>Tilt</strong> within +/- 4 deg.</p>
+        <p>3. Reach bedrock depth across all 12 river-pier foundation stages!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
