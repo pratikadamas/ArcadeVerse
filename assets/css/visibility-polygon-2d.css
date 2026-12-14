@@ -1,0 +1,29 @@
+.av-vis-lab {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.av-vis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.av-vis-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #fbbf24;
+}
+#vis-canvas {
+  width: 100%;
+  height: auto;
+  background: #020617;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  cursor: crosshair;
+}
