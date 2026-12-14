@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Sampler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cs2-app">
+    <header class="cs2-header">
+      <div class="cs2-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v20M7 7l5-5 5 5M7 17l5 5 5-5"></path>
+        </svg>
+        <h1>Core Sampler</h1>
+      </div>
+      <div class="cs2-hud">
+        <span id="cs2-site">Site 1 / 12</span>
+        <span id="cs2-score">Cores: 0</span>
+        <button id="cs2-help-btn" class="cs2-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="cs2-main">
+      <canvas id="cs2-canvas" width="340" height="300"></canvas>
+      <section class="cs2-controls">
+        <div class="cs2-panel">
+          <div class="cs2-panel-title" id="cs2-strata-name">Stratum: Sandstone (Hardness 3)</div>
+          <div class="cs2-stat">Bit RPM: <span id="cs2-rpm-val">180</span> (Opt: <span id="cs2-rpm-opt">180</span>)</div>
+          <input type="range" id="cs2-rpm" min="60" max="320" step="20" value="180">
+          <div class="cs2-stat">Mud Weight: <span id="cs2-mud-val">10.5</span> ppg (Pore: <span id="cs2-pore">10.5</span>)</div>
+          <input type="range" id="cs2-mud" min="8.0" max="16.0" step="0.5" value="10.5">
+          <button id="cs2-drill-btn" class="cs2-btn cs2-btn-primary">Drill &amp; Recover Core</button>
+          <div class="cs2-status" id="cs2-status">Match Bit RPM and Mud Weight to the stratum before drilling.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="cs2-modal" id="cs2-help-modal" hidden>
+    <div class="cs2-modal-card">
+      <div class="cs2-modal-head">
+        <h2>How to Play - Core Sampler</h2>
+        <button id="cs2-close-help" class="cs2-btn-icon">x</button>
+      </div>
+      <div class="cs2-modal-body">
+        <p>1. Harder rock strata (Granite, Basalt) require slower <strong>Bit RPM</strong> to avoid torque spikes.</p>
+        <p>2. Keep <strong>Mud Weight (ppg)</strong> within +/- 1.0 ppg of formation <strong>Pore Pressure</strong> to prevent blowouts.</p>
+        <p>3. Click <strong>Drill &amp; Recover Core</strong> across all 12 mineral &amp; geothermal bore sites!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "core-sampler_pratik",
+  "title": "Core Sampler",
+  "description": "Manage diamond-bit RPM, drilling-mud weight, and subsurface strata torque to recover intact geological core barrels.",
+  "category": "puzzle",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Adjust Bit RPM and Mud Weight sliders to match the current rock stratum, then click Drill & Recover Core.",
+  "tags": ["geology", "drilling", "puzzle", "simulation"]
+}
