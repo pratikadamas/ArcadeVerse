@@ -6838,7 +6838,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1014,
+    "commits": 1010,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -6858,7 +6858,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1166,
+    "commits": 1142,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7293,7 +7293,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "hrshjswniii",
     "avatarInitial": "H",
     "role": "Active Contributor (NSOC '26)",
-    "commits": 50,
+    "commits": 47,
     "gamesCount": 7,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -7374,7 +7374,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Anshuu2004",
     "avatarInitial": "A",
     "role": "Contributor (NSOC '26)",
-    "commits": 21,
+    "commits": 20,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -7475,39 +7475,9 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "sutanjoybhattacharjee",
-    "github": "sutanjoybhattacharjee",
-    "avatarInitial": "S",
-    "role": "Contributor (NSOC '26)",
-    "commits": 2,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
     "name": "khushishah0307",
     "github": "khushishah0307",
     "avatarInitial": "K",
-    "role": "Contributor (NSOC '26)",
-    "commits": 2,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "sutanjoyb",
-    "github": "sutanjoyb",
-    "avatarInitial": "S",
     "role": "Contributor (NSOC '26)",
     "commits": 2,
     "gamesCount": 0,
