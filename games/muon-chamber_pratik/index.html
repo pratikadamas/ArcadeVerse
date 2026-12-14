@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muon Chamber</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mc2-app">
+    <header class="mc2-header">
+      <div class="mc2-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M5 15c4-6 10-6 14 0"></path>
+        </svg>
+        <h1>Muon Chamber</h1>
+      </div>
+      <div class="mc2-hud">
+        <span id="mc2-event">Event 1 / 12</span>
+        <span id="mc2-score">Score: 0</span>
+        <button id="mc2-help-btn" class="mc2-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="mc2-main">
+      <canvas id="mc2-canvas" width="460" height="300"></canvas>
+      <section class="mc2-controls">
+        <div class="mc2-panel">
+          <div class="mc2-panel-title">Magnetic Coil &amp; Vapor</div>
+          <div class="mc2-stat">B-Field: <span id="mc2-b-val">1.2</span> T</div>
+          <input type="range" id="mc2-b" min="0.2" max="2.5" step="0.1" value="1.2">
+          <button id="mc2-clear-btn" class="mc2-btn">Pulse Clearing Field</button>
+          <div class="mc2-panel-title">Classify Particle Track</div>
+          <div class="mc2-btn-grid">
+            <button class="mc2-btn mc2-btn-primary" data-sp="alpha">Alpha (+2, Heavy)</button>
+            <button class="mc2-btn mc2-btn-primary" data-sp="beta">Beta- (-1, Light)</button>
+            <button class="mc2-btn mc2-btn-primary" data-sp="positron">Positron (+1, Light)</button>
+            <button class="mc2-btn mc2-btn-primary" data-sp="muon">Muon (High-P)</button>
+          </div>
+          <div class="mc2-status" id="mc2-status">Observe trail thickness and Lorentz curvature direction.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="mc2-modal" id="mc2-help-modal" hidden>
+    <div class="mc2-modal-card">
+      <div class="mc2-modal-head">
+        <h2>How to Play - Muon Chamber</h2>
+        <button id="mc2-close-help" class="mc2-btn-icon">x</button>
+      </div>
+      <div class="mc2-modal-body">
+        <p>1. <strong>Alpha (+2)</strong>: Very thick ionization trail, curves upward slightly.</p>
+        <p>2. <strong>Beta- (-1)</strong>: Thin trail, curves sharply downward.</p>
+        <p>3. <strong>Positron (+1)</strong>: Thin trail, curves sharply upward.</p>
+        <p>4. <strong>Muon</strong>: Medium-thin penetrating trail, nearly straight even at high B-field.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
