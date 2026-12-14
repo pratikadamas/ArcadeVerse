@@ -6124,5 +6124,65 @@
     "title": "[Enhancement/UI]: Header \"What's New\" Unread Build Dot Indicator with Dismissible Release Summary Drawer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3277",
     "published_at": "2026-12-13T17:15:20.169Z"
+  },
+  {
+    "number": 3280,
+    "title": "[Enhancement/UX]: Press-and-Hold (800ms) Radial Progress Guard on Destructive Clear/Reset Buttons",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3280",
+    "published_at": "2026-12-14T04:14:40.392Z"
+  },
+  {
+    "number": 3281,
+    "title": "[Enhancement/UX]: Preserve Category Filter & Scroll Position Snapshot Across Single-Game Modal Trips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3281",
+    "published_at": "2026-12-14T04:14:45.900Z"
+  },
+  {
+    "number": 3282,
+    "title": "[Enhancement/UX]: Did-You-Mean Damerau-Levenshtein Single-Typo Suggestion Chip for Zero-Match Queries",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3282",
+    "published_at": "2026-12-14T04:14:51.423Z"
+  },
+  {
+    "number": 3283,
+    "title": "[Enhancement/UX]: Lightweight Recently Used Tag Strip Below Search Input for Rapid Re-Filtering",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3283",
+    "published_at": "2026-12-14T04:14:56.932Z"
+  },
+  {
+    "number": 3284,
+    "title": "[Enhancement/A11y]: Windows High-Contrast Forced-Colors (`forced-colors: active`) Card & SVG Adapter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3284",
+    "published_at": "2026-12-14T04:15:02.432Z"
+  },
+  {
+    "number": 3285,
+    "title": "[Enhancement/A11y]: Comfortable 65ch Reading Measure Limiter Toggle on Docs, FAQ & About Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3285",
+    "published_at": "2026-12-14T04:15:07.931Z"
+  },
+  {
+    "number": 3286,
+    "title": "[Enhancement/A11y]: Global Ambient Motion Freeze Toggle Halting Background Starfields & Hover Shimmers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3286",
+    "published_at": "2026-12-14T04:15:13.505Z"
+  },
+  {
+    "number": 3287,
+    "title": "[Enhancement/Catalog]: Multi-Tag Jaccard Related Games Recommender Carousel Computed From Registry",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3287",
+    "published_at": "2026-12-14T04:15:19.083Z"
+  },
+  {
+    "number": 3288,
+    "title": "[Enhancement/Catalog]: Contributor Portfolio Summary Popover & Instant Author Filter Trigger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3288",
+    "published_at": "2026-12-14T04:15:24.778Z"
+  },
+  {
+    "number": 3289,
+    "title": "[Enhancement/Catalog]: Smart Discovery Spin Button Prioritizing Unplayed & Non-Favorited Catalog Titles",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3289",
+    "published_at": "2026-12-14T04:15:30.353Z"
   }
 ]
