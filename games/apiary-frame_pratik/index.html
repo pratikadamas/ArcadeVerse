@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apiary Frame</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="af-app">
+    <header class="af-header">
+      <div class="af-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 20 7 20 17 12 22 4 17 4 7"></polygon>
+        </svg>
+        <h1>Apiary Frame</h1>
+      </div>
+      <div class="af-hud">
+        <span id="af-season">Season 1 / 12</span>
+        <span id="af-score">Yield: 0</span>
+        <span id="af-flavor">Flavor: 100%</span>
+        <button id="af-help-btn" class="af-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="af-main">
+      <section class="af-comb-wrap">
+        <div class="af-grid" id="af-grid"></div>
+      </section>
+      <section class="af-controls">
+        <div class="af-panel">
+          <div class="af-panel-title">Colony &amp; Gate Control</div>
+          <div class="af-stat">Agitation: <span id="af-agit">20%</span></div>
+          <div class="af-stat">Gate Threat: <span id="af-threat">CLEAR</span></div>
+          <button id="af-smoke-btn" class="af-btn af-btn-primary">Puff Smoker (S)</button>
+          <button id="af-swat-btn" class="af-btn">Swat Gate Pest (D)</button>
+          <div class="af-status" id="af-status">Harvest capped gold cells. Avoid dark brood cells!</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="af-modal" id="af-help-modal" hidden>
+    <div class="af-modal-card">
+      <div class="af-modal-head">
+        <h2>How to Play - Apiary Frame</h2>
+        <button id="af-close-help" class="af-btn-icon">x</button>
+      </div>
+      <div class="af-modal-body">
+        <p>1. Click golden <strong>Capped Comb</strong> cells to harvest honey. Avoid dark <strong>Brood</strong> cells.</p>
+        <p>2. Press <strong>S</strong> or click <strong>Puff Smoker</strong> to calm colony agitation, but avoid over-smoking (reduces Flavor %).</p>
+        <p>3. Press <strong>D</strong> or click <strong>Swat Gate Pest</strong> when wasps/wax-moths appear at the hive gate.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

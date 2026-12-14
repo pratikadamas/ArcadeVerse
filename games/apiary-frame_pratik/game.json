@@ -1,0 +1,10 @@
+{
+  "id": "apiary-frame_pratik",
+  "title": "Apiary Frame",
+  "description": "Balance gentle smoker calm pulses, defend the hive gate from wasps, and harvest capped honeycomb frames without disturbing brood.",
+  "category": "arcade",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Click capped gold cells to harvest, click Puff Smoker (or S) to calm agitation, and click Swat Pest (or D) to defend the hive gate.",
+  "tags": ["beekeeping", "arcade", "management", "nature"]
+}
