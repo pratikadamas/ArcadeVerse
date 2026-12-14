@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cream Separator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cs-app">
+    <header class="cs-header">
+      <div class="cs-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <h1>Cream Separator</h1>
+      </div>
+      <div class="cs-hud">
+        <span id="cs-shift">Shift 1 / 12</span>
+        <span id="cs-score">Score: 0</span>
+        <button id="cs-help-btn" class="cs-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="cs-main">
+      <canvas id="cs-canvas" width="320" height="300"></canvas>
+      <section class="cs-controls">
+        <div class="cs-panel">
+          <div class="cs-panel-title">Centrifuge Bowl &amp; Feed</div>
+          <div class="cs-stat">Rotor RPM: <span id="cs-rpm-val">6800</span></div>
+          <input type="range" id="cs-rpm" min="1000" max="9000" step="100" value="6800">
+          <div class="cs-stat">Inlet Feed (L/min): <span id="cs-feed-val">45</span></div>
+          <input type="range" id="cs-feed" min="10" max="100" step="5" value="45">
+          <div class="cs-stat">Bearing Vibration: <span id="cs-vib-val">LOW</span></div>
+          <div class="cs-stat">Phase Purity: <span id="cs-pur-val">94%</span></div>
+          <button id="cs-skim-btn" class="cs-btn cs-btn-primary">Skim &amp; Discharge Batch</button>
+          <div class="cs-status" id="cs-status">Avoid 4200-4800 RPM resonance band. Target 90%+ purity.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="cs-modal" id="cs-help-modal" hidden>
+    <div class="cs-modal-card">
+      <div class="cs-modal-head">
+        <h2>How to Play - Cream Separator</h2>
+        <button id="cs-close-help" class="cs-btn-icon">x</button>
+      </div>
+      <div class="cs-modal-body">
+        <p>1. Set <strong>Rotor RPM</strong> into the high-speed separation zone (6500-8000 RPM) while avoiding the 4200-4800 RPM critical vibration band.</p>
+        <p>2. Balance <strong>Inlet Feed Rate</strong>: too high a feed reduces Stokes settling time and lowers Phase Purity.</p>
+        <p>3. Click <strong>Skim &amp; Discharge Batch</strong> when Phase Purity reaches 88%+ across 12 industrial clarifier shifts!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

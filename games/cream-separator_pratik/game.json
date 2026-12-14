@@ -1,0 +1,10 @@
+{
+  "id": "cream-separator_pratik",
+  "title": "Cream Separator",
+  "description": "Steer centrifugal disc-stack rotors through critical RPM bands, balance inlet feed rate, and maximize cream/skim phase purity.",
+  "category": "arcade",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Adjust Rotor RPM and Inlet Feed Rate sliders to pass through critical resonance safely and hit 90%+ phase purity, then click Skim Batch.",
+  "tags": ["centrifuge", "arcade", "physics", "simulation"]
+}
