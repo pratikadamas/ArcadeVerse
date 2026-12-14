@@ -1,0 +1,74 @@
+.av-spline-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.av-spline-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.av-spline-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.av-spline-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.av-spline-btn:hover {
+  background: #334155;
+}
+
+.av-spline-legend {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.av-spline-chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.av-chip-s {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.av-chip-t {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.av-spline-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #020617;
+  cursor: grab;
+}
+
+.av-spline-status {
+  font-size: 12px;
+  color: #94a3b8;
+}
