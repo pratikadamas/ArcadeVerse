@@ -1,0 +1,10 @@
+{
+  "id": "cyanotype-press_pratik",
+  "title": "Cyanotype Press",
+  "description": "Expose ferric-sensitized paper under cloud-modulated UV light, register botanical stencils, and oxidize Prussian-blue contact prints.",
+  "category": "puzzle",
+  "author": "pratik",
+  "version": "1.0.0",
+  "controls": "Click Expose UV to accumulate actinic dose under shifting clouds, then click Wash & Oxidize at the target dose.",
+  "tags": ["darkroom", "photography", "puzzle", "cyanotype"]
+}

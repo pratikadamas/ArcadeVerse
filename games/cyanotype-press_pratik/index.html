@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyanotype Press</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cp-app">
+    <header class="cp-header">
+      <div class="cp-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+        </svg>
+        <h1>Cyanotype Press</h1>
+      </div>
+      <div class="cp-hud">
+        <span id="cp-plate">Plate 1 / 12</span>
+        <span id="cp-score">Score: 0</span>
+        <button id="cp-help-btn" class="cp-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="cp-main">
+      <canvas id="cp-canvas" width="420" height="320"></canvas>
+      <section class="cp-controls">
+        <div class="cp-panel">
+          <div class="cp-panel-title" id="cp-plate-name">Plate: Fern Frond</div>
+          <div class="cp-stat">UV Irradiance: <span id="cp-uv">85%</span></div>
+          <div class="cp-stat">Actinic Dose: <span id="cp-dose">0</span> / <span id="cp-target">100</span></div>
+          <div class="cp-bar-wrap"><div class="cp-bar" id="cp-bar"></div></div>
+          <button id="cp-expose-btn" class="cp-btn cp-btn-primary">Hold / Toggle UV Exposure</button>
+          <button id="cp-wash-btn" class="cp-btn">Wash &amp; Oxidize Print</button>
+          <div class="cp-status" id="cp-status">Expose the plate until Actinic Dose matches the target.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="cp-modal" id="cp-help-modal" hidden>
+    <div class="cp-modal-card">
+      <div class="cp-modal-head">
+        <h2>How to Play - Cyanotype Press</h2>
+        <button id="cp-close-help" class="cp-btn-icon">x</button>
+      </div>
+      <div class="cp-modal-body">
+        <p>1. Click <strong>Toggle UV Exposure</strong> (or press Space) to expose the ferric-sensitized plate.</p>
+        <p>2. Passing clouds modulate solar UV irradiance. Watch the <strong>Actinic Dose</strong> bar.</p>
+        <p>3. Click <strong>Wash &amp; Oxidize Print</strong> when the dose is within +/- 12 of the target to lock crisp Prussian-blue contrast across 12 archival plates!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
