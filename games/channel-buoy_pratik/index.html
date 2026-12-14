@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Channel Buoy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cb-app">
+    <header class="cb-header">
+      <div class="cb-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 16 14 8 14 12 2"></polygon>
+          <path d="M4 18c2-1 4-1 6 0s4 1 6 0 4-1 4 0"></path>
+        </svg>
+        <h1>Channel Buoy</h1>
+      </div>
+      <div class="cb-hud">
+        <span id="cb-station">Station 1 / 12</span>
+        <span id="cb-score">Score: 0</span>
+        <button id="cb-help-btn" class="cb-btn-icon" title="How to Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="cb-main">
+      <canvas id="cb-canvas" width="420" height="300"></canvas>
+      <section class="cb-controls">
+        <div class="cb-panel">
+          <div class="cb-panel-title" id="cb-st-name">Shoal Alpha (Depth: 12 m)</div>
+          <div class="cb-stat">Crane X: <span id="cb-x-val">210</span></div>
+          <input type="range" id="cb-x" min="60" max="360" value="210">
+          <div class="cb-stat">Chain Scope: <span id="cb-scope-val">18</span> m (Min: <span id="cb-min-scope">18</span> m)</div>
+          <input type="range" id="cb-scope" min="10" max="45" value="18">
+          <div class="cb-stat">Swell Heave: <span id="cb-heave-val">CALM</span></div>
+          <button id="cb-drop-btn" class="cb-btn cb-btn-primary">Drop Sinker &amp; Buoy</button>
+          <div class="cb-status" id="cb-status">Align Crane X with green corridor and drop during CALM swell.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="cb-modal" id="cb-help-modal" hidden>
+    <div class="cb-modal-card">
+      <div class="cb-modal-head">
+        <h2>How to Play - Channel Buoy</h2>
+        <button id="cb-close-help" class="cb-btn-icon">x</button>
+      </div>
+      <div class="cb-modal-body">
+        <p>1. Align <strong>Crane X</strong> over the green radar channel corridor.</p>
+        <p>2. Set <strong>Chain Scope</strong> to at least 1.5x the station depth.</p>
+        <p>3. Click <strong>Drop Sinker &amp; Buoy</strong> when Swell Heave reads <strong>CALM</strong> to avoid snapping crane slings across 12 stations!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
