@@ -1,0 +1,29 @@
+.av-parallax-card {
+  --av-sheen-x: 50%;
+  --av-sheen-y: 50%;
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+
+.av-parallax-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--av-sheen-x) var(--av-sheen-y), rgba(255, 255, 255, 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.av-parallax-card:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-parallax-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}
