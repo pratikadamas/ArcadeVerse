@@ -1,0 +1,21 @@
+.av-hologram-host {
+  position: relative;
+}
+
+.av-hologram-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #f8fafc, #22d3ee, transparent);
+  box-shadow: 0 0 12px #22d3ee;
+  pointer-events: none;
+  z-index: 40;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-hologram-beam {
+    display: none !important;
+  }
+}
