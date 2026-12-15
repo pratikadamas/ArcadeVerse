@@ -1,0 +1,14 @@
+.av-iris-wipe-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-iris-wipe-overlay {
+    display: none;
+  }
+}
