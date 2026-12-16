@@ -577,6 +577,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bog-iron_Babin123456",
+    "title": "Bog Iron",
+    "category": "Action",
+    "lucideIcon": "flame",
+    "description": "Early-iron-age bloomery smelting arcade balancing double-bellows airflow rhythm and slag tapping.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/bog-iron_Babin123456/index.html",
+    "tags": [
+      "action",
+      "smelting",
+      "rhythm",
+      "history"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "boid-shepherd",
     "title": "Boid Shepherd",
     "category": "Simulation",
@@ -5880,6 +5899,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "shingle-riven_Babin123456",
+    "title": "Shingle Riven",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Traditional froe-and-mallet cedar splitting puzzle balancing grain runout lever flex against knots.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/shingle-riven_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "craft",
+      "woodworking",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "signal-forge_your-name",
     "title": "Signal Forge",
     "category": "Puzzle",
@@ -6896,7 +6934,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1189,
+    "commits": 1191,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7125,7 +7163,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 46,
+    "gamesCount": 48,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7139,6 +7177,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bascule Ferry",
       "Bell Foundry",
       "Bellows Organ",
+      "Bog Iron",
       "Canal Sluice",
       "Capstan Winch",
       "Catenary Bridge",
@@ -7174,6 +7213,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Rivet Forge",
       "Rope Walk",
       "Sawmill Carriage",
+      "Shingle Riven",
       "Siphon Spillway",
       "Sonar Buoy",
       "Tidal Mill"
