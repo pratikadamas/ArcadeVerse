@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cork Bark — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cb-app">
+    <header class="cb-header">
+      <div class="cb-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22v-7l-2-2"></path>
+          <path d="M17 8v.8A6 6 0 0 1 13.8 20v0H10v0A6.5 6.5 0 0 1 7 8h0a5 5 0 0 1 10 0Z"></path>
+        </svg>
+        <h1>Cork Bark</h1>
+      </div>
+      <div class="cb-hud">
+        <span id="cb-level">Grove 1 / 10</span>
+        <span id="cb-health">Cambium: 100%</span>
+        <button id="cb-help-btn" type="button" class="cb-btn">How to Play</button>
+        <button id="cb-reset-btn" type="button" class="cb-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="cb-main">
+      <canvas id="cb-canvas" width="760" height="380"></canvas>
+      <div class="cb-controls">
+        <label class="cb-label">Blade Depth (mm):
+          <input id="cb-depth" type="range" min="10" max="45" step="1" value="26" />
+        </label>
+        <button id="cb-strip-btn" type="button" class="cb-btn cb-btn-primary">Strip Plank (Space)</button>
+      </div>
+    </main>
+
+    <div id="cb-modal" class="cb-modal" hidden>
+      <div class="cb-modal-card" role="dialog" aria-modal="true" aria-labelledby="cb-modal-title">
+        <h2 id="cb-modal-title">How to Play — Cork Bark</h2>
+        <p>Harvest intact cork oak planks across 10 montado groves without scarring the crimson mother layer:</p>
+        <ul>
+          <li>Set <strong>Blade Depth</strong> (or Left/Right arrows) to match the outer phellem thickness (22-32 mm).</li>
+          <li>Too shallow fails to lift the plank; too deep scars the crimson cambium layer.</li>
+          <li>Press <strong>Strip Plank</strong> (or Space) to harvest and advance.</li>
+        </ul>
+        <button id="cb-close-modal" type="button" class="cb-btn cb-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
