@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { PinTumblerPhysics, VaultCrackerGame, VAULT_TIERS } = require('../games/vault-cracker_your-name/game.js');
+const { PinTumblerPhysics, VaultCrackerGame, VAULT_TIERS } = require('../games/vault-cracker_babin/game.js');
 
 describe('Vault Cracker Acoustic Lockpicking Challenge', () => {
   it('contains at least 10 progressive lock security tiers', () => {

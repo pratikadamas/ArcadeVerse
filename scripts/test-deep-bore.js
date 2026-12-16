@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const DB = require('../games/deep-bore/game.js');
+const DB = require('../games/deep-bore_babin/game.js');
 
 test('Deterministic subterranean chunk generation by depth strata', (t) => {
   const topsoilChunk = DB.generateSubterraneanChunk(0, 42);

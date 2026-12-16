@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { WaveHeightfieldSolver, TideSculptorGame, TIDE_SCENARIOS } = require('../games/tide-sculptor_your-name/game.js');
+const { WaveHeightfieldSolver, TideSculptorGame, TIDE_SCENARIOS } = require('../games/tide-sculptor_babin/game.js');
 
 describe('Tide Sculptor Coastal Physics & Simulation', () => {
   it('contains 10 coastal storm scenarios', () => {

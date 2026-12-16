@@ -69,22 +69,35 @@
     }
   }
 
+  let audioCtx = null;
+  if (typeof window !== 'undefined') {
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+        if (audioCtx && audioCtx.state !== 'closed') {
+          try { audioCtx.close(); } catch (_) {}
+        }
+        audioCtx = null;
+      }
+    });
+  }
+
   els.btnPlay.addEventListener('click', () => {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
-    const ac = new AudioCtx();
+    if (!audioCtx || audioCtx.state === 'closed') audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     for (let c = 0; c < COLS; c++) {
       for (let r = 0; r < ROWS; r++) {
         if (state.player[r * COLS + c]) {
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
           osc.frequency.value = FREQS[r];
-          gain.gain.setValueAtTime(0.08, ac.currentTime + c * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + c * 0.12 + 0.11);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime + c * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + c * 0.12 + 0.11);
           osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(ac.currentTime + c * 0.12);
-          osc.stop(ac.currentTime + c * 0.12 + 0.11);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + c * 0.12);
+          osc.stop(audioCtx.currentTime + c * 0.12 + 0.11);
         }
       }
     }

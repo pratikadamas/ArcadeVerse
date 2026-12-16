@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { GyroPendulumPhysics, GyroCourierGame, GYRO_COURSES } = require('../games/gyro-courier_your-name/game.js');
+const { GyroPendulumPhysics, GyroCourierGame, GYRO_COURSES } = require('../games/gyro-courier_babin/game.js');
 
 describe('Gyro Courier Inverted Pendulum Physics Platformer', () => {
   it('contains at least 8 urban obstacle delivery courses', () => {

@@ -311,7 +311,11 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
-  window.addEventListener('resize', resizeCanvas);
+  let debounceResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(debounceResizeTimer);
+    debounceResizeTimer = setTimeout(resizeCanvas, 80);
+  });
   resizeCanvas();
 
   // DOM Elements

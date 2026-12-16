@@ -385,7 +385,11 @@
     }
   }
 
-  window.addEventListener('resize', resizeCanvas);
+  let debounceResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(debounceResizeTimer);
+    debounceResizeTimer = setTimeout(resizeCanvas, 80);
+  });
   resizeCanvas();
 
   // --- CONTROLS & LISTENERS ---

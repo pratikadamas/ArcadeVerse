@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { CargoCraneGame, CargoType, SHIFTS } = require('../games/cargo-crane/game.js');
+const { CargoCraneGame, CargoType, SHIFTS } = require('../games/cargo-crane_babin/game.js');
 
 test('Trolley acceleration couples angular acceleration into cable pendulum sway', () => {
   const game = new CargoCraneGame(null);

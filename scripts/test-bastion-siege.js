@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const BS = require('../games/bastion-siege/game.js');
+const BS = require('../games/bastion-siege_babin/game.js');
 
 test('Wind projectile integration alters trajectory velocity', (t) => {
   const proj = { x: 0, y: 0, vx: 100, vy: -50 };

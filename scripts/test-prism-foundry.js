@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { OpticalRayTracer, PrismFoundryGame, PRISM_STAGES } = require('../games/prism-foundry_your-name/game.js');
+const { OpticalRayTracer, PrismFoundryGame, PRISM_STAGES } = require('../games/prism-foundry_babin/game.js');
 
 describe('Prism Foundry Optical Ray Tracing & Color Mixing Engine', () => {
   it('contains at least 14 optical puzzle stages', () => {

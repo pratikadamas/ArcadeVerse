@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const Hashi = require('../games/circuit-hashi/game.js');
+const Hashi = require('../games/circuit-hashi_babin/game.js');
 
 test('Segment crossing collision detector prevents perpendicular intersections', (t) => {
   const horizontalSeg = { p1: { x: 1, y: 3 }, p2: { x: 5, y: 3 } };

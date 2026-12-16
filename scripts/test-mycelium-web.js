@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { MyceliumGraphFlow, MyceliumWebGame, SOIL_MAPS } = require('../games/mycelium-web_your-name/game.js');
+const { MyceliumGraphFlow, MyceliumWebGame, SOIL_MAPS } = require('../games/mycelium-web_babin/game.js');
 
 describe('Mycelium Web Bio-Expansion Strategy Engine', () => {
   it('contains at least 8 forest soil maps', () => {

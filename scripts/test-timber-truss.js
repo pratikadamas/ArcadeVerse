@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { TrussPhysicsSolver, TimberTrussGame, TRUSS_CANYONS } = require('../games/timber-truss_your-name/game.js');
+const { TrussPhysicsSolver, TimberTrussGame, TRUSS_CANYONS } = require('../games/timber-truss_babin/game.js');
 
 describe('Timber Truss Bridge Stress Physics Engine', () => {
   it('contains 10 progressive canyon crossing levels', () => {

@@ -183,6 +183,17 @@
       o.start(t0); o.stop(t0 + d);
     } catch (e) { /* audio unavailable */ }
   }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+        if (aiTimer) clearTimeout(aiTimer);
+        if (audio && audio.state !== 'closed') {
+          try { audio.close(); } catch (_) {}
+        }
+        audio = null;
+      }
+    });
+  }
   function sfx(k) {
     if (k === 'move') tone(330, 0.09, 'triangle');
     else if (k === 'select') tone(520, 0.05, 'sine', 0.04);

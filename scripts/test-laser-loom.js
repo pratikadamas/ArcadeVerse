@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { LaserLoomGame, TRACKS } = require('../games/laser-loom/game.js');
+const { LaserLoomGame, TRACKS } = require('../games/laser-loom_babin/game.js');
 
 test('Rotating prism updates active deflector angle index cleanly (0..3)', () => {
   const game = new LaserLoomGame(null);

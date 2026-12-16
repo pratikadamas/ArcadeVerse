@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { VerletCable, SECTORS, OrbitalTugGame } = require('../games/orbital-tug/game.js');
+const { VerletCable, SECTORS, OrbitalTugGame } = require('../games/orbital-tug_babin/game.js');
 
 test('VerletCable relaxes constraints and holds distances between nodes', () => {
   const cable = new VerletCable(4, 10);

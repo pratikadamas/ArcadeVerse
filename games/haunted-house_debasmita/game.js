@@ -398,7 +398,11 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
-  window.addEventListener('resize', resizeCanvas);
+  let debounceResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(debounceResizeTimer);
+    debounceResizeTimer = setTimeout(resizeCanvas, 80);
+  });
   resizeCanvas();
 
   // --- Progressive Step-by-Step Case Tracker ---
@@ -2511,11 +2515,15 @@
   });
 
   // Mobile touch gesture handler for active room navigation sync
+  let tabDebounceResizeTimer = null;
   window.addEventListener('resize', () => {
-    const activeTab = document.querySelector('.room-tab.active');
-    if (activeTab && activeTab.scrollIntoView) {
-      activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
+    clearTimeout(tabDebounceResizeTimer);
+    tabDebounceResizeTimer = setTimeout(() => {
+      const activeTab = document.querySelector('.room-tab.active');
+      if (activeTab && activeTab.scrollIntoView) {
+        activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }, 80);
   }, { passive: true });
 
   // --- Real-Time Update Tick (1000ms) ---

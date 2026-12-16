@@ -40,20 +40,34 @@
     status: document.getElementById('status-banner'),
   };
 
+  let audioCtx = null;
+
   function playHorn() {
     const AudioC = window.AudioContext || window.webkitAudioContext;
     if (!AudioC) return;
-    const ac = new AudioC();
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
+    if (!audioCtx || audioCtx.state === 'closed') audioCtx = new AudioC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
     osc.type = 'sawtooth';
     osc.frequency.value = 110;
-    gain.gain.setValueAtTime(0.12, ac.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.45);
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
     osc.connect(gain);
-    gain.connect(ac.destination);
+    gain.connect(audioCtx.destination);
     osc.start();
-    osc.stop(ac.currentTime + 0.46);
+    osc.stop(audioCtx.currentTime + 0.46);
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+        if (audioCtx && audioCtx.state !== 'closed') {
+          try { audioCtx.close(); } catch (_) {}
+        }
+        audioCtx = null;
+      }
+    });
   }
 
   function loadLevel(idx) {

@@ -356,6 +356,17 @@ class Quantum2048 {
       if (!this.audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         this.audioCtx = new AudioContext();
+        if (!this._teardownBound && typeof window !== 'undefined') {
+          this._teardownBound = true;
+          window.addEventListener('message', (e) => {
+            if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+              if (this.audioCtx && this.audioCtx.state !== 'closed') {
+                try { this.audioCtx.close(); } catch (_) {}
+              }
+              this.audioCtx = null;
+            }
+          });
+        }
       }
 
       if (this.audioCtx.state === "suspended") {

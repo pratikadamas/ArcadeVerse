@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const EC = require('../games/echo-chamber/game.js');
+const EC = require('../games/echo-chamber_babin/game.js');
 
 test('Ray-wall bounce reflection normals', (t) => {
   const d = { x: 1, y: 1 };

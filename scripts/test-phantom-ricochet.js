@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const PR = require('../games/phantom-ricochet/game.js');
+const PR = require('../games/phantom-ricochet_babin/game.js');
 
 test('Vector reflection math satisfies law of reflection', (t) => {
   // Incident vector going down-right (1, 1) hitting horizontal floor with normal (0, -1)

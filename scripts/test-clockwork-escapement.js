@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { GearTrainSolver, ClockworkEscapementGame, CLOCKWORK_LEVELS } = require('../games/clockwork-escapement_your-name/game.js');
+const { GearTrainSolver, ClockworkEscapementGame, CLOCKWORK_LEVELS } = require('../games/clockwork-escapement_babin/game.js');
 
 describe('Clockwork Escapement Horology Gear Train Engine', () => {
   it('contains at least 12 horology timing levels', () => {

@@ -43,6 +43,16 @@
   const LANE_FREQUENCIES = [220, 277.18, 329.63, 440]; // A3, C#4, E4, A4 chords
 
   let audioCtx = null;
+  if (typeof window !== 'undefined') {
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+        if (audioCtx && audioCtx.state !== 'closed') {
+          try { audioCtx.close(); } catch (_) {}
+        }
+        audioCtx = null;
+      }
+    });
+  }
   function playHitSound(freq) {
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -129,10 +139,14 @@
       level = Math.floor(totalHits / 15) + 1;
       if (levelDisplay) levelDisplay.textContent = level;
 
-      totalHits++;
-      level = Math.floor(totalHits / 15) + 1;
-      if (levelDisplay) levelDisplay.textContent = level;
-
+      totalHits++;
+
+      level = Math.floor(totalHits / 15) + 1;
+
+      if (levelDisplay) levelDisplay.textContent = level;
+
+
+
       if (minDistance <= 22) {
         // PERFECT!
         combo++;

@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { LogicSimulator, CircuitBreadboard, SIGNAL_FORGE_LEVELS } = require('../games/signal-forge_your-name/game.js');
+const { LogicSimulator, CircuitBreadboard, SIGNAL_FORGE_LEVELS } = require('../games/signal-forge_babin/game.js');
 
 describe('Signal Forge Logic Circuit & Timing Engine', () => {
   it('contains at least 12 levels with valid target sequences', () => {

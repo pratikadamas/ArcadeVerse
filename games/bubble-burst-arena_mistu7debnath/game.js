@@ -544,8 +544,12 @@
     // --- Event Listeners Setup ---
     bindEvents() {
       // Resize Handler for Crisp Rendering
+      let debounceResizeTimer = null;
       window.addEventListener('resize', () => {
-        this.setupCanvasDPI();
+        clearTimeout(debounceResizeTimer);
+        debounceResizeTimer = setTimeout(() => {
+          this.setupCanvasDPI();
+        }, 80);
       });
 
       // Pointer / Mouse Aiming

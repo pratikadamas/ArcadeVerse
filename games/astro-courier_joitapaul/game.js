@@ -636,7 +636,11 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseGame();
   });
-  window.addEventListener("resize", resizeCanvas);
+  let debounceResizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(debounceResizeTimer);
+    debounceResizeTimer = setTimeout(resizeCanvas, 80);
+  });
   bindTouchControls();
   loadLevel(0, false);
   resizeCanvas();

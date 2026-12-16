@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { SubspaceSonarGame, MISSIONS } = require('../games/subspace-sonar/game.js');
+const { SubspaceSonarGame, MISSIONS } = require('../games/subspace-sonar_babin/game.js');
 
 test('Acoustic attenuation reduces cross-thermocline noise by 65%', () => {
   const game = new SubspaceSonarGame(null);

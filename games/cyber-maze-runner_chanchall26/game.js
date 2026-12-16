@@ -100,7 +100,20 @@
       if (!this.ctx) {
         const Ctor = window.AudioContext || window.webkitAudioContext;
         if (!Ctor) return null;
-        try { this.ctx = new Ctor(); } catch (e) { return null; }
+        try {
+          this.ctx = new Ctor();
+          if (!this._teardownBound && typeof window !== 'undefined') {
+            this._teardownBound = true;
+            window.addEventListener('message', (e) => {
+              if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+                if (this.ctx && this.ctx.state !== 'closed') {
+                  try { this.ctx.close(); } catch (_) {}
+                }
+                this.ctx = null;
+              }
+            });
+          }
+        } catch (e) { return null; }
       }
       if (this.ctx.state === 'suspended') this.ctx.resume();
       return this.ctx;

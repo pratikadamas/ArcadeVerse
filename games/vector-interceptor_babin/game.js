@@ -261,6 +261,17 @@ if (typeof window !== 'undefined') {
       osc.stop(audioCtx.currentTime + 0.09);
     }
 
+    if (typeof window !== 'undefined') {
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+          if (audioCtx && audioCtx.state !== 'closed') {
+            try { audioCtx.close(); } catch (_) {}
+          }
+          audioCtx = null;
+        }
+      });
+    }
+
     function updateHud() {
       const wave = INTERCEPTOR_WAVES[game.waveIndex];
       if (waveBadge) waveBadge.textContent = `WAVE ${wave.wave} / ${INTERCEPTOR_WAVES.length}`;

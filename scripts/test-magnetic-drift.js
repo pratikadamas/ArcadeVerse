@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { MagneticForcePhysics, MagneticDriftGame, MAGNETIC_CIRCUITS } = require('../games/magnetic-drift_your-name/game.js');
+const { MagneticForcePhysics, MagneticDriftGame, MAGNETIC_CIRCUITS } = require('../games/magnetic-drift_babin/game.js');
 
 describe('Magnetic Drift Physics & Racing Engine', () => {
   it('contains at least 6 multi-lap circuits', () => {

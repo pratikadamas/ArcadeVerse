@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { BioHazardSim } = require('../games/bio-hazard/game.js');
+const { BioHazardSim } = require('../games/bio-hazard_babin/game.js');
 
 describe('Bio Hazard Strategy Engine', () => {
   it('initializes default state and vascular flow field', () => {

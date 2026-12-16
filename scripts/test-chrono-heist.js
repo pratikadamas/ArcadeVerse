@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const CH = require('../games/chrono-heist/game.js');
+const CH = require('../games/chrono-heist_babin/game.js');
 
 test('AABB overlap check detection', (t) => {
   const b1 = { x: 50, y: 50, w: 20, h: 20 };

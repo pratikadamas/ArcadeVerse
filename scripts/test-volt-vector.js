@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const VV = require('../games/volt-vector/game.js');
+const VV = require('../games/volt-vector_babin/game.js');
 
 test('Magnetic force calculation repulsion vs attraction sign rules', (t) => {
   const pNorth = VV.POLARITY_NORTH;

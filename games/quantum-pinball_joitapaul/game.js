@@ -24,6 +24,16 @@ const soundIconOff = document.getElementById("sound-icon-off");
 
 let soundEnabled = true;
 let audioCtx = null;
+if (typeof window !== 'undefined') {
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+      if (audioCtx && audioCtx.state !== 'closed') {
+        try { audioCtx.close(); } catch (_) {}
+      }
+      audioCtx = null;
+    }
+  });
+}
 
 try {
   const saved = localStorage.getItem("quantum-pinball-sound-enabled");

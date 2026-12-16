@@ -48,33 +48,47 @@ class VoronoiBiomeSharding {
   }
 
   relaxLloyd(iterations = 2) {
+    const n = this.seeds.length;
+    if (n === 0) return;
+    const step = 8; // Discrete grid sampling for fast Lloyd relaxation under 15ms
+    const sx = new Float64Array(n);
+    const sy = new Float64Array(n);
+    const sumX = new Float64Array(n);
+    const sumY = new Float64Array(n);
+    const counts = new Int32Array(n);
+
     for (let iter = 0; iter < iterations; iter++) {
-      const centroids = Array.from({ length: this.seeds.length }, () => ({ sumX: 0, sumY: 0, count: 0 }));
-      const step = 8; // Discrete grid sampling for fast Lloyd relaxation under 15ms
+      for (let i = 0; i < n; i++) {
+        sx[i] = this.seeds[i].x;
+        sy[i] = this.seeds[i].y;
+        sumX[i] = 0;
+        sumY[i] = 0;
+        counts[i] = 0;
+      }
 
       for (let y = 0; y < this.height; y += step) {
         for (let x = 0; x < this.width; x += step) {
           let closestIndex = 0;
           let minDistSq = Infinity;
-          for (let i = 0; i < this.seeds.length; i++) {
-            const dx = x - this.seeds[i].x;
-            const dy = y - this.seeds[i].y;
+          for (let i = 0; i < n; i++) {
+            const dx = x - sx[i];
+            const dy = y - sy[i];
             const distSq = dx * dx + dy * dy;
             if (distSq < minDistSq) {
               minDistSq = distSq;
               closestIndex = i;
             }
           }
-          centroids[closestIndex].sumX += x;
-          centroids[closestIndex].sumY += y;
-          centroids[closestIndex].count++;
+          sumX[closestIndex] += x;
+          sumY[closestIndex] += y;
+          counts[closestIndex]++;
         }
       }
 
-      for (let i = 0; i < this.seeds.length; i++) {
-        if (centroids[i].count > 0) {
-          this.seeds[i].x = Math.round(centroids[i].sumX / centroids[i].count);
-          this.seeds[i].y = Math.round(centroids[i].sumY / centroids[i].count);
+      for (let i = 0; i < n; i++) {
+        if (counts[i] > 0) {
+          this.seeds[i].x = Math.round(sumX[i] / counts[i]);
+          this.seeds[i].y = Math.round(sumY[i] / counts[i]);
         }
       }
     }

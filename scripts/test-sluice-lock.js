@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { SluiceLockGame, LEVELS } = require('../games/sluice-lock/game.js');
+const { SluiceLockGame, LEVELS } = require('../games/sluice-lock_babin/game.js');
 
 test('Mass-conserving hydrostatic equalization equalizes water levels across chambers proportional to width', () => {
   const game = new SluiceLockGame(null);

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { PendulumSwingGame, COURSES } = require('../games/pendulum-swing/game.js');
+const { PendulumSwingGame, COURSES } = require('../games/pendulum-swing_babin/game.js');
 
 test('Nearest in-range anchor selection finds closest anchor under max grapple radius', () => {
   const game = new PendulumSwingGame(null);

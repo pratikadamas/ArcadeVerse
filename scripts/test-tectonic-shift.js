@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const TS = require('../games/tectonic-shift/game.js');
+const TS = require('../games/tectonic-shift_babin/game.js');
 
 test('Axial and Cube coordinate identity constraint (q + r + s === 0)', (t) => {
   const axial = { q: 2, r: -3 };

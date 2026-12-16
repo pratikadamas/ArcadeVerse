@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { PacketStormGame, NodeType, PacketType, Packet, STAGES } = require('../games/packet-storm/game.js');
+const { PacketStormGame, NodeType, PacketType, Packet, STAGES } = require('../games/packet-storm_babin/game.js');
 
 test('Directed routing switch updates active outgoing link index cleanly', () => {
   const game = new PacketStormGame(null);

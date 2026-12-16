@@ -227,7 +227,8 @@
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
-  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 80); });
+  function debounceResize() { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 80); }
+  window.addEventListener('resize', debounceResize);
 
   function setStatus(t) { $('status').textContent = t; }
   function showBanner(t, cls) {

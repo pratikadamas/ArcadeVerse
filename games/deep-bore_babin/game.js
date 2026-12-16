@@ -154,6 +154,18 @@
       if (!this.audioCtx) {
         var AudioContext = window.AudioContext || window.webkitAudioContext;
         this.audioCtx = new AudioContext();
+        if (!this._teardownBound) {
+          this._teardownBound = true;
+          var self = this;
+          window.addEventListener('message', function (e) {
+            if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+              if (self.audioCtx && self.audioCtx.state !== 'closed') {
+                try { self.audioCtx.close(); } catch (_) {}
+              }
+              self.audioCtx = null;
+            }
+          });
+        }
       }
       var osc = this.audioCtx.createOscillator();
       var gain = this.audioCtx.createGain();

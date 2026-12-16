@@ -28,6 +28,16 @@
 
   // Web Audio Synthesizer Engine
   let audioCtx = null;
+  if (typeof window !== 'undefined') {
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+        if (audioCtx && audioCtx.state !== 'closed') {
+          try { audioCtx.close(); } catch (_) {}
+        }
+        audioCtx = null;
+      }
+    });
+  }
   const PAD_FREQUENCIES = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5 harmonic triad
   const FAIL_FREQUENCY = 110.00; // Low buzz on desync
 

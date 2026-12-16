@@ -17,7 +17,20 @@
     init() {
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) this.ctx = new AudioCtx();
+        if (AudioCtx) {
+          this.ctx = new AudioCtx();
+          if (!this._teardownBound && typeof window !== 'undefined') {
+            this._teardownBound = true;
+            window.addEventListener('message', (e) => {
+              if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+                if (this.ctx && this.ctx.state !== 'closed') {
+                  try { this.ctx.close(); } catch (_) {}
+                }
+                this.ctx = null;
+              }
+            });
+          }
+        }
       }
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume();

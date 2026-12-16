@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { MirrorSanctumGame, CHAMBERS, solveChamberBFS } = require('../games/mirror-sanctum/game.js');
+const { MirrorSanctumGame, CHAMBERS, solveChamberBFS } = require('../games/mirror-sanctum_babin/game.js');
 
 test('Simultaneous movement mirrors horizontal reflection axis (dx, -dx)', () => {
   const game = new MirrorSanctumGame(null);

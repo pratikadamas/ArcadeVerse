@@ -259,7 +259,8 @@
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cs = Math.min(W / GW, H / GH); ox = (W - cs * GW) / 2; oy = (H - cs * GH) / 2;
   }
-  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 80); });
+  function debounceResize() { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 80); }
+  window.addEventListener('resize', debounceResize);
 
   function setStatus(t) { $('status').textContent = t; }
   function showBanner(t, cls) { var b = $('banner'); b.textContent = t; b.className = 'banner ' + (cls || ''); b.classList.remove('hidden'); bannerT = 2.2; }

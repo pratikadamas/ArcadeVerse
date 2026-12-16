@@ -158,7 +158,8 @@
     W = Math.max(280, Math.round(r.width)); H = Math.max(240, Math.round(r.height));
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
-  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 80); });
+  function debounceResize() { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 80); }
+  window.addEventListener('resize', debounceResize);
   function setStatus(t) { $('status').textContent = t; }
   function showBanner(t, cls) { var b = $('banner'); b.textContent = t; b.className = 'banner ' + (cls || ''); bannerT = 2.2; }
   var STAR = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"></polygon></svg>';

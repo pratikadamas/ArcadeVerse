@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { GliderAeroPhysics, ThermalUpdraftGame } = require('../games/thermal-updraft_your-name/game.js');
+const { GliderAeroPhysics, ThermalUpdraftGame } = require('../games/thermal-updraft_babin/game.js');
 
 describe('Thermal Updraft Glider Flight & Atmospheric Physics', () => {
   it('evaluates normal glide state with stable lift and drag', () => {

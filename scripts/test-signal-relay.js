@@ -5,7 +5,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const SignalRelay = require('../games/signal-relay/game.js');
+const SignalRelay = require('../games/signal-relay_babin/game.js');
 
 test('SignalRelay: RGB additive color mask bitwise mixing', () => {
   const red = SignalRelay.COLOR_MASK.RED;       // 1

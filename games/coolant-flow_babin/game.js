@@ -55,6 +55,16 @@
   let isCoreReached = false;
   let soundEnabled = true;
   let audioCtx = null;
+  if (typeof window !== 'undefined') {
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
+        if (audioCtx && audioCtx.state !== 'closed') {
+          try { audioCtx.close(); } catch (_) {}
+        }
+        audioCtx = null;
+      }
+    });
+  }
   let animFrameId = null;
 
   // DOM Elements
@@ -570,7 +580,11 @@
     }
   }
 
-  window.addEventListener('resize', resizeCanvas);
+  let debounceResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(debounceResizeTimer);
+    debounceResizeTimer = setTimeout(resizeCanvas, 80);
+  });
 
   // WebGL & Canvas Context Loss and Restoration Handler (#562)
   canvas.addEventListener('webglcontextlost', (e) => {
@@ -583,7 +597,7 @@
   }, false);
 
   canvas.addEventListener('webglcontextrestored', () => {
-    console.log('[Coolant Flow] WebGL/Canvas context restored. Re-initializing rendering.');
+    console.warn('[Coolant Flow] WebGL/Canvas context restored. Re-initializing rendering.');
     resizeCanvas();
     if (!animFrameId) {
       lastRenderTime = performance.now();

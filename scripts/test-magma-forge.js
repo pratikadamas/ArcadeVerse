@@ -5,7 +5,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const MagmaForge = require('../games/magma-forge/game.js');
+const MagmaForge = require('../games/magma-forge_babin/game.js');
 
 test('MagmaForge: Handcrafted levels data integrity (8 levels)', () => {
   assert.equal(MagmaForge.LEVELS.length, 8, 'Must have at least 8 levels');

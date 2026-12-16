@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { OrbitalPhysics, RelayRushGame, RELAY_MISSIONS } = require('../games/relay-rush_your-name/game.js');
+const { OrbitalPhysics, RelayRushGame, RELAY_MISSIONS } = require('../games/relay-rush_babin/game.js');
 
 describe('Relay Rush Orbital Constellation Engine', () => {
   it('contains at least 8 mission levels with progressive targets', () => {

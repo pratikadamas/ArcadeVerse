@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { HexCoord, Element, Reactions, CAMPAIGN, HexaAlchemistGame } = require('../games/hexa-alchemist/game.js');
+const { HexCoord, Element, Reactions, CAMPAIGN, HexaAlchemistGame } = require('../games/hexa-alchemist_babin/game.js');
 
 test('Axial/Cube coordinate rounding pixelToHex converts back to exact hex coordinates', () => {
   const originX = 400;

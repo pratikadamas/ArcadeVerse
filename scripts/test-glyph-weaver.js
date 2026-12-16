@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { RunicGridSolver, GlyphWeaverGame } = require('../games/glyph-weaver_your-name/game.js');
+const { RunicGridSolver, GlyphWeaverGame } = require('../games/glyph-weaver_babin/game.js');
 
 describe('Glyph Weaver Runic Spell-Grid Tactics', () => {
   it('correctly rotates conduit tile exits by 90-degree steps', () => {

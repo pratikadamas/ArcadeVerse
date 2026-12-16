@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { StratifiedTilemap, BoreholeMinerGame } = require('../games/borehole-miner_your-name/game.js');
+const { StratifiedTilemap, BoreholeMinerGame } = require('../games/borehole-miner_babin/game.js');
 
 describe('Borehole Miner Subterranean Strategy Engine', () => {
   it('generates stratified tilemap with dirt, rock and mineral pockets', () => {

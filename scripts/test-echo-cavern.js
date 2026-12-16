@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { AcousticWaveSolver, EchoCavernGame, ECHO_CHAMBERS } = require('../games/echo-cavern_your-name/game.js');
+const { AcousticWaveSolver, EchoCavernGame, ECHO_CHAMBERS } = require('../games/echo-cavern_babin/game.js');
 
 describe('Echo Cavern Acoustic Stealth Engine', () => {
   it('contains at least 10 subterranean chambers', () => {

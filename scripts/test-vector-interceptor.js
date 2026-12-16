@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { BallisticKinematics, VectorInterceptorGame, INTERCEPTOR_WAVES } = require('../games/vector-interceptor_your-name/game.js');
+const { BallisticKinematics, VectorInterceptorGame, INTERCEPTOR_WAVES } = require('../games/vector-interceptor_babin/game.js');
 
 describe('Vector Interceptor Ballistic Defense Engine', () => {
   it('contains at least 10 escalating defense waves', () => {
