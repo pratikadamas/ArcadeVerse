@@ -1,0 +1,30 @@
+.av-docs-rail {
+  position: sticky;
+  top: 84px;
+  padding: 10px 12px;
+  border-left: 2px solid rgba(148, 163, 184, 0.25);
+}
+
+.av-docs-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.av-docs-rail-btn {
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.av-docs-rail-btn.is-active {
+  color: #38bdf8;
+  font-weight: 600;
+}
