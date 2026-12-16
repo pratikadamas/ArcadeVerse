@@ -6424,5 +6424,65 @@
     "title": "[Feature/Physics]: Nonsmooth Coulomb Friction Cone Projected Gauss-Seidel (PGS) Stacker",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3405",
     "published_at": "2026-12-16T16:03:15.532Z"
+  },
+  {
+    "number": 3406,
+    "title": "[Feature/Physics]: Viscous Boundary-Layer Kutta-Joukowski Magnus Effect Spinning Projectile Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3406",
+    "published_at": "2026-12-16T16:05:47.691Z"
+  },
+  {
+    "number": 3407,
+    "title": "[Feature/Physics]: Korteweg-de Vries (KdV) Nonlinear Dispersive Shallow-Water Soliton Collision Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3407",
+    "published_at": "2026-12-16T16:05:53.252Z"
+  },
+  {
+    "number": 3408,
+    "title": "[Feature/Physics]: Hamiltonian Symplectic Stormer-Verlet vs. Euler & Henon-Heiles Orbit Bench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3408",
+    "published_at": "2026-12-16T16:05:58.902Z"
+  },
+  {
+    "number": 3409,
+    "title": "[Feature/Algorithms]: Ukkonen O(n) Online Suffix Tree Construction & Longest Repeated Substring Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3409",
+    "published_at": "2026-12-16T16:06:04.411Z"
+  },
+  {
+    "number": 3410,
+    "title": "[Feature/Algorithms]: Implication Graph 2-SAT Solver & Tarjan Topological Truth-Assignment Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3410",
+    "published_at": "2026-12-16T16:06:10.096Z"
+  },
+  {
+    "number": 3411,
+    "title": "[Feature/Algorithms]: Kosaraju Two-Pass DFS Strongly Connected Components & Condensation DAG Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3411",
+    "published_at": "2026-12-16T16:06:15.709Z"
+  },
+  {
+    "number": 3412,
+    "title": "[Feature/Algorithms]: Idempotent O(1) Sparse Table & Euler-Tour Lowest Common Ancestor (LCA) Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3412",
+    "published_at": "2026-12-16T16:06:21.367Z"
+  },
+  {
+    "number": 3413,
+    "title": "[Feature/Algorithms]: Cayley Bijection Prufer Sequence to Labeled Tree O(N) Codec & Graph Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3413",
+    "published_at": "2026-12-16T16:06:27.002Z"
+  },
+  {
+    "number": 3414,
+    "title": "[Feature/Algorithms]: Single-Pass Monotonic Stack Cartesian Tree Builder & Linear Heapify Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3414",
+    "published_at": "2026-12-16T16:06:32.626Z"
+  },
+  {
+    "number": 3415,
+    "title": "[Feature/Tools]: Pure-JS DWARF .debug_line Opcode State-Machine & PC-to-Source Matrix Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3415",
+    "published_at": "2026-12-16T16:06:38.316Z"
   }
 ]
