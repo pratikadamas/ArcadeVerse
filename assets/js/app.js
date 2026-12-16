@@ -89,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalGameBadge = document.getElementById("modal-game-badge");
   const modalGameAuthor = document.getElementById("modal-game-author");
   let gameIframe = document.getElementById("game-iframe");
+  const pauseGameBtn = document.getElementById("pause-game-btn");
   const fullscreenBtn = document.getElementById("fullscreen-btn");
   const newTabBtn = document.getElementById("new-tab-btn");
   const reloadBtn = document.getElementById("reload-btn");
@@ -97,6 +98,48 @@ document.addEventListener("DOMContentLoaded", () => {
   if (modalFrameWrapper) {
     modalFrameWrapper.classList.add("game-modal-body");
   }
+  let pauseBannerVeil = null;
+
+  function syncPauseButtonState() {
+    if (!pauseGameBtn) return;
+    const paused = Boolean(pauseBannerVeil && pauseBannerVeil.isPaused());
+    pauseGameBtn.setAttribute("aria-pressed", String(paused));
+    pauseGameBtn.setAttribute("aria-label", paused ? "Resume game" : "Pause game");
+    pauseGameBtn.title = paused ? "Resume game" : "Pause game";
+  }
+
+  function createPauseBannerVeil() {
+    if (!modalFrameWrapper || !window.ArcadePauseBannerVeil || pauseBannerVeil) return;
+    pauseBannerVeil = window.ArcadePauseBannerVeil.createPauseVeil(modalFrameWrapper, {
+      hints: [
+        { key: "Escape", action: "Resume the game" },
+        { key: "Arrows / WASD", action: "Move" },
+        { key: "Space", action: "Primary action" }
+      ],
+      shouldResumeOnEscape: () => escPressCount === 0,
+      onPause: () => {
+        syncPauseButtonState();
+        if (gameIframe && gameIframe.contentWindow) {
+          gameIframe.contentWindow.postMessage({ type: "ARCADEVERSE_PAUSE" }, getTrustedTargetOrigin());
+        }
+      },
+      onResume: () => {
+        syncPauseButtonState();
+        if (gameIframe && gameIframe.contentWindow) {
+          gameIframe.contentWindow.postMessage({ type: "ARCADEVERSE_RESUME" }, getTrustedTargetOrigin());
+        }
+      }
+    });
+    syncPauseButtonState();
+  }
+
+  if (pauseGameBtn) {
+    pauseGameBtn.addEventListener("click", () => {
+      if (!pauseBannerVeil) createPauseBannerVeil();
+      if (pauseBannerVeil) pauseBannerVeil.toggle();
+    });
+  }
+
   const sortSelect = document.getElementById("catalog-sort-select");
   const favoritesCountBadge = document.getElementById("favorites-count-badge");
   const modalFavBtn = document.getElementById("modal-fav-btn");
@@ -2960,6 +3003,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     flushScratchpadSave();
     activeGame = game;
+    createPauseBannerVeil();
     loadScratchpadGame(game);
     recordPlayCount(game.id);
     isGameSessionActive = true;
@@ -3281,6 +3325,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function closeGameModal(isFromPopState = false) {
     if (!gameModal || (!gameModal.classList.contains("active") && !activeGame)) return;
+    if (pauseBannerVeil) {
+      pauseBannerVeil.destroy();
+      pauseBannerVeil = null;
+      syncPauseButtonState();
+    }
     if (typeof resetActiveMutatorSession === "function") {
       resetActiveMutatorSession();
     }
@@ -3855,6 +3904,7 @@ document.addEventListener("DOMContentLoaded", () => {
           gameIframe.contentWindow.postMessage({ type: "ARCADEVERSE_ESC_PAUSE" }, trustedOrigin);
         }
       } catch (_) {}
+      if (pauseBannerVeil) pauseBannerVeil.pause();
 
       showEscExitToast();
 
@@ -3971,11 +4021,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Handle pause and resume event messages from child games (#702)
     if (type === "ARCADEVERSE_PAUSE" || type === "ARCADEVERSE_GAME_PAUSED") {
+      if (pauseBannerVeil) pauseBannerVeil.pause();
       announceToScreenReader("Game paused.");
       return;
     }
 
     if (type === "ARCADEVERSE_RESUME" || type === "ARCADEVERSE_GAME_RESUMED") {
+      if (pauseBannerVeil) pauseBannerVeil.resume();
       announceToScreenReader("Game resumed.");
       return;
     }
