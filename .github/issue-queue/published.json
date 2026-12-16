@@ -6544,5 +6544,65 @@
     "title": "[Enhancement/UI]: Modal Pause Veil Overlay with Instant Resume & Control Reminder Hints",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3425",
     "published_at": "2026-12-16T16:22:58.151Z"
+  },
+  {
+    "number": 3437,
+    "title": "[Enhancement/UX]: Since-Last-Visit New Additions Counter Pill & Seen Count Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3437",
+    "published_at": "2026-12-16T16:44:07.180Z"
+  },
+  {
+    "number": 3438,
+    "title": "[Enhancement/UX]: Non-Repeating Shuffle-Deck Queue Ensuring Every Filtered Game Appears Once Before Reshuffle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3438",
+    "published_at": "2026-12-16T16:44:12.878Z"
+  },
+  {
+    "number": 3439,
+    "title": "[Enhancement/UX]: Deterministic UTC Calendar-Date Seeded Daily Spotlight Game Badge",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3439",
+    "published_at": "2026-12-16T16:44:18.571Z"
+  },
+  {
+    "number": 3440,
+    "title": "[Enhancement/UX]: Inline Keyboard Controls Tooltip Preview Pill on Card Focus & Hover",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3440",
+    "published_at": "2026-12-16T16:44:24.555Z"
+  },
+  {
+    "number": 3441,
+    "title": "[Enhancement/A11y]: Left-Handed Mirrored Virtual Controls Layout Flip Toggle Inside Touch Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3441",
+    "published_at": "2026-12-16T16:44:30.138Z"
+  },
+  {
+    "number": 3442,
+    "title": "[Enhancement/A11y]: Photosensitive Strobe & High-Frequency Screen-Shake Limiter Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3442",
+    "published_at": "2026-12-16T16:44:35.759Z"
+  },
+  {
+    "number": 3443,
+    "title": "[Enhancement/A11y]: Audio Mute Reminder Indicator Pill Synced to Tab & Volume Zero State",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3443",
+    "published_at": "2026-12-16T16:44:41.438Z"
+  },
+  {
+    "number": 3444,
+    "title": "[Enhancement/Catalog]: Category Coverage Balance Meter Showing Played Percentage per Genre",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3444",
+    "published_at": "2026-12-16T16:44:47.023Z"
+  },
+  {
+    "number": 3445,
+    "title": "[Enhancement/Catalog]: Multi-Facet Control Scheme (Keyboard / Mouse / Touch) Quick Filter Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3445",
+    "published_at": "2026-12-16T16:44:52.683Z"
+  },
+  {
+    "number": 3446,
+    "title": "[Enhancement/Catalog]: Smart Search Synonym & Tag Alias Resolver Mapping Casual Queries to Registry Genres",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3446",
+    "published_at": "2026-12-16T16:44:58.241Z"
   }
 ]
