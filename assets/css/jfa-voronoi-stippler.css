@@ -1,0 +1,46 @@
+.av-jfa-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.av-jfa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.av-jfa-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.av-jfa-btn:hover {
+  background: #334155;
+}
+
+.av-jfa-status {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+.av-jfa-canvas {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  background: #020617;
+}
