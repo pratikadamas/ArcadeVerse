@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shingle Riven — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sr-app">
+    <header class="sr-header">
+      <div class="sr-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M14 4l6 6-10 10H4v-6L14 4z"></path>
+        </svg>
+        <h1>Shingle Riven</h1>
+      </div>
+      <div class="sr-hud">
+        <span id="sr-level">Billet 1 / 10</span>
+        <span id="sr-score">Shakes: 0</span>
+        <button id="sr-help-btn" type="button" class="sr-btn">How to Play</button>
+        <button id="sr-reset-btn" type="button" class="sr-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="sr-main">
+      <canvas id="sr-canvas" width="760" height="400"></canvas>
+      <div class="sr-controls">
+        <label class="sr-label">Froe Lever Flex:
+          <input id="sr-flex" type="range" min="-1" max="1" step="0.1" value="0" />
+        </label>
+        <button id="sr-strike-btn" type="button" class="sr-btn sr-btn-primary">Mallet Strike (Space)</button>
+      </div>
+    </main>
+
+    <div id="sr-modal" class="sr-modal" hidden>
+      <div class="sr-modal-card" role="dialog" aria-modal="true" aria-labelledby="sr-modal-title">
+        <h2 id="sr-modal-title">How to Play — Shingle Riven</h2>
+        <p>Split straight western red cedar shakes across 10 billets:</p>
+        <ul>
+          <li>Adjust the <strong>Froe Lever Flex</strong> slider (or Left/Right arrows) to steer the split crack around knots.</li>
+          <li>Press <strong>Mallet Strike</strong> (or Space) to drive the crack deeper down the billet.</li>
+          <li>Keep the split crack centered to harvest uniform shakes.</li>
+        </ul>
+        <button id="sr-close-modal" type="button" class="sr-btn sr-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
