@@ -4979,6 +4979,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "origami-unfold_Babin123456",
+    "title": "Origami Unfold",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Kinetic paper-folding spatial puzzle where ordered crease folds bridge chasms and sculpt paper gliders.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/origami-unfold_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "origami",
+      "geometry",
+      "spatial"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "orrery-clock_babin",
     "title": "Orrery Clock",
     "category": "Puzzle",
@@ -5741,6 +5760,25 @@ const GAMES_REGISTRY = [
     "stars": 15,
     "featured": true,
     "difficulty": "Medium"
+  },
+  {
+    "id": "ribbon-barnstorm_Babin123456",
+    "title": "Ribbon Barnstorm",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Vintage biplane airshow arcade combining ground-effect inverted passes with AoA stall margins.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/ribbon-barnstorm_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "flight",
+      "biplane",
+      "aerodynamics"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "river-dredge_chanchall26",
@@ -6972,7 +7010,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1198,
+    "commits": 1202,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7201,7 +7239,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 50,
+    "gamesCount": 52,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7246,10 +7284,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Kiln Draft",
       "Optical Telegraph",
       "Ore Stamp",
+      "Origami Unfold",
       "Pantograph Drafter",
       "Pile Driver",
       "Quadrant Sight",
       "Quarry Blaster",
+      "Ribbon Barnstorm",
       "Rivet Forge",
       "Rope Walk",
       "Sawmill Carriage",
