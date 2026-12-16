@@ -6445,6 +6445,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "thermal-soarer_Babin123456",
+    "title": "Thermal Soarer",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Soaring flight arcade built around MacCready speed-to-fly, variometer tones, and shifting thermal cores.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/thermal-soarer_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "flight",
+      "soaring",
+      "thermals"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "thermal-updraft_your-name",
     "title": "Thermal Updraft",
     "category": "Simulation",
@@ -7010,7 +7029,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1202,
+    "commits": 1205,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7239,7 +7258,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 52,
+    "gamesCount": 53,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7296,6 +7315,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Shingle Riven",
       "Siphon Spillway",
       "Sonar Buoy",
+      "Thermal Soarer",
       "Tidal Mill"
     ]
   },
