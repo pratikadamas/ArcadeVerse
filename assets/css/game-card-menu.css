@@ -1,0 +1,49 @@
+.av-card-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.av-card-menu-trigger {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #1e293b;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.av-card-menu-popover {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  min-width: 150px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.av-card-menu-popover[hidden] {
+  display: none;
+}
+
+.av-card-menu-item {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #e2e8f0;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.av-card-menu-item:hover {
+  background: #1e293b;
+}
