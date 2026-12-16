@@ -1,0 +1,13 @@
+.av-octaver-lab {
+  padding: 14px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.av-octaver-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #020617;
+}
