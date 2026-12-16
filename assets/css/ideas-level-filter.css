@@ -1,0 +1,31 @@
+.av-ideas-filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.av-ideas-select,
+.av-ideas-search {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #020617;
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.av-ideas-search {
+  flex: 1;
+  min-width: 180px;
+}
+
+.av-ideas-count {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-left: auto;
+}
