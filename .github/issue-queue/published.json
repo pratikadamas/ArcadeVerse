@@ -6484,5 +6484,65 @@
     "title": "[Feature/Tools]: Pure-JS DWARF .debug_line Opcode State-Machine & PC-to-Source Matrix Debugger",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3415",
     "published_at": "2026-12-16T16:06:38.316Z"
+  },
+  {
+    "number": 3416,
+    "title": "[Feature/Tools]: Pure-JS ZIP End-of-Central-Directory (EOCD), Local Header & CRC-32 Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3416",
+    "published_at": "2026-12-16T16:22:06.240Z"
+  },
+  {
+    "number": 3417,
+    "title": "[Feature/Tools]: Pure-JS Mach-O 64-bit Header, Load Commands & Segment Flag Binary Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3417",
+    "published_at": "2026-12-16T16:22:11.962Z"
+  },
+  {
+    "number": 3418,
+    "title": "[Feature/Tools]: Pure-JS PE/COFF MZ-Header, Optional Header Data Directories & Section Viewer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3418",
+    "published_at": "2026-12-16T16:22:17.607Z"
+  },
+  {
+    "number": 3419,
+    "title": "[Feature/Tools]: Pure-JS RFC 1924 / Adobe Ascii85 (<~ ~>) z-Zero Compression Codec & Diff Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3419",
+    "published_at": "2026-12-16T16:22:23.467Z"
+  },
+  {
+    "number": 3420,
+    "title": "[Feature/Tools]: Pure-JS RFC 4226 HOTP / RFC 6238 TOTP Moving-Window HMAC-SHA1 Token Verifier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3420",
+    "published_at": "2026-12-16T16:22:29.684Z"
+  },
+  {
+    "number": 3421,
+    "title": "[Enhancement/UI]: Interactive Ideas Page Level & Difficulty Filter Strip on ideas.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3421",
+    "published_at": "2026-12-16T16:22:35.395Z"
+  },
+  {
+    "number": 3422,
+    "title": "[Enhancement/UI]: Interactive Section Progress Mini-Rail Indicator on Documentation Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3422",
+    "published_at": "2026-12-16T16:22:41.040Z"
+  },
+  {
+    "number": 3423,
+    "title": "[Enhancement/UI]: Compact Game Card Overflow Action Menu with Quick Copy & Queue Shortcuts",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3423",
+    "published_at": "2026-12-16T16:22:46.813Z"
+  },
+  {
+    "number": 3424,
+    "title": "[Enhancement/UI]: VisualViewport Safe-Area Inset & Virtual-Keyboard Resize Adapter for Game Modals",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3424",
+    "published_at": "2026-12-16T16:22:52.521Z"
+  },
+  {
+    "number": 3425,
+    "title": "[Enhancement/UI]: Modal Pause Veil Overlay with Instant Resume & Control Reminder Hints",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3425",
+    "published_at": "2026-12-16T16:22:58.151Z"
   }
 ]
