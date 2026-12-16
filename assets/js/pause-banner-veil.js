@@ -1,7 +1,3 @@
-/* ============================================================================
- * ArcadeVerse — Modal Pause Veil Overlay with Instant Resume & Control Hints
- * Pure Vanilla JS/CSS3 (UMD), zero external dependencies, zero emojis.
- * ============================================================================ */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
@@ -27,16 +23,22 @@
 
   function createPauseVeil(stageEl, options = {}) {
     let paused = false;
+    let destroyed = false;
     let previousFocus = null;
+    const doc = typeof document !== 'undefined' ? document : null;
     const hints = formatHints(options.hints);
+    const shouldResumeOnEscape = typeof options.shouldResumeOnEscape === 'function'
+      ? options.shouldResumeOnEscape : () => true;
     const onResume = typeof options.onResume === 'function' ? options.onResume : () => {};
     const onPause = typeof options.onPause === 'function' ? options.onPause : () => {};
 
     let veil = null;
     let resumeBtn = null;
+    let addedTabIndex = false;
+    let originalPosition = '';
 
-    if (typeof document !== 'undefined' && stageEl) {
-      veil = document.createElement('div');
+    if (doc && stageEl) {
+      veil = doc.createElement('div');
       veil.className = 'av-pause-veil';
       veil.setAttribute('role', 'dialog');
       veil.setAttribute('aria-modal', 'true');
@@ -73,15 +75,21 @@
       card.appendChild(resumeBtn);
 
       veil.appendChild(card);
-      stageEl.style.position = stageEl.style.position || 'relative';
+      originalPosition = stageEl.style.position;
+      if (!stageEl.style.position) stageEl.style.position = 'relative';
+      if (stageEl.tabIndex < 0 && !stageEl.hasAttribute('tabindex')) {
+        stageEl.setAttribute('tabindex', '-1');
+        addedTabIndex = true;
+      }
       stageEl.appendChild(veil);
     }
 
     function pause() {
-      if (paused) return false;
+      if (paused || destroyed) return false;
       paused = true;
-      if (typeof document !== 'undefined') {
-        previousFocus = document.activeElement || stageEl;
+      if (doc) {
+        previousFocus = doc.activeElement || stageEl;
+        doc.addEventListener('keydown', onKeyDown);
       }
       if (veil) veil.hidden = false;
       if (resumeBtn && typeof resumeBtn.focus === 'function') resumeBtn.focus();
@@ -90,14 +98,12 @@
     }
 
     function resume() {
-      if (!paused) return false;
+      if (!paused || destroyed) return false;
       paused = false;
       if (veil) veil.hidden = true;
-      if (previousFocus && typeof previousFocus.focus === 'function') {
-        previousFocus.focus();
-      } else if (stageEl && typeof stageEl.focus === 'function') {
-        stageEl.focus();
-      }
+      if (doc) doc.removeEventListener('keydown', onKeyDown);
+      if (stageEl && typeof stageEl.focus === 'function') stageEl.focus();
+      else if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
       onResume();
       return true;
     }
@@ -107,14 +113,19 @@
     }
 
     function onKeyDown(e) {
-      if (e.key === 'Escape' && paused) {
+      if (!paused || destroyed) return;
+      if (e.key === 'Escape') {
+        if (e.shiftKey || !shouldResumeOnEscape(e)) return;
         e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
         resume();
+      } else if (e.key === 'Tab' && resumeBtn) {
+        e.preventDefault();
+        resumeBtn.focus();
       }
     }
 
     if (resumeBtn) resumeBtn.addEventListener('click', resume);
-    if (typeof document !== 'undefined') document.addEventListener('keydown', onKeyDown);
 
     return {
       isPaused: () => paused,
@@ -122,9 +133,16 @@
       resume,
       toggle,
       destroy() {
+        if (destroyed) return;
+        destroyed = true;
+        paused = false;
         if (resumeBtn) resumeBtn.removeEventListener('click', resume);
-        if (typeof document !== 'undefined') document.removeEventListener('keydown', onKeyDown);
+        if (doc) doc.removeEventListener('keydown', onKeyDown);
         if (veil) veil.remove();
+        if (stageEl) {
+          if (addedTabIndex) stageEl.removeAttribute('tabindex');
+          if (!originalPosition && stageEl.style.position === 'relative') stageEl.style.position = '';
+        }
       }
     };
   }
