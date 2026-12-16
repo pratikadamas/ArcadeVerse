@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gyro Monowheel — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="gm-app">
+    <header class="gm-header">
+      <div class="gm-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <h1>Gyro Monowheel</h1>
+      </div>
+      <div class="gm-hud">
+        <span id="gm-course">Course 1 / 10</span>
+        <span id="gm-speed">Speed: 0 km/h</span>
+        <span id="gm-gerbil">Gerbil: 0 deg</span>
+        <button id="gm-help-btn" type="button" class="gm-btn">How to Play</button>
+        <button id="gm-reset-btn" type="button" class="gm-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="gm-main">
+      <canvas id="gm-canvas" width="760" height="380"></canvas>
+      <div class="gm-controls">
+        <button id="gm-throttle-btn" type="button" class="gm-btn gm-btn-primary">Throttle (W / Up)</button>
+        <button id="gm-brake-btn" type="button" class="gm-btn">Feather Brake (S / Down)</button>
+      </div>
+    </main>
+
+    <div id="gm-modal" class="gm-modal" hidden>
+      <div class="gm-modal-card" role="dialog" aria-modal="true" aria-labelledby="gm-modal-title">
+        <h2 id="gm-modal-title">How to Play — Gyro Monowheel</h2>
+        <p>Race 10 salt-flat &amp; cobbled courses without gerbiling:</p>
+        <ul>
+          <li>Hold <strong>Throttle</strong> (W / ArrowUp) to accelerate the outer wheel.</li>
+          <li>Feather <strong>Brake</strong> (S / ArrowDown) gently — slamming brakes spins the inner carriage 360 degrees.</li>
+          <li>Reach the finish line on each course to advance.</li>
+        </ul>
+        <button id="gm-close-modal" type="button" class="gm-btn gm-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

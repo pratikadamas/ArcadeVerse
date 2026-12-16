@@ -1,0 +1,11 @@
+{
+  "title": "Gyro Monowheel",
+  "category": "Racing",
+  "lucideIcon": "circle-dot",
+  "description": "Single-wheel monowheel racing & balance game modeling internal carriage gerbiling spin-up.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["racing", "physics", "balance", "monowheel"],
+  "featured": false
+}
