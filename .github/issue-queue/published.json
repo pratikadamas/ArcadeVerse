@@ -6364,5 +6364,65 @@
     "title": "[Feature/Audio]: Nonlinear Koren 12AX7 Tube Triode Waveshaper & Rectifier Bias-Sag Simulator",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3395",
     "published_at": "2026-12-16T16:01:17.945Z"
+  },
+  {
+    "number": 3396,
+    "title": "[Feature/Audio]: Active Baxandall Shelving Tone-Stack & Gyrator Graphic EQ Network Analyzer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3396",
+    "published_at": "2026-12-16T16:02:25.237Z"
+  },
+  {
+    "number": 3397,
+    "title": "[Feature/Graphics]: Relaxed Cone-Step Mapping (CSM) Ray-Heightfield Self-Intersection Tracer Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3397",
+    "published_at": "2026-12-16T16:02:30.960Z"
+  },
+  {
+    "number": 3398,
+    "title": "[Feature/Graphics]: Lengyel Oblique Near-Plane Clipping Projection & Camera Frustum Visualizer Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3398",
+    "published_at": "2026-12-16T16:02:36.590Z"
+  },
+  {
+    "number": 3399,
+    "title": "[Feature/Graphics]: Temporal Accumulation (TAA) Halton Jitter & YCoCg Variance-Clip Benchmark",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3399",
+    "published_at": "2026-12-16T16:02:42.106Z"
+  },
+  {
+    "number": 3400,
+    "title": "[Feature/Graphics]: Garland-Heckbert Quadric Error Metrics (QEM) Edge-Collapse Mesh Simplifier Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3400",
+    "published_at": "2026-12-16T16:02:47.756Z"
+  },
+  {
+    "number": 3401,
+    "title": "[Feature/Graphics]: Anisotropic Ashikhmin-Shirley Microfacet Phong-Distribution BRDF Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3401",
+    "published_at": "2026-12-16T16:02:53.337Z"
+  },
+  {
+    "number": 3402,
+    "title": "[Feature/Graphics]: Penner Pre-Integrated Skin Scattering Curvature LUT & Wrap-Diffuse Baker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3402",
+    "published_at": "2026-12-16T16:02:58.886Z"
+  },
+  {
+    "number": 3403,
+    "title": "[Feature/Physics]: 1D HLL / Roe Approximate Riemann Solver & Sod Shock-Tube Gas Dynamics Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3403",
+    "published_at": "2026-12-16T16:03:04.383Z"
+  },
+  {
+    "number": 3404,
+    "title": "[Feature/Physics]: Extended Position-Based Dynamics (XPBD) Inextensible Cloth & Bending Hinge Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3404",
+    "published_at": "2026-12-16T16:03:09.961Z"
+  },
+  {
+    "number": 3405,
+    "title": "[Feature/Physics]: Nonsmooth Coulomb Friction Cone Projected Gauss-Seidel (PGS) Stacker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3405",
+    "published_at": "2026-12-16T16:03:15.532Z"
   }
 ]
