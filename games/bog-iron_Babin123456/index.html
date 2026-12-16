@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bog Iron — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bi-app">
+    <header class="bi-header">
+      <div class="bi-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+        </svg>
+        <h1>Bog Iron</h1>
+      </div>
+      <div class="bi-hud">
+        <span id="bi-level">Smelt 1 / 10</span>
+        <span id="bi-temp">Temp: 900 C</span>
+        <span id="bi-bloom">Bloom: 0%</span>
+        <button id="bi-help-btn" type="button" class="bi-btn">How to Play</button>
+        <button id="bi-reset-btn" type="button" class="bi-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="bi-main">
+      <canvas id="bi-canvas" width="760" height="380"></canvas>
+      <div class="bi-controls">
+        <button id="bi-bellows-btn" type="button" class="bi-btn bi-btn-primary">Pump Bellows (Space)</button>
+        <button id="bi-tap-btn" type="button" class="bi-btn">Tap Slag (T)</button>
+      </div>
+    </main>
+
+    <div id="bi-modal" class="bi-modal" hidden>
+      <div class="bi-modal-card" role="dialog" aria-modal="true" aria-labelledby="bi-modal-title">
+        <h2 id="bi-modal-title">How to Play — Bog Iron</h2>
+        <p>Smelt cohesive iron blooms across 10 Viking fjord &amp; peat-moor expeditions:</p>
+        <ul>
+          <li>Press <strong>Pump Bellows</strong> (or Space) to keep the hearth between <strong>1150 C and 1300 C</strong>.</li>
+          <li>Press <strong>Tap Slag</strong> (or T) when liquid fayalite slag builds up to keep the bloom pure.</li>
+          <li>Reach 100% bloom consolidation to complete each smelt quota.</li>
+        </ul>
+        <button id="bi-close-modal" type="button" class="bi-btn bi-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
