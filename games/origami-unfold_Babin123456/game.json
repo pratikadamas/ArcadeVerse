@@ -1,0 +1,11 @@
+{
+  "title": "Origami Unfold",
+  "category": "puzzle",
+  "lucideIcon": "origami",
+  "description": "Kinetic paper-folding spatial puzzle where ordered crease folds bridge chasms and sculpt paper gliders.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "origami", "geometry", "spatial"],
+  "featured": false
+}

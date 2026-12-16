@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Origami Unfold — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ou-app">
+    <header class="ou-header">
+      <div class="ou-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 22 12 12 22 2 12 12 2"></polygon>
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+        </svg>
+        <h1>Origami Unfold</h1>
+      </div>
+      <div class="ou-hud">
+        <span id="ou-level">Fold 1 / 10</span>
+        <span id="ou-step">Creases: 0 / 3</span>
+        <button id="ou-help-btn" type="button" class="ou-btn">How to Play</button>
+        <button id="ou-reset-btn" type="button" class="ou-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="ou-main">
+      <canvas id="ou-canvas" width="760" height="400"></canvas>
+      <div class="ou-controls">
+        <button id="ou-glide-btn" type="button" class="ou-btn ou-btn-primary">Test Glider Span (Space)</button>
+      </div>
+    </main>
+
+    <div id="ou-modal" class="ou-modal" hidden>
+      <div class="ou-modal-card" role="dialog" aria-modal="true" aria-labelledby="ou-modal-title">
+        <h2 id="ou-modal-title">How to Play — Origami Unfold</h2>
+        <p>Fold geometric paper sheets in exact crease order across 10 puzzles:</p>
+        <ul>
+          <li>Click dashed <strong>crease lines</strong> in order (1, 2, 3) to reflect and fold the polygon.</li>
+          <li>Match the target bridge span silhouette, then press <strong>Test Glider Span</strong> (or Space).</li>
+        </ul>
+        <button id="ou-close-modal" type="button" class="ou-btn ou-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
