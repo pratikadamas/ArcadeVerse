@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dry Stone — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ds-app">
+    <header class="ds-header">
+      <div class="ds-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <h1>Dry Stone</h1>
+      </div>
+      <div class="ds-hud">
+        <span id="ds-level">Course 1 / 10</span>
+        <span id="ds-stability">Stability: 100%</span>
+        <button id="ds-help-btn" type="button" class="ds-btn">How to Play</button>
+        <button id="ds-reset-btn" type="button" class="ds-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="ds-main">
+      <canvas id="ds-canvas" width="760" height="440"></canvas>
+      <div class="ds-controls">
+        <button type="button" data-stone="field" class="ds-btn is-active">Fieldstone (1x1)</button>
+        <button type="button" data-stone="through" class="ds-btn">Through-Stone (2x1)</button>
+        <button type="button" data-stone="hearting" class="ds-btn">Hearting Wedge</button>
+        <button type="button" id="ds-test-btn" class="ds-btn ds-btn-primary">Test Frost-Heave</button>
+      </div>
+    </main>
+
+    <div id="ds-modal" class="ds-modal" hidden>
+      <div class="ds-modal-card" role="dialog" aria-modal="true" aria-labelledby="ds-modal-title">
+        <h2 id="ds-modal-title">How to Play — Dry Stone</h2>
+        <p>Build a stable mortarless Pennine fieldstone wall across 10 terraced slope challenges:</p>
+        <ul>
+          <li>Click grid slots to place <strong>Fieldstones</strong>, <strong>Through-Stones</strong> (tie both faces together), and <strong>Hearting Wedges</strong>.</li>
+          <li>Avoid <strong>running vertical joints</strong> (two seams aligned vertically) — stagger every course.</li>
+          <li>Press <strong>Test Frost-Heave</strong> (or Space) to simulate lateral soil thrust and advance to the next course.</li>
+        </ul>
+        <button id="ds-close-modal" type="button" class="ds-btn ds-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
