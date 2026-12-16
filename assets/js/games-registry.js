@@ -7698,6 +7698,21 @@ const CONTRIBUTORS_REGISTRY = [
     "contributions": [
       "Quality & Platform Contribution"
     ]
+  },
+  {
+    "name": "arnavgoel17",
+    "github": "arnavgoel17",
+    "avatarInitial": "A",
+    "role": "Contributor (NSOC '26)",
+    "commits": 1,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
   }
 ];
 
