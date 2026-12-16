@@ -1,0 +1,11 @@
+{
+  "title": "Thermal Soarer",
+  "category": "arcade",
+  "lucideIcon": "wind",
+  "description": "Soaring flight arcade built around MacCready speed-to-fly, variometer tones, and shifting thermal cores.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "flight", "soaring", "thermals"],
+  "featured": false
+}

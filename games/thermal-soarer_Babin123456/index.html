@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermal Soarer — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ts-app">
+    <header class="ts-header">
+      <div class="ts-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+          <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+          <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+        </svg>
+        <h1>Thermal Soarer</h1>
+      </div>
+      <div class="ts-hud">
+        <span id="ts-leg">Leg 1 / 10</span>
+        <span id="ts-alt">Alt: 1200 m</span>
+        <span id="ts-vario">Vario: 0.0 m/s</span>
+        <button id="ts-help-btn" type="button" class="ts-btn">How to Play</button>
+        <button id="ts-reset-btn" type="button" class="ts-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="ts-main">
+      <canvas id="ts-canvas" width="760" height="380"></canvas>
+      <div class="ts-controls">
+        <button id="ts-left-btn" type="button" class="ts-btn">Bank Left (A / Left)</button>
+        <button id="ts-right-btn" type="button" class="ts-btn">Bank Right (D / Right)</button>
+        <button id="ts-circle-btn" type="button" class="ts-btn ts-btn-primary">Thermal Circle (Space)</button>
+      </div>
+    </main>
+
+    <div id="ts-modal" class="ts-modal" hidden>
+      <div class="ts-modal-card" role="dialog" aria-modal="true" aria-labelledby="ts-modal-title">
+        <h2 id="ts-modal-title">How to Play — Thermal Soarer</h2>
+        <p>Glide across 10 desert mesa &amp; mountain ridge cross-country legs:</p>
+        <ul>
+          <li>Steer with <strong>A / D</strong> (or ArrowLeft / ArrowRight) into rising amber thermal columns.</li>
+          <li>Hold <strong>Thermal Circle</strong> (or Space) inside a core to climb altitude before gliding to the goal.</li>
+        </ul>
+        <button id="ts-close-modal" type="button" class="ts-btn ts-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
