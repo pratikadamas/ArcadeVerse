@@ -1,0 +1,11 @@
+{
+  "title": "Sonar Buoy",
+  "category": "Strategy",
+  "lucideIcon": "radio",
+  "description": "Underwater acoustic Snell-law ray-tracing puzzle in a deep SOFAR thermocline channel.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "acoustics", "physics", "sonar"],
+  "featured": false
+}

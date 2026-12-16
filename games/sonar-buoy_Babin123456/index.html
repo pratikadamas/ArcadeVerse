@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonar Buoy — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sb-app">
+    <header class="sb-header">
+      <div class="sb-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="2"></circle>
+          <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+        </svg>
+        <h1>Sonar Buoy</h1>
+      </div>
+      <div class="sb-hud">
+        <span id="sb-level">Sector 1 / 10</span>
+        <span id="sb-buoys">Buoys: 0 / 3</span>
+        <button id="sb-help-btn" type="button" class="sb-btn">How to Play</button>
+        <button id="sb-reset-btn" type="button" class="sb-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="sb-main">
+      <canvas id="sb-canvas" width="760" height="420"></canvas>
+      <div class="sb-controls">
+        <button id="sb-ping-btn" type="button" class="sb-btn sb-btn-primary">Trace SOFAR &amp; Localize</button>
+      </div>
+    </main>
+
+    <div id="sb-modal" class="sb-modal" hidden>
+      <div class="sb-modal-card" role="dialog" aria-modal="true" aria-labelledby="sb-modal-title">
+        <h2 id="sb-modal-title">How to Play — Sonar Buoy</h2>
+        <p>Localize silent subsurface targets across 10 thermocline sectors:</p>
+        <ul>
+          <li>Click anywhere in the ocean column to deploy up to <strong>3 hydrophone buoys</strong>.</li>
+          <li>Sound rays bend toward the <strong>SOFAR channel axis</strong> (minimum sound speed) via Snell's Law.</li>
+          <li>Press <strong>Trace SOFAR &amp; Localize</strong> (or Space) to ping and triangulate the hidden target.</li>
+        </ul>
+        <button id="sb-close-modal" type="button" class="sb-btn sb-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
