@@ -1329,6 +1329,25 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "cork-bark_Babin123456",
+    "title": "Cork Bark",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Agroforestry cork-oak harvesting simulation modeling blade girdling depth and cambium preservation.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/cork-bark_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "forestry",
+      "craft",
+      "nature"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cosmic-orbit-slingshot_babin",
     "title": "Cosmic Orbit Slingshot",
     "category": "Physics",
@@ -3082,6 +3101,25 @@ const GAMES_REGISTRY = [
     "path": "games/gyro-courier_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "gyro-monowheel_Babin123456",
+    "title": "Gyro Monowheel",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Single-wheel monowheel racing & balance game modeling internal carriage gerbiling spin-up.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/gyro-monowheel_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "physics",
+      "balance",
+      "monowheel"
     ],
     "stars": 25,
     "featured": false
@@ -6934,7 +6972,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1191,
+    "commits": 1193,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7163,7 +7201,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 48,
+    "gamesCount": 50,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7181,6 +7219,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Canal Sluice",
       "Capstan Winch",
       "Catenary Bridge",
+      "Cork Bark",
       "Diopter Lens",
       "Diving Bell",
       "Dry Stone",
@@ -7193,6 +7232,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Gantry Crane",
       "Gimbal Compass",
       "Glacier Core",
+      "Gyro Monowheel",
       "Halyard Hoist",
       "Harbor Pilot",
       "Helix Stair",
@@ -7224,7 +7264,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 323,
+    "commits": 324,
     "gamesCount": 29,
     "mechanicsBonus": 0,
     "platformPRs": 1,
