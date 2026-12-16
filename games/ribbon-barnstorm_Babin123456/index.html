@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ribbon Barnstorm — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="rb-app">
+    <header class="rb-header">
+      <div class="rb-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+        </svg>
+        <h1>Ribbon Barnstorm</h1>
+      </div>
+      <div class="rb-hud">
+        <span id="rb-level">Course 1 / 10</span>
+        <span id="rb-ribbons">Ribbons: 0</span>
+        <span id="rb-aoa">AoA: 0 deg</span>
+        <button id="rb-help-btn" type="button" class="rb-btn">How to Play</button>
+        <button id="rb-reset-btn" type="button" class="rb-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="rb-main">
+      <canvas id="rb-canvas" width="760" height="380"></canvas>
+      <div class="rb-controls">
+        <button id="rb-up-btn" type="button" class="rb-btn">Pitch Up (W / Up)</button>
+        <button id="rb-down-btn" type="button" class="rb-btn">Pitch Down (S / Down)</button>
+        <button id="rb-roll-btn" type="button" class="rb-btn rb-btn-primary">Invert Roll (Space)</button>
+      </div>
+    </main>
+
+    <div id="rb-modal" class="rb-modal" hidden>
+      <div class="rb-modal-card" role="dialog" aria-modal="true" aria-labelledby="rb-modal-title">
+        <h2 id="rb-modal-title">How to Play — Ribbon Barnstorm</h2>
+        <p>Snag prize ribbons across 10 county-fair airshow courses:</p>
+        <ul>
+          <li>Use <strong>W / S</strong> (or ArrowUp / ArrowDown) to pitch your biplane without exceeding +/-18 deg stall AoA.</li>
+          <li>Press <strong>Space</strong> to snap-roll inverted and snag low pylon ribbons cleanly.</li>
+        </ul>
+        <button id="rb-close-modal" type="button" class="rb-btn rb-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

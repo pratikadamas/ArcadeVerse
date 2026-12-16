@@ -1,0 +1,11 @@
+{
+  "title": "Ribbon Barnstorm",
+  "category": "arcade",
+  "lucideIcon": "plane",
+  "description": "Vintage biplane airshow arcade combining ground-effect inverted passes with AoA stall margins.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "flight", "biplane", "aerodynamics"],
+  "featured": false
+}
