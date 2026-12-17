@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salvage Bell - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sb-shell">
+    <header class="sb-header">
+      <div class="sb-brand">
+        <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="5" r="3" />
+          <line x1="12" y1="22" x2="12" y2="8" />
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+        </svg>
+        <div>
+          <h1>Salvage Bell</h1>
+          <p class="sb-subtitle">Open-Bottom Diving Bell &amp; Air-Umbilical Trim</p>
+        </div>
+      </div>
+      <div class="sb-actions">
+        <button id="sb-help-btn" class="sb-btn sb-btn-ghost" type="button">How to Play</button>
+        <button id="sb-pump-btn" class="sb-btn sb-btn-primary" type="button">Pump Air</button>
+      </div>
+    </header>
+
+    <section class="sb-hud" aria-label="Bell telemetry">
+      <div class="sb-stat"><span>Dive</span><strong id="sb-level">1 / 10</strong></div>
+      <div class="sb-stat"><span>Depth</span><strong id="sb-depth">12 m</strong></div>
+      <div class="sb-stat"><span>Air Pocket</span><strong id="sb-air">80%</strong></div>
+      <div class="sb-stat"><span>Winch Load</span><strong id="sb-winch">0%</strong></div>
+    </section>
+
+    <main class="sb-main">
+      <div class="sb-controls">
+        <button id="sb-lower-btn" class="sb-btn sb-btn-ghost" type="button">Lower Bell (+Depth)</button>
+        <button id="sb-hoist-btn" class="sb-btn sb-btn-primary" type="button">Hoist Salvage</button>
+        <button id="sb-bleed-btn" class="sb-btn sb-btn-ghost" type="button">Bleed Valve</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="sb-modal" class="sb-modal" role="dialog" aria-modal="true" aria-labelledby="sb-modal-title" hidden>
+    <div class="sb-modal-card">
+      <div class="sb-modal-head">
+        <h2 id="sb-modal-title">How to Play Salvage Bell</h2>
+        <button id="sb-close-modal" class="sb-btn sb-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Lower the bell to wreck depth, pump compressed air to keep the Air Pocket above 40%, and hoist salvage slings to complete all 10 dives.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
