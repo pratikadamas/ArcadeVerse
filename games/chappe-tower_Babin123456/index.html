@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chappe Tower - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ct-shell">
+    <header class="ct-header">
+      <div class="ct-brand">
+        <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+          <path d="M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+        <div>
+          <h1>Chappe Tower</h1>
+          <p class="ct-subtitle">Napoleonic Rooftop Semaphore &amp; Fog Relay</p>
+        </div>
+      </div>
+      <div class="ct-actions">
+        <button id="ct-help-btn" class="ct-btn ct-btn-ghost" type="button">How to Play</button>
+        <button id="ct-send-btn" class="ct-btn ct-btn-primary" type="button">Transmit Glyph</button>
+      </div>
+    </header>
+
+    <section class="ct-hud" aria-label="Relay telemetry">
+      <div class="ct-stat"><span>Dispatch</span><strong id="ct-level">1 / 10</strong></div>
+      <div class="ct-stat"><span>Target Angles</span><strong id="ct-target">45 / 90 / 0</strong></div>
+      <div class="ct-stat"><span>Current</span><strong id="ct-cur">0 / 0 / 0</strong></div>
+      <div class="ct-stat"><span>Score</span><strong id="ct-score">0</strong></div>
+    </section>
+
+    <main class="ct-main">
+      <div class="ct-sliders">
+        <label>Regulator Beam (deg): <input id="ct-reg" type="range" min="0" max="135" step="45" value="0" /></label>
+        <label>Left Arm (deg): <input id="ct-left" type="range" min="0" max="135" step="45" value="0" /></label>
+        <label>Right Arm (deg): <input id="ct-right" type="range" min="0" max="135" step="45" value="0" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="ct-modal" class="ct-modal" role="dialog" aria-modal="true" aria-labelledby="ct-modal-title" hidden>
+    <div class="ct-modal-card">
+      <div class="ct-modal-head">
+        <h2 id="ct-modal-title">How to Play Chappe Tower</h2>
+        <button id="ct-close-modal" class="ct-btn ct-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Set the Regulator Beam, Left Arm, and Right Arm to match the Target Angles, then click <strong>Transmit Glyph</strong> to clear all 10 hillside relay dispatches.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
