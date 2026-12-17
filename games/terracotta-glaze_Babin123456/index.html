@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terracotta Glaze - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="tg-shell">
+    <header class="tg-header">
+      <div class="tg-brand">
+        <svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+        <div>
+          <h1>Terracotta Glaze</h1>
+          <p class="tg-subtitle">Reduction-Kiln Atmosphere &amp; Copper-Red Firing</p>
+        </div>
+      </div>
+      <div class="tg-actions">
+        <button id="tg-help-btn" class="tg-btn tg-btn-ghost" type="button">How to Play</button>
+        <button id="tg-fire-btn" class="tg-btn tg-btn-primary" type="button" disabled>Draw Kiln</button>
+      </div>
+    </header>
+
+    <section class="tg-hud" aria-label="Kiln telemetry">
+      <div class="tg-stat"><span>Recipe</span><strong id="tg-level">1 / 10</strong></div>
+      <div class="tg-stat"><span>Kiln Temp</span><strong id="tg-temp">920 C</strong></div>
+      <div class="tg-stat"><span>O2 Reduction</span><strong id="tg-red">50%</strong></div>
+      <div class="tg-stat"><span>Glaze Tone</span><strong id="tg-tone">Raw</strong></div>
+    </section>
+
+    <main class="tg-main">
+      <div class="tg-sliders">
+        <label>Wood Damper (O2 Reduction): <strong id="tg-damp-val">5</strong><input id="tg-damp" type="range" min="1" max="10" value="5" /></label>
+        <label>Stoke Rate: <strong id="tg-stoke-val">5</strong><input id="tg-stoke" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="tg-modal" class="tg-modal" role="dialog" aria-modal="true" aria-labelledby="tg-modal-title" hidden>
+    <div class="tg-modal-card">
+      <div class="tg-modal-head">
+        <h2 id="tg-modal-title">How to Play Terracotta Glaze</h2>
+        <button id="tg-close-modal" class="tg-btn tg-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Adjust Wood Damper and Stoke Rate to hold Cone 10 temperature (1260 C - 1300 C) with 70%+ O2 Reduction to fire oxblood and celadon stoneware.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
