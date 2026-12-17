@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Clock - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wc-shell">
+    <header class="wc-header">
+      <div class="wc-brand">
+        <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+        <div>
+          <h1>Water Clock</h1>
+          <p class="wc-subtitle">Conical Clepsydra Outflow &amp; Siphon Chime Puzzle</p>
+        </div>
+      </div>
+      <div class="wc-actions">
+        <button id="wc-help-btn" class="wc-btn wc-btn-ghost" type="button">How to Play</button>
+        <button id="wc-clear-btn" class="wc-btn wc-btn-primary" type="button">Clear Orifice</button>
+      </div>
+    </header>
+
+    <section class="wc-hud" aria-label="Clepsydra telemetry">
+      <div class="wc-stat"><span>Watch</span><strong id="wc-level">1 / 10</strong></div>
+      <div class="wc-stat"><span>Head Pressure</span><strong id="wc-head">100%</strong></div>
+      <div class="wc-stat"><span>Float Rack</span><strong id="wc-float">0%</strong></div>
+      <div class="wc-stat"><span>Drift Error</span><strong id="wc-drift">0.0 s</strong></div>
+    </section>
+
+    <main class="wc-main">
+      <canvas id="wc-canvas" width="760" height="320" aria-label="Clepsydra water vessel"></canvas>
+      <div class="wc-controls">
+        <label>Inflow Weir Valve: <strong id="wc-inflow-val">5</strong><input id="wc-inflow" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="wc-modal" class="wc-modal" role="dialog" aria-modal="true" aria-labelledby="wc-modal-title" hidden>
+    <div class="wc-modal-card">
+      <div class="wc-modal-head">
+        <h2 id="wc-modal-title">How to Play Water Clock</h2>
+        <button id="wc-close-modal" class="wc-btn wc-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Head Pressure near 100% using the Inflow Weir Valve and clear silt from the bronze orifice so the float rack rises linearly to chime each watch.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

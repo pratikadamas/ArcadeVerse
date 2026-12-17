@@ -1,0 +1,11 @@
+{
+  "title": "Water Clock",
+  "category": "puzzle",
+  "lucideIcon": "droplets",
+  "description": "Regulate a constant-head clepsydra overflow weir and clear bronze orifice jewels so float-gear automata chime each nocturnal watch hour.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "clepsydra", "hydraulics", "timekeeping", "physics"],
+  "featured": false
+}
