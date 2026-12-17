@@ -1,0 +1,41 @@
+.av-empty-shelf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 28px 18px;
+  border-radius: 14px;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.55);
+  color: #e2e8f0;
+}
+
+.av-empty-svg {
+  width: 72px;
+  height: 72px;
+  color: #38bdf8;
+}
+
+.av-empty-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.av-empty-sub {
+  margin: 0;
+  max-width: 360px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.av-empty-cta {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
