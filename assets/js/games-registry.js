@@ -1428,6 +1428,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "coracle-eddy_Babin123456",
+    "title": "Coracle Eddy",
+    "category": "Arcade",
+    "lucideIcon": "compass",
+    "description": "Paddle a circular coracle across whitewater shear-zone eddy lines using sweep and draw strokes to ferry safely into calm river eddies.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/coracle-eddy_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "river",
+      "coracle",
+      "paddling",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "coral-lagoon_Babin123456",
     "title": "Coral Lagoon",
     "category": "Strategy",
@@ -4297,6 +4317,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 24,
     "featured": true
+  },
+  {
+    "id": "mercury-plate_Babin123456",
+    "title": "Mercury Plate",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Sensitize silvered-copper daguerreotype plates over iodine vapor, time brass lens-cap exposures, and develop over warm mercury.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/mercury-plate_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "photography",
+      "daguerreotype",
+      "darkroom",
+      "chemistry"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "meteor-minecart_joitapaul",
@@ -7477,7 +7517,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1277,
+    "commits": 1279,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7706,7 +7746,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 76,
+    "gamesCount": 78,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7730,6 +7770,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Capstan Winch",
       "Catenary Bridge",
       "Chroma Tear",
+      "Coracle Eddy",
       "Coral Lagoon",
       "Cork Bark",
       "Diopter Lens",
@@ -7762,6 +7803,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Keelhauler Reef",
       "Kiln Draft",
       "Lens Morph",
+      "Mercury Plate",
       "Optical Telegraph",
       "Ore Stamp",
       "Origami Unfold",
