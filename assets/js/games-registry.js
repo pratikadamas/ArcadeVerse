@@ -2818,6 +2818,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "flint-knapper_Babin123456",
+    "title": "Flint Knapper",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Lithic flint-knapping crafting puzzle modeling obsidian conchoidal fracture cones and platform beveling.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/flint-knapper_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "craft",
+      "lithic",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "flume-ride",
     "title": "Flume Ride",
     "category": "Puzzle",
@@ -7181,7 +7200,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1225,
+    "commits": 1228,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7410,7 +7429,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 61,
+    "gamesCount": 62,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7439,6 +7458,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Escapement Watch",
       "Ferryman Cross",
       "Flashlight Crypt",
+      "Flint Knapper",
       "Flywheel Bus",
       "Foundry Ladle",
       "Frost Pane",
