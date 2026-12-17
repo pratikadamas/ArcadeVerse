@@ -35,10 +35,11 @@ function cleanIssueBody(body) {
 
 function filterAllowedLabels(labels) {
   if (!Array.isArray(labels)) return ['nsoc26', 'level3'];
-  // Keep strictly ONLY nsoc and level labels (e.g. nsoc26, level3)
+  // Keep strictly ONLY nsoc and level labels (never publish level1; minimum level2)
   const allowed = labels
     .map(l => String(l).trim())
-    .filter(l => /^nsoc\d*$/i.test(l) || /^level\d+$/i.test(l));
+    .filter(l => /^nsoc\d*$/i.test(l) || /^level\d+$/i.test(l))
+    .map(l => (/^level1$/i.test(l) ? 'level2' : l));
 
   if (!allowed.some(l => /^nsoc/i.test(l))) allowed.unshift('nsoc26');
   if (!allowed.some(l => /^level/i.test(l))) allowed.push('level3');

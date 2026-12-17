@@ -644,7 +644,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable radial speedlines velocity envelope overlay visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-anime-speedlines.js` (exposing `ArcadeVfxAnimeSpeedlines`) paired with dedicated styling in `assets/css/vfx-anime-speedlines.css`.\n2. **Effect Behavior:**\n   - Polar canvas ray emitter scaling line density, thickness, and radial jitter dynamically with player velocity.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-anime-speedlines.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-anime-speedlines.js`, `assets/css/vfx-anime-speedlines.css`, and `scripts/test-vfx-anime-speedlines.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-anime-speedlines.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -652,7 +652,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable engraving crosshatch line-density reveal wipe visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-crosshatch-wipe.js` (exposing `ArcadeVfxCrosshatchWipe`) paired with dedicated styling in `assets/css/vfx-crosshatch-wipe.css`.\n2. **Effect Behavior:**\n   - Animates parallel 45-degree ink engraving strokes thickening seamlessly across transitions.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-crosshatch-wipe.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-crosshatch-wipe.js`, `assets/css/vfx-crosshatch-wipe.css`, and `scripts/test-vfx-crosshatch-wipe.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-crosshatch-wipe.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -660,7 +660,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable target-locked circular iris aperture level wipe visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-iris-aperture-curtain.js` (exposing `ArcadeVfxIrisApertureCurtain`) paired with dedicated styling in `assets/css/vfx-iris-aperture-curtain.css`.\n2. **Effect Behavior:**\n   - Centers shrinking SVG/canvas circular curtain smoothly around action focal coordinates.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-iris-aperture-curtain.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-iris-aperture-curtain.js`, `assets/css/vfx-iris-aperture-curtain.css`, and `scripts/test-vfx-iris-aperture-curtain.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-iris-aperture-curtain.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -668,7 +668,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable manhattan-distance board tile flip stagger engine visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-domino-tile-cascade.js` (exposing `ArcadeVfxDominoTileCascade`) paired with dedicated styling in `assets/css/vfx-domino-tile-cascade.css`.\n2. **Effect Behavior:**\n   - Computes deterministic per-cell animation delays from click/spawn origins for smooth board reveals.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-domino-tile-cascade.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-domino-tile-cascade.js`, `assets/css/vfx-domino-tile-cascade.css`, and `scripts/test-vfx-domino-tile-cascade.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-domino-tile-cascade.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -676,7 +676,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable quadratic bezier reward token vacuum trajectory engine visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-bezier-token-arc.js` (exposing `ArcadeVfxBezierTokenArc`) paired with dedicated styling in `assets/css/vfx-bezier-token-arc.css`.\n2. **Effect Behavior:**\n   - Curves collected coins/tokens cleanly along randomized arcs straight toward HUD counters.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-bezier-token-arc.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-bezier-token-arc.js`, `assets/css/vfx-bezier-token-arc.css`, and `scripts/test-vfx-bezier-token-arc.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-bezier-token-arc.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -684,7 +684,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable svg stroke-dashoffset blueprint vector draw-in effect visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-svg-blueprint-trace.js` (exposing `ArcadeVfxSvgBlueprintTrace`) paired with dedicated styling in `assets/css/vfx-svg-blueprint-trace.css`.\n2. **Effect Behavior:**\n   - Sequenced outline path-length draw-in transitioning cleanly into filled spacecraft or UI cards.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-svg-blueprint-trace.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-svg-blueprint-trace.js`, `assets/css/vfx-svg-blueprint-trace.css`, and `scripts/test-vfx-svg-blueprint-trace.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-svg-blueprint-trace.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -692,7 +692,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable variable-tooth action starburst flash overlay visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-comic-starburst-pop.js` (exposing `ArcadeVfxComicStarburstPop`) paired with dedicated styling in `assets/css/vfx-comic-starburst-pop.css`.\n2. **Effect Behavior:**\n   - Dynamic polygon flash star popping crisply behind combo multipliers without obstructing controls.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-comic-starburst-pop.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-comic-starburst-pop.js`, `assets/css/vfx-comic-starburst-pop.css`, and `scripts/test-vfx-comic-starburst-pop.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-comic-starburst-pop.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -700,7 +700,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable multi-pane diagonal guillotine menu curtain transition visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-diagonal-pane-split.js` (exposing `ArcadeVfxDiagonalPaneSplit`) paired with dedicated styling in `assets/css/vfx-diagonal-pane-split.css`.\n2. **Effect Behavior:**\n   - Crisp velocity-eased diagonal split curtains sliding cleanly across state switches.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-diagonal-pane-split.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-diagonal-pane-split.js`, `assets/css/vfx-diagonal-pane-split.css`, and `scripts/test-vfx-diagonal-pane-split.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-diagonal-pane-split.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -708,7 +708,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable interruptible monospace typewriter queue with blink cursor visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-terminal-typewriter.js` (exposing `ArcadeVfxTerminalTypewriter`) paired with dedicated styling in `assets/css/vfx-terminal-typewriter.css`.\n2. **Effect Behavior:**\n   - Smooth word-wrapping text reveal supporting instant skip-to-end on click or Spacebar.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-terminal-typewriter.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-terminal-typewriter.js`, `assets/css/vfx-terminal-typewriter.css`, and `scripts/test-vfx-terminal-typewriter.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-terminal-typewriter.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -716,7 +716,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable expanding geometric acoustic ring contour decay effect visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-echo-contour-fade.js` (exposing `ArcadeVfxEchoContourFade`) paired with dedicated styling in `assets/css/vfx-echo-contour-fade.css`.\n2. **Effect Behavior:**\n   - Concentric angular wedge contour fade tracking triggered beacon positions without heap churn.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-echo-contour-fade.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-echo-contour-fade.js`, `assets/css/vfx-echo-contour-fade.css`, and `scripts/test-vfx-echo-contour-fade.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-echo-contour-fade.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -724,7 +724,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable low-poly faceted polygon curtain flip transition visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-voronoi-mosaic-flip.js` (exposing `ArcadeVfxVoronoiMosaicFlip`) paired with dedicated styling in `assets/css/vfx-voronoi-mosaic-flip.css`.\n2. **Effect Behavior:**\n   - Tessellates stage panels into deterministic polygonal facets flipping cleanly on transition.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-voronoi-mosaic-flip.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-voronoi-mosaic-flip.js`, `assets/css/vfx-voronoi-mosaic-flip.css`, and `scripts/test-vfx-voronoi-mosaic-flip.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-voronoi-mosaic-flip.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -732,7 +732,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable deterministic horizontal shear jitter micro-pulse visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-magnet-field-skew.js` (exposing `ArcadeVfxMagnetFieldSkew`) paired with dedicated styling in `assets/css/vfx-magnet-field-skew.css`.\n2. **Effect Behavior:**\n   - Temporarily skews stacked horizontal DOM/canvas strips on heavy hits and restores cleanly.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-magnet-field-skew.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-magnet-field-skew.js`, `assets/css/vfx-magnet-field-skew.css`, and `scripts/test-vfx-magnet-field-skew.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-magnet-field-skew.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -740,7 +740,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable multi-band additive sine aurora backdrop wave engine visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-aurora-wave-ribbon.js` (exposing `ArcadeVfxAuroraWaveRibbon`) paired with dedicated styling in `assets/css/vfx-aurora-wave-ribbon.css`.\n2. **Effect Behavior:**\n   - Three-band low-CPU sine wave ribbon snapping statically cleanly under reduced-motion.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-aurora-wave-ribbon.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-aurora-wave-ribbon.js`, `assets/css/vfx-aurora-wave-ribbon.css`, and `scripts/test-vfx-aurora-wave-ribbon.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-aurora-wave-ribbon.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -748,7 +748,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable low-health peripheral vignette heartbeat veil (non-strobe) visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-edge-danger-throb.js` (exposing `ArcadeVfxEdgeDangerThrob`) paired with dedicated styling in `assets/css/vfx-edge-danger-throb.css`.\n2. **Effect Behavior:**\n   - Smooth bounded peripheral pulse scaling cadence smoothly with danger level without rapid flashing.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-edge-danger-throb.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-edge-danger-throb.js`, `assets/css/vfx-edge-danger-throb.css`, and `scripts/test-vfx-edge-danger-throb.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-edge-danger-throb.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -756,7 +756,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable diagonal caution chevron boss warning ticker overlay visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-chevron-alert-tape.js` (exposing `ArcadeVfxChevronAlertTape`) paired with dedicated styling in `assets/css/vfx-chevron-alert-tape.css`.\n2. **Effect Behavior:**\n   - Scrolling hazard-stripe ribbon banner with accessible auto-dismiss and reduce-motion static mode.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-chevron-alert-tape.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-chevron-alert-tape.js`, `assets/css/vfx-chevron-alert-tape.css`, and `scripts/test-vfx-chevron-alert-tape.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-chevron-alert-tape.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -764,7 +764,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable smooth cursor-normalized card edge elevation & rim shift visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-perspective-tilt-rim.js` (exposing `ArcadeVfxPerspectiveTiltRim`) paired with dedicated styling in `assets/css/vfx-perspective-tilt-rim.css`.\n2. **Effect Behavior:**\n   - Maps relative pointer coordinates cleanly to bounded 2D perspective skew without expensive shaders.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-perspective-tilt-rim.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-perspective-tilt-rim.js`, `assets/css/vfx-perspective-tilt-rim.css`, and `scripts/test-vfx-perspective-tilt-rim.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-perspective-tilt-rim.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -772,7 +772,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable elastic 3-2-1-go match start scale announcer overlay visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-countdown-overshoot.js` (exposing `ArcadeVfxCountdownOvershoot`) paired with dedicated styling in `assets/css/vfx-countdown-overshoot.css`.\n2. **Effect Behavior:**\n   - Precision cubic-bezier overshoot sequence cleanly announcing match kickoffs with instant skip.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-countdown-overshoot.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-countdown-overshoot.js`, `assets/css/vfx-countdown-overshoot.css`, and `scripts/test-vfx-countdown-overshoot.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-countdown-overshoot.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -780,7 +780,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable sinusoidal drag leaf & petal gentle drift particle pool visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-petal-flutter-scatter.js` (exposing `ArcadeVfxPetalFlutterScatter`) paired with dedicated styling in `assets/css/vfx-petal-flutter-scatter.css`.\n2. **Effect Behavior:**\n   - Pre-allocated tumbling leaf sprites drifting cleanly across ambient win modals with capped count.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-petal-flutter-scatter.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-petal-flutter-scatter.js`, `assets/css/vfx-petal-flutter-scatter.css`, and `scripts/test-vfx-petal-flutter-scatter.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-petal-flutter-scatter.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -788,7 +788,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable pre-allocated curl-drift thruster puff ring emitter visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-thruster-puff-pool.js` (exposing `ArcadeVfxThrusterPuffPool`) paired with dedicated styling in `assets/css/vfx-thruster-puff-pool.css`.\n2. **Effect Behavior:**\n   - Reuses pooled expanding smoke puff descriptors avoiding GC pauses during action loops.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-thruster-puff-pool.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-thruster-puff-pool.js`, `assets/css/vfx-thruster-puff-pool.css`, and `scripts/test-vfx-thruster-puff-pool.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-thruster-puff-pool.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -796,7 +796,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable fractal wet-edge ink diffusion reveal mask engine visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-wet-ink-diffusion.js` (exposing `ArcadeVfxWetInkDiffusion`) paired with dedicated styling in `assets/css/vfx-wet-ink-diffusion.css`.\n2. **Effect Behavior:**\n   - Multi-octave organic expansion boundary revealing artwork without external image assets.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-wet-ink-diffusion.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-wet-ink-diffusion.js`, `assets/css/vfx-wet-ink-diffusion.css`, and `scripts/test-vfx-wet-ink-diffusion.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-wet-ink-diffusion.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -804,7 +804,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable skewed chromatic badge unlock shimmer ribbon fx visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-spectral-glint-sweep.js` (exposing `ArcadeVfxSpectralGlintSweep`) paired with dedicated styling in `assets/css/vfx-spectral-glint-sweep.css`.\n2. **Effect Behavior:**\n   - Diagonally sweeping multi-stop shimmer gliding over newly earned badge icons cleanly.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-spectral-glint-sweep.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-spectral-glint-sweep.js`, `assets/css/vfx-spectral-glint-sweep.css`, and `scripts/test-vfx-spectral-glint-sweep.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-spectral-glint-sweep.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -812,7 +812,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable sinusoidal vertical mirage wave displacement helper visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-mirage-thermal-ripple.js` (exposing `ArcadeVfxMirageThermalRipple`) paired with dedicated styling in `assets/css/vfx-mirage-thermal-ripple.css`.\n2. **Effect Behavior:**\n   - Upward-scrolling scanline horizontal wave distortion clamping strictly cleanly under motion prefs.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-mirage-thermal-ripple.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-mirage-thermal-ripple.js`, `assets/css/vfx-mirage-thermal-ripple.css`, and `scripts/test-vfx-mirage-thermal-ripple.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-mirage-thermal-ripple.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -820,7 +820,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable horizontal luminance streak pixel-sort transition wipe visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-luminance-pixel-sort.js` (exposing `ArcadeVfxLuminancePixelSort`) paired with dedicated styling in `assets/css/vfx-luminance-pixel-sort.css`.\n2. **Effect Behavior:**\n   - Pure-JS ImageData span-sorting pass creating crisp digital melt transitions deterministically.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-luminance-pixel-sort.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-luminance-pixel-sort.js`, `assets/css/vfx-luminance-pixel-sort.css`, and `scripts/test-vfx-luminance-pixel-sort.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-luminance-pixel-sort.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -828,7 +828,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable critically damped tactile squash-stretch press physics visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-spring-button-detent.js` (exposing `ArcadeVfxSpringButtonDetent`) paired with dedicated styling in `assets/css/vfx-spring-button-detent.css`.\n2. **Effect Behavior:**\n   - Underdamped vs. critically damped 1D spring feedback helper driving crisp UI press feel.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-spring-button-detent.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-spring-button-detent.js`, `assets/css/vfx-spring-button-detent.css`, and `scripts/test-vfx-spring-button-detent.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-spring-button-detent.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -836,7 +836,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable layered geometric ambient cloud shadow scroll pass visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-parallax-cloud-drift.js` (exposing `ArcadeVfxParallaxCloudDrift`) paired with dedicated styling in `assets/css/vfx-parallax-cloud-drift.css`.\n2. **Effect Behavior:**\n   - Slow soft drifting polygon shadows gliding gently behind catalog headers with static fallback.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-parallax-cloud-drift.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-parallax-cloud-drift.js`, `assets/css/vfx-parallax-cloud-drift.css`, and `scripts/test-vfx-parallax-cloud-drift.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-parallax-cloud-drift.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -844,7 +844,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable dual-source constructive wave dot-grid height animator visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-interference-dot-lattice.js` (exposing `ArcadeVfxInterferenceDotLattice`) paired with dedicated styling in `assets/css/vfx-interference-dot-lattice.css`.\n2. **Effect Behavior:**\n   - Computes lightweight dual-emitter wave heights scaling grid dot opacity smoothly cleanly.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-interference-dot-lattice.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-interference-dot-lattice.js`, `assets/css/vfx-interference-dot-lattice.css`, and `scripts/test-vfx-interference-dot-lattice.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-interference-dot-lattice.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -852,7 +852,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable four-corner target lock bracket contraction animator visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-bracket-snap-reticle.js` (exposing `ArcadeVfxBracketSnapReticle`) paired with dedicated styling in `assets/css/vfx-bracket-snap-reticle.css`.\n2. **Effect Behavior:**\n   - Animates four corner aiming brackets snapping crisply around focused targets or active cards.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-bracket-snap-reticle.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-bracket-snap-reticle.js`, `assets/css/vfx-bracket-snap-reticle.css`, and `scripts/test-vfx-bracket-snap-reticle.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-bracket-snap-reticle.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -860,7 +860,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable low-cpu column-pooled monospace pause veil backdrop visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-matrix-glyph-veil.js` (exposing `ArcadeVfxMatrixGlyphVeil`) paired with dedicated styling in `assets/css/vfx-matrix-glyph-veil.css`.\n2. **Effect Behavior:**\n   - Subtle falling glyph stream behind pause dialogs auto-halting when page is hidden.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-matrix-glyph-veil.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-matrix-glyph-veil.js`, `assets/css/vfx-matrix-glyph-veil.css`, and `scripts/test-vfx-matrix-glyph-veil.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-matrix-glyph-veil.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -868,7 +868,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable accessibility-bounded directional recoil & hitstop helper visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-hitstop-recoil-cap.js` (exposing `ArcadeVfxHitstopRecoilCap`) paired with dedicated styling in `assets/css/vfx-hitstop-recoil-cap.css`.\n2. **Effect Behavior:**\n   - Applies brief deterministic frame-freeze plus capped recoil offset obeying user shake limits.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-hitstop-recoil-cap.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-hitstop-recoil-cap.js`, `assets/css/vfx-hitstop-recoil-cap.css`, and `scripts/test-vfx-hitstop-recoil-cap.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-hitstop-recoil-cap.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -876,7 +876,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable 8x8 character luminance block ramp curtain dissolve visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-ascii-ramp-curtain.js` (exposing `ArcadeVfxAsciiRampCurtain`) paired with dedicated styling in `assets/css/vfx-ascii-ramp-curtain.css`.\n2. **Effect Behavior:**\n   - Maps panel transition progress smoothly across crisp retro ASCII block density characters.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-ascii-ramp-curtain.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-ascii-ramp-curtain.js`, `assets/css/vfx-ascii-ramp-curtain.css`, and `scripts/test-vfx-ascii-ramp-curtain.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-ascii-ramp-curtain.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -884,7 +884,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable viewport-capped drawer item vertical spring entrance visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-stagger-drawer-spring.js` (exposing `ArcadeVfxStaggerDrawerSpring`) paired with dedicated styling in `assets/css/vfx-stagger-drawer-spring.css`.\n2. **Effect Behavior:**\n   - Staggers opening drawer rows smoothly capping max delay so long lists remain snappy.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-stagger-drawer-spring.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-stagger-drawer-spring.js`, `assets/css/vfx-stagger-drawer-spring.css`, and `scripts/test-vfx-stagger-drawer-spring.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-stagger-drawer-spring.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -892,7 +892,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable concentric dual-pulse hud waypoint marker ring visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-double-pulse-cue.js` (exposing `ArcadeVfxDoublePulseCue`) paired with dedicated styling in `assets/css/vfx-double-pulse-cue.css`.\n2. **Effect Behavior:**\n   - Lightweight CSS/JS double expanding ring drawing attention cleanly to tutorial controls.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-double-pulse-cue.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-double-pulse-cue.js`, `assets/css/vfx-double-pulse-cue.css`, and `scripts/test-vfx-double-pulse-cue.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-double-pulse-cue.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -900,7 +900,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable catmull-rom width-tapered motion wake strip renderer visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-tapered-ribbon-wake.js` (exposing `ArcadeVfxTaperedRibbonWake`) paired with dedicated styling in `assets/css/vfx-tapered-ribbon-wake.css`.\n2. **Effect Behavior:**\n   - Maintains fixed ring buffer of points drawing smooth tapering aerodynamic trails cleanly.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-tapered-ribbon-wake.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-tapered-ribbon-wake.js`, `assets/css/vfx-tapered-ribbon-wake.css`, and `scripts/test-vfx-tapered-ribbon-wake.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-tapered-ribbon-wake.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -908,7 +908,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable seeded background constellation line & twinkle field visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-constellation-glint.js` (exposing `ArcadeVfxConstellationGlint`) paired with dedicated styling in `assets/css/vfx-constellation-glint.css`.\n2. **Effect Behavior:**\n   - Deterministic seeded star nodes linking nearby vertices with slow opacity shimmer.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-constellation-glint.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-constellation-glint.js`, `assets/css/vfx-constellation-glint.css`, and `scripts/test-vfx-constellation-glint.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-constellation-glint.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -916,7 +916,7 @@
     "body": "## Problem\nArcadeVerse games and UI modals lack a reusable bounded swirling micro-particles orbiting card corners visual-effect module.\n\n## Architectural Scope & Requirements\n1. Implement a standalone, pure Vanilla JS UMD module in `assets/js/vfx-orbit-dust-swarm.js` (exposing `ArcadeVfxOrbitDustSwarm`) paired with dedicated styling in `assets/css/vfx-orbit-dust-swarm.css`.\n2. **Effect Behavior:**\n   - Pre-allocated particle ring swirling smoothly around focused element bounding boxes.\n   - Include clean lifecycle hooks (`start`, `stop`, `destroy`) freeing animation frames/DOM elements cleanly, zero external dependencies, and automatic static/no-op fallback under `prefers-reduced-motion: reduce`.\n3. Add a comprehensive `scripts/test-vfx-orbit-dust-swarm.js` suite using `node:test` and `node:assert/strict` verifying effect math, edge-case bounds, lifecycle cleanup, and zero Unicode emojis across all new files. Do NOT modify `assets/js/games-registry.js` or create dummy CSS tokens.\n\n## Acceptance Criteria\n- [ ] `assets/js/vfx-orbit-dust-swarm.js`, `assets/css/vfx-orbit-dust-swarm.css`, and `scripts/test-vfx-orbit-dust-swarm.js` created cleanly with zero emojis or external CDNs.\n- [ ] All assertions pass under `node --test scripts/test-vfx-orbit-dust-swarm.js`.\n- [ ] Clean UMD export works in both Node.js tests and browser environments.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1252,7 +1252,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Discrete PID Controller with Derivative Kick Guard & Integrator Clamping.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/pid-antiwindup-controller.js` (exporting `PidAntiwindupController` and core pure functions) along with crisp dark-themed styling in `assets/css/pid-antiwindup-controller.css`.\n2. **Technical Scope:**\n   - Demonstrates proportional-on-measurement, derivative filtering, and anti-windup clamping.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-pid-antiwindup-controller.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/pid-antiwindup-controller.js`, `assets/css/pid-antiwindup-controller.css`, and `scripts/test-pid-antiwindup-controller.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-pid-antiwindup-controller.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1268,7 +1268,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Carrier-Modulator Ring Modulation Sum/Difference Sideband Generator.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/ring-modulator-sideband.js` (exporting `RingModulatorSideband` and core pure functions) along with crisp dark-themed styling in `assets/css/ring-modulator-sideband.css`.\n2. **Technical Scope:**\n   - Computes metallic inharmonic sidebands cleanly handling arbitrary sample-rate carrier blends.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-ring-modulator-sideband.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/ring-modulator-sideband.js`, `assets/css/ring-modulator-sideband.css`, and `scripts/test-ring-modulator-sideband.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-ring-modulator-sideband.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1276,7 +1276,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Aliasing Foldback & Sinc-Interpolation Resampling Staircase Analyzer.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/zero-order-sample-hold.js` (exporting `ZeroOrderSampleHold` and core pure functions) along with crisp dark-themed styling in `assets/css/zero-order-sample-hold.css`.\n2. **Technical Scope:**\n   - Quantizes fractional sample-hold steps showing Nyquist spectral imaging mirrors cleanly.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-zero-order-sample-hold.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/zero-order-sample-hold.js`, `assets/css/zero-order-sample-hold.css`, and `scripts/test-zero-order-sample-hold.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-zero-order-sample-hold.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1284,7 +1284,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Dual-Oscillator Capacitance Heterodyne Beat-Note Locking Bench.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/theremin-nonlinear-heterodyne.js` (exporting `ThereminNonlinearHeterodyne` and core pure functions) along with crisp dark-themed styling in `assets/css/theremin-nonlinear-heterodyne.css`.\n2. **Technical Scope:**\n   - Models frequency-pulling synchronization locking near zero-beat tuning thresholds cleanly.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-theremin-nonlinear-heterodyne.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/theremin-nonlinear-heterodyne.js`, `assets/css/theremin-nonlinear-heterodyne.css`, and `scripts/test-theremin-nonlinear-heterodyne.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-theremin-nonlinear-heterodyne.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1292,7 +1292,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Single-Pole Recursive DC-Blocker Highpass & Offset Estimator.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/dc-blocker-leak-filter.js` (exporting `DcBlockerLeakFilter` and core pure functions) along with crisp dark-themed styling in `assets/css/dc-blocker-leak-filter.css`.\n2. **Technical Scope:**\n   - Removes sub-10 Hz DC offset wander from synthesized oscillator buffers cleanly without phase warp.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-dc-blocker-leak-filter.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/dc-blocker-leak-filter.js`, `assets/css/dc-blocker-leak-filter.css`, and `scripts/test-dc-blocker-leak-filter.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-dc-blocker-leak-filter.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1300,7 +1300,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Sliding-Window RMS Envelope Follower with Hysteresis Noise Gate.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/rms-envelope-noise-gate.js` (exporting `RmsEnvelopeNoiseGate` and core pure functions) along with crisp dark-themed styling in `assets/css/rms-envelope-noise-gate.css`.\n2. **Technical Scope:**\n   - Smooths attack/release gain envelopes with dual open/close thresholds preventing chatter.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-rms-envelope-noise-gate.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/rms-envelope-noise-gate.js`, `assets/css/rms-envelope-noise-gate.css`, and `scripts/test-rms-envelope-noise-gate.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-rms-envelope-noise-gate.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1308,7 +1308,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Sub-Sample Accurate Co-Prime Polyrhythm Ticker (7:5 & 11:8).\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/polyrhythm-impulse-grid.js` (exporting `PolyrhythmImpulseGrid` and core pure functions) along with crisp dark-themed styling in `assets/css/polyrhythm-impulse-grid.css`.\n2. **Technical Scope:**\n   - Computes fractional sample offsets aligning irrational-feel tuplets cleanly without drift.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-polyrhythm-impulse-grid.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/polyrhythm-impulse-grid.js`, `assets/css/polyrhythm-impulse-grid.css`, and `scripts/test-polyrhythm-impulse-grid.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-polyrhythm-impulse-grid.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1348,7 +1348,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Augmented Red-Black/Sorted Interval Tree All-Overlaps Range Query Lab.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/interval-tree-overlap.js` (exporting `IntervalTreeOverlap` and core pure functions) along with crisp dark-themed styling in `assets/css/interval-tree-overlap.css`.\n2. **Technical Scope:**\n   - Finds all colliding `[low, high]` schedules deterministically against brute-force checks.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-interval-tree-overlap.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/interval-tree-overlap.js`, `assets/css/interval-tree-overlap.css`, and `scripts/test-interval-tree-overlap.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-interval-tree-overlap.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1356,7 +1356,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing 8-Bit Counting-Pass LSD Radix Sort for Typed Uint32 & Negative Int32.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/radix-lsd-uint32-bench.js` (exporting `RadixLsdUint32Bench` and core pure functions) along with crisp dark-themed styling in `assets/css/radix-lsd-uint32-bench.css`.\n2. **Technical Scope:**\n   - Flipping sign bit cleanly sorts signed 32-bit arrays in linear O(N) stable passes.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-radix-lsd-uint32-bench.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/radix-lsd-uint32-bench.js`, `assets/css/radix-lsd-uint32-bench.css`, and `scripts/test-radix-lsd-uint32-bench.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-radix-lsd-uint32-bench.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1364,7 +1364,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Booth O(N) Lexicographically Minimal Cyclic String Rotation Solver.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/booth-min-rotation-lab.js` (exporting `BoothMinRotationLab` and core pure functions) along with crisp dark-themed styling in `assets/css/booth-min-rotation-lab.css`.\n2. **Technical Scope:**\n   - Computes canonical minimal string rotations via shifted KMP failure offsets in linear time.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-booth-min-rotation-lab.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/booth-min-rotation-lab.js`, `assets/css/booth-min-rotation-lab.css`, and `scripts/test-booth-min-rotation-lab.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-booth-min-rotation-lab.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1380,7 +1380,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Unsigned & Signed ZigZag LEB128 64-Bit Varint Bitstream Codec.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/leb128-zigzag-varint-lab.js` (exporting `Leb128ZigzagVarintLab` and core pure functions) along with crisp dark-themed styling in `assets/css/leb128-zigzag-varint-lab.css`.\n2. **Technical Scope:**\n   - Encodes/decodes BigInt integers displaying exact 7-bit payload chunks and MSB flags.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-leb128-zigzag-varint-lab.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/leb128-zigzag-varint-lab.js`, `assets/css/leb128-zigzag-varint-lab.css`, and `scripts/test-leb128-zigzag-varint-lab.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-leb128-zigzag-varint-lab.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1396,7 +1396,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Raw Uncompressed BITMAPINFOHEADER & Bottom-Up Row-Padding Dissector.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/bmp-dib-pixel-validator.js` (exporting `BmpDibPixelValidator` and core pure functions) along with crisp dark-themed styling in `assets/css/bmp-dib-pixel-validator.css`.\n2. **Technical Scope:**\n   - Parses 14-byte file header + 40-byte DIB fields checking 4-byte row alignment bounds safely.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-bmp-dib-pixel-validator.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/bmp-dib-pixel-validator.js`, `assets/css/bmp-dib-pixel-validator.css`, and `scripts/test-bmp-dib-pixel-validator.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-bmp-dib-pixel-validator.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1404,7 +1404,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Reflected vs. Unreflected CRC-16 (Modbus / CCITT-XMODEM) Calculator.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/crc16-modbus-xmodem-lab.js` (exporting `Crc16ModbusXmodemLab` and core pure functions) along with crisp dark-themed styling in `assets/css/crc16-modbus-xmodem-lab.css`.\n2. **Technical Scope:**\n   - Verifies standard check vector `\"123456789\"` against `0x31C3` and `0x4B37` deterministically.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-crc16-modbus-xmodem-lab.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/crc16-modbus-xmodem-lab.js`, `assets/css/crc16-modbus-xmodem-lab.css`, and `scripts/test-crc16-modbus-xmodem-lab.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-crc16-modbus-xmodem-lab.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1412,7 +1412,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Strict Lexicographic Bencode Dictionary, Byte-String & Integer Codec.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/bencode-torrent-decoder.js` (exporting `BencodeTorrentDecoder` and core pure functions) along with crisp dark-themed styling in `assets/css/bencode-torrent-decoder.css`.\n2. **Technical Scope:**\n   - Validates leading-zero integer bans and strict key ordering during roundtrip parsing.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-bencode-torrent-decoder.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/bencode-torrent-decoder.js`, `assets/css/bencode-torrent-decoder.css`, and `scripts/test-bencode-torrent-decoder.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-bencode-torrent-decoder.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1420,7 +1420,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing RFC 4648 Base32 & Crockford Human-Readable Checksum Codec Lab.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/base32-crockford-codec.js` (exporting `Base32CrockfordCodec` and core pure functions) along with crisp dark-themed styling in `assets/css/base32-crockford-codec.css`.\n2. **Technical Scope:**\n   - Encodes/decodes byte buffers cleanly normalizing ambiguous O/0 and I/L/1 characters.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-base32-crockford-codec.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/base32-crockford-codec.js`, `assets/css/base32-crockford-codec.css`, and `scripts/test-base32-crockford-codec.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-base32-crockford-codec.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1428,7 +1428,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Escaped Multiline INI Section, Comment & Type Coercion Lexer.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/ini-section-key-validator.js` (exporting `IniSectionKeyValidator` and core pure functions) along with crisp dark-themed styling in `assets/css/ini-section-key-validator.css`.\n2. **Technical Scope:**\n   - Parses hierarchical sections cleanly handling duplicate key policy and unclosed quotes.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-ini-section-key-validator.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/ini-section-key-validator.js`, `assets/css/ini-section-key-validator.css`, and `scripts/test-ini-section-key-validator.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-ini-section-key-validator.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   },
   {
@@ -1436,7 +1436,7 @@
     "body": "## Problem\nArcadeVerse lacks an interactive, verified pure-JS module implementing Strict SemVer 2.0.0 Comparator, Caret/Tilde Range & Pre-Release Checker.\n\n## Architectural Scope & Requirements\n1. Create a zero-dependency Vanilla JS UMD engine in `assets/js/semver-range-satisfies.js` (exporting `SemverRangeSatisfies` and core pure functions) along with crisp dark-themed styling in `assets/css/semver-range-satisfies.css`.\n2. **Technical Scope:**\n   - Evaluates exact precedence rules including numeric/alpha pre-release identifiers cleanly.\n   - Provide deterministic pure functions testable headless in Node.js alongside an optional `mount(container)` preview helper.\n3. Add `scripts/test-semver-range-satisfies.js` using `node:test` and `node:assert/strict` verifying mathematical/protocol invariants, invalid inputs, and zero Unicode emojis. Do NOT modify `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] Zero external dependencies, zero dummy CSS tokens, and zero Unicode emojis across `assets/js/semver-range-satisfies.js`, `assets/css/semver-range-satisfies.css`, and `scripts/test-semver-range-satisfies.js`.\n- [ ] All invariant and edge-case tests pass via `node --test scripts/test-semver-range-satisfies.js`.",
     "labels": [
       "nsoc26",
-      "level2"
+      "level3"
     ]
   }
 ]
