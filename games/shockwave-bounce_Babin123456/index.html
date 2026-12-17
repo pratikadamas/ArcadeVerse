@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shockwave Bounce - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sb-shell">
+    <header class="sb-header">
+      <div class="sb-brand">
+        <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="2" />
+          <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
+        </svg>
+        <div>
+          <h1>Shockwave Bounce</h1>
+          <p class="sb-subtitle">Radial Blast-Ring Impulse &amp; Harmonic Ricochet</p>
+        </div>
+      </div>
+      <div class="sb-actions">
+        <button id="sb-fx-btn" class="sb-btn sb-btn-ghost" type="button">FX: On</button>
+        <button id="sb-help-btn" class="sb-btn sb-btn-ghost" type="button">How to Play</button>
+        <button id="sb-restart-btn" class="sb-btn sb-btn-primary" type="button">Reset Arena</button>
+      </div>
+    </header>
+
+    <section class="sb-hud" aria-label="Arena telemetry">
+      <div class="sb-stat"><span>Arena</span><strong id="sb-level">1 / 10</strong></div>
+      <div class="sb-stat"><span>Bells Left</span><strong id="sb-bells">4</strong></div>
+      <div class="sb-stat"><span>Pulses</span><strong id="sb-pulses">0</strong></div>
+      <div class="sb-stat"><span>Combo Score</span><strong id="sb-score">0</strong></div>
+    </section>
+
+    <main class="sb-stage-wrap">
+      <canvas id="sb-canvas" width="900" height="460" aria-label="Shockwave Bounce arena"></canvas>
+    </main>
+  </div>
+
+  <div id="sb-modal" class="sb-modal" role="dialog" aria-modal="true" aria-labelledby="sb-modal-title" hidden>
+    <div class="sb-modal-card">
+      <div class="sb-modal-head">
+        <h2 id="sb-modal-title">How to Play Shockwave Bounce</h2>
+        <button id="sb-close-modal" class="sb-btn sb-btn-ghost" type="button">Close</button>
+      </div>
+      <div class="sb-modal-body">
+        <p>Steer ricocheting energy orbs into all harmonic bells in each geometric arena.</p>
+        <ul>
+          <li><strong>Emit Shockwave:</strong> Click or tap anywhere on the arena (or press <code>Space</code> for center pulse) to emit an expanding impulse ring.</li>
+          <li><strong>Radial Kick:</strong> Orbs caught in the ring receive an inverse-distance radial velocity boost away from the blast center.</li>
+          <li><strong>Combo Chaining:</strong> Ringing multiple bells in quick succession multiplies your score.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
