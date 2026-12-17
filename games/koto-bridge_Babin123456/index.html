@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koto Bridge - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="kb-shell">
+    <header class="kb-header">
+      <div class="kb-brand">
+        <svg class="kb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <div>
+          <h1>Koto Bridge</h1>
+          <p class="kb-subtitle">Movable Ji Bridge Fret Tension &amp; Modal Pluck</p>
+        </div>
+      </div>
+      <div class="kb-actions">
+        <button id="kb-help-btn" class="kb-btn kb-btn-ghost" type="button">How to Play</button>
+        <button id="kb-pluck-btn" class="kb-btn kb-btn-primary" type="button">Pluck String (Space)</button>
+      </div>
+    </header>
+
+    <section class="kb-hud" aria-label="Koto telemetry">
+      <div class="kb-stat"><span>Phrase</span><strong id="kb-level">1 / 10</strong></div>
+      <div class="kb-stat"><span>Target Pitch</span><strong id="kb-target">440 Hz</strong></div>
+      <div class="kb-stat"><span>Bridge Ratio</span><strong id="kb-cur">440 Hz</strong></div>
+      <div class="kb-stat"><span>Score</span><strong id="kb-score">0</strong></div>
+    </section>
+
+    <main class="kb-main">
+      <label class="kb-slider">
+        <span>Ji Bridge Position (Hz): <strong id="kb-pos-val">440</strong></span>
+        <input id="kb-pos" type="range" min="220" max="660" step="10" value="440" />
+      </label>
+    </main>
+  </div>
+
+  <div id="kb-modal" class="kb-modal" role="dialog" aria-modal="true" aria-labelledby="kb-modal-title" hidden>
+    <div class="kb-modal-card">
+      <div class="kb-modal-head">
+        <h2 id="kb-modal-title">How to Play Koto Bridge</h2>
+        <button id="kb-close-modal" class="kb-btn kb-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Slide the Ji Bridge Position to match Target Pitch, then press <strong>Pluck String (Space)</strong> to perform all 10 Hirajoshi pentatonic phrases.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
