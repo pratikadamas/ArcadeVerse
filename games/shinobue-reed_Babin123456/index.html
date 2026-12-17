@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinobue Reed - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sr-shell">
+    <header class="sr-header">
+      <div class="sr-brand">
+        <svg class="sr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <div>
+          <h1>Shinobue Reed</h1>
+          <p class="sr-subtitle">Bamboo Flute Air-Jet &amp; Overblow Octave Rhythm</p>
+        </div>
+      </div>
+      <div class="sr-actions">
+        <button id="sr-help-btn" class="sr-btn sr-btn-ghost" type="button">How to Play</button>
+        <button id="sr-blow-btn" class="sr-btn sr-btn-primary" type="button">Blow Note (Space)</button>
+      </div>
+    </header>
+
+    <section class="sr-hud" aria-label="Flute telemetry">
+      <div class="sr-stat"><span>Melody</span><strong id="sr-level">1 / 10</strong></div>
+      <div class="sr-stat"><span>Target Note</span><strong id="sr-target">Ryo-3</strong></div>
+      <div class="sr-stat"><span>Register</span><strong id="sr-reg">Ryo (Low)</strong></div>
+      <div class="sr-stat"><span>Score</span><strong id="sr-score">0</strong></div>
+    </section>
+
+    <main class="sr-main">
+      <div id="sr-holes" class="sr-holes" aria-label="7-hole finger pad"></div>
+      <label class="sr-breath">
+        <span>Breath-Jet Velocity: <strong id="sr-jet-val">40%</strong></span>
+        <input id="sr-jet" type="range" min="10" max="100" value="40" />
+      </label>
+    </main>
+  </div>
+
+  <div id="sr-modal" class="sr-modal" role="dialog" aria-modal="true" aria-labelledby="sr-modal-title" hidden>
+    <div class="sr-modal-card">
+      <div class="sr-modal-head">
+        <h2 id="sr-modal-title">How to Play Shinobue Reed</h2>
+        <button id="sr-close-modal" class="sr-btn sr-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Cover finger holes and set Breath-Jet Velocity (&lt;60% for Ryo, &gt;=60% for Kan), then press <strong>Blow Note (Space)</strong> to match the target note.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
