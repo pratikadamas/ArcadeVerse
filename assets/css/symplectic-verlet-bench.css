@@ -1,0 +1,51 @@
+.av-svb-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.av-svb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.av-svb-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 0.85rem;
+}
+
+.av-svb-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.av-svb-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #020617;
+  display: block;
+}
+
+.av-svb-stats {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
