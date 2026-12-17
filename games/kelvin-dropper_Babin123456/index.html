@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelvin Dropper - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="kd-shell">
+    <header class="kd-header">
+      <div class="kd-brand">
+        <svg class="kd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <div>
+          <h1>Kelvin Dropper</h1>
+          <p class="kd-subtitle">Electrostatic Water-Droplet Inductor &amp; Spark Gap</p>
+        </div>
+      </div>
+      <div class="kd-actions">
+        <button id="kd-help-btn" class="kd-btn kd-btn-ghost" type="button">How to Play</button>
+        <button id="kd-spark-btn" class="kd-btn kd-btn-primary" type="button" disabled>Fire Arc</button>
+      </div>
+    </header>
+
+    <section class="kd-hud" aria-label="Electrostatic telemetry">
+      <div class="kd-stat"><span>Stage</span><strong id="kd-level">1 / 10</strong></div>
+      <div class="kd-stat"><span>Potential</span><strong id="kd-kv">0.0 kV</strong></div>
+      <div class="kd-stat"><span>Target Gap</span><strong id="kd-gap">12.0 kV</strong></div>
+      <div class="kd-stat"><span>Arcs Fired</span><strong id="kd-arcs">0</strong></div>
+    </section>
+
+    <main class="kd-main">
+      <div class="kd-sliders">
+        <label>Left Drip Rate: <strong id="kd-l-val">5</strong><input id="kd-l" type="range" min="1" max="10" value="5" /></label>
+        <label>Right Drip Rate: <strong id="kd-r-val">5</strong><input id="kd-r" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="kd-modal" class="kd-modal" role="dialog" aria-modal="true" aria-labelledby="kd-modal-title" hidden>
+    <div class="kd-modal-card">
+      <div class="kd-modal-head">
+        <h2 id="kd-modal-title">How to Play Kelvin Dropper</h2>
+        <button id="kd-close-modal" class="kd-btn kd-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Balance Left and Right laminar-jet drip rates evenly above 5 to charge opposing collector cans past Target Gap kV and fire periodic electrostatic arcs.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

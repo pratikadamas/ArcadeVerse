@@ -1,0 +1,11 @@
+{
+  "title": "Kelvin Dropper",
+  "category": "Physics",
+  "lucideIcon": "zap",
+  "description": "Tune twin laminar water-jet breakup drips and cross-coupled copper induction rings to charge opposing cans and fire periodic spark arcs.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["physics", "electrostatics", "kelvin-dropper", "spark", "charge"],
+  "featured": false
+}
