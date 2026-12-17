@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sand Clock - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sc-shell">
+    <header class="sc-header">
+      <div class="sc-brand">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 22h14" /><path d="M5 2h14" />
+          <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+          <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+        </svg>
+        <div>
+          <h1>Sand Clock</h1>
+          <p class="sc-subtitle">Beverloo Hoppering Orifice &amp; Sieve Grit Calibration</p>
+        </div>
+      </div>
+      <div class="sc-actions">
+        <button id="sc-help-btn" class="sc-btn sc-btn-ghost" type="button">How to Play</button>
+        <button id="sc-next-btn" class="sc-btn sc-btn-primary" type="button" disabled>Flip Glass</button>
+      </div>
+    </header>
+
+    <section class="sc-hud" aria-label="Hopper telemetry">
+      <div class="sc-stat"><span>Glass</span><strong id="sc-level">1 / 10</strong></div>
+      <div class="sc-stat"><span>Target Time</span><strong id="sc-target">60 s</strong></div>
+      <div class="sc-stat"><span>Flow Time</span><strong id="sc-flow">45 s</strong></div>
+      <div class="sc-stat"><span>Arch Status</span><strong id="sc-arch">Clear</strong></div>
+    </section>
+
+    <main class="sc-main">
+      <div class="sc-sliders">
+        <label>Orifice Diameter (mm): <strong id="sc-orif-val">6</strong><input id="sc-orif" type="range" min="2" max="12" value="6" /></label>
+        <label>Grit Sieve Size (mm): <strong id="sc-grit-val">2</strong><input id="sc-grit" type="range" min="1" max="5" value="2" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="sc-modal" class="sc-modal" role="dialog" aria-modal="true" aria-labelledby="sc-modal-title" hidden>
+    <div class="sc-modal-card">
+      <div class="sc-modal-head">
+        <h2 id="sc-modal-title">How to Play Sand Clock</h2>
+        <button id="sc-close-modal" class="sc-btn sc-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Orifice Diameter at least 3x Grit Sieve Size to prevent arching jams and match Flow Time within 3 seconds of Target Time.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
