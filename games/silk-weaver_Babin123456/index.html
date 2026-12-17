@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silk Weaver — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sw-app">
+    <header class="sw-header">
+      <div class="sw-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+          <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+        </svg>
+        <h1>Silk Weaver</h1>
+      </div>
+      <div class="sw-hud">
+        <span id="sw-course">Spire 1 / 10</span>
+        <span id="sw-score">Crests: 0</span>
+        <button id="sw-help-btn" type="button" class="sw-btn">How to Play</button>
+        <button id="sw-reset-btn" type="button" class="sw-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="sw-main">
+      <canvas id="sw-canvas" width="760" height="380"></canvas>
+      <div class="sw-controls">
+        <button id="sw-pulse-btn" type="button" class="sw-btn sw-btn-primary">Wind Pulse &amp; Jump (Space)</button>
+      </div>
+    </main>
+
+    <div id="sw-modal" class="sw-modal" hidden>
+      <div class="sw-modal-card" role="dialog" aria-modal="true" aria-labelledby="sw-modal-title">
+        <h2 id="sw-modal-title">How to Play — Silk Weaver</h2>
+        <p>Ride spring-damped silk ribbons across 10 aerial spire courses:</p>
+        <ul>
+          <li>Move with <strong>A / D</strong> or Arrow keys; press <strong>Space</strong> to send a wind pulse and launch off wave crests.</li>
+          <li>Reach the emerald spire on the right to advance.</li>
+        </ul>
+        <button id="sw-close-modal" type="button" class="sw-btn sw-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

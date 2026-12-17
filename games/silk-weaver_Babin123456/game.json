@@ -1,0 +1,11 @@
+{
+  "title": "Silk Weaver",
+  "category": "arcade",
+  "lucideIcon": "waves",
+  "description": "Kinetic cloth-wave arcade game where flowing silk ribbons ripple to carry and launch an acrobatic runner.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "cloth", "waves", "platformer"],
+  "featured": false
+}
