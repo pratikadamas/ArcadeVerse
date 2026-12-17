@@ -125,6 +125,37 @@ class MyceliumWebGame {
         }
       }
     }
+
+    // Ensure starting bases (0 and 1) are never isolated without a valid non-toxic link
+    for (const baseId of [0, 1]) {
+      const base = this.nodes[baseId];
+      const hasValid = this.edges.some((e) => {
+        if (e.n1 !== baseId && e.n2 !== baseId) return false;
+        const otherId = e.n1 === baseId ? e.n2 : e.n1;
+        return this.nodes[otherId] && !this.nodes[otherId].isToxic;
+      });
+      if (!hasValid) {
+        let bestNode = null;
+        let bestDist = Infinity;
+        for (const cand of this.nodes) {
+          if (cand.id === baseId || cand.isToxic) continue;
+          const d = Math.hypot(base.x - cand.x, base.y - cand.y);
+          if (d < bestDist) {
+            bestDist = d;
+            bestNode = cand;
+          }
+        }
+        if (bestNode) {
+          this.edges.push({
+            id: edgeId++,
+            n1: baseId,
+            n2: bestNode.id,
+            dist: bestDist,
+            hyphaeOwner: null
+          });
+        }
+      }
+    }
   }
 
   growBranch(fromNodeId, toNodeId) {

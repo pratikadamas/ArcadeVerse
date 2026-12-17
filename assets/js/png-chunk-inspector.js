@@ -550,7 +550,8 @@ function unfilterScanlines(raw, ihdr) {
   const bpp = bytesPerPixel(ihdr.colourType, ihdr.bitDepth);
   const totalRows = passes.reduce((n, p) => n + p.height, 0);
   const totalBytes = passes.reduce((n, p) => n + p.height * p.rowBytes, 0);
-  const res = { ok: false, error: null, pixels: new Uint8Array(totalBytes), rows: [], passes, counts: [0, 0, 0, 0, 0], bpp };
+  const safePixelBytes = Number.isSafeInteger(totalBytes) ? Math.min(totalBytes, Math.max(0, raw.length)) : Math.max(0, raw.length);
+  const res = { ok: false, error: null, pixels: new Uint8Array(safePixelBytes), rows: [], passes, counts: [0, 0, 0, 0, 0], bpp };
   let rp = 0, wp = 0, rowIndex = 0;
   for (const pass of passes) {
     let prior = null;
@@ -604,7 +605,11 @@ function inspectPng(input) {
   if (!png.ihdr || !png.ihdr.ok || idatChunks.length === 0) return out;
   const expected = expectedRawLength(png.ihdr);
   const stream = concatIdat(bytes, png);
-  const z = zlibDecompress(stream, { maxOutput: expected + 1024 });
+  const safeMaxOutput = Math.min(
+    Number.isFinite(expected) ? expected + 1024 : 4 * 1024 * 1024,
+    Math.max(4 * 1024 * 1024, stream.length * 1032)
+  );
+  const z = zlibDecompress(stream, { maxOutput: safeMaxOutput });
   out.zlib = {
     ok: z.ok, error: z.error, adlerOk: z.adlerOk, header: z.header,
     compressedLength: stream.length, rawLength: z.data.length, expectedLength: expected
