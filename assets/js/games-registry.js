@@ -5762,6 +5762,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "plumb-sextant_Babin123456",
+    "title": "Plumb Sextant",
+    "category": "Simulation",
+    "lucideIcon": "compass",
+    "description": "Align the solar lower limb to an undulating sea horizon with the split-horizon micrometer drum and apply dip/index corrections.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/plumb-sextant_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "navigation",
+      "sextant",
+      "celestial",
+      "marine"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "plumb-theodolite_babin",
     "title": "Plumb & Theodolite",
     "category": "Puzzle",
@@ -7456,6 +7476,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "trestle-pile_Babin123456",
+    "title": "Trestle Pile",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Drive timber viaduct piles through alluvial silt to bedrock refusal without brooming pile heads across 10 marshland crossings.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/trestle-pile_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "railway",
+      "viaduct",
+      "engineering",
+      "foundation"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "truss-builder_babin123456",
     "title": "Truss Builder",
     "category": "Puzzle",
@@ -7957,7 +7997,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1320,
+    "commits": 1322,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8186,7 +8226,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 100,
+    "gamesCount": 102,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8262,6 +8302,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pantograph Drafter",
       "Pile Driver",
       "Pitot Icing",
+      "Plumb Sextant",
       "Pour Cascade",
       "Prism Heliostat",
       "Quadrant Sight",
@@ -8288,6 +8329,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tidal Bore",
       "Tidal Mill",
       "Torsion Skein",
+      "Trestle Pile",
       "Vellum Frame",
       "Waggle Dance",
       "Water Clock",
