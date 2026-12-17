@@ -4076,6 +4076,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "kelvin-dropper_Babin123456",
+    "title": "Kelvin Dropper",
+    "category": "Physics",
+    "lucideIcon": "zap",
+    "description": "Tune twin laminar water-jet breakup drips and cross-coupled copper induction rings to charge opposing cans and fire periodic spark arcs.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/kelvin-dropper_Babin123456/index.html",
+    "tags": [
+      "physics",
+      "electrostatics",
+      "kelvin-dropper",
+      "spark",
+      "charge"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "kiln-draft_babin123456",
     "title": "Kiln Draft",
     "category": "Simulation",
@@ -4185,6 +4205,26 @@ const GAMES_REGISTRY = [
       "Physics",
       "Engineering",
       "Puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lacquer-comb_Babin123456",
+    "title": "Lacquer Comb",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Drop ox-gall surfactant pigments onto carrageenan sizing and draw comb-tine waves to replicate archival Ebru marbled patterns.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/lacquer-comb_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "ebru",
+      "marbling",
+      "fluid",
+      "art"
     ],
     "stars": 25,
     "featured": false
@@ -6753,6 +6793,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "slate-splitter_Babin123456",
+    "title": "Slate Splitter",
+    "category": "Puzzle",
+    "lucideIcon": "layers",
+    "description": "Align broad-chisel cleavage angles along Ordovician slate grain and deliver controlled mallet blows to split uniform roof tiles.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/slate-splitter_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "geology",
+      "slate",
+      "quarry",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "sluice-lock",
     "title": "Sluice Lock",
     "category": "Puzzle",
@@ -7897,7 +7957,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1317,
+    "commits": 1320,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8126,7 +8186,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 97,
+    "gamesCount": 100,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8190,7 +8250,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Jib Derrick",
       "Joust Lance",
       "Keelhauler Reef",
+      "Kelvin Dropper",
       "Kiln Draft",
+      "Lacquer Comb",
       "Lens Morph",
       "Lockjaw Truss",
       "Mercury Plate",
@@ -8217,6 +8279,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Shockwave Bounce",
       "Silk Weaver",
       "Siphon Spillway",
+      "Slate Splitter",
       "Sonar Buoy",
       "Stained Lead",
       "Stone Trapetum",
