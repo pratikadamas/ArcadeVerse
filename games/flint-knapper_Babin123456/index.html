@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flint Knapper — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fk-app">
+    <header class="fk-header">
+      <div class="fk-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 12l-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"></path>
+          <path d="M17.64 15L22 10.64"></path>
+        </svg>
+        <h1>Flint Knapper</h1>
+      </div>
+      <div class="fk-hud">
+        <span id="fk-core">Core 1 / 10</span>
+        <span id="fk-flakes">Flakes: 0 / 5</span>
+        <button id="fk-help-btn" type="button" class="fk-btn">How to Play</button>
+        <button id="fk-reset-btn" type="button" class="fk-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="fk-main">
+      <canvas id="fk-canvas" width="760" height="380"></canvas>
+      <div class="fk-controls">
+        <label class="fk-label">Platform Angle (deg):
+          <input id="fk-angle" type="range" min="35" max="85" step="5" value="60" />
+        </label>
+        <button id="fk-strike-btn" type="button" class="fk-btn fk-btn-primary">Billet Strike (Space)</button>
+      </div>
+    </main>
+
+    <div id="fk-modal" class="fk-modal" hidden>
+      <div class="fk-modal-card" role="dialog" aria-modal="true" aria-labelledby="fk-modal-title">
+        <h2 id="fk-modal-title">How to Play — Flint Knapper</h2>
+        <p>Detach thinning flakes across 10 Neolithic arrowhead &amp; blade cores:</p>
+        <ul>
+          <li>Set <strong>Platform Angle</strong> within the 55-70 deg conchoidal sweet spot.</li>
+          <li>Press <strong>Billet Strike</strong> (Space) to detach clean thinning flakes without snapping the core.</li>
+        </ul>
+        <button id="fk-close-modal" type="button" class="fk-btn fk-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

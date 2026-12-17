@@ -1,0 +1,11 @@
+{
+  "title": "Flint Knapper",
+  "category": "puzzle",
+  "lucideIcon": "hammer",
+  "description": "Lithic flint-knapping crafting puzzle modeling obsidian conchoidal fracture cones and platform beveling.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "craft", "lithic", "physics"],
+  "featured": false
+}
