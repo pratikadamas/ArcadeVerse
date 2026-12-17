@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foucault Ring - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fr-shell">
+    <header class="fr-header">
+      <div class="fr-brand">
+        <svg class="fr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="2" x2="12" y2="12" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+        <div>
+          <h1>Foucault Ring</h1>
+          <p class="fr-subtitle">Coriolis Precession &amp; Charron Ring Drive Sim</p>
+        </div>
+      </div>
+      <div class="fr-actions">
+        <button id="fr-help-btn" class="fr-btn fr-btn-ghost" type="button">How to Play</button>
+        <button id="fr-pulse-btn" class="fr-btn fr-btn-primary" type="button">Drive Pulse (Space)</button>
+      </div>
+    </header>
+
+    <section class="fr-hud" aria-label="Observatory telemetry">
+      <div class="fr-stat"><span>Latitude</span><strong id="fr-level">1 / 10 (48.8 N)</strong></div>
+      <div class="fr-stat"><span>Precession</span><strong id="fr-angle">0 deg</strong></div>
+      <div class="fr-stat"><span>Ellipse Wobble</span><strong id="fr-wobble">10%</strong></div>
+      <div class="fr-stat"><span>Pegs Knocked</span><strong id="fr-pegs">0</strong></div>
+    </section>
+
+    <main class="fr-main">
+      <canvas id="fr-canvas" width="760" height="360" aria-label="Foucault pendulum ring"></canvas>
+    </main>
+  </div>
+
+  <div id="fr-modal" class="fr-modal" role="dialog" aria-modal="true" aria-labelledby="fr-modal-title" hidden>
+    <div class="fr-modal-card">
+      <div class="fr-modal-head">
+        <h2 id="fr-modal-title">How to Play Foucault Ring</h2>
+        <button id="fr-close-modal" class="fr-btn fr-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Press <strong>Drive Pulse (Space)</strong> as the bob passes center to sustain swing amplitude and damp ellipse wobble while knocking perimeter compass pegs.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
