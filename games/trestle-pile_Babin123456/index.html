@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trestle Pile - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="tp-shell">
+    <header class="tp-header">
+      <div class="tp-brand">
+        <svg class="tp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9" />
+          <path d="M17.64 15 22 10.64" />
+        </svg>
+        <div>
+          <h1>Trestle Pile</h1>
+          <p class="tp-subtitle">Drop-Hammer Peat Consolidation &amp; Bent-Cap Leveling</p>
+        </div>
+      </div>
+      <div class="tp-actions">
+        <button id="tp-help-btn" class="tp-btn tp-btn-ghost" type="button">How to Play</button>
+        <button id="tp-drop-btn" class="tp-btn tp-btn-primary" type="button">Drop Hammer (Space)</button>
+      </div>
+    </header>
+
+    <section class="tp-hud" aria-label="Pile telemetry">
+      <div class="tp-stat"><span>Crossing</span><strong id="tp-level">1 / 10</strong></div>
+      <div class="tp-stat"><span>Bearing</span><strong id="tp-bear">0%</strong></div>
+      <div class="tp-stat"><span>Head Damage</span><strong id="tp-dmg">0%</strong></div>
+      <div class="tp-stat"><span>Deflection</span><strong id="tp-def">Unsafe</strong></div>
+    </section>
+
+    <main class="tp-main">
+      <label class="tp-slider">
+        <span>Hammer Drop Height (m): <strong id="tp-drop-val">4</strong></span>
+        <input id="tp-drop" type="range" min="1" max="8" value="4" />
+      </label>
+    </main>
+  </div>
+
+  <div id="tp-modal" class="tp-modal" role="dialog" aria-modal="true" aria-labelledby="tp-modal-title" hidden>
+    <div class="tp-modal-card">
+      <div class="tp-modal-head">
+        <h2 id="tp-modal-title">How to Play Trestle Pile</h2>
+        <button id="tp-close-modal" class="tp-btn tp-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Set Hammer Drop Height (4-6 m is ideal) and press <strong>Drop Hammer (Space)</strong> to drive each bent to 100% Bearing without brooming the timber head.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
