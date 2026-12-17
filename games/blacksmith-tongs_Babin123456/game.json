@@ -1,0 +1,11 @@
+{
+  "title": "Blacksmith Tongs",
+  "category": "action",
+  "lucideIcon": "flame",
+  "description": "Heat steel billets to incandescent cherry-yellow forging windows, land timed fuller hammer strikes, and quench in oil.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["action", "blacksmith", "forging", "timing", "tempering"],
+  "featured": false
+}

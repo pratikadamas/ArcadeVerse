@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blacksmith Tongs - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bt-shell">
+    <header class="bt-header">
+      <div class="bt-brand">
+        <svg class="bt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+        <div>
+          <h1>Blacksmith Tongs</h1>
+          <p class="bt-subtitle">Incandescent Steel Tempering &amp; Fuller Strike</p>
+        </div>
+      </div>
+      <div class="bt-actions">
+        <button id="bt-help-btn" class="bt-btn bt-btn-ghost" type="button">How to Play</button>
+        <button id="bt-restart-btn" class="bt-btn bt-btn-primary" type="button">New Order</button>
+      </div>
+    </header>
+
+    <section class="bt-hud" aria-label="Forge telemetry">
+      <div class="bt-stat"><span>Order</span><strong id="bt-level">1 / 10</strong></div>
+      <div class="bt-stat"><span>Billet Temp</span><strong id="bt-temp">820 C</strong></div>
+      <div class="bt-stat"><span>Shape Progress</span><strong id="bt-prog">0%</strong></div>
+      <div class="bt-stat"><span>Scale Defects</span><strong id="bt-defects">0</strong></div>
+    </section>
+
+    <main class="bt-main">
+      <canvas id="bt-canvas" width="900" height="360" aria-label="Anvil and billet forge view"></canvas>
+      <div class="bt-controls">
+        <button id="bt-bellows-btn" class="bt-btn bt-btn-ghost" type="button">Pump Bellows (H)</button>
+        <button id="bt-strike-btn" class="bt-btn bt-btn-primary" type="button">Fuller Strike (Space)</button>
+        <button id="bt-quench-btn" class="bt-btn bt-btn-ghost" type="button">Oil Quench (Q)</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="bt-modal" class="bt-modal" role="dialog" aria-modal="true" aria-labelledby="bt-modal-title" hidden>
+    <div class="bt-modal-card">
+      <div class="bt-modal-head">
+        <h2 id="bt-modal-title">How to Play Blacksmith Tongs</h2>
+        <button id="bt-close-modal" class="bt-btn bt-btn-ghost" type="button">Close</button>
+      </div>
+      <div class="bt-modal-body">
+        <p>Forge 10 medieval ironwork orders by striking within the active incandescent heat window.</p>
+        <ul>
+          <li><strong>Pump Bellows (H):</strong> Raises billet temperature into the bright orange-yellow forging band (750 C - 1050 C).</li>
+          <li><strong>Fuller Strike (Space):</strong> Draws out the steel. Striking cold (&lt;700 C) causes scale crack defects.</li>
+          <li><strong>Oil Quench (Q):</strong> Once Shape Progress reaches 100%, quench in oil to temper and advance to the next order.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
