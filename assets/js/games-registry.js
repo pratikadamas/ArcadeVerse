@@ -3070,6 +3070,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "foucault-ring_Babin123456",
+    "title": "Foucault Ring",
+    "category": "Strategy",
+    "lucideIcon": "compass",
+    "description": "Time electromagnetic bob drive pulses and tune Charron damping collars to knock perimeter compass pegs on schedule.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/foucault-ring_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "pendulum",
+      "coriolis",
+      "physics",
+      "observatory"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "foundry-ladle_babin123456",
     "title": "Foundry Ladle",
     "category": "Arcade",
@@ -3200,6 +3220,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "geyser-conduit_Babin123456",
+    "title": "Geyser Conduit",
+    "category": "Puzzle",
+    "lucideIcon": "flame",
+    "description": "Tune rhyolite vent constriction, groundwater recharge valves, and sinter clearing to achieve rhythmic Old Faithful geyser eruptions.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/geyser-conduit_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "geothermal",
+      "geyser",
+      "hydrology",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "gimbal-compass_babin123456",
@@ -7577,7 +7617,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1282,
+    "commits": 1284,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7806,7 +7846,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 81,
+    "gamesCount": 83,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7845,9 +7885,11 @@ const CONTRIBUTORS_REGISTRY = [
       "Flashlight Crypt",
       "Flint Knapper",
       "Flywheel Bus",
+      "Foucault Ring",
       "Foundry Ladle",
       "Frost Pane",
       "Gantry Crane",
+      "Geyser Conduit",
       "Gimbal Compass",
       "Glacial Esker",
       "Glacier Core",
