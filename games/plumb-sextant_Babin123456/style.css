@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --ps-bg: #07131c;
+  --ps-panel: #0f2230;
+  --ps-border: #1e4259;
+  --ps-text: #e8f5fa;
+  --ps-muted: #8bb4c9;
+  --ps-accent: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--ps-bg);
+  color: var(--ps-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.ps-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.ps-header, .ps-main { background: var(--ps-panel); border: 1px solid var(--ps-border); border-radius: 14px; padding: 14px; }
+.ps-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.ps-brand { display: flex; align-items: center; gap: 12px; }
+.ps-brand h1 { margin: 0; font-size: 1.25rem; }
+.ps-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--ps-muted); }
+.ps-icon { width: 28px; height: 28px; color: var(--ps-accent); }
+.ps-actions { display: flex; gap: 8px; }
+.ps-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.ps-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ps-btn-primary { background: var(--ps-accent); color: #051c2c; }
+.ps-btn-ghost { background: transparent; color: var(--ps-text); border-color: var(--ps-border); }
+.ps-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ps-stat { background: var(--ps-panel); border: 1px solid var(--ps-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.ps-stat span { font-size: 0.75rem; color: var(--ps-muted); text-transform: uppercase; }
+.ps-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ps-sliders label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.ps-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.ps-modal[hidden] { display: none; }
+.ps-modal-card { width: min(480px, 100%); background: var(--ps-panel); border: 1px solid var(--ps-border); border-radius: 14px; padding: 18px; }
+.ps-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .ps-hud, .ps-sliders { grid-template-columns: 1fr; } }

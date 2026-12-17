@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plumb Sextant - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ps-shell">
+    <header class="ps-header">
+      <div class="ps-brand">
+        <svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+        <div>
+          <h1>Plumb Sextant</h1>
+          <p class="ps-subtitle">Horizon Dip Correction &amp; Index Mirror Vernier</p>
+        </div>
+      </div>
+      <div class="ps-actions">
+        <button id="ps-help-btn" class="ps-btn ps-btn-ghost" type="button">How to Play</button>
+        <button id="ps-fix-btn" class="ps-btn ps-btn-primary" type="button" disabled>Plot Fix</button>
+      </div>
+    </header>
+
+    <section class="ps-hud" aria-label="Navigation telemetry">
+      <div class="ps-stat"><span>Chart</span><strong id="ps-level">1 / 10</strong></div>
+      <div class="ps-stat"><span>Target Ho</span><strong id="ps-tho">42.5 deg</strong></div>
+      <div class="ps-stat"><span>Corrected Ho</span><strong id="ps-cho">30.0 deg</strong></div>
+      <div class="ps-stat"><span>Accuracy</span><strong id="ps-acc">0%</strong></div>
+    </section>
+
+    <main class="ps-main">
+      <div class="ps-sliders">
+        <label>Index Drum (deg): <strong id="ps-drum-val">30.0</strong><input id="ps-drum" type="range" min="15" max="75" step="0.5" value="30" /></label>
+        <label>Dip Correction (deg): <strong id="ps-dip-val">-0.5</strong><input id="ps-dip" type="range" min="-2" max="2" step="0.5" value="-0.5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="ps-modal" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-modal-title" hidden>
+    <div class="ps-modal-card">
+      <div class="ps-modal-head">
+        <h2 id="ps-modal-title">How to Play Plumb Sextant</h2>
+        <button id="ps-close-modal" class="ps-btn ps-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Adjust Index Drum and Dip Correction so Corrected Ho matches Target Ho within 95%+ accuracy to plot each vessel fix.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
