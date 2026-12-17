@@ -112,6 +112,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "amber-fossil_Babin123456",
+    "title": "Amber Fossil",
+    "category": "Puzzle",
+    "lucideIcon": "sparkles",
+    "description": "Scan Cretaceous amber nodules with UV fluorescence to spot hidden fracture planes, then micro-carve around delicate inclusions.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/amber-fossil_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "paleontology",
+      "amber",
+      "uv",
+      "excavation"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "anchor-drop_chanchall26",
     "title": "Anchor Drop: Harbor Anchoring Watch",
     "category": "Simulation",
@@ -598,6 +618,26 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "Hard"
+  },
+  {
+    "id": "blacksmith-tongs_Babin123456",
+    "title": "Blacksmith Tongs",
+    "category": "Action",
+    "lucideIcon": "flame",
+    "description": "Heat steel billets to incandescent cherry-yellow forging windows, land timed fuller hammer strikes, and quench in oil.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/blacksmith-tongs_Babin123456/index.html",
+    "tags": [
+      "action",
+      "blacksmith",
+      "forging",
+      "timing",
+      "tempering"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "blast-furnace_babin123456",
@@ -6225,6 +6265,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "shockwave-bounce_Babin123456",
+    "title": "Shockwave Bounce",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Emit timed radial shockwave rings to steer and accelerate ricocheting orbs into harmonic bells across 10 geometric arenas.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/shockwave-bounce_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "physics",
+      "ricochet",
+      "shockwave",
+      "combo"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "signal-forge_your-name",
     "title": "Signal Forge",
     "category": "Puzzle",
@@ -7337,7 +7397,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1235,
+    "commits": 1238,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7566,7 +7626,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 69,
+    "gamesCount": 72,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7574,6 +7634,7 @@ const CONTRIBUTORS_REGISTRY = [
     "contributions": [
       "Acoustic Fork",
       "Airlock Valve",
+      "Amber Fossil",
       "Anemometer Watch",
       "Archimedes Screw",
       "Astrolabe Navigator",
@@ -7582,6 +7643,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bascule Ferry",
       "Bell Foundry",
       "Bellows Organ",
+      "Blacksmith Tongs",
       "Bog Iron",
       "Camera Obscura",
       "Canal Sluice",
@@ -7633,6 +7695,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sawmill Carriage",
       "Shard Reflex",
       "Shingle Riven",
+      "Shockwave Bounce",
       "Silk Weaver",
       "Siphon Spillway",
       "Sonar Buoy",
