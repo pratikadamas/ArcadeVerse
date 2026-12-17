@@ -5428,6 +5428,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pitot-icing_Babin123456",
+    "title": "Pitot Icing",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Diagnose cold-altitude pitot-static airspeed probe ice accretion and time de-ice heater cycles while managing alternator load.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pitot-icing_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "aviation",
+      "icing",
+      "instruments",
+      "flight"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pixel-bakery-rush_joitapaul",
     "title": "Pixel Bakery Rush",
     "category": "Arcade",
@@ -7205,6 +7225,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "water-clock_Babin123456",
+    "title": "Water Clock",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate a constant-head clepsydra overflow weir and clear bronze orifice jewels so float-gear automata chime each nocturnal watch hour.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/water-clock_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "clepsydra",
+      "hydraulics",
+      "timekeeping",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "waterwheel-forge_pratikadamas",
     "title": "Waterwheel Forge",
     "category": "Simulation",
@@ -7437,7 +7477,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1275,
+    "commits": 1277,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7666,7 +7706,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 74,
+    "gamesCount": 76,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7727,6 +7767,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Origami Unfold",
       "Pantograph Drafter",
       "Pile Driver",
+      "Pitot Icing",
       "Pour Cascade",
       "Quadrant Sight",
       "Quarry Blaster",
@@ -7745,7 +7786,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Tidal Bore",
       "Tidal Mill",
       "Torsion Skein",
-      "Waggle Dance"
+      "Waggle Dance",
+      "Water Clock"
     ]
   },
   {
