@@ -1,0 +1,11 @@
+{
+  "title": "Shard Reflex",
+  "category": "action",
+  "lucideIcon": "sparkles",
+  "description": "Action reflex game built around interactive glass-shattering walls and bullet-time shard weaving.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["action", "reflex", "shatter", "slowmo"],
+  "featured": false
+}

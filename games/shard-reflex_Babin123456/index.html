@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shard Reflex — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="srx-app">
+    <header class="srx-header">
+      <div class="srx-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 19 21 12 17 5 21 12 2"></polygon>
+        </svg>
+        <h1>Shard Reflex</h1>
+      </div>
+      <div class="srx-hud">
+        <span id="srx-chamber">Chamber 1 / 10</span>
+        <span id="srx-focus">Focus: 100%</span>
+        <button id="srx-help-btn" type="button" class="srx-btn">How to Play</button>
+        <button id="srx-reset-btn" type="button" class="srx-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="srx-main">
+      <canvas id="srx-canvas" width="760" height="380"></canvas>
+      <div class="srx-controls">
+        <button id="srx-slow-btn" type="button" class="srx-btn srx-btn-primary">Bullet-Time (Shift / Space)</button>
+      </div>
+    </main>
+
+    <div id="srx-modal" class="srx-modal" hidden>
+      <div class="srx-modal-card" role="dialog" aria-modal="true" aria-labelledby="srx-modal-title">
+        <h2 id="srx-modal-title">How to Play — Shard Reflex</h2>
+        <p>Shatter tempered-glass walls and weave through spinning shards across 10 chambers:</p>
+        <ul>
+          <li>Move with <strong>W / A / S / D</strong> or Arrow keys; click any glass pane to shatter it.</li>
+          <li>Hold <strong>Shift</strong> or <strong>Space</strong> to engage bullet-time slow motion and slip through gaps.</li>
+        </ul>
+        <button id="srx-close-modal" type="button" class="srx-btn srx-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
