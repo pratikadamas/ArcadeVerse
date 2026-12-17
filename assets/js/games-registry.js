@@ -2879,6 +2879,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "fibreloom-shuttle_Babin123456",
+    "title": "Fibreloom Shuttle",
+    "category": "Strategy",
+    "lucideIcon": "layers",
+    "description": "Schedule dobby warp-treadle sheds and balance 8-shaft warp tension across twill, herringbone, and tartan drafts without snapping ends.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/fibreloom-shuttle_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "weaving",
+      "loom",
+      "pattern",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "fishing-frenzy_mistu7debnath",
     "title": "Fishing Frenzy",
     "category": "Arcade",
@@ -5924,6 +5944,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "quoin-press_Babin123456",
+    "title": "Quoin Press",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Lock wooden chase furniture and tighten opposing tapered metal quoins evenly to secure letterpress type forms without skewing.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/quoin-press_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "letterpress",
+      "typography",
+      "craft",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "radar-sweep_babin123456",
     "title": "Radar Sweep",
     "category": "Strategy",
@@ -7397,7 +7437,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1273,
+    "commits": 1275,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7626,7 +7666,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 72,
+    "gamesCount": 74,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7660,6 +7700,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Erosion Weir",
       "Escapement Watch",
       "Ferryman Cross",
+      "Fibreloom Shuttle",
       "Flashlight Crypt",
       "Flint Knapper",
       "Flywheel Bus",
@@ -7689,6 +7730,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pour Cascade",
       "Quadrant Sight",
       "Quarry Blaster",
+      "Quoin Press",
       "Ribbon Barnstorm",
       "Rivet Forge",
       "Rope Walk",
