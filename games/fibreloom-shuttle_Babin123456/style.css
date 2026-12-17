@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --fl-bg: #10141d;
+  --fl-panel: #19202e;
+  --fl-border: #313d54;
+  --fl-text: #eef2ff;
+  --fl-muted: #98a6c4;
+  --fl-accent: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--fl-bg);
+  color: var(--fl-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.fl-shell { width: min(920px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.fl-header, .fl-main { background: var(--fl-panel); border: 1px solid var(--fl-border); border-radius: 14px; padding: 14px; }
+.fl-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.fl-brand { display: flex; align-items: center; gap: 12px; }
+.fl-brand h1 { margin: 0; font-size: 1.25rem; }
+.fl-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--fl-muted); }
+.fl-icon { width: 28px; height: 28px; color: var(--fl-accent); }
+.fl-actions, .fl-toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.fl-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.fl-btn-primary { background: var(--fl-accent); color: #051c2c; }
+.fl-btn-ghost { background: transparent; color: var(--fl-text); border-color: var(--fl-border); }
+.fl-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fl-stat { background: var(--fl-panel); border: 1px solid var(--fl-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.fl-stat span { font-size: 0.75rem; color: var(--fl-muted); text-transform: uppercase; }
+.fl-shafts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.fl-shaft { padding: 12px; border-radius: 10px; border: 1px solid var(--fl-border); background: #0f1520; color: var(--fl-text); cursor: pointer; text-align: left; }
+.fl-shaft.lifted { border-color: var(--fl-accent); background: #143247; }
+.fl-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.fl-modal[hidden] { display: none; }
+.fl-modal-card { width: min(480px, 100%); background: var(--fl-panel); border: 1px solid var(--fl-border); border-radius: 14px; padding: 18px; }
+.fl-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .fl-hud, .fl-shafts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

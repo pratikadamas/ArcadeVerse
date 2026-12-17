@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fibreloom Shuttle - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fl-shell">
+    <header class="fl-header">
+      <div class="fl-brand">
+        <svg class="fl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 12 12 17 22 12" />
+          <polyline points="2 17 12 22 22 17" />
+        </svg>
+        <div>
+          <h1>Fibreloom Shuttle</h1>
+          <p class="fl-subtitle">Dobby Warp-Treadle Shed &amp; Tartan Draft Strategy</p>
+        </div>
+      </div>
+      <div class="fl-actions">
+        <button id="fl-help-btn" class="fl-btn fl-btn-ghost" type="button">How to Play</button>
+        <button id="fl-pick-btn" class="fl-btn fl-btn-primary" type="button">Throw Shuttle Pick</button>
+      </div>
+    </header>
+
+    <section class="fl-hud" aria-label="Loom telemetry">
+      <div class="fl-stat"><span>Draft</span><strong id="fl-level">1 / 10</strong></div>
+      <div class="fl-stat"><span>Cloth Woven</span><strong id="fl-woven">0 / 12</strong></div>
+      <div class="fl-stat"><span>Peak Stress</span><strong id="fl-stress">0%</strong></div>
+      <div class="fl-stat"><span>Snapped Ends</span><strong id="fl-snaps">0</strong></div>
+    </section>
+
+    <main class="fl-main">
+      <div id="fl-shafts" class="fl-shafts" aria-label="8-shaft warp harnesses"></div>
+      <div class="fl-toolbar">
+        <button id="fl-relax-btn" class="fl-btn fl-btn-ghost" type="button">Relax Warp Beam</button>
+        <button id="fl-restart-btn" class="fl-btn fl-btn-ghost" type="button">Reset Draft</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="fl-modal" class="fl-modal" role="dialog" aria-modal="true" aria-labelledby="fl-modal-title" hidden>
+    <div class="fl-modal-card">
+      <div class="fl-modal-head">
+        <h2 id="fl-modal-title">How to Play Fibreloom Shuttle</h2>
+        <button id="fl-close-modal" class="fl-btn fl-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Toggle 4 of the 8 warp shafts to open a balanced shed, then click <strong>Throw Shuttle Pick</strong> to weave 12 picks per draft without exceeding 100% shaft stress.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
