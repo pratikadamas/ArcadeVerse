@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stained Lead - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sl-shell">
+    <header class="sl-header">
+      <div class="sl-brand">
+        <svg class="sl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 19 9 12 22 5 9 12 2" />
+        </svg>
+        <div>
+          <h1>Stained Lead</h1>
+          <p class="sl-subtitle">H-Came Glazing, Grozing Pliers &amp; Rose Window Puzzle</p>
+        </div>
+      </div>
+      <div class="sl-actions">
+        <button id="sl-help-btn" class="sl-btn sl-btn-ghost" type="button">How to Play</button>
+        <button id="sl-next-btn" class="sl-btn sl-btn-primary" type="button" disabled>Solder Panel</button>
+      </div>
+    </header>
+
+    <section class="sl-hud" aria-label="Glazing telemetry">
+      <div class="sl-stat"><span>Window</span><strong id="sl-level">1 / 10</strong></div>
+      <div class="sl-stat"><span>Cut Radius</span><strong id="sl-rad">45 mm</strong></div>
+      <div class="sl-stat"><span>Wind Load</span><strong id="sl-wind">85%</strong></div>
+      <div class="sl-stat"><span>Status</span><strong id="sl-status">Ready</strong></div>
+    </section>
+
+    <main class="sl-main">
+      <div class="sl-sliders">
+        <label>Inside Curve Radius (mm): <strong id="sl-rad-val">45</strong><input id="sl-rad-in" type="range" min="10" max="80" value="45" /></label>
+        <label>Saddle-Bar Bracing: <strong id="sl-bar-val">5</strong><input id="sl-bar-in" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="sl-modal" class="sl-modal" role="dialog" aria-modal="true" aria-labelledby="sl-modal-title" hidden>
+    <div class="sl-modal-card">
+      <div class="sl-modal-head">
+        <h2 id="sl-modal-title">How to Play Stained Lead</h2>
+        <button id="sl-close-modal" class="sl-btn sl-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Inside Curve Radius >= 35 mm to avoid glass stress-riser cracks and set Saddle-Bar Bracing >= 6 to pass wind-load tests across 10 rose-window commissions.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
