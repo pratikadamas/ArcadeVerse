@@ -1126,6 +1126,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "charcoal-clamp_Babin123456",
+    "title": "Charcoal Clamp",
+    "category": "Strategy",
+    "lucideIcon": "flame",
+    "description": "Open and choke peripheral turf flue vents to steer slow pyrolysis downward from crown to apron without ash runaway.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/charcoal-clamp_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "pyrolysis",
+      "charcoal",
+      "forestry",
+      "thermodynamics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "chroma-tear_Babin123456",
     "title": "Chroma Tear",
     "category": "Action",
@@ -4210,6 +4230,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "koto-bridge_Babin123456",
+    "title": "Koto Bridge",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Position movable ji bridges along 13 silk koto strings and execute timed left-hand pitch bends to nail pentatonic Hirajoshi phrases.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/koto-bridge_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "koto",
+      "music",
+      "pentatonic",
+      "audio"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lacquer-comb_Babin123456",
     "title": "Lacquer Comb",
     "category": "Puzzle",
@@ -5666,6 +5706,26 @@ const GAMES_REGISTRY = [
     "path": "games/periscope-hunt_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pewter-spin_Babin123456",
+    "title": "Pewter Spin",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Sweep a lever-arm burnishing spoon center-outward across a spinning pewter disc to seat it onto hardwood mandrel contours.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pewter-spin_Babin123456/index.html",
+    "tags": [
+      "action",
+      "metalworking",
+      "lathe",
+      "pewter",
+      "craft"
     ],
     "stars": 25,
     "featured": false
@@ -7997,7 +8057,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1322,
+    "commits": 1325,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8226,7 +8286,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 102,
+    "gamesCount": 105,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8254,6 +8314,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Capstan Winch",
       "Catenary Bridge",
       "Chappe Tower",
+      "Charcoal Clamp",
       "Chroma Tear",
       "Coffer Dam",
       "Coracle Eddy",
@@ -8292,6 +8353,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Keelhauler Reef",
       "Kelvin Dropper",
       "Kiln Draft",
+      "Koto Bridge",
       "Lacquer Comb",
       "Lens Morph",
       "Lockjaw Truss",
@@ -8300,6 +8362,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Ore Stamp",
       "Origami Unfold",
       "Pantograph Drafter",
+      "Pewter Spin",
       "Pile Driver",
       "Pitot Icing",
       "Plumb Sextant",
