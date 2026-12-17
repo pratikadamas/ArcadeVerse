@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pewter Spin - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ps-shell">
+    <header class="ps-header">
+      <div class="ps-brand">
+        <svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <div>
+          <h1>Pewter Spin</h1>
+          <p class="ps-subtitle">Wood-Chuck Lathe Burnishing &amp; Rim-Curl Timing</p>
+        </div>
+      </div>
+      <div class="ps-actions">
+        <button id="ps-help-btn" class="ps-btn ps-btn-ghost" type="button">How to Play</button>
+        <button id="ps-sweep-btn" class="ps-btn ps-btn-primary" type="button">Sweep Pass (Space)</button>
+      </div>
+    </header>
+
+    <section class="ps-hud" aria-label="Lathe telemetry">
+      <div class="ps-stat"><span>Profile</span><strong id="ps-level">1 / 10</strong></div>
+      <div class="ps-stat"><span>Seated</span><strong id="ps-seat">0%</strong></div>
+      <div class="ps-stat"><span>Thickness</span><strong id="ps-thick">100%</strong></div>
+      <div class="ps-stat"><span>Wrinkle Risk</span><strong id="ps-risk">Low</strong></div>
+    </section>
+
+    <main class="ps-main">
+      <label class="ps-slider">
+        <span>Spoon Pressure: <strong id="ps-pres-val">5</strong></span>
+        <input id="ps-pres" type="range" min="1" max="10" value="5" />
+      </label>
+    </main>
+  </div>
+
+  <div id="ps-modal" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-modal-title" hidden>
+    <div class="ps-modal-card">
+      <div class="ps-modal-head">
+        <h2 id="ps-modal-title">How to Play Pewter Spin</h2>
+        <button id="ps-close-modal" class="ps-btn ps-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Spoon Pressure between 4 and 7 and press <strong>Sweep Pass (Space)</strong> to seat the pewter disc onto the mandrel without tearing.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
