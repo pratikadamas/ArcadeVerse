@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --lt-bg: #0b1017;
+  --lt-panel: #141d29;
+  --lt-border: #293a52;
+  --lt-text: #eef4fa;
+  --lt-muted: #93a7c2;
+  --lt-accent: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--lt-bg);
+  color: var(--lt-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.lt-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.lt-header, .lt-main { background: var(--lt-panel); border: 1px solid var(--lt-border); border-radius: 14px; padding: 14px; }
+.lt-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.lt-brand { display: flex; align-items: center; gap: 12px; }
+.lt-brand h1 { margin: 0; font-size: 1.25rem; }
+.lt-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--lt-muted); }
+.lt-icon { width: 28px; height: 28px; color: var(--lt-accent); }
+.lt-actions, .lt-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.lt-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.lt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lt-btn-primary { background: var(--lt-accent); color: #051c2c; }
+.lt-btn-ghost { background: transparent; color: var(--lt-text); border-color: var(--lt-border); }
+.lt-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.lt-stat { background: var(--lt-panel); border: 1px solid var(--lt-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.lt-stat span { font-size: 0.75rem; color: var(--lt-muted); text-transform: uppercase; }
+.lt-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.lt-modal[hidden] { display: none; }
+.lt-modal-card { width: min(480px, 100%); background: var(--lt-panel); border: 1px solid var(--lt-border); border-radius: 14px; padding: 18px; }
+.lt-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .lt-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

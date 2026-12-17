@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lockjaw Truss - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lt-shell">
+    <header class="lt-header">
+      <div class="lt-brand">
+        <svg class="lt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 20h18" />
+          <path d="M6 20v-6l12-8v14" />
+        </svg>
+        <div>
+          <h1>Lockjaw Truss</h1>
+          <p class="lt-subtitle">Bascule Drawbridge Counterweight &amp; Pin-Shear Arcade</p>
+        </div>
+      </div>
+      <div class="lt-actions">
+        <button id="lt-help-btn" class="lt-btn lt-btn-ghost" type="button">How to Play</button>
+        <button id="lt-clear-btn" class="lt-btn lt-btn-primary" type="button" disabled>Clear Convoy</button>
+      </div>
+    </header>
+
+    <section class="lt-hud" aria-label="Bridge telemetry">
+      <div class="lt-stat"><span>Shift</span><strong id="lt-level">1 / 10</strong></div>
+      <div class="lt-stat"><span>Leaf Angle</span><strong id="lt-angle">0 deg</strong></div>
+      <div class="lt-stat"><span>Mast Clearance</span><strong id="lt-mast">65 deg</strong></div>
+      <div class="lt-stat"><span>Pinion Load</span><strong id="lt-load">0%</strong></div>
+    </section>
+
+    <main class="lt-main">
+      <div class="lt-controls">
+        <label>Motor Torque: <strong id="lt-torq-val">4</strong><input id="lt-torq" type="range" min="1" max="10" value="4" /></label>
+        <button id="lt-raise-btn" class="lt-btn lt-btn-primary" type="button">Raise Leaf</button>
+        <button id="lt-lower-btn" class="lt-btn lt-btn-ghost" type="button">Lower &amp; Lock</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="lt-modal" class="lt-modal" role="dialog" aria-modal="true" aria-labelledby="lt-modal-title" hidden>
+    <div class="lt-modal-card">
+      <div class="lt-modal-head">
+        <h2 id="lt-modal-title">How to Play Lockjaw Truss</h2>
+        <button id="lt-close-modal" class="lt-btn lt-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Raise the bascule leaf above Mast Clearance without exceeding 90% Pinion Load, then click <strong>Clear Convoy</strong> to advance through all 10 harbor shifts.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

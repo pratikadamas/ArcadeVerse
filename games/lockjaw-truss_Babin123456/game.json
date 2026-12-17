@@ -1,0 +1,11 @@
+{
+  "title": "Lockjaw Truss",
+  "category": "Physics",
+  "lucideIcon": "construction",
+  "description": "Operate a Scherzer rolling-lift bascule drawbridge, balance counterweight torque against wind uplift, and clear tall-mast river convoys.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["physics", "bridge", "mechanics", "torque", "harbor"],
+  "featured": false
+}
