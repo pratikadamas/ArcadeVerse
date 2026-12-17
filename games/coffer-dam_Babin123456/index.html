@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffer Dam - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cd-shell">
+    <header class="cd-header">
+      <div class="cd-brand">
+        <svg class="cd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div>
+          <h1>Coffer Dam</h1>
+          <p class="cd-subtitle">Sheet-Pile Dewatering Cutoff &amp; Piping Seepage</p>
+        </div>
+      </div>
+      <div class="cd-actions">
+        <button id="cd-help-btn" class="cd-btn cd-btn-ghost" type="button">How to Play</button>
+        <button id="cd-next-btn" class="cd-btn cd-btn-primary" type="button" disabled>Pour Pier</button>
+      </div>
+    </header>
+
+    <section class="cd-hud" aria-label="Excavation telemetry">
+      <div class="cd-stat"><span>Pit</span><strong id="cd-level">1 / 10</strong></div>
+      <div class="cd-stat"><span>Exit Gradient</span><strong id="cd-grad">0.45</strong></div>
+      <div class="cd-stat"><span>Pit Water</span><strong id="cd-water">20%</strong></div>
+      <div class="cd-stat"><span>Safety</span><strong id="cd-safe">Stable</strong></div>
+    </section>
+
+    <main class="cd-main">
+      <div class="cd-sliders">
+        <label>Pile Embedment (m): <strong id="cd-pile-val">8</strong><input id="cd-pile" type="range" min="2" max="16" value="8" /></label>
+        <label>Wellpoint Pump: <strong id="cd-pump-val">5</strong><input id="cd-pump" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="cd-modal" class="cd-modal" role="dialog" aria-modal="true" aria-labelledby="cd-modal-title" hidden>
+    <div class="cd-modal-card">
+      <div class="cd-modal-head">
+        <h2 id="cd-modal-title">How to Play Coffer Dam</h2>
+        <button id="cd-close-modal" class="cd-btn cd-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Drive Sheet-Pile Embedment deep enough to keep Exit Gradient &lt;= 0.35 and run Wellpoint Pumps to drain Pit Water below 15% before pouring each pier.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

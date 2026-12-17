@@ -1,0 +1,11 @@
+{
+  "title": "Coffer Dam",
+  "category": "Strategy",
+  "lucideIcon": "shield",
+  "description": "Drive sheet-pile cutoff walls into clay strata, balance dewatering wellpoint pumps, and prevent under-seepage piping blowout.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "hydraulics", "cofferdam", "civil", "engineering"],
+  "featured": false
+}
