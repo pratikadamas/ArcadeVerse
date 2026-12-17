@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amber Fossil - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="am-shell">
+    <header class="am-header">
+      <div class="am-brand">
+        <svg class="am-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 19 8 17 20 7 20 5 8 12 2" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <div>
+          <h1>Amber Fossil</h1>
+          <p class="am-subtitle">UV Fluorescence &amp; Inclusion Extraction Puzzle</p>
+        </div>
+      </div>
+      <div class="am-actions">
+        <button id="am-uv-btn" class="am-btn am-btn-ghost" type="button">UV Lamp: Off</button>
+        <button id="am-help-btn" class="am-btn am-btn-ghost" type="button">How to Play</button>
+        <button id="am-next-btn" class="am-btn am-btn-primary" type="button" disabled>Next Nodule</button>
+      </div>
+    </header>
+
+    <section class="am-hud" aria-label="Excavation telemetry">
+      <div class="am-stat"><span>Specimen</span><strong id="am-level">1 / 10</strong></div>
+      <div class="am-stat"><span>Resin Cleared</span><strong id="am-cleared">0%</strong></div>
+      <div class="am-stat"><span>Crack Stress</span><strong id="am-stress">0%</strong></div>
+      <div class="am-stat"><span>Stylus Heat</span><strong id="am-heat">Low</strong></div>
+    </section>
+
+    <main class="am-main">
+      <div id="am-grid" class="am-grid" role="grid" aria-label="Amber stratigraphy grid"></div>
+      <div class="am-toolbar">
+        <button id="am-heat-btn" class="am-btn am-btn-ghost" type="button">Toggle Stylus Heat (Low / Med)</button>
+        <button id="am-restart-btn" class="am-btn am-btn-ghost" type="button">Reset Nodule</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="am-modal" class="am-modal" role="dialog" aria-modal="true" aria-labelledby="am-modal-title" hidden>
+    <div class="am-modal-card">
+      <div class="am-modal-head">
+        <h2 id="am-modal-title">How to Play Amber Fossil</h2>
+        <button id="am-close-modal" class="am-btn am-btn-ghost" type="button">Close</button>
+      </div>
+      <div class="am-modal-body">
+        <p>Expose the prehistoric inclusion cells without shattering brittle fracture planes in the amber nodule.</p>
+        <ul>
+          <li><strong>UV Lamp:</strong> Toggle UV fluorescence to reveal hidden internal crack lines (glowing cyan).</li>
+          <li><strong>Micro-Carve:</strong> Click resin cells to polish them away. Avoid clicking fracture cells!</li>
+          <li><strong>Stylus Heat:</strong> Low heat carves safely; Medium heat clears thicker resin faster but adds crack stress.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
