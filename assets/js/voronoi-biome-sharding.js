@@ -50,7 +50,7 @@ class VoronoiBiomeSharding {
   relaxLloyd(iterations = 2) {
     const n = this.seeds.length;
     if (n === 0) return;
-    const step = 16; // Discrete 16px grid sampling (~37 samples/cell at 800x600, 50 cells) for fast cold/warm Lloyd relaxation
+    const step = 24; // Discrete 24px grid sampling (~17 samples/cell at 800x600, 50 cells) for fast cold/warm Lloyd relaxation
     const order = new Int32Array(n);
     const sx = new Float64Array(n);
     const sy = new Float64Array(n);
