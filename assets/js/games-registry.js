@@ -787,6 +787,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "brine-shrimp_Babin123456",
+    "title": "Brine Shrimp",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance ppt salinity, dissolved oxygen, and micro-algae blooms across stratified playa lagoons to sustain Artemia hatches.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/brine-shrimp_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "ecology",
+      "salinity",
+      "lagoon",
+      "biology"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bubble-burst-arena_mistu7debnath",
     "title": "Bubble Pop: Bubble Burst Arena",
     "category": "Arcade",
@@ -906,6 +926,26 @@ const GAMES_REGISTRY = [
       "pinhole",
       "physics",
       "light"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "camphor-skiff_Babin123456",
+    "title": "Camphor Skiff",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Steer a Marangoni surface-tension camphor boat through fresh-water lanes while avoiding surfactant-contaminated wakes.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/camphor-skiff_Babin123456/index.html",
+    "tags": [
+      "physics",
+      "marangoni",
+      "surface-tension",
+      "fluid",
+      "boat"
     ],
     "stars": 25,
     "featured": false
@@ -6845,6 +6885,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "stained-lead_Babin123456",
+    "title": "Stained Lead",
+    "category": "Puzzle",
+    "lucideIcon": "sparkles",
+    "description": "Cut stained-glass panes without acute inside stress-riser curves, assemble H-profile lead cames, and anchor saddle bars.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/stained-lead_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "stained-glass",
+      "glazing",
+      "geometry",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "steam-governor_babin123456",
     "title": "Steam Governor",
     "category": "Simulation",
@@ -7837,7 +7897,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1314,
+    "commits": 1317,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8066,7 +8126,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 94,
+    "gamesCount": 97,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8087,7 +8147,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Bellows Organ",
       "Blacksmith Tongs",
       "Bog Iron",
+      "Brine Shrimp",
       "Camera Obscura",
+      "Camphor Skiff",
       "Canal Sluice",
       "Capstan Winch",
       "Catenary Bridge",
@@ -8156,6 +8218,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Silk Weaver",
       "Siphon Spillway",
       "Sonar Buoy",
+      "Stained Lead",
       "Stone Trapetum",
       "Terracotta Glaze",
       "Thermal Soarer",
