@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashlight Crypt — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fc-app">
+    <header class="fc-header">
+      <div class="fc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"></path>
+        </svg>
+        <h1>Flashlight Crypt</h1>
+      </div>
+      <div class="fc-hud">
+        <span id="fc-floor">Floor 1 / 10</span>
+        <span id="fc-battery">Battery: 100%</span>
+        <button id="fc-help-btn" type="button" class="fc-btn">How to Play</button>
+        <button id="fc-reset-btn" type="button" class="fc-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="fc-main">
+      <canvas id="fc-canvas" width="760" height="380"></canvas>
+      <div class="fc-controls">
+        <label class="fc-label">Beam Width:
+          <input id="fc-width" type="range" min="15" max="75" step="5" value="40" />
+        </label>
+        <button id="fc-fx-btn" type="button" class="fc-btn">FX: On</button>
+      </div>
+    </main>
+
+    <div id="fc-modal" class="fc-modal" hidden>
+      <div class="fc-modal-card" role="dialog" aria-modal="true" aria-labelledby="fc-modal-title">
+        <h2 id="fc-modal-title">How to Play — Flashlight Crypt</h2>
+        <p>Navigate 10 shadowed crypt floors:</p>
+        <ul>
+          <li>Move with <strong>W / A / S / D</strong> or Arrow keys; aim your flashlight cone with the mouse.</li>
+          <li>Lurking shadows freeze inside the light cone; narrow the beam for stronger freeze at higher battery drain.</li>
+          <li>Collect spare battery cells and reach the emerald exit gate.</li>
+        </ul>
+        <button id="fc-close-modal" type="button" class="fc-btn fc-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

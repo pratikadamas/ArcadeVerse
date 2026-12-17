@@ -1,0 +1,11 @@
+{
+  "title": "Flashlight Crypt",
+  "category": "halloween",
+  "lucideIcon": "flashlight",
+  "description": "Stealth light-cone puzzle where beam width vs. intensity controls battery drain and freezes lurking shadows.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["halloween", "stealth", "lighting", "puzzle"],
+  "featured": false
+}
