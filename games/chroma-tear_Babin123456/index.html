@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroma Tear — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ct-app">
+    <header class="ct-header">
+      <div class="ct-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <h1>Chroma Tear</h1>
+      </div>
+      <div class="ct-hud">
+        <span id="ct-stage">Stage 1 / 10</span>
+        <span id="ct-phase">Plane: RED</span>
+        <button id="ct-help-btn" type="button" class="ct-btn">How to Play</button>
+        <button id="ct-reset-btn" type="button" class="ct-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="ct-main">
+      <canvas id="ct-canvas" width="760" height="380"></canvas>
+      <div class="ct-controls">
+        <button id="ct-shift-btn" type="button" class="ct-btn ct-btn-primary">Phase Shift (Space / Shift)</button>
+      </div>
+    </main>
+
+    <div id="ct-modal" class="ct-modal" hidden>
+      <div class="ct-modal-card" role="dialog" aria-modal="true" aria-labelledby="ct-modal-title">
+        <h2 id="ct-modal-title">How to Play — Chroma Tear</h2>
+        <p>Phase through chromatic laser barriers across 10 glitch-corridor stages:</p>
+        <ul>
+          <li>Move with <strong>W / A / S / D</strong> or Arrow keys.</li>
+          <li>Press <strong>Space</strong> or <strong>Shift</strong> to toggle between <strong>RED</strong> and <strong>CYAN</strong> collision planes.</li>
+          <li>You pass safely through barriers matching your active plane.</li>
+        </ul>
+        <button id="ct-close-modal" type="button" class="ct-btn ct-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
