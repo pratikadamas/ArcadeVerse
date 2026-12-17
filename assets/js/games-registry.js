@@ -371,6 +371,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "astrolabe-sight_Babin123456",
+    "title": "Astrolabe Sight",
+    "category": "Puzzle",
+    "lucideIcon": "compass",
+    "description": "Rotate the brass rete star-pointer ring and align the alidade rule over stereographic tympan almucantars to solve true solar time.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/astrolabe-sight_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "astronomy",
+      "astrolabe",
+      "navigation",
+      "history"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "autogyro-mail_babin123456",
     "title": "Autogyro Mail",
     "category": "Arcade",
@@ -6999,6 +7019,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "terracotta-glaze_Babin123456",
+    "title": "Terracotta Glaze",
+    "category": "Simulation",
+    "lucideIcon": "flame",
+    "description": "Balance wood-damper reduction smoke against copper-oxide glaze vitrification curves to fire celadon and oxblood stoneware.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/terracotta-glaze_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "ceramics",
+      "kiln",
+      "glaze",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tethered-rover",
     "title": "Tethered Rover",
     "category": "Physics",
@@ -7717,7 +7757,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1308,
+    "commits": 1310,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7946,7 +7986,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 88,
+    "gamesCount": 90,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7959,6 +7999,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Anemometer Watch",
       "Archimedes Screw",
       "Astrolabe Navigator",
+      "Astrolabe Sight",
       "Ballast Trim",
       "Basalt Columns",
       "Bascule Ferry",
@@ -8032,6 +8073,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Siphon Spillway",
       "Sonar Buoy",
       "Stone Trapetum",
+      "Terracotta Glaze",
       "Thermal Soarer",
       "Tidal Bore",
       "Tidal Mill",
