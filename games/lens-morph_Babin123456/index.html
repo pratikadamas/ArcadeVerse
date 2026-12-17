@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lens Morph — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lm-app">
+    <header class="lm-header">
+      <div class="lm-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 3a9 9 0 0 0 0 18"></path>
+        </svg>
+        <h1>Lens Morph</h1>
+      </div>
+      <div class="lm-hud">
+        <span id="lm-chamber">Chamber 1 / 10</span>
+        <button id="lm-help-btn" type="button" class="lm-btn">How to Play</button>
+        <button id="lm-reset-btn" type="button" class="lm-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="lm-main">
+      <canvas id="lm-canvas" width="760" height="380"></canvas>
+      <div class="lm-controls">
+        <label class="lm-label">Droplet Curvature:
+          <input id="lm-curve" type="range" min="-1" max="1" step="0.05" value="0.2" />
+        </label>
+        <button id="lm-fire-btn" type="button" class="lm-btn lm-btn-primary">Lock Focus (Space)</button>
+      </div>
+    </main>
+
+    <div id="lm-modal" class="lm-modal" hidden>
+      <div class="lm-modal-card" role="dialog" aria-modal="true" aria-labelledby="lm-modal-title">
+        <h2 id="lm-modal-title">How to Play — Lens Morph</h2>
+        <p>Bend optical laser beams onto crystal receivers across 10 chambers:</p>
+        <ul>
+          <li>Adjust <strong>Droplet Curvature</strong> (or Up/Down arrows) to refract the incoming laser beam.</li>
+          <li>Align the refracted beam with the emerald crystal receiver and press <strong>Lock Focus</strong> (Space).</li>
+        </ul>
+        <button id="lm-close-modal" type="button" class="lm-btn lm-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
