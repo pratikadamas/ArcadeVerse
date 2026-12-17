@@ -5975,6 +5975,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "shard-reflex_Babin123456",
+    "title": "Shard Reflex",
+    "category": "Action",
+    "lucideIcon": "sparkles",
+    "description": "Action reflex game built around interactive glass-shattering walls and bullet-time shard weaving.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/shard-reflex_Babin123456/index.html",
+    "tags": [
+      "action",
+      "reflex",
+      "shatter",
+      "slowmo"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "shingle-riven_Babin123456",
     "title": "Shingle Riven",
     "category": "Puzzle",
@@ -7029,7 +7048,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1213,
+    "commits": 1216,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7258,7 +7277,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 53,
+    "gamesCount": 54,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7312,6 +7331,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Rivet Forge",
       "Rope Walk",
       "Sawmill Carriage",
+      "Shard Reflex",
       "Shingle Riven",
       "Siphon Spillway",
       "Sonar Buoy",
