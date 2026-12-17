@@ -1,0 +1,11 @@
+{
+  "title": "Lantern Slide",
+  "category": "Arcade",
+  "lucideIcon": "flame",
+  "description": "Victorian magic-lantern dual-projector showmanship arcade juggling oxyhydrogen limelight valves, lime-cylinder rotation, condenser rack focus, and cat-eye iris dissolving-view cues.",
+  "author": "Pratik Adhikari",
+  "github": "pratikadamas",
+  "role": "Game Developer",
+  "tags": ["arcade", "victorian", "magic-lantern", "timing", "simulation"],
+  "featured": false
+}

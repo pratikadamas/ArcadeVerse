@@ -1,0 +1,204 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1f1610 0%, #0d0907 100%);
+  color: #f5ead8;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ls-shell {
+  width: min(860px, 100%);
+  background: #17110d;
+  border: 2px solid #8a6230;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.ls-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #4a351d;
+  margin-bottom: 14px;
+}
+
+.ls-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fbbf24;
+}
+
+.ls-brand h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+}
+
+.ls-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  color: #d6c3a5;
+}
+
+.ls-hud strong {
+  color: #fde68a;
+}
+
+.ls-screen-wrap {
+  background: #080605;
+  border: 2px solid #6b4c24;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+#ls-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.ls-cue-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  color: #fcd34d;
+}
+
+.ls-console {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  background: #211812;
+  border: 1px solid #573e20;
+  border-radius: 10px;
+  padding: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.ls-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #e7d8c3;
+}
+
+.ls-control-group input[type="range"] {
+  accent-color: #d97706;
+}
+
+.ls-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ls-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2d2118;
+  color: #f5ead8;
+  border: 1px solid #78552b;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ls-btn:hover {
+  background: #3d2c20;
+}
+
+.ls-btn-brass {
+  background: #78350f;
+  border-color: #b45309;
+}
+
+.ls-btn-primary {
+  background: #b45309;
+  border-color: #f59e0b;
+  color: #fffbeb;
+}
+
+#ls-program-select {
+  margin-left: auto;
+  background: #140e0a;
+  color: #f5ead8;
+  border: 1px solid #78552b;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 0.84rem;
+}
+
+.ls-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 4, 3, 0.82);
+  z-index: 1000;
+  padding: 16px;
+}
+
+.ls-modal.is-open {
+  display: flex;
+}
+
+.ls-modal-card {
+  width: min(540px, 100%);
+  background: #1b140f;
+  border: 2px solid #8a6230;
+  border-radius: 12px;
+  padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.ls-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ls-modal-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fde68a;
+}
+
+.ls-modal-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #e7d8c3;
+}
