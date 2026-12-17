@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glacial Esker - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ge-shell">
+    <header class="ge-header">
+      <div class="ge-brand">
+        <svg class="ge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+        </svg>
+        <div>
+          <h1>Glacial Esker</h1>
+          <p class="ge-subtitle">Subglacial Meltwater Conduit &amp; Outburst Flood Strategy</p>
+        </div>
+      </div>
+      <div class="ge-actions">
+        <button id="ge-help-btn" class="ge-btn ge-btn-ghost" type="button">How to Play</button>
+        <button id="ge-spill-btn" class="ge-btn ge-btn-primary" type="button">Cut Moraine Spillway</button>
+      </div>
+    </header>
+
+    <section class="ge-hud" aria-label="Glacier telemetry">
+      <div class="ge-stat"><span>Campaign</span><strong id="ge-level">1 / 10</strong></div>
+      <div class="ge-stat"><span>Conduit Pressure</span><strong id="ge-press">35%</strong></div>
+      <div class="ge-stat"><span>Spillway Flow</span><strong id="ge-flow">20 m3/s</strong></div>
+      <div class="ge-stat"><span>Dam Integrity</span><strong id="ge-dam">100%</strong></div>
+    </section>
+
+    <main class="ge-main">
+      <div class="ge-controls">
+        <button id="ge-vent-btn" class="ge-btn ge-btn-primary" type="button">Vent Meltwater</button>
+        <button id="ge-brace-btn" class="ge-btn ge-btn-ghost" type="button">Brace Moraine</button>
+        <button id="ge-next-btn" class="ge-btn ge-btn-ghost" type="button">Advance Melt</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="ge-modal" class="ge-modal" role="dialog" aria-modal="true" aria-labelledby="ge-modal-title" hidden>
+    <div class="ge-modal-card">
+      <div class="ge-modal-head">
+        <h2 id="ge-modal-title">How to Play Glacial Esker</h2>
+        <button id="ge-close-modal" class="ge-btn ge-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Cut stepped proglacial spillways and vent meltwater to keep Conduit Pressure below 85% and prevent moraine dam breach across 10 melt campaigns.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

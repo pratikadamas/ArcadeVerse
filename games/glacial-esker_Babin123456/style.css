@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --ge-bg: #07131a;
+  --ge-panel: #0e212e;
+  --ge-border: #1e4259;
+  --ge-text: #e8f5fa;
+  --ge-muted: #8ab4c9;
+  --ge-accent: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--ge-bg);
+  color: var(--ge-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.ge-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.ge-header, .ge-main { background: var(--ge-panel); border: 1px solid var(--ge-border); border-radius: 14px; padding: 14px; }
+.ge-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.ge-brand { display: flex; align-items: center; gap: 12px; }
+.ge-brand h1 { margin: 0; font-size: 1.25rem; }
+.ge-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--ge-muted); }
+.ge-icon { width: 28px; height: 28px; color: var(--ge-accent); }
+.ge-actions, .ge-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.ge-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.ge-btn-primary { background: var(--ge-accent); color: #051c2c; }
+.ge-btn-ghost { background: transparent; color: var(--ge-text); border-color: var(--ge-border); }
+.ge-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ge-stat { background: var(--ge-panel); border: 1px solid var(--ge-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.ge-stat span { font-size: 0.75rem; color: var(--ge-muted); text-transform: uppercase; }
+.ge-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.ge-modal[hidden] { display: none; }
+.ge-modal-card { width: min(480px, 100%); background: var(--ge-panel); border: 1px solid var(--ge-border); border-radius: 14px; padding: 18px; }
+.ge-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .ge-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

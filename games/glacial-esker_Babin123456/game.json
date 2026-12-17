@@ -1,0 +1,11 @@
+{
+  "title": "Glacial Esker",
+  "category": "strategy",
+  "lucideIcon": "mountain-snow",
+  "description": "Manage subglacial meltwater conduit pressure and cut stepped proglacial moraine spillways before jokulhlaup outburst floods.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "glaciology", "flood", "hydrology", "ice"],
+  "featured": false
+}
