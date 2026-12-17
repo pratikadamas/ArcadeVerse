@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slate Splitter - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ss-shell">
+    <header class="ss-header">
+      <div class="ss-brand">
+        <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 12 12 17 22 12" />
+          <polyline points="2 17 12 22 22 17" />
+        </svg>
+        <div>
+          <h1>Slate Splitter</h1>
+          <p class="ss-subtitle">Cleavage-Plane Chisel Blow &amp; Shingle Yield Puzzle</p>
+        </div>
+      </div>
+      <div class="ss-actions">
+        <button id="ss-help-btn" class="ss-btn ss-btn-ghost" type="button">How to Play</button>
+        <button id="ss-split-btn" class="ss-btn ss-btn-primary" type="button" disabled>Strike Chisel</button>
+      </div>
+    </header>
+
+    <section class="ss-hud" aria-label="Quarry telemetry">
+      <div class="ss-stat"><span>Vein</span><strong id="ss-level">1 / 10</strong></div>
+      <div class="ss-stat"><span>Grain Dip</span><strong id="ss-dip">15 deg</strong></div>
+      <div class="ss-stat"><span>Tile Yield</span><strong id="ss-yield">0%</strong></div>
+      <div class="ss-stat"><span>Status</span><strong id="ss-status">Misaligned</strong></div>
+    </section>
+
+    <main class="ss-main">
+      <div class="ss-sliders">
+        <label>Chisel Angle (deg): <strong id="ss-ang-val">0</strong><input id="ss-ang" type="range" min="-30" max="30" value="0" /></label>
+        <label>Mallet Impulse: <strong id="ss-imp-val">5</strong><input id="ss-imp" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="ss-modal" class="ss-modal" role="dialog" aria-modal="true" aria-labelledby="ss-modal-title" hidden>
+    <div class="ss-modal-card">
+      <div class="ss-modal-head">
+        <h2 id="ss-modal-title">How to Play Slate Splitter</h2>
+        <button id="ss-close-modal" class="ss-btn ss-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Match Chisel Angle to the block's Grain Dip and set Mallet Impulse between 5 and 7 to cleave uniform roof slates without shattering.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
