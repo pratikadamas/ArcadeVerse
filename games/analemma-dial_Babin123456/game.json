@@ -1,0 +1,11 @@
+{
+  "title": "Analemma Dial",
+  "category": "puzzle",
+  "lucideIcon": "sun",
+  "description": "Align polar gnomon tilt and Equation-of-Time analemma offsets so the sundial shadow tip matches true mean clock time.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "astronomy", "sundial", "analemma", "solar"],
+  "featured": false
+}

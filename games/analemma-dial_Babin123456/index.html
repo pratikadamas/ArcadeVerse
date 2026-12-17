@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analemma Dial - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ad-shell">
+    <header class="ad-header">
+      <div class="ad-brand">
+        <svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" /><path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" /><path d="M20 12h2" />
+        </svg>
+        <div>
+          <h1>Analemma Dial</h1>
+          <p class="ad-subtitle">Gnomon Latitude Tilt &amp; Equation-of-Time Puzzle</p>
+        </div>
+      </div>
+      <div class="ad-actions">
+        <button id="ad-help-btn" class="ad-btn ad-btn-ghost" type="button">How to Play</button>
+        <button id="ad-next-btn" class="ad-btn ad-btn-primary" type="button" disabled>Next Season</button>
+      </div>
+    </header>
+
+    <section class="ad-hud" aria-label="Solar telemetry">
+      <div class="ad-stat"><span>Puzzle</span><strong id="ad-level">1 / 10</strong></div>
+      <div class="ad-stat"><span>Target Lat</span><strong id="ad-tlat">45 deg</strong></div>
+      <div class="ad-stat"><span>EoT Offset</span><strong id="ad-eot">+6 min</strong></div>
+      <div class="ad-stat"><span>Alignment</span><strong id="ad-align">0%</strong></div>
+    </section>
+
+    <main class="ad-main">
+      <div class="ad-sliders">
+        <label>Gnomon Tilt (deg): <strong id="ad-lat-val">30</strong><input id="ad-lat" type="range" min="0" max="90" value="30" /></label>
+        <label>Analemma Offset (min): <strong id="ad-off-val">0</strong><input id="ad-off" type="range" min="-16" max="16" value="0" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="ad-modal" class="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-modal-title" hidden>
+    <div class="ad-modal-card">
+      <div class="ad-modal-head">
+        <h2 id="ad-modal-title">How to Play Analemma Dial</h2>
+        <button id="ad-close-modal" class="ad-btn ad-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Match Gnomon Tilt to Target Latitude and Analemma Offset to EoT Offset until Alignment reaches 95%+ to advance through 10 seasonal sundial puzzles.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
