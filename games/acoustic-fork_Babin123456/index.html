@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acoustic Fork - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="af-shell">
+    <header class="af-header">
+      <div class="af-brand">
+        <svg class="af-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 12h2l2-5 3 10 3-14 3 14 2-5h5" />
+        </svg>
+        <div>
+          <h1>Acoustic Fork</h1>
+          <p class="af-subtitle">Beat-Frequency Zeroing &amp; Harmonic Pitch Tuner</p>
+        </div>
+      </div>
+      <div class="af-actions">
+        <button id="af-help-btn" class="af-btn af-btn-ghost" type="button">How to Play</button>
+        <button id="af-strike-btn" class="af-btn af-btn-primary" type="button">Strike Forks</button>
+      </div>
+    </header>
+
+    <section class="af-hud" aria-label="Acoustic telemetry">
+      <div class="af-stat"><span>Fork</span><strong id="af-level">1 / 10</strong></div>
+      <div class="af-stat"><span>Reference</span><strong id="af-ref">440.0 Hz</strong></div>
+      <div class="af-stat"><span>Your Fork</span><strong id="af-cur">432.0 Hz</strong></div>
+      <div class="af-stat"><span>Beat Rate</span><strong id="af-beat">8.0 Hz</strong></div>
+    </section>
+
+    <main class="af-main">
+      <canvas id="af-canvas" width="900" height="360" aria-label="Beat frequency waveform"></canvas>
+      <div class="af-controls">
+        <label class="af-slider-wrap">
+          <span>Slide Tine Collar (Hz):</span>
+          <input id="af-freq" type="range" min="220" max="660" step="0.5" value="432" />
+        </label>
+        <button id="af-lock-btn" class="af-btn af-btn-primary" type="button" disabled>Lock Unison &amp; Next</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="af-modal" class="af-modal" role="dialog" aria-modal="true" aria-labelledby="af-modal-title" hidden>
+    <div class="af-modal-card">
+      <div class="af-modal-head">
+        <h2 id="af-modal-title">How to Play Acoustic Fork</h2>
+        <button id="af-close-modal" class="af-btn af-btn-ghost" type="button">Close</button>
+      </div>
+      <div class="af-modal-body">
+        <p>Match your tuning fork frequency to the reference pitch until the pulsating beat envelope flattens to zero.</p>
+        <ul>
+          <li><strong>Strike Forks:</strong> Plays both the reference tone and your fork simultaneously via Web Audio.</li>
+          <li><strong>Slide Tine Collar:</strong> Adjust frequency in 0.5 Hz steps (or use <code>Left/Right</code> arrow keys) to slow the beat wobble.</li>
+          <li><strong>Lock Unison:</strong> When Beat Rate is within 0.5 Hz, lock unison to advance through all 10 concert pitches.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
