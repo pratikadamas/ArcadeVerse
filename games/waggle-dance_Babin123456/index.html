@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waggle Dance — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wd-app">
+    <header class="wd-header">
+      <div class="wd-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <h1>Waggle Dance</h1>
+      </div>
+      <div class="wd-hud">
+        <span id="wd-dance">Dance 1 / 10</span>
+        <button id="wd-help-btn" type="button" class="wd-btn">How to Play</button>
+        <button id="wd-reset-btn" type="button" class="wd-btn">Reset</button>
+      </div>
+    </header>
+    <main class="wd-main">
+      <canvas id="wd-canvas" width="760" height="360"></canvas>
+      <div class="wd-controls">
+        <label class="wd-label">Waggle Angle (deg):
+          <input id="wd-angle" type="range" min="0" max="360" step="10" value="40" />
+        </label>
+        <button id="wd-signal-btn" type="button" class="wd-btn wd-btn-primary">Signal Grove (Space)</button>
+      </div>
+    </main>
+    <div id="wd-modal" class="wd-modal" hidden>
+      <div class="wd-modal-card" role="dialog" aria-modal="true" aria-labelledby="wd-modal-title">
+        <h2 id="wd-modal-title">How to Play — Waggle Dance</h2>
+        <p>Align the waggle angle with the solar nectar grove across 10 dances and press <strong>Space</strong> to signal.</p>
+        <button id="wd-close-modal" type="button" class="wd-btn wd-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

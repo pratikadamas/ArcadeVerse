@@ -1,0 +1,11 @@
+{
+  "title": "Waggle Dance",
+  "category": "rhythm",
+  "lucideIcon": "compass",
+  "description": "Biomimetic rhythm game modeling honeybee waggle-dance angle relative to sun azimuth and distance beat.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "nature", "compass", "dance"],
+  "featured": false
+}
