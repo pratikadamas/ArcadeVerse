@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astrolabe Sight - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="as-shell">
+    <header class="as-header">
+      <div class="as-brand">
+        <svg class="as-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+        <div>
+          <h1>Astrolabe Sight</h1>
+          <p class="as-subtitle">Alidade Altitude &amp; Tympan Star-Pointer Puzzle</p>
+        </div>
+      </div>
+      <div class="as-actions">
+        <button id="as-help-btn" class="as-btn as-btn-ghost" type="button">How to Play</button>
+        <button id="as-next-btn" class="as-btn as-btn-primary" type="button" disabled>Log Sighting</button>
+      </div>
+    </header>
+
+    <section class="as-hud" aria-label="Astrolabe telemetry">
+      <div class="as-stat"><span>Chart</span><strong id="as-level">1 / 10</strong></div>
+      <div class="as-stat"><span>Target Alt</span><strong id="as-talt">42 deg</strong></div>
+      <div class="as-stat"><span>Target Rete</span><strong id="as-trete">120 deg</strong></div>
+      <div class="as-stat"><span>Match</span><strong id="as-match">0%</strong></div>
+    </section>
+
+    <main class="as-main">
+      <div class="as-sliders">
+        <label>Alidade Sighting (deg): <strong id="as-alt-val">30</strong><input id="as-alt" type="range" min="10" max="85" value="30" /></label>
+        <label>Brass Rete Angle (deg): <strong id="as-rete-val">90</strong><input id="as-rete" type="range" min="0" max="350" step="10" value="90" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="as-modal" class="as-modal" role="dialog" aria-modal="true" aria-labelledby="as-modal-title" hidden>
+    <div class="as-modal-card">
+      <div class="as-modal-head">
+        <h2 id="as-modal-title">How to Play Astrolabe Sight</h2>
+        <button id="as-close-modal" class="as-btn as-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Align Alidade Sighting and Brass Rete Angle to match the target star altitude and azimuth until Match reaches 95%+.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

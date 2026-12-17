@@ -1,0 +1,11 @@
+{
+  "title": "Astrolabe Sight",
+  "category": "Puzzle",
+  "lucideIcon": "compass",
+  "description": "Rotate the brass rete star-pointer ring and align the alidade rule over stereographic tympan almucantars to solve true solar time.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "astronomy", "astrolabe", "navigation", "history"],
+  "featured": false
+}
