@@ -1,0 +1,32 @@
+.av-break-nudge-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(6, 78, 59, 0.85);
+  color: #ecfdf5;
+  font-size: 0.85rem;
+}
+
+.av-break-nudge-bar[hidden] {
+  display: none;
+}
+
+.av-break-nudge-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(167, 243, 208, 0.45);
+  background: transparent;
+  color: #ecfdf5;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.av-break-nudge-btn:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 2px;
+}
