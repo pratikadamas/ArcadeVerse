@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brine Shrimp - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bs-shell">
+    <header class="bs-header">
+      <div class="bs-brand">
+        <svg class="bs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+        <div>
+          <h1>Brine Shrimp</h1>
+          <p class="bs-subtitle">Salinity Halocline Lagoon &amp; Artemia Ecology Sim</p>
+        </div>
+      </div>
+      <div class="bs-actions">
+        <button id="bs-help-btn" class="bs-btn bs-btn-ghost" type="button">How to Play</button>
+        <button id="bs-next-btn" class="bs-btn bs-btn-primary" type="button" disabled>Advance Season</button>
+      </div>
+    </header>
+
+    <section class="bs-hud" aria-label="Lagoon telemetry">
+      <div class="bs-stat"><span>Season</span><strong id="bs-level">1 / 10</strong></div>
+      <div class="bs-stat"><span>Salinity</span><strong id="bs-ppt">85 ppt</strong></div>
+      <div class="bs-stat"><span>Dissolved O2</span><strong id="bs-o2">75%</strong></div>
+      <div class="bs-stat"><span>Artemia Hatch</span><strong id="bs-hatch">80%</strong></div>
+    </section>
+
+    <main class="bs-main">
+      <div class="bs-sliders">
+        <label>Freshwater Inflow: <strong id="bs-inflow-val">5</strong><input id="bs-inflow" type="range" min="1" max="10" value="5" /></label>
+        <label>Halocline Mixing: <strong id="bs-mix-val">5</strong><input id="bs-mix" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="bs-modal" class="bs-modal" role="dialog" aria-modal="true" aria-labelledby="bs-modal-title" hidden>
+    <div class="bs-modal-card">
+      <div class="bs-modal-head">
+        <h2 id="bs-modal-title">How to Play Brine Shrimp</h2>
+        <button id="bs-close-modal" class="bs-btn bs-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Salinity between 70-110 ppt and Dissolved O2 >= 65% using Freshwater Inflow and Halocline Mixing to sustain Artemia hatches across 10 playa seasons.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
