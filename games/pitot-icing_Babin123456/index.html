@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitot Icing - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="pi-shell">
+    <header class="pi-header">
+      <div class="pi-brand">
+        <svg class="pi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m12 14 4-4" />
+          <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+        </svg>
+        <div>
+          <h1>Pitot Icing</h1>
+          <p class="pi-subtitle">Pitot-Static Probe Ice Accretion &amp; De-Ice Simulation</p>
+        </div>
+      </div>
+      <div class="pi-actions">
+        <button id="pi-help-btn" class="pi-btn pi-btn-ghost" type="button">How to Play</button>
+        <button id="pi-heat-btn" class="pi-btn pi-btn-primary" type="button">Pitot Heat: Off</button>
+      </div>
+    </header>
+
+    <section class="pi-hud" aria-label="Flight instrument telemetry">
+      <div class="pi-stat"><span>Leg</span><strong id="pi-level">1 / 10</strong></div>
+      <div class="pi-stat"><span>Indicated IAS</span><strong id="pi-ias">145 kt</strong></div>
+      <div class="pi-stat"><span>Probe Ice</span><strong id="pi-ice">0%</strong></div>
+      <div class="pi-stat"><span>Bus Voltage</span><strong id="pi-volts">28.0 V</strong></div>
+    </section>
+
+    <main class="pi-main">
+      <div class="pi-gauges">
+        <div class="pi-gauge"><span>True Airspeed</span><strong id="pi-tas">145 kt</strong></div>
+        <div class="pi-gauge"><span>OAT</span><strong id="pi-oat">-8 C</strong></div>
+        <div class="pi-gauge"><span>Leg Progress</span><strong id="pi-prog">0%</strong></div>
+      </div>
+      <div class="pi-toolbar">
+        <button id="pi-pitch-down" class="pi-btn pi-btn-ghost" type="button">Lower Nose (+IAS)</button>
+        <button id="pi-pitch-up" class="pi-btn pi-btn-ghost" type="button">Raise Nose (-IAS)</button>
+        <button id="pi-restart-btn" class="pi-btn pi-btn-ghost" type="button">Reset Leg</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="pi-modal" class="pi-modal" role="dialog" aria-modal="true" aria-labelledby="pi-modal-title" hidden>
+    <div class="pi-modal-card">
+      <div class="pi-modal-head">
+        <h2 id="pi-modal-title">How to Play Pitot Icing</h2>
+        <button id="pi-close-modal" class="pi-btn pi-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Pitot Heat cycled on in freezing IMC layers to melt probe ice before indicated airspeed freezes, while watching alternator bus voltage.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

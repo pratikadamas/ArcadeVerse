@@ -1,0 +1,11 @@
+{
+  "title": "Pitot Icing",
+  "category": "Simulation",
+  "lucideIcon": "gauge",
+  "description": "Diagnose cold-altitude pitot-static airspeed probe ice accretion and time de-ice heater cycles while managing alternator load.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "aviation", "icing", "instruments", "flight"],
+  "featured": false
+}

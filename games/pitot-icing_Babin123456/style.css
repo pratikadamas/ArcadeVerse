@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --pi-bg: #080d17;
+  --pi-panel: #10192b;
+  --pi-border: #253657;
+  --pi-text: #eef4ff;
+  --pi-muted: #93a7cc;
+  --pi-accent: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--pi-bg);
+  color: var(--pi-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.pi-shell { width: min(900px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.pi-header, .pi-main { background: var(--pi-panel); border: 1px solid var(--pi-border); border-radius: 14px; padding: 14px; }
+.pi-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.pi-brand { display: flex; align-items: center; gap: 12px; }
+.pi-brand h1 { margin: 0; font-size: 1.25rem; }
+.pi-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--pi-muted); }
+.pi-icon { width: 28px; height: 28px; color: var(--pi-accent); }
+.pi-actions, .pi-toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pi-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.pi-btn-primary { background: var(--pi-accent); color: #051c2c; }
+.pi-btn-ghost { background: transparent; color: var(--pi-text); border-color: var(--pi-border); }
+.pi-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pi-stat, .pi-gauge { background: var(--pi-panel); border: 1px solid var(--pi-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.pi-stat span, .pi-gauge span { font-size: 0.75rem; color: var(--pi-muted); text-transform: uppercase; }
+.pi-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pi-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.pi-modal[hidden] { display: none; }
+.pi-modal-card { width: min(480px, 100%); background: var(--pi-panel); border: 1px solid var(--pi-border); border-radius: 14px; padding: 18px; }
+.pi-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .pi-hud, .pi-gauges { grid-template-columns: 1fr; } }
