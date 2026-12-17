@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidal Bore - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="tb-shell">
+    <header class="tb-header">
+      <div class="tb-brand">
+        <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        </svg>
+        <div>
+          <h1>Tidal Bore</h1>
+          <p class="tb-subtitle">Estuary Crest Surfing &amp; Channel Carve</p>
+        </div>
+      </div>
+      <div class="tb-actions">
+        <button id="tb-help-btn" class="tb-btn tb-btn-ghost" type="button" aria-label="How to Play">
+          <svg class="tb-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>How to Play</span>
+        </button>
+        <button id="tb-restart-btn" class="tb-btn tb-btn-primary" type="button">Restart</button>
+      </div>
+    </header>
+
+    <section class="tb-hud" aria-label="Game status">
+      <div class="tb-stat"><span>Reach</span><strong id="tb-level">1 / 10</strong></div>
+      <div class="tb-stat"><span>Distance</span><strong id="tb-dist">0 m</strong></div>
+      <div class="tb-stat"><span>Crest Speed</span><strong id="tb-speed">0 kt</strong></div>
+      <div class="tb-stat"><span>Score</span><strong id="tb-score">0</strong></div>
+    </section>
+
+    <main class="tb-stage-wrap">
+      <canvas id="tb-canvas" width="900" height="500" aria-label="Tidal Bore river canvas"></canvas>
+      <div class="tb-touch-controls" aria-label="Touch steering">
+        <button id="tb-left" class="tb-btn tb-btn-ghost" type="button">Carve Left</button>
+        <button id="tb-pump" class="tb-btn tb-btn-primary" type="button">Pump Crest</button>
+        <button id="tb-right" class="tb-btn tb-btn-ghost" type="button">Carve Right</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="tb-modal" class="tb-modal" role="dialog" aria-modal="true" aria-labelledby="tb-modal-title" hidden>
+    <div class="tb-modal-card">
+      <div class="tb-modal-head">
+        <h2 id="tb-modal-title">How to Play Tidal Bore</h2>
+        <button id="tb-close-modal" class="tb-btn tb-btn-ghost" type="button" aria-label="Close">Close</button>
+      </div>
+      <div class="tb-modal-body">
+        <p>Stay locked inside the surging river-mouth bore crest as it races upstream through narrowing bends.</p>
+        <ul>
+          <li><strong>Steer:</strong> Use <code>A/D</code> or <code>Left/Right</code> arrows to carve around sandbars, driftwood, and bridge pilings.</li>
+          <li><strong>Pump Crest:</strong> Press <code>W</code>, <code>Up</code>, or <code>Space</code> to pump forward into the breaking face for bonus speed.</li>
+          <li><strong>Bore Pocket:</strong> Drifting too far behind the foam line drops you out of the wave; hitting obstacles drains momentum.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

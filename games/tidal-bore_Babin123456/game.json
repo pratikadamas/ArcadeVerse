@@ -1,0 +1,11 @@
+{
+  "title": "Tidal Bore",
+  "category": "arcade",
+  "lucideIcon": "waves",
+  "description": "Ride the surging river-mouth tidal bore wave, carve around sandbars and bridge pilings, and keep your board in the sweet-spot crest.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "surfing", "wave", "river", "physics"],
+  "featured": false
+}
