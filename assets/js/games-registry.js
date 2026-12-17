@@ -36,6 +36,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "acoustic-fork_Babin123456",
+    "title": "Acoustic Fork",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Strike and tune acoustic tuning forks to eliminate beat-frequency interference against reference concert pitches.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/acoustic-fork_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "audio",
+      "tuning",
+      "acoustics",
+      "music"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "acousto-buoy_babin123456",
     "title": "Acousto Buoy",
     "category": "Strategy",
@@ -791,6 +811,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "camera-obscura_Babin123456",
+    "title": "Camera Obscura",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Adjust pinhole aperture diameter and screen focal distance to project crisp inverted silhouettes onto the darkroom wall.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/camera-obscura_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "optics",
+      "pinhole",
+      "physics",
+      "light"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "canal-sluice_babin123456",
     "title": "Canal Sluice",
     "category": "Puzzle",
@@ -1346,6 +1386,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "coral-lagoon_Babin123456",
+    "title": "Coral Lagoon",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance zooxanthellae symbiosis, parrotfish grazing, and cooling tide-channel cuts to protect your reef lagoon from bleaching heatwaves.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/coral-lagoon_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "reef",
+      "ecology",
+      "simulation",
+      "ocean"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "core-sampler_pratik",
@@ -6670,6 +6730,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tidal-bore_Babin123456",
+    "title": "Tidal Bore",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Ride the surging river-mouth tidal bore wave, carve around sandbars and bridge pilings, and keep your board in the sweet-spot crest.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/tidal-bore_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "surfing",
+      "wave",
+      "river",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tidal-lock_pratikadamas",
     "title": "Tidal Lock",
     "category": "Simulation",
@@ -7257,7 +7337,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1231,
+    "commits": 1235,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7484,14 +7564,15 @@ const CONTRIBUTORS_REGISTRY = [
     "name": "Babin123456",
     "github": "https://github.com/Babin123456",
     "avatarInitial": "B",
-    "role": "Arcade Developer",
+    "role": "Contributor",
     "commits": 1,
-    "gamesCount": 65,
+    "gamesCount": 69,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
     "bonusPts": 0,
     "contributions": [
+      "Acoustic Fork",
       "Airlock Valve",
       "Anemometer Watch",
       "Archimedes Screw",
@@ -7502,10 +7583,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Bell Foundry",
       "Bellows Organ",
       "Bog Iron",
+      "Camera Obscura",
       "Canal Sluice",
       "Capstan Winch",
       "Catenary Bridge",
       "Chroma Tear",
+      "Coral Lagoon",
       "Cork Bark",
       "Diopter Lens",
       "Diving Bell",
@@ -7554,6 +7637,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Siphon Spillway",
       "Sonar Buoy",
       "Thermal Soarer",
+      "Tidal Bore",
       "Tidal Mill",
       "Torsion Skein",
       "Waggle Dance"
