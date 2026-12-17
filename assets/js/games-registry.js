@@ -132,6 +132,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "analemma-dial_Babin123456",
+    "title": "Analemma Dial",
+    "category": "Puzzle",
+    "lucideIcon": "sun",
+    "description": "Align polar gnomon tilt and Equation-of-Time analemma offsets so the sundial shadow tip matches true mean clock time.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/analemma-dial_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "astronomy",
+      "sundial",
+      "analemma",
+      "solar"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "anchor-drop_chanchall26",
     "title": "Anchor Drop: Harbor Anchoring Watch",
     "category": "Simulation",
@@ -7480,6 +7500,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "will-o-wisp-fen_Babin123456",
+    "title": "Will-o-Wisp Fen",
+    "category": "Arcade",
+    "lucideIcon": "flame",
+    "description": "Toggle lantern flare and stealth shutter across moonlit peat stepping stones to repel marsh wisps and guide travelers safely.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/will-o-wisp-fen_Babin123456/index.html",
+    "tags": [
+      "halloween",
+      "puzzle",
+      "lantern",
+      "fog",
+      "marsh"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "windmill-millstone_babin",
     "title": "Windmill Millstone",
     "category": "Simulation",
@@ -7617,7 +7657,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1284,
+    "commits": 1286,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7846,7 +7886,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 83,
+    "gamesCount": 85,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7855,6 +7895,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Acoustic Fork",
       "Airlock Valve",
       "Amber Fossil",
+      "Analemma Dial",
       "Anemometer Watch",
       "Archimedes Screw",
       "Astrolabe Navigator",
@@ -7934,7 +7975,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Tidal Mill",
       "Torsion Skein",
       "Waggle Dance",
-      "Water Clock"
+      "Water Clock",
+      "Will-o-Wisp Fen"
     ]
   },
   {
