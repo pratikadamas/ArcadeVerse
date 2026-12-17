@@ -927,6 +927,25 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "chroma-tear_Babin123456",
+    "title": "Chroma Tear",
+    "category": "Action",
+    "lucideIcon": "zap",
+    "description": "Arcade dash game turning chromatic RGB split glitches into a polarity-switching traversal mechanic.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/chroma-tear_Babin123456/index.html",
+    "tags": [
+      "action",
+      "dash",
+      "chromatic",
+      "arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "chrono-breakout_babin",
     "title": "Chrono Breakout: Quantum Time Shatter",
     "category": "Arcade",
@@ -3841,6 +3860,25 @@ const GAMES_REGISTRY = [
       "Simulation",
       "Science",
       "Puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lens-morph_Babin123456",
+    "title": "Lens Morph",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Optical refraction puzzle using deformable liquid-glass droplets to bend colored laser beams.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/lens-morph_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "optics",
+      "refraction",
+      "laser"
     ],
     "stars": 25,
     "featured": false
@@ -7105,7 +7143,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1219,
+    "commits": 1222,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7334,7 +7372,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 57,
+    "gamesCount": 59,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7352,6 +7390,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Canal Sluice",
       "Capstan Winch",
       "Catenary Bridge",
+      "Chroma Tear",
       "Cork Bark",
       "Diopter Lens",
       "Diving Bell",
@@ -7378,6 +7417,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Joust Lance",
       "Keelhauler Reef",
       "Kiln Draft",
+      "Lens Morph",
       "Optical Telegraph",
       "Ore Stamp",
       "Origami Unfold",
