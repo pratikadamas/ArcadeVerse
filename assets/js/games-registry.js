@@ -1046,6 +1046,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "chappe-tower_Babin123456",
+    "title": "Chappe Tower",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate three-joint Napoleonic optical semaphore arms to encode angular telegraph glyphs across hazy hillside relay stations.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/chappe-tower_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "semaphore",
+      "telegraph",
+      "optics",
+      "history"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "chroma-tear_Babin123456",
     "title": "Chroma Tear",
     "category": "Action",
@@ -7326,6 +7346,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "vellum-frame_Babin123456",
+    "title": "Vellum Frame",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tighten radial hoop-pegs evenly around wet lime-cured parchment, burnish with pumice, and prepare flat vellum for oak-gall ink.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/vellum-frame_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "manuscript",
+      "vellum",
+      "craft",
+      "medieval"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "venturi-carburetor_chanchall26",
     "title": "Venturi Carburetor: Mixture and Icing Engine Sim",
     "category": "Simulation",
@@ -7657,7 +7697,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1286,
+    "commits": 1288,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7886,7 +7926,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 85,
+    "gamesCount": 87,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7910,6 +7950,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Canal Sluice",
       "Capstan Winch",
       "Catenary Bridge",
+      "Chappe Tower",
       "Chroma Tear",
       "Coracle Eddy",
       "Coral Lagoon",
@@ -7974,6 +8015,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tidal Bore",
       "Tidal Mill",
       "Torsion Skein",
+      "Vellum Frame",
       "Waggle Dance",
       "Water Clock",
       "Will-o-Wisp Fen"
