@@ -1,0 +1,11 @@
+{
+  "title": "Basalt Columns",
+  "category": "puzzle",
+  "lucideIcon": "hexagon",
+  "description": "Geological basalt cooling-crack puzzle where thermal contraction stress nodes evolve into hexagonal columns.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "geology", "voronoi", "hexagons"],
+  "featured": false
+}

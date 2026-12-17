@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basalt Columns — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bc-app">
+    <header class="bc-header">
+      <div class="bc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+        </svg>
+        <h1>Basalt Columns</h1>
+      </div>
+      <div class="bc-hud">
+        <span id="bc-stage">Sill 1 / 10</span>
+        <span id="bc-vents">Vents: 0 / 6</span>
+        <button id="bc-help-btn" type="button" class="bc-btn">How to Play</button>
+        <button id="bc-reset-btn" type="button" class="bc-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="bc-main">
+      <canvas id="bc-canvas" width="760" height="380"></canvas>
+      <div class="bc-controls">
+        <button id="bc-cool-btn" type="button" class="bc-btn bc-btn-primary">Cool &amp; Fracture (Space)</button>
+      </div>
+    </main>
+
+    <div id="bc-modal" class="bc-modal" hidden>
+      <div class="bc-modal-card" role="dialog" aria-modal="true" aria-labelledby="bc-modal-title">
+        <h2 id="bc-modal-title">How to Play — Basalt Columns</h2>
+        <p>Form interlocking hexagonal basalt columns across 10 volcanic sills:</p>
+        <ul>
+          <li>Click the lava sill to place up to <strong>6 cooling vents</strong>.</li>
+          <li>Press <strong>Cool &amp; Fracture</strong> (Space) to generate 120-degree Voronoi Y-junctions and advance.</li>
+        </ul>
+        <button id="bc-close-modal" type="button" class="bc-btn bc-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
