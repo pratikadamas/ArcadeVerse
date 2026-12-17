@@ -4276,6 +4276,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "lockjaw-truss_Babin123456",
+    "title": "Lockjaw Truss",
+    "category": "Physics",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate a Scherzer rolling-lift bascule drawbridge, balance counterweight torque against wind uplift, and clear tall-mast river convoys.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/lockjaw-truss_Babin123456/index.html",
+    "tags": [
+      "physics",
+      "bridge",
+      "mechanics",
+      "torque",
+      "harbor"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "locksmith-gears_babin",
     "title": "Locksmith Gears",
     "category": "Puzzle",
@@ -6180,6 +6200,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "reed-thatcher_Babin123456",
+    "title": "Reed Thatcher",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Lay overlapping Fenland reed courses, pin hazel sway-rods, and dress eaves pitch to shed driving rain with zero interior leaks.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/reed-thatcher_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "thatching",
+      "roofing",
+      "hydraulics",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "relay-canyon_babin",
     "title": "Relay Canyon",
     "category": "Puzzle",
@@ -7757,7 +7797,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1310,
+    "commits": 1312,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7986,7 +8026,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 90,
+    "gamesCount": 92,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8049,6 +8089,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Keelhauler Reef",
       "Kiln Draft",
       "Lens Morph",
+      "Lockjaw Truss",
       "Mercury Plate",
       "Optical Telegraph",
       "Ore Stamp",
@@ -8060,6 +8101,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quadrant Sight",
       "Quarry Blaster",
       "Quoin Press",
+      "Reed Thatcher",
       "Ribbon Barnstorm",
       "Rivet Forge",
       "Rope Walk",
