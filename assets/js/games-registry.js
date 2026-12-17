@@ -3218,6 +3218,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "glacial-esker_Babin123456",
+    "title": "Glacial Esker",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Manage subglacial meltwater conduit pressure and cut stepped proglacial moraine spillways before jokulhlaup outburst floods.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/glacial-esker_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "glaciology",
+      "flood",
+      "hydrology",
+      "ice"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "glacier-core_babin123456",
     "title": "Glacier Core",
     "category": "Arcade",
@@ -6243,6 +6263,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "salvage-bell_Babin123456",
+    "title": "Salvage Bell",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate compressed air umbilical trim inside an open-bottom diving bell to counter Boyle-Law water rise and hoist sunken wreck salvage.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/salvage-bell_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "diving",
+      "salvage",
+      "boyle-law",
+      "ocean"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "sand-pendulum_babin",
     "title": "Sand Pendulum",
     "category": "Puzzle",
@@ -6360,6 +6400,26 @@ const GAMES_REGISTRY = [
       "craft",
       "woodworking",
       "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "shinobue-reed_Babin123456",
+    "title": "Shinobue Reed",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Play a 7-hole Japanese bamboo shinobue flute with breath-jet velocity control to leap cleanly between Ryo low and Kan high octaves.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/shinobue-reed_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "flute",
+      "music",
+      "audio",
+      "pentatonic"
     ],
     "stars": 25,
     "featured": false
@@ -7517,7 +7577,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1279,
+    "commits": 1282,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7746,7 +7806,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 78,
+    "gamesCount": 81,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7789,6 +7849,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Frost Pane",
       "Gantry Crane",
       "Gimbal Compass",
+      "Glacial Esker",
       "Glacier Core",
       "Gyro Monowheel",
       "Halyard Hoist",
@@ -7817,9 +7878,11 @@ const CONTRIBUTORS_REGISTRY = [
       "Ribbon Barnstorm",
       "Rivet Forge",
       "Rope Walk",
+      "Salvage Bell",
       "Sawmill Carriage",
       "Shard Reflex",
       "Shingle Riven",
+      "Shinobue Reed",
       "Shockwave Bounce",
       "Silk Weaver",
       "Siphon Spillway",
