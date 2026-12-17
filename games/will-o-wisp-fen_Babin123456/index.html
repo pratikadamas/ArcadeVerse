@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will-o-Wisp Fen - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wf-shell">
+    <header class="wf-header">
+      <div class="wf-brand">
+        <svg class="wf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+        <div>
+          <h1>Will-o-Wisp Fen</h1>
+          <p class="wf-subtitle">Haunted Bog Lantern Lure &amp; Peat Causeway</p>
+        </div>
+      </div>
+      <div class="wf-actions">
+        <button id="wf-help-btn" class="wf-btn wf-btn-ghost" type="button">How to Play</button>
+        <button id="wf-flare-btn" class="wf-btn wf-btn-primary" type="button">Lantern: Shutter</button>
+      </div>
+    </header>
+
+    <section class="wf-hud" aria-label="Fen telemetry">
+      <div class="wf-stat"><span>Crossing</span><strong id="wf-level">1 / 10</strong></div>
+      <div class="wf-stat"><span>Lamp Oil</span><strong id="wf-oil">100%</strong></div>
+      <div class="wf-stat"><span>Traveler</span><strong id="wf-pos">0 / 8</strong></div>
+      <div class="wf-stat"><span>Wisps Near</span><strong id="wf-wisp">Safe</strong></div>
+    </section>
+
+    <main class="wf-main">
+      <div class="wf-controls">
+        <button id="wf-step-btn" class="wf-btn wf-btn-primary" type="button">Step Causeway</button>
+        <button id="wf-restart-btn" class="wf-btn wf-btn-ghost" type="button">Reset Crossing</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="wf-modal" class="wf-modal" role="dialog" aria-modal="true" aria-labelledby="wf-modal-title" hidden>
+    <div class="wf-modal-card">
+      <div class="wf-modal-head">
+        <h2 id="wf-modal-title">How to Play Will-o-Wisp Fen</h2>
+        <button id="wf-close-modal" class="wf-btn wf-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Toggle Lantern Flare to repel lurking marsh wisps, then close the shutter to conserve lamp oil while stepping across all 8 peat stones.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

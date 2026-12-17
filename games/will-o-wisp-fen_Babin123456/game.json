@@ -1,0 +1,11 @@
+{
+  "title": "Will-o-Wisp Fen",
+  "category": "halloween",
+  "lucideIcon": "flame",
+  "description": "Toggle lantern flare and stealth shutter across moonlit peat stepping stones to repel marsh wisps and guide travelers safely.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["halloween", "puzzle", "lantern", "fog", "marsh"],
+  "featured": false
+}

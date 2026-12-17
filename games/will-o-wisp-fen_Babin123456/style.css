@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --wf-bg: #0b0e12;
+  --wf-panel: #141a21;
+  --wf-border: #2a3746;
+  --wf-text: #eef4fa;
+  --wf-muted: #8fa3b8;
+  --wf-accent: #fb923c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--wf-bg);
+  color: var(--wf-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.wf-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.wf-header, .wf-main { background: var(--wf-panel); border: 1px solid var(--wf-border); border-radius: 14px; padding: 14px; }
+.wf-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.wf-brand { display: flex; align-items: center; gap: 12px; }
+.wf-brand h1 { margin: 0; font-size: 1.25rem; }
+.wf-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--wf-muted); }
+.wf-icon { width: 28px; height: 28px; color: var(--wf-accent); }
+.wf-actions, .wf-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.wf-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.wf-btn-primary { background: var(--wf-accent); color: #1c0f06; }
+.wf-btn-ghost { background: transparent; color: var(--wf-text); border-color: var(--wf-border); }
+.wf-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wf-stat { background: var(--wf-panel); border: 1px solid var(--wf-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.wf-stat span { font-size: 0.75rem; color: var(--wf-muted); text-transform: uppercase; }
+.wf-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.wf-modal[hidden] { display: none; }
+.wf-modal-card { width: min(480px, 100%); background: var(--wf-panel); border: 1px solid var(--wf-border); border-radius: 14px; padding: 18px; }
+.wf-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .wf-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
