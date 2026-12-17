@@ -1,0 +1,15 @@
+.a11y-reduced-transparency *,
+.a11y-reduced-transparency *::before,
+.a11y-reduced-transparency *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.a11y-reduced-transparency .modal,
+.a11y-reduced-transparency .game-card,
+.a11y-reduced-transparency .av-nav-more-menu,
+.a11y-reduced-transparency .av-docs-toc,
+.a11y-reduced-transparency .av-clear-wizard {
+  background-color: #0f172a !important;
+  opacity: 1 !important;
+}
