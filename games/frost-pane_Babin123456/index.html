@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frost Pane — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fp-app">
+    <header class="fp-header">
+      <div class="fp-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <path d="M20 16l-4-4 4-4"></path>
+          <path d="M4 8l4 4-4 4"></path>
+        </svg>
+        <h1>Frost Pane</h1>
+      </div>
+      <div class="fp-hud">
+        <span id="fp-maze">Pane 1 / 10</span>
+        <span id="fp-heat">Heat: 100%</span>
+        <button id="fp-help-btn" type="button" class="fp-btn">How to Play</button>
+        <button id="fp-reset-btn" type="button" class="fp-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="fp-main">
+      <canvas id="fp-canvas" width="760" height="380"></canvas>
+    </main>
+
+    <div id="fp-modal" class="fp-modal" hidden>
+      <div class="fp-modal-card" role="dialog" aria-modal="true" aria-labelledby="fp-modal-title">
+        <h2 id="fp-modal-title">How to Play — Frost Pane</h2>
+        <p>Thaw through creeping ice-crystal mazes across 10 sub-zero panes:</p>
+        <ul>
+          <li>Move the warm ember orb with <strong>W / A / S / D</strong> or Arrow keys.</li>
+          <li>Your thermal halo melts adjacent frost cells; reach the emerald exit before heat runs out.</li>
+        </ul>
+        <button id="fp-close-modal" type="button" class="fp-btn fp-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

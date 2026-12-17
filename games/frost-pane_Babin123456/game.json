@@ -1,0 +1,11 @@
+{
+  "title": "Frost Pane",
+  "category": "puzzle",
+  "lucideIcon": "snowflake",
+  "description": "Crystalline freeze-thaw puzzle balancing a warm ember orb melting creeping frost dendrites.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "frost", "heat", "maze"],
+  "featured": false
+}
