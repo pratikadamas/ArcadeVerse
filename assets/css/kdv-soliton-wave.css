@@ -1,0 +1,41 @@
+.av-kdv-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.av-kdv-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.av-kdv-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.av-kdv-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #020617;
+  display: block;
+}
+
+.av-kdv-stats {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
