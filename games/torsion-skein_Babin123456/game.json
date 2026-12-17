@@ -1,0 +1,11 @@
+{
+  "title": "Torsion Skein",
+  "category": "action",
+  "lucideIcon": "crosshair",
+  "description": "Classical torsion-artillery ballistics game balancing twin sinew-skein twist equalization against crosswinds.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["action", "ballistics", "physics", "siege"],
+  "featured": false
+}

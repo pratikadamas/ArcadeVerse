@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torsion Skein — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="tsk-app">
+    <header class="tsk-header">
+      <div class="tsk-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="22" y1="12" x2="18" y2="12"></line>
+          <line x1="6" y1="12" x2="2" y2="12"></line>
+          <line x1="12" y1="6" x2="12" y2="2"></line>
+          <line x1="12" y1="22" x2="12" y2="18"></line>
+        </svg>
+        <h1>Torsion Skein</h1>
+      </div>
+      <div class="tsk-hud">
+        <span id="tsk-range">Range 1 / 10</span>
+        <span id="tsk-wind">Wind: +2.0 m/s</span>
+        <button id="tsk-help-btn" type="button" class="tsk-btn">How to Play</button>
+        <button id="tsk-reset-btn" type="button" class="tsk-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="tsk-main">
+      <canvas id="tsk-canvas" width="760" height="380"></canvas>
+      <div class="tsk-controls">
+        <label class="tsk-label">Skein Torque:
+          <input id="tsk-torque" type="range" min="30" max="100" step="2" value="64" />
+        </label>
+        <label class="tsk-label">Elevation (deg):
+          <input id="tsk-elev" type="range" min="15" max="75" step="2" value="45" />
+        </label>
+        <button id="tsk-fire-btn" type="button" class="tsk-btn tsk-btn-primary">Loose Bolt (Space)</button>
+      </div>
+    </main>
+
+    <div id="tsk-modal" class="tsk-modal" hidden>
+      <div class="tsk-modal-card" role="dialog" aria-modal="true" aria-labelledby="tsk-modal-title">
+        <h2 id="tsk-modal-title">How to Play — Torsion Skein</h2>
+        <p>Hit coastal fort &amp; cliffside beacon targets across 10 ranges:</p>
+        <ul>
+          <li>Adjust <strong>Skein Torque</strong> and <strong>Elevation</strong> to compensate for crosswind drift.</li>
+          <li>Press <strong>Loose Bolt</strong> (Space) to fire and advance on direct hits.</li>
+        </ul>
+        <button id="tsk-close-modal" type="button" class="tsk-btn tsk-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
