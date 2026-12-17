@@ -379,6 +379,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "basalt-columns_Babin123456",
+    "title": "Basalt Columns",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Geological basalt cooling-crack puzzle where thermal contraction stress nodes evolve into hexagonal columns.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/basalt-columns_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "geology",
+      "voronoi",
+      "hexagons"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bascule-ferry_babin123456",
     "title": "Bascule Ferry",
     "category": "Arcade",
@@ -6778,6 +6797,25 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "torsion-skein_Babin123456",
+    "title": "Torsion Skein",
+    "category": "Action",
+    "lucideIcon": "crosshair",
+    "description": "Classical torsion-artillery ballistics game balancing twin sinew-skein twist equalization against crosswinds.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/torsion-skein_Babin123456/index.html",
+    "tags": [
+      "action",
+      "ballistics",
+      "physics",
+      "siege"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "truss-builder_babin123456",
     "title": "Truss Builder",
     "category": "Puzzle",
@@ -6963,6 +7001,25 @@ const GAMES_REGISTRY = [
       "runner",
       "arcade",
       "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "waggle-dance_Babin123456",
+    "title": "Waggle Dance",
+    "category": "Rhythm",
+    "lucideIcon": "compass",
+    "description": "Biomimetic rhythm game modeling honeybee waggle-dance angle relative to sun azimuth and distance beat.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/waggle-dance_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "nature",
+      "compass",
+      "dance"
     ],
     "stars": 25,
     "featured": false
@@ -7200,7 +7257,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1228,
+    "commits": 1231,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7429,7 +7486,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 62,
+    "gamesCount": 65,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7440,6 +7497,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Archimedes Screw",
       "Astrolabe Navigator",
       "Ballast Trim",
+      "Basalt Columns",
       "Bascule Ferry",
       "Bell Foundry",
       "Bellows Organ",
@@ -7496,7 +7554,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Siphon Spillway",
       "Sonar Buoy",
       "Thermal Soarer",
-      "Tidal Mill"
+      "Tidal Mill",
+      "Torsion Skein",
+      "Waggle Dance"
     ]
   },
   {
