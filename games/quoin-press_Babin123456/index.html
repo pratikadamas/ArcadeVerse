@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quoin Press - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="qp-shell">
+    <header class="qp-header">
+      <div class="qp-brand">
+        <svg class="qp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 20h14" />
+          <path d="M5 17h14v-3a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3z" />
+          <path d="M10 12V7a2 2 0 1 1 4 0v5" />
+        </svg>
+        <div>
+          <h1>Quoin Press</h1>
+          <p class="qp-subtitle">Letterpress Chase Lock &amp; Quoin Torque Puzzle</p>
+        </div>
+      </div>
+      <div class="qp-actions">
+        <button id="qp-help-btn" class="qp-btn qp-btn-ghost" type="button">How to Play</button>
+        <button id="qp-next-btn" class="qp-btn qp-btn-primary" type="button" disabled>Pull Proof</button>
+      </div>
+    </header>
+
+    <section class="qp-hud" aria-label="Chase telemetry">
+      <div class="qp-stat"><span>Imposition</span><strong id="qp-level">1 / 10</strong></div>
+      <div class="qp-stat"><span>Lock Shear</span><strong id="qp-shear">0%</strong></div>
+      <div class="qp-stat"><span>Skew Angle</span><strong id="qp-skew">0.0 deg</strong></div>
+      <div class="qp-stat"><span>Form Status</span><strong id="qp-status">Loose</strong></div>
+    </section>
+
+    <main class="qp-main">
+      <div class="qp-chase" aria-label="Letterpress chase frame">
+        <div id="qp-form" class="qp-form">TYPE FORM</div>
+      </div>
+      <div class="qp-sliders">
+        <label>Top Quoin Torque: <strong id="qp-t-val">2</strong><input id="qp-top" type="range" min="0" max="10" value="2" /></label>
+        <label>Bottom Quoin Torque: <strong id="qp-b-val">2</strong><input id="qp-bot" type="range" min="0" max="10" value="2" /></label>
+        <label>Left Quoin Torque: <strong id="qp-l-val">2</strong><input id="qp-left" type="range" min="0" max="10" value="2" /></label>
+        <label>Right Quoin Torque: <strong id="qp-r-val">2</strong><input id="qp-right" type="range" min="0" max="10" value="2" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="qp-modal" class="qp-modal" role="dialog" aria-modal="true" aria-labelledby="qp-modal-title" hidden>
+    <div class="qp-modal-card">
+      <div class="qp-modal-head">
+        <h2 id="qp-modal-title">How to Play Quoin Press</h2>
+        <button id="qp-close-modal" class="qp-btn qp-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Tighten opposing quoin pairs evenly so the type form locks above 85% shear with less than 1.0 deg skew.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

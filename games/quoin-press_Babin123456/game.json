@@ -1,0 +1,11 @@
+{
+  "title": "Quoin Press",
+  "category": "Puzzle",
+  "lucideIcon": "stamp",
+  "description": "Lock wooden chase furniture and tighten opposing tapered metal quoins evenly to secure letterpress type forms without skewing.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "letterpress", "typography", "craft", "physics"],
+  "featured": false
+}
