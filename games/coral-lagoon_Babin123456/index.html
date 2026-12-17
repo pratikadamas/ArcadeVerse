@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coral Lagoon - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cl-shell">
+    <header class="cl-header">
+      <div class="cl-brand">
+        <svg class="cl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22c4.5 0 8-3.5 8-8 0-5-4-9-8-12-4 3-8 7-8 12 0 4.5 3.5 8 8 8z" />
+          <path d="M12 10v12" />
+          <path d="M12 15l4-3" />
+          <path d="M12 18l-4-3" />
+        </svg>
+        <div>
+          <h1>Coral Lagoon</h1>
+          <p class="cl-subtitle">Reef Symbiosis &amp; Thermal Bleaching Strategy</p>
+        </div>
+      </div>
+      <div class="cl-actions">
+        <button id="cl-help-btn" class="cl-btn cl-btn-ghost" type="button">How to Play</button>
+        <button id="cl-next-season" class="cl-btn cl-btn-primary" type="button">Advance Season</button>
+      </div>
+    </header>
+
+    <section class="cl-hud" aria-label="Lagoon metrics">
+      <div class="cl-stat"><span>Season</span><strong id="cl-season">1 / 10</strong></div>
+      <div class="cl-stat"><span>Water Temp</span><strong id="cl-temp">27.2 C</strong></div>
+      <div class="cl-stat"><span>Reef Health</span><strong id="cl-health">100%</strong></div>
+      <div class="cl-stat"><span>Action Points</span><strong id="cl-ap">3</strong></div>
+    </section>
+
+    <main class="cl-main">
+      <div id="cl-grid" class="cl-grid" role="grid" aria-label="Coral lagoon sectors"></div>
+      <aside class="cl-controls" aria-label="Reef management tools">
+        <h2>Lagoon Interventions</h2>
+        <button class="cl-tool active" data-tool="channel" type="button">Cut Cooling Channel (1 AP)</button>
+        <button class="cl-tool" data-tool="grazer" type="button">Seed Parrotfish Grazers (1 AP)</button>
+        <button class="cl-tool" data-tool="nursery" type="button">Plant Heat-Tolerant Coral (1 AP)</button>
+        <button id="cl-restart-btn" class="cl-btn cl-btn-ghost" type="button">Reset Lagoon</button>
+        <p id="cl-log" class="cl-log">Select an intervention and click any reef sector.</p>
+      </aside>
+    </main>
+  </div>
+
+  <div id="cl-modal" class="cl-modal" role="dialog" aria-modal="true" aria-labelledby="cl-modal-title" hidden>
+    <div class="cl-modal-card">
+      <div class="cl-modal-head">
+        <h2 id="cl-modal-title">How to Play Coral Lagoon</h2>
+        <button id="cl-close-modal" class="cl-btn cl-btn-ghost" type="button">Close</button>
+      </div>
+      <div class="cl-modal-body">
+        <p>Survive 10 escalating summer heatwaves by balancing temperature, algae, and coral resilience across 16 lagoon sectors.</p>
+        <ul>
+          <li><strong>Cut Cooling Channel:</strong> Lowers sector temperature by 1.2 C using fresh ocean upwelling.</li>
+          <li><strong>Seed Parrotfish Grazers:</strong> Clears suffocating macro-algae so coral polyps can recover.</li>
+          <li><strong>Plant Heat-Tolerant Coral:</strong> Boosts sector health and raises bleaching threshold.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
