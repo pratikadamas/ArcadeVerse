@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reed Thatcher - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="rt-shell">
+    <header class="rt-header">
+      <div class="rt-brand">
+        <svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <div>
+          <h1>Reed Thatcher</h1>
+          <p class="rt-subtitle">Eaves Course Pitch, Sway-Rod Lashing &amp; Storm-Water Shedding</p>
+        </div>
+      </div>
+      <div class="rt-actions">
+        <button id="rt-help-btn" class="rt-btn rt-btn-ghost" type="button">How to Play</button>
+        <button id="rt-storm-btn" class="rt-btn rt-btn-primary" type="button">Test Downpour</button>
+      </div>
+    </header>
+
+    <section class="rt-hud" aria-label="Roofing telemetry">
+      <div class="rt-stat"><span>Roof</span><strong id="rt-level">1 / 10</strong></div>
+      <div class="rt-stat"><span>Pitch Angle</span><strong id="rt-pitch-val">48 deg</strong></div>
+      <div class="rt-stat"><span>Shedding</span><strong id="rt-shed">0%</strong></div>
+      <div class="rt-stat"><span>Interior Leaks</span><strong id="rt-leaks">0</strong></div>
+    </section>
+
+    <main class="rt-main">
+      <canvas id="rt-canvas" width="760" height="340" aria-label="Roofing cross section"></canvas>
+      <div class="rt-sliders">
+        <label>Roof Pitch (deg): <input id="rt-pitch" type="range" min="30" max="65" value="48" /></label>
+        <label>Reed Overlap (cm): <strong id="rt-ov-val">18</strong><input id="rt-ov" type="range" min="8" max="30" value="18" /></label>
+        <label>Sway-Rod Tension: <strong id="rt-rod-val">6</strong><input id="rt-rod" type="range" min="1" max="10" value="6" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="rt-modal" class="rt-modal" role="dialog" aria-modal="true" aria-labelledby="rt-modal-title" hidden>
+    <div class="rt-modal-card">
+      <div class="rt-modal-head">
+        <h2 id="rt-modal-title">How to Play Reed Thatcher</h2>
+        <button id="rt-close-modal" class="rt-btn rt-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Set Roof Pitch >= 45 deg, Reed Overlap >= 18 cm, and Sway-Rod Tension >= 6 to shed driving rain cleanly across all 10 Fenland roof layouts.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
