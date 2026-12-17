@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PE/COFF Inspector · ArcadeVerse</title>
+  <link rel="stylesheet" href="../css/pe-coff-inspector.css">
+</head>
+<body class="pci-page">
+  <main>
+    <a href="../../docs.html">ArcadeVerse developer docs</a>
+    <header>
+      <h1>PE/COFF Inspector</h1>
+      <p>Inspect DOS and PE headers, section mappings, and optional-header data directories in your browser.</p>
+    </header>
+    <div id="pe-coff-inspector"></div>
+  </main>
+  <script src="../js/pe-coff-inspector.js"></script>
+  <script>
+    window.ArcadePeCoffInspector.initWorkbench(document.getElementById('pe-coff-inspector'));
+  </script>
+</body>
+</html>
