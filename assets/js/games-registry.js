@@ -2633,6 +2633,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "ember-trail_Babin123456",
+    "title": "Ember Trail",
+    "category": "Strategy",
+    "lucideIcon": "flame",
+    "description": "Canvas-burning firebreak defense strategy game pitting advancing ember fronts against water-ink barriers.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/ember-trail_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "fire",
+      "defense",
+      "cellular"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "enigma-rotor_babin123456",
     "title": "Enigma Rotor",
     "category": "Puzzle",
@@ -2884,6 +2903,25 @@ const GAMES_REGISTRY = [
     "path": "games/foundry-ladle_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "frost-pane_Babin123456",
+    "title": "Frost Pane",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Crystalline freeze-thaw puzzle balancing a warm ember orb melting creeping frost dendrites.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/frost-pane_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "frost",
+      "heat",
+      "maze"
     ],
     "stars": 25,
     "featured": false
@@ -7143,7 +7181,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1222,
+    "commits": 1225,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7372,7 +7410,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 59,
+    "gamesCount": 61,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7396,12 +7434,14 @@ const CONTRIBUTORS_REGISTRY = [
       "Diving Bell",
       "Dry Stone",
       "Eddy Current",
+      "Ember Trail",
       "Erosion Weir",
       "Escapement Watch",
       "Ferryman Cross",
       "Flashlight Crypt",
       "Flywheel Bus",
       "Foundry Ladle",
+      "Frost Pane",
       "Gantry Crane",
       "Gimbal Compass",
       "Glacier Core",
