@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vellum Frame - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="vf-shell">
+    <header class="vf-header">
+      <div class="vf-brand">
+        <svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+        <div>
+          <h1>Vellum Frame</h1>
+          <p class="vf-subtitle">Lime-Cured Parchment Tension &amp; Pumice Burnish</p>
+        </div>
+      </div>
+      <div class="vf-actions">
+        <button id="vf-help-btn" class="vf-btn vf-btn-ghost" type="button">How to Play</button>
+        <button id="vf-next-btn" class="vf-btn vf-btn-primary" type="button" disabled>Cure &amp; Ink</button>
+      </div>
+    </header>
+
+    <section class="vf-hud" aria-label="Parchment telemetry">
+      <div class="vf-stat"><span>Leaf</span><strong id="vf-level">1 / 10</strong></div>
+      <div class="vf-stat"><span>Flatness</span><strong id="vf-flat">0%</strong></div>
+      <div class="vf-stat"><span>Pumice Pass</span><strong id="vf-pumice">0%</strong></div>
+      <div class="vf-stat"><span>Status</span><strong id="vf-status">Slack</strong></div>
+    </section>
+
+    <main class="vf-main">
+      <div class="vf-sliders">
+        <label>North Pegs: <input id="vf-n" type="range" min="1" max="10" value="2" /></label>
+        <label>South Pegs: <input id="vf-s" type="range" min="1" max="10" value="2" /></label>
+        <label>East Pegs: <input id="vf-e" type="range" min="1" max="10" value="2" /></label>
+        <label>West Pegs: <input id="vf-w" type="range" min="1" max="10" value="2" /></label>
+      </div>
+      <button id="vf-burnish-btn" class="vf-btn vf-btn-ghost" type="button">Pumice Burnish Pass</button>
+    </main>
+  </div>
+
+  <div id="vf-modal" class="vf-modal" role="dialog" aria-modal="true" aria-labelledby="vf-modal-title" hidden>
+    <div class="vf-modal-card">
+      <div class="vf-modal-head">
+        <h2 id="vf-modal-title">How to Play Vellum Frame</h2>
+        <button id="vf-close-modal" class="vf-btn vf-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Balance North/South/East/West hoop-peg tensions evenly above 85% Flatness and complete Pumice Burnish Passes to cure each manuscript leaf.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

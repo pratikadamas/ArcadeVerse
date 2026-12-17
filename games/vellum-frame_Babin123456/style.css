@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --vf-bg: #14120e;
+  --vf-panel: #211d16;
+  --vf-border: #42392b;
+  --vf-text: #f5efe6;
+  --vf-muted: #b8aa99;
+  --vf-accent: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--vf-bg);
+  color: var(--vf-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.vf-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.vf-header, .vf-main { background: var(--vf-panel); border: 1px solid var(--vf-border); border-radius: 14px; padding: 14px; }
+.vf-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.vf-brand { display: flex; align-items: center; gap: 12px; }
+.vf-brand h1 { margin: 0; font-size: 1.25rem; }
+.vf-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--vf-muted); }
+.vf-icon { width: 28px; height: 28px; color: var(--vf-accent); }
+.vf-actions { display: flex; gap: 8px; }
+.vf-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.vf-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.vf-btn-primary { background: var(--vf-accent); color: #1c1204; }
+.vf-btn-ghost { background: transparent; color: var(--vf-text); border-color: var(--vf-border); }
+.vf-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.vf-stat { background: var(--vf-panel); border: 1px solid var(--vf-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.vf-stat span { font-size: 0.75rem; color: var(--vf-muted); text-transform: uppercase; }
+.vf-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.vf-sliders label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.vf-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.vf-modal[hidden] { display: none; }
+.vf-modal-card { width: min(480px, 100%); background: var(--vf-panel); border: 1px solid var(--vf-border); border-radius: 14px; padding: 18px; }
+.vf-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .vf-hud, .vf-sliders { grid-template-columns: 1fr; } }
