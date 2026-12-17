@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #1c1917;
+  color: #f5f5f4;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+.et-app {
+  width: 100%;
+  max-width: 800px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.et-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.et-brand { display: flex; align-items: center; gap: 8px; color: #f97316; }
+.et-brand h1 { margin: 0; font-size: 20px; }
+.et-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+#et-canvas {
+  width: 100%;
+  height: auto;
+  background: #292524;
+  border-radius: 10px;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  cursor: crosshair;
+}
+.et-controls { display: flex; justify-content: flex-end; }
+.et-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(168, 162, 158, 0.35);
+  background: #292524;
+  color: #f5f5f4;
+  font-size: 13px;
+  cursor: pointer;
+}
+.et-btn-primary { background: #ea580c; border-color: #f97316; }
+.et-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 10, 9, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.et-modal[hidden] { display: none; }
+.et-modal-card {
+  max-width: 460px;
+  background: #292524;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+.et-modal-card h2 { margin-top: 0; }

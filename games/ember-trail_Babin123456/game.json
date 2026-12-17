@@ -1,0 +1,11 @@
+{
+  "title": "Ember Trail",
+  "category": "strategy",
+  "lucideIcon": "flame",
+  "description": "Canvas-burning firebreak defense strategy game pitting advancing ember fronts against water-ink barriers.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "fire", "defense", "cellular"],
+  "featured": false
+}

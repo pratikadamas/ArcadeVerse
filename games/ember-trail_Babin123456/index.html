@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember Trail — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="et-app">
+    <header class="et-header">
+      <div class="et-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+        </svg>
+        <h1>Ember Trail</h1>
+      </div>
+      <div class="et-hud">
+        <span id="et-map">Map 1 / 10</span>
+        <span id="et-ink">Water-Ink: 100%</span>
+        <button id="et-help-btn" type="button" class="et-btn">How to Play</button>
+        <button id="et-reset-btn" type="button" class="et-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="et-main">
+      <canvas id="et-canvas" width="760" height="380"></canvas>
+      <div class="et-controls">
+        <button id="et-next-btn" type="button" class="et-btn et-btn-primary">Next Parchment (Space)</button>
+      </div>
+    </main>
+
+    <div id="et-modal" class="et-modal" hidden>
+      <div class="et-modal-card" role="dialog" aria-modal="true" aria-labelledby="et-modal-title">
+        <h2 id="et-modal-title">How to Play — Ember Trail</h2>
+        <p>Protect ancient parchment sigils across 10 wind-shifted maps:</p>
+        <ul>
+          <li>Drag across the parchment to paint <strong>water-ink firebreaks</strong> ahead of the advancing ember front.</li>
+          <li>Keep the right-side emerald sigil safe until the burn front extinguishes.</li>
+        </ul>
+        <button id="et-close-modal" type="button" class="et-btn et-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
