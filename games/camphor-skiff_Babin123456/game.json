@@ -1,0 +1,11 @@
+{
+  "title": "Camphor Skiff",
+  "category": "Physics",
+  "lucideIcon": "sailboat",
+  "description": "Steer a Marangoni surface-tension camphor boat through fresh-water lanes while avoiding surfactant-contaminated wakes.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["physics", "marangoni", "surface-tension", "fluid", "boat"],
+  "featured": false
+}

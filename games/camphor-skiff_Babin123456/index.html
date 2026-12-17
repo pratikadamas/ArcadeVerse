@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camphor Skiff - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cs-shell">
+    <header class="cs-header">
+      <div class="cs-brand">
+        <svg class="cs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M12 3v12" /><path d="M12 3l6 8h-6" />
+        </svg>
+        <div>
+          <h1>Camphor Skiff</h1>
+          <p class="cs-subtitle">Marangoni Surface-Tension Boat &amp; Soap-Film Maze</p>
+        </div>
+      </div>
+      <div class="cs-actions">
+        <button id="cs-help-btn" class="cs-btn cs-btn-ghost" type="button">How to Play</button>
+        <button id="cs-restart-btn" class="cs-btn cs-btn-primary" type="button">Reset Tank</button>
+      </div>
+    </header>
+
+    <section class="cs-hud" aria-label="Tank telemetry">
+      <div class="cs-stat"><span>Gate</span><strong id="cs-level">1 / 10</strong></div>
+      <div class="cs-stat"><span>Thrust</span><strong id="cs-thrust">100%</strong></div>
+      <div class="cs-stat"><span>Heading</span><strong id="cs-head">0 deg</strong></div>
+      <div class="cs-stat"><span>Score</span><strong id="cs-score">0</strong></div>
+    </section>
+
+    <main class="cs-main">
+      <canvas id="cs-canvas" width="760" height="340" aria-label="Ripple tank canvas"></canvas>
+      <div class="cs-controls">
+        <button id="cs-left" class="cs-btn cs-btn-ghost" type="button">Rudder Left (A)</button>
+        <button id="cs-right" class="cs-btn cs-btn-ghost" type="button">Rudder Right (D)</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="cs-modal" class="cs-modal" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title" hidden>
+    <div class="cs-modal-card">
+      <div class="cs-modal-head">
+        <h2 id="cs-modal-title">How to Play Camphor Skiff</h2>
+        <button id="cs-close-modal" class="cs-btn cs-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Steer with <code>A/D</code> or Left/Right arrows through fresh-water lanes to hit green gates while avoiding grey surfactant slicks that stall Marangoni thrust.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

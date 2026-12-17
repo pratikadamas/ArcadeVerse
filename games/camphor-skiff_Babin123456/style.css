@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --cs-bg: #07131a;
+  --cs-panel: #0e212c;
+  --cs-border: #1e4254;
+  --cs-text: #e6f4fa;
+  --cs-muted: #8ab4c9;
+  --cs-accent: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.cs-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.cs-header, .cs-main { background: var(--cs-panel); border: 1px solid var(--cs-border); border-radius: 14px; padding: 14px; }
+.cs-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.cs-brand { display: flex; align-items: center; gap: 12px; }
+.cs-brand h1 { margin: 0; font-size: 1.25rem; }
+.cs-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--cs-muted); }
+.cs-icon { width: 28px; height: 28px; color: var(--cs-accent); }
+.cs-actions, .cs-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.cs-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.cs-btn-primary { background: var(--cs-accent); color: #051c2c; }
+.cs-btn-ghost { background: transparent; color: var(--cs-text); border-color: var(--cs-border); }
+.cs-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cs-stat { background: var(--cs-panel); border: 1px solid var(--cs-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.cs-stat span { font-size: 0.75rem; color: var(--cs-muted); text-transform: uppercase; }
+#cs-canvas { width: 100%; height: auto; border-radius: 10px; background: #040d12; display: block; margin-bottom: 10px; }
+.cs-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.cs-modal[hidden] { display: none; }
+.cs-modal-card { width: min(480px, 100%); background: var(--cs-panel); border: 1px solid var(--cs-border); border-radius: 14px; padding: 18px; }
+.cs-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .cs-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
