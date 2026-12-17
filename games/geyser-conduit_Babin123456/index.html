@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geyser Conduit - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="gc-shell">
+    <header class="gc-header">
+      <div class="gc-brand">
+        <svg class="gc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2v6" />
+          <path d="M8 6l4-4 4 4" />
+          <path d="M5 20h14" />
+          <path d="M8 20v-7a4 4 0 0 1 8 0v7" />
+        </svg>
+        <div>
+          <h1>Geyser Conduit</h1>
+          <p class="gc-subtitle">Subsurface Steam Constriction &amp; Eruption Timing</p>
+        </div>
+      </div>
+      <div class="gc-actions">
+        <button id="gc-help-btn" class="gc-btn gc-btn-ghost" type="button">How to Play</button>
+        <button id="gc-erupt-btn" class="gc-btn gc-btn-primary" type="button">Trigger Eruption</button>
+      </div>
+    </header>
+
+    <section class="gc-hud" aria-label="Geyser telemetry">
+      <div class="gc-stat"><span>Basin</span><strong id="gc-level">1 / 10</strong></div>
+      <div class="gc-stat"><span>Steam Pressure</span><strong id="gc-press">40%</strong></div>
+      <div class="gc-stat"><span>Aquifer</span><strong id="gc-water">70%</strong></div>
+      <div class="gc-stat"><span>Rhythm Score</span><strong id="gc-score">0</strong></div>
+    </section>
+
+    <main class="gc-main">
+      <div class="gc-sliders">
+        <label>Vent Constriction: <strong id="gc-vent-val">5</strong><input id="gc-vent" type="range" min="1" max="10" value="5" /></label>
+        <label>Recharge Valve: <strong id="gc-rech-val">5</strong><input id="gc-rech" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="gc-modal" class="gc-modal" role="dialog" aria-modal="true" aria-labelledby="gc-modal-title" hidden>
+    <div class="gc-modal-card">
+      <div class="gc-modal-head">
+        <h2 id="gc-modal-title">How to Play Geyser Conduit</h2>
+        <button id="gc-close-modal" class="gc-btn gc-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Balance Vent Constriction and Recharge Valve so Steam Pressure reaches 85%+ with Aquifer above 50%, then trigger rhythmic eruptions.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
