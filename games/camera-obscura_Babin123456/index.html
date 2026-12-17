@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Obscura - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="co-shell">
+    <header class="co-header">
+      <div class="co-brand">
+        <svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="14.31" y1="8" x2="20.05" y2="17.94" />
+          <line x1="9.69" y1="8" x2="21.17" y2="8" />
+          <line x1="7.38" y1="12" x2="13.12" y2="2.06" />
+          <line x1="9.69" y1="16" x2="3.95" y2="6.06" />
+          <line x1="14.31" y1="16" x2="2.83" y2="16" />
+          <line x1="16.62" y1="12" x2="10.88" y2="21.94" />
+        </svg>
+        <div>
+          <h1>Camera Obscura</h1>
+          <p class="co-subtitle">Pinhole Optics &amp; Inverted Projection Puzzle</p>
+        </div>
+      </div>
+      <div class="co-actions">
+        <button id="co-help-btn" class="co-btn co-btn-ghost" type="button">How to Play</button>
+        <button id="co-next-btn" class="co-btn co-btn-primary" type="button" disabled>Next Plate</button>
+      </div>
+    </header>
+
+    <section class="co-hud" aria-label="Optical telemetry">
+      <div class="co-stat"><span>Plate</span><strong id="co-level">1 / 10</strong></div>
+      <div class="co-stat"><span>Sharpness</span><strong id="co-sharp">0%</strong></div>
+      <div class="co-stat"><span>Brightness</span><strong id="co-bright">0%</strong></div>
+      <div class="co-stat"><span>Scale Match</span><strong id="co-scale">0%</strong></div>
+    </section>
+
+    <main class="co-main">
+      <canvas id="co-canvas" width="900" height="420" aria-label="Camera obscura optical bench"></canvas>
+      <div class="co-controls">
+        <label class="co-slider-group">
+          <span>Pinhole Aperture: <strong id="co-ap-val">6 mm</strong></span>
+          <input id="co-aperture" type="range" min="1" max="24" value="6" />
+        </label>
+        <label class="co-slider-group">
+          <span>Screen Distance: <strong id="co-dist-val">180 mm</strong></span>
+          <input id="co-distance" type="range" min="60" max="340" value="180" />
+        </label>
+      </div>
+    </main>
+  </div>
+
+  <div id="co-modal" class="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-modal-title" hidden>
+    <div class="co-modal-card">
+      <div class="co-modal-head">
+        <h2 id="co-modal-title">How to Play Camera Obscura</h2>
+        <button id="co-close-modal" class="co-btn co-btn-ghost" type="button">Close</button>
+      </div>
+      <div class="co-modal-body">
+        <p>Project a sharp, bright, inverted silhouette onto the darkroom ground-glass plate.</p>
+        <ul>
+          <li><strong>Pinhole Aperture:</strong> Smaller apertures sharpen the image but reduce brightness; larger apertures brighten but blur.</li>
+          <li><strong>Screen Distance:</strong> Moving the ground-glass screen changes magnification to match the target frame.</li>
+          <li><strong>Goal:</strong> Reach at least 85% Sharpness, 55% Brightness, and 85% Scale Match to expose the plate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

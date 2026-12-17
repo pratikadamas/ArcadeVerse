@@ -1,0 +1,11 @@
+{
+  "title": "Camera Obscura",
+  "category": "puzzle",
+  "lucideIcon": "aperture",
+  "description": "Adjust pinhole aperture diameter and screen focal distance to project crisp inverted silhouettes onto the darkroom wall.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "optics", "pinhole", "physics", "light"],
+  "featured": false
+}
