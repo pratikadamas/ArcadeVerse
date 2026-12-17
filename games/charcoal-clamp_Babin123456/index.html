@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charcoal Clamp - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cc-shell">
+    <header class="cc-header">
+      <div class="cc-brand">
+        <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+        <div>
+          <h1>Charcoal Clamp</h1>
+          <p class="cc-subtitle">Earthen Turf Flue Venting &amp; Pyrolysis Front Control</p>
+        </div>
+      </div>
+      <div class="cc-actions">
+        <button id="cc-help-btn" class="cc-btn cc-btn-ghost" type="button">How to Play</button>
+        <button id="cc-next-btn" class="cc-btn cc-btn-primary" type="button" disabled>Draw Clamp</button>
+      </div>
+    </header>
+
+    <section class="cc-hud" aria-label="Clamp telemetry">
+      <div class="cc-stat"><span>Burn</span><strong id="cc-level">1 / 10</strong></div>
+      <div class="cc-stat"><span>Core Temp</span><strong id="cc-temp">420 C</strong></div>
+      <div class="cc-stat"><span>Lump Yield</span><strong id="cc-yield">0%</strong></div>
+      <div class="cc-stat"><span>Smoke</span><strong id="cc-smoke">Blue-Grey</strong></div>
+    </section>
+
+    <main class="cc-main">
+      <div class="cc-sliders">
+        <label>Crown Vent: <strong id="cc-crown-val">3</strong><input id="cc-crown" type="range" min="0" max="10" value="3" /></label>
+        <label>Apron Vent: <strong id="cc-apron-val">6</strong><input id="cc-apron" type="range" min="0" max="10" value="6" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="cc-modal" class="cc-modal" role="dialog" aria-modal="true" aria-labelledby="cc-modal-title" hidden>
+    <div class="cc-modal-card">
+      <div class="cc-modal-head">
+        <h2 id="cc-modal-title">How to Play Charcoal Clamp</h2>
+        <button id="cc-close-modal" class="cc-btn cc-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Crown Vent low (2-4) and Apron Vent moderate (5-7) to hold Core Temp between 400 C - 480 C and maximize lump charcoal yield.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
