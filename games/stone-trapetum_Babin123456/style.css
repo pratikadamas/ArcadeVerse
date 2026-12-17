@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --st-bg: #12140c;
+  --st-panel: #1d2114;
+  --st-border: #3d4528;
+  --st-text: #f4f7eb;
+  --st-muted: #b0ba99;
+  --st-accent: #a3e635;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--st-bg);
+  color: var(--st-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.st-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.st-header, .st-main { background: var(--st-panel); border: 1px solid var(--st-border); border-radius: 14px; padding: 14px; }
+.st-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.st-brand { display: flex; align-items: center; gap: 12px; }
+.st-brand h1 { margin: 0; font-size: 1.25rem; }
+.st-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--st-muted); }
+.st-icon { width: 28px; height: 28px; color: var(--st-accent); }
+.st-actions { display: flex; gap: 8px; }
+.st-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.st-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.st-btn-primary { background: var(--st-accent); color: #141c04; }
+.st-btn-ghost { background: transparent; color: var(--st-text); border-color: var(--st-border); }
+.st-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.st-stat { background: var(--st-panel); border: 1px solid var(--st-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.st-stat span { font-size: 0.75rem; color: var(--st-muted); text-transform: uppercase; }
+.st-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.st-sliders label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.st-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.st-modal[hidden] { display: none; }
+.st-modal-card { width: min(480px, 100%); background: var(--st-panel); border: 1px solid var(--st-border); border-radius: 14px; padding: 18px; }
+.st-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .st-hud, .st-sliders { grid-template-columns: 1fr; } }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stone Trapetum - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="st-shell">
+    <header class="st-header">
+      <div class="st-brand">
+        <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <div>
+          <h1>Stone Trapetum</h1>
+          <p class="st-subtitle">Basalt Millstone Clearance &amp; Screw-Press Torque</p>
+        </div>
+      </div>
+      <div class="st-actions">
+        <button id="st-help-btn" class="st-btn st-btn-ghost" type="button">How to Play</button>
+        <button id="st-press-btn" class="st-btn st-btn-primary" type="button" disabled>Press Harvest</button>
+      </div>
+    </header>
+
+    <section class="st-hud" aria-label="Mill telemetry">
+      <div class="st-stat"><span>Harvest</span><strong id="st-level">1 / 10</strong></div>
+      <div class="st-stat"><span>Pit Safety</span><strong id="st-pit">100%</strong></div>
+      <div class="st-stat"><span>Golden Yield</span><strong id="st-yield">0%</strong></div>
+      <div class="st-stat"><span>Grade</span><strong id="st-grade">Virgin</strong></div>
+    </section>
+
+    <main class="st-main">
+      <div class="st-sliders">
+        <label>Millstone Gap (mm): <strong id="st-gap-val">6</strong><input id="st-gap" type="range" min="2" max="12" value="6" /></label>
+        <label>Windlass Torque: <strong id="st-torq-val">5</strong><input id="st-torq" type="range" min="1" max="10" value="5" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="st-modal" class="st-modal" role="dialog" aria-modal="true" aria-labelledby="st-modal-title" hidden>
+    <div class="st-modal-card">
+      <div class="st-modal-head">
+        <h2 id="st-modal-title">How to Play Stone Trapetum</h2>
+        <button id="st-close-modal" class="st-btn st-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Set Millstone Gap near 6-7 mm to crush pulp without cracking bitter pits, and raise Windlass Torque until Golden Yield reaches 85%+.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
