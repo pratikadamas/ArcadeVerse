@@ -5788,27 +5788,42 @@
 
           query: function (bounds, callback) {
             var box = toBox(bounds);
-            var keys = getCellKeys(box);
+            var bx = box.x;
+            var by = box.y;
+            var bx2 = bx + box.w;
+            var by2 = by + box.h;
+            var minCX = Math.floor(bx / cellSize);
+            var maxCX = Math.floor(bx2 / cellSize);
+            var minCY = Math.floor(by / cellSize);
+            var maxCY = Math.floor(by2 / cellSize);
             var qId = ++queryEpoch;
             var results = [];
+            var hasCb = typeof callback === "function";
 
-            for (var k = 0; k < keys.length; k++) {
-              var bucket = buckets.get(keys[k]);
-              if (bucket) {
+            for (var cy = minCY; cy <= maxCY; cy++) {
+              for (var cx = minCX; cx <= maxCX; cx++) {
+                var bucket = buckets.get(hashCoords(cx, cy));
+                if (!bucket) continue;
                 for (var i = 0; i < bucket.length; i++) {
                   var ent = bucket[i];
                   if (ent.__avPhysQueryId !== qId) {
                     ent.__avPhysQueryId = qId;
-                    var eb = toBox(ent);
-                    var overlaps = !(
-                      box.x + box.w < eb.x ||
-                      box.x > eb.x + eb.w ||
-                      box.y + box.h < eb.y ||
-                      box.y > eb.y + eb.h
-                    );
-                    if (overlaps) {
+                    var eb = ent.bounds || ent;
+                    var ex, ey, ew, eh;
+                    if (typeof eb.minX === "number") {
+                      ex = eb.minX;
+                      ey = eb.minY;
+                      ew = (eb.maxX - eb.minX) || 0;
+                      eh = (eb.maxY - eb.minY) || 0;
+                    } else {
+                      ex = eb.x || 0;
+                      ey = eb.y || 0;
+                      ew = eb.width !== undefined ? eb.width : (eb.w || 0);
+                      eh = eb.height !== undefined ? eb.height : (eb.h || 0);
+                    }
+                    if (!(bx2 < ex || bx > ex + ew || by2 < ey || by > ey + eh)) {
                       results.push(ent);
-                      if (typeof callback === "function") {
+                      if (hasCb) {
                         callback(ent);
                       }
                     }

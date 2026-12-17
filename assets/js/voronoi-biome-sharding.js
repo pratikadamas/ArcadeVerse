@@ -50,7 +50,8 @@ class VoronoiBiomeSharding {
   relaxLloyd(iterations = 2) {
     const n = this.seeds.length;
     if (n === 0) return;
-    const step = 8; // Discrete grid sampling for fast Lloyd relaxation under 15ms
+    const step = 16; // Discrete 16px grid sampling (~37 samples/cell at 800x600, 50 cells) for fast cold/warm Lloyd relaxation
+    const order = new Int32Array(n);
     const sx = new Float64Array(n);
     const sy = new Float64Array(n);
     const sumX = new Float64Array(n);
@@ -58,8 +59,18 @@ class VoronoiBiomeSharding {
     const counts = new Int32Array(n);
 
     for (let iter = 0; iter < iterations; iter++) {
-      // Sort seed indices by X so inner scans can stop once (sx - x)^2 >= minDistSq
-      const order = Array.from({ length: n }, (_, k) => k).sort((a, b) => this.seeds[a].x - this.seeds[b].x);
+      // Insertion sort seed indices by X (zero closure/array overhead for typical n)
+      for (let i = 0; i < n; i++) order[i] = i;
+      for (let i = 1; i < n; i++) {
+        const key = order[i];
+        const kx = this.seeds[key].x;
+        let j = i - 1;
+        while (j >= 0 && this.seeds[order[j]].x > kx) {
+          order[j + 1] = order[j];
+          j--;
+        }
+        order[j + 1] = key;
+      }
       for (let i = 0; i < n; i++) {
         const idx = order[i];
         sx[i] = this.seeds[idx].x;
@@ -71,14 +82,16 @@ class VoronoiBiomeSharding {
 
       const h = this.height;
       const w = this.width;
+      let rowStartClosest = 0;
       for (let y = 0; y < h; y += step) {
         let startPtr = 0;
+        let prevClosest = rowStartClosest;
         for (let x = 0; x < w; x += step) {
           while (startPtr < n && sx[startPtr] < x) startPtr++;
-          let closestSorted = startPtr < n ? startPtr : n - 1;
-          const initDx = sx[closestSorted] - x;
-          const initDy = sy[closestSorted] - y;
-          let minDistSq = initDx * initDx + initDy * initDy;
+          let closestSorted = prevClosest;
+          const pDx = sx[closestSorted] - x;
+          const pDy = sy[closestSorted] - y;
+          let minDistSq = pDx * pDx + pDy * pDy;
 
           for (let l = startPtr - 1; l >= 0; l--) {
             const dx = x - sx[l];
@@ -91,7 +104,7 @@ class VoronoiBiomeSharding {
               closestSorted = l;
             }
           }
-          for (let r = startPtr + 1; r < n; r++) {
+          for (let r = startPtr; r < n; r++) {
             const dx = sx[r] - x;
             const dxSq = dx * dx;
             if (dxSq >= minDistSq) break;
@@ -102,6 +115,8 @@ class VoronoiBiomeSharding {
               closestSorted = r;
             }
           }
+          if (x === 0) rowStartClosest = closestSorted;
+          prevClosest = closestSorted;
           sumX[closestSorted] += x;
           sumY[closestSorted] += y;
           counts[closestSorted]++;
