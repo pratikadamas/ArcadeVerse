@@ -72,21 +72,34 @@ class VoronoiBiomeSharding {
       const h = this.height;
       const w = this.width;
       for (let y = 0; y < h; y += step) {
+        let startPtr = 0;
         for (let x = 0; x < w; x += step) {
-          let closestSorted = 0;
-          let minDistSq = Infinity;
-          for (let i = 0; i < n; i++) {
-            const dx = sx[i] - x;
+          while (startPtr < n && sx[startPtr] < x) startPtr++;
+          let closestSorted = startPtr < n ? startPtr : n - 1;
+          const initDx = sx[closestSorted] - x;
+          const initDy = sy[closestSorted] - y;
+          let minDistSq = initDx * initDx + initDy * initDy;
+
+          for (let l = startPtr - 1; l >= 0; l--) {
+            const dx = x - sx[l];
             const dxSq = dx * dx;
-            if (dxSq >= minDistSq) {
-              if (dx > 0) break;
-              continue;
-            }
-            const dy = sy[i] - y;
+            if (dxSq >= minDistSq) break;
+            const dy = sy[l] - y;
             const distSq = dxSq + dy * dy;
             if (distSq < minDistSq) {
               minDistSq = distSq;
-              closestSorted = i;
+              closestSorted = l;
+            }
+          }
+          for (let r = startPtr + 1; r < n; r++) {
+            const dx = sx[r] - x;
+            const dxSq = dx * dx;
+            if (dxSq >= minDistSq) break;
+            const dy = sy[r] - y;
+            const distSq = dxSq + dy * dy;
+            if (distSq < minDistSq) {
+              minDistSq = distSq;
+              closestSorted = r;
             }
           }
           sumX[closestSorted] += x;
