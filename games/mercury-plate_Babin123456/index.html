@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercury Plate - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="mp-shell">
+    <header class="mp-header">
+      <div class="mp-brand">
+        <svg class="mp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+          <circle cx="12" cy="13" r="3" />
+        </svg>
+        <div>
+          <h1>Mercury Plate</h1>
+          <p class="mp-subtitle">Daguerreotype Iodine Fuming &amp; Exposure Darkroom</p>
+        </div>
+      </div>
+      <div class="mp-actions">
+        <button id="mp-help-btn" class="mp-btn mp-btn-ghost" type="button">How to Play</button>
+        <button id="mp-step-btn" class="mp-btn mp-btn-primary" type="button">Advance Stage</button>
+      </div>
+    </header>
+
+    <section class="mp-hud" aria-label="Darkroom telemetry">
+      <div class="mp-stat"><span>Commission</span><strong id="mp-level">1 / 10</strong></div>
+      <div class="mp-stat"><span>Stage</span><strong id="mp-stage">Iodine Fume</strong></div>
+      <div class="mp-stat"><span>Plate Tone</span><strong id="mp-tone">Silver</strong></div>
+      <div class="mp-stat"><span>Contrast</span><strong id="mp-contrast">0%</strong></div>
+    </section>
+
+    <main class="mp-main">
+      <div id="mp-plate" class="mp-plate" aria-label="Daguerreotype copper plate"></div>
+      <p id="mp-hint" class="mp-hint">Stop iodine fuming when the plate reaches Rose-Gold!</p>
+    </main>
+  </div>
+
+  <div id="mp-modal" class="mp-modal" role="dialog" aria-modal="true" aria-labelledby="mp-modal-title" hidden>
+    <div class="mp-modal-card">
+      <div class="mp-modal-head">
+        <h2 id="mp-modal-title">How to Play Mercury Plate</h2>
+        <button id="mp-close-modal" class="mp-btn mp-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Click <strong>Advance Stage</strong> when the iodine-fumed plate hits Rose-Gold, then cap the brass lens at peak exposure to develop crisp 1840s daguerreotypes.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

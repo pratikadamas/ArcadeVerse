@@ -1,0 +1,41 @@
+:root {
+  color-scheme: dark;
+  --mp-bg: #121016;
+  --mp-panel: #1d1a24;
+  --mp-border: #3a3347;
+  --mp-text: #f3effa;
+  --mp-muted: #aba0c2;
+  --mp-accent: #f59e0b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--mp-bg);
+  color: var(--mp-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.mp-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.mp-header, .mp-main { background: var(--mp-panel); border: 1px solid var(--mp-border); border-radius: 14px; padding: 14px; }
+.mp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.mp-brand { display: flex; align-items: center; gap: 12px; }
+.mp-brand h1 { margin: 0; font-size: 1.25rem; }
+.mp-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--mp-muted); }
+.mp-icon { width: 28px; height: 28px; color: var(--mp-accent); }
+.mp-actions { display: flex; gap: 8px; }
+.mp-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.mp-btn-primary { background: var(--mp-accent); color: #1c1204; }
+.mp-btn-ghost { background: transparent; color: var(--mp-text); border-color: var(--mp-border); }
+.mp-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mp-stat { background: var(--mp-panel); border: 1px solid var(--mp-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.mp-stat span { font-size: 0.75rem; color: var(--mp-muted); text-transform: uppercase; }
+.mp-plate { height: 220px; border-radius: 12px; border: 3px solid #64748b; background: #cbd5e1; transition: background 0.25s ease; }
+.mp-hint { margin: 10px 0 0; color: var(--mp-muted); font-size: 0.9rem; }
+.mp-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.mp-modal[hidden] { display: none; }
+.mp-modal-card { width: min(480px, 100%); background: var(--mp-panel); border: 1px solid var(--mp-border); border-radius: 14px; padding: 18px; }
+.mp-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .mp-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
