@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coracle Eddy - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ce-shell">
+    <header class="ce-header">
+      <div class="ce-brand">
+        <svg class="ce-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+        <div>
+          <h1>Coracle Eddy</h1>
+          <p class="ce-subtitle">Single-Paddle Yaw &amp; Whitewater Eddy Ferry</p>
+        </div>
+      </div>
+      <div class="ce-actions">
+        <button id="ce-help-btn" class="ce-btn ce-btn-ghost" type="button">How to Play</button>
+        <button id="ce-restart-btn" class="ce-btn ce-btn-primary" type="button">Reset Run</button>
+      </div>
+    </header>
+
+    <section class="ce-hud" aria-label="River telemetry">
+      <div class="ce-stat"><span>Gorge</span><strong id="ce-level">1 / 10</strong></div>
+      <div class="ce-stat"><span>Eddies Hit</span><strong id="ce-eddies">0</strong></div>
+      <div class="ce-stat"><span>Hull Yaw</span><strong id="ce-yaw">0 deg</strong></div>
+      <div class="ce-stat"><span>Score</span><strong id="ce-score">0</strong></div>
+    </section>
+
+    <main class="ce-main">
+      <canvas id="ce-canvas" width="760" height="360" aria-label="Coracle river canvas"></canvas>
+      <div class="ce-controls">
+        <button id="ce-left" class="ce-btn ce-btn-ghost" type="button">Sweep Left (A)</button>
+        <button id="ce-draw" class="ce-btn ce-btn-primary" type="button">Bow Draw (Space)</button>
+        <button id="ce-right" class="ce-btn ce-btn-ghost" type="button">Sweep Right (D)</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="ce-modal" class="ce-modal" role="dialog" aria-modal="true" aria-labelledby="ce-modal-title" hidden>
+    <div class="ce-modal-card">
+      <div class="ce-modal-head">
+        <h2 id="ce-modal-title">How to Play Coracle Eddy</h2>
+        <button id="ce-close-modal" class="ce-btn ce-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Use <code>A/D</code> (or Left/Right) to counter-sweep your circular coracle yaw and <code>Space</code> for a forward bow draw into calm green eddy pockets.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

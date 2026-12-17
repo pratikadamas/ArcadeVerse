@@ -1,0 +1,11 @@
+{
+  "title": "Coracle Eddy",
+  "category": "arcade",
+  "lucideIcon": "compass",
+  "description": "Paddle a circular coracle across whitewater shear-zone eddy lines using sweep and draw strokes to ferry safely into calm river eddies.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "river", "coracle", "paddling", "physics"],
+  "featured": false
+}
