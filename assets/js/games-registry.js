@@ -2761,6 +2761,25 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "flashlight-crypt_Babin123456",
+    "title": "Flashlight Crypt",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Stealth light-cone puzzle where beam width vs. intensity controls battery drain and freezes lurking shadows.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/flashlight-crypt_Babin123456/index.html",
+    "tags": [
+      "halloween",
+      "stealth",
+      "lighting",
+      "puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "flume-ride",
     "title": "Flume Ride",
     "category": "Puzzle",
@@ -5307,6 +5326,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pour-cascade_Babin123456",
+    "title": "Pour Cascade",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Tactile fluid-pouring rhythm puzzle timing viscous paint streams into color-matched vessels.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pour-cascade_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "fluid",
+      "pouring",
+      "puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "prism-foundry_your-name",
     "title": "Prism Foundry",
     "category": "Puzzle",
@@ -6044,6 +6082,25 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "medium"
+  },
+  {
+    "id": "silk-weaver_Babin123456",
+    "title": "Silk Weaver",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Kinetic cloth-wave arcade game where flowing silk ribbons ripple to carry and launch an acrobatic runner.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/silk-weaver_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "cloth",
+      "waves",
+      "platformer"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "siphon-spillway_babin123456",
@@ -7048,7 +7105,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1216,
+    "commits": 1219,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7277,7 +7334,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Arcade Developer",
     "commits": 1,
-    "gamesCount": 54,
+    "gamesCount": 57,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -7303,6 +7360,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Erosion Weir",
       "Escapement Watch",
       "Ferryman Cross",
+      "Flashlight Crypt",
       "Flywheel Bus",
       "Foundry Ladle",
       "Gantry Crane",
@@ -7325,6 +7383,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Origami Unfold",
       "Pantograph Drafter",
       "Pile Driver",
+      "Pour Cascade",
       "Quadrant Sight",
       "Quarry Blaster",
       "Ribbon Barnstorm",
@@ -7333,6 +7392,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sawmill Carriage",
       "Shard Reflex",
       "Shingle Riven",
+      "Silk Weaver",
       "Siphon Spillway",
       "Sonar Buoy",
       "Thermal Soarer",
