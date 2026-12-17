@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour Cascade — ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="pc-app">
+    <header class="pc-header">
+      <div class="pc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+        <h1>Pour Cascade</h1>
+      </div>
+      <div class="pc-hud">
+        <span id="pc-seq">Sequence 1 / 10</span>
+        <span id="pc-fill">Fill: 0%</span>
+        <button id="pc-help-btn" type="button" class="pc-btn">How to Play</button>
+        <button id="pc-reset-btn" type="button" class="pc-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="pc-main">
+      <canvas id="pc-canvas" width="760" height="380"></canvas>
+      <div class="pc-controls">
+        <button id="pc-pour-btn" type="button" class="pc-btn pc-btn-primary">Hold to Pour (Space)</button>
+      </div>
+    </main>
+
+    <div id="pc-modal" class="pc-modal" hidden>
+      <div class="pc-modal-card" role="dialog" aria-modal="true" aria-labelledby="pc-modal-title">
+        <h2 id="pc-modal-title">How to Play — Pour Cascade</h2>
+        <p>Fill color-matched vessels in sync with the beat across 10 sequences:</p>
+        <ul>
+          <li>Hold <strong>Space</strong> (or the Pour button) when the active spout aligns with the target vessel.</li>
+          <li>Release before overflowing to complete each sequence.</li>
+        </ul>
+        <button id="pc-close-modal" type="button" class="pc-btn pc-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
