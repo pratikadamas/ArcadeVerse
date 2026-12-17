@@ -6827,6 +6827,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "stone-trapetum_Babin123456",
+    "title": "Stone Trapetum",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Adjust basalt olive-millstone clearance to spare bitter pits, stack woven pulp mats evenly, and crank hydraulic screw-press torque.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/stone-trapetum_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "olive-mill",
+      "mechanics",
+      "craft",
+      "harvest"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "subspace-sonar",
     "title": "Subspace Sonar",
     "category": "Action",
@@ -7697,7 +7717,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1296,
+    "commits": 1299,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -7926,7 +7946,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 87,
+    "gamesCount": 88,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8011,6 +8031,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Silk Weaver",
       "Siphon Spillway",
       "Sonar Buoy",
+      "Stone Trapetum",
       "Thermal Soarer",
       "Tidal Bore",
       "Tidal Mill",
