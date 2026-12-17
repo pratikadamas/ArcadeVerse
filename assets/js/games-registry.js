@@ -1412,6 +1412,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "coffer-dam_Babin123456",
+    "title": "Coffer Dam",
+    "category": "Strategy",
+    "lucideIcon": "shield",
+    "description": "Drive sheet-pile cutoff walls into clay strata, balance dewatering wellpoint pumps, and prevent under-seepage piping blowout.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/coffer-dam_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "hydraulics",
+      "cofferdam",
+      "civil",
+      "engineering"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cofferdam-pump_babin123456",
     "title": "Cofferdam Pump",
     "category": "Simulation",
@@ -5795,6 +5815,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "prism-heliostat_Babin123456",
+    "title": "Prism Heliostat",
+    "category": "Puzzle",
+    "lucideIcon": "sun",
+    "description": "Track diurnal sun azimuth and bisect mirror normals onto a central solar-furnace crucible to sustain peak smelting flux.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/prism-heliostat_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "optics",
+      "solar",
+      "heliostat",
+      "mirrors"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "prism-pulse_joitapaul",
     "title": "Prism Pulse: Laser Labyrinth",
     "category": "Puzzle",
@@ -7797,7 +7837,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1312,
+    "commits": 1314,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8026,7 +8066,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 92,
+    "gamesCount": 94,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8053,6 +8093,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Catenary Bridge",
       "Chappe Tower",
       "Chroma Tear",
+      "Coffer Dam",
       "Coracle Eddy",
       "Coral Lagoon",
       "Cork Bark",
@@ -8098,6 +8139,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pile Driver",
       "Pitot Icing",
       "Pour Cascade",
+      "Prism Heliostat",
       "Quadrant Sight",
       "Quarry Blaster",
       "Quoin Press",
