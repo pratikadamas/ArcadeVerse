@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --lc-bg: #111015;
+  --lc-panel: #1b1924;
+  --lc-border: #332e44;
+  --lc-text: #f3effa;
+  --lc-muted: #a99ec2;
+  --lc-accent: #f472b6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--lc-bg);
+  color: var(--lc-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.lc-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.lc-header, .lc-main { background: var(--lc-panel); border: 1px solid var(--lc-border); border-radius: 14px; padding: 14px; }
+.lc-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.lc-brand { display: flex; align-items: center; gap: 12px; }
+.lc-brand h1 { margin: 0; font-size: 1.25rem; }
+.lc-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--lc-muted); }
+.lc-icon { width: 28px; height: 28px; color: var(--lc-accent); }
+.lc-actions, .lc-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.lc-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.lc-btn-primary { background: var(--lc-accent); color: #1f0614; }
+.lc-btn-ghost { background: transparent; color: var(--lc-text); border-color: var(--lc-border); }
+.lc-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.lc-stat { background: var(--lc-panel); border: 1px solid var(--lc-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.lc-stat span { font-size: 0.75rem; color: var(--lc-muted); text-transform: uppercase; }
+#lc-canvas { width: 100%; height: auto; border-radius: 10px; background: #09080c; display: block; margin-bottom: 10px; }
+.lc-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.lc-modal[hidden] { display: none; }
+.lc-modal-card { width: min(480px, 100%); background: var(--lc-panel); border: 1px solid var(--lc-border); border-radius: 14px; padding: 18px; }
+.lc-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .lc-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lacquer Comb - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lc-shell">
+    <header class="lc-header">
+      <div class="lc-brand">
+        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="13.5" cy="6.5" r=".5" />
+          <circle cx="17.5" cy="10.5" r=".5" />
+          <circle cx="8.5" cy="7.5" r=".5" />
+          <circle cx="6.5" cy="12.5" r=".5" />
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+        </svg>
+        <div>
+          <h1>Lacquer Comb</h1>
+          <p class="lc-subtitle">Ebru Carrageenan Sizing &amp; Comb-Wave Marbling</p>
+        </div>
+      </div>
+      <div class="lc-actions">
+        <button id="lc-help-btn" class="lc-btn lc-btn-ghost" type="button">How to Play</button>
+        <button id="lc-rake-btn" class="lc-btn lc-btn-primary" type="button">Rake Comb Pass</button>
+      </div>
+    </header>
+
+    <section class="lc-hud" aria-label="Marbling telemetry">
+      <div class="lc-stat"><span>Endpaper</span><strong id="lc-level">1 / 10</strong></div>
+      <div class="lc-stat"><span>Ox-Gall Drops</span><strong id="lc-drops">0</strong></div>
+      <div class="lc-stat"><span>Comb Passes</span><strong id="lc-passes">0 / 3</strong></div>
+      <div class="lc-stat"><span>Pattern</span><strong id="lc-pat">Nonpareil</strong></div>
+    </section>
+
+    <main class="lc-main">
+      <canvas id="lc-canvas" width="760" height="320" aria-label="Ebru marbling bath"></canvas>
+      <div class="lc-controls">
+        <button id="lc-drop-btn" class="lc-btn lc-btn-ghost" type="button">Drop Pigment</button>
+        <button id="lc-reset-btn" class="lc-btn lc-btn-ghost" type="button">Skim Bath</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="lc-modal" class="lc-modal" role="dialog" aria-modal="true" aria-labelledby="lc-modal-title" hidden>
+    <div class="lc-modal-card">
+      <div class="lc-modal-head">
+        <h2 id="lc-modal-title">How to Play Lacquer Comb</h2>
+        <button id="lc-close-modal" class="lc-btn lc-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Drop ox-gall pigments onto the carrageenan bath, then draw 3 comb passes to complete each archival Ebru marbling pattern.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
