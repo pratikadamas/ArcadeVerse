@@ -7624,5 +7624,65 @@
     "title": "[Enhancement/A11y]: Dev-Mode Heading Hierarchy & Alt/Label Integrity Auditor",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3800",
     "published_at": "2026-12-18T17:50:26.477Z"
+  },
+  {
+    "number": 3801,
+    "title": "[Feature/Physics]: Pure-JS Position-Clamped Verlet Pendulum Chain & Constraint Iteration Bench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3801",
+    "published_at": "2026-12-18T17:51:22.610Z"
+  },
+  {
+    "number": 3802,
+    "title": "[Feature/Physics]: Pure-JS Driven Duffing Nonlinear Oscillator Stroboscopic Phase Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3802",
+    "published_at": "2026-12-18T17:51:28.168Z"
+  },
+  {
+    "number": 3803,
+    "title": "[Feature/Physics]: Pure-JS Quadratic Air-Drag RK2 Midpoint Trajectory & Optimum Angle Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3803",
+    "published_at": "2026-12-18T17:51:33.754Z"
+  },
+  {
+    "number": 3804,
+    "title": "[Feature/Physics]: Pure-JS 1D Courant-Bounded FDTD Plucked Acoustic String Reflector Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3804",
+    "published_at": "2026-12-18T17:51:39.330Z"
+  },
+  {
+    "number": 3805,
+    "title": "[Feature/Physics]: Pure-JS Hertzian Nonlinear Sphere-Plate Contact Deformation & Bounce Duration Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3805",
+    "published_at": "2026-12-18T17:51:44.873Z"
+  },
+  {
+    "number": 3806,
+    "title": "[Feature/Physics]: Pure-JS Newton-Raphson Kepler Equation M = E - e sin(E) Elliptic Orbit Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3806",
+    "published_at": "2026-12-18T17:51:50.396Z"
+  },
+  {
+    "number": 3807,
+    "title": "[Feature/Physics]: Pure-JS Discrete PID Controller with Derivative Kick Guard & Integrator Clamping",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3807",
+    "published_at": "2026-12-18T17:51:55.924Z"
+  },
+  {
+    "number": 3808,
+    "title": "[Feature/Physics]: Pure-JS Rossler Continuous-Time 3D Period-Doubling Cascade Integrator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3808",
+    "published_at": "2026-12-18T17:52:01.453Z"
+  },
+  {
+    "number": 3809,
+    "title": "[Feature/Audio]: Pure-JS Carrier-Modulator Ring Modulation Sum/Difference Sideband Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3809",
+    "published_at": "2026-12-18T17:52:07.049Z"
+  },
+  {
+    "number": 3810,
+    "title": "[Feature/Audio]: Pure-JS Aliasing Foldback & Sinc-Interpolation Resampling Staircase Analyzer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3810",
+    "published_at": "2026-12-18T17:52:12.801Z"
   }
 ]
