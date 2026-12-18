@@ -7564,5 +7564,65 @@
     "title": "[Enhancement/UX]: Game Session Idle-Timeout Prompt Guard Saving CPU on AFK Tabs",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3788",
     "published_at": "2026-12-18T17:45:37.852Z"
+  },
+  {
+    "number": 3791,
+    "title": "[Enhancement/UI]: Interactive Collapsible Genre & Difficulty Icon Legend Strip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3791",
+    "published_at": "2026-12-18T17:49:35.201Z"
+  },
+  {
+    "number": 3792,
+    "title": "[Enhancement/Catalog]: Co-Occurring Tag Affinity Sorter From Active Registry Slice",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3792",
+    "published_at": "2026-12-18T17:49:40.907Z"
+  },
+  {
+    "number": 3793,
+    "title": "[Enhancement/UX]: RFC 4180 Formula-Injection-Safe Play History CSV Exporter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3793",
+    "published_at": "2026-12-18T17:49:46.607Z"
+  },
+  {
+    "number": 3794,
+    "title": "[Enhancement/UX]: Canvas Swipe Direction Angle & Flick Impulse Calibration Pad",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3794",
+    "published_at": "2026-12-18T17:49:52.434Z"
+  },
+  {
+    "number": 3795,
+    "title": "[Enhancement/A11y]: Configurable Virtual Touch D-Pad Deadzone & Sensitivity Slider",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3795",
+    "published_at": "2026-12-18T17:49:58.110Z"
+  },
+  {
+    "number": 3796,
+    "title": "[Enhancement/UX]: Session Improvement Percentage & Streak Margin Chip Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3796",
+    "published_at": "2026-12-18T17:50:03.754Z"
+  },
+  {
+    "number": 3797,
+    "title": "[Enhancement/UX]: Pointer-Velocity Hover Intent Guard Preventing Accidental Popovers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3797",
+    "published_at": "2026-12-18T17:50:09.424Z"
+  },
+  {
+    "number": 3798,
+    "title": "[Enhancement/UX]: Configurable Active-Game Unload Warning Prompt Guard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3798",
+    "published_at": "2026-12-18T17:50:15.091Z"
+  },
+  {
+    "number": 3799,
+    "title": "[Enhancement/UI]: Accessible Windowed Catalog Pagination Controls with Jump Input",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3799",
+    "published_at": "2026-12-18T17:50:20.753Z"
+  },
+  {
+    "number": 3800,
+    "title": "[Enhancement/A11y]: Dev-Mode Heading Hierarchy & Alt/Label Integrity Auditor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3800",
+    "published_at": "2026-12-18T17:50:26.477Z"
   }
 ]
