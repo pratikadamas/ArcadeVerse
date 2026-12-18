@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentCatalogView = "grid";
   try {
     const savedView = localStorage.getItem(CATALOG_VIEW_STORAGE_KEY);
-    if (savedView === "list" || savedView === "grid" || savedView === "floor") {
+    if (savedView === "list" || savedView === "grid") {
       currentCatalogView = savedView;
     }
   } catch (_) {}
@@ -1722,7 +1722,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderGames() {
-    if (window.ArcadeFloor) window.ArcadeFloor.destroy();
     if (catalogVirtualGrid) {
       catalogVirtualGrid.destroy();
       catalogVirtualGrid = null;
@@ -1884,14 +1883,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return a.title.localeCompare(b.title);
       }
     });
-
-    if (currentCatalogView === "floor" && window.ArcadeFloor) {
-      updateResultsCount(filtered.length, isFuzzyFallback);
-      updateFacetSummaryUI();
-      window.ArcadeFloor.render(gamesGrid, filtered);
-      announceToScreenReader(`Arcade floor updated. Showing ${filtered.length} cabinets.`);
-      return;
-    }
 
     // Handle Empty State with Fuzzy Smart Suggestions
     if (filtered.length === 0) {
@@ -3498,7 +3489,6 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (_) {}
       }
       if (closedGameId) {
-        if (window.ArcadeFloor && window.ArcadeFloor.focusGame(closedGameId)) return;
         const fallbackEl = document.querySelector(`.game-card[data-game-id="${closedGameId}"] .btn-play-trigger`) ||
                            document.querySelector(`.game-card[data-game-id="${closedGameId}"]`);
         if (fallbackEl && typeof fallbackEl.focus === "function") {
@@ -5385,7 +5375,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- Catalog Layout Switcher Engine ---
   function setCatalogView(view) {
-    currentCatalogView = view === "floor" && window.ArcadeFloor ? "floor" : view === "list" ? "list" : "grid";
+    currentCatalogView = view === "list" ? "list" : "grid";
     ArcadeStorageResilience.safeSetItem(CATALOG_VIEW_STORAGE_KEY, currentCatalogView);
     for (const button of document.querySelectorAll(".catalog-view-switcher [data-view]")) {
       const active = button.dataset.view === currentCatalogView;
@@ -5403,8 +5393,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (listBtn) {
       listBtn.addEventListener("click", () => setCatalogView("list"));
     }
-    const floorBtn = document.getElementById("view-floor-btn");
-    if (floorBtn) floorBtn.addEventListener("click", () => setCatalogView("floor"));
     setCatalogView(currentCatalogView);
   }
 
