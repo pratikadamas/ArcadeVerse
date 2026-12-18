@@ -7744,5 +7744,65 @@
     "title": "[Feature/Algorithms]: Pure-JS 8-Bit Counting-Pass LSD Radix Sort for Typed Uint32 & Negative Int32",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3820",
     "published_at": "2026-12-18T18:00:10.961Z"
+  },
+  {
+    "number": 3821,
+    "title": "[Feature/Algorithms]: Pure-JS Booth O(N) Lexicographically Minimal Cyclic String Rotation Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3821",
+    "published_at": "2026-12-18T18:09:52.855Z"
+  },
+  {
+    "number": 3822,
+    "title": "[Feature/Algorithms]: Pure-JS Irving O(N^2) Non-Bipartite Stable Roommates Cycle Eliminator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3822",
+    "published_at": "2026-12-18T18:09:58.579Z"
+  },
+  {
+    "number": 3823,
+    "title": "[Feature/Tools]: Pure-JS Unsigned & Signed ZigZag LEB128 64-Bit Varint Bitstream Codec",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3823",
+    "published_at": "2026-12-18T18:10:04.128Z"
+  },
+  {
+    "number": 3824,
+    "title": "[Feature/Tools]: Pure-JS Posit Type-III Tapered Regime-Exponent Float Arithmetic Decoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3824",
+    "published_at": "2026-12-18T18:10:09.824Z"
+  },
+  {
+    "number": 3825,
+    "title": "[Feature/Tools]: Pure-JS Raw Uncompressed BITMAPINFOHEADER & Bottom-Up Row-Padding Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3825",
+    "published_at": "2026-12-18T18:10:15.472Z"
+  },
+  {
+    "number": 3826,
+    "title": "[Feature/Tools]: Pure-JS Reflected vs. Unreflected CRC-16 (Modbus / CCITT-XMODEM) Calculator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3826",
+    "published_at": "2026-12-18T18:10:21.206Z"
+  },
+  {
+    "number": 3827,
+    "title": "[Feature/Tools]: Pure-JS Strict Lexicographic Bencode Dictionary, Byte-String & Integer Codec",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3827",
+    "published_at": "2026-12-18T18:10:26.793Z"
+  },
+  {
+    "number": 3828,
+    "title": "[Feature/Tools]: Pure-JS RFC 4648 Base32 & Crockford Human-Readable Checksum Codec Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3828",
+    "published_at": "2026-12-18T18:10:32.656Z"
+  },
+  {
+    "number": 3829,
+    "title": "[Feature/Tools]: Pure-JS Escaped Multiline INI Section, Comment & Type Coercion Lexer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3829",
+    "published_at": "2026-12-18T18:10:38.300Z"
+  },
+  {
+    "number": 3830,
+    "title": "[Feature/Tools]: Pure-JS Strict SemVer 2.0.0 Comparator, Caret/Tilde Range & Pre-Release Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3830",
+    "published_at": "2026-12-18T18:10:43.972Z"
   }
 ]
