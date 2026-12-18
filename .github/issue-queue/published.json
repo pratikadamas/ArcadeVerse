@@ -7504,5 +7504,65 @@
     "title": "[Enhancement/UI]: Collapsible Milestone Release Notes Filter Banner By Tag",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3778",
     "published_at": "2026-12-18T17:32:43.955Z"
+  },
+  {
+    "number": 3779,
+    "title": "[Enhancement/Catalog]: Deterministic Multi-Key Comparator Preventing Grid Sort Jitter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3779",
+    "published_at": "2026-12-18T17:44:46.414Z"
+  },
+  {
+    "number": 3780,
+    "title": "[Enhancement/UX]: Safe Late-Night 30% Audio Ceiling Preset & Limiter Guard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3780",
+    "published_at": "2026-12-18T17:44:52.177Z"
+  },
+  {
+    "number": 3781,
+    "title": "[Enhancement/UX]: Per-Game Strategy Notes Portable Markdown & JSON Exporter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3781",
+    "published_at": "2026-12-18T17:44:57.940Z"
+  },
+  {
+    "number": 3782,
+    "title": "[Enhancement/UX]: Toggleable Game Controls & Keycap Quick-Legend Modal Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3782",
+    "published_at": "2026-12-18T17:45:03.618Z"
+  },
+  {
+    "number": 3783,
+    "title": "[Enhancement/UX]: Live Active-Session Badge Highlighting Currently Launched Card",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3783",
+    "published_at": "2026-12-18T17:45:09.372Z"
+  },
+  {
+    "number": 3784,
+    "title": "[Enhancement/UX]: Target Points Distance & Required Sessions Calculator Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3784",
+    "published_at": "2026-12-18T17:45:15.026Z"
+  },
+  {
+    "number": 3785,
+    "title": "[Enhancement/UI]: Minimalist Theater Toggle Hiding Non-Essential Modal Header Chrome",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3785",
+    "published_at": "2026-12-18T17:45:20.731Z"
+  },
+  {
+    "number": 3786,
+    "title": "[Enhancement/UI]: Structured Update Log Taxonomy Filter (Games / Audio / Engine)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3786",
+    "published_at": "2026-12-18T17:45:26.532Z"
+  },
+  {
+    "number": 3787,
+    "title": "[Enhancement/UX]: Filtered Registry Subset Encoded Into Compact Query Bookmark",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3787",
+    "published_at": "2026-12-18T17:45:32.216Z"
+  },
+  {
+    "number": 3788,
+    "title": "[Enhancement/UX]: Game Session Idle-Timeout Prompt Guard Saving CPU on AFK Tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3788",
+    "published_at": "2026-12-18T17:45:37.852Z"
   }
 ]
