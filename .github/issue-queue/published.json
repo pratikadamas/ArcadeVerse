@@ -7444,5 +7444,65 @@
     "title": "[Enhancement/UX]: Weekly Session Bar Chart SVG Summarizer From Saved Playtimes",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3768",
     "published_at": "2026-12-18T17:26:29.696Z"
+  },
+  {
+    "number": 3769,
+    "title": "[Enhancement/A11y]: Regional AZERTY / QWERTZ Keyboard Control Hint Translator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3769",
+    "published_at": "2026-12-18T17:31:54.219Z"
+  },
+  {
+    "number": 3770,
+    "title": "[Enhancement/A11y]: HUD Notification Cooldown Throttler & Duplicate Message Collapser",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3770",
+    "published_at": "2026-12-18T17:31:59.653Z"
+  },
+  {
+    "number": 3771,
+    "title": "[Enhancement/UX]: Keyboard-Reorderable Pinned Favorites Quick-Launch Top Strip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3771",
+    "published_at": "2026-12-18T17:32:05.246Z"
+  },
+  {
+    "number": 3772,
+    "title": "[Enhancement/UX]: Zero-Results Smart Filter Relaxation Suggestion Chips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3772",
+    "published_at": "2026-12-18T17:32:10.803Z"
+  },
+  {
+    "number": 3773,
+    "title": "[Enhancement/A11y]: Tab-Revealed Multi-Target Page Landmark Skip Navigation Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3773",
+    "published_at": "2026-12-18T17:32:16.336Z"
+  },
+  {
+    "number": 3774,
+    "title": "[Enhancement/A11y]: Per-Module Saved Preferences Selective Reset Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3774",
+    "published_at": "2026-12-18T17:32:21.879Z"
+  },
+  {
+    "number": 3775,
+    "title": "[Enhancement/Catalog]: Removable Active Criteria Summary Strip With Clear-All Control",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3775",
+    "published_at": "2026-12-18T17:32:27.334Z"
+  },
+  {
+    "number": 3776,
+    "title": "[Enhancement/UX]: Offline Vector Session Summary Poster Exporter & Play Stats Card",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3776",
+    "published_at": "2026-12-18T17:32:32.909Z"
+  },
+  {
+    "number": 3777,
+    "title": "[Enhancement/Catalog]: Non-Repeating Deck Excluder Skipping Last-8 Launched Games",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3777",
+    "published_at": "2026-12-18T17:32:38.415Z"
+  },
+  {
+    "number": 3778,
+    "title": "[Enhancement/UI]: Collapsible Milestone Release Notes Filter Banner By Tag",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3778",
+    "published_at": "2026-12-18T17:32:43.955Z"
   }
 ]
