@@ -7684,5 +7684,65 @@
     "title": "[Feature/Audio]: Pure-JS Aliasing Foldback & Sinc-Interpolation Resampling Staircase Analyzer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3810",
     "published_at": "2026-12-18T17:52:12.801Z"
+  },
+  {
+    "number": 3811,
+    "title": "[Feature/Audio]: Pure-JS Dual-Oscillator Capacitance Heterodyne Beat-Note Locking Bench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3811",
+    "published_at": "2026-12-18T17:59:20.814Z"
+  },
+  {
+    "number": 3812,
+    "title": "[Feature/Audio]: Pure-JS Single-Pole Recursive DC-Blocker Highpass & Offset Estimator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3812",
+    "published_at": "2026-12-18T17:59:26.289Z"
+  },
+  {
+    "number": 3813,
+    "title": "[Feature/Audio]: Pure-JS Sliding-Window RMS Envelope Follower with Hysteresis Noise Gate",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3813",
+    "published_at": "2026-12-18T17:59:31.796Z"
+  },
+  {
+    "number": 3814,
+    "title": "[Feature/Audio]: Pure-JS Sub-Sample Accurate Co-Prime Polyrhythm Ticker (7:5 & 11:8)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3814",
+    "published_at": "2026-12-18T17:59:37.856Z"
+  },
+  {
+    "number": 3815,
+    "title": "[Feature/Algorithms]: Pure-JS Bron-Kerbosch Degeneracy-Pivot Maximal Clique Enumerator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3815",
+    "published_at": "2026-12-18T17:59:43.327Z"
+  },
+  {
+    "number": 3816,
+    "title": "[Feature/Algorithms]: Pure-JS Condensed Meta-Graph Longest Path & Source-Sink Reachability Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3816",
+    "published_at": "2026-12-18T17:59:48.801Z"
+  },
+  {
+    "number": 3817,
+    "title": "[Feature/Algorithms]: Pure-JS Gomory-Hu All-Pairs Edge-Connectivity Equivalent Flow Tree Builder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3817",
+    "published_at": "2026-12-18T17:59:54.418Z"
+  },
+  {
+    "number": 3818,
+    "title": "[Feature/Algorithms]: Pure-JS Deterministic-Seeded Multi-Level Skip List with O(log N) Finger Search",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3818",
+    "published_at": "2026-12-18T17:59:59.858Z"
+  },
+  {
+    "number": 3819,
+    "title": "[Feature/Algorithms]: Pure-JS Augmented Red-Black/Sorted Interval Tree All-Overlaps Range Query Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3819",
+    "published_at": "2026-12-18T18:00:05.471Z"
+  },
+  {
+    "number": 3820,
+    "title": "[Feature/Algorithms]: Pure-JS 8-Bit Counting-Pass LSD Radix Sort for Typed Uint32 & Negative Int32",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3820",
+    "published_at": "2026-12-18T18:00:10.961Z"
   }
 ]
