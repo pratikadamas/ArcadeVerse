@@ -28,7 +28,7 @@
     cardMinGridWidth: 300,
     gridGap: 32, // 2rem = 32px
     listGap: 10.4, // 0.65rem = 10.4px
-    gridEstimatedRowHeight: 460, // approximate height of card + gap in grid mode
+    gridEstimatedRowHeight: 540, // approximate height of card + gap in grid mode
     listEstimatedRowHeight: 80, // approximate height of card + gap in list mode
     bufferRows: 1, // 1 buffer row above and below visible window
     maxDomNodes: 30
@@ -325,15 +325,18 @@
       el.style.transform = 'translate3d(0, ' + topOffset + 'px, 0)';
     } else {
       var gap = DEFAULT_CONFIG.gridGap;
-      // Formula for column percentage and left offset
       if (this.cols > 1) {
-        // total width = 100%, total gaps = (cols - 1) * gap
-        // each card width = (100% - (cols - 1) * gap) / cols
-        var colPercent = 100 / this.cols;
-        var leftOffsetPercent = colIndex * colPercent;
-        var gapOffset = (colIndex * gap) - ((colIndex / this.cols) * (this.cols - 1) * gap);
-        el.style.width = 'calc(' + (100 / this.cols).toFixed(4) + '% - ' + Math.round((gap * (this.cols - 1)) / this.cols) + 'px)';
-        el.style.transform = 'translate3d(' + (colIndex === 0 ? '0px' : 'calc(' + leftOffsetPercent.toFixed(4) + '% + ' + Math.round(gapOffset) + 'px)') + ', ' + topOffset + 'px, 0)';
+        var containerW = (this.container && (this.container.clientWidth || (this.container.getBoundingClientRect && this.container.getBoundingClientRect().width))) || 0;
+        if (containerW > 0) {
+          var colW = Math.floor((containerW - (gap * (this.cols - 1))) / this.cols);
+          var xOffset = colIndex * (colW + gap);
+          el.style.width = colW + 'px';
+          el.style.transform = 'translate3d(' + xOffset + 'px, ' + topOffset + 'px, 0)';
+        } else {
+          el.style.width = 'calc(' + (100 / this.cols).toFixed(4) + '% - ' + Math.round((gap * (this.cols - 1)) / this.cols) + 'px)';
+          var leftPctInCardUnits = colIndex * 100;
+          el.style.transform = 'translate3d(calc(' + leftPctInCardUnits + '% + ' + (colIndex * gap) + 'px), ' + topOffset + 'px, 0)';
+        }
       } else {
         el.style.width = '100%';
         el.style.transform = 'translate3d(0, ' + topOffset + 'px, 0)';

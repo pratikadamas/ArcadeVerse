@@ -66,7 +66,8 @@
         '.magnifier-crosshair::before, .magnifier-crosshair::after { content: ""; position: absolute; background: rgba(0, 240, 255, 0.5); }',
         '.magnifier-crosshair::before { top: 50%; left: 35%; right: 35%; height: 1px; }',
         '.magnifier-crosshair::after { left: 50%; top: 35%; bottom: 35%; width: 1px; }',
-        '.a11y-mag-toolbar { position: fixed; bottom: 20px; left: 20px; background: rgba(13, 17, 23, 0.95); border: 1px solid rgba(0, 240, 255, 0.4); border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; z-index: 99998; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7); font-size: 0.8rem; font-family: inherit; color: #f0f6fc; backdrop-filter: blur(8px); }',
+        '.a11y-mag-toolbar { position: fixed; bottom: 20px; left: 20px; background: rgba(13, 17, 23, 0.95); border: 1px solid rgba(0, 240, 255, 0.4); border-radius: 8px; padding: 6px 12px; display: none; align-items: center; gap: 8px; z-index: 99998; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7); font-size: 0.8rem; font-family: inherit; color: #f0f6fc; backdrop-filter: blur(8px); }',
+        '@media (max-width: 768px) { .a11y-mag-toolbar { bottom: 86px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; } #a11y-magnifier-lens { max-width: 80vw; max-height: 80vw; } }',
         '.a11y-mag-toolbar button { background: #161b22; color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 4px; padding: 4px 8px; font-size: 0.75rem; cursor: pointer; transition: all 0.2s ease; }',
         '.a11y-mag-toolbar button:hover { background: rgba(0, 240, 255, 0.15); border-color: #00f0ff; }',
         '.a11y-mag-toolbar button.active { background: #00f0ff; color: #05070f; font-weight: bold; }'
@@ -130,11 +131,24 @@
       });
     },
 
-    toggle: function () {
-      config.enabled = !config.enabled;
+    isEnabled: function () {
+      return Boolean(config.enabled);
+    },
+
+    setEnabled: function (enabled, silent) {
+      config.enabled = Boolean(enabled);
       this.saveConfig();
       this.updateView();
-      this.announce(config.enabled ? 'Screen magnifier activated' : 'Screen magnifier disabled');
+      if (!silent) {
+        this.announce(config.enabled ? 'Screen magnifier activated' : 'Screen magnifier disabled');
+      }
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('arcadeverse:a11y-magnifier-changed', { detail: { enabled: config.enabled } }));
+      }
+    },
+
+    toggle: function () {
+      this.setEnabled(!config.enabled, false);
     },
 
     cycleZoom: function () {
@@ -163,6 +177,11 @@
     },
 
     updateView: function () {
+      var barEl = document.getElementById('a11y-mag-toolbar');
+      if (barEl) {
+        barEl.style.display = config.enabled ? 'flex' : 'none';
+      }
+
       var toggleBtn = document.getElementById('mag-toggle-btn');
       if (toggleBtn) {
         toggleBtn.className = config.enabled ? 'active' : '';

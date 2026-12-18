@@ -200,3 +200,83 @@
     align-items: flex-start;
   }
 }
+
+@media (max-width: 640px) {
+  .daily-challenge-section {
+    padding: 0 0.75rem;
+    margin: 1.25rem auto 1.75rem;
+  }
+
+  .daily-quest-card {
+    padding: 1.15rem 1rem;
+  }
+
+  .daily-quest-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .daily-quest-title {
+    font-size: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .daily-quest-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .btn-daily-launch {
+    white-space: normal;
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+  }
+}
+
+[data-theme="light"] .daily-quest-card {
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .daily-quest-header {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .daily-badge {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .daily-streak-badge {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+[data-theme="light"] .daily-quest-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .daily-quest-title .accent-text {
+  color: #0284c7;
+  text-shadow: none;
+}
+
+[data-theme="light"] .daily-quest-desc {
+  color: #1e293b;
+}
+
+[data-theme="light"] .daily-quest-desc strong {
+  color: #0f172a;
+}
+
+[data-theme="light"] .countdown-label {
+  color: #475569;
+}
+
+[data-theme="light"] .countdown-clock {
+  color: #0f172a;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}

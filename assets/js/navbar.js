@@ -382,7 +382,243 @@
     });
   }
 
+  // Compact Navbar Overflow & Studios/Tools Organizer
+  function initNavActionsOrganizer() {
+    const navContainer = document.querySelector('#navbar .nav-container') || document.querySelector('.nav-container');
+    const navActions = document.querySelector('#navbar .nav-actions') || document.querySelector('.nav-actions');
+    if (!navContainer || !navActions) return;
+
+    const CORE_ALWAYS_VISIBLE = new Set([
+      'sound-toggle-btn',
+      'theme-toggle-btn',
+      'mobile-menu-btn',
+      'hamburger-btn',
+      'av-labs-menu-wrap',
+      'av-labs-menu-btn'
+    ]);
+
+    const CORE_DESKTOP_IDS = [
+      'a11y-trigger-btn',
+      'theme-studio-trigger-btn',
+      'backup-restore-trigger-btn',
+      'shortcuts-trigger-btn',
+      'hardware-bridge-trigger-btn'
+    ];
+    const CORE_DESKTOP_SET = new Set(CORE_DESKTOP_IDS);
+
+    let wrap = document.getElementById('av-labs-menu-wrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'av-labs-menu-wrap';
+      wrap.className = 'av-labs-menu-wrap';
+
+      const menuBtn = document.createElement('button');
+      menuBtn.type = 'button';
+      menuBtn.id = 'av-labs-menu-btn';
+      menuBtn.className = 'av-labs-menu-btn';
+      menuBtn.setAttribute('aria-haspopup', 'true');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-controls', 'av-labs-popover');
+      menuBtn.setAttribute('aria-label', 'Open Studios, Labs and Tools menu');
+      menuBtn.title = 'Studios & Tools';
+      menuBtn.innerHTML = [
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+        '<rect x="3" y="3" width="7" height="7" rx="1"></rect>',
+        '<rect x="14" y="3" width="7" height="7" rx="1"></rect>',
+        '<rect x="14" y="14" width="7" height="7" rx="1"></rect>',
+        '<rect x="3" y="14" width="7" height="7" rx="1"></rect>',
+        '</svg>',
+        '<span class="av-labs-label">Tools</span>',
+        '<span class="av-labs-badge" id="av-labs-badge">0</span>'
+      ].join('');
+
+      const popover = document.createElement('div');
+      popover.id = 'av-labs-popover';
+      popover.className = 'av-labs-popover';
+      popover.setAttribute('role', 'dialog');
+      popover.setAttribute('aria-label', 'Studios, Labs and Tools');
+      popover.hidden = true;
+      popover.innerHTML = [
+        '<div class="av-labs-popover-header">',
+        '  <span class="av-labs-popover-title">Studios &amp; Tools</span>',
+        '  <button type="button" id="av-labs-close-btn" class="av-labs-close-btn" aria-label="Close Studios &amp; Tools">&times;</button>',
+        '</div>',
+        '<div class="av-labs-grid" id="av-labs-grid"></div>'
+      ].join('');
+
+      wrap.appendChild(menuBtn);
+      wrap.appendChild(popover);
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn && themeBtn.parentElement === navActions) {
+        navActions.insertBefore(wrap, themeBtn);
+      } else {
+        navActions.appendChild(wrap);
+      }
+
+      const setOpen = (open) => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          const mobileDrawer = document.getElementById('mobile-nav-drawer');
+          const mobBtn = document.getElementById('mobile-menu-btn') || document.getElementById('hamburger-btn');
+          if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+            mobileDrawer.classList.remove('open');
+            mobileDrawer.setAttribute('aria-hidden', 'true');
+            if (mobBtn) {
+              mobBtn.classList.remove('active');
+              mobBtn.setAttribute('aria-expanded', 'false');
+            }
+          }
+        }
+      };
+
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(popover.hidden);
+      });
+
+      const closeBtn = document.getElementById('av-labs-close-btn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(false);
+          menuBtn.focus();
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!popover.hidden && !wrap.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+
+    const grid = document.getElementById('av-labs-grid');
+    const badge = document.getElementById('av-labs-badge');
+    if (!grid) return;
+
+    let isRelocating = false;
+    let rafPending = false;
+
+    const getShortLabel = (el) => {
+      const raw = (el.getAttribute('data-av-label') || el.getAttribute('title') || el.getAttribute('aria-label') || el.id || 'Tool')
+        .replace(/\(.*?\)/g, '')
+        .replace(/^Open\s+/i, '')
+        .replace(/^View\s+/i, '')
+        .replace(/^Toggle\s+/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return raw.length > 24 ? raw.slice(0, 22) + '...' : raw;
+    };
+
+    const moveToGrid = (el) => {
+      if (!el || el.parentElement === grid) return;
+      if (!el.getAttribute('data-av-label') && (el.textContent || '').trim() === '') {
+        el.setAttribute('data-av-label', getShortLabel(el));
+      }
+      grid.appendChild(el);
+    };
+
+    const restoreToActions = (el) => {
+      if (!el || el.parentElement === navActions) return;
+      if (wrap.parentElement === navActions) {
+        navActions.insertBefore(el, wrap);
+      } else {
+        navActions.appendChild(el);
+      }
+    };
+
+    const relocate = () => {
+      if (isRelocating) return;
+      isRelocating = true;
+      try {
+        const vw = window.innerWidth || 1280;
+        const directChildren = Array.from(navActions.children);
+
+        // 1. Move dynamically injected studios/labs and secondary utilities into Tools popover
+        for (const child of directChildren) {
+          if (child === wrap) continue;
+          const cid = child.id || '';
+          const isGithubLink = child.tagName === 'A' && child.classList.contains('btn');
+          if (CORE_ALWAYS_VISIBLE.has(cid) || CORE_DESKTOP_SET.has(cid) || isGithubLink) continue;
+          moveToGrid(child);
+        }
+
+        // 2. Restore core desktop utilities when viewport has room, or move to popover on compact viewports
+        for (const id of CORE_DESKTOP_IDS) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          if (vw <= 960) {
+            moveToGrid(el);
+          } else {
+            restoreToActions(el);
+          }
+        }
+
+        // 3. Measure real horizontal fit and move overflowing desktop utilities if navbar still exceeds container
+        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'theme-studio-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
+        const maxAllowedRight = Math.min(vw - 8, navContainer.getBoundingClientRect().right - 12);
+        for (const id of demoteOrder) {
+          const actionsChildren = Array.from(navActions.children);
+          const childOverflows = actionsChildren.some((c) => {
+            if (c.hidden || c.offsetParent === null) return false;
+            return c.getBoundingClientRect().right > maxAllowedRight;
+          });
+          const navOverflow =
+            navContainer.scrollWidth > navContainer.clientWidth + 1 ||
+            navActions.scrollWidth > navActions.clientWidth + 1 ||
+            navActions.getBoundingClientRect().right > maxAllowedRight ||
+            childOverflows;
+          if (!navOverflow) break;
+          const el = document.getElementById(id);
+          if (el && el.parentElement === navActions) {
+            moveToGrid(el);
+          }
+        }
+
+        const count = grid.children.length;
+        if (badge) badge.textContent = String(count);
+        wrap.hidden = count === 0;
+      } finally {
+        isRelocating = false;
+      }
+    };
+
+    const scheduleRelocate = () => {
+      if (isRelocating || rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        relocate();
+      });
+    };
+
+    const observer = new MutationObserver(() => {
+      if (!isRelocating) scheduleRelocate();
+    });
+    observer.observe(navActions, { childList: true });
+
+    window.addEventListener('resize', scheduleRelocate, { passive: true });
+    window.addEventListener('load', scheduleRelocate);
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(scheduleRelocate);
+    }
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(scheduleRelocate).observe(navContainer);
+    }
+    relocate();
+  }
+
   document.addEventListener('DOMContentLoaded', bindPageTransitionLoader);
+  document.addEventListener('DOMContentLoaded', initNavActionsOrganizer);
 
   // Non-intrusive Service Worker Registration for PWA & Offline Shell Support
   if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {

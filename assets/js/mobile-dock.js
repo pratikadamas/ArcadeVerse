@@ -82,6 +82,9 @@
 
     init() {
       if (this.initialized) return;
+      if (!document.getElementById('games-grid') && !document.getElementById('game-search-input')) {
+        return;
+      }
       this.initialized = true;
 
       this.render();

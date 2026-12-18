@@ -9,7 +9,7 @@
  */
 
 // Bump when required shell content changes. Scope keeps sibling installations isolated.
-const CACHE_VERSION = 'arcadeverse-v2';
+const CACHE_VERSION = 'arcadeverse-v3';
 const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(new URL(self.registration.scope).pathname)}:`;
 const SHELL_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-runtime`;
@@ -94,8 +94,11 @@ self.addEventListener('activate', event => {
 });
 
 async function matchActiveCache(request) {
+  const runtime = await caches.open(RUNTIME_CACHE);
+  const runtimeMatch = await runtime.match(request);
+  if (runtimeMatch) return runtimeMatch;
   const shell = await caches.open(SHELL_CACHE);
-  return await shell.match(request) || await (await caches.open(RUNTIME_CACHE)).match(request);
+  return await shell.match(request);
 }
 
 // Dynamic game asset fetch interceptor with LRU cache bucket routing

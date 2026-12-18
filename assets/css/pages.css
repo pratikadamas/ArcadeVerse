@@ -493,6 +493,8 @@
 
 .docs-wrapper {
   max-width: 1400px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 2rem 1.5rem 5rem;
   display: grid;
@@ -617,11 +619,27 @@
 
 .docs-content {
   min-width: 0;
+  max-width: 100%;
 }
 
 .docs-section {
   margin-bottom: 4rem;
   scroll-margin-top: 100px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.docs-section code:not(pre code) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.docs-section-title,
+.docs-lead,
+.docs-paragraph,
+.docs-section li {
+  overflow-wrap: anywhere;
 }
 
 .docs-section:last-child {
@@ -685,6 +703,15 @@
   align-items: flex-start;
   font-size: 0.95rem;
   line-height: 1.6;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.docs-callout > div:not(.docs-callout-icon) {
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .docs-callout-icon {
@@ -732,6 +759,9 @@
   border-radius: var(--radius-md);
   margin: 1.5rem 0;
   overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .code-block-header {
@@ -798,6 +828,10 @@
   font-size: 0.92rem;
   line-height: 1.8;
   color: var(--text-secondary);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
 }
 
 .file-tree-box .folder {
@@ -883,17 +917,24 @@
 /* Architecture Flowchart Cards */
 .arch-grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 1.25rem;
   margin: 1.75rem 0;
+  max-width: 100%;
+  min-width: 0;
 }
 
+.arch-grid-cards > *,
 .arch-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.5rem;
   transition: all 0.25s ease;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
 .arch-card:hover {
@@ -919,12 +960,15 @@
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .arch-card-desc {
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 /* ===================================================
@@ -933,6 +977,8 @@
 
 .legal-container {
   max-width: 1000px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 2rem 1.5rem 5rem;
 }
@@ -945,11 +991,26 @@
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-sm);
   margin-bottom: 2rem;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .legal-section {
   margin-bottom: 2.75rem;
   scroll-margin-top: 100px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.legal-paragraph,
+.legal-list,
+.legal-section a,
+.legal-section code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .legal-section:last-child {
@@ -1070,6 +1131,21 @@
 }
 
 @media (max-width: 640px) {
+  .docs-wrapper {
+    padding: 1.5rem 1rem 4rem;
+    gap: 1.5rem;
+  }
+
+  .docs-section-title {
+    font-size: 1.5rem;
+  }
+
+  .docs-callout {
+    padding: 1rem;
+    gap: 0.65rem;
+    flex-direction: column;
+  }
+
   .page-hero {
     padding: 2.5rem 1rem 1.5rem;
   }
@@ -1124,6 +1200,22 @@
 
   .arch-grid-cards {
     grid-template-columns: 1fr;
+  }
+
+  .arch-card {
+    padding: 1rem;
+  }
+
+  .legal-container {
+    padding: 1.25rem 0.85rem 3.5rem;
+  }
+
+  .legal-card {
+    padding: 1.1rem 0.85rem;
+  }
+
+  .legal-section {
+    padding: 0.9rem 0.75rem;
   }
 }
 
@@ -1328,6 +1420,8 @@ h3:hover .docs-heading-anchor {
 /* Modern Glassmorphic & Sticky Docs Layout */
 .docs-wrapper {
   max-width: 1440px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 2.5rem 2rem 5rem;
   display: grid;

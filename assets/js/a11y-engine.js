@@ -48,6 +48,7 @@
       largeText: false,
       focusHighlight: false,
       audioBeacon: false,
+      magnifier: false,
       defaultGameSpeed: 1.0
     },
     lastFocusedElement: null,
@@ -196,6 +197,13 @@
               </div>
               <input type="checkbox" id="a11y-opt-beacon" class="a11y-checkbox" ${this.prefs.audioBeacon ? 'checked' : ''}>
             </label>
+            <label class="a11y-toggle-row" for="a11y-opt-magnifier">
+              <div>
+                <strong class="a11y-toggle-title">Screen Magnifier Loupe (Alt + M)</strong>
+                <span class="a11y-toggle-sub">Floating 2x-4x zoom loupe with high-contrast &amp; invert lens modes</span>
+              </div>
+              <input type="checkbox" id="a11y-opt-magnifier" class="a11y-checkbox" ${this.prefs.magnifier ? 'checked' : ''}>
+            </label>
             <div class="a11y-toggle-row a11y-select-row">
               <div>
                 <strong class="a11y-toggle-title">Default Game Velocity</strong>
@@ -261,6 +269,14 @@
           if (window.ArcadeAudioBeacon && typeof window.ArcadeAudioBeacon.setEnabled === 'function') {
             window.ArcadeAudioBeacon.setEnabled(this.prefs.audioBeacon);
           }
+        } else if (e.target.id === 'a11y-opt-magnifier') {
+          this.prefs.magnifier = e.target.checked;
+          this.savePrefs();
+          if (window.ScreenMagnifier && typeof window.ScreenMagnifier.setEnabled === 'function') {
+            window.ScreenMagnifier.setEnabled(this.prefs.magnifier);
+          } else if (window.ScreenMagnifier && typeof window.ScreenMagnifier.toggle === 'function') {
+            window.ScreenMagnifier.toggle();
+          }
         } else if (e.target.id === 'a11y-opt-speed') {
           const spd = parseFloat(e.target.value);
           this.prefs.defaultGameSpeed = !isNaN(spd) ? spd : 1.0;
@@ -281,6 +297,16 @@
         }
       });
 
+      // Synchronize with Screen Magnifier shortcut (Alt + M) or floating bar
+      window.addEventListener('arcadeverse:a11y-magnifier-changed', (e) => {
+        if (e.detail && typeof e.detail.enabled === 'boolean') {
+          this.prefs.magnifier = e.detail.enabled;
+          this.savePrefs();
+          const cb = document.getElementById('a11y-opt-magnifier');
+          if (cb) cb.checked = this.prefs.magnifier;
+        }
+      });
+
       // Close on Escape key
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -296,6 +322,11 @@
       const drawer = document.getElementById('a11y-drawer');
       const backdrop = document.getElementById('a11y-backdrop');
       if (drawer && backdrop) {
+        const magCb = document.getElementById('a11y-opt-magnifier');
+        if (magCb && window.ScreenMagnifier && typeof window.ScreenMagnifier.isEnabled === 'function') {
+          magCb.checked = window.ScreenMagnifier.isEnabled();
+          this.prefs.magnifier = magCb.checked;
+        }
         this.lastFocusedElement = document.activeElement;
         drawer.classList.add('active');
         backdrop.classList.add('active');
@@ -335,12 +366,16 @@
         largeText: false,
         focusHighlight: false,
         audioBeacon: false,
+        magnifier: false,
         defaultGameSpeed: 1.0
       };
       this.savePrefs();
       this.applyPrefs();
       if (window.ArcadeAudioBeacon && typeof window.ArcadeAudioBeacon.setEnabled === 'function') {
         window.ArcadeAudioBeacon.setEnabled(false, true);
+      }
+      if (window.ScreenMagnifier && typeof window.ScreenMagnifier.setEnabled === 'function') {
+        window.ScreenMagnifier.setEnabled(false, true);
       }
       document.querySelectorAll('.a11y-checkbox').forEach(cb => { cb.checked = false; });
       const speedSelect = document.getElementById('a11y-opt-speed');
