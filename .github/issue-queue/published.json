@@ -7384,5 +7384,65 @@
     "title": "[Feature/VFX]: 8x8 Character Luminance Block Ramp Curtain Dissolve",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3758",
     "published_at": "2026-12-18T17:15:06.175Z"
+  },
+  {
+    "number": 3759,
+    "title": "[Feature/VFX]: Viewport-Capped Drawer Item Vertical Spring Entrance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3759",
+    "published_at": "2026-12-18T17:25:39.078Z"
+  },
+  {
+    "number": 3760,
+    "title": "[Feature/VFX]: Concentric Dual-Pulse HUD Waypoint Marker Ring",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3760",
+    "published_at": "2026-12-18T17:25:44.682Z"
+  },
+  {
+    "number": 3761,
+    "title": "[Feature/VFX]: Catmull-Rom Width-Tapered Motion Wake Strip Renderer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3761",
+    "published_at": "2026-12-18T17:25:50.281Z"
+  },
+  {
+    "number": 3762,
+    "title": "[Feature/VFX]: Seeded Background Constellation Line & Twinkle Field",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3762",
+    "published_at": "2026-12-18T17:25:55.834Z"
+  },
+  {
+    "number": 3763,
+    "title": "[Feature/VFX]: Bounded Swirling Micro-Particles Orbiting Card Corners",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3763",
+    "published_at": "2026-12-18T17:26:01.425Z"
+  },
+  {
+    "number": 3764,
+    "title": "[Enhancement/Catalog]: Boolean Search Parser Supporting -Exclude Tokens and Exact Quotes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3764",
+    "published_at": "2026-12-18T17:26:07.200Z"
+  },
+  {
+    "number": 3765,
+    "title": "[Enhancement/Catalog]: Pure-SVG Genre Breakdown Donut Ring & Accessible Legend",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3765",
+    "published_at": "2026-12-18T17:26:12.797Z"
+  },
+  {
+    "number": 3766,
+    "title": "[Enhancement/UX]: Play-Time Session Budget Picker (2m / 5m / 15m Quick Launch)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3766",
+    "published_at": "2026-12-18T17:26:18.390Z"
+  },
+  {
+    "number": 3767,
+    "title": "[Enhancement/UX]: Manual Asset Hash & Precache Version Manifest Validator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3767",
+    "published_at": "2026-12-18T17:26:24.098Z"
+  },
+  {
+    "number": 3768,
+    "title": "[Enhancement/UX]: Weekly Session Bar Chart SVG Summarizer From Saved Playtimes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3768",
+    "published_at": "2026-12-18T17:26:29.696Z"
   }
 ]
