@@ -1,0 +1,11 @@
+{
+  "title": "Saltmarsh Peat",
+  "category": "Simulation",
+  "lucideIcon": "sprout",
+  "description": "Restore a blue-carbon coastal saltmarsh by balancing cordgrass root density and tidal sediment accretion to attenuate storm-surge waves.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "ecology", "saltmarsh", "coastal", "carbon"],
+  "featured": false
+}
