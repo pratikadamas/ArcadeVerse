@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cask Cooper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/>
+          <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+          <path d="M3 12a9 3 0 0 0 18 0"/>
+        </svg>
+        <div>
+          <h1>Cask Cooper</h1>
+          <p class="subtitle">Oak Stave Beveling, Croze Groove &amp; Hoop Driver Craft</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Barrel</span><strong id="levelDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Target Bevel</span><strong id="targetDisplay">11.2&deg;</strong></div>
+        <div class="stat"><span>Seal</span><strong id="sealDisplay">Open</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="cooperCanvas" width="900" height="460" aria-label="Oak cask stave and hoop assembly"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="bevelSlider">Stave Bevel (<span id="bevelVal">11.2</span>&deg;)</label>
+          <input id="bevelSlider" type="range" min="6.0" max="18.0" step="0.2" value="11.2" />
+        </div>
+        <div class="control-group">
+          <label for="hoopSlider">Hoop Drive (<span id="hoopVal">65</span>%)</label>
+          <input id="hoopSlider" type="range" min="20" max="100" step="5" value="65" />
+        </div>
+        <div class="btn-group">
+          <button id="testBtn" class="btn btn-primary" type="button">Water Test Cask (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Cask Cooper</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Match Stave Bevel to Target Bevel (&plusmn;0.4&deg;) and drive the iron hoops to 75–95% so the oak cask holds water without weeping.</p>
+        <ul>
+          <li><strong>Water Test Cask:</strong> Press <strong>Water Test Cask</strong> or <code>Space</code> once sealed!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "title": "Cask Cooper",
+  "category": "Puzzle",
+  "lucideIcon": "cylinder",
+  "description": "Craft watertight oak casks by beveling stave joint angles, cutting the croze groove, and driving galvanized iron hoops tight.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "cooperage", "woodworking", "craft", "geometry"],
+  "featured": false
+}
