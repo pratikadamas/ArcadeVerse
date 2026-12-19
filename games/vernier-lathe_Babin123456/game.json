@@ -1,0 +1,11 @@
+{
+  "title": "Vernier Lathe",
+  "category": "Simulation",
+  "lucideIcon": "settings",
+  "description": "Turn precision threads on an engine lathe: compensate for leadscrew backlash and engage the half-nut lever on the exact thread-chasing dial mark.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "machining", "lathe", "vernier", "threading"],
+  "featured": false
+}

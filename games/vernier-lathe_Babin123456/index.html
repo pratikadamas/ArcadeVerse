@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vernier Lathe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <div>
+          <h1>Vernier Lathe</h1>
+          <p class="subtitle">Backlash Compensation &amp; Thread-Chasing Dial Sync</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Pass</span><strong id="passDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Target TPI</span><strong id="tpiDisplay">16 TPI</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="latheCanvas" width="900" height="460" aria-label="Engine lathe chuck and thread chasing dial"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="infeedSlider">Cross-Slide Infeed (<span id="infeedVal">0.015</span> in)</label>
+          <input id="infeedSlider" type="range" min="0.005" max="0.040" step="0.005" value="0.015" />
+        </div>
+        <div class="btn-group">
+          <button id="engageBtn" class="btn btn-primary" type="button">Engage Half-Nut (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Vernier Lathe</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Cut clean multi-pass threads without cross-threading by engaging the half-nut on the exact thread-chasing dial mark.</p>
+        <ul>
+          <li><strong>Thread-Chasing Dial:</strong> Wait until the rotating dial needle aligns with the green index mark at the top.</li>
+          <li><strong>Cross-Slide Infeed:</strong> Keep depth-of-cut between 0.010–0.025 in to avoid tool chatter.</li>
+          <li><strong>Engage Half-Nut:</strong> Press <strong>Engage Half-Nut</strong> or <code>Space</code>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
