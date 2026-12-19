@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hologram Slit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/>
+          <path d="M12 20v2"/>
+          <path d="m4.93 4.93 1.41 1.41"/>
+          <path d="m17.66 17.66 1.41 1.41"/>
+          <path d="M2 12h2"/>
+          <path d="M20 12h2"/>
+        </svg>
+        <div>
+          <h1>Hologram Slit</h1>
+          <p class="subtitle">Split-Beam Spatial Filter Pinhole Alignment</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Plate</span><strong id="levelDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Fringe Lock</span><strong id="lockDisplay">Drifting</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="optCanvas" width="900" height="460" aria-label="Optical bench spatial filter"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="pinSlider">Pinhole Y-Offset (<span id="pinVal">0</span> um)</label>
+          <input id="pinSlider" type="range" min="-40" max="40" step="2" value="0" />
+        </div>
+        <div class="btn-group">
+          <button id="exposeBtn" class="btn btn-primary" type="button">Expose Plate (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Hologram Slit</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Center the spatial filter pinhole onto the laser focal waist (&plusmn;4 um) so interference fringes lock sharply, then expose the holographic plate.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
