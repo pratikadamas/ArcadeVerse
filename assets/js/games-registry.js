@@ -4616,6 +4616,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "lime-slaker_Babin123456",
+    "title": "Lime Slaker",
+    "category": "Simulation",
+    "lucideIcon": "flame",
+    "description": "Slake quicklime (CaO) into smooth masonry lime putty by balancing water addition rate against exothermic steam-flash and scorching.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/lime-slaker_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "chemistry",
+      "lime",
+      "masonry",
+      "thermodynamics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lineman-grid_babin123456",
     "title": "Lineman Grid",
     "category": "Strategy",
@@ -6959,6 +6979,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sandcast-bronze_Babin123456",
+    "title": "Sandcast Bronze",
+    "category": "Simulation",
+    "lucideIcon": "flame",
+    "description": "Ram greensand cope-and-drag flasks, size the sprue choke, and place shrinkage risers to cast sound bronze parts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/sandcast-bronze_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "foundry",
+      "sandcasting",
+      "bronze",
+      "metallurgy"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "sawmill-carriage_babin123456",
     "title": "Sawmill Carriage",
     "category": "Simulation",
@@ -7673,6 +7713,26 @@ const GAMES_REGISTRY = [
       "ceramics",
       "kiln",
       "glaze",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "terrazzo-grinder_Babin123456",
+    "title": "Terrazzo Grinder",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pilot a planetary diamond-segment terrazzo floor polisher through grit progressions while managing water slurry and dust control.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/terrazzo-grinder_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "terrazzo",
+      "polishing",
+      "grinding",
       "craft"
     ],
     "stars": 25,
@@ -8497,7 +8557,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1347,
+    "commits": 1352,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8726,7 +8786,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 126,
+    "gamesCount": 129,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8807,6 +8867,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Lacquer Comb",
       "Lens Morph",
       "LiDAR Bathymetry",
+      "Lime Slaker",
       "Lockjaw Truss",
       "Mercury Plate",
       "Optical Telegraph",
@@ -8831,6 +8892,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Saffron Harvest",
       "Salvage Bell",
       "Sand Clock",
+      "Sandcast Bronze",
       "Sawmill Carriage",
       "Shard Reflex",
       "Shingle Riven",
@@ -8845,6 +8907,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Stone Trapetum",
       "Tactile Braille",
       "Terracotta Glaze",
+      "Terrazzo Grinder",
       "Thermal Soarer",
       "Tidal Bore",
       "Tidal Mill",
