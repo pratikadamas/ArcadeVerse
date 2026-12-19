@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altimeter Aneroid</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 14 4-4"/>
+          <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+        </svg>
+        <div>
+          <h1>Altimeter Aneroid</h1>
+          <p class="subtitle">Kollsman Pressure Drift &amp; Ridge Cloud-Ceiling Navigation</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Leg</span><strong id="legDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Ridge QNH</span><strong id="qnhDisplay">29.92 inHg</strong></div>
+        <div class="stat"><span>Clearance</span><strong id="clearDisplay">Safe</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="ridgeCanvas" width="900" height="460" aria-label="Mountain ridge cloud ceiling profile"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="qnhSlider">Kollsman Setting (<span id="qnhVal">29.92</span> inHg)</label>
+          <input id="qnhSlider" type="range" min="28.80" max="30.90" step="0.02" value="29.92" />
+        </div>
+        <div class="btn-group">
+          <button id="flyBtn" class="btn btn-primary" type="button">Cross Ridge (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Altimeter Aneroid</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Match your Kollsman Setting to the Ridge QNH (&plusmn;0.04 inHg) before crossing each mountain ridge under the cloud ceiling.</p>
+        <ul>
+          <li><strong>Cross Ridge:</strong> Press <strong>Cross Ridge</strong> or <code>Space</code>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
