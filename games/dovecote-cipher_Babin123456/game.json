@@ -1,0 +1,11 @@
+{
+  "title": "Dovecote Cipher",
+  "category": "Strategy",
+  "lucideIcon": "send",
+  "description": "Route carrier-pigeon micro-capsule relays across mountain ridges, dodging headwinds, peregrine patrols, and decoy coops.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "routing", "wind", "pigeon", "relay"],
+  "featured": false
+}

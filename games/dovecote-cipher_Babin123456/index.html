@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dovecote Cipher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" x2="11" y1="2" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        <div>
+          <h1>Dovecote Cipher</h1>
+          <p class="subtitle">Carrier-Pigeon Micro-Capsule Relay &amp; Wind Routing</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Relay</span><strong id="relayDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Crosswind</span><strong id="windDisplay">+8 kt</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="skyCanvas" width="900" height="460" aria-label="Ridge pigeon relay flight map"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="headingSlider">Flight Heading (<span id="headVal">0</span>&deg;)</label>
+          <input id="headingSlider" type="range" min="-35" max="35" step="1" value="0" />
+        </div>
+        <div class="btn-group">
+          <button id="launchBtn" class="btn btn-primary" type="button">Release Pigeon (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Dovecote Cipher</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Compensate for ridge crosswinds by setting Flight Heading so the carrier pigeon lands at the target dovecote, avoiding peregrine zones.</p>
+        <ul>
+          <li><strong>Release Pigeon:</strong> Press <strong>Release Pigeon</strong> or <code>Space</code>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
