@@ -271,6 +271,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "ashlar-vault_Babin123456",
+    "title": "Ashlar Vault",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Place cut-stone voussoirs, balance abutment buttress mass, and strike the timber centering so the catenary line of thrust stays inside the middle third.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/ashlar-vault_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "architecture",
+      "masonry",
+      "statics",
+      "arch"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "asteroid-miner_babin",
     "title": "Asteroid Miner: Deep Space Extraction",
     "category": "Arcade",
@@ -590,6 +610,26 @@ const GAMES_REGISTRY = [
     "path": "games/bell-foundry_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bellfoundry-mold_Babin123456",
+    "title": "Bellfoundry Mold",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Cast and tune bronze cathedral bells: balance 78/22 copper-tin alloy pour temperature, vent loam-core gas bubbles, and shave modal partials to target pitch.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/bellfoundry-mold_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "foundry",
+      "acoustics",
+      "metallurgy",
+      "craft"
     ],
     "stars": 25,
     "featured": false
@@ -4420,6 +4460,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "lidar-bathymetry_Babin123456",
+    "title": "LiDAR Bathymetry",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Pilot an airborne dual-wavelength green/IR bathymetric LiDAR scanner to deconvolve water-surface and seabed echoes across submerged reef shoals.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/lidar-bathymetry_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "lidar",
+      "bathymetry",
+      "optics",
+      "reef"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lighthouse-lens_babin",
     "title": "Lighthouse Fresnel",
     "category": "Arcade",
@@ -8197,7 +8257,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1331,
+    "commits": 1334,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8426,7 +8486,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 111,
+    "gamesCount": 114,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8438,12 +8498,14 @@ const CONTRIBUTORS_REGISTRY = [
       "Analemma Dial",
       "Anemometer Watch",
       "Archimedes Screw",
+      "Ashlar Vault",
       "Astrolabe Navigator",
       "Astrolabe Sight",
       "Ballast Trim",
       "Basalt Columns",
       "Bascule Ferry",
       "Bell Foundry",
+      "Bellfoundry Mold",
       "Bellows Organ",
       "Blacksmith Tongs",
       "Bog Iron",
@@ -8498,6 +8560,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Koto Bridge",
       "Lacquer Comb",
       "Lens Morph",
+      "LiDAR Bathymetry",
       "Lockjaw Truss",
       "Mercury Plate",
       "Optical Telegraph",
