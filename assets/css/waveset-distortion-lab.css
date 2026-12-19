@@ -1,0 +1,48 @@
+.ws-shell {
+  background: #130f1a;
+  border: 1px solid #2e2340;
+  border-radius: 12px;
+  padding: 16px;
+  color: #f3e8ff;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ws-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ws-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.ws-badge {
+  background: #7e22ce;
+  color: #faf5ff;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.ws-canvas {
+  width: 100%;
+  height: auto;
+  background: #09060d;
+  border: 1px solid #2e2340;
+  border-radius: 8px;
+  display: block;
+}
+.ws-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: #c4b5fd;
+}
+.ws-controls input[type="range"] {
+  accent-color: #a855f7;
+  cursor: pointer;
+}
