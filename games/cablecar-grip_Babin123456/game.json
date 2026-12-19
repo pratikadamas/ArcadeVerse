@@ -1,0 +1,11 @@
+{
+  "title": "Cablecar Grip",
+  "category": "Arcade",
+  "lucideIcon": "train",
+  "description": "Grip and release the endless-haulage underground cable on steep San Francisco hill grades, ring the brass bell, and brake cleanly.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "cablecar", "transit", "physics", "timing"],
+  "featured": false
+}

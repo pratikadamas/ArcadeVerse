@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cablecar Grip - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cg-shell">
+    <header class="cg-header">
+      <div class="cg-brand">
+        <svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="16" rx="2" />
+          <path d="M4 11h16" />
+          <path d="M12 3v8" />
+          <circle cx="8" cy="15" r="1" />
+          <circle cx="16" cy="15" r="1" />
+        </svg>
+        <div>
+          <h1>Cablecar Grip</h1>
+          <p class="cg-subtitle">Hill Grade Haulage Grip &amp; Bumper Coasting</p>
+        </div>
+      </div>
+      <div class="cg-actions">
+        <button id="cg-help-btn" class="cg-btn cg-btn-ghost" type="button">How to Play</button>
+        <button id="cg-grip-btn" class="cg-btn cg-btn-primary" type="button">Grip Cable (Space)</button>
+      </div>
+    </header>
+
+    <section class="cg-hud" aria-label="Cablecar telemetry">
+      <div class="cg-stat"><span>Hill</span><strong id="cg-level">1 / 10</strong></div>
+      <div class="cg-stat"><span>Speed</span><strong id="cg-speed">0 mph</strong></div>
+      <div class="cg-stat"><span>Distance</span><strong id="cg-dist">0 m</strong></div>
+      <div class="cg-stat"><span>Grip</span><strong id="cg-grip">Released</strong></div>
+    </section>
+
+    <main class="cg-main">
+      <div class="cg-controls">
+        <button id="cg-brake-btn" class="cg-btn cg-btn-ghost" type="button">Track Brake (B)</button>
+        <button id="cg-restart-btn" class="cg-btn cg-btn-ghost" type="button">Reset Line</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="cg-modal" class="cg-modal" role="dialog" aria-modal="true" aria-labelledby="cg-modal-title" hidden>
+    <div class="cg-modal-card">
+      <div class="cg-modal-head">
+        <h2 id="cg-modal-title">How to Play Cablecar Grip</h2>
+        <button id="cg-close-modal" class="cg-btn cg-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Toggle <strong>Grip Cable (Space)</strong> to latch onto the moving underground rope and climb 10 San Francisco hill grades, using Track Brake (B) on descents.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
