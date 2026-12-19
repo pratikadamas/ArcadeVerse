@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harp Regulating</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <div>
+          <h1>Harp Regulating</h1>
+          <p class="subtitle">Pedal-Harp Brass Fork Disk Let-Off &amp; Buzz Silencer</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Octave</span><strong id="levelDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Target</span><strong id="targetDisplay">440.0 Hz</strong></div>
+        <div class="stat"><span>Buzz</span><strong id="buzzDisplay">High</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="harpCanvas" width="900" height="470" aria-label="Harp fork disk mechanism"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="diskSlider">Upper Fork Disk Angle (<span id="diskVal">0</span>&deg;)</label>
+          <input id="diskSlider" type="range" min="-25" max="25" step="1" value="0" />
+        </div>
+        <div class="control-group">
+          <label for="pinSlider">Lower Let-Off Pin (<span id="pinVal">0</span>&deg;)</label>
+          <input id="pinSlider" type="range" min="-25" max="25" step="1" value="0" />
+        </div>
+        <div class="btn-group">
+          <button id="pluckBtn" class="btn btn-primary" type="button">Pluck String (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Harp Regulating</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Align the upper brass fork disk and lower let-off pin so the harp string rings cleanly with zero harmonic buzz.</p>
+        <ul>
+          <li><strong>Upper Fork Disk &amp; Lower Pin:</strong> Adjust both angles until the string alignment indicator turns green (Clean).</li>
+          <li><strong>Pluck String:</strong> Press <strong>Pluck String</strong> or <code>Space</code> to audition the Web Audio harp chime and advance to the next octave!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
