@@ -1,0 +1,11 @@
+{
+  "title": "Sluice Lockage",
+  "category": "Strategy",
+  "lucideIcon": "ship",
+  "description": "Operate a multi-chamber canal lock flight: equalize water levels with culvert sluice valves, open miter gates, and guide barge convoys safely uphill.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "canal", "hydraulics", "locks", "logistics"],
+  "featured": false
+}
