@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendulum Seismograph</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <div>
+          <h1>Pendulum Seismograph</h1>
+          <p class="subtitle">Smoked-Paper Stylus Damping &amp; P/S-Wave Lag Isolation</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Quake</span><strong id="quakeDisplay">1 / 10</strong></div>
+        <div class="stat"><span>True Lag</span><strong id="trueLagDisplay">12.0 s</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="seismoCanvas" width="900" height="460" aria-label="Smoked-paper seismograph drum"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="dampSlider">Magnetic Damping (<span id="dampVal">0.70</span>)</label>
+          <input id="dampSlider" type="range" min="0.10" max="1.20" step="0.05" value="0.70" />
+        </div>
+        <div class="control-group">
+          <label for="lagSlider">Measured S-P Lag (<span id="lagVal">12.0</span> s)</label>
+          <input id="lagSlider" type="range" min="4.0" max="24.0" step="0.5" value="12.0" />
+        </div>
+        <div class="btn-group">
+          <button id="logBtn" class="btn btn-primary" type="button">Log Epicenter (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Pendulum Seismograph</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Tune magnetic damping near critical (0.65–0.85) so the smoked-paper trace cleanly separates the P-wave and S-wave arrivals, then match Measured S-P Lag to True Lag.</p>
+        <ul>
+          <li><strong>Log Epicenter:</strong> Press <strong>Log Epicenter</strong> or <code>Space</code> once damping and lag are aligned!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
