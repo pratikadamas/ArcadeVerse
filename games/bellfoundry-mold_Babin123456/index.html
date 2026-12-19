@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bellfoundry Mold</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+        </svg>
+        <div>
+          <h1>Bellfoundry Mold</h1>
+          <p class="subtitle">Bronze Alloy Pour, Degassing &amp; Partial Tuning</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Commission</span><strong id="levelDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Target</span><strong id="targetDisplay">261.6 Hz</strong></div>
+        <div class="stat"><span>Current</span><strong id="currentDisplay">274.0 Hz</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="foundryCanvas" width="900" height="480" aria-label="Bellfoundry mold cross-section"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="tempSlider">Pour Temp (<span id="tempVal">1120</span> C)</label>
+          <input id="tempSlider" type="range" min="980" max="1240" step="10" value="1120" />
+        </div>
+        <div class="control-group">
+          <label for="ventSlider">Vent Riser Flow (<span id="ventVal">60</span>%)</label>
+          <input id="ventSlider" type="range" min="20" max="100" step="5" value="60" />
+        </div>
+        <div class="btn-group">
+          <button id="pourBtn" class="btn btn-primary" type="button">Pour &amp; Cast</button>
+          <button id="shaveBtn" class="btn btn-secondary" type="button">Shave Lip (-2 Hz)</button>
+          <button id="strikeBtn" class="btn btn-secondary" type="button">Strike Bell</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Bellfoundry Mold</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Cast defect-free bronze bells and tune their fundamental partial to the commission's target frequency.</p>
+        <ul>
+          <li><strong>Step 1 — Pour &amp; Cast:</strong> Set Pour Temp near 1120 C and Vent Flow high enough to purge trapped gas bubbles from the loam core.</li>
+          <li><strong>Step 2 — Shave &amp; Tune:</strong> After casting, click <strong>Shave Lip (-2 Hz)</strong> to pare bronze from the inner soundbow until Current Hz matches Target Hz within &plusmn;2 Hz.</li>
+          <li><strong>Step 3 — Strike Bell:</strong> Audition the Web Audio bell partial chime and lock in the commission!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
