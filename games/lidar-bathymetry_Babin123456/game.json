@@ -1,0 +1,11 @@
+{
+  "title": "LiDAR Bathymetry",
+  "category": "Simulation",
+  "lucideIcon": "waves",
+  "description": "Pilot an airborne dual-wavelength green/IR bathymetric LiDAR scanner to deconvolve water-surface and seabed echoes across submerged reef shoals.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "lidar", "bathymetry", "optics", "reef"],
+  "featured": false
+}
