@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flax Retting - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fr-shell">
+    <header class="fr-header">
+      <div class="fr-brand">
+        <svg class="fr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+        <div>
+          <h1>Flax Retting</h1>
+          <p class="fr-subtitle">Dew-Pond Pectin Dissolution &amp; Scutching Clearance</p>
+        </div>
+      </div>
+      <div class="fr-actions">
+        <button id="fr-help-btn" class="fr-btn fr-btn-ghost" type="button">How to Play</button>
+        <button id="fr-scutch-btn" class="fr-btn fr-btn-primary" type="button" disabled>Scutch Bundle</button>
+      </div>
+    </header>
+
+    <section class="fr-hud" aria-label="Retting telemetry">
+      <div class="fr-stat"><span>Batch</span><strong id="fr-level">1 / 10</strong></div>
+      <div class="fr-stat"><span>Pectin Softness</span><strong id="fr-pectin">0%</strong></div>
+      <div class="fr-stat"><span>Blade Gap</span><strong id="fr-gap">4 mm</strong></div>
+      <div class="fr-stat"><span>Fiber Yield</span><strong id="fr-yield">0%</strong></div>
+    </section>
+
+    <main class="fr-main">
+      <div class="fr-sliders">
+        <label>Pond Soak Days: <strong id="fr-days-val">6</strong><input id="fr-days" type="range" min="1" max="14" value="6" /></label>
+        <label>Scutching Clearance (mm): <strong id="fr-gap-val">4</strong><input id="fr-gap-in" type="range" min="1" max="8" value="4" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="fr-modal" class="fr-modal" role="dialog" aria-modal="true" aria-labelledby="fr-modal-title" hidden>
+    <div class="fr-modal-card">
+      <div class="fr-modal-head">
+        <h2 id="fr-modal-title">How to Play Flax Retting</h2>
+        <button id="fr-close-modal" class="fr-btn fr-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Set Pond Soak Days between 7-10 and Scutching Clearance between 3-5 mm to achieve 85%+ Fiber Yield without rotting the bast fibers.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
