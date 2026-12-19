@@ -1,0 +1,11 @@
+{
+  "title": "Sandcast Bronze",
+  "category": "Simulation",
+  "lucideIcon": "flame",
+  "description": "Ram greensand cope-and-drag flasks, size the sprue choke, and place shrinkage risers to cast sound bronze parts.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "foundry", "sandcasting", "bronze", "metallurgy"],
+  "featured": false
+}
