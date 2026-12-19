@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelton Bucket</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <div>
+          <h1>Pelton Bucket</h1>
+          <p class="subtitle">Impulse Turbine Needle-Nozzle &amp; Splitter Efficiency</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Head</span><strong id="headDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Efficiency</span><strong id="effDisplay">92%</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="peltonCanvas" width="900" height="460" aria-label="Pelton impulse wheel and needle nozzle"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="needleSlider">Needle Valve (<span id="needleVal">55</span>%)</label>
+          <input id="needleSlider" type="range" min="15" max="95" step="5" value="55" />
+        </div>
+        <div class="btn-group">
+          <button id="genBtn" class="btn btn-primary" type="button">Lock Grid Sync (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Pelton Bucket</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Tune the Needle Valve so the Pelton wheel peripheral speed matches half the water jet velocity (&ge;85% efficiency).</p>
+        <ul>
+          <li><strong>Lock Grid Sync:</strong> Press <strong>Lock Grid Sync</strong> or <code>Space</code> when Efficiency is green!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
