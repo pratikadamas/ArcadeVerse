@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidepool Microbe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        <div>
+          <h1>Tidepool Microbe</h1>
+          <p class="subtitle">Intertidal Salinity, UV &amp; Copepod Food-Web Sim</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Tide Cycle</span><strong id="cycleDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Salinity</span><strong id="salDisplay">35 ppt</strong></div>
+        <div class="stat"><span>Copepods</span><strong id="popDisplay">24</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="poolCanvas" width="900" height="480" aria-label="Tidepool microbe ecosystem"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="shadeSlider">Kelp Canopy Shade (<span id="shadeVal">40</span>%)</label>
+          <input id="shadeSlider" type="range" min="0" max="90" step="5" value="40" />
+        </div>
+        <div class="btn-group">
+          <button id="freshBtn" class="btn btn-secondary" type="button">Freshwater Mist (-3 ppt)</button>
+          <button id="nutrientBtn" class="btn btn-primary" type="button">Seed Phytoplankton</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Tidepool Microbe</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Keep the tidepool's copepod population thriving across 10 diurnal tide cycles.</p>
+        <ul>
+          <li><strong>Evaporation &amp; Salinity:</strong> Low tide UV warming concentrates salt. Raise <em>Kelp Canopy Shade</em> or mist freshwater to keep salinity between 28–40 ppt.</li>
+          <li><strong>Food Web:</strong> Click <strong>Seed Phytoplankton</strong> (or press <code>Space</code>) to feed swimming copepods.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
