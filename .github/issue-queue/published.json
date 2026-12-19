@@ -8044,5 +8044,65 @@
     "title": "[Feature/Audio]: Pure-JS Zero-Phase Forward-Backward SOS Biquad Butterworth Filter",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3883",
     "published_at": "2026-12-19T12:14:29.002Z"
+  },
+  {
+    "number": 3884,
+    "title": "[Feature/Audio]: Pure-JS Wiener Entropy Spectral Flatness & 85% Power Rolloff Analyzer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3884",
+    "published_at": "2026-12-19T12:15:41.992Z"
+  },
+  {
+    "number": 3885,
+    "title": "[Feature/Audio]: Pure-JS Levinson-Durbin Autocorrelation LPC Formant Envelope Estimator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3885",
+    "published_at": "2026-12-19T12:15:47.412Z"
+  },
+  {
+    "number": 3886,
+    "title": "[Feature/Graphics]: Pure-JS Geohash Base32 & 2D Morton Z-Order Bit-Interleave Codec",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3886",
+    "published_at": "2026-12-19T12:15:52.921Z"
+  },
+  {
+    "number": 3887,
+    "title": "[Feature/Graphics]: Pure-JS Xiaolin Wu Anti-Aliased Line & Midpoint Ellipse Rasterizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3887",
+    "published_at": "2026-12-19T12:15:58.375Z"
+  },
+  {
+    "number": 3888,
+    "title": "[Feature/Graphics]: Pure-JS Amanatides-Woo Exact 2D/3D Voxel Grid DDA Ray Traverser",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3888",
+    "published_at": "2026-12-19T12:16:03.875Z"
+  },
+  {
+    "number": 3889,
+    "title": "[Feature/VFX]: Procedural Lichtenberg Branching Lightning Arc Strike Renderer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3889",
+    "published_at": "2026-12-19T12:16:09.443Z"
+  },
+  {
+    "number": 3890,
+    "title": "[Feature/VFX]: Hexagonal Honeycomb Ripple Cascade Cell Illuminator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3890",
+    "published_at": "2026-12-19T12:16:14.894Z"
+  },
+  {
+    "number": 3891,
+    "title": "[Feature/VFX]: Procedural Suminagashi Water-Drop Marble Ink Ring Transition",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3891",
+    "published_at": "2026-12-19T12:16:20.378Z"
+  },
+  {
+    "number": 3892,
+    "title": "[Feature/VFX]: Time-Bounded Film Burn & Sprocket Gate Jitter Reel Transition",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3892",
+    "published_at": "2026-12-19T12:16:25.809Z"
+  },
+  {
+    "number": 3893,
+    "title": "[Feature/VFX]: Spinning Zoetrope Slit-Shutter Rotational Sequence Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3893",
+    "published_at": "2026-12-19T12:16:31.323Z"
   }
 ]
