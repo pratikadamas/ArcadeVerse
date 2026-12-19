@@ -1,0 +1,47 @@
+.psh-shell {
+  background: #0a171a;
+  border: 1px solid #1b3b42;
+  border-radius: 12px;
+  padding: 16px;
+  color: #e6fffb;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.psh-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.psh-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.psh-badge {
+  background: #0f766e;
+  color: #ccfbf1;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.psh-canvas {
+  width: 100%;
+  height: auto;
+  background: #040c0e;
+  border: 1px solid #1b3b42;
+  border-radius: 8px;
+  display: block;
+}
+.psh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: #84c5be;
+}
+.psh-controls input[type="range"] {
+  accent-color: #2dd4bf;
+  cursor: pointer;
+}
