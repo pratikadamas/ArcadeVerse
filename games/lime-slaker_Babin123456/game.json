@@ -1,0 +1,11 @@
+{
+  "title": "Lime Slaker",
+  "category": "Simulation",
+  "lucideIcon": "flame",
+  "description": "Slake quicklime (CaO) into smooth masonry lime putty by balancing water addition rate against exothermic steam-flash and scorching.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "chemistry", "lime", "masonry", "thermodynamics"],
+  "featured": false
+}
