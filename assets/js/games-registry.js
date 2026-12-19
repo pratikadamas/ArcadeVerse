@@ -4898,6 +4898,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "metronome-pendulum_Babin123456",
+    "title": "Metronome Pendulum",
+    "category": "Rhythm",
+    "lucideIcon": "clock",
+    "description": "Tune twin brass clock pendulums on a shared wooden beam to lock Huygens sympathetic polyrhythms (3:2, 4:3, 5:4) with Web Audio escapement ticks.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/metronome-pendulum_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "polyrhythm",
+      "pendulum",
+      "huygens",
+      "music"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "micro-sculptor_hrshjswniii",
     "title": "Micro-Sculptor",
     "category": "Arcade",
@@ -5918,6 +5938,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pelton-bucket_Babin123456",
+    "title": "Pelton Bucket",
+    "category": "Simulation",
+    "lucideIcon": "zap",
+    "description": "Tune needle-nozzle jet velocity and twin-bucket splitter wheel speed to maximize impulse turbine efficiency without penstock water-hammer surge.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pelton-bucket_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "turbine",
+      "hydro",
+      "pelton",
+      "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pendulum-escapement_babin123456",
     "title": "Pendulum Escapement",
     "category": "Puzzle",
@@ -6923,6 +6963,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "saltmarsh-peat_Babin123456",
+    "title": "Saltmarsh Peat",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Restore a blue-carbon coastal saltmarsh by balancing cordgrass root density and tidal sediment accretion to attenuate storm-surge waves.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/saltmarsh-peat_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "ecology",
+      "saltmarsh",
+      "coastal",
+      "carbon"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "salvage-bell_Babin123456",
     "title": "Salvage Bell",
     "category": "Strategy",
@@ -7654,6 +7714,26 @@ const GAMES_REGISTRY = [
       "accessibility",
       "tactile",
       "education"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "tannery-bark_Babin123456",
+    "title": "Tannery Bark",
+    "category": "Strategy",
+    "lucideIcon": "layers",
+    "description": "Graduate oak-bark tannin liquor pit strengths across rawhide soaking cycles to tan supple leather without grain case-hardening.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/tannery-bark_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "tannery",
+      "leather",
+      "chemistry",
+      "craft"
     ],
     "stars": 25,
     "featured": false
@@ -8557,7 +8637,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1352,
+    "commits": 1356,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8786,7 +8866,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 129,
+    "gamesCount": 133,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8870,10 +8950,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Lime Slaker",
       "Lockjaw Truss",
       "Mercury Plate",
+      "Metronome Pendulum",
       "Optical Telegraph",
       "Ore Stamp",
       "Origami Unfold",
       "Pantograph Drafter",
+      "Pelton Bucket",
       "Pendulum Seismograph",
       "Pewter Spin",
       "Pile Driver",
@@ -8890,6 +8972,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Rivet Forge",
       "Rope Walk",
       "Saffron Harvest",
+      "Saltmarsh Peat",
       "Salvage Bell",
       "Sand Clock",
       "Sandcast Bronze",
@@ -8906,6 +8989,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Stained Lead",
       "Stone Trapetum",
       "Tactile Braille",
+      "Tannery Bark",
       "Terracotta Glaze",
       "Terrazzo Grinder",
       "Thermal Soarer",
