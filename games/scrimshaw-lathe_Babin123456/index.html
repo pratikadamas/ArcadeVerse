@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrimshaw Lathe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <div>
+          <h1>Scrimshaw Lathe</h1>
+          <p class="subtitle">Rose-Engine Guilloche Rosette &amp; Burin Rhythm Craft</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Rosette</span><strong id="rosetteDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Streak</span><strong id="streakDisplay">0</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="roseCanvas" width="900" height="460" aria-label="Guilloche rosette chuck"></canvas>
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button id="cutBtn" class="btn btn-primary" type="button">Cut Lobe on Beat (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Scrimshaw Lathe</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Press <strong>Cut Lobe on Beat</strong> (or <code>Space</code>) when the rotating chuck marker passes the top green burin index to engrave clean guilloche lobes.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
