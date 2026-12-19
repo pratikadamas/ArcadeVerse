@@ -352,14 +352,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const CACHE_KEY = "arcadeverse_contributors_cache_v2";
   const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
+  function normalizeGithubHandle(rawHandle) {
+    if (typeof rawHandle !== "string") return "";
+    let clean = rawHandle.trim();
+    if (!clean) return "";
+    clean = clean.replace(/^https?:\/\/(www\.)?github\.com\//i, "");
+    clean = clean.replace(/^@+/, "");
+    clean = clean.split(/[/?#]/)[0].trim();
+    return clean;
+  }
+
   // Strict Contributor JSON Schema Validation & Self-Healing Engine (#582)
   function validateAndHealContributor(raw) {
     if (!raw || typeof raw !== "object") return null;
 
     // Required fields: login / github must be a non-empty string
-    const login = typeof raw.login === "string" && raw.login.trim()
+    const rawLogin = typeof raw.login === "string" && raw.login.trim()
       ? raw.login.trim()
       : (typeof raw.github === "string" && raw.github.trim() ? raw.github.trim() : null);
+    const login = normalizeGithubHandle(rawLogin);
 
     if (!login) {
       console.warn("[LeaderboardSchema] Discarded invalid record missing login:", raw);
@@ -403,9 +414,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof CONTRIBUTORS_REGISTRY === "undefined" || !Array.isArray(CONTRIBUTORS_REGISTRY)) return;
 
     contributorsData = CONTRIBUTORS_REGISTRY.map(regUser => {
+      const regHandleLower = normalizeGithubHandle(regUser.github || "").toLowerCase();
       let userGames = [];
       if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-        userGames = GAMES_REGISTRY.filter(g => g && g.github && g.github.toLowerCase() === (regUser.github || "").toLowerCase());
+        userGames = GAMES_REGISTRY.filter(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === regHandleLower);
       }
       const registeredTitles = userGames.map(g => g.title);
       const fallbackTitles = (regUser.contributions || []).filter(c => c && c !== "Quality & Platform Contribution");
@@ -432,8 +444,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
       GAMES_REGISTRY.forEach(game => {
         if (!game || !game.github) return;
-        const ghLower = game.github.toLowerCase();
-        const existing = contributorsData.find(c => c.login && c.login.toLowerCase() === ghLower);
+        const ghLower = normalizeGithubHandle(game.github).toLowerCase();
+        if (!ghLower) return;
+        const existing = contributorsData.find(c => c.login && normalizeGithubHandle(c.login).toLowerCase() === ghLower);
         if (existing) {
           if (!existing.games.includes(game.title)) {
             existing.games.push(game.title);
