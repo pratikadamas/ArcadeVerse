@@ -879,6 +879,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "cablecar-grip_Babin123456",
+    "title": "Cablecar Grip",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Grip and release the endless-haulage underground cable on steep San Francisco hill grades, ring the brass bell, and brake cleanly.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/cablecar-grip_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "cablecar",
+      "transit",
+      "physics",
+      "timing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cairn-trail_babin123456",
     "title": "Cairn Trail",
     "category": "Arcade",
@@ -3112,6 +3132,26 @@ const GAMES_REGISTRY = [
       "stealth",
       "lighting",
       "puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "flax-retting_Babin123456",
+    "title": "Flax Retting",
+    "category": "Strategy",
+    "lucideIcon": "layers",
+    "description": "Time dew-pond bacterial pectin dissolution and calibrate wooden scutching blade clearance to maximize bast-fiber tensile yield.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/flax-retting_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "linen",
+      "flax",
+      "textile",
+      "craft"
     ],
     "stars": 25,
     "featured": false
@@ -6623,6 +6663,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "saffron-harvest_Babin123456",
+    "title": "Saffron Harvest",
+    "category": "Arcade",
+    "lucideIcon": "sparkles",
+    "description": "Pluck crimson crocus stigmas during the cool dawn window before midday petal wilt degrades essential safranal grade.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/saffron-harvest_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "harvest",
+      "saffron",
+      "timing",
+      "botany"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "salvage-bell_Babin123456",
     "title": "Salvage Bell",
     "category": "Strategy",
@@ -7805,6 +7865,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "verdigris-patina_Babin123456",
+    "title": "Verdigris Patina",
+    "category": "Simulation",
+    "lucideIcon": "sparkles",
+    "description": "Control acetic-vapor misting and humidity cycles on architectural copper domes to oxidize cuprite into even brochantite verdigris.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/verdigris-patina_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "chemistry",
+      "copper",
+      "patina",
+      "architecture"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "volt-vector",
     "title": "Volt Vector",
     "category": "Action",
@@ -8117,7 +8197,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1327,
+    "commits": 1331,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8346,7 +8426,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 107,
+    "gamesCount": 111,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8368,6 +8448,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Blacksmith Tongs",
       "Bog Iron",
       "Brine Shrimp",
+      "Cablecar Grip",
       "Camera Obscura",
       "Camphor Skiff",
       "Canal Sluice",
@@ -8390,6 +8471,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Ferryman Cross",
       "Fibreloom Shuttle",
       "Flashlight Crypt",
+      "Flax Retting",
       "Flint Knapper",
       "Flywheel Bus",
       "Foucault Ring",
@@ -8435,6 +8517,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Ribbon Barnstorm",
       "Rivet Forge",
       "Rope Walk",
+      "Saffron Harvest",
       "Salvage Bell",
       "Sand Clock",
       "Sawmill Carriage",
@@ -8456,6 +8539,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Torsion Skein",
       "Trestle Pile",
       "Vellum Frame",
+      "Verdigris Patina",
       "Waggle Dance",
       "Water Clock",
       "Will-o-Wisp Fen"
