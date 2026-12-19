@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permafrost Bore</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="2" x2="22" y1="12" y2="12"/>
+          <line x1="12" x2="12" y1="2" y2="22"/>
+          <path d="m20 16-4-4 4-4"/>
+          <path d="m4 8 4 4-4 4"/>
+          <path d="m16 4-4 4-4-4"/>
+          <path d="m8 20 4-4 4 4"/>
+        </svg>
+        <div>
+          <h1>Permafrost Bore</h1>
+          <p class="subtitle">Thermosyphon Ground-Freezing &amp; Piling Stability</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Season</span><strong id="seasonDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Core Temp</span><strong id="tempDisplay">-4.5 C</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="frostCanvas" width="900" height="460" aria-label="Arctic permafrost piling cross-section"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="finSlider">Radiator Fin Charge (<span id="finVal">60</span>%)</label>
+          <input id="finSlider" type="range" min="15" max="100" step="5" value="60" />
+        </div>
+        <div class="btn-group">
+          <button id="freezeBtn" class="btn btn-primary" type="button">Lock Piling (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Permafrost Bore</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Keep Core Temp below -2.0 C using Radiator Fin Charge so the permafrost piling stays frozen.</p>
+        <ul>
+          <li><strong>Lock Piling:</strong> Press <strong>Lock Piling</strong> or <code>Space</code>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
