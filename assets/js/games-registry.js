@@ -112,6 +112,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "altimeter-baric_Babin123456",
+    "title": "Altimeter Baric",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Calibrate an aneroid barometer capsule's hysteresis lag against Kollsman window pressure drift to keep mountain ridge altitude readings accurate.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/altimeter-baric_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "aviation",
+      "barometer",
+      "altimeter",
+      "calibration"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "amber-fossil_Babin123456",
     "title": "Amber Fossil",
     "category": "Puzzle",
@@ -7070,6 +7090,26 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "sluice-lockage_Babin123456",
+    "title": "Sluice Lockage",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate a multi-chamber canal lock flight: equalize water levels with culvert sluice valves, open miter gates, and guide barge convoys safely uphill.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/sluice-lockage_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canal",
+      "hydraulics",
+      "locks",
+      "logistics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "solar-flare_babin",
     "title": "Solar Flare: Stellar Shield Defense",
     "category": "Arcade",
@@ -7636,6 +7676,26 @@ const GAMES_REGISTRY = [
     "path": "games/tide-sculptor_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "tidepool-microbe_Babin123456",
+    "title": "Tidepool Microbe",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance an intertidal rocky tidepool through diurnal flood and ebb cycles: regulate salinity, UV warming, and phytoplankton nutrients to sustain copepods.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/tidepool-microbe_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "ecology",
+      "tidepool",
+      "plankton",
+      "marine"
     ],
     "stars": 25,
     "featured": false
@@ -8257,7 +8317,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1334,
+    "commits": 1337,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8486,7 +8546,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 114,
+    "gamesCount": 117,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8494,6 +8554,7 @@ const CONTRIBUTORS_REGISTRY = [
     "contributions": [
       "Acoustic Fork",
       "Airlock Valve",
+      "Altimeter Baric",
       "Amber Fossil",
       "Analemma Dial",
       "Anemometer Watch",
@@ -8591,6 +8652,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Silk Weaver",
       "Siphon Spillway",
       "Slate Splitter",
+      "Sluice Lockage",
       "Sonar Buoy",
       "Stained Lead",
       "Stone Trapetum",
@@ -8599,6 +8661,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Thermal Soarer",
       "Tidal Bore",
       "Tidal Mill",
+      "Tidepool Microbe",
       "Torsion Skein",
       "Trestle Pile",
       "Vellum Frame",
