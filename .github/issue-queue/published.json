@@ -7984,5 +7984,65 @@
     "title": "[New Game]: 'Picket Fence' — Tensioned wire-twister and mortised chestnut pale fencing anchoring steep pasture slopes cleanly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3873",
     "published_at": "2026-12-19T12:12:07.611Z"
+  },
+  {
+    "number": 3874,
+    "title": "[Feature/Algorithms]: Pure-JS Tonelli-Shanks Modular Square Root & Montgomery Exp Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3874",
+    "published_at": "2026-12-19T12:13:40.073Z"
+  },
+  {
+    "number": 3875,
+    "title": "[Feature/Algorithms]: Pure-JS Disjoint Sparse Table Arbitrary Associative Semigroup Query Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3875",
+    "published_at": "2026-12-19T12:13:45.534Z"
+  },
+  {
+    "number": 3876,
+    "title": "[Feature/Algorithms]: Pure-JS Bitap Shift-Or Bit-Parallel Fuzzy Pattern & k-Errors Matcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3876",
+    "published_at": "2026-12-19T12:13:50.963Z"
+  },
+  {
+    "number": 3877,
+    "title": "[Feature/Algorithms]: Pure-JS Hirschberg Linear-Space LCS Diff Alignment Reconstructor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3877",
+    "published_at": "2026-12-19T12:13:56.374Z"
+  },
+  {
+    "number": 3878,
+    "title": "[Feature/Algorithms]: Pure-JS Boyer-Moore Majority Vote & Count-Min Sketch Estimator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3878",
+    "published_at": "2026-12-19T12:14:01.793Z"
+  },
+  {
+    "number": 3879,
+    "title": "[Feature/Physics]: Pure-JS Velocity-Verlet N-Body Central Force & Runge-Lenz Orbit Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3879",
+    "published_at": "2026-12-19T12:14:07.224Z"
+  },
+  {
+    "number": 3880,
+    "title": "[Feature/Physics]: Pure-JS Symplectic Verlet Rigid Polygon SAT Impulse Resolver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3880",
+    "published_at": "2026-12-19T12:14:12.675Z"
+  },
+  {
+    "number": 3881,
+    "title": "[Feature/Physics]: Pure-JS 1D Advection-Diffusion TVD Van-Leer Flux-Limiter Finite Volume Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3881",
+    "published_at": "2026-12-19T12:14:18.124Z"
+  },
+  {
+    "number": 3882,
+    "title": "[Feature/Physics]: Pure-JS Stochastic Euler-Maruyama & Milstein Geometric Brownian Path Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3882",
+    "published_at": "2026-12-19T12:14:23.577Z"
+  },
+  {
+    "number": 3883,
+    "title": "[Feature/Audio]: Pure-JS Zero-Phase Forward-Backward SOS Biquad Butterworth Filter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3883",
+    "published_at": "2026-12-19T12:14:29.002Z"
   }
 ]
