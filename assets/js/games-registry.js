@@ -1175,6 +1175,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "cask-cooper_Babin123456",
+    "title": "Cask Cooper",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Craft watertight oak casks by beveling stave joint angles, cutting the croze groove, and driving galvanized iron hoops tight.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/cask-cooper_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "cooperage",
+      "woodworking",
+      "craft",
+      "geometry"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "catapult-counterpoise_babin",
     "title": "Catapult Counterpoise",
     "category": "Physics",
@@ -4168,6 +4188,26 @@ const GAMES_REGISTRY = [
     "path": "games/jib-derrick_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "jib-topping_Babin123456",
+    "title": "Jib Topping",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance a sheerlegs floating barge crane's topping-lift boom angle and counterweight ballast against deck buoyancy heel during heavy marine lifts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/jib-topping_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "crane",
+      "maritime",
+      "buoyancy",
+      "statics"
     ],
     "stars": 25,
     "featured": false
@@ -8457,7 +8497,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1344,
+    "commits": 1347,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8686,7 +8726,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 124,
+    "gamesCount": 126,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8718,6 +8758,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Canal Sluice",
       "Capstan Breakwater",
       "Capstan Winch",
+      "Cask Cooper",
       "Catenary Bridge",
       "Chappe Tower",
       "Charcoal Clamp",
@@ -8757,6 +8798,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Ion Thruster",
       "Jackscrew Lift",
       "Jib Derrick",
+      "Jib Topping",
       "Joust Lance",
       "Keelhauler Reef",
       "Kelvin Dropper",
