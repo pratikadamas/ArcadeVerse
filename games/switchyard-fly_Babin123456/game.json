@@ -1,0 +1,11 @@
+{
+  "title": "Switchyard Fly",
+  "category": "Arcade",
+  "lucideIcon": "train",
+  "description": "Operate a gravity classification hump yard by throwing switches and applying rail retarders so rolling freight cars couple softly on target tracks.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "railway", "switchyard", "gravity", "timing"],
+  "featured": false
+}
