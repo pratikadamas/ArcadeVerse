@@ -8104,5 +8104,65 @@
     "title": "[Feature/VFX]: Spinning Zoetrope Slit-Shutter Rotational Sequence Overlay",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3893",
     "published_at": "2026-12-19T12:16:31.323Z"
+  },
+  {
+    "number": 3894,
+    "title": "[Feature/VFX]: Isometric Sand-Dune Wind Erosion & Contour Drift Particle Veil",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3894",
+    "published_at": "2026-12-19T12:18:47.824Z"
+  },
+  {
+    "number": 3895,
+    "title": "[Feature/VFX]: Pooled Iron-Filings Magnetic Dipole Alignment Field Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3895",
+    "published_at": "2026-12-19T12:18:53.291Z"
+  },
+  {
+    "number": 3896,
+    "title": "[Feature/VFX]: Mechanical Nixie-Tube Cold-Cathode Digit Crossfade Glow Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3896",
+    "published_at": "2026-12-19T12:18:58.715Z"
+  },
+  {
+    "number": 3897,
+    "title": "[Feature/VFX]: Time-Bounded Thermochromic Liquid-Crystal Temperature Halo Reveal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3897",
+    "published_at": "2026-12-19T12:19:04.164Z"
+  },
+  {
+    "number": 3898,
+    "title": "[Feature/VFX]: Paper-Tear Jagged Deckled Edge Split Reveal Animator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3898",
+    "published_at": "2026-12-19T12:19:09.574Z"
+  },
+  {
+    "number": 3899,
+    "title": "[Enhancement/UX]: Deterministic Game Session Seed Share Code Generator & Parser",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3899",
+    "published_at": "2026-12-19T12:19:14.989Z"
+  },
+  {
+    "number": 3900,
+    "title": "[Enhancement/UX]: Keyboard-First Quick Category Jumper & Cycle Stepper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3900",
+    "published_at": "2026-12-19T12:19:20.434Z"
+  },
+  {
+    "number": 3901,
+    "title": "[Enhancement/UX]: Catalog Empty-State Recovery Filter Suggestion Builder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3901",
+    "published_at": "2026-12-19T12:19:25.860Z"
+  },
+  {
+    "number": 3902,
+    "title": "[Enhancement/UI]: Numeric Milestone Progress Ring SVG Arc & Percent Formatter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3902",
+    "published_at": "2026-12-19T12:19:31.344Z"
+  },
+  {
+    "number": 3903,
+    "title": "[Enhancement/UI]: Compact Relative Play-Duration Badge Formatter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3903",
+    "published_at": "2026-12-19T12:19:36.823Z"
   }
 ]
