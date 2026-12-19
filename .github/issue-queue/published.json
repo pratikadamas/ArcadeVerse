@@ -8164,5 +8164,65 @@
     "title": "[Enhancement/UI]: Compact Relative Play-Duration Badge Formatter",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3903",
     "published_at": "2026-12-19T12:19:36.823Z"
+  },
+  {
+    "number": 3904,
+    "title": "[Enhancement/A11y]: Configurable Focus-Order Skip-Link Target Validator Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3904",
+    "published_at": "2026-12-19T12:36:07.224Z"
+  },
+  {
+    "number": 3905,
+    "title": "[Enhancement/A11y]: Color-Blind Safe Categorical Palette Contrast Checker Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3905",
+    "published_at": "2026-12-19T12:36:12.693Z"
+  },
+  {
+    "number": 3906,
+    "title": "[Enhancement/A11y]: Pointer Hold-Duration Accidental Click Debouncer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3906",
+    "published_at": "2026-12-19T12:36:18.151Z"
+  },
+  {
+    "number": 3907,
+    "title": "[Feature/Tools]: Pure-JS RFC 4180 Quoted CSV Dialect Sniffer & Field Escaper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3907",
+    "published_at": "2026-12-19T12:36:23.601Z"
+  },
+  {
+    "number": 3908,
+    "title": "[Feature/Tools]: Pure-JS RFC 6901 JSON Pointer Escape/Resolve/Parent Evaluator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3908",
+    "published_at": "2026-12-19T12:36:29.032Z"
+  },
+  {
+    "number": 3909,
+    "title": "[Feature/Tools]: Pure-JS IEEE-754 Half-Precision (FP16) Binary16 Bitfield Codec",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3909",
+    "published_at": "2026-12-19T12:36:34.460Z"
+  },
+  {
+    "number": 3910,
+    "title": "[Feature/Tools]: Pure-JS RFC 3492 Bootstring & Internationalized Domain Punycode Codec",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3910",
+    "published_at": "2026-12-19T12:36:39.852Z"
+  },
+  {
+    "number": 3911,
+    "title": "[Feature/Tools]: Pure-JS RFC 3986 Percent-Encoder & Canonical Query-Param Sorter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3911",
+    "published_at": "2026-12-19T12:36:45.295Z"
+  },
+  {
+    "number": 3912,
+    "title": "[Feature/Tools]: Pure-JS ISO-8601 Duration (PnYnMnDTnHnMnS) Parser & Converter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3912",
+    "published_at": "2026-12-19T12:36:50.696Z"
+  },
+  {
+    "number": 3913,
+    "title": "[Feature/Tools]: Pure-JS LZSS Sliding-Window Backreference Distance-Length Encoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3913",
+    "published_at": "2026-12-19T12:36:56.125Z"
   }
 ]
