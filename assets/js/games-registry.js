@@ -1083,6 +1083,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "capstan-breakwater_Babin123456",
+    "title": "Capstan Breakwater",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Wind heavy iron harbor chains across a tidal estuary using twin capstans to absorb surging storm bores without snapping links.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/capstan-breakwater_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "harbor",
+      "maritime",
+      "capstan",
+      "waves"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "capstan-warp_pratik",
     "title": "Capstan Warp",
     "category": "Puzzle",
@@ -5858,6 +5878,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "pendulum-seismograph_Babin123456",
+    "title": "Pendulum Seismograph",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Calibrate a mechanical smoked-paper pendulum seismograph's magnetic damping and drum speed to isolate P-wave and S-wave arrival lag.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pendulum-seismograph_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "seismology",
+      "geophysics",
+      "waves",
+      "pendulum"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pendulum-swing",
     "title": "Pendulum Swing",
     "category": "Physics",
@@ -6017,6 +6057,26 @@ const GAMES_REGISTRY = [
       "sextant",
       "celestial",
       "marine"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "plumb-stonemason_Babin123456",
+    "title": "Plumb Stonemason",
+    "category": "Puzzle",
+    "lucideIcon": "layers",
+    "description": "Level cut-limestone ashlar courses with a brass plumb bob and gauge uniform lime-putty mortar joints across 10 masonry courses.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/plumb-stonemason_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "masonry",
+      "stonemason",
+      "leveling",
+      "craft"
     ],
     "stars": 25,
     "featured": false
@@ -8185,6 +8245,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "weir-flashboards_Babin123456",
+    "title": "Weir Flashboards",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Stage wooden spillway flashboards and release pin-boards ahead of incoming storm inflow to shave reservoir flood crests safely.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/weir-flashboards_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "hydraulics",
+      "spillway",
+      "flood",
+      "reservoir"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "weir-gate_babin",
     "title": "Weir Gate",
     "category": "Simulation",
@@ -8377,7 +8457,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1340,
+    "commits": 1344,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8606,7 +8686,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 120,
+    "gamesCount": 124,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8636,6 +8716,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Camera Obscura",
       "Camphor Skiff",
       "Canal Sluice",
+      "Capstan Breakwater",
       "Capstan Winch",
       "Catenary Bridge",
       "Chappe Tower",
@@ -8690,10 +8771,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Ore Stamp",
       "Origami Unfold",
       "Pantograph Drafter",
+      "Pendulum Seismograph",
       "Pewter Spin",
       "Pile Driver",
       "Pitot Icing",
       "Plumb Sextant",
+      "Plumb Stonemason",
       "Pour Cascade",
       "Prism Heliostat",
       "Quadrant Sight",
@@ -8731,6 +8814,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Vernier Lathe",
       "Waggle Dance",
       "Water Clock",
+      "Weir Flashboards",
       "Will-o-Wisp Fen"
     ]
   },
