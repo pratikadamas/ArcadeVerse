@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdigris Patina - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="vp-shell">
+    <header class="vp-header">
+      <div class="vp-brand">
+        <svg class="vp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9z" />
+        </svg>
+        <div>
+          <h1>Verdigris Patina</h1>
+          <p class="vp-subtitle">Copper Dome Acetic-Vapor Oxidation Simulator</p>
+        </div>
+      </div>
+      <div class="vp-actions">
+        <button id="vp-help-btn" class="vp-btn vp-btn-ghost" type="button">How to Play</button>
+        <button id="vp-next-btn" class="vp-btn vp-btn-primary" type="button" disabled>Seal Dome</button>
+      </div>
+    </header>
+
+    <section class="vp-hud" aria-label="Oxidation telemetry">
+      <div class="vp-stat"><span>Dome</span><strong id="vp-level">1 / 10</strong></div>
+      <div class="vp-stat"><span>Oxide Stage</span><strong id="vp-stage">Cuprite</strong></div>
+      <div class="vp-stat"><span>Evenness</span><strong id="vp-even">0%</strong></div>
+      <div class="vp-stat"><span>Runoff Risk</span><strong id="vp-run">Low</strong></div>
+    </section>
+
+    <main class="vp-main">
+      <div class="vp-sliders">
+        <label>Acetic Mist: <strong id="vp-mist-val">5</strong><input id="vp-mist" type="range" min="1" max="10" value="5" /></label>
+        <label>Humidity (%): <strong id="vp-hum-val">65</strong><input id="vp-hum" type="range" min="20" max="95" value="65" /></label>
+      </div>
+    </main>
+  </div>
+
+  <div id="vp-modal" class="vp-modal" role="dialog" aria-modal="true" aria-labelledby="vp-modal-title" hidden>
+    <div class="vp-modal-card">
+      <div class="vp-modal-head">
+        <h2 id="vp-modal-title">How to Play Verdigris Patina</h2>
+        <button id="vp-close-modal" class="vp-btn vp-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Keep Acetic Mist between 4-6 and Humidity between 60-80% to oxidize cuprite evenly into brochantite green patina without streak runoff.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

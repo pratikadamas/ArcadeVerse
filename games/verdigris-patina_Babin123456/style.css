@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --vp-bg: #071412;
+  --vp-panel: #0e2420;
+  --vp-border: #1d473f;
+  --vp-text: #e8faf6;
+  --vp-muted: #8bc4b9;
+  --vp-accent: #2dd4bf;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--vp-bg);
+  color: var(--vp-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.vp-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.vp-header, .vp-main { background: var(--vp-panel); border: 1px solid var(--vp-border); border-radius: 14px; padding: 14px; }
+.vp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.vp-brand { display: flex; align-items: center; gap: 12px; }
+.vp-brand h1 { margin: 0; font-size: 1.25rem; }
+.vp-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--vp-muted); }
+.vp-icon { width: 28px; height: 28px; color: var(--vp-accent); }
+.vp-actions { display: flex; gap: 8px; }
+.vp-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.vp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.vp-btn-primary { background: var(--vp-accent); color: #04221e; }
+.vp-btn-ghost { background: transparent; color: var(--vp-text); border-color: var(--vp-border); }
+.vp-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.vp-stat { background: var(--vp-panel); border: 1px solid var(--vp-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.vp-stat span { font-size: 0.75rem; color: var(--vp-muted); text-transform: uppercase; }
+.vp-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.vp-sliders label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.vp-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.vp-modal[hidden] { display: none; }
+.vp-modal-card { width: min(480px, 100%); background: var(--vp-panel); border: 1px solid var(--vp-border); border-radius: 14px; padding: 18px; }
+.vp-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .vp-hud, .vp-sliders { grid-template-columns: 1fr; } }
