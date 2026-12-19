@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weir Flashboards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+          <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+        </svg>
+        <div>
+          <h1>Weir Flashboards</h1>
+          <p class="subtitle">Spillway Pin-Board Staging &amp; Flood Crest Shaving</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Storm</span><strong id="stormDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Head</span><strong id="headDisplay">62%</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="weirCanvas" width="900" height="460" aria-label="Spillway flashboard weir"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="boardsSlider">Active Flashboards (<span id="boardsVal">3</span> / 6)</label>
+          <input id="boardsSlider" type="range" min="0" max="6" step="1" value="3" />
+        </div>
+        <div class="btn-group">
+          <button id="holdBtn" class="btn btn-primary" type="button">Hold Crest (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Weir Flashboards</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Keep reservoir head between 45% and 85% as storm inflow pulses arrive.</p>
+        <ul>
+          <li><strong>Active Flashboards:</strong> Add boards to store water; pull boards to spill excess floodwater.</li>
+          <li><strong>Hold Crest:</strong> Press <strong>Hold Crest</strong> or <code>Space</code> when head is safely in the green band to clear the storm!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

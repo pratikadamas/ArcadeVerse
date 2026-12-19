@@ -1,0 +1,11 @@
+{
+  "title": "Weir Flashboards",
+  "category": "Strategy",
+  "lucideIcon": "waves",
+  "description": "Stage wooden spillway flashboards and release pin-boards ahead of incoming storm inflow to shave reservoir flood crests safely.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "hydraulics", "spillway", "flood", "reservoir"],
+  "featured": false
+}
