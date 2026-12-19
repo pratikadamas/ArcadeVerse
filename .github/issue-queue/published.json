@@ -8224,5 +8224,65 @@
     "title": "[Feature/Tools]: Pure-JS LZSS Sliding-Window Backreference Distance-Length Encoder",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3913",
     "published_at": "2026-12-19T12:36:56.125Z"
+  },
+  {
+    "number": 3914,
+    "title": "[Bug/UI]: Fix Z-Index Layer Collisions Across Accessibility Drawer, Mobile Dock, Trophy Modal & Bottom-Right Toasts",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3914",
+    "published_at": "2026-12-19T14:59:22.700Z"
+  },
+  {
+    "number": 3915,
+    "title": "[Bug/UI]: Fix Broken html.light-mode Selectors & Unstyled Light-Mode Toasts Leaving Ratings, Trophy Cards & Duration Pills Low-Contrast",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3915",
+    "published_at": "2026-12-19T14:59:28.326Z"
+  },
+  {
+    "number": 3916,
+    "title": "[Bug/A11y]: Unify Fragmented Reduced-Motion Classes (a11y-reduced-motion, arcade-reduced-motion, av-reduced-motion) & Guard Missing Keyframe Animations",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3916",
+    "published_at": "2026-12-19T14:59:33.905Z"
+  },
+  {
+    "number": 3917,
+    "title": "[Bug/UI]: Fix Game Card Top-Left Milestone Badge Overlap & overflow:hidden Breaking 3D Card Flip Perspective",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3917",
+    "published_at": "2026-12-19T14:59:39.741Z"
+  },
+  {
+    "number": 3918,
+    "title": "[Bug/Animation]: Fix Non-Bubbling pointerenter/pointerleave Event Delegation Breaking Card Quick-Peek Hover Micro-Canvases",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3918",
+    "published_at": "2026-12-19T14:59:45.401Z"
+  },
+  {
+    "number": 3919,
+    "title": "[Bug/UI]: Fix 404.html Duplicate navbar.js Script, Deprecated clip:rect() Glitch Animation & Unbounded Synthwave Canvas Loop",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3919",
+    "published_at": "2026-12-19T14:59:50.976Z"
+  },
+  {
+    "number": 3920,
+    "title": "[Bug/UI]: Fix docs.html Dual-Pane Viewport Hiding #back-to-top-btn, Unpaused SDK Sandbox RAF Loop & Missing Amber Terminal Theme CSS",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3920",
+    "published_at": "2026-12-19T14:59:56.526Z"
+  },
+  {
+    "number": 3921,
+    "title": "[Bug/UI]: Fix #hero-telemetry-modal Inline Dark Styling, Missing Light-Theme Support, Escape Dismissal & Focus Restoration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3921",
+    "published_at": "2026-12-19T15:00:02.296Z"
+  },
+  {
+    "number": 3922,
+    "title": "[Bug/UI]: Standardize Sub-Page Page-Transition Parity, Deduplicate leaderboard.html Stylesheets & Register All Hub Routes in CRT Transitions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3922",
+    "published_at": "2026-12-19T15:00:08.152Z"
+  },
+  {
+    "number": 3923,
+    "title": "[Bug/Animation]: Refactor pages.css Duplicate hoverCardFadeIn Keyframes & Layout-Thrashing FAQ Accordion Padding Transition",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3923",
+    "published_at": "2026-12-19T15:00:13.752Z"
   }
 ]
