@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typecaster Mold</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 7 4 4 20 4 20 7"/>
+          <line x1="9" x2="15" y1="20" y2="20"/>
+          <line x1="12" x2="12" y1="4" y2="20"/>
+        </svg>
+        <div>
+          <h1>Typecaster Mold</h1>
+          <p class="subtitle">Lead-Antimony Hand Mold &amp; Serif Hairline Seating</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Sort</span><strong id="sortDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Alloy Temp</span><strong id="tempDisplay">340 C</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="typeCanvas" width="900" height="460" aria-label="Typecaster hand mold and matrix"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="tempSlider">Pot Temp (<span id="tempVal">340</span> C)</label>
+          <input id="tempSlider" type="range" min="260" max="420" step="10" value="340" />
+        </div>
+        <div class="btn-group">
+          <button id="castBtn" class="btn btn-primary" type="button">Pour &amp; Jerk Mold (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Typecaster Mold</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Hold molten lead-antimony pot temp between 320–360 C, then press <strong>Pour &amp; Jerk Mold</strong> (<code>Space</code>) when the pressure pulse hits the green zone.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

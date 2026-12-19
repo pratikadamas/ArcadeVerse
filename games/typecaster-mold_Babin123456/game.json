@@ -1,0 +1,11 @@
+{
+  "title": "Typecaster Mold",
+  "category": "Simulation",
+  "lucideIcon": "type",
+  "description": "Pour molten lead-antimony type metal into a hand mold and jerk upward at the right moment to seat crisp serif hairlines in the copper matrix.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "typography", "letterpress", "foundry", "craft"],
+  "featured": false
+}
