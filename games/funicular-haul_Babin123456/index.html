@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funicular Haul</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="16" height="16" x="4" y="3" rx="2"/>
+          <path d="M4 11h16"/>
+          <path d="M12 3v8"/>
+          <path d="m8 19-2 3"/>
+          <path d="m18 22-2-3"/>
+          <path d="M8 15h0"/>
+          <path d="M16 15h0"/>
+        </svg>
+        <div>
+          <h1>Funicular Haul</h1>
+          <p class="subtitle">Counterbalanced Twin-Car Abt Passing-Loop &amp; Water Ballast</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Run</span><strong id="runDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Speed</span><strong id="speedDisplay">2.4 m/s</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="funicCanvas" width="900" height="460" aria-label="Steep funicular railway incline"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="ballastSlider">Upper Water Ballast (<span id="ballastVal">55</span>%)</label>
+          <input id="ballastSlider" type="range" min="15" max="95" step="5" value="55" />
+        </div>
+        <div class="btn-group">
+          <button id="dockBtn" class="btn btn-primary" type="button">Dock at Station (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Funicular Haul</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Adjust Upper Water Ballast so the twin funicular cars travel at a safe 2.0–3.2 m/s speed, then dock cleanly.</p>
+        <ul>
+          <li><strong>Dock at Station:</strong> Press <strong>Dock at Station</strong> or <code>Space</code> when Speed is green!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
