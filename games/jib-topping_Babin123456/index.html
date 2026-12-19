@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jib Topping</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 20h20"/>
+          <path d="M6 20V4l12 6"/>
+          <path d="M18 10v5"/>
+          <rect x="16" y="15" width="4" height="3"/>
+        </svg>
+        <div>
+          <h1>Jib Topping</h1>
+          <p class="subtitle">Sheerlegs Barge Crane Topping-Lift &amp; Buoyancy Heel Sim</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Lift</span><strong id="liftDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Deck Heel</span><strong id="heelDisplay">0.0&deg;</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="craneCanvas" width="900" height="460" aria-label="Sheerlegs barge crane"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="boomSlider">Topping-Lift Angle (<span id="boomVal">55</span>&deg;)</label>
+          <input id="boomSlider" type="range" min="25" max="80" step="1" value="55" />
+        </div>
+        <div class="control-group">
+          <label for="ballastSlider">Stern Ballast (<span id="ballastVal">50</span> t)</label>
+          <input id="ballastSlider" type="range" min="10" max="100" step="5" value="50" />
+        </div>
+        <div class="btn-group">
+          <button id="hoistBtn" class="btn btn-primary" type="button">Hoist &amp; Set (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Jib Topping</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Adjust Topping-Lift Angle and Stern Ballast to keep Deck Heel within &plusmn;2.0&deg; during each marine lift.</p>
+        <ul>
+          <li><strong>Hoist &amp; Set:</strong> Press <strong>Hoist &amp; Set</strong> or <code>Space</code> when Deck Heel is green!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

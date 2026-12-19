@@ -1,0 +1,11 @@
+{
+  "title": "Jib Topping",
+  "category": "Simulation",
+  "lucideIcon": "crane",
+  "description": "Balance a sheerlegs floating barge crane's topping-lift boom angle and counterweight ballast against deck buoyancy heel during heavy marine lifts.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "crane", "maritime", "buoyancy", "statics"],
+  "featured": false
+}
