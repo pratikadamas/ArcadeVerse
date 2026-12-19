@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --sh-bg: #130b14;
+  --sh-panel: #211324;
+  --sh-border: #45284d;
+  --sh-text: #fdf2fa;
+  --sh-muted: #c9a7c4;
+  --sh-accent: #f43f5e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--sh-bg);
+  color: var(--sh-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.sh-shell { width: min(880px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.sh-header, .sh-main { background: var(--sh-panel); border: 1px solid var(--sh-border); border-radius: 14px; padding: 14px; }
+.sh-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.sh-brand { display: flex; align-items: center; gap: 12px; }
+.sh-brand h1 { margin: 0; font-size: 1.25rem; }
+.sh-subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--sh-muted); }
+.sh-icon { width: 28px; height: 28px; color: var(--sh-accent); }
+.sh-actions { display: flex; gap: 8px; }
+.sh-btn { padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.sh-btn-primary { background: var(--sh-accent); color: #fff; }
+.sh-btn-ghost { background: transparent; color: var(--sh-text); border-color: var(--sh-border); }
+.sh-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sh-stat { background: var(--sh-panel); border: 1px solid var(--sh-border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.sh-stat span { font-size: 0.75rem; color: var(--sh-muted); text-transform: uppercase; }
+.sh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sh-bloom { padding: 18px 10px; border-radius: 12px; border: 1px solid var(--sh-border); background: #2d1833; color: var(--sh-text); font-weight: 700; cursor: pointer; }
+.sh-bloom.plucked { opacity: 0.35; cursor: default; }
+.sh-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: grid; place-items: center; padding: 16px; }
+.sh-modal[hidden] { display: none; }
+.sh-modal-card { width: min(480px, 100%); background: var(--sh-panel); border: 1px solid var(--sh-border); border-radius: 14px; padding: 18px; }
+.sh-modal-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .sh-hud, .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

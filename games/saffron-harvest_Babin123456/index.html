@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron Harvest - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sh-shell">
+    <header class="sh-header">
+      <div class="sh-brand">
+        <svg class="sh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9z" />
+        </svg>
+        <div>
+          <h1>Saffron Harvest</h1>
+          <p class="sh-subtitle">Dawn-Window Crocus Stigma Plucking Rush</p>
+        </div>
+      </div>
+      <div class="sh-actions">
+        <button id="sh-help-btn" class="sh-btn sh-btn-ghost" type="button">How to Play</button>
+        <button id="sh-restart-btn" class="sh-btn sh-btn-primary" type="button">New Dawn</button>
+      </div>
+    </header>
+
+    <section class="sh-hud" aria-label="Harvest telemetry">
+      <div class="sh-stat"><span>Plot</span><strong id="sh-level">1 / 10</strong></div>
+      <div class="sh-stat"><span>Stigmas</span><strong id="sh-count">0 / 12</strong></div>
+      <div class="sh-stat"><span>Safranal Grade</span><strong id="sh-grade">100%</strong></div>
+      <div class="sh-stat"><span>Sun Heat</span><strong id="sh-sun">Dawn</strong></div>
+    </section>
+
+    <main class="sh-main">
+      <div id="sh-grid" class="sh-grid" aria-label="Crocus flowerbed"></div>
+    </main>
+  </div>
+
+  <div id="sh-modal" class="sh-modal" role="dialog" aria-modal="true" aria-labelledby="sh-modal-title" hidden>
+    <div class="sh-modal-card">
+      <div class="sh-modal-head">
+        <h2 id="sh-modal-title">How to Play Saffron Harvest</h2>
+        <button id="sh-close-modal" class="sh-btn sh-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Click blooming crocus flowers to pluck crimson stigmas before midday sun heat wilts the petals across 10 terraced plots.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
