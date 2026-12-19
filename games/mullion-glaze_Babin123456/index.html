@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mullion Glaze</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+          <polyline points="2 17 12 22 22 17"/>
+          <polyline points="2 12 12 17 22 12"/>
+        </svg>
+        <div>
+          <h1>Mullion Glaze</h1>
+          <p class="subtitle">Stone Mullion Tracery, Diamond Quarry &amp; Putty Beading</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Window</span><strong id="winDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Rebate Fit</span><strong id="fitDisplay">Tight</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="glazeCanvas" width="900" height="460" aria-label="Stone mullion window tracery"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="gapSlider">Quarry Expansion Gap (<span id="gapVal">2.0</span> mm)</label>
+          <input id="gapSlider" type="range" min="0.0" max="5.0" step="0.5" value="2.0" />
+        </div>
+        <div class="control-group">
+          <label for="puttySlider">Linseed Putty Bevel (<span id="puttyVal">45</span>&deg;)</label>
+          <input id="puttySlider" type="range" min="20" max="70" step="5" value="45" />
+        </div>
+        <div class="btn-group">
+          <button id="beadBtn" class="btn btn-primary" type="button">Bed &amp; Bead Pane (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Mullion Glaze</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Fit each diamond-quarry glass pane into the stone mullion sash rebate with proper thermal expansion gap and sloped linseed putty bevel.</p>
+        <ul>
+          <li><strong>Quarry Expansion Gap:</strong> Match the target rebate clearance (typically 2.0–3.0 mm).</li>
+          <li><strong>Linseed Putty Bevel:</strong> Keep bevel angle between 40&deg;–50&deg; to shed rainwater cleanly.</li>
+          <li><strong>Bed &amp; Bead Pane:</strong> Press <strong>Bed &amp; Bead Pane</strong> or <code>Space</code>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
