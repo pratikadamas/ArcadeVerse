@@ -6745,6 +6745,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "quarry-wedges_Babin123456",
+    "title": "Quarry Wedges",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Sequence plug-and-feather wedge strikes down natural granite rift planes to split clean ashlar blocks without fracturing the face.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/quarry-wedges_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "quarry",
+      "granite",
+      "masonry",
+      "timing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "quarry-winch_babin123456",
     "title": "Quarry Winch",
     "category": "Simulation",
@@ -8777,7 +8797,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1363,
+    "commits": 1365,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9006,7 +9026,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 140,
+    "gamesCount": 141,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9112,6 +9132,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Prism Heliostat",
       "Quadrant Sight",
       "Quarry Blaster",
+      "Quarry Wedges",
       "Quoin Press",
       "Reed Thatcher",
       "Ribbon Barnstorm",
