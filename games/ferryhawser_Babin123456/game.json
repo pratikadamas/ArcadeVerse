@@ -1,0 +1,11 @@
+{
+  "title": "Ferryhawser",
+  "category": "Arcade",
+  "lucideIcon": "compass",
+  "description": "Steer a current-driven reaction ferry across swift river bends using hydrodynamic keel lift and wire-rope bridle drag while dodging floating timber.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "ferry", "hydrodynamics", "river", "steering"],
+  "featured": false
+}
