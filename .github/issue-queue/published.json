@@ -8284,5 +8284,65 @@
     "title": "[Bug/Animation]: Refactor pages.css Duplicate hoverCardFadeIn Keyframes & Layout-Thrashing FAQ Accordion Padding Transition",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3923",
     "published_at": "2026-12-19T15:00:13.752Z"
+  },
+  {
+    "number": 3924,
+    "title": "[Bug/UI]: Add Light-Theme Contrast, Animated Entrance & Focus-Trap Keyboard Support to #backup-restore-modal & Quit Confirmation Dialog",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3924",
+    "published_at": "2026-12-19T15:01:23.354Z"
+  },
+  {
+    "number": 3925,
+    "title": "[Feature/Animation]: Staggered Catalog Card Entrance & Scroll-Reveal Intersection Animator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3925",
+    "published_at": "2026-12-19T15:01:28.762Z"
+  },
+  {
+    "number": 3926,
+    "title": "[Feature/Animation]: Sliding Pill Capsule Indicator for Category & Leaderboard Tab Bars",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3926",
+    "published_at": "2026-12-19T15:01:34.222Z"
+  },
+  {
+    "number": 3927,
+    "title": "[Feature/Animation]: Odometer Rolling Digit Counter & Kinetic Score-Delta Pop Animator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3927",
+    "published_at": "2026-12-19T15:01:39.623Z"
+  },
+  {
+    "number": 3928,
+    "title": "[Feature/Animation]: Origin-Anchored Modal Expand & Collapse Transform Orchestrator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3928",
+    "published_at": "2026-12-19T15:01:45.031Z"
+  },
+  {
+    "number": 3929,
+    "title": "[Enhancement/UI]: Top-of-Viewport Sticky Scroll Reading Progress Bar Across Hub & Docs Panes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3929",
+    "published_at": "2026-12-19T15:01:50.488Z"
+  },
+  {
+    "number": 3930,
+    "title": "[Enhancement/UI]: Pointer-Origin Ink Ripple & Focus-Pulse Feedback Helper for Interactive Controls",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3930",
+    "published_at": "2026-12-19T15:01:55.910Z"
+  },
+  {
+    "number": 3931,
+    "title": "[Feature/Animation]: Smooth FLIP Grid Layout Reorder Animator on Filter, Sort & View-Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3931",
+    "published_at": "2026-12-19T15:02:01.373Z"
+  },
+  {
+    "number": 3932,
+    "title": "[Enhancement/UI]: Animated Collapsible Header Quick-Filter Chip Overflow Drawer & Counter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3932",
+    "published_at": "2026-12-19T15:02:06.817Z"
+  },
+  {
+    "number": 3933,
+    "title": "[Enhancement/UI]: Smooth Animated Tab Panel Crossfade & Slide-Direction Switcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3933",
+    "published_at": "2026-12-19T15:02:12.285Z"
   }
 ]
