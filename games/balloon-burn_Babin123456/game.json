@@ -1,0 +1,11 @@
+{
+  "title": "Balloon Burn",
+  "category": "Arcade",
+  "lucideIcon": "flame",
+  "description": "Pulse a hot-air balloon propane blast-valve to ride thermal buoyancy lag and catch favorable multi-altitude wind bands.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "balloon", "thermal", "wind", "buoyancy"],
+  "featured": false
+}
