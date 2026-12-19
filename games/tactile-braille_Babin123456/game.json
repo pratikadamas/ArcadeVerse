@@ -1,0 +1,11 @@
+{
+  "title": "Tactile Braille",
+  "category": "Puzzle",
+  "lucideIcon": "grid",
+  "description": "Punch 6-dot Grade-1 Braille cells on a virtual slate-and-stylus with mirror-punch awareness and audio chime confirmation.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "braille", "accessibility", "tactile", "education"],
+  "featured": false
+}

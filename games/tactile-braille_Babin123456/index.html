@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactile Braille - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="tb-shell">
+    <header class="tb-header">
+      <div class="tb-brand">
+        <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="8" cy="6" r="1.5" /><circle cx="16" cy="6" r="1.5" />
+          <circle cx="8" cy="12" r="1.5" /><circle cx="16" cy="12" r="1.5" />
+          <circle cx="8" cy="18" r="1.5" /><circle cx="16" cy="18" r="1.5" />
+        </svg>
+        <div>
+          <h1>Tactile Braille</h1>
+          <p class="tb-subtitle">6-Dot Grade-1 Braille Slate-and-Stylus Puzzle</p>
+        </div>
+      </div>
+      <div class="tb-actions">
+        <button id="tb-help-btn" class="tb-btn tb-btn-ghost" type="button">How to Play</button>
+        <button id="tb-check-btn" class="tb-btn tb-btn-primary" type="button">Punch Cell</button>
+      </div>
+    </header>
+
+    <section class="tb-hud" aria-label="Braille telemetry">
+      <div class="tb-stat"><span>Round</span><strong id="tb-level">1 / 10</strong></div>
+      <div class="tb-stat"><span>Target Letter</span><strong id="tb-target">A</strong></div>
+      <div class="tb-stat"><span>Dots Punched</span><strong id="tb-dots-count">0</strong></div>
+      <div class="tb-stat"><span>Score</span><strong id="tb-score">0</strong></div>
+    </section>
+
+    <main class="tb-main">
+      <div id="tb-cell" class="tb-cell" role="group" aria-label="6-dot Braille cell"></div>
+    </main>
+  </div>
+
+  <div id="tb-modal" class="tb-modal" role="dialog" aria-modal="true" aria-labelledby="tb-modal-title" hidden>
+    <div class="tb-modal-card">
+      <div class="tb-modal-head">
+        <h2 id="tb-modal-title">How to Play Tactile Braille</h2>
+        <button id="tb-close-modal" class="tb-btn tb-btn-ghost" type="button">Close</button>
+      </div>
+      <p>Toggle the 6 Braille dots (1-6) to match the Target Letter pattern, then click <strong>Punch Cell</strong> to advance through 10 Grade-1 Braille challenges.</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
