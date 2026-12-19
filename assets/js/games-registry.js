@@ -467,6 +467,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bale-stitcher_Babin123456",
+    "title": "Bale Stitcher",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Synchronize a mechanical hay-press knotter billhook with twine tension and plunger stroke timing to tie tight, unbroken bales.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/bale-stitcher_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "timing",
+      "agriculture",
+      "mechanical",
+      "knotter"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "ballast-trim_babin123456",
     "title": "Ballast Trim",
     "category": "Arcade",
@@ -3706,6 +3726,26 @@ const GAMES_REGISTRY = [
     "path": "games/harbor-pilot_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "harp-regulating_Babin123456",
+    "title": "Harp Regulating",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate a concert pedal-harp's brass fork disks across natural, flat, and sharp pedal notches to silence harmonic string buzz and lock pure intonation.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/harp-regulating_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "harp",
+      "acoustics",
+      "tuning",
+      "music"
     ],
     "stars": 25,
     "featured": false
@@ -8005,6 +8045,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "vernier-lathe_Babin123456",
+    "title": "Vernier Lathe",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn precision threads on an engine lathe: compensate for leadscrew backlash and engage the half-nut lever on the exact thread-chasing dial mark.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/vernier-lathe_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "machining",
+      "lathe",
+      "vernier",
+      "threading"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "volt-vector",
     "title": "Volt Vector",
     "category": "Action",
@@ -8317,7 +8377,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1337,
+    "commits": 1340,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8546,7 +8606,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 117,
+    "gamesCount": 120,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8562,6 +8622,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Ashlar Vault",
       "Astrolabe Navigator",
       "Astrolabe Sight",
+      "Bale Stitcher",
       "Ballast Trim",
       "Basalt Columns",
       "Bascule Ferry",
@@ -8608,6 +8669,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Gyro Monowheel",
       "Halyard Hoist",
       "Harbor Pilot",
+      "Harp Regulating",
       "Helix Stair",
       "Icebreaker Hull",
       "Inclined Plane",
@@ -8666,6 +8728,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Trestle Pile",
       "Vellum Frame",
       "Verdigris Patina",
+      "Vernier Lathe",
       "Waggle Dance",
       "Water Clock",
       "Will-o-Wisp Fen"
