@@ -523,6 +523,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "balloon-burn_Babin123456",
+    "title": "Balloon Burn",
+    "category": "Arcade",
+    "lucideIcon": "flame",
+    "description": "Pulse a hot-air balloon propane blast-valve to ride thermal buoyancy lag and catch favorable multi-altitude wind bands.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/balloon-burn_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "balloon",
+      "thermal",
+      "wind",
+      "buoyancy"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "barograph-drum_babin123456",
     "title": "Barograph Drum",
     "category": "Simulation",
@@ -5731,6 +5751,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "net-mender_Babin123456",
+    "title": "Net Mender",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Thread a wooden twine shuttle through diamond-mesh trawler tears to tie clean sheet-bend knots and restore net strength.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/net-mender_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "maritime",
+      "weaving",
+      "net",
+      "repair"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "nexus-pinwheel_babin123456",
     "title": "Nexus Pinwheel",
     "category": "Simulation",
@@ -8565,6 +8605,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "warp-tapestry_Babin123456",
+    "title": "Warp Tapestry",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Weave high-warp Gobelins bobbin weft hatching and slit-join interlocks to match target tapestry color patterns.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/warp-tapestry_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "tapestry",
+      "weaving",
+      "pattern",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "water-clock_Babin123456",
     "title": "Water Clock",
     "category": "Puzzle",
@@ -8857,7 +8917,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1368,
+    "commits": 1371,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9086,7 +9146,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 144,
+    "gamesCount": 147,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9105,6 +9165,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Astrolabe Sight",
       "Bale Stitcher",
       "Ballast Trim",
+      "Balloon Burn",
       "Basalt Columns",
       "Bascule Ferry",
       "Bell Foundry",
@@ -9177,6 +9238,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Mercury Plate",
       "Metronome Pendulum",
       "Mullion Glaze",
+      "Net Mender",
       "Optical Telegraph",
       "Ore Stamp",
       "Origami Unfold",
@@ -9233,6 +9295,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Verdigris Patina",
       "Vernier Lathe",
       "Waggle Dance",
+      "Warp Tapestry",
       "Water Clock",
       "Weir Flashboards",
       "Will-o-Wisp Fen"
