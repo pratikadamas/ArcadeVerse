@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metronome Pendulum</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <div>
+          <h1>Metronome Pendulum</h1>
+          <p class="subtitle">Huygens Sympathetic Polyrhythm Escapement Lock</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Ratio</span><strong id="ratioDisplay">3 : 2</strong></div>
+        <div class="stat"><span>Lock</span><strong id="lockDisplay">Unlocked</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="clockCanvas" width="900" height="460" aria-label="Coupled brass clock pendulums"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="bobSlider">Right Bob Weight (<span id="bobVal">1.50</span>x)</label>
+          <input id="bobSlider" type="range" min="1.00" max="2.00" step="0.05" value="1.50" />
+        </div>
+        <div class="btn-group">
+          <button id="lockBtn" class="btn btn-primary" type="button">Lock Escapement (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Metronome Pendulum</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Adjust the Right Bob Weight slider to match the target polyrhythm frequency ratio (e.g. 3:2 = 1.50x, 4:3 = 1.33x, 5:4 = 1.25x).</p>
+        <ul>
+          <li><strong>Lock Escapement:</strong> Press <strong>Lock Escapement</strong> or <code>Space</code> when Lock turns green!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
