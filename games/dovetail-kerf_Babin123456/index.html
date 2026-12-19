@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dovetail Kerf</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="6" r="3"/>
+          <circle cx="6" cy="18" r="3"/>
+          <line x1="20" x2="8.12" y1="4" y2="15.88"/>
+          <line x1="14.47" x2="20" y1="14.48" y2="20"/>
+          <line x1="8.12" x2="12" y1="8.12" y2="12"/>
+        </svg>
+        <div>
+          <h1>Dovetail Kerf</h1>
+          <p class="subtitle">Through-Dovetail Saw Angle &amp; Baseline Paring</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Joint</span><strong id="levelDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Target Angle</span><strong id="targetDisplay">1 : 8 (7.1&deg;)</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="sawCanvas" width="900" height="460" aria-label="Dovetail pin board layout"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="angleSlider">Saw Angle (<span id="angleVal">7.1</span>&deg;)</label>
+          <input id="angleSlider" type="range" min="4.0" max="14.0" step="0.1" value="7.1" />
+        </div>
+        <div class="btn-group">
+          <button id="cutBtn" class="btn btn-primary" type="button">Cut Kerf (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Dovetail Kerf</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Match your backsaw angle to the hardwood dovetail ratio (1:6 = 9.5&deg;, 1:7 = 8.1&deg;, 1:8 = 7.1&deg;) within &plusmn;0.3&deg;.</p>
+        <ul>
+          <li><strong>Cut Kerf:</strong> Press <strong>Cut Kerf</strong> or <code>Space</code>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
