@@ -1,0 +1,53 @@
+.rfir-shell {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rfir-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.rfir-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.rfir-badge {
+  background: #0369a1;
+  color: #e0f2fe;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.rfir-canvas {
+  width: 100%;
+  height: auto;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  display: block;
+}
+.rfir-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+.rfir-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+}
+.rfir-controls input[type="range"] {
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
