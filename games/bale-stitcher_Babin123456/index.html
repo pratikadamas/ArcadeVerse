@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bale Stitcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16.5 9.4 7.55 4.24"/>
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.29 7 12 12 20.71 7"/>
+          <line x1="12" x2="12" y1="22" y2="12"/>
+        </svg>
+        <div>
+          <h1>Bale Stitcher</h1>
+          <p class="subtitle">Hay-Press Knotter Billhook &amp; Twine Tension Sync</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Bales</span><strong id="baleDisplay">0 / 12</strong></div>
+        <div class="stat"><span>Streak</span><strong id="streakDisplay">0</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="balerCanvas" width="900" height="460" aria-label="Hay-press knotter timing"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="tensionSlider">Twine Tension (<span id="tensionVal">55</span> N)</label>
+          <input id="tensionSlider" type="range" min="20" max="100" step="5" value="55" />
+        </div>
+        <div class="btn-group">
+          <button id="tieBtn" class="btn btn-primary" type="button">Trip Knotter (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Bale Stitcher</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Trip the knotter billhook when the bale plunger enters the green compression zone while keeping twine tension in the sweet spot (45–75 N).</p>
+        <ul>
+          <li><strong>Trip Knotter:</strong> Press <strong>Trip Knotter</strong> or <code>Space</code> when the moving needle aligns with the green window.</li>
+          <li><strong>Twine Tension:</strong> Too low causes loose bales; too high snaps the twine!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
