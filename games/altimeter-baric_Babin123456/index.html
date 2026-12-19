@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altimeter Baric</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 14 4-4"/>
+          <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+        </svg>
+        <div>
+          <h1>Altimeter Baric</h1>
+          <p class="subtitle">Aneroid Capsule Hysteresis &amp; Kollsman Drift Calibration</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Leg</span><strong id="legDisplay">1 / 10</strong></div>
+        <div class="stat"><span>True Alt</span><strong id="trueAltDisplay">4500 ft</strong></div>
+        <div class="stat"><span>Indicated</span><strong id="indAltDisplay">4500 ft</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="altCanvas" width="900" height="470" aria-label="Aneroid altimeter dial and flight profile"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="kollsmanSlider">Kollsman Window (<span id="kollVal">29.92</span> inHg)</label>
+          <input id="kollsmanSlider" type="range" min="28.80" max="30.90" step="0.02" value="29.92" />
+        </div>
+        <div class="control-group">
+          <label for="dampSlider">Capsule Link Trim (<span id="dampVal">0</span> ft)</label>
+          <input id="dampSlider" type="range" min="-400" max="400" step="10" value="0" />
+        </div>
+        <div class="btn-group">
+          <button id="tapBtn" class="btn btn-secondary" type="button">Tap Bezel (Hysteresis)</button>
+          <button id="lockBtn" class="btn btn-primary" type="button">Lock Calibration (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Altimeter Baric</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Match Indicated Altitude to True Altitude within &plusmn;45 ft across 10 mountain weather legs.</p>
+        <ul>
+          <li><strong>Kollsman Window:</strong> Adjust barometric pressure setting (inHg) to compensate for regional pressure fronts (~1000 ft per 1.00 inHg).</li>
+          <li><strong>Tap Bezel:</strong> Gently vibrates the jewel bearings to release mechanical capsule hysteresis lag.</li>
+          <li><strong>Lock Calibration:</strong> Press <strong>Lock Calibration</strong> or <code>Space</code> once aligned!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
