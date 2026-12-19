@@ -2893,6 +2893,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "dovetail-kerf_Babin123456",
+    "title": "Dovetail Kerf",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Guide a dovetail backsaw along hardwood pin-board layout lines and pare the baseline clean with a bevel-edge chisel for gap-free joints.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/dovetail-kerf_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "woodworking",
+      "dovetail",
+      "joinery",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "drawbridge-keeper_babin",
     "title": "Drawbridge Keeper",
     "category": "Simulation",
@@ -7747,6 +7767,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "strobe-tachometer_Babin123456",
+    "title": "Strobe Tachometer",
+    "category": "Simulation",
+    "lucideIcon": "zap",
+    "description": "Tune a xenon strobe tachometer's flash frequency to freeze-frame spinning machine shafts and identify true RPM without harmonic aliasing.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/strobe-tachometer_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "strobe",
+      "tachometer",
+      "aliasing",
+      "rpm"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "subspace-sonar",
     "title": "Subspace Sonar",
     "category": "Action",
@@ -7775,6 +7815,26 @@ const GAMES_REGISTRY = [
     "path": "games/switchyard-boss_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "switchyard-fly_Babin123456",
+    "title": "Switchyard Fly",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Operate a gravity classification hump yard by throwing switches and applying rail retarders so rolling freight cars couple softly on target tracks.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/switchyard-fly_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "railway",
+      "switchyard",
+      "gravity",
+      "timing"
     ],
     "stars": 25,
     "featured": false
@@ -8797,7 +8857,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1365,
+    "commits": 1368,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9026,7 +9086,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 141,
+    "gamesCount": 144,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9071,6 +9131,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Diopter Lens",
       "Diving Bell",
       "Dovecote Cipher",
+      "Dovetail Kerf",
       "Dry Stone",
       "Eddy Current",
       "Ember Trail",
@@ -9156,6 +9217,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Sonar Buoy",
       "Stained Lead",
       "Stone Trapetum",
+      "Strobe Tachometer",
+      "Switchyard Fly",
       "Tactile Braille",
       "Tannery Bark",
       "Terracotta Glaze",
