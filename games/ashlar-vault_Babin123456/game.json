@@ -1,0 +1,11 @@
+{
+  "title": "Ashlar Vault",
+  "category": "Puzzle",
+  "lucideIcon": "landmark",
+  "description": "Place cut-stone voussoirs, balance abutment buttress mass, and strike the timber centering so the catenary line of thrust stays inside the middle third.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "architecture", "masonry", "statics", "arch"],
+  "featured": false
+}
