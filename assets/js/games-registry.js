@@ -112,6 +112,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "altimeter-aneroid_Babin123456",
+    "title": "Altimeter Aneroid",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Correct Kollsman barometric pressure window drift across mountain ridge cloud-ceiling cross-country legs to maintain safe terrain clearance.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/altimeter-aneroid_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "aviation",
+      "altimeter",
+      "kollsman",
+      "navigation"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "altimeter-baric_Babin123456",
     "title": "Altimeter Baric",
     "category": "Simulation",
@@ -3183,6 +3203,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "ferryhawser_Babin123456",
+    "title": "Ferryhawser",
+    "category": "Arcade",
+    "lucideIcon": "compass",
+    "description": "Steer a current-driven reaction ferry across swift river bends using hydrodynamic keel lift and wire-rope bridle drag while dodging floating timber.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/ferryhawser_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "ferry",
+      "hydrodynamics",
+      "river",
+      "steering"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "ferryman-cross_babin123456",
     "title": "Ferryman Cross",
     "category": "Arcade",
@@ -5143,6 +5183,26 @@ const GAMES_REGISTRY = [
       "radio",
       "telegraphy",
       "audio"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "mullion-glaze_Babin123456",
+    "title": "Mullion Glaze",
+    "category": "Puzzle",
+    "lucideIcon": "layers",
+    "description": "Fit diamond-quarry glass panes into stone window mullion tracery rebates with thermal expansion allowance and clean sloped linseed putty beading.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/mullion-glaze_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "glazing",
+      "tracery",
+      "masonry",
+      "craft"
     ],
     "stars": 25,
     "featured": false
@@ -8717,7 +8777,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1360,
+    "commits": 1363,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8946,7 +9006,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 137,
+    "gamesCount": 140,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8954,6 +9014,7 @@ const CONTRIBUTORS_REGISTRY = [
     "contributions": [
       "Acoustic Fork",
       "Airlock Valve",
+      "Altimeter Aneroid",
       "Altimeter Baric",
       "Amber Fossil",
       "Analemma Dial",
@@ -8995,6 +9056,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Ember Trail",
       "Erosion Weir",
       "Escapement Watch",
+      "Ferryhawser",
       "Ferryman Cross",
       "Fibreloom Shuttle",
       "Flashlight Crypt",
@@ -9033,6 +9095,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Lockjaw Truss",
       "Mercury Plate",
       "Metronome Pendulum",
+      "Mullion Glaze",
       "Optical Telegraph",
       "Ore Stamp",
       "Origami Unfold",
