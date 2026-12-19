@@ -2853,6 +2853,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "dovecote-cipher_Babin123456",
+    "title": "Dovecote Cipher",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Route carrier-pigeon micro-capsule relays across mountain ridges, dodging headwinds, peregrine patrols, and decoy coops.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/dovecote-cipher_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "routing",
+      "wind",
+      "pigeon",
+      "relay"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "drawbridge-keeper_babin",
     "title": "Drawbridge Keeper",
     "category": "Simulation",
@@ -3441,6 +3461,26 @@ const GAMES_REGISTRY = [
       "Reflex",
       "Fruit",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "funicular-haul_Babin123456",
+    "title": "Funicular Haul",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Dispatch counterbalanced twin funicular cars on a steep Abt passing-loop incline by balancing upper-car water-ballast tanks and band brakes.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/funicular-haul_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "funicular",
+      "railway",
+      "ballast",
+      "physics"
     ],
     "stars": 25,
     "featured": false
@@ -6031,6 +6071,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "permafrost-bore_Babin123456",
+    "title": "Permafrost Bore",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Manage passive CO2 thermosyphon heat-pipe arrays to keep Arctic permafrost frozen beneath structural pilings during summer thaw.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/permafrost-bore_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "arctic",
+      "permafrost",
+      "thermosyphon",
+      "geotechnical"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pewter-spin_Babin123456",
     "title": "Pewter Spin",
     "category": "Action",
@@ -7070,6 +7130,26 @@ const GAMES_REGISTRY = [
     "path": "games/sawmill-carriage_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "scrimshaw-lathe_Babin123456",
+    "title": "Scrimshaw Lathe",
+    "category": "Rhythm",
+    "lucideIcon": "compass",
+    "description": "Pump a treadle rose-engine guilloche lathe in steady rhythm to engrave crisp rosette lobes without burin chatter.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/scrimshaw-lathe_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "guilloche",
+      "lathe",
+      "engraving",
+      "craft"
     ],
     "stars": 25,
     "featured": false
@@ -8637,7 +8717,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1356,
+    "commits": 1360,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -8866,7 +8946,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 133,
+    "gamesCount": 137,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -8909,6 +8989,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cork Bark",
       "Diopter Lens",
       "Diving Bell",
+      "Dovecote Cipher",
       "Dry Stone",
       "Eddy Current",
       "Ember Trail",
@@ -8923,6 +9004,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Foucault Ring",
       "Foundry Ladle",
       "Frost Pane",
+      "Funicular Haul",
       "Gantry Crane",
       "Geyser Conduit",
       "Gimbal Compass",
@@ -8957,6 +9039,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pantograph Drafter",
       "Pelton Bucket",
       "Pendulum Seismograph",
+      "Permafrost Bore",
       "Pewter Spin",
       "Pile Driver",
       "Pitot Icing",
@@ -8977,6 +9060,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sand Clock",
       "Sandcast Bronze",
       "Sawmill Carriage",
+      "Scrimshaw Lathe",
       "Shard Reflex",
       "Shingle Riven",
       "Shinobue Reed",
