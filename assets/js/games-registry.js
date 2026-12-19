@@ -3451,6 +3451,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "fogsignal-diaphone_Babin123456",
+    "title": "Fogsignal Diaphone",
+    "category": "Rhythm",
+    "lucideIcon": "volume-2",
+    "description": "Phase compressed-air slotted pistons to generate authentic dual-tone lighthouse diaphone foghorn blasts on maritime cadence beats.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/fogsignal-diaphone_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "lighthouse",
+      "diaphone",
+      "acoustics",
+      "audio"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "fossil-frontiers_joitapaul",
     "title": "Fossil Frontiers: Dig Site Puzzle",
     "category": "Puzzle",
@@ -4057,6 +4077,26 @@ const GAMES_REGISTRY = [
       "interferometer",
       "laser",
       "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "hologram-slit_Babin123456",
+    "title": "Hologram Slit",
+    "category": "Simulation",
+    "lucideIcon": "sun",
+    "description": "Align a split-beam optical table spatial filter pinhole and balance reference-to-object path lengths on a vibration-isolated holography bench.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/hologram-slit_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "optics",
+      "laser",
+      "holography",
+      "interferometry"
     ],
     "stars": 25,
     "featured": false
@@ -8395,6 +8435,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "typecaster-mold_Babin123456",
+    "title": "Typecaster Mold",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Pour molten lead-antimony type metal into a hand mold and jerk upward at the right moment to seat crisp serif hairlines in the copper matrix.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/typecaster-mold_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "typography",
+      "letterpress",
+      "foundry",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "undersea-cable_chanchall26",
     "title": "Undersea Cable: Trencher and Repeater Laying",
     "category": "Simulation",
@@ -8917,7 +8977,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1371,
+    "commits": 1374,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9146,7 +9206,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 147,
+    "gamesCount": 150,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9205,6 +9265,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Flax Retting",
       "Flint Knapper",
       "Flywheel Bus",
+      "Fogsignal Diaphone",
       "Foucault Ring",
       "Foundry Ladle",
       "Frost Pane",
@@ -9219,6 +9280,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Harbor Pilot",
       "Harp Regulating",
       "Helix Stair",
+      "Hologram Slit",
       "Icebreaker Hull",
       "Inclined Plane",
       "Ion Thruster",
@@ -9291,6 +9353,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tidepool Microbe",
       "Torsion Skein",
       "Trestle Pile",
+      "Typecaster Mold",
       "Vellum Frame",
       "Verdigris Patina",
       "Vernier Lathe",
