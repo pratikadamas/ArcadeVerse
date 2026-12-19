@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capstan Breakwater</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="3"/>
+          <line x1="12" x2="12" y1="22" y2="8"/>
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+        </svg>
+        <div>
+          <h1>Capstan Breakwater</h1>
+          <p class="subtitle">Harbor Chain Tensioning &amp; Storm Tidal Bore Defense</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Tide Surge</span><strong id="surgeDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Chain Load</span><strong id="loadDisplay">50%</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="harborCanvas" width="900" height="460" aria-label="Harbor capstan chain barrier"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="tensionSlider">Capstan Wind (<span id="tensionVal">55</span>%)</label>
+          <input id="tensionSlider" type="range" min="15" max="95" step="5" value="55" />
+        </div>
+        <div class="btn-group">
+          <button id="braceBtn" class="btn btn-primary" type="button">Brace Surge (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Capstan Breakwater</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Match Capstan Wind tension to the incoming tidal bore's force so the harbor chain absorbs the surge without parting.</p>
+        <ul>
+          <li><strong>Capstan Wind:</strong> Keep Chain Load in the green 45–80% zone.</li>
+          <li><strong>Brace Surge:</strong> Press <strong>Brace Surge</strong> or <code>Space</code> to lock the pawls!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
