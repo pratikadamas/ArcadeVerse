@@ -4222,6 +4222,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "gantry-trimmer_Babin123456",
+    "title": "Gantry Trimmer",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Damp ore-bridge clam-shell grab swing to dump bulk hopper cars cleanly without spill.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/gantry-trimmer_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "gearbox-shift_babin123456",
     "title": "Gearbox Shift",
     "category": "Racing",
@@ -5842,6 +5862,26 @@ const GAMES_REGISTRY = [
     "path": "games/lunar-sextant_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "madder-vat_Babin123456",
+    "title": "Madder Vat",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune natural indigo and madder reduction vat pH and bran temperature for even dye dips.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/madder-vat_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -8255,6 +8295,26 @@ const GAMES_REGISTRY = [
     "path": "games/rail-handcar_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "reed-organ_Babin123456",
+    "title": "Reed Organ",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Pump dual vacuum-exhaust treadle bellows and stop-sliders to hold steady wind expression.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/reed-organ_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10938,8 +10998,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1471,
-    "gamesCount": 280,
+    "commits": 1474,
+    "gamesCount": 283,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -11057,6 +11117,7 @@ const CONTRIBUTORS_REGISTRY = [
       "FreeReed Suction",
       "Fretsaw Conical",
       "Furnace Bessemer",
+      "Gantry Trimmer",
       "Gearbox Shift",
       "Geodesic Dome",
       "Glassblower Loop",
@@ -11099,6 +11160,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Locksmith Gears",
       "Loom Reed",
       "Lunar Sextant",
+      "Madder Vat",
       "Magma Forge",
       "Magnetic Drift",
       "Maple Evaporator",
@@ -11160,6 +11222,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quartz Tuner",
       "Radar Sweep",
       "Rail Handcar",
+      "Reed Organ",
       "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
