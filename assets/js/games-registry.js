@@ -4608,6 +4608,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "kiln-pyrometer_Babin123456",
+    "title": "Kiln Pyrometer",
+    "category": "Simulation",
+    "lucideIcon": "flame",
+    "description": "Balance anagama wood-kiln damper draw and side-stoking rate to bend witness pyrometric cones accurately without over-firing stoneware.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/kiln-pyrometer_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "ceramics",
+      "kiln",
+      "pyrometer",
+      "temperature"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "kinetic-loom_babin123456",
     "title": "Kinetic Loom",
     "category": "Arcade",
@@ -6167,6 +6187,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "orrery-gear_Babin123456",
+    "title": "Orrery Gear",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Assemble epicyclic brass compound gear trains to match planetary synodic orbital ratios across 10 celestial clockwork stages.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/orrery-gear_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "astronomy",
+      "gears",
+      "orrery",
+      "clockwork"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "packet-storm",
     "title": "Packet Storm",
     "category": "Strategy",
@@ -7306,6 +7346,26 @@ const GAMES_REGISTRY = [
       "rocket",
       "gimbal",
       "orbital"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "rolling-bascule_Babin123456",
+    "title": "Rolling Bascule",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Pace torque on a Scherzer toothed-quadrant rolling-lift bascule bridge to clear approaching tall masts safely without stalling.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/rolling-bascule_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "bridge",
+      "bascule",
+      "engineering",
+      "timing"
     ],
     "stars": 25,
     "featured": false
@@ -9198,7 +9258,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1384,
+    "commits": 1387,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9427,7 +9487,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 160,
+    "gamesCount": 163,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9517,6 +9577,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Keelhauler Reef",
       "Kelvin Dropper",
       "Kiln Draft",
+      "Kiln Pyrometer",
       "Koto Bridge",
       "Lacquer Comb",
       "Lens Morph",
@@ -9530,6 +9591,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Optical Telegraph",
       "Ore Stamp",
       "Origami Unfold",
+      "Orrery Gear",
       "Pantograph Drafter",
       "Pelton Bucket",
       "Pendulum Seismograph",
@@ -9551,6 +9613,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Reed Thatcher",
       "Ribbon Barnstorm",
       "Rivet Forge",
+      "Rolling Bascule",
       "Rope Walk",
       "Saffron Harvest",
       "Sail Tabling",
