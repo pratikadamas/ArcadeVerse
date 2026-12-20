@@ -1,0 +1,11 @@
+{
+  "title": "Mimeograph Roll",
+  "category": "Arcade",
+  "lucideIcon": "printer",
+  "description": "Regulate rotary wax-stencil ink drum saturation to print crisp newsletter runs cleanly.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
