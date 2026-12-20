@@ -1,0 +1,11 @@
+{
+  "title": "Plow Furrow",
+  "category": "Arcade",
+  "lucideIcon": "compass",
+  "description": "Guide contour moldboard beam draft and headland turns to cut straight drainage furrows.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
