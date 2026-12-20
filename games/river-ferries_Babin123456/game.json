@@ -1,0 +1,11 @@
+{
+  "title": "River Ferries",
+  "category": "Arcade",
+  "lucideIcon": "anchor",
+  "description": "Drop electric twin-drum barge cable slack cleanly in time for passing ship keels.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
