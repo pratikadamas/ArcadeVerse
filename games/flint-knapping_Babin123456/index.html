@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flint Knapping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2L4 20h16L12 2z"></path>
+        </svg>
+        <div>
+          <h1>Flint Knapping</h1>
+          <p class="subtitle">Antler Billet Percussion &amp; Biface Flaking</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Strikes Left</span><span id="hudStrikes">12</span></div>
+        <div class="stat"><span class="label">Match</span><span id="hudMatch">0%</span></div>
+        <div class="stat"><span class="label">Core Health</span><span id="hudHealth">100%</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="knapCanvas" width="820" height="440" aria-label="Obsidian biface flint knapping workbench"></canvas>
+        <div id="statusBar" class="status-bar">Click along the outer obsidian edge to detach flakes toward the target biface outline.</div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Billet Controls</h2>
+          <label class="slider-label" for="angleRange">Strike Angle: <span id="angleVal">42 deg</span></label>
+          <input id="angleRange" type="range" min="15" max="75" value="42">
+          <label class="slider-label" for="forceRange">Percussion Force: <span id="forceVal">55%</span></label>
+          <input id="forceRange" type="range" min="20" max="100" value="55">
+          <p class="hint">Optimal angle: <strong>35-50 deg</strong>. Too steep risks hinge fractures or snapping the core.</p>
+        </div>
+        <div class="card">
+          <h2>Actions</h2>
+          <div class="btn-grid">
+            <button id="btnReset" class="btn secondary" type="button">Fresh Core</button>
+            <button id="btnCheck" class="btn primary" type="button">Inspect Blade</button>
+            <button id="btnNext" class="btn accent" type="button" disabled>Next Core</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Flint Knapping</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Shape the rough obsidian core into the dashed <strong>target biface silhouette</strong> by striking along the perimeter with an antler billet.</p>
+        <ul>
+          <li><strong>Click outside the dashed outline</strong> to detach a conchoidal flake.</li>
+          <li><strong>Keep strike angle near 35-50 deg</strong> to remove clean thinning flakes without reducing Core Health.</li>
+          <li><strong>Inspect Blade:</strong> Clear the stage when Match reaches 82% or higher.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

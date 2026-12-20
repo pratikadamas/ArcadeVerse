@@ -1,0 +1,11 @@
+{
+  "title": "Flint Knapping",
+  "category": "Puzzle",
+  "lucideIcon": "triangle",
+  "description": "Control antler billet strike angles and percussion force to detach conchoidal flakes and shape obsidian biface blades without snapping the core.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "crafting", "physics", "obsidian", "lithic"],
+  "featured": false
+}
