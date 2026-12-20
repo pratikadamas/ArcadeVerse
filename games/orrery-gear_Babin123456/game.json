@@ -1,0 +1,11 @@
+{
+  "title": "Orrery Gear",
+  "category": "Puzzle",
+  "lucideIcon": "settings",
+  "description": "Assemble epicyclic brass compound gear trains to match planetary synodic orbital ratios across 10 celestial clockwork stages.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "astronomy", "gears", "orrery", "clockwork"],
+  "featured": false
+}
