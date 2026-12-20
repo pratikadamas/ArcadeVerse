@@ -1,0 +1,11 @@
+{
+  "title": "Camber Shim",
+  "category": "Simulation",
+  "lucideIcon": "settings",
+  "description": "Dial in tie-rod toe-in, caster trail, and negative camber shims on a motorsport wheel alignment rack to maximize cornering grip.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "automotive", "alignment", "camber", "tuning"],
+  "featured": false
+}
