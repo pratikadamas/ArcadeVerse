@@ -3806,6 +3806,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "fretsaw-conical_Babin123456",
+    "title": "Fretsaw Conical",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Cut bevel-bed marquetry packets at precise conical angles to drop contrast inlays flush.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/fretsaw-conical_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "frost-pane_Babin123456",
     "title": "Frost Pane",
     "category": "Puzzle",
@@ -7772,6 +7792,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "river-ferries_Babin123456",
+    "title": "River Ferries",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Drop electric twin-drum barge cable slack cleanly in time for passing ship keels.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/river-ferries_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "rivet-forge_babin123456",
     "title": "Rivet Forge",
     "category": "Arcade",
@@ -8723,6 +8763,26 @@ const GAMES_REGISTRY = [
       "mechanics",
       "craft",
       "harvest"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "stone-voussoir_Babin123456",
+    "title": "Stone Voussoir",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Ease dry-fitted tapering stone ring ribs into place without cracking the lime keystone crown.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/stone-voussoir_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10018,8 +10078,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1425,
-    "gamesCount": 234,
+    "commits": 1428,
+    "gamesCount": 237,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10122,6 +10182,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Flax Scutcher",
       "Flint Knapping",
       "Foghorn Beacon",
+      "Fretsaw Conical",
       "Furnace Bessemer",
       "Gearbox Shift",
       "Geodesic Dome",
@@ -10213,6 +10274,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Relay Canyon",
       "Relay Rush",
       "Retro Space Lander: Apollo Lunar Descent",
+      "River Ferries",
       "Rocket Gimbal",
       "Rotor Relay",
       "Sand Pendulum",
@@ -10231,6 +10293,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Stellar Echo Catcher",
       "Stellar Miner Probe",
       "Stellar Warp Runner",
+      "Stone Voussoir",
       "Streets Paving",
       "Subspace Sonar",
       "Switchyard Boss",
