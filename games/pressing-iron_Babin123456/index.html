@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pressing Iron</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+        </svg>
+        <div>
+          <h1>Pressing Iron</h1>
+          <p class="subtitle">Charcoal Tailor Goose Damper &amp; Fabric Heat Control</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Garment</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Fabric</span><strong id="fabricDisplay">Silk</strong></div>
+        <div class="stat"><span>Soleplate</span><strong id="tempDisplay">150 C</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="ironCanvas" width="900" height="460" aria-label="Tailor pressing board and charcoal iron"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="draftSlider">Charcoal Damper (<span id="draftVal">40</span>%)</label>
+          <input id="draftSlider" type="range" min="0" max="100" step="5" value="40" />
+        </div>
+        <div class="control-group">
+          <label for="steamSlider">Damp Cloth Mist (<span id="steamVal">30</span>%)</label>
+          <input id="steamSlider" type="range" min="0" max="100" step="5" value="30" />
+        </div>
+        <div class="btn-group">
+          <button id="pressBtn" class="btn btn-primary" type="button">Press Seam (Space)</button>
+          <button id="coolBtn" class="btn btn-secondary" type="button">Rest on Trivet</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Match soleplate temperature to the active fabric band before pressing the seam.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Pressing Iron</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Press 10 tailored garment bolts across Silk, Wool, and Linen by keeping the charcoal goose iron inside each fabric's safe temperature band.</p>
+        <ul>
+          <li><strong>Silk:</strong> 120–145 C (delicate low heat)</li>
+          <li><strong>Wool:</strong> 150–175 C (steady damp steam)</li>
+          <li><strong>Linen:</strong> 190–220 C (hot crisp press)</li>
+          <li><strong>Controls:</strong> Adjust <em>Charcoal Damper</em> to add draft heat, <em>Damp Cloth Mist</em> to cool &amp; steam, and press <code>Space</code> or click <strong>Press Seam</strong> when the gauge turns green.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
