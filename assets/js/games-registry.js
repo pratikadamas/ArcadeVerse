@@ -3806,6 +3806,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "freereed-suction_Babin123456",
+    "title": "FreeReed Suction",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate foot-pumped bellows vacuum chest pressure to keep free reeds steady in pitch.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/freereed-suction_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "fretsaw-conical_Babin123456",
     "title": "Fretsaw Conical",
     "category": "Puzzle",
@@ -4141,6 +4161,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "grain-diverter_Babin123456",
+    "title": "Grain Diverter",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Flip elevator chute radial flaps to sort barley, oats, and rye without cross-mixing.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/grain-diverter_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "gravity-well_babin",
     "title": "Gravity Well: Singularity Slingshot",
     "category": "Puzzle",
@@ -4214,6 +4254,26 @@ const GAMES_REGISTRY = [
       "physics",
       "balance",
       "monowheel"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "gyro-vacuum_Babin123456",
+    "title": "Gyro Vacuum",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance suction-driven artificial horizon caging and erection pendulums accurately.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/gyro-vacuum_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10218,8 +10278,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1435,
-    "gamesCount": 244,
+    "commits": 1438,
+    "gamesCount": 247,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10322,6 +10382,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Flax Scutcher",
       "Flint Knapping",
       "Foghorn Beacon",
+      "FreeReed Suction",
       "Fretsaw Conical",
       "Furnace Bessemer",
       "Gearbox Shift",
@@ -10329,8 +10390,10 @@ const CONTRIBUTORS_REGISTRY = [
       "Glassblower Loop",
       "Glyph Weaver",
       "Grain Auger",
+      "Grain Diverter",
       "Gravity Well: Singularity Slingshot",
       "Gyro Courier",
+      "Gyro Vacuum",
       "Harmonic Snake",
       "Harmonic Unison",
       "Heliostat Array",
