@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levee Sandboil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <div>
+          <h1>Levee Sandboil</h1>
+          <p class="subtitle">Ring-Crib Sandbag Well &amp; Seepage Control</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Bags Left</span><span id="hudBags">30</span></div>
+        <div class="stat"><span class="label">Levee Integrity</span><span id="hudInt">100%</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="canvas-panel">
+        <div id="grid" class="levee-grid" aria-label="Levee seepage field grid"></div>
+        <div id="statusBar" class="status-bar">Place sandbags around pulsing blue sandboils to contain them with a ring crib.</div>
+      </section>
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Emergency Actions</h2>
+          <div class="btn-grid">
+            <button id="btnCheck" class="btn primary" type="button">Verify Rings</button>
+            <button id="btnReset" class="btn secondary" type="button">Reset Field</button>
+            <button id="btnNext" class="btn accent" type="button" disabled>Next Surge</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header"><h2>How to Play — Levee Sandboil</h2><button id="btnCloseHelp" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Click tiles adjacent (up, down, left, right) to each blue <strong>sandboil</strong> to stack a sandbag ring crib. Contain all boils to pass the surge.</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

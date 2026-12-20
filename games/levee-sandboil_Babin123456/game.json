@@ -1,0 +1,11 @@
+{
+  "title": "Levee Sandboil",
+  "category": "Strategy",
+  "lucideIcon": "shield",
+  "description": "Stack emergency ring-crib sandbag wells around river seepage piping boils to equalize head pressure before the levee fails.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "flood-control", "hydrology", "sandbag", "levee"],
+  "featured": false
+}
