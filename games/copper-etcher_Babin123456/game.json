@@ -1,0 +1,11 @@
+{
+  "title": "Copper Etcher",
+  "category": "Puzzle",
+  "lucideIcon": "pen-tool",
+  "description": "Scribe wax-ground needles and time ferric chloride acid bites to achieve target etching depth.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
