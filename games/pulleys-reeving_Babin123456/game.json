@@ -1,0 +1,11 @@
+{
+  "title": "Pulleys Reeving",
+  "category": "Puzzle",
+  "lucideIcon": "anchor",
+  "description": "Thread compound block-and-tackle rope reeving patterns across multi-sheave pulleys to achieve target mechanical advantage without twisting leads.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "physics", "rigging", "mechanical-advantage", "strategy"],
+  "featured": false
+}

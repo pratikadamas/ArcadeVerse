@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulleys Reeving</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="5" r="3"></circle>
+          <line x1="12" y1="22" x2="12" y2="8"></line>
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+        </svg>
+        <div>
+          <h1>Pulleys Reeving</h1>
+          <p class="subtitle">Compound Block-and-Tackle Lead Rigging</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">MA</span><span id="hudMA">0 : 1</span></div>
+        <div class="stat"><span class="label">Target</span><span id="hudTarget">4 : 1</span></div>
+        <div class="stat"><span class="label">Twists</span><span id="hudTwists">0</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="rigCanvas" width="840" height="500" aria-label="Pulley block and tackle rigging diagram"></canvas>
+        <div id="statusBar" class="status-bar">Click sheaves in sequence to reeve the rope from the anchor to the haul line.</div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Rigging Specs</h2>
+          <p id="stageDesc" class="desc">Double Luff Tackle</p>
+          <div class="meter-row">
+            <span>Efficiency</span>
+            <span id="meterEff">100%</span>
+          </div>
+          <div class="meter-track"><div id="barEff" class="meter-fill" style="width:100%"></div></div>
+          <div class="meter-row">
+            <span>Load Force</span>
+            <span id="meterLoad">240 kg</span>
+          </div>
+          <div class="meter-row">
+            <span>Haul Effort</span>
+            <span id="meterEffort">--</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Controls</h2>
+          <div class="btn-grid">
+            <button id="btnUndo" class="btn secondary" type="button">Undo Lead</button>
+            <button id="btnClear" class="btn secondary" type="button">Clear Rope</button>
+            <button id="btnTest" class="btn primary" type="button">Hoist Test</button>
+            <button id="btnNext" class="btn accent" type="button" disabled>Next Stage</button>
+          </div>
+          <label class="toggle">
+            <input id="chkVectors" type="checkbox" checked>
+            <span>Show Force Vectors</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Reeving Path</h2>
+          <ol id="pathList" class="path-list"></ol>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Pulleys Reeving</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button" aria-label="Close">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Thread the continuous rope from the fixed <strong>Anchor Becket</strong> through upper and lower sheaves to reach the target <strong>Mechanical Advantage (MA)</strong>.</p>
+        <ul>
+          <li><strong>Click sheaves</strong> in alternating order between the upper fixed block and the lower traveling block.</li>
+          <li><strong>Avoid crossed leads:</strong> Crossing two rope segments introduces friction twists and reduces hoisting efficiency.</li>
+          <li><strong>Meet target MA:</strong> Each supporting fall attached to the lower block adds 1 to the mechanical advantage.</li>
+          <li><strong>Hoist Test:</strong> Click <em>Hoist Test</em> to verify tension, efficiency, and twist-free alignment.</li>
+          <li><strong>Keyboard:</strong> <code>Z</code> undoes the last pass, <code>R</code> resets the rope, <code>Enter</code> runs Hoist Test, <code>Esc</code> closes this modal.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
