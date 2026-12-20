@@ -1,0 +1,11 @@
+{
+  "title": "Taper Sinebar",
+  "category": "Puzzle",
+  "lucideIcon": "ruler",
+  "description": "Wring precision gauge blocks into a calibrated stack to set a 5-inch sine bar to exact compound miter and machinist taper angles.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "metrology", "machining", "trigonometry", "precision"],
+  "featured": false
+}

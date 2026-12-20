@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taper Sinebar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path>
+          <path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path>
+        </svg>
+        <div>
+          <h1>Taper Sinebar</h1>
+          <p class="subtitle">Precision Gauge-Block Wringing Stack</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Target Angle</span><span id="hudTarget">15.00 deg</span></div>
+        <div class="stat"><span class="label">Actual Angle</span><span id="hudActual">0.00 deg</span></div>
+        <div class="stat"><span class="label">Stack</span><span id="hudStack">0.000 in</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="barCanvas" width="840" height="440" aria-label="Surface plate and sine bar gauge block diagram"></canvas>
+        <div id="statusBar" class="status-bar">Select gauge blocks to build the exact wringing height: H = 5.000 x sin(theta).</div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Gauge Block Tray (in)</h2>
+          <div id="blockTray" class="block-tray"></div>
+        </div>
+        <div class="card">
+          <h2>Actions</h2>
+          <div class="btn-grid">
+            <button id="btnUndo" class="btn secondary" type="button">Remove Top</button>
+            <button id="btnClear" class="btn secondary" type="button">Clear Stack</button>
+            <button id="btnCheck" class="btn primary" type="button">Verify Indicator</button>
+            <button id="btnNext" class="btn accent" type="button" disabled>Next Taper</button>
+          </div>
+          <p class="hint">Required Height: <strong id="reqHeight">1.294 in</strong></p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Taper Sinebar</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>A 5.000-inch sine bar sits on two precision rollers. To raise it to target angle <code>theta</code>, wring gauge blocks together so the total stack height equals <code>H = 5.000 * sin(theta)</code>.</p>
+        <ul>
+          <li><strong>Click blocks</strong> in the tray to wring them onto the stack.</li>
+          <li><strong>Verify Indicator:</strong> Passes when your stack angle matches within <code>0.08 deg</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
