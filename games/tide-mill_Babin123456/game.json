@@ -1,0 +1,11 @@
+{
+  "title": "Tide Mill",
+  "category": "Strategy",
+  "lucideIcon": "clock",
+  "description": "Trap high tides behind coastal sluice-gates to turn dual stone flour wheels before ebb drops.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
