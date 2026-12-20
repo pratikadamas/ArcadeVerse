@@ -1,0 +1,11 @@
+{
+  "title": "Sluice Placer",
+  "category": "Arcade",
+  "lucideIcon": "filter",
+  "description": "Tune tilted riffle-box water flow to separate dense gold flakes cleanly from gravel tailings.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
