@@ -1968,6 +1968,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "copper-etcher_Babin123456",
+    "title": "Copper Etcher",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Scribe wax-ground needles and time ferric chloride acid bites to achieve target etching depth.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/copper-etcher_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "coracle-eddy_Babin123456",
     "title": "Coracle Eddy",
     "category": "Arcade",
@@ -7108,6 +7128,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pinning-barrel_Babin123456",
+    "title": "Pinning Barrel",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Hand-prick brass staple pins into turning wooden cylinder organ melody tracks on tempo.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/pinning-barrel_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pitot-icing_Babin123456",
     "title": "Pitot Icing",
     "category": "Simulation",
@@ -9260,6 +9300,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tallow-dipping_Babin123456",
+    "title": "Tallow Dipping",
+    "category": "Arcade",
+    "lucideIcon": "flame",
+    "description": "Pace multi-frame candle wheel dipping cycles to build uniform tapered beeswax coats cleanly.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/tallow-dipping_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tannery-bark_Babin123456",
     "title": "Tannery Bark",
     "category": "Strategy",
@@ -10398,8 +10458,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1444,
-    "gamesCount": 253,
+    "commits": 1447,
+    "gamesCount": 256,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10455,6 +10515,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cofferdam Pump",
       "Compass Rose",
       "Coolant Flow",
+      "Copper Etcher",
       "Cosmic Orbit Slingshot",
       "Cryostat Trap",
       "Cryptic Code Breaker: Mastermind Terminal",
@@ -10582,6 +10643,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Phantom Ricochet",
       "Pillar Drilling",
       "Pinion Depthing",
+      "Pinning Barrel",
       "Pipe Organ Tuner",
       "Planimeter Trace",
       "Plumb & Theodolite",
@@ -10634,6 +10696,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
+      "Tallow Dipping",
       "Taper Sinebar",
       "Tectonic Shift",
       "Tethered Rover",
