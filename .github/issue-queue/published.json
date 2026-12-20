@@ -8524,5 +8524,65 @@
     "title": "[New Game]: 'Pietra Dura' — Hardstone jasper and lapis-lazuli bow-saw cutting, bevel-edge stone marquetry and rosin backing",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4235",
     "published_at": "2026-12-20T16:13:45.760Z"
+  },
+  {
+    "number": 4236,
+    "title": "[Feature/Algorithms]: Pure-JS Ford-Fulkerson Capacity-Scaling Max-Flow & Bit-Phase Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4236",
+    "published_at": "2026-12-20T16:14:18.335Z"
+  },
+  {
+    "number": 4237,
+    "title": "[Feature/Algorithms]: Pure-JS Chandy-Lamport Distributed Global Snapshot & Channel Marker Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4237",
+    "published_at": "2026-12-20T16:14:23.802Z"
+  },
+  {
+    "number": 4238,
+    "title": "[Feature/Algorithms]: Pure-JS Push-Relabel FIFO Active-Queue & Gap-Heuristic Max-Flow Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4238",
+    "published_at": "2026-12-20T16:14:29.255Z"
+  },
+  {
+    "number": 4239,
+    "title": "[Feature/Algorithms]: Pure-JS Needleman-Wunsch Global & Smith-Waterman Affine-Gap Sequence Aligner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4239",
+    "published_at": "2026-12-20T16:14:34.756Z"
+  },
+  {
+    "number": 4240,
+    "title": "[Feature/Physics]: Pure-JS Lane-Emden Polytropic Stellar Hydrostatic Equilibrium RK4 Integrator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4240",
+    "published_at": "2026-12-20T16:14:40.264Z"
+  },
+  {
+    "number": 4241,
+    "title": "[Feature/Physics]: Pure-JS Lorentz Oscillator Dielectric Dispersion & Kramers-Kronig Integral Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4241",
+    "published_at": "2026-12-20T16:14:45.734Z"
+  },
+  {
+    "number": 4242,
+    "title": "[Feature/Physics]: Pure-JS Brunt-Vaisala Stratified Atmospheric Buoyancy & Internal Wave Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4242",
+    "published_at": "2026-12-20T16:14:51.227Z"
+  },
+  {
+    "number": 4243,
+    "title": "[Feature/Physics]: Pure-JS Chapman-Enskog Hard-Sphere Mean-Free-Path & Gas Viscosity Integrator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4243",
+    "published_at": "2026-12-20T16:14:56.681Z"
+  },
+  {
+    "number": 4244,
+    "title": "[Feature/Audio]: Pure-JS Griffin-Lim Iterative Spectrogram Phase-Reconstruction Synthesizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4244",
+    "published_at": "2026-12-20T16:15:02.174Z"
+  },
+  {
+    "number": 4245,
+    "title": "[Feature/Audio]: Pure-JS Wigner-Ville & Pseudo-Wigner-Ville Time-Frequency Chirp Analyzer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4245",
+    "published_at": "2026-12-20T16:15:07.648Z"
   }
 ]
