@@ -1,0 +1,11 @@
+{
+  "title": "Salt Bittern",
+  "category": "Strategy",
+  "lucideIcon": "droplet",
+  "description": "Transfer solar brine across terraced evaporation pans to harvest pure halite crystals.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
