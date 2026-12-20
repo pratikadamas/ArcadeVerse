@@ -1,0 +1,11 @@
+{
+  "title": "Silt Dredger",
+  "category": "Simulation",
+  "lucideIcon": "waves",
+  "description": "Regulate a cutterhead suction dredger's slurry density and pump speed to clear harbor silt without plugging the discharge pipeline.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "dredging", "harbor", "slurry", "hydraulics"],
+  "featured": false
+}
