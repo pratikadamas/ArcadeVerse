@@ -8704,5 +8704,65 @@
     "title": "[Feature/VFX]: Huygens Multi-Slit Fraunhofer Wavefront Diffraction Fringe Overlay",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4265",
     "published_at": "2026-12-20T16:18:04.801Z"
+  },
+  {
+    "number": 4266,
+    "title": "[Enhancement/UI]: Accessible Split-Screen Two-Game Comparison Selector & Spec Diff Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4266",
+    "published_at": "2026-12-20T16:18:44.445Z"
+  },
+  {
+    "number": 4267,
+    "title": "[Enhancement/UI]: Interactive Keyboard-Navigable Breadcrumb & Active Filter Trail Pill Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4267",
+    "published_at": "2026-12-20T16:18:49.912Z"
+  },
+  {
+    "number": 4268,
+    "title": "[Enhancement/UI]: Scroll-Aware Floating Mini Now-Playing & Resume Game Dock Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4268",
+    "published_at": "2026-12-20T16:18:55.398Z"
+  },
+  {
+    "number": 4269,
+    "title": "[Enhancement/UI]: Responsive Multi-Column Footer Collapsible Section Accordion on Mobile Viewports",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4269",
+    "published_at": "2026-12-20T16:19:00.904Z"
+  },
+  {
+    "number": 4270,
+    "title": "[Enhancement/UI]: Contributor Author Spotlight Pill Strip & Multi-Author Filter Selector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4270",
+    "published_at": "2026-12-20T16:19:06.346Z"
+  },
+  {
+    "number": 4271,
+    "title": "[Enhancement/UI]: Quick Tag Boolean AND/OR Mode Pill Switcher & Excluded-Tag Negation Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4271",
+    "published_at": "2026-12-20T16:19:11.885Z"
+  },
+  {
+    "number": 4272,
+    "title": "[Enhancement/UI]: Compact Sticky Navbar Scroll-Shrink & Route Quick-Jump Indicator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4272",
+    "published_at": "2026-12-20T16:19:17.378Z"
+  },
+  {
+    "number": 4273,
+    "title": "[Enhancement/UX]: Deterministic Quick-Play Session Timer & Pomodoro Break Reminder Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4273",
+    "published_at": "2026-12-20T16:19:22.860Z"
+  },
+  {
+    "number": 4274,
+    "title": "[Enhancement/UX]: Offline Service-Worker Cache Status Diagnostic & Selective Refresh Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4274",
+    "published_at": "2026-12-20T16:19:28.354Z"
+  },
+  {
+    "number": 4275,
+    "title": "[Enhancement/UX]: Smart Typo-Tolerant Author & Tag Token Autocomplete Suggester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4275",
+    "published_at": "2026-12-20T16:19:33.818Z"
   }
 ]
