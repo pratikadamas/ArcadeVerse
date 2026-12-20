@@ -816,6 +816,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bobbin-traverser_Babin123456",
+    "title": "Bobbin Traverser",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Pace a layer-wound high-voltage coil traverse guide to lay magnet wire evenly across 10 bobbin spools without pile-ups or gaps.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/bobbin-traverser_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "coil",
+      "winding",
+      "magnet-wire",
+      "electronics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bog-iron_Babin123456",
     "title": "Bog Iron",
     "category": "Action",
@@ -1381,6 +1401,26 @@ const GAMES_REGISTRY = [
       "charcoal",
       "forestry",
       "thermodynamics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "chime-nodal_Babin123456",
+    "title": "Chime Nodal",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Drill tubular orchestra bell suspension holes exactly at the 22.4% Euler-Bernoulli nodal points to achieve pure, long-sustaining tone.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/chime-nodal_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "acoustics",
+      "chime",
+      "nodal",
+      "music"
     ],
     "stars": 25,
     "featured": false
@@ -8106,6 +8146,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "spud-barge_Babin123456",
+    "title": "Spud Barge",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Walk a twin-anchor dredging barge up shallow mud channels by alternating port and starboard steel spud pins with swing winches.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/spud-barge_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "dredging",
+      "barge",
+      "maritime",
+      "winch"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "stained-lead_Babin123456",
     "title": "Stained Lead",
     "category": "Puzzle",
@@ -9378,7 +9438,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1393,
+    "commits": 1396,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9607,7 +9667,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 169,
+    "gamesCount": 172,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9633,6 +9693,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bellfoundry Mold",
       "Bellows Organ",
       "Blacksmith Tongs",
+      "Bobbin Traverser",
       "Bog Iron",
       "Braid Maypole",
       "Brine Shrimp",
@@ -9648,6 +9709,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Catenary Bridge",
       "Chappe Tower",
       "Charcoal Clamp",
+      "Chime Nodal",
       "Chroma Tear",
       "Coffer Dam",
       "Coracle Eddy",
@@ -9758,6 +9820,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sluice Lockage",
       "Sonar Buoy",
       "Spindle Bobbin",
+      "Spud Barge",
       "Stained Lead",
       "Stone Trapetum",
       "Strobe Tachometer",
