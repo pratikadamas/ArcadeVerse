@@ -1,0 +1,11 @@
+{
+  "title": "Carburetor Dyno",
+  "category": "Strategy",
+  "lucideIcon": "gauge",
+  "description": "Tune twin-choke idle jets, air correctors, and spark advance curves on a live engine dynamometer to flatten the torque band without knocking.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "engineering", "dyno", "tuning", "engine"],
+  "featured": false
+}

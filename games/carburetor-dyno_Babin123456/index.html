@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carburetor Dyno</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 14l4-4"></path>
+          <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+        </svg>
+        <div>
+          <h1>Carburetor Dyno</h1>
+          <p class="subtitle">Twin-Choke Jetting &amp; Spark Advance Tuning</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Peak HP</span><span id="hudHP">0 hp</span></div>
+        <div class="stat"><span class="label">AFR</span><span id="hudAFR">14.7</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="dynoCanvas" width="820" height="420" aria-label="Engine dynamometer horsepower and torque graph"></canvas>
+        <div id="statusBar" class="status-bar">Adjust the idle jet, main air corrector, and spark advance to hit the target peak HP cleanly.</div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Carburetor &amp; Ignition</h2>
+          <label class="slider-label" for="idleRange">Idle Jet: <span id="idleVal">55</span></label>
+          <input id="idleRange" type="range" min="35" max="80" value="55">
+          <label class="slider-label" for="airRange">Air Corrector: <span id="airVal">180</span></label>
+          <input id="airRange" type="range" min="120" max="240" value="180">
+          <label class="slider-label" for="sparkRange">Spark Advance: <span id="sparkVal">28 deg</span></label>
+          <input id="sparkRange" type="range" min="10" max="45" value="28">
+        </div>
+        <div class="card">
+          <h2>Dyno Run</h2>
+          <div class="btn-grid">
+            <button id="btnPull" class="btn primary" type="button">Run Dyno Pull</button>
+            <button id="btnNext" class="btn accent" type="button" disabled>Next Engine</button>
+          </div>
+          <p class="hint">Target Peak: <strong id="targetHP">125 hp</strong> (keep AFR between 12.2 and 13.6).</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Carburetor Dyno</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Dial in a twin-choke carburetor and distributor advance curve on an engine dynamometer.</p>
+        <ul>
+          <li><strong>Idle Jet:</strong> Fuels the low-RPM progression zone.</li>
+          <li><strong>Air Corrector:</strong> Trims high-RPM air-fuel mixture (larger = leaner).</li>
+          <li><strong>Spark Advance:</strong> Sets total ignition timing; too much triggers detonation knock.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
