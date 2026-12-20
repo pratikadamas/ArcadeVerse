@@ -1,0 +1,11 @@
+{
+  "title": "Dredge Ladder",
+  "category": "Arcade",
+  "lucideIcon": "settings",
+  "description": "Pace endless bucket-chain depth and swing-winches carving channels without snapping shear pins.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
