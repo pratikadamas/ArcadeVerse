@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scribe Timber</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 12h18"></path>
+          <path d="M3 6h18"></path>
+          <path d="M3 18h18"></path>
+        </svg>
+        <div>
+          <h1>Scribe Timber</h1>
+          <p class="subtitle">Saddle-Notch Bubble-Scribe Fitting</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Max Gap</span><span id="hudGap">0 mm</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="logCanvas" width="820" height="440" aria-label="Scribed log saddle notch cross section"></canvas>
+        <div id="statusBar" class="status-bar">Adjust the scribe compass setting and bubble tilt to match the contour of the lower log.</div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Scribe Settings</h2>
+          <label class="slider-label" for="spanRange">Compass Span: <span id="spanVal">48 mm</span></label>
+          <input id="spanRange" type="range" min="20" max="90" value="48">
+          <label class="slider-label" for="tiltRange">Bubble Bias: <span id="tiltVal">0 deg</span></label>
+          <input id="tiltRange" type="range" min="-25" max="25" value="0">
+          <label class="slider-label" for="depthRange">Notch Depth: <span id="depthVal">30 mm</span></label>
+          <input id="depthRange" type="range" min="10" max="80" value="30">
+        </div>
+        <div class="card">
+          <h2>Actions</h2>
+          <div class="btn-grid">
+            <button id="btnCheck" class="btn primary" type="button">Drop &amp; Check Fit</button>
+            <button id="btnNext" class="btn accent" type="button" disabled>Next Log</button>
+          </div>
+          <p class="hint">Goal: seat the upper log so the maximum gap is <strong>4 mm or less</strong>.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Scribe Timber</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Log builders use a <strong>bubble scribe</strong> to transfer the uneven taper of a lower log onto the underside of the upper log before cutting the lateral groove and saddle notch.</p>
+        <ul>
+          <li><strong>Compass Span:</strong> Sets the vertical scribe drop across the full length.</li>
+          <li><strong>Bubble Bias:</strong> Compensates for taper from butt to tip of the green log.</li>
+          <li><strong>Notch Depth:</strong> Finely seats the carved groove onto the lower crown.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
