@@ -1,0 +1,11 @@
+{
+  "title": "Reed Organ",
+  "category": "Rhythm",
+  "lucideIcon": "music",
+  "description": "Pump dual vacuum-exhaust treadle bellows and stop-sliders to hold steady wind expression.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
