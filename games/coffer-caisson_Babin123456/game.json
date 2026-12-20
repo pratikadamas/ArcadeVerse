@@ -1,0 +1,11 @@
+{
+  "title": "Coffer Caisson",
+  "category": "Strategy",
+  "lucideIcon": "shield",
+  "description": "Balance compressed-air river pier airlock pressure against mud blowouts cleanly.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
