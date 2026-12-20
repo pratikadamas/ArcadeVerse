@@ -1,0 +1,11 @@
+{
+  "title": "Eyewire Edger",
+  "category": "Puzzle",
+  "lucideIcon": "eye",
+  "description": "Trace pattern-cam bevel wheels to grind mineral lenses cleanly into spectacle frames.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
