@@ -1,0 +1,11 @@
+{
+  "title": "Plumb Transit",
+  "category": "Puzzle",
+  "lucideIcon": "crosshair",
+  "description": "Sight deep mine shaft dual-plumb-wire Weisbach triangles to align tunnel bores accurately.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
