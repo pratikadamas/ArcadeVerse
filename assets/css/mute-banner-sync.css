@@ -1,0 +1,17 @@
+.mbs-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.mbs-pill.is-visible {
+  display: inline-flex;
+}
