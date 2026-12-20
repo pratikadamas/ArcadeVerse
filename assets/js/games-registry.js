@@ -228,6 +228,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "annealing-lehr_Babin123456",
+    "title": "Annealing Lehr",
+    "category": "Strategy",
+    "lucideIcon": "flame",
+    "description": "Control multi-zone glass annealing lehr temperatures and belt speed to relieve internal stress before thermal shock shatters the vessels.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/annealing-lehr_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "glassblowing",
+      "thermal",
+      "annealing",
+      "kiln"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "apiary-frame_pratik",
     "title": "Apiary Frame",
     "category": "Arcade",
@@ -9177,6 +9197,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "truss-deflection_Babin123456",
+    "title": "Truss Deflection",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance tension and compression steel truss members under rolling bridge loads to keep mid-span deflection below allowable limits.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/truss-deflection_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "engineering",
+      "bridge",
+      "structural",
+      "truss"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "turbine-weir_babin123456",
     "title": "Turbine Weir",
     "category": "Simulation",
@@ -9693,6 +9733,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "wirebender-jigs_Babin123456",
+    "title": "Wirebender Jigs",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Route spring-steel wire around bending jig pegs in exact sequence to compensate for springback and match target wireframe profiles.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/wirebender-jigs_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "metalwork",
+      "geometry",
+      "springback",
+      "wire"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "xenon-thruster_pratikadamas",
     "title": "Xenon Thruster",
     "category": "Simulation",
@@ -9798,8 +9858,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1414,
-    "gamesCount": 223,
+    "commits": 1417,
+    "gamesCount": 226,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -9809,6 +9869,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Acoustic Echo",
       "Acousto Buoy",
       "Alembic Still",
+      "Annealing Lehr",
       "Apogee Kick",
       "Aqueduct Siphon",
       "Arch Keystone",
@@ -10017,6 +10078,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Timber Truss",
       "Tractor Tug",
       "Truss Builder",
+      "Truss Deflection",
       "Turbine Weir",
       "Uplink Dish",
       "Valve Manifold",
@@ -10027,7 +10089,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Weir Gate",
       "Whack-A-Bug Panic",
       "Windmill Millstone",
-      "Windward Tack"
+      "Windward Tack",
+      "Wirebender Jigs"
     ]
   },
   {
