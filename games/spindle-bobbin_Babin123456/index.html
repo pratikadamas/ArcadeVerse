@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spindle Bobbin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <div>
+          <h1>Spindle Bobbin</h1>
+          <p class="subtitle">Ring-Spinning Traveler Pacing &amp; Yarn Balloon Tension</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Cop</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Tension</span><strong id="tenDisplay">52 cN</strong></div>
+        <div class="stat"><span>Wound</span><strong id="woundDisplay">0%</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="spindleCanvas" width="900" height="460" aria-label="Ring spinning spindle and traveler"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="rpmSlider">Spindle Speed (<span id="rpmVal">60</span>%)</label>
+          <input id="rpmSlider" type="range" min="20" max="100" step="5" value="60" />
+        </div>
+        <div class="btn-group">
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Hold yarn balloon tension between 42 and 68 cN to wind smooth cops without snapping.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Spindle Bobbin</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Wind 10 complete yarn cops by keeping balloon tension between 42–68 cN as the ring rail traverses.</p>
+        <ul>
+          <li><strong>Spindle Speed:</strong> Raise speed to increase twist &amp; winding rate; lower speed if tension spikes near snapping.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
