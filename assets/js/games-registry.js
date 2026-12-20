@@ -887,6 +887,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "braid-maypole_Babin123456",
+    "title": "Braid Maypole",
+    "category": "Puzzle",
+    "lucideIcon": "compass",
+    "description": "Route counter-rotating horn-gear bobbin carriers through crossing tracks to weave tubular braided cable sheaths without tangles.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/braid-maypole_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "braiding",
+      "gears",
+      "timing",
+      "weaving"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "brick-breaker-dx_babin",
     "title": "Neon Brick Breaker DX: Cyber Shatter",
     "category": "Arcade",
@@ -3391,6 +3411,26 @@ const GAMES_REGISTRY = [
       "craft",
       "lithic",
       "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "flume-logjam_Babin123456",
+    "title": "Flume Logjam",
+    "category": "Puzzle",
+    "lucideIcon": "layers",
+    "description": "Use a logger's cant-hook to extract key logs in the right sequence and clear V-trough timber sluice bottlenecks before water backs up.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/flume-logjam_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "timber",
+      "flume",
+      "logjam",
+      "sequencing"
     ],
     "stars": 25,
     "featured": false
@@ -7283,6 +7323,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sail-tabling_Babin123456",
+    "title": "Sail Tabling",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Reinforce canvas sailcloth tabling seams by aligning panel overlap pitch and driving waxed-twine palm-thimble stitches cleanly.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/sail-tabling_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "maritime",
+      "sailmaking",
+      "stitching",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "saltmarsh-peat_Babin123456",
     "title": "Saltmarsh Peat",
     "category": "Simulation",
@@ -9078,7 +9138,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1378,
+    "commits": 1381,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9307,7 +9367,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 154,
+    "gamesCount": 157,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9334,6 +9394,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bellows Organ",
       "Blacksmith Tongs",
       "Bog Iron",
+      "Braid Maypole",
       "Brine Shrimp",
       "Cablecar Grip",
       "Camera Obscura",
@@ -9365,6 +9426,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Flashlight Crypt",
       "Flax Retting",
       "Flint Knapper",
+      "Flume Logjam",
       "Flywheel Bus",
       "Fogsignal Diaphone",
       "Foucault Ring",
@@ -9429,6 +9491,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Rivet Forge",
       "Rope Walk",
       "Saffron Harvest",
+      "Sail Tabling",
       "Saltmarsh Peat",
       "Salvage Bell",
       "Sand Clock",
