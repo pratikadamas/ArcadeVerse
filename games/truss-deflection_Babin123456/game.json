@@ -1,0 +1,11 @@
+{
+  "title": "Truss Deflection",
+  "category": "Strategy",
+  "lucideIcon": "git-commit",
+  "description": "Balance tension and compression steel truss members under rolling bridge loads to keep mid-span deflection below allowable limits.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "engineering", "bridge", "structural", "truss"],
+  "featured": false
+}
