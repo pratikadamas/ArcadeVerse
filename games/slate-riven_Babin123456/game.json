@@ -1,0 +1,11 @@
+{
+  "title": "Slate Riven",
+  "category": "Puzzle",
+  "lucideIcon": "scissors",
+  "description": "Cleave damp slate blocks along hidden mineral grain planes using broad quarry chisels.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
