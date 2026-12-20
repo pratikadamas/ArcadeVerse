@@ -1,0 +1,11 @@
+{
+  "title": "Kiln Pyrometer",
+  "category": "Simulation",
+  "lucideIcon": "flame",
+  "description": "Balance anagama wood-kiln damper draw and side-stoking rate to bend witness pyrometric cones accurately without over-firing stoneware.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "ceramics", "kiln", "pyrometer", "temperature"],
+  "featured": false
+}
