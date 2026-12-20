@@ -1,0 +1,11 @@
+{
+  "title": "Harmonic Snake",
+  "category": "Rhythm",
+  "lucideIcon": "activity",
+  "description": "Tune coupled pendulum string lengths to sculpt traveling sine-to-helix phase waves.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
