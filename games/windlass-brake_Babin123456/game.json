@@ -1,0 +1,11 @@
+{
+  "title": "Windlass Brake",
+  "category": "Arcade",
+  "lucideIcon": "anchor",
+  "description": "Modulate deck windlass brake-bands to control heavy anchor chain runout without fouling.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
