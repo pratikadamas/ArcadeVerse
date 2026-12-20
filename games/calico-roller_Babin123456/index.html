@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calico Roller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+          <polyline points="2 17 12 22 22 17"/>
+          <polyline points="2 12 12 17 22 12"/>
+        </svg>
+        <div>
+          <h1>Calico Roller</h1>
+          <p class="subtitle">Copper Intaglio Cylinder Print &amp; Doctor-Blade Registration</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Bolt</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Misreg</span><strong id="errDisplay">0 px</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="printCanvas" width="900" height="460" aria-label="Calico multi-color roller registration"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="regXSlider">Cylinder X-Shift (<span id="regXVal">0</span> px)</label>
+          <input id="regXSlider" type="range" min="-60" max="60" step="2" value="0" />
+        </div>
+        <div class="control-group">
+          <label for="regYSlider">Cylinder Y-Shift (<span id="regYVal">0</span> px)</label>
+          <input id="regYSlider" type="range" min="-60" max="60" step="2" value="0" />
+        </div>
+        <div class="btn-group">
+          <button id="printBtn" class="btn btn-primary" type="button">Pull Print Proof (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Align the amber intaglio overlay directly onto the cyan base pattern before pulling the print proof.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Calico Roller</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Register the second copper print roller onto the base calico motif within &plusmn;6 px error across 10 textile bolts.</p>
+        <ul>
+          <li><strong>X/Y Shift Sliders:</strong> Trim horizontal and vertical registration offsets until the pattern snaps crisp green.</li>
+          <li><strong>Pull Print Proof:</strong> Press <code>Space</code> or click <strong>Pull Print Proof</strong> to stamp the bolt!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
