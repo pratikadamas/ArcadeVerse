@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ice Yachting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+        </svg>
+        <div>
+          <h1>Ice Yachting</h1>
+          <p class="subtitle">Stern-Steering Apparent Wind Racing</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Speed</span><span id="hudSpeed">0.0 kt</span></div>
+        <div class="stat"><span class="label">True Wind</span><span id="hudWind">14.0 kt</span></div>
+        <div class="stat"><span class="label">Ratio</span><span id="hudRatio">0.0x</span></div>
+        <div class="stat"><span class="label">Mark</span><span id="hudMark">1 / 6</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="iceCanvas" width="840" height="500" aria-label="Frozen lake ice yachting arena"></canvas>
+        <div id="statusBar" class="status-bar">Press Launch or use A/D to steer and W/S to trim the mainsheet.</div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Trim &amp; Telemetry</h2>
+          <label class="slider-label" for="sheetRange">Mainsheet Trim: <span id="sheetVal">24 deg</span></label>
+          <input id="sheetRange" type="range" min="5" max="80" value="24">
+          <div class="meter-row"><span>Apparent Wind</span><span id="meterApparent">14.0 kt</span></div>
+          <div class="meter-row"><span>Sail Drive</span><span id="meterDrive">0%</span></div>
+          <div class="meter-track"><div id="barDrive" class="meter-fill" style="width:0%"></div></div>
+          <div class="meter-row"><span>Runner Grip</span><span id="meterGrip">100%</span></div>
+        </div>
+
+        <div class="card">
+          <h2>Actions</h2>
+          <div class="btn-grid">
+            <button id="btnStart" class="btn primary" type="button">Launch</button>
+            <button id="btnReset" class="btn secondary" type="button">Reset Course</button>
+          </div>
+          <p class="hint">Keys: <code>A</code>/<code>D</code> or Left/Right to steer, <code>W</code>/<code>S</code> or Up/Down to trim sheet.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Ice Yachting</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Sail a low-friction stern-steering iceboat across black ice. Because runner drag is tiny, your <strong>apparent wind</strong> builds rapidly as you accelerate, allowing you to exceed true wind speed.</p>
+        <ul>
+          <li><strong>Steer:</strong> <code>A</code> / <code>D</code> or Arrow Left / Right.</li>
+          <li><strong>Sheet Trim:</strong> <code>W</code> / <code>S</code> or Arrow Up / Down (or the slider). Keep the sail angle near the optimal angle of attack to the apparent wind.</li>
+          <li><strong>Marks:</strong> Pass through all 6 glowing orange racing buoys in sequence to score points.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

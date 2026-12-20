@@ -1,0 +1,11 @@
+{
+  "title": "Ice Yachting",
+  "category": "Arcade",
+  "lucideIcon": "wind",
+  "description": "Trim your mainsheet and steer a stern-steering iceboat across frozen black-ice lakes to exceed true wind speed and clear racing marks.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "sailing", "physics", "wind", "iceboat"],
+  "featured": false
+}
