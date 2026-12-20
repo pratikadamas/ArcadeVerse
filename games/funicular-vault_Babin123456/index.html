@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funicular Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 21h18"/>
+          <path d="M5 21V11a7 7 0 0 1 14 0v10"/>
+          <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
+        </svg>
+        <div>
+          <h1>Funicular Vault</h1>
+          <p class="subtitle">Inverted Hanging-Chain Equilibrium &amp; Brick Dome Solver</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Dome</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Error</span><strong id="errDisplay">0.0%</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="vaultCanvas" width="900" height="460" aria-label="Inverted catenary dome equilibrium curve"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="riseSlider">Dome Rise (<span id="riseVal">180</span> px)</label>
+          <input id="riseSlider" type="range" min="90" max="260" step="5" value="180" />
+        </div>
+        <div class="control-group">
+          <label for="weightSlider">Crown Weight (<span id="weightVal">1.0</span>x)</label>
+          <input id="weightSlider" type="range" min="0.6" max="2.0" step="0.1" value="1.0" />
+        </div>
+        <div class="btn-group">
+          <button id="buildBtn" class="btn btn-primary" type="button">Lock Dome (Space)</button>
+          <button id="invertBtn" class="btn btn-secondary" type="button">Show Hanging Chain</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Match the amber inverted catenary curve to the masonry ring centerline.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Funicular Vault</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Tune the inverted hanging-chain catenary equilibrium curve so it stays inside the target brick dome's compression zone across 10 spans.</p>
+        <ul>
+          <li><strong>Dome Rise &amp; Crown Weight:</strong> Adjust rise height and lantern crown load until the thrust line error drops below 6%.</li>
+          <li><strong>Hanging Chain Toggle:</strong> Flip the curve downward to inspect Hooke's pure tension analogy ("As hangs the flexible chain, so but inverted will stand the rigid arch").</li>
+          <li><strong>Lock Dome:</strong> Press <code>Space</code> or click <strong>Lock Dome</strong> when the curve turns green!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
