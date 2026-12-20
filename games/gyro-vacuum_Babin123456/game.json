@@ -1,0 +1,11 @@
+{
+  "title": "Gyro Vacuum",
+  "category": "Strategy",
+  "lucideIcon": "navigation",
+  "description": "Balance suction-driven artificial horizon caging and erection pendulums accurately.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
