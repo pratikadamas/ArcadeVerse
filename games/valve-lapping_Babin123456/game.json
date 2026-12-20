@@ -1,0 +1,11 @@
+{
+  "title": "Valve Lapping",
+  "category": "Simulation",
+  "lucideIcon": "settings",
+  "description": "Oscillate a suction-cup lapping stick with grinding compound to restore leaky engine valve seats to a uniform matte gray seal.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "engine", "valves", "grinding", "mechanic"],
+  "featured": false
+}
