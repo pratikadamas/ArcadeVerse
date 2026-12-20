@@ -4275,6 +4275,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "icebreaker-ram_Babin123456",
+    "title": "Icebreaker Ram",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Rock polar hull trim ballast and time ramming speed to crush pack-ice ridges and clear an open lead without beaching the bow.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/icebreaker-ram_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "arctic",
+      "icebreaker",
+      "ballast",
+      "maritime"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "inclined-plane_babin123456",
     "title": "Inclined Plane",
     "category": "Simulation",
@@ -5075,6 +5095,26 @@ const GAMES_REGISTRY = [
     "path": "games/magnetic-drift_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "magnetometer-tow_Babin123456",
+    "title": "Magnetometer Tow",
+    "category": "Arcade",
+    "lucideIcon": "compass",
+    "description": "Fly a towed hydrofoil magnetometer depth-fish at constant altitude over jagged volcanic seafloor ridges without snagging.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/magnetometer-tow_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "oceanography",
+      "magnetometer",
+      "seafloor",
+      "towfish"
     ],
     "stars": 25,
     "featured": false
@@ -7990,6 +8030,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "spindle-bobbin_Babin123456",
+    "title": "Spindle Bobbin",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Pace a ring-spinning frame traveler around a rotating bobbin spindle to keep yarn balloon tension stable without ends-down snaps.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/spindle-bobbin_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "spinning",
+      "textile",
+      "tension",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "spreader-twist_babin123456",
     "title": "Spreader Twist",
     "category": "Simulation",
@@ -9258,7 +9318,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1387,
+    "commits": 1390,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9487,7 +9547,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 163,
+    "gamesCount": 166,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9568,6 +9628,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hologram Slit",
       "Hydrofoil Rise",
       "Icebreaker Hull",
+      "Icebreaker Ram",
       "Inclined Plane",
       "Ion Thruster",
       "Jackscrew Lift",
@@ -9584,6 +9645,7 @@ const CONTRIBUTORS_REGISTRY = [
       "LiDAR Bathymetry",
       "Lime Slaker",
       "Lockjaw Truss",
+      "Magnetometer Tow",
       "Mercury Plate",
       "Metronome Pendulum",
       "Mullion Glaze",
@@ -9633,6 +9695,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Slate Splitter",
       "Sluice Lockage",
       "Sonar Buoy",
+      "Spindle Bobbin",
       "Stained Lead",
       "Stone Trapetum",
       "Strobe Tachometer",
