@@ -968,6 +968,26 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "bungee-catapult_Babin123456",
+    "title": "Bungee Catapult",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Tension a hillside V-team elastic launch cord and release a sailplane glider at the optimal moment to catch the valley thermal landing ring.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/bungee-catapult_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "glider",
+      "catapult",
+      "trajectory",
+      "timing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "buon-fresco_pratik",
     "title": "Buon Fresco",
     "category": "Puzzle",
@@ -6408,6 +6428,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pillar-sundial_Babin123456",
+    "title": "Pillar Sundial",
+    "category": "Puzzle",
+    "lucideIcon": "sun",
+    "description": "Tilt a brass shepherd's pillar sundial gnomon to match local latitude and apply the equation-of-time analemma offset for accurate solar noon.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pillar-sundial_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "astronomy",
+      "sundial",
+      "analemma",
+      "solar"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pitot-icing_Babin123456",
     "title": "Pitot Icing",
     "category": "Simulation",
@@ -7673,6 +7713,26 @@ const GAMES_REGISTRY = [
       "cloth",
       "waves",
       "platformer"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "silt-dredger_Babin123456",
+    "title": "Silt Dredger",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate a cutterhead suction dredger's slurry density and pump speed to clear harbor silt without plugging the discharge pipeline.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/silt-dredger_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "dredging",
+      "harbor",
+      "slurry",
+      "hydraulics"
     ],
     "stars": 25,
     "featured": false
@@ -9138,7 +9198,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1381,
+    "commits": 1384,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9367,7 +9427,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 157,
+    "gamesCount": 160,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9396,6 +9456,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bog Iron",
       "Braid Maypole",
       "Brine Shrimp",
+      "Bungee Catapult",
       "Cablecar Grip",
       "Camera Obscura",
       "Camphor Skiff",
@@ -9476,6 +9537,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pewter Spin",
       "Pigeon Loft",
       "Pile Driver",
+      "Pillar Sundial",
       "Pitot Icing",
       "Plumb Sextant",
       "Plumb Stonemason",
@@ -9503,6 +9565,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Shinobue Reed",
       "Shockwave Bounce",
       "Silk Weaver",
+      "Silt Dredger",
       "Siphon Spillway",
       "Slate Splitter",
       "Sluice Lockage",
