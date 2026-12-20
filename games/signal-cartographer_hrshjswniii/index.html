@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121f">
+  <title>Signal Cartographer: The Living Circuit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 16h8m8 0h8M12 16V7m8 9v9M12 7h8m-8 18h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="4" cy="16" r="2" fill="currentColor"/><circle cx="28" cy="16" r="2" fill="currentColor"/><circle cx="16" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="25" r="2" fill="currentColor"/></svg></div>
+        <div><p class="eyebrow">NETWORK ENGINEERING DIVISION</p><h1>Signal Cartographer</h1><p class="subtitle">Route the pulse. Restore the network.</p></div>
+      </div>
+      <div class="top-actions">
+        <button id="help-button" class="quiet-button" type="button">How to Play</button>
+        <button id="motion-button" class="quiet-button" type="button" aria-pressed="false">Motion: On</button>
+        <button id="sound-button" class="icon-button" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 5 6m0-6-5 6"/></svg></button>
+      </div>
+    </header>
+
+    <section class="mission-bar" aria-label="Current mission">
+      <div><span class="mission-kicker">ACTIVE SECTOR</span><strong id="level-title">Signal Calibration</strong><span id="level-description">Route a pulse from the source to the receiver.</span></div>
+      <div class="mission-stats"><span>LEVEL <b id="level-number">01 / 12</b></span><span>MOVES <b id="move-count">0</b></span><span>BEST <b id="best-score">--</b></span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="board-panel" aria-label="Circuit workspace">
+        <div class="panel-heading"><div><span class="panel-index">01</span><h2>Routing Grid</h2></div><span id="run-status" class="status-pill">READY</span></div>
+        <div class="board-frame"><div id="circuit-grid" class="circuit-grid" role="grid" aria-label="Circuit routing grid"></div></div>
+        <div class="board-footer"><span id="grid-instruction">Select a component, then place it on the grid.</span><div class="board-actions"><button id="undo-button" class="text-button" type="button" disabled>Undo</button><button id="reset-button" class="text-button" type="button">Reset layout</button></div></div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="tool-panel" aria-labelledby="tool-title">
+          <div class="panel-heading compact"><div><span class="panel-index">02</span><h2 id="tool-title">Component Rack</h2></div></div>
+          <p class="panel-copy">Choose a component, then click an empty grid cell to place it. Rotate placed parts to change their connections.</p>
+          <div id="component-rack" class="component-rack"></div>
+          <div class="tool-actions"><button id="remove-tool" class="quiet-button" type="button" aria-pressed="false">Erase Part</button><button id="run-button" class="primary-button" type="button">Run Signal</button></div>
+          <div class="step-controls"><button id="step-back-button" class="quiet-button" type="button" disabled>Previous Step</button><button id="step-button" class="quiet-button" type="button" disabled>Next Step</button><span id="step-readout">No signal run</span></div>
+        </section>
+
+        <section class="receiver-panel" aria-labelledby="receiver-title">
+          <div class="panel-heading compact"><div><span class="panel-index">03</span><h2 id="receiver-title">Signal Targets</h2></div></div>
+          <div id="target-list" class="target-list"></div>
+        </section>
+
+        <section class="hint-panel">
+          <div class="panel-heading compact"><div><span class="panel-index">04</span><h2>Field Notes</h2></div><button id="hint-button" class="text-button" type="button">Reveal hint</button></div>
+          <p id="hint-text" class="hint-text" aria-live="polite">Field notes are encrypted. Reveal a hint when you need a nudge.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="campaign-strip" aria-label="Campaign levels">
+      <div class="campaign-label"><span class="panel-index">CAMPAIGN</span><span>Network recovery</span></div>
+      <div id="level-selector" class="level-selector"></div>
+    </section>
+    <footer class="legend"><span><i class="legend-dot cyan"></i>Signal active</span><span><i class="legend-dot dim"></i>Inactive trace</span><span><i class="legend-dot amber"></i>Blocked / incomplete</span><span>Click a component to rotate it</span></footer>
+  </main>
+
+  <dialog id="help-dialog" class="help-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">FIELD MANUAL</p><h2>How to route a signal</h2></div><button id="close-help" class="icon-button" type="button" aria-label="Close guide">×</button></div>
+    <ol><li>Choose a component from the rack and place it on an empty grid cell.</li><li>Click a placed part to rotate it. Right-click also rotates without opening a menu.</li><li>Connect the cyan source to every target. Wires must connect on both touching sides.</li><li>Run the signal to inspect the route. Use the step controls to trace it tile by tile.</li><li>Switches toggle between vertical and horizontal routes. Relays add a beat of delay.</li></ol>
+    <p class="manual-note">Use Tab and Enter to operate the board with a keyboard. Arrow keys move between grid cells.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>

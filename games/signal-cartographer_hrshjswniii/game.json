@@ -1,0 +1,12 @@
+{
+  "id": "signal-cartographer_hrshjswniii",
+  "title": "Signal Cartographer: The Living Circuit",
+  "description": "A circuit routing puzzle campaign about rotating components, timing signal pulses, and restoring a branching communications network.",
+  "category": "Puzzle",
+  "author": "hrshjswniii",
+  "github": "hrshjswniii",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Select a component and click an empty cell to place it. Click or right-click a placed part to rotate; use arrow keys to move around the grid.",
+  "tags": ["puzzle", "logic", "circuit", "signal", "strategy", "canvas"]
+}
