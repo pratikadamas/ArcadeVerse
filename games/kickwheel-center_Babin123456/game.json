@@ -1,0 +1,11 @@
+{
+  "title": "Kickwheel Center",
+  "category": "Arcade",
+  "lucideIcon": "circle",
+  "description": "Pump momentum flywheels to center clay, cone up, and pull thin stoneware cylinders.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
