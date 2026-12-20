@@ -1,0 +1,11 @@
+{
+  "title": "Spillway Jump",
+  "category": "Strategy",
+  "lucideIcon": "waves",
+  "description": "Space concrete ogee dam baffle blocks to anchor downstream hydraulic jumps safely.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
