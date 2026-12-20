@@ -1,0 +1,11 @@
+{
+  "title": "Bobbin Traverser",
+  "category": "Rhythm",
+  "lucideIcon": "disc",
+  "description": "Pace a layer-wound high-voltage coil traverse guide to lay magnet wire evenly across 10 bobbin spools without pile-ups or gaps.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "coil", "winding", "magnet-wire", "electronics"],
+  "featured": false
+}
