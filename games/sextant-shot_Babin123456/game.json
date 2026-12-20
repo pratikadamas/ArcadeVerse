@@ -1,0 +1,11 @@
+{
+  "title": "Sextant Shot",
+  "category": "Puzzle",
+  "lucideIcon": "compass",
+  "description": "Align horizon-mirror star-altitude verniers while compensating ship roll and dip error.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
