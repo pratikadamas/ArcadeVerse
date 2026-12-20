@@ -1,0 +1,11 @@
+{
+  "title": "Heliostat Mirror",
+  "category": "Puzzle",
+  "lucideIcon": "sun",
+  "description": "Track dual-axis solar tower mirror fields onto molten-salt receiver targets across cloud cover.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
