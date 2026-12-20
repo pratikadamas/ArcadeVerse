@@ -1131,6 +1131,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "camber-shim_Babin123456",
+    "title": "Camber Shim",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Dial in tie-rod toe-in, caster trail, and negative camber shims on a motorsport wheel alignment rack to maximize cornering grip.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/camber-shim_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "automotive",
+      "alignment",
+      "camber",
+      "tuning"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "camera-obscura_Babin123456",
     "title": "Camera Obscura",
     "category": "Puzzle",
@@ -4996,6 +5016,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "lime-burners_Babin123456",
+    "title": "Lime Burners",
+    "category": "Strategy",
+    "lucideIcon": "flame",
+    "description": "Operate a continuous draw lime-kiln by alternating chalk limestone and anthracite fuel charges to maintain 900-1000 C calcination.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/lime-burners_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "kiln",
+      "limestone",
+      "chemistry",
+      "industry"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lime-slaker_Babin123456",
     "title": "Lime Slaker",
     "category": "Simulation",
@@ -7755,6 +7795,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "scull-feather_Babin123456",
+    "title": "Scull Feather",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Time single-scull oar feathering and catch-slip minimization sprints to maintain effortless boat run down a 2000m regatta course.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/scull-feather_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "rowing",
+      "sculling",
+      "regatta",
+      "timing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "seismo-trace_babin",
     "title": "Seismo Trace",
     "category": "Puzzle",
@@ -9055,6 +9115,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "valve-lapping_Babin123456",
+    "title": "Valve Lapping",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Oscillate a suction-cup lapping stick with grinding compound to restore leaky engine valve seats to a uniform matte gray seal.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/valve-lapping_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "engine",
+      "valves",
+      "grinding",
+      "mechanic"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "valve-manifold_babin123456",
     "title": "Valve Manifold",
     "category": "Puzzle",
@@ -9538,7 +9618,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1401,
+    "commits": 1405,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9767,7 +9847,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 177,
+    "gamesCount": 181,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9800,6 +9880,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bungee Catapult",
       "Cablecar Grip",
       "Calico Roller",
+      "Camber Shim",
       "Camera Obscura",
       "Camphor Skiff",
       "Canal Sluice",
@@ -9867,6 +9948,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Lacquer Comb",
       "Lens Morph",
       "LiDAR Bathymetry",
+      "Lime Burners",
       "Lime Slaker",
       "Lockjaw Truss",
       "Magnetometer Tow",
@@ -9912,6 +9994,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sandcast Bronze",
       "Sawmill Carriage",
       "Scrimshaw Lathe",
+      "Scull Feather",
       "Shard Reflex",
       "Shingle Riven",
       "Shinobue Reed",
@@ -9942,6 +10025,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Trestle Pile",
       "Turbine Wicket",
       "Typecaster Mold",
+      "Valve Lapping",
       "Vellum Frame",
       "Verdigris Patina",
       "Vernier Lathe",
