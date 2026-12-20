@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harmonic Unison</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <div>
+          <h1>Harmonic Unison</h1>
+          <p class="subtitle">Piano Bichord &amp; Trichord Beat-Shimmer Tuning</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Key</span><span id="hudKey">A4 (440 Hz)</span></div>
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Max Beat</span><span id="hudBeat">0.00 Hz</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="scopeCanvas" width="820" height="360" aria-label="Waveform beat envelope oscilloscope"></canvas>
+        <div id="statusBar" class="status-bar">Strike the key to listen for beat shimmer, then turn the tuning pins to silence it.</div>
+        <div id="pinDeck" class="pin-deck"></div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Key Controls</h2>
+          <p id="stageDesc" class="desc">Bichord tenor unison — match String 2 to the reference String 1.</p>
+          <div class="btn-grid">
+            <button id="btnStrike" class="btn primary" type="button">Strike Key</button>
+            <button id="btnMute" class="btn secondary" type="button">Mute</button>
+            <button id="btnCheck" class="btn accent" type="button">Verify Unison</button>
+            <button id="btnNext" class="btn secondary" type="button" disabled>Next Key</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Beat Stability</h2>
+          <div class="meter-row"><span>Clarity</span><span id="meterClarity">0%</span></div>
+          <div class="meter-track"><div id="barClarity" class="meter-fill" style="width:0%"></div></div>
+          <p class="hint">Goal: keep beat shimmer below <strong>0.35 Hz</strong> on every string in the unison.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Harmonic Unison</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Piano mid- and treble keys use 2 (<strong>bichord</strong>) or 3 (<strong>trichord</strong>) strings tuned to the exact same frequency. Even a small detuning produces an audible pulsing <strong>beat shimmer</strong> equal to <code>|f1 - f2|</code>.</p>
+        <ul>
+          <li><strong>Strike Key:</strong> Plucks the unison with Web Audio synthesis.</li>
+          <li><strong>Tuning Pins:</strong> Drag the fine sliders (in cents) to match each free string to the locked reference string.</li>
+          <li><strong>Verify Unison:</strong> Locks in your tuning when beat shimmer drops below <code>0.35 Hz</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

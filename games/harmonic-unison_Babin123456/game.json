@@ -1,0 +1,11 @@
+{
+  "title": "Harmonic Unison",
+  "category": "Rhythm",
+  "lucideIcon": "music",
+  "description": "Tune piano bichord and trichord string groups to eliminate audible beat shimmer using Web Audio oscillators and a live Lissajous/beat envelope scope.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "audio", "tuning", "piano", "acoustics"],
+  "featured": false
+}
