@@ -1,0 +1,11 @@
+{
+  "title": "Binnacle Spheres",
+  "category": "Strategy",
+  "lucideIcon": "compass",
+  "description": "Position Kelvin soft-iron quadrantal balls to null steel ship compass deviation.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
