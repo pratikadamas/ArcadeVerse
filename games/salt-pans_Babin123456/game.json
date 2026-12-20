@@ -1,0 +1,11 @@
+{
+  "title": "Salt Pans",
+  "category": "Strategy",
+  "lucideIcon": "sun",
+  "description": "Manage shallow solar evaporation brine-bay gates to harvest sea-salt crystals before squalls.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
