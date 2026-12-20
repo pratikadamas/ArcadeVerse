@@ -563,6 +563,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bamboo-tippler_Babin123456",
+    "title": "Bamboo Tippler",
+    "category": "Rhythm",
+    "lucideIcon": "clock",
+    "description": "Balance shishi-odoshi bamboo fill cadence to drive terraced mortar pestles steadily.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/bamboo-tippler_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "barograph-drum_babin123456",
     "title": "Barograph Drum",
     "category": "Simulation",
@@ -3423,6 +3443,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "eyewire-edger_Babin123456",
+    "title": "Eyewire Edger",
+    "category": "Puzzle",
+    "lucideIcon": "eye",
+    "description": "Trace pattern-cam bevel wheels to grind mineral lenses cleanly into spectacle frames.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/eyewire-edger_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "ferryhawser_Babin123456",
     "title": "Ferryhawser",
     "category": "Arcade",
@@ -3552,6 +3592,26 @@ const GAMES_REGISTRY = [
       "flax",
       "textile",
       "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "flax-scutcher_Babin123456",
+    "title": "Flax Scutcher",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pace water-powered wooden paddle wheels to dress retted flax stalks without tearing tow.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/flax-scutcher_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -9958,8 +10018,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1422,
-    "gamesCount": 231,
+    "commits": 1425,
+    "gamesCount": 234,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -9976,6 +10036,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Asteroid Miner: Deep Space Extraction",
       "Astro Defense Turret",
       "Autogyro Mail",
+      "Bamboo Tippler",
       "Barograph Drum",
       "Bastion Siege",
       "Bathyscaphe Dive",
@@ -10057,6 +10118,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Electromagnet Crane",
       "Enigma Rotor",
       "Expansion Joint",
+      "Eyewire Edger",
+      "Flax Scutcher",
       "Flint Knapping",
       "Foghorn Beacon",
       "Furnace Bessemer",
