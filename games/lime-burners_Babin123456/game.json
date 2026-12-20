@@ -1,0 +1,11 @@
+{
+  "title": "Lime Burners",
+  "category": "Strategy",
+  "lucideIcon": "flame",
+  "description": "Operate a continuous draw lime-kiln by alternating chalk limestone and anthracite fuel charges to maintain 900-1000 C calcination.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "kiln", "limestone", "chemistry", "industry"],
+  "featured": false
+}

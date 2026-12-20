@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lime Burners</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+        </svg>
+        <div>
+          <h1>Lime Burners</h1>
+          <p class="subtitle">Continuous Draw-Kiln Limestone &amp; Anthracite Feeding</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Batch</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Kiln Temp</span><strong id="tempDisplay">940 C</strong></div>
+        <div class="stat"><span>Yield</span><strong id="yieldDisplay">0%</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="kilnCanvas" width="900" height="460" aria-label="Continuous draw lime kiln cross-section"></canvas>
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button id="chalkBtn" class="btn btn-secondary" type="button">Charge Chalk Limestone (A)</button>
+          <button id="coalBtn" class="btn btn-primary" type="button">Charge Anthracite Coal (D)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Alternate Chalk Limestone (A) and Anthracite Coal (D) to hold 900-1000 C calcination.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Lime Burners</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Maintain kiln temperature between 900 C and 1000 C to calcine 10 continuous batches of quicklime.</p>
+        <ul>
+          <li><strong>Chalk Limestone (A):</strong> Cools the bed slightly and adds quicklime yield.</li>
+          <li><strong>Anthracite Coal (D):</strong> Boosts kiln combustion temperature.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
