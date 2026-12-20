@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streets Paving</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <div>
+          <h1>Streets Paving</h1>
+          <p class="subtitle">Cobblestone Fan-Arc &amp; Gutter Bond</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Running Joints</span><span id="hudJoints">0</span></div>
+        <div class="stat"><span class="label">Placed</span><span id="hudPlaced">0</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="paveCanvas" width="840" height="460" aria-label="Cobblestone street paving grid"></canvas>
+        <div id="statusBar" class="status-bar">Click cells to lay granite setts. Avoid continuous vertical joints across adjacent rows.</div>
+      </section>
+
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Sett Orientation</h2>
+          <div class="btn-grid">
+            <button id="btnH" class="btn primary" type="button">Full Sett (2x1)</button>
+            <button id="btnHalf" class="btn secondary" type="button">Half Closure (1x1)</button>
+            <button id="btnFan" class="btn secondary" type="button">Auto Fan-Arc</button>
+            <button id="btnClear" class="btn secondary" type="button">Clear Bed</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Inspection</h2>
+          <div class="btn-grid">
+            <button id="btnCheck" class="btn accent" type="button">Inspect Bond</button>
+            <button id="btnNext" class="btn secondary" type="button" disabled>Next Street</button>
+          </div>
+          <p class="hint">Keys: <code>1</code> Full Sett, <code>2</code> Half Closure, <code>C</code> Clear.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">How to Play — Streets Paving</h2>
+        <button id="btnCloseHelp" class="btn secondary" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Pave the street bed between the two granite drainage gutters. A strong bond breaks vertical joints so carriage wheels never track along a continuous crack.</p>
+        <ul>
+          <li><strong>Full Sett (2x1):</strong> Standard paving stone spanning two columns.</li>
+          <li><strong>Half Closure (1x1):</strong> Used at gutter edges to stagger every alternate row.</li>
+          <li><strong>Inspect Bond:</strong> Passes when the street is full with zero running joints.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

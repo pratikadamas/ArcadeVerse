@@ -1,0 +1,11 @@
+{
+  "title": "Streets Paving",
+  "category": "Puzzle",
+  "lucideIcon": "grid",
+  "description": "Lay cobblestone fan-arc street courses while breaking vertical joints cleanly across granite drainage gutters.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "masonry", "pattern", "architecture", "cobblestone"],
+  "featured": false
+}
