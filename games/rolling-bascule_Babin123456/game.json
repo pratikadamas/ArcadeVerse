@@ -1,0 +1,11 @@
+{
+  "title": "Rolling Bascule",
+  "category": "Strategy",
+  "lucideIcon": "anchor",
+  "description": "Pace torque on a Scherzer toothed-quadrant rolling-lift bascule bridge to clear approaching tall masts safely without stalling.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "bridge", "bascule", "engineering", "timing"],
+  "featured": false
+}
