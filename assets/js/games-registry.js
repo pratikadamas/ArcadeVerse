@@ -7638,6 +7638,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "plumb-transit_Babin123456",
+    "title": "Plumb Transit",
+    "category": "Puzzle",
+    "lucideIcon": "crosshair",
+    "description": "Sight deep mine shaft dual-plumb-wire Weisbach triangles to align tunnel bores accurately.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/plumb-transit_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pneumatic-caisson_pratik",
     "title": "Pneumatic Caisson",
     "category": "Strategy",
@@ -8165,6 +8185,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "quarry-derrick_Babin123456",
+    "title": "Quarry Derrick",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance guyed stiff-leg crane guyline tension and swing-boom braking for heavy ashlar blocks.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/quarry-derrick_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "quarry-wedges_Babin123456",
     "title": "Quarry Wedges",
     "category": "Puzzle",
@@ -8632,6 +8672,26 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Contributor",
     "path": "games/salt-bittern_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "salt-pans_Babin123456",
+    "title": "Salt Pans",
+    "category": "Strategy",
+    "lucideIcon": "sun",
+    "description": "Manage shallow solar evaporation brine-bay gates to harvest sea-salt crystals before squalls.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/salt-pans_Babin123456/index.html",
     "tags": [
       "strategy",
       "simulation",
@@ -10998,8 +11058,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1474,
-    "gamesCount": 283,
+    "commits": 1477,
+    "gamesCount": 286,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -11206,6 +11266,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Planimeter Trace",
       "Plow Furrow",
       "Plumb & Theodolite",
+      "Plumb Transit",
       "Pontoon Span",
       "Press Proof",
       "Prism Foundry",
@@ -11218,6 +11279,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Pulse: Cyber Rhythm Blaster",
       "Quantum Slide: 15-Matrix Shift",
       "Quantum Sokoban",
+      "Quarry Derrick",
       "Quarry Winch",
       "Quartz Tuner",
       "Radar Sweep",
@@ -11231,6 +11293,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Rotor Relay",
       "Sakia Wheel",
       "Salt Bittern",
+      "Salt Pans",
       "Sand Pendulum",
       "Scow Barge",
       "Scribe Timber",
