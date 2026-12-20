@@ -1,0 +1,11 @@
+{
+  "title": "Pinion Depthing",
+  "category": "Puzzle",
+  "lucideIcon": "settings",
+  "description": "Calibrate watchmaker depthing frames to size involute clock wheel backlash precisely.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
