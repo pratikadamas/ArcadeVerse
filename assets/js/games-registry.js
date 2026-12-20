@@ -4091,6 +4091,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "harmonic-unison_Babin123456",
+    "title": "Harmonic Unison",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune piano bichord and trichord string groups to eliminate audible beat shimmer using Web Audio oscillators and a live Lissajous/beat envelope scope.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/harmonic-unison_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "audio",
+      "tuning",
+      "piano",
+      "acoustics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "harp-regulating_Babin123456",
     "title": "Harp Regulating",
     "category": "Rhythm",
@@ -4357,6 +4377,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "ice-yachting_Babin123456",
+    "title": "Ice Yachting",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Trim your mainsheet and steer a stern-steering iceboat across frozen black-ice lakes to exceed true wind speed and clear racing marks.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/ice-yachting_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "sailing",
+      "physics",
+      "wind",
+      "iceboat"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "icebreaker-hull_babin123456",
@@ -7015,6 +7055,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pulleys-reeving_Babin123456",
+    "title": "Pulleys Reeving",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Thread compound block-and-tackle rope reeving patterns across multi-sheave pulleys to achieve target mechanical advantage without twisting leads.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/pulleys-reeving_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "physics",
+      "rigging",
+      "mechanical-advantage",
+      "strategy"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pumpkin-express_joitapaul",
     "title": "Pumpkin Express: Haunted Rails",
     "category": "Puzzle",
@@ -9618,8 +9678,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1405,
-    "gamesCount": 214,
+    "commits": 1408,
+    "gamesCount": 217,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -9723,6 +9783,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Grain Auger",
       "Gravity Well: Singularity Slingshot",
       "Gyro Courier",
+      "Harmonic Unison",
       "Heliostat Array",
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
@@ -9730,6 +9791,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hydraulic Ram",
       "Hydrofoil Craft",
       "Hyper Spin Blaster",
+      "Ice Yachting",
       "Inkblot Press",
       "Interlock Frame",
       "Jacquard Cards",
@@ -9785,6 +9847,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Plumb & Theodolite",
       "Pontoon Span",
       "Prism Foundry",
+      "Pulleys Reeving",
       "Quantum 2048",
       "Quantum Match Matrix",
       "Quantum Minesweeper",
