@@ -8764,5 +8764,65 @@
     "title": "[Enhancement/UX]: Smart Typo-Tolerant Author & Tag Token Autocomplete Suggester",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4275",
     "published_at": "2026-12-20T16:19:33.818Z"
+  },
+  {
+    "number": 4276,
+    "title": "[Enhancement/UX]: Keyboard-First Game Modal Quick-Switcher (Prev/Next Filtered Game Carousel)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4276",
+    "published_at": "2026-12-20T16:20:14.542Z"
+  },
+  {
+    "number": 4277,
+    "title": "[Enhancement/UX]: Context-Sensitive Interactive Keybind Hint Pill Bar for Active Modals",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4277",
+    "published_at": "2026-12-20T16:20:20.092Z"
+  },
+  {
+    "number": 4278,
+    "title": "[Enhancement/A11y]: WCAG AA/AAA Foreground-Background Contrast Ratio Checker & Theme Guard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4278",
+    "published_at": "2026-12-20T16:20:25.660Z"
+  },
+  {
+    "number": 4279,
+    "title": "[Enhancement/A11y]: Accessible Modal Inert-Background & Nested Escape-Stack Coordinator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4279",
+    "published_at": "2026-12-20T16:20:31.209Z"
+  },
+  {
+    "number": 4280,
+    "title": "[Enhancement/A11y]: Page Landmark Outline Map & Quick Heading-Tree Jump Navigator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4280",
+    "published_at": "2026-12-20T16:20:36.785Z"
+  },
+  {
+    "number": 4281,
+    "title": "[Enhancement/A11y]: Keyboard-Only High-Visibility Focus Ring Guard (`:focus-visible` Tracker)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4281",
+    "published_at": "2026-12-20T16:20:42.349Z"
+  },
+  {
+    "number": 4282,
+    "title": "[Feature/Animation]: Spring-Damped Smooth Scroll-to-Section & Target Highlight Pulse Helper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4282",
+    "published_at": "2026-12-20T16:20:47.935Z"
+  },
+  {
+    "number": 4283,
+    "title": "[Feature/Animation]: Kinetic Hero Parallax Tilt & Safe Pointer-Leave Reset Controller",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4283",
+    "published_at": "2026-12-20T16:20:53.524Z"
+  },
+  {
+    "number": 4284,
+    "title": "[Feature/Animation]: Smooth Height Auto-Collapse & Expand Animator Using ScrollHeight Locking",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4284",
+    "published_at": "2026-12-20T16:20:59.135Z"
+  },
+  {
+    "number": 4285,
+    "title": "[Feature/Animation]: Shared-Element Card Thumbnail Hero Morph Preview Animator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4285",
+    "published_at": "2026-12-20T16:21:04.729Z"
   }
 ]
