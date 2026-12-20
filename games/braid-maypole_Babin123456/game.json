@@ -1,0 +1,11 @@
+{
+  "title": "Braid Maypole",
+  "category": "Puzzle",
+  "lucideIcon": "compass",
+  "description": "Route counter-rotating horn-gear bobbin carriers through crossing tracks to weave tubular braided cable sheaths without tangles.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "braiding", "gears", "timing", "weaving"],
+  "featured": false
+}
