@@ -1091,6 +1091,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "calico-roller_Babin123456",
+    "title": "Calico Roller",
+    "category": "Puzzle",
+    "lucideIcon": "layers",
+    "description": "Align engraved copper intaglio print cylinders and tune doctor-blade wiping pressure to register crisp multi-color calico fabric bolts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/calico-roller_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "printing",
+      "textile",
+      "registration",
+      "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "camera-obscura_Babin123456",
     "title": "Camera Obscura",
     "category": "Puzzle",
@@ -7782,6 +7802,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "signal-gantry_Babin123456",
+    "title": "Signal Gantry",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Pull mechanical semaphore lever-frame interlocking bars in safe sequence to clear lower-quadrant home and distant railway signals.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/signal-gantry_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "railway",
+      "semaphore",
+      "interlocking",
+      "signals"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "signal-relay",
     "title": "Signal Relay",
     "category": "Puzzle",
@@ -8757,6 +8797,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "turbine-wicket_Babin123456",
+    "title": "Turbine Wicket",
+    "category": "Simulation",
+    "lucideIcon": "zap",
+    "description": "Balance Francis hydro-turbine wicket gate pitch to hold 60.0 Hz grid frequency steady during sudden demand load surges.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/turbine-wicket_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "hydro",
+      "turbine",
+      "frequency",
+      "grid"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "turnstile-lock_pratikadamas",
     "title": "Turnstile Lock",
     "category": "Puzzle",
@@ -9318,7 +9378,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1390,
+    "commits": 1393,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9547,7 +9607,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 166,
+    "gamesCount": 169,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9578,6 +9638,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Brine Shrimp",
       "Bungee Catapult",
       "Cablecar Grip",
+      "Calico Roller",
       "Camera Obscura",
       "Camphor Skiff",
       "Canal Sluice",
@@ -9689,6 +9750,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Shingle Riven",
       "Shinobue Reed",
       "Shockwave Bounce",
+      "Signal Gantry",
       "Silk Weaver",
       "Silt Dredger",
       "Siphon Spillway",
@@ -9710,6 +9772,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tidepool Microbe",
       "Torsion Skein",
       "Trestle Pile",
+      "Turbine Wicket",
       "Typecaster Mold",
       "Vellum Frame",
       "Verdigris Patina",
