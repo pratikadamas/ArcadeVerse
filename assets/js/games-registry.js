@@ -4864,6 +4864,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "keel-cribbing_Babin123456",
+    "title": "Keel Cribbing",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Shore oak cribbing blocks in tidal graving basins to prevent ship hull hogging stresses.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/keel-cribbing_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "keelhauler-reef_babin123456",
     "title": "Keelhauler Reef",
     "category": "Arcade",
@@ -6968,6 +6988,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pinion-depthing_Babin123456",
+    "title": "Pinion Depthing",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Calibrate watchmaker depthing frames to size involute clock wheel backlash precisely.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/pinion-depthing_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pitot-icing_Babin123456",
     "title": "Pitot Icing",
     "category": "Simulation",
@@ -8003,6 +8043,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "salt-bittern_Babin123456",
+    "title": "Salt Bittern",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Transfer solar brine across terraced evaporation pans to harvest pure halite crystals.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/salt-bittern_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "saltmarsh-peat_Babin123456",
     "title": "Saltmarsh Peat",
     "category": "Simulation",
@@ -8110,6 +8170,26 @@ const GAMES_REGISTRY = [
     "path": "games/sawmill-carriage_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "scow-barge_Babin123456",
+    "title": "Scow Barge",
+    "category": "Arcade",
+    "lucideIcon": "compass",
+    "description": "Trim flat-bottom leeboards to tack freight barges cleanly through shallow tidal mudflats.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/scow-barge_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10138,8 +10218,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1431,
-    "gamesCount": 240,
+    "commits": 1435,
+    "gamesCount": 244,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10266,6 +10346,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Jacquard Cards",
       "Jetty Dredger",
       "Karst Siphon",
+      "Keel Cribbing",
       "Kelp Harvester",
       "Kiln Master",
       "Kinetic Loom",
@@ -10315,6 +10396,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Periscope Hunt",
       "Phantom Ricochet",
       "Pillar Drilling",
+      "Pinion Depthing",
       "Pipe Organ Tuner",
       "Planimeter Trace",
       "Plumb & Theodolite",
@@ -10339,7 +10421,9 @@ const CONTRIBUTORS_REGISTRY = [
       "River Ferries",
       "Rocket Gimbal",
       "Rotor Relay",
+      "Salt Bittern",
       "Sand Pendulum",
+      "Scow Barge",
       "Scribe Timber",
       "Seismo Trace",
       "Semaphore Post",
