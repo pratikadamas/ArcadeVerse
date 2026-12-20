@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaff Halyard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="3"/>
+          <line x1="12" x2="12" y1="22" y2="8"/>
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+        </svg>
+        <div>
+          <h1>Gaff Halyard</h1>
+          <p class="subtitle">Peak &amp; Throat Halyard Hoisting &amp; Jaw Angle Balance</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Hoist</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Gaff Angle</span><strong id="angDisplay">38&deg;</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="sailCanvas" width="900" height="460" aria-label="Gaff rigged mast and spar"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="throatSlider">Throat Halyard (<span id="throatVal">50</span>%)</label>
+          <input id="throatSlider" type="range" min="15" max="95" step="5" value="50" />
+        </div>
+        <div class="control-group">
+          <label for="peakSlider">Peak Halyard (<span id="peakVal">60</span>%)</label>
+          <input id="peakSlider" type="range" min="15" max="100" step="5" value="60" />
+        </div>
+        <div class="btn-group">
+          <button id="cleatBtn" class="btn btn-primary" type="button">Cleat Halyards (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Keep Peak slightly higher than Throat so the gaff spar sets cleanly between 32 and 46 degrees.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Gaff Halyard</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Hoist both Throat and Peak halyards to match each target mast height while keeping the gaff jaw angle inside 32–46 degrees.</p>
+        <ul>
+          <li><strong>Cleat Halyards:</strong> Press <code>Space</code> or click <strong>Cleat Halyards</strong> once Gaff Angle turns green!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
