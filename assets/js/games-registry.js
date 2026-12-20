@@ -827,6 +827,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bellows-hearth_Babin123456",
+    "title": "Bellows Hearth",
+    "category": "Rhythm",
+    "lucideIcon": "flame",
+    "description": "Rhythm twin double-acting leather forge bellows to keep tuyere blast hot without burning iron.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/bellows-hearth_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bellows-organ_babin123456",
     "title": "Bellows Organ",
     "category": "Arcade",
@@ -4349,6 +4369,26 @@ const GAMES_REGISTRY = [
     "path": "games/glacier-core_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "glass-annealing_Babin123456",
+    "title": "Glass Annealing",
+    "category": "Strategy",
+    "lucideIcon": "sliders",
+    "description": "Pace multi-zone lehr tunnel soak and cooldown cycles to relieve glass thermal stress safely.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/glass-annealing_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10201,6 +10241,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "timber-flume_Babin123456",
+    "title": "Timber Flume",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Route mountainside V-trough flume gates and free jams pushing logs down trestle grades.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/timber-flume_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "timber-truss_your-name",
     "title": "Timber Truss",
     "category": "Simulation",
@@ -11058,8 +11118,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1477,
-    "gamesCount": 286,
+    "commits": 1480,
+    "gamesCount": 289,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -11087,6 +11147,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bell Telegraph",
       "Bellows & Anvil",
       "Bellows Carillon",
+      "Bellows Hearth",
       "Bellringer Peal",
       "Bilge Sweeper",
       "Binnacle Spheres",
@@ -11180,6 +11241,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Gantry Trimmer",
       "Gearbox Shift",
       "Geodesic Dome",
+      "Glass Annealing",
       "Glassblower Loop",
       "Glyph Weaver",
       "Grain Auger",
@@ -11331,6 +11393,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Thermal Updraft",
       "Tide Mill",
       "Tide Sculptor",
+      "Timber Flume",
       "Timber Truss",
       "Torch Brazing",
       "Tower Jacking",
