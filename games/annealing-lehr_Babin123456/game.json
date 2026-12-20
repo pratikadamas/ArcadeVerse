@@ -1,0 +1,11 @@
+{
+  "title": "Annealing Lehr",
+  "category": "Strategy",
+  "lucideIcon": "flame",
+  "description": "Control multi-zone glass annealing lehr temperatures and belt speed to relieve internal stress before thermal shock shatters the vessels.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "glassblowing", "thermal", "annealing", "kiln"],
+  "featured": false
+}
