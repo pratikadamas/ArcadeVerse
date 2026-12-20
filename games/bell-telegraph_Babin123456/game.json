@@ -1,0 +1,11 @@
+{
+  "title": "Bell Telegraph",
+  "category": "Rhythm",
+  "lucideIcon": "bell",
+  "description": "Relay bridge-to-engine-room brass Chadburn orders and pneumatic speaking-tube helm calls.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
