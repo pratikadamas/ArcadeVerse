@@ -1383,6 +1383,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "capstan-anchor_Babin123456",
+    "title": "Capstan Anchor",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pace pawl-and-ratchet deck capstans surging messenger cables without fouling hawsepipe links.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/capstan-anchor_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "capstan-breakwater_Babin123456",
     "title": "Capstan Breakwater",
     "category": "Strategy",
@@ -7502,6 +7522,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "plow-furrow_Babin123456",
+    "title": "Plow Furrow",
+    "category": "Arcade",
+    "lucideIcon": "compass",
+    "description": "Guide contour moldboard beam draft and headland turns to cut straight drainage furrows.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/plow-furrow_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "plumb-sextant_Babin123456",
     "title": "Plumb Sextant",
     "category": "Simulation",
@@ -7694,6 +7734,26 @@ const GAMES_REGISTRY = [
       "roman",
       "concrete",
       "chemistry"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "press-proof_Babin123456",
+    "title": "Press Proof",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance hand-press frisket masking, ink roller pacing, and impression pressure cleanly.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/press-proof_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10878,8 +10938,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1468,
-    "gamesCount": 277,
+    "commits": 1471,
+    "gamesCount": 280,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10921,6 +10981,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cairn Trail",
       "Calender Roll",
       "Canal Tug",
+      "Capstan Anchor",
       "Carburetor Dyno",
       "Cargo Crane",
       "Cartographer Contour",
@@ -11081,8 +11142,10 @@ const CONTRIBUTORS_REGISTRY = [
       "Pinning Barrel",
       "Pipe Organ Tuner",
       "Planimeter Trace",
+      "Plow Furrow",
       "Plumb & Theodolite",
       "Pontoon Span",
+      "Press Proof",
       "Prism Foundry",
       "Pulleys Reeving",
       "Quantum 2048",
