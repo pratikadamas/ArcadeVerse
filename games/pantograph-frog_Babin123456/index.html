@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantograph Frog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <div>
+          <h1>Pantograph Frog</h1>
+          <p class="subtitle">Overhead Electric Tram Frog Switch &amp; Carbon Shoe Sync</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Line</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Trams</span><strong id="tramsDisplay">0 / 8</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="frogCanvas" width="900" height="460" aria-label="Overhead tramway frog junction"></canvas>
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button id="toggleBtn" class="btn btn-primary" type="button">Throw Frog Switch (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Match the overhead frog switch (MAIN or BRANCH) to the approaching tram's destination.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Pantograph Frog</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Route 8 electric trams cleanly through the overhead catenary frog junction per line without dewiring.</p>
+        <ul>
+          <li><strong>Throw Frog Switch:</strong> Press <code>Space</code> or click <strong>Throw Frog Switch</strong> to toggle between MAIN (upper) and BRANCH (lower) wires.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

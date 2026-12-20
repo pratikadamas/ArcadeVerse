@@ -1,0 +1,11 @@
+{
+  "title": "Pantograph Frog",
+  "category": "Arcade",
+  "lucideIcon": "zap",
+  "description": "Throw overhead electric tramway frog switches in sync with approaching pantograph shoes to prevent dewiring through junctions.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "tram", "pantograph", "electric", "switching"],
+  "featured": false
+}
