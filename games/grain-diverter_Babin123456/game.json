@@ -1,0 +1,11 @@
+{
+  "title": "Grain Diverter",
+  "category": "Arcade",
+  "lucideIcon": "git-branch",
+  "description": "Flip elevator chute radial flaps to sort barley, oats, and rye without cross-mixing.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
