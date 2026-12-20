@@ -1740,6 +1740,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "clock-chiming_Babin123456",
+    "title": "Clock Chiming",
+    "category": "Rhythm",
+    "lucideIcon": "clock",
+    "description": "Pin brass carillon barrel drums to strike Westminster, Whittington, and St. Michaels clock-chime quarter melodies on exact tempo.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/clock-chiming_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "music",
+      "horology",
+      "chime",
+      "carillon"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "clockwork-beacon_babin123456",
     "title": "Clockwork Beacon",
     "category": "Simulation",
@@ -5080,6 +5100,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "levee-sandboil_Babin123456",
+    "title": "Levee Sandboil",
+    "category": "Strategy",
+    "lucideIcon": "shield",
+    "description": "Stack emergency ring-crib sandbag wells around river seepage piping boils to equalize head pressure before the levee fails.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/levee-sandboil_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "flood-control",
+      "hydrology",
+      "sandbag",
+      "levee"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lidar-bathymetry_Babin123456",
     "title": "LiDAR Bathymetry",
     "category": "Simulation",
@@ -8214,6 +8254,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "skew-turning_Babin123456",
+    "title": "Skew Turning",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Ride the bevel of a woodturning skew chisel to shear smooth hardwood spindles to target profiles without catching an edge.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/skew-turning_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "woodturning",
+      "lathe",
+      "craft",
+      "precision"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "skyline-relic_hrshjswniii",
     "title": "Skyline Relic: The Sunken City",
     "category": "Platformer",
@@ -9858,8 +9918,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1417,
-    "gamesCount": 226,
+    "commits": 1420,
+    "gamesCount": 229,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -9907,6 +9967,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chronometer Cage",
       "Cipher Signal",
       "Circuit Hashi",
+      "Clock Chiming",
       "Clockwork Beacon",
       "Clockwork Escapement",
       "Cofferdam Pump",
@@ -9986,6 +10047,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Kite Reel",
       "Laser Loom",
       "Lehr Anneal",
+      "Levee Sandboil",
       "Lighthouse Fresnel",
       "Lineman Grid",
       "Lockbox Dial",
@@ -10055,6 +10117,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sextant Watch",
       "Signal Forge",
       "Signal Relay",
+      "Skew Turning",
       "Sluice Lock",
       "Solar Flare: Stellar Shield Defense",
       "Space Invaders 2026",
@@ -10465,7 +10528,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "divyanshagarwal123",
     "avatarInitial": "D",
     "role": "Contributor (NSOC '26)",
-    "commits": 25,
+    "commits": 26,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -10674,6 +10737,21 @@ const CONTRIBUTORS_REGISTRY = [
     "name": "arnavgoel17",
     "github": "arnavgoel17",
     "avatarInitial": "A",
+    "role": "Contributor (NSOC '26)",
+    "commits": 1,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "bhavyasingh-sa",
+    "github": "bhavyasingh-sa",
+    "avatarInitial": "B",
     "role": "Contributor (NSOC '26)",
     "commits": 1,
     "gamesCount": 0,
