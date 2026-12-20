@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pillar Sundial</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/>
+          <path d="M12 20v2"/>
+          <path d="m4.93 4.93 1.41 1.41"/>
+          <path d="m17.66 17.66 1.41 1.41"/>
+          <path d="M2 12h2"/>
+          <path d="M20 12h2"/>
+        </svg>
+        <div>
+          <h1>Pillar Sundial</h1>
+          <p class="subtitle">Gnomon Latitude Tilting &amp; Equation-of-Time Calibration</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Site</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Target Lat</span><strong id="latDisplay">40&deg; N</strong></div>
+        <div class="stat"><span>Error</span><strong id="errDisplay">0.0&deg;</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="dialCanvas" width="900" height="460" aria-label="Brass pillar sundial shadow diagram"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="gnomonSlider">Gnomon Tilt (<span id="gnomonVal">40</span>&deg;)</label>
+          <input id="gnomonSlider" type="range" min="15" max="65" step="1" value="40" />
+        </div>
+        <div class="control-group">
+          <label for="eotSlider">EoT Analemma Trim (<span id="eotVal">0</span> min)</label>
+          <input id="eotSlider" type="range" min="-16" max="16" step="1" value="0" />
+        </div>
+        <div class="btn-group">
+          <button id="lockBtn" class="btn btn-primary" type="button">Lock Solar Noon (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Match Gnomon Tilt to local latitude and offset the Equation of Time to center the noon shadow.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Pillar Sundial</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Calibrate the shepherd's pillar sundial across 10 latitudes and seasonal dates.</p>
+        <ul>
+          <li><strong>Gnomon Tilt:</strong> Match the site's latitude within &plusmn;2&deg;.</li>
+          <li><strong>Equation of Time (EoT):</strong> Compensate for Earth's elliptical orbit lag within &plusmn;2 minutes.</li>
+          <li><strong>Lock Solar Noon:</strong> Press <code>Space</code> or click <strong>Lock Solar Noon</strong> when the shadow turns green!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
