@@ -1,0 +1,11 @@
+{
+  "title": "Trim Rudder",
+  "category": "Arcade",
+  "lucideIcon": "wind",
+  "description": "Balance sailboat helm trim-tabs to cancel weather helm across gusting heel angles.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
