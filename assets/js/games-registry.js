@@ -5694,6 +5694,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "mimeograph-roll_Babin123456",
+    "title": "Mimeograph Roll",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Regulate rotary wax-stencil ink drum saturation to print crisp newsletter runs cleanly.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/mimeograph-roll_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "minecart-switch_pratikadamas",
     "title": "Minecart Switch",
     "category": "Puzzle",
@@ -6903,6 +6923,26 @@ const GAMES_REGISTRY = [
     "path": "games/pile-driver_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pillar-drilling_Babin123456",
+    "title": "Pillar Drilling",
+    "category": "Strategy",
+    "lucideIcon": "crosshair",
+    "description": "Select step-pulley belt speeds and chip-breaker peck cycles for blind steel holes.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/pillar-drilling_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -8590,6 +8630,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "spillway-jump_Babin123456",
+    "title": "Spillway Jump",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Space concrete ogee dam baffle blocks to anchor downstream hydraulic jumps safely.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/spillway-jump_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "spindle-bobbin_Babin123456",
     "title": "Spindle Bobbin",
     "category": "Rhythm",
@@ -10078,8 +10138,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1428,
-    "gamesCount": 237,
+    "commits": 1431,
+    "gamesCount": 240,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10222,6 +10282,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Magma Forge",
       "Magnetic Drift",
       "Microgrid Balance",
+      "Mimeograph Roll",
       "Mirror Sanctum",
       "Monorail Gyro",
       "Morse Keyer",
@@ -10253,6 +10314,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pendulum Swing",
       "Periscope Hunt",
       "Phantom Ricochet",
+      "Pillar Drilling",
       "Pipe Organ Tuner",
       "Planimeter Trace",
       "Plumb & Theodolite",
@@ -10288,6 +10350,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sluice Lock",
       "Solar Flare: Stellar Shield Defense",
       "Space Invaders 2026",
+      "Spillway Jump",
       "Spreader Twist",
       "Steam Governor",
       "Stellar Echo Catcher",
