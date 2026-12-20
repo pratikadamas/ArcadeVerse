@@ -3516,6 +3516,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "flint-knapping_Babin123456",
+    "title": "Flint Knapping",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Control antler billet strike angles and percussion force to detach conchoidal flakes and shape obsidian biface blades without snapping the core.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/flint-knapping_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "crafting",
+      "physics",
+      "obsidian",
+      "lithic"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "flume-logjam_Babin123456",
     "title": "Flume Logjam",
     "category": "Puzzle",
@@ -8488,6 +8508,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "streets-paving_Babin123456",
+    "title": "Streets Paving",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Lay cobblestone fan-arc street courses while breaking vertical joints cleanly across granite drainage gutters.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/streets-paving_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "masonry",
+      "pattern",
+      "architecture",
+      "cobblestone"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "strobe-tachometer_Babin123456",
     "title": "Strobe Tachometer",
     "category": "Simulation",
@@ -8695,6 +8735,26 @@ const GAMES_REGISTRY = [
       "leather",
       "chemistry",
       "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "taper-sinebar_Babin123456",
+    "title": "Taper Sinebar",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Wring precision gauge blocks into a calibrated stack to set a 5-inch sine bar to exact compound miter and machinist taper angles.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/taper-sinebar_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "metrology",
+      "machining",
+      "trigonometry",
+      "precision"
     ],
     "stars": 25,
     "featured": false
@@ -9678,8 +9738,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1408,
-    "gamesCount": 217,
+    "commits": 1411,
+    "gamesCount": 220,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -9774,6 +9834,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Electromagnet Crane",
       "Enigma Rotor",
       "Expansion Joint",
+      "Flint Knapping",
       "Foghorn Beacon",
       "Furnace Bessemer",
       "Gearbox Shift",
@@ -9879,12 +9940,14 @@ const CONTRIBUTORS_REGISTRY = [
       "Stellar Echo Catcher",
       "Stellar Miner Probe",
       "Stellar Warp Runner",
+      "Streets Paving",
       "Subspace Sonar",
       "Switchyard Boss",
       "Synth Wave Surfer",
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
+      "Taper Sinebar",
       "Tectonic Shift",
       "Tethered Rover",
       "Thermal Updraft",
