@@ -1,0 +1,11 @@
+{
+  "title": "Fretsaw Conical",
+  "category": "Puzzle",
+  "lucideIcon": "scissors",
+  "description": "Cut bevel-bed marquetry packets at precise conical angles to drop contrast inlays flush.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
