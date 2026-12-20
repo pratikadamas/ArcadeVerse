@@ -76,7 +76,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      clip: rect(0, 0, 0, 0);
+      clip-path: inset(100%);
     }
 
     .glitch-code::before {
@@ -91,21 +91,40 @@
       animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
     }
 
+    /* clip-path: inset(top right bottom left) replaces the deprecated `clip` property.
+       Each keyframe keeps the same top and bottom edges as before, now measured as insets. */
     @keyframes glitch-anim-1 {
-      0% { clip: rect(20px, 9999px, 45px, 0); transform: skew(0.3deg); }
-      20% { clip: rect(60px, 9999px, 75px, 0); transform: skew(-0.2deg); }
-      40% { clip: rect(10px, 9999px, 35px, 0); transform: skew(0.5deg); }
-      60% { clip: rect(80px, 9999px, 95px, 0); transform: skew(-0.4deg); }
-      80% { clip: rect(30px, 9999px, 50px, 0); transform: skew(0.2deg); }
-      100% { clip: rect(50px, 9999px, 65px, 0); transform: skew(-0.1deg); }
+      0% { clip-path: inset(20px 0 calc(100% - 45px) 0); transform: skew(0.3deg); }
+      20% { clip-path: inset(60px 0 calc(100% - 75px) 0); transform: skew(-0.2deg); }
+      40% { clip-path: inset(10px 0 calc(100% - 35px) 0); transform: skew(0.5deg); }
+      60% { clip-path: inset(80px 0 calc(100% - 95px) 0); transform: skew(-0.4deg); }
+      80% { clip-path: inset(30px 0 calc(100% - 50px) 0); transform: skew(0.2deg); }
+      100% { clip-path: inset(50px 0 calc(100% - 65px) 0); transform: skew(-0.1deg); }
     }
 
     @keyframes glitch-anim-2 {
-      0% { clip: rect(15px, 9999px, 40px, 0); transform: skew(-0.3deg); }
-      25% { clip: rect(70px, 9999px, 85px, 0); transform: skew(0.4deg); }
-      50% { clip: rect(25px, 9999px, 45px, 0); transform: skew(-0.2deg); }
-      75% { clip: rect(90px, 9999px, 105px, 0); transform: skew(0.3deg); }
-      100% { clip: rect(5px, 9999px, 25px, 0); transform: skew(-0.5deg); }
+      0% { clip-path: inset(15px 0 calc(100% - 40px) 0); transform: skew(-0.3deg); }
+      25% { clip-path: inset(70px 0 calc(100% - 85px) 0); transform: skew(0.4deg); }
+      50% { clip-path: inset(25px 0 calc(100% - 45px) 0); transform: skew(-0.2deg); }
+      75% { clip-path: inset(90px 0 calc(100% - 105px) 0); transform: skew(0.3deg); }
+      100% { clip-path: inset(5px 0 calc(100% - 25px) 0); transform: skew(-0.5deg); }
+    }
+
+    /* Reduced motion: drop the glitch layers and show the plain 404 */
+    @media (prefers-reduced-motion: reduce) {
+      .glitch-code::before,
+      .glitch-code::after {
+        animation: none;
+        clip-path: inset(100%);
+      }
+    }
+
+    html.a11y-reduced-motion .glitch-code::before,
+    html.a11y-reduced-motion .glitch-code::after,
+    body.arcade-reduced-motion .glitch-code::before,
+    body.arcade-reduced-motion .glitch-code::after {
+      animation: none;
+      clip-path: inset(100%);
     }
 
     .not-found-badge {
@@ -363,15 +382,24 @@
     </div>
   </footer>
 
+  <!-- Back to Top Floating Button -->
+  <button class="back-to-top-btn" id="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
   <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/a11y-engine.js"></script>
   <script>
     // Initialize Lucide Icons
     if (window.lucide) {
       lucide.createIcons();
     }
 
-    // Synthwave Perspective Grid Canvas Animation (Paused on hidden tab)
+    // Synthwave Perspective Grid Canvas Animation
+    // (paused on hidden tab, drawn once as a still frame under reduced motion)
     (function initSynthwaveGrid() {
       const canvas = document.getElementById("synthwave-grid");
       if (!canvas) return;
@@ -379,12 +407,49 @@
       let width, height;
       let offset = 0;
       let gridRafId = null;
+      let resizeTimer = null;
+
+      const motionQuery = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+
+      // OS setting, accessibility drawer toggle or the arcade reduced-motion toggle
+      function motionReduced() {
+        return Boolean(motionQuery && motionQuery.matches) ||
+          document.documentElement.classList.contains("a11y-reduced-motion") ||
+          document.body.classList.contains("arcade-reduced-motion");
+      }
 
       function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
+        // Resizing clears the canvas, so repaint the still frame when not animating
+        if (!gridRafId && !document.hidden) draw();
       }
-      window.addEventListener("resize", resize);
+
+      function stopGrid() {
+        if (gridRafId) {
+          cancelAnimationFrame(gridRafId);
+          gridRafId = null;
+        }
+      }
+
+      // Start the animation, or paint one still frame under reduced motion
+      function syncGrid() {
+        stopGrid();
+        if (document.hidden) return;
+        if (motionReduced()) {
+          draw();
+        } else {
+          gridRafId = requestAnimationFrame(draw);
+        }
+      }
+
+      // Debounced so dragging the window edge does not redraw on every event
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      });
       resize();
 
       function draw() {
@@ -415,8 +480,8 @@
           ctx.stroke();
         }
 
-        // Animated horizontal scrolling lines
-        offset = (offset + 1) % 40;
+        // Animated horizontal scrolling lines (the still frame keeps them in place)
+        if (!motionReduced()) offset = (offset + 1) % 40;
         for (let y = horizon; y < height; y += 40) {
           const dynamicY = y + offset;
           if (dynamicY > horizon && dynamicY < height) {
@@ -429,23 +494,30 @@
           }
         }
 
-        if (!document.hidden) {
+        if (!document.hidden && !motionReduced()) {
           gridRafId = requestAnimationFrame(draw);
+        } else {
+          gridRafId = null;
         }
       }
 
-      gridRafId = requestAnimationFrame(draw);
+      syncGrid();
 
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          if (gridRafId) {
-            cancelAnimationFrame(gridRafId);
-            gridRafId = null;
-          }
-        } else if (!gridRafId) {
-          gridRafId = requestAnimationFrame(draw);
+      document.addEventListener("visibilitychange", syncGrid);
+
+      // React when reduced motion is switched on or off while the page is open
+      if (motionQuery) {
+        if (motionQuery.addEventListener) {
+          motionQuery.addEventListener("change", syncGrid);
+        } else if (motionQuery.addListener) {
+          motionQuery.addListener(syncGrid);
         }
-      });
+      }
+      if (window.MutationObserver) {
+        const classWatcher = new MutationObserver(syncGrid);
+        classWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+        classWatcher.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      }
     })();
 
     // Mini Easter Egg Canvas Game (Framerate-independent with dt, touch/pointer controls & lifecycle cleanup)
@@ -627,6 +699,5 @@
       });
     })();
   </script>
-  <script src="assets/js/navbar.js"></script>
 </body>
 </html>
