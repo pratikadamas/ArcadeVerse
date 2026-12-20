@@ -3656,6 +3656,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "fluke-scope_Babin123456",
+    "title": "Fluke Scope",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Pay out Danforth anchor chain scope cleanly to set flukes firmly in sandy coves.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/fluke-scope_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "flume-logjam_Babin123456",
     "title": "Flume Logjam",
     "category": "Puzzle",
@@ -8103,6 +8123,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sakia-wheel_Babin123456",
+    "title": "Sakia Wheel",
+    "category": "Arcade",
+    "lucideIcon": "refresh-cw",
+    "description": "Pace Persian clay-pot waterwheel torque to lift terraced irrigation water steadily.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/sakia-wheel_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "salt-bittern_Babin123456",
     "title": "Salt Bittern",
     "category": "Strategy",
@@ -9538,6 +9578,26 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "torch-brazing_Babin123456",
+    "title": "Torch Brazing",
+    "category": "Puzzle",
+    "lucideIcon": "flame",
+    "description": "Balance oxy-acetylene neutral cones to draw capillary brass flow cleanly around bike lugs.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/torch-brazing_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "torsion-skein_Babin123456",
     "title": "Torsion Skein",
     "category": "Action",
@@ -10278,8 +10338,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1438,
-    "gamesCount": 247,
+    "commits": 1441,
+    "gamesCount": 250,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10381,6 +10441,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Eyewire Edger",
       "Flax Scutcher",
       "Flint Knapping",
+      "Fluke Scope",
       "Foghorn Beacon",
       "FreeReed Suction",
       "Fretsaw Conical",
@@ -10484,6 +10545,7 @@ const CONTRIBUTORS_REGISTRY = [
       "River Ferries",
       "Rocket Gimbal",
       "Rotor Relay",
+      "Sakia Wheel",
       "Salt Bittern",
       "Sand Pendulum",
       "Scow Barge",
@@ -10517,6 +10579,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Thermal Updraft",
       "Tide Sculptor",
       "Timber Truss",
+      "Torch Brazing",
       "Tractor Tug",
       "Truss Builder",
       "Truss Deflection",
