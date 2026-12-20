@@ -8584,5 +8584,65 @@
     "title": "[Feature/Audio]: Pure-JS Wigner-Ville & Pseudo-Wigner-Ville Time-Frequency Chirp Analyzer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4245",
     "published_at": "2026-12-20T16:15:07.648Z"
+  },
+  {
+    "number": 4246,
+    "title": "[Feature/Audio]: Pure-JS Bark-Scale Zwicker Psychoacoustic Simultaneous Masking Curve Analyzer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4246",
+    "published_at": "2026-12-20T16:15:43.107Z"
+  },
+  {
+    "number": 4247,
+    "title": "[Feature/Audio]: Pure-JS Klatt Cascade-Parallel Formant Vowel Synthesizer Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4247",
+    "published_at": "2026-12-20T16:15:48.595Z"
+  },
+  {
+    "number": 4248,
+    "title": "[Feature/Graphics]: Pure-JS Perceptual Oklab / Oklch Color-Space Gamut Clipper & Interpolator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4248",
+    "published_at": "2026-12-20T16:15:54.132Z"
+  },
+  {
+    "number": 4249,
+    "title": "[Feature/Graphics]: Pure-JS Gielis 2D Superformula Polar Curve & Curvature Area Evaluator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4249",
+    "published_at": "2026-12-20T16:15:59.631Z"
+  },
+  {
+    "number": 4250,
+    "title": "[Feature/Graphics]: Pure-JS Bresenham vs. Amanatides-Woo Supercover Grid Line Traversal Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4250",
+    "published_at": "2026-12-20T16:16:05.142Z"
+  },
+  {
+    "number": 4251,
+    "title": "[Feature/Graphics]: Pure-JS Generalized Barycentric Wachspress & Mean-Value Polygon Coordinates",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4251",
+    "published_at": "2026-12-20T16:16:10.689Z"
+  },
+  {
+    "number": 4252,
+    "title": "[Feature/Tools]: Pure-JS Glob & Gitignore Pattern Compiler & Negation Path Matcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4252",
+    "published_at": "2026-12-20T16:16:16.185Z"
+  },
+  {
+    "number": 4253,
+    "title": "[Feature/Tools]: Pure-JS RFC 6570 URI Template Level 1-4 Expander & Variable Extractor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4253",
+    "published_at": "2026-12-20T16:16:21.661Z"
+  },
+  {
+    "number": 4254,
+    "title": "[Feature/Tools]: Pure-JS Shunting-Yard Safe Mathematical Expression Tokenizer & AST Evaluator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4254",
+    "published_at": "2026-12-20T16:16:27.195Z"
+  },
+  {
+    "number": 4255,
+    "title": "[Feature/Tools]: Pure-JS RFC 7396 JSON Merge Patch & Non-Destructive Diff Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4255",
+    "published_at": "2026-12-20T16:16:32.656Z"
   }
 ]
