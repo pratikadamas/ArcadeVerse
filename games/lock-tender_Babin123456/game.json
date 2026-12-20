@@ -1,0 +1,11 @@
+{
+  "title": "Lock Tender",
+  "category": "Strategy",
+  "lucideIcon": "sliders",
+  "description": "Schedule multi-chamber stepped canal lock paddles to conserve summit reservoir water.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
