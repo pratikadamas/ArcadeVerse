@@ -1278,6 +1278,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "carburetor-dyno_Babin123456",
+    "title": "Carburetor Dyno",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune twin-choke idle jets, air correctors, and spark advance curves on a live engine dynamometer to flatten the torque band without knocking.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/carburetor-dyno_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "engineering",
+      "dyno",
+      "tuning",
+      "engine"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "cargo-crane",
     "title": "Cargo Crane",
     "category": "Physics",
@@ -7855,6 +7875,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "scribe-timber_Babin123456",
+    "title": "Scribe Timber",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Calibrate saddle-notch bubble-scribe timber fits to seat crooked green logs tightly onto uneven sill beams with zero daylight gaps.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/scribe-timber_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "carpentry",
+      "log-building",
+      "scribe",
+      "geometry"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "scrimshaw-lathe_Babin123456",
     "title": "Scrimshaw Lathe",
     "category": "Rhythm",
@@ -9077,6 +9117,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tractor-tug_Babin123456",
+    "title": "Tractor Tug",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Vector twin azimuth-thruster pods on a harbor tractor tug to arrest runaway barge momentum and guide hulls gently into the berth.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/tractor-tug_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "maritime",
+      "physics",
+      "tugboat",
+      "steering"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "trestle-pile_Babin123456",
     "title": "Trestle Pile",
     "category": "Strategy",
@@ -9738,8 +9798,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1411,
-    "gamesCount": 220,
+    "commits": 1414,
+    "gamesCount": 223,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -9773,6 +9833,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cairn Trail",
       "Calender Roll",
       "Canal Tug",
+      "Carburetor Dyno",
       "Cargo Crane",
       "Cartographer Contour",
       "Catapult Counterpoise",
@@ -9927,6 +9988,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Rocket Gimbal",
       "Rotor Relay",
       "Sand Pendulum",
+      "Scribe Timber",
       "Seismo Trace",
       "Semaphore Post",
       "Sextant Watch",
@@ -9953,6 +10015,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Thermal Updraft",
       "Tide Sculptor",
       "Timber Truss",
+      "Tractor Tug",
       "Truss Builder",
       "Turbine Weir",
       "Uplink Dish",
