@@ -1,0 +1,11 @@
+{
+  "title": "Bungee Catapult",
+  "category": "Arcade",
+  "lucideIcon": "send",
+  "description": "Tension a hillside V-team elastic launch cord and release a sailplane glider at the optimal moment to catch the valley thermal landing ring.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "glider", "catapult", "trajectory", "timing"],
+  "featured": false
+}
