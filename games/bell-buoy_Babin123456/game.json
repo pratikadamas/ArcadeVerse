@@ -1,0 +1,11 @@
+{
+  "title": "Bell Buoy",
+  "category": "Rhythm",
+  "lucideIcon": "radio",
+  "description": "Tune four-clapper wave-rocked fog buoy counterweights for steady reef warning tolls.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
