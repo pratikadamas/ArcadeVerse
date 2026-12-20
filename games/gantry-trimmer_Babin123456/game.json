@@ -1,0 +1,11 @@
+{
+  "title": "Gantry Trimmer",
+  "category": "Arcade",
+  "lucideIcon": "box",
+  "description": "Damp ore-bridge clam-shell grab swing to dump bulk hopper cars cleanly without spill.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
