@@ -6360,6 +6360,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pantograph-frog_Babin123456",
+    "title": "Pantograph Frog",
+    "category": "Arcade",
+    "lucideIcon": "zap",
+    "description": "Throw overhead electric tramway frog switches in sync with approaching pantograph shoes to prevent dewiring through junctions.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pantograph-frog_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "tram",
+      "pantograph",
+      "electric",
+      "switching"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "parachute-canopy_chanchall26",
     "title": "Parachute Canopy",
     "category": "Simulation",
@@ -8385,6 +8405,26 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "swage-ferrule_Babin123456",
+    "title": "Swage Ferrule",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Select the matching hydraulic swage die size and press wire-rope aluminum ferrules to certified rigging pull-test strength.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/swage-ferrule_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "rigging",
+      "hydraulics",
+      "swage",
+      "engineering"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "switchyard-boss",
     "title": "Switchyard Boss",
     "category": "Puzzle",
@@ -9498,7 +9538,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1399,
+    "commits": 1401,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9727,7 +9767,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 175,
+    "gamesCount": 177,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9839,6 +9879,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Origami Unfold",
       "Orrery Gear",
       "Pantograph Drafter",
+      "Pantograph Frog",
       "Pelton Bucket",
       "Pendulum Seismograph",
       "Permafrost Bore",
@@ -9887,6 +9928,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Stained Lead",
       "Stone Trapetum",
       "Strobe Tachometer",
+      "Swage Ferrule",
       "Switchyard Fly",
       "Tactile Braille",
       "Tannery Bark",
