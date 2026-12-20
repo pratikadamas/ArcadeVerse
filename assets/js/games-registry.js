@@ -1952,6 +1952,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "coffer-caisson_Babin123456",
+    "title": "Coffer Caisson",
+    "category": "Strategy",
+    "lucideIcon": "shield",
+    "description": "Balance compressed-air river pier airlock pressure against mud blowouts cleanly.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/coffer-caisson_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "coffer-dam_Babin123456",
     "title": "Coffer Dam",
     "category": "Strategy",
@@ -4607,6 +4627,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "heliostat-mirror_Babin123456",
+    "title": "Heliostat Mirror",
+    "category": "Puzzle",
+    "lucideIcon": "sun",
+    "description": "Track dual-axis solar tower mirror fields onto molten-salt receiver targets across cloud cover.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/heliostat-mirror_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "helix-stair_babin123456",
     "title": "Helix Stair",
     "category": "Puzzle",
@@ -5591,6 +5631,26 @@ const GAMES_REGISTRY = [
       "grid",
       "synchroscope",
       "power"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lock-tender_Babin123456",
+    "title": "Lock Tender",
+    "category": "Strategy",
+    "lucideIcon": "sliders",
+    "description": "Schedule multi-chamber stepped canal lock paddles to conserve summit reservoir water.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/lock-tender_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10678,8 +10738,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1458,
-    "gamesCount": 267,
+    "commits": 1461,
+    "gamesCount": 270,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10736,6 +10796,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Clock Chiming",
       "Clockwork Beacon",
       "Clockwork Escapement",
+      "Coffer Caisson",
       "Cofferdam Pump",
       "Compass Rose",
       "Coolant Flow",
@@ -10805,6 +10866,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Harmonic Snake",
       "Harmonic Unison",
       "Heliostat Array",
+      "Heliostat Mirror",
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hologram Prism",
@@ -10829,6 +10891,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Levee Sandboil",
       "Lighthouse Fresnel",
       "Lineman Grid",
+      "Lock Tender",
       "Lockbox Dial",
       "Locksmith Gears",
       "Loom Reed",
