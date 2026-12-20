@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pigeon Loft</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" x2="11" y1="2" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        <div>
+          <h1>Pigeon Loft</h1>
+          <p class="subtitle">Homing Flock Release Spacing &amp; Thermal Hazard Avoidance</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Stage</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Homed</span><strong id="homedDisplay">0 / 6</strong></div>
+        <div class="stat"><span>Wind</span><strong id="windDisplay">+6 kt</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="loftCanvas" width="900" height="460" aria-label="Homing pigeon flight corridor"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="headingSlider">Release Heading (<span id="headingVal">0</span>&deg;)</label>
+          <input id="headingSlider" type="range" min="-35" max="35" step="1" value="0" />
+        </div>
+        <div class="control-group">
+          <label for="speedSlider">Flock Pace (<span id="speedVal">1.0</span>x)</label>
+          <input id="speedSlider" type="range" min="0.7" max="1.6" step="0.1" value="1.0" />
+        </div>
+        <div class="btn-group">
+          <button id="releaseBtn" class="btn btn-primary" type="button">Release Pigeon (Space)</button>
+          <button id="audioBtn" class="btn btn-secondary" type="button">Sound: On</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Adjust heading to counter crosswind and release pigeons between sweeping hawk thermal zones.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Pigeon Loft</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Safely guide your homing-pigeon flock from the valley loft (left) to the hilltop coop (right) across 10 escalating crosswind stages.</p>
+        <ul>
+          <li><strong>Release Heading:</strong> Counter the live ridge crosswind shown in the HUD so birds stay aligned with the green hilltop coop.</li>
+          <li><strong>Thermal Zones:</strong> Amber swirling rings mark patrolling predator thermals. Time your releases so birds slip cleanly through gaps.</li>
+          <li><strong>Controls:</strong> Press <code>Space</code> or click <strong>Release Pigeon</strong> to launch a bird. Use <code>Left</code>/<code>Right</code> or <code>A</code>/<code>D</code> to trim heading.</li>
+          <li><strong>Scoring:</strong> Each homed pigeon awards bonus points for tight spacing and clean wind compensation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
