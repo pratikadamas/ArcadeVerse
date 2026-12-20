@@ -1,0 +1,11 @@
+{
+  "title": "Bilge Sweeper",
+  "category": "Arcade",
+  "lucideIcon": "droplet",
+  "description": "Chain-pump deck rocking and free-surface ballast clearing inside storm-tossed cargo holds.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
