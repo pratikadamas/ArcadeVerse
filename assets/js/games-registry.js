@@ -3167,6 +3167,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "dike-brush_Babin123456",
+    "title": "Dike Brush",
+    "category": "Strategy",
+    "lucideIcon": "layers",
+    "description": "Sink willow-fascine mattresses and ram clay cores to seal storm-surge levee breaches cleanly.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/dike-brush_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "dino-dig_mistu7debnath",
     "title": "Dino Dig",
     "category": "Arcade",
@@ -7292,6 +7312,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "picket-fence_Babin123456",
+    "title": "Picket Fence",
+    "category": "Strategy",
+    "lucideIcon": "shield",
+    "description": "Tension wire-twisters and mortised chestnut pale fencing to anchor steep pasture slopes cleanly.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/picket-fence_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pigeon-loft_Babin123456",
     "title": "Pigeon Loft",
     "category": "Strategy",
@@ -8727,6 +8767,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sextant-shot_Babin123456",
+    "title": "Sextant Shot",
+    "category": "Puzzle",
+    "lucideIcon": "compass",
+    "description": "Align horizon-mirror star-altitude verniers while compensating ship roll and dip error.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/sextant-shot_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "sextant-watch_babin123456",
     "title": "Sextant Watch",
     "category": "Puzzle",
@@ -9886,6 +9946,26 @@ const GAMES_REGISTRY = [
     "difficulty": "Intermediate"
   },
   {
+    "id": "tide-mill_Babin123456",
+    "title": "Tide Mill",
+    "category": "Strategy",
+    "lucideIcon": "clock",
+    "description": "Trap high tides behind coastal sluice-gates to turn dual stone flour wheels before ebb drops.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/tide-mill_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tide-sculptor_your-name",
     "title": "Tide Sculptor",
     "category": "Simulation",
@@ -10798,8 +10878,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1464,
-    "gamesCount": 273,
+    "commits": 1468,
+    "gamesCount": 277,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10896,6 +10976,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Derrick Barge",
       "Detective Mystery: Neo-Tokyo Syndicate",
       "Diaphragm Valve",
+      "Dike Brush",
       "Dividing Head",
       "Double-Action Harp",
       "Drawbridge Keeper",
@@ -10994,6 +11075,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pendulum Swing",
       "Periscope Hunt",
       "Phantom Ricochet",
+      "Picket Fence",
       "Pillar Drilling",
       "Pinion Depthing",
       "Pinning Barrel",
@@ -11029,6 +11111,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Scythe Peening",
       "Seismo Trace",
       "Semaphore Post",
+      "Sextant Shot",
       "Sextant Watch",
       "Signal Forge",
       "Signal Relay",
@@ -11057,6 +11140,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tectonic Shift",
       "Tethered Rover",
       "Thermal Updraft",
+      "Tide Mill",
       "Tide Sculptor",
       "Timber Truss",
       "Torch Brazing",
