@@ -1,0 +1,11 @@
+{
+  "title": "Turbine Wicket",
+  "category": "Simulation",
+  "lucideIcon": "zap",
+  "description": "Balance Francis hydro-turbine wicket gate pitch to hold 60.0 Hz grid frequency steady during sudden demand load surges.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["simulation", "hydro", "turbine", "frequency", "grid"],
+  "featured": false
+}
