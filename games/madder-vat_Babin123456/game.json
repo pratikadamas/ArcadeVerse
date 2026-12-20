@@ -1,0 +1,11 @@
+{
+  "title": "Madder Vat",
+  "category": "Puzzle",
+  "lucideIcon": "droplet",
+  "description": "Tune natural indigo and madder reduction vat pH and bran temperature for even dye dips.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
