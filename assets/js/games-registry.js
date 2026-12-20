@@ -5056,6 +5056,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "kickwheel-center_Babin123456",
+    "title": "Kickwheel Center",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pump momentum flywheels to center clay, cone up, and pull thin stoneware cylinders.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/kickwheel-center_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "kiln-draft_babin123456",
     "title": "Kiln Draft",
     "category": "Simulation",
@@ -5635,6 +5655,26 @@ const GAMES_REGISTRY = [
       "magnetometer",
       "seafloor",
       "towfish"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "maple-evaporator_Babin123456",
+    "title": "Maple Evaporator",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Skim split-flue wood arch pans to finish amber maple syrup cleanly at 219F.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/maple-evaporator_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -6873,6 +6913,26 @@ const GAMES_REGISTRY = [
       "Strategy",
       "Logic",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "peat-slane_Babin123456",
+    "title": "Peat Slane",
+    "category": "Arcade",
+    "lucideIcon": "layers",
+    "description": "Slice uniform bog turf fuel blocks with a two-winged slane while draining fen cuts.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/peat-slane_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -8410,6 +8470,26 @@ const GAMES_REGISTRY = [
       "sculling",
       "regatta",
       "timing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "scythe-peening_Babin123456",
+    "title": "Scythe Peening",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Hammer broad-peen anvil strokes to draw tempered mowing blade edges paper-thin.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/scythe-peening_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10458,8 +10538,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1447,
-    "gamesCount": 256,
+    "commits": 1451,
+    "gamesCount": 260,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10594,6 +10674,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Karst Siphon",
       "Keel Cribbing",
       "Kelp Harvester",
+      "Kickwheel Center",
       "Kiln Master",
       "Kinetic Loom",
       "Kite Reel",
@@ -10608,6 +10689,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Lunar Sextant",
       "Magma Forge",
       "Magnetic Drift",
+      "Maple Evaporator",
       "Microgrid Balance",
       "Mimeograph Roll",
       "Mirror Sanctum",
@@ -10637,6 +10719,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Orbital Tug",
       "Orrery Clock",
       "Packet Storm",
+      "Peat Slane",
       "Pendulum Escapement",
       "Pendulum Swing",
       "Periscope Hunt",
@@ -10673,6 +10756,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Sand Pendulum",
       "Scow Barge",
       "Scribe Timber",
+      "Scythe Peening",
       "Seismo Trace",
       "Semaphore Post",
       "Sextant Watch",
