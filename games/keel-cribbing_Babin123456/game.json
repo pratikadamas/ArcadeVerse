@@ -1,0 +1,11 @@
+{
+  "title": "Keel Cribbing",
+  "category": "Strategy",
+  "lucideIcon": "anchor",
+  "description": "Shore oak cribbing blocks in tidal graving basins to prevent ship hull hogging stresses.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
