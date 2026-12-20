@@ -4171,6 +4171,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "harmonic-snake_Babin123456",
+    "title": "Harmonic Snake",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune coupled pendulum string lengths to sculpt traveling sine-to-helix phase waves.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/harmonic-snake_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "harmonic-unison_Babin123456",
     "title": "Harmonic Unison",
     "category": "Rhythm",
@@ -5041,6 +5061,26 @@ const GAMES_REGISTRY = [
       "Crafting",
       "Physics",
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lebus-spooler_Babin123456",
+    "title": "Lebus Spooler",
+    "category": "Strategy",
+    "lucideIcon": "layers",
+    "description": "Guide deep-sea winch fleeter grooves to keep armored wire rope layers spooled tight.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/lebus-spooler_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -9898,7 +9938,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1024,
+    "commits": 1025,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -9918,8 +9958,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1420,
-    "gamesCount": 229,
+    "commits": 1422,
+    "gamesCount": 231,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10027,6 +10067,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Grain Auger",
       "Gravity Well: Singularity Slingshot",
       "Gyro Courier",
+      "Harmonic Snake",
       "Harmonic Unison",
       "Heliostat Array",
       "Hex Match: Prismatic Tile Connect",
@@ -10046,6 +10087,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Kinetic Loom",
       "Kite Reel",
       "Laser Loom",
+      "Lebus Spooler",
       "Lehr Anneal",
       "Levee Sandboil",
       "Lighthouse Fresnel",
