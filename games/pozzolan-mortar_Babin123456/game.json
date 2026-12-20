@@ -1,0 +1,11 @@
+{
+  "title": "Pozzolan Mortar",
+  "category": "Puzzle",
+  "lucideIcon": "layers",
+  "description": "Batch volcanic pozzolan ash, slaked lime, and graded aggregate sand to cure hydraulic underwater Roman concrete piers without washing out.",
+  "author": "Babin123456",
+  "github": "https://github.com/Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "masonry", "roman", "concrete", "chemistry"],
+  "featured": false
+}

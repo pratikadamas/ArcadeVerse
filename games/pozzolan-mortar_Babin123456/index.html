@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pozzolan Mortar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+          <polyline points="2 17 12 22 22 17"/>
+          <polyline points="2 12 12 17 22 12"/>
+        </svg>
+        <div>
+          <h1>Pozzolan Mortar</h1>
+          <p class="subtitle">Volcanic Ash, Slaked Lime &amp; Underwater Pier Batching</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Pier</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Cure Score</span><strong id="cureDisplay">92%</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="mortarCanvas" width="900" height="460" aria-label="Underwater Roman concrete pier caisson"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="ashSlider">Pozzolan Ash (<span id="ashVal">40</span>%)</label>
+          <input id="ashSlider" type="range" min="10" max="70" step="5" value="40" />
+        </div>
+        <div class="control-group">
+          <label for="limeSlider">Slaked Lime (<span id="limeVal">30</span>%)</label>
+          <input id="limeSlider" type="range" min="10" max="60" step="5" value="30" />
+        </div>
+        <div class="btn-group">
+          <button id="pourBtn" class="btn btn-primary" type="button">Pour Caisson (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Balance Pozzolan Ash and Slaked Lime so underwater concrete reaches 85%+ cure strength.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Pozzolan Mortar</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Batch authentic hydraulic Roman mortar across 10 harbor piers (graded sand fills the remaining ratio automatically).</p>
+        <ul>
+          <li><strong>Pozzolan Ash &amp; Lime:</strong> Adjust both sliders until Cure Score hits &ge;85% (green), then press <code>Space</code> or click <strong>Pour Caisson</strong>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
