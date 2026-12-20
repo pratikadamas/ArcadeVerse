@@ -1,0 +1,11 @@
+{
+  "title": "Wirebender Jigs",
+  "category": "Puzzle",
+  "lucideIcon": "waypoints",
+  "description": "Route spring-steel wire around bending jig pegs in exact sequence to compensate for springback and match target wireframe profiles.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "metalwork", "geometry", "springback", "wire"],
+  "featured": false
+}
