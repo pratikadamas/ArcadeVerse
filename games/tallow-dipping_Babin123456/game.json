@@ -1,0 +1,11 @@
+{
+  "title": "Tallow Dipping",
+  "category": "Arcade",
+  "lucideIcon": "flame",
+  "description": "Pace multi-frame candle wheel dipping cycles to build uniform tapered beeswax coats cleanly.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
