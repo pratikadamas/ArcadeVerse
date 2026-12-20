@@ -3746,6 +3746,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "gaff-halyard_Babin123456",
+    "title": "Gaff Halyard",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Hoist peak and throat halyards together to raise a gaff-rigged spar at the ideal sail-set angle without jamming the mast jaws.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/gaff-halyard_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "sailing",
+      "maritime",
+      "rigging",
+      "halyard"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "gantry-crane_babin123456",
     "title": "Gantry Crane",
     "category": "Arcade",
@@ -6737,6 +6757,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pooled-flashgate_Babin123456",
+    "title": "Pooled Flashgate",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Time hillside splashdam flashgate releases to herd floating timber logs cleanly downriver clear of mill intake grates.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pooled-flashgate_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "splashdam",
+      "timber",
+      "hydraulics",
+      "timing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "potion-maker_mistu7debnath",
     "title": "Potion Maker",
     "category": "Puzzle",
@@ -6794,6 +6834,26 @@ const GAMES_REGISTRY = [
       "fluid",
       "pouring",
       "puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pozzolan-mortar_Babin123456",
+    "title": "Pozzolan Mortar",
+    "category": "Puzzle",
+    "lucideIcon": "layers",
+    "description": "Batch volcanic pozzolan ash, slaked lime, and graded aggregate sand to cure hydraulic underwater Roman concrete piers without washing out.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pozzolan-mortar_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "masonry",
+      "roman",
+      "concrete",
+      "chemistry"
     ],
     "stars": 25,
     "featured": false
@@ -9438,7 +9498,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1396,
+    "commits": 1399,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9667,7 +9727,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 172,
+    "gamesCount": 175,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9738,6 +9798,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Frost Pane",
       "Funicular Haul",
       "Funicular Vault",
+      "Gaff Halyard",
       "Gantry Crane",
       "Geyser Conduit",
       "Gimbal Compass",
@@ -9788,7 +9849,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Pitot Icing",
       "Plumb Sextant",
       "Plumb Stonemason",
+      "Pooled Flashgate",
       "Pour Cascade",
+      "Pozzolan Mortar",
       "Pressing Iron",
       "Prism Heliostat",
       "Quadrant Sight",
