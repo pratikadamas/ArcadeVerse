@@ -3586,6 +3586,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "funicular-vault_Babin123456",
+    "title": "Funicular Vault",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Shape an inverted hanging-chain catenary equilibrium curve to design self-supporting compression brick domes across 10 vault spans.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/funicular-vault_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "architecture",
+      "catenary",
+      "dome",
+      "statics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "furnace-bessemer_babin123456",
     "title": "Furnace Bessemer",
     "category": "Arcade",
@@ -4136,6 +4156,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "hydrofoil-rise_Babin123456",
+    "title": "Hydrofoil Rise",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Control a wand-stabilized hydrofoil's angle of attack to maintain stable flight height above choppy swells through slalom buoys.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/hydrofoil-rise_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "hydrofoil",
+      "sailing",
+      "buoys",
+      "flight"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "hyper-spin-blaster_babin",
@@ -6534,6 +6574,26 @@ const GAMES_REGISTRY = [
       "fluid",
       "pouring",
       "puzzle"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pressing-iron_Babin123456",
+    "title": "Pressing Iron",
+    "category": "Simulation",
+    "lucideIcon": "flame",
+    "description": "Feather a charcoal tailor goose iron's damper draft to hold exact pressing temperatures across wool, silk, and linen bolts without scorching.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pressing-iron_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "tailoring",
+      "temperature",
+      "craft",
+      "iron"
     ],
     "stars": 25,
     "featured": false
@@ -9018,7 +9078,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1375,
+    "commits": 1378,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9247,7 +9307,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 151,
+    "gamesCount": 154,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9311,6 +9371,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Foundry Ladle",
       "Frost Pane",
       "Funicular Haul",
+      "Funicular Vault",
       "Gantry Crane",
       "Geyser Conduit",
       "Gimbal Compass",
@@ -9322,6 +9383,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Harp Regulating",
       "Helix Stair",
       "Hologram Slit",
+      "Hydrofoil Rise",
       "Icebreaker Hull",
       "Inclined Plane",
       "Ion Thruster",
@@ -9356,6 +9418,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Plumb Sextant",
       "Plumb Stonemason",
       "Pour Cascade",
+      "Pressing Iron",
       "Prism Heliostat",
       "Quadrant Sight",
       "Quarry Blaster",
