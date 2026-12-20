@@ -1,0 +1,11 @@
+{
+  "title": "Timber Flume",
+  "category": "Arcade",
+  "lucideIcon": "wind",
+  "description": "Route mountainside V-trough flume gates and free jams pushing logs down trestle grades.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
