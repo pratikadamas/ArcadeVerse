@@ -719,6 +719,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bell-buoy_Babin123456",
+    "title": "Bell Buoy",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune four-clapper wave-rocked fog buoy counterweights for steady reef warning tolls.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/bell-buoy_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bell-foundry_babin123456",
     "title": "Bell Foundry",
     "category": "Simulation",
@@ -8974,6 +8994,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "slate-riven_Babin123456",
+    "title": "Slate Riven",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Cleave damp slate blocks along hidden mineral grain planes using broad quarry chisels.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/slate-riven_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "slate-splitter_Babin123456",
     "title": "Slate Splitter",
     "category": "Puzzle",
@@ -10581,6 +10621,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "windlass-brake_Babin123456",
+    "title": "Windlass Brake",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Modulate deck windlass brake-bands to control heavy anchor chain runout without fouling.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/windlass-brake_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "windmill-millstone_babin",
     "title": "Windmill Millstone",
     "category": "Simulation",
@@ -10738,8 +10798,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1461,
-    "gamesCount": 270,
+    "commits": 1464,
+    "gamesCount": 273,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10763,6 +10823,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bathytherm Drop",
       "Beacon Buoy",
       "Beam Compass",
+      "Bell Buoy",
       "Bell Telegraph",
       "Bellows & Anvil",
       "Bellows Carillon",
@@ -10972,6 +11033,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Signal Forge",
       "Signal Relay",
       "Skew Turning",
+      "Slate Riven",
       "Sluice Lock",
       "Sluice Placer",
       "Solar Flare: Stellar Shield Defense",
@@ -11012,6 +11074,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Wave Rider: Frequency Pulse Surfer",
       "Weir Gate",
       "Whack-A-Bug Panic",
+      "Windlass Brake",
       "Windmill Millstone",
       "Windward Tack",
       "Wirebender Jigs"
