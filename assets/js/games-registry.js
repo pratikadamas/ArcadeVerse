@@ -803,6 +803,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bellringer-peal_Babin123456",
+    "title": "Bellringer Peal",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Time tower rope sally-and-tail end pulls to ring full-circle change-ringing methods steadily.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/bellringer-peal_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bio-hazard",
     "title": "Bio Hazard",
     "category": "Strategy",
@@ -9617,6 +9637,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tower-jacking_Babin123456",
+    "title": "Tower Jacking",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Time self-erecting tower crane climbing cage lifts while balancing counter-jib mass.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/tower-jacking_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tractor-tug_Babin123456",
     "title": "Tractor Tug",
     "category": "Arcade",
@@ -9652,6 +9692,26 @@ const GAMES_REGISTRY = [
       "viaduct",
       "engineering",
       "foundation"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "trim-rudder_Babin123456",
+    "title": "Trim Rudder",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance sailboat helm trim-tabs to cancel weather helm across gusting heel angles.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/trim-rudder_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10338,8 +10398,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1441,
-    "gamesCount": 250,
+    "commits": 1444,
+    "gamesCount": 253,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10365,6 +10425,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Beam Compass",
       "Bellows & Anvil",
       "Bellows Carillon",
+      "Bellringer Peal",
       "Bio Hazard",
       "Blast Furnace",
       "Boid Shepherd",
@@ -10580,7 +10641,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Tide Sculptor",
       "Timber Truss",
       "Torch Brazing",
+      "Tower Jacking",
       "Tractor Tug",
+      "Trim Rudder",
       "Truss Builder",
       "Truss Deflection",
       "Turbine Weir",
