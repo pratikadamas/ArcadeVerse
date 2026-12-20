@@ -823,6 +823,46 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bilge-sweeper_Babin123456",
+    "title": "Bilge Sweeper",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Chain-pump deck rocking and free-surface ballast clearing inside storm-tossed cargo holds.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/bilge-sweeper_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "binnacle-spheres_Babin123456",
+    "title": "Binnacle Spheres",
+    "category": "Strategy",
+    "lucideIcon": "compass",
+    "description": "Position Kelvin soft-iron quadrantal balls to null steel ship compass deviation.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/binnacle-spheres_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bio-hazard",
     "title": "Bio Hazard",
     "category": "Strategy",
@@ -1022,6 +1062,26 @@ const GAMES_REGISTRY = [
       "salinity",
       "lagoon",
       "biology"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "bronze-founding_Babin123456",
+    "title": "Bronze Founding",
+    "category": "Strategy",
+    "lucideIcon": "flame",
+    "description": "Balance pit-cast lost-wax bell mold sprue venting and steady molten bronze teeming.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/bronze-founding_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10538,8 +10598,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1451,
-    "gamesCount": 260,
+    "commits": 1454,
+    "gamesCount": 263,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10566,11 +10626,14 @@ const CONTRIBUTORS_REGISTRY = [
       "Bellows & Anvil",
       "Bellows Carillon",
       "Bellringer Peal",
+      "Bilge Sweeper",
+      "Binnacle Spheres",
       "Bio Hazard",
       "Blast Furnace",
       "Boid Shepherd",
       "Boiler Stoker",
       "Borehole Miner",
+      "Bronze Founding",
       "Cable Car",
       "Cable Sheave",
       "Cairn Trail",
