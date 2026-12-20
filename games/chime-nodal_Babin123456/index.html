@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chime Nodal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <div>
+          <h1>Chime Nodal</h1>
+          <p class="subtitle">Tubular Bell 22.4% Nodal Suspension Drilling</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Tube</span><strong id="stageDisplay">1 / 10</strong></div>
+        <div class="stat"><span>Sustain</span><strong id="sustainDisplay">Pure</strong></div>
+        <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          How to Play
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="chimeCanvas" width="900" height="460" aria-label="Tubular orchestra bell vibration mode"></canvas>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="posSlider">Drill Position (<span id="posVal">22.4</span>% from end)</label>
+          <input id="posSlider" type="range" min="5" max="45" step="0.2" value="22.4" />
+        </div>
+        <div class="btn-group">
+          <button id="strikeBtn" class="btn btn-primary" type="button">Drill &amp; Strike (Space)</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner" aria-live="polite">
+        Slide the suspension pin to the 22.4% fundamental vibration node for maximum chime sustain.
+      </div>
+    </main>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Play — Chime Nodal</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Objective:</strong> Find the zero-displacement nodal point (22.4% of tube length from the end) on 10 orchestral chimes.</p>
+        <ul>
+          <li><strong>Drill &amp; Strike:</strong> Press <code>Space</code> or click <strong>Drill &amp; Strike</strong> when the pin sits within &plusmn;1.2% of the target node to hear a pure Web Audio chime!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
