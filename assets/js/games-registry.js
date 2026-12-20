@@ -735,6 +735,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bell-telegraph_Babin123456",
+    "title": "Bell Telegraph",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Relay bridge-to-engine-room brass Chadburn orders and pneumatic speaking-tube helm calls.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/bell-telegraph_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "bellfoundry-mold_Babin123456",
     "title": "Bellfoundry Mold",
     "category": "Strategy",
@@ -3249,6 +3269,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "drawbridge-winch_Babin123456",
+    "title": "Drawbridge Winch",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Time bascule leaf counterweight clutches to lift spans clear for tall-masted barges safely.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/drawbridge-winch_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "dry-stone_Babin123456",
     "title": "Dry Stone",
     "category": "Puzzle",
@@ -5626,6 +5666,26 @@ const GAMES_REGISTRY = [
       "Rhythm",
       "Pattern",
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "loom-reed_Babin123456",
+    "title": "Loom Reed",
+    "category": "Rhythm",
+    "lucideIcon": "layers",
+    "description": "Time flying-shuttle warp sheds to beat patterned weft picks cleanly and mend snapped threads.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/loom-reed_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -8911,6 +8971,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sluice-placer_Babin123456",
+    "title": "Sluice Placer",
+    "category": "Arcade",
+    "lucideIcon": "filter",
+    "description": "Tune tilted riffle-box water flow to separate dense gold flakes cleanly from gravel tailings.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/sluice-placer_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "solar-flare_babin",
     "title": "Solar Flare: Stellar Shield Defense",
     "category": "Arcade",
@@ -10598,8 +10678,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1454,
-    "gamesCount": 263,
+    "commits": 1458,
+    "gamesCount": 267,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -10623,6 +10703,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bathytherm Drop",
       "Beacon Buoy",
       "Beam Compass",
+      "Bell Telegraph",
       "Bellows & Anvil",
       "Bellows Carillon",
       "Bellringer Peal",
@@ -10696,6 +10777,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Dividing Head",
       "Double-Action Harp",
       "Drawbridge Keeper",
+      "Drawbridge Winch",
       "Drydock Blocks",
       "Echo Cavern",
       "Echo Chamber",
@@ -10749,6 +10831,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Lineman Grid",
       "Lockbox Dial",
       "Locksmith Gears",
+      "Loom Reed",
       "Lunar Sextant",
       "Magma Forge",
       "Magnetic Drift",
@@ -10827,6 +10910,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Signal Relay",
       "Skew Turning",
       "Sluice Lock",
+      "Sluice Placer",
       "Solar Flare: Stellar Shield Defense",
       "Space Invaders 2026",
       "Spillway Jump",
