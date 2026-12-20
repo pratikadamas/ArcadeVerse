@@ -1,0 +1,11 @@
+{
+  "title": "Scow Barge",
+  "category": "Arcade",
+  "lucideIcon": "compass",
+  "description": "Trim flat-bottom leeboards to tack freight barges cleanly through shallow tidal mudflats.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
