@@ -1,0 +1,11 @@
+{
+  "title": "Tractor Tug",
+  "category": "Arcade",
+  "lucideIcon": "ship",
+  "description": "Vector twin azimuth-thruster pods on a harbor tractor tug to arrest runaway barge momentum and guide hulls gently into the berth.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "maritime", "physics", "tugboat", "steering"],
+  "featured": false
+}
