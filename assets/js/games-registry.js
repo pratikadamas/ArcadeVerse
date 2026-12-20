@@ -6292,6 +6292,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pigeon-loft_Babin123456",
+    "title": "Pigeon Loft",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Space homing-pigeon flock releases across ridge crosswinds while timing departures around predator thermal zones and gust fronts.",
+    "author": "Babin123456",
+    "github": "https://github.com/Babin123456",
+    "role": "Contributor",
+    "path": "games/pigeon-loft_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "crosswind",
+      "flocking",
+      "timing",
+      "navigation"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pile-driver_babin123456",
     "title": "Pile Driver",
     "category": "Simulation",
@@ -7460,6 +7480,27 @@ const GAMES_REGISTRY = [
       "ricochet",
       "shockwave",
       "combo"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "signal-cartographer_hrshjswniii",
+    "title": "Signal Cartographer: The Living Circuit",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "A circuit routing puzzle campaign about rotating components, timing signal pulses, and restoring a branching communications network.",
+    "author": "Harsh Jaiswani",
+    "github": "hrshjswniii",
+    "role": "Arcade Developer",
+    "path": "games/signal-cartographer_hrshjswniii/index.html",
+    "tags": [
+      "puzzle",
+      "logic",
+      "circuit",
+      "signal",
+      "strategy",
+      "canvas"
     ],
     "stars": 25,
     "featured": false
@@ -8977,7 +9018,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1374,
+    "commits": 1375,
     "gamesCount": 214,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -9206,7 +9247,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "B",
     "role": "Contributor",
     "commits": 1,
-    "gamesCount": 150,
+    "gamesCount": 151,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -9309,6 +9350,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pendulum Seismograph",
       "Permafrost Bore",
       "Pewter Spin",
+      "Pigeon Loft",
       "Pile Driver",
       "Pitot Icing",
       "Plumb Sextant",
@@ -9519,8 +9561,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "hrshjswniii",
     "avatarInitial": "H",
     "role": "Active Contributor (NSOC '26)",
-    "commits": 47,
-    "gamesCount": 7,
+    "commits": 48,
+    "gamesCount": 8,
     "mechanicsBonus": 0,
     "platformPRs": 0,
     "qualityPRs": 1,
@@ -9532,6 +9574,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber Typer: Terminal Hacker",
       "Micro-Sculptor",
       "Protocol Rogue: Cyberdeck Tactics",
+      "Signal Cartographer: The Living Circuit",
       "Skyline Relic: The Sunken City"
     ]
   },
