@@ -1,1 +1,1202 @@
-[]
+[
+  {
+    "title": "[Redesign/UI]: Replace Clashing Permanent Marker & Cambria Math Typography With Cohesive Geometric System Stack",
+    "body": "## Problem\nDesktop rendering mixes comic `Permanent Marker` display headings with `Cambria Math` serif body text (`assets/css/style.css`), creating an uneven visual hierarchy across the hero, cards, and modals.\n\n## Proposed Fix\nDefine a unified modern `--font-display`, `--font-body`, and `--font-mono` stack using crisp system-ui/sans metrics and tuned letter-spacing/line-height across dark, light, and obsidian themes.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/css/pages.css`\n- `index.html`\n\n## Acceptance Criteria\n- Remove mismatched `Permanent Marker` + `Cambria Math` font pairing in root theme variables.\n- Verify readable line-height and tabular numerals on stat counters.\n- Keep existing theme overrides and `npm test` green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Add Compact Collapsible Toggle to Marquee Banner So Hero CTA Fits Above the Fold at 1440x900",
+    "body": "## Problem\nThe full-height `#arcade-cabinet-marquee` inserted above `.hero-section` pushes the main headline and primary CTA buttons to the bottom edge of a `1440x900` viewport.\n\n## Proposed Fix\nProvide a compact 1-line slim header mode by default (or collapsible toggle persisted in `localStorage`) so the primary hero headline, CTA row, and stats sit comfortably above the fold.\n\n## Affected Files\n- `assets/js/marquee-header.js`\n- `assets/css/marquee-header.css`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- Hero headline and primary CTA row remain completely visible at `1440x900` without vertical clipping.\n- Preserve Chase/Blink/Pulse marquee controls cleanly in expanded mode.\n- All marquee unit tests (`npm run test:marquee`) continue to pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UI]: Fix 'AUDIO SYNTHSYNTH LIVE' Text Collision in Marquee Waveform Header",
+    "body": "## Problem\nInside `#arcade-cabinet-marquee`, `.waveform-meta` renders `AUDIO SYNTH` and `SYNTH LIVE` immediately adjacent (`AUDIO SYNTHSYNTH LIVE`) without spacing or flex alignment.\n\n## Proposed Fix\nAdd `display: flex; justify-content: space-between; gap: 0.75rem; width: 100%;` on `.waveform-meta` so the two status labels stay cleanly separated on both desktop and mobile.\n\n## Affected Files\n- `assets/css/marquee-header.css`\n- `assets/js/marquee-header.js`\n\n## Acceptance Criteria\n- `AUDIO SYNTH` and `SYNTH LIVE` render with clear separation and zero overlap at all container widths.\n- Respect `prefers-reduced-motion` and pass `npm run test:marquee`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Responsive]: Eliminate Horizontal Overflow on Mobile 390px Viewports Across Marquee, Hero & Navbar",
+    "body": "## Problem\nAt `390x844`, `#arcade-cabinet-marquee`, `.hero-badge`, `.hero-title`, and `.navbar` extend past the right edge of the viewport, slicing off headings and pushing `#mobile-menu-btn` out of view.\n\n## Proposed Fix\nClamp container widths with `max-width: 100%`, enable clean word wrapping on `.hero-badge` and `.hero-title` using `clamp()`, and keep navbar controls + hamburger within `390px`.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/css/marquee-header.css`\n- `assets/css/mobile-dock.css`\n\n## Acceptance Criteria\n- Zero horizontal scrollbar (`document.documentElement.scrollWidth <= 390`) on `390x844` mobile.\n- Hamburger toggle `#mobile-menu-btn` stays visible and clickable inside the mobile header.\n- Marquee and hero text wrap cleanly without clipping.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Consolidate Overflowing Hero CTA Row & Token/Ticket Pills Into Two Clean Hierarchy Tiers",
+    "body": "## Problem\n`.hero-cta-group` mixes primary buttons, the bright white `#hero-marathon-btn`, and reward pills (`Arcade tokens · 5`, `Prize Counter · 0 tickets`), causing `Prize Counter` to wrap alone onto an awkward second line.\n\n## Proposed Fix\nSeparate primary action buttons (`Play Live Games`, `Surprise Me!`, `Contributor Guide`) from secondary quick-utility badges (`Survival Marathon`, `Tokens`, `Tickets`) with balanced spacing and harmonious dark-surface styling.\n\n## Affected Files\n- `index.html`\n- `assets/css/style.css`\n- `assets/js/arcade-token-dispenser.js`\n- `assets/js/arcade-ticket-dispenser.js`\n\n## Acceptance Criteria\n- No orphaned wrapped pill in `.hero-cta-group` at `1280px`–`1440px` viewports.\n- Soften `#hero-marathon-btn` surface contrast to match dark/light theme tokens.\n- Token and ticket dispensers remain functional and pass `npm test`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UI]: Sync Hero Fallback Stat Counts (124 Games / 48 Contributors) With Live Registry Before Hydration",
+    "body": "## Problem\n`index.html` hardcodes `124` Playable Games and `48` Active Contributors in `.quick-stats`, causing noticeable flicker/mismatch vs `583` games and `26` contributors when `app.js` updates the DOM.\n\n## Proposed Fix\nRender skeleton/neutral placeholders or update `.quick-stats` synchronously from `GAMES_REGISTRY` / `CONTRIBUTORS_REGISTRY` cleanly, and align hero totals with `.results-count` so both counts agree.\n\n## Affected Files\n- `index.html`\n- `assets/js/app.js`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- Hero game count matches catalog total (`GAMES_REGISTRY.length`) consistently with no stale number flash.\n- Dark and light mode stat dividers maintain clear contrast.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Collapse Redundant Secondary Tag, Multi-Tag & Facet Filter Strips Into an Expandable Advanced Filter Drawer",
+    "body": "## Problem\nAround 10 stacked filter/toolbar rows (`Duration`, `Controls`, `Difficulty`, `Fresh Additions`, `Category Pills`, `Playlists`, `Tag Filter Bar`, `Multi-Tag Filter`, `A–Z Bar`, `Offline Game Vault`) push game cards over 2,500px down the page.\n\n## Proposed Fix\nKeep the primary Search + Sort + Category row compact above the grid and move secondary facets (`Duration`, `Controls`, `Difficulty`, `Multi-Tag`, `A–Z`) into a clean collapsible `Filters` drawer with an active-filter count badge.\n\n## Affected Files\n- `index.html`\n- `assets/css/style.css`\n- `assets/css/multi-tag-filter.css`\n- `assets/css/difficulty-filter.css`\n- `assets/js/app.js`\n\n## Acceptance Criteria\n- First row of game cards appears near the top of the catalog without 2,500px of vertical filter chrome.\n- All existing filter controls remain reachable in 1 click and preserve filter state.\n- Pass `npm test` and `npm run test:multi-tag-filter`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UI]: Deduplicate Repeated Favorites & Touch Ready Pills Between Category Tabs and Secondary Tag Bar",
+    "body": "## Problem\n`Favorites` and `Touch Ready` filters appear twice above the game grid (once in `.category-pills` / `.faceted-filter-bar` and again in `#tag-filter-bar` alongside `#multi-tag-filter`), confusing users.\n\n## Proposed Fix\nConsolidate `#tag-filter-bar` and `#multi-tag-filter` triggers into one unified tag bar with `Match ALL / ANY` mode and remove duplicate `Favorites` / `Touch Ready` pills.\n\n## Affected Files\n- `index.html`\n- `assets/js/multi-tag-filter.js`\n- `assets/css/multi-tag-filter.css`\n- `assets/js/app.js`\n\n## Acceptance Criteria\n- Each filter concept (`Favorites`, `Touch`) appears once in the primary filter hierarchy.\n- Active tag count pill updates accurately when toggling tags.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UI]: Align 'Random Spin', 'Playlists', and 'Fresh Additions' Inline With Their Toolbars Without Orphan Wrapping",
+    "body": "## Problem\nOn `1440px` desktop, `#roulette-trigger-btn` (`Random Spin`), `Fresh Additions 2`, and `#trigger-playlists-btn` (`Playlists`) wrap awkwardly onto standalone left-aligned rows beneath full-width toolbars.\n\n## Proposed Fix\nIntegrate `Random Spin` and `Playlists` cleanly inside `.games-toolbar-controls` / header actions and keep `Fresh Additions` aligned inside the facet row with proper flex wrapping.\n\n## Affected Files\n- `index.html`\n- `assets/css/style.css`\n- `assets/css/roulette-picker.css`\n- `assets/css/catalog-new-batch-pill.css`\n- `assets/js/roulette-picker.js`\n\n## Acceptance Criteria\n- No lonely wrapped buttons under the search bar or category pills row at `1280px`–`1440px`.\n- All button click handlers and roulette modal tests continue passing.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Relocate Full-Width 'Offline Game Vault' Banner From Main Catalog Flow Into Navbar Storage Modal / Compact Chip",
+    "body": "## Problem\nThe full-width `Offline Game Vault` progress box (`Preparing 10 prioritized games for offline play... 0 KB used of 10240.0 MB`) adds ~120px of permanent clutter directly above game cards.\n\n## Proposed Fix\nReplace the permanent wide card above `.games-grid` with a sleek compact cache indicator inside the storage/backup menu or collapsible footer strip, only expanding progress when pre-caching is active.\n\n## Affected Files\n- `assets/js/pwa-cache-prewarmer.js`\n- `assets/css/pwa-cache-prewarmer.css`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- Remove the permanent full-width storage banner above `#games-grid` while preserving one-click pre-cache & clear actions.\n- Maintain full offline pre-warming functionality and SW compatibility.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Generate Procedural Category-Themed SVG Backdrop Patterns on Game Cards Instead of Uniform Empty Boxes",
+    "body": "## Problem\nEvery card in `#games-grid` renders the same dark empty `.game-thumb` box with one small centered Lucide icon, making 583 cards look visually repetitive and monotonous.\n\n## Proposed Fix\nRender crisp category-specific deterministic geometric SVG grid/wave/prism motifs (tinted by `--category-*` accent tokens, zero external assets) behind each card thumbnail icon.\n\n## Affected Files\n- `assets/js/virtual-grid.js`\n- `assets/js/app.js`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- Cards visually differentiate `Puzzle`, `Arcade`, `Action`, `Strategy`, `Retro`, `Rhythm`, and `Halloween` at a glance.\n- Zero external image dependencies and zero Unicode emojis added.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Polish Game Card Typography, Rating/Difficulty Pills & Hover Elevation in Virtual Grid",
+    "body": "## Problem\nGame card descriptions, star ratings, difficulty chips, and author attribution in `#games-grid` show inconsistent vertical rhythm and crowded top-right action buttons.\n\n## Proposed Fix\nEnforce a strict 2-line description clamp, consistent bottom metadata footer row (`rating`, `duration`, `difficulty`), aligned top-right icon buttons, and subtle 1px border highlight on hover.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/css/card-flip-manual.css`\n- `assets/js/virtual-grid.js`\n\n## Acceptance Criteria\n- All cards in a grid row align at identical height with balanced inner padding.\n- Card flip back-face (`Blueprint` / `Inputs`) never bleeds through or overlaps front-face text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Compact Navbar 'Tools' Trigger & Group Auxiliary Utility Popovers Cleanly",
+    "body": "## Problem\n`.nav-actions` displays multiple unlabelled circular icon buttons plus a `Tools 26` dropdown pill that crowds mobile and tablet headers.\n\n## Proposed Fix\nAdd accessible concise tooltips/labels, collapse secondary utilities cleanly into categorized groups inside `#tools-dropdown`, and hide non-essential buttons cleanly into `#mobile-nav-drawer` under `960px`.\n\n## Affected Files\n- `index.html`\n- `assets/js/navbar.js`\n- `assets/css/style.css`\n- `assets/css/mobile-dock.css`\n\n## Acceptance Criteria\n- Navbar maintains comfortable breathing room between `960px` and `1440px` without wrapping.\n- Mobile drawer cleanly surfaces all hidden utilities under `960px`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Mobile]: Add Bottom Safe-Area Clearance Under Mobile Dock So Footer & Cards Are Never Obscured",
+    "body": "## Problem\nOn mobile viewports (`390x844`), `.mobile-dock` sits fixed at the bottom edge directly overlapping hero subtitles, cards, and footer links.\n\n## Proposed Fix\nApply `padding-bottom: calc(5.25rem + env(safe-area-inset-bottom))` on `body` below the mobile breakpoint and raise `.back-to-top-btn` above `.mobile-dock`.\n\n## Affected Files\n- `assets/css/mobile-dock.css`\n- `assets/css/style.css`\n- `assets/js/mobile-dock.js`\n\n## Acceptance Criteria\n- No interactive link, card CTA, or footer button is covered by `.mobile-dock` at full scroll.\n- `#back-to-top-btn` never collides with `.mobile-dock`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Simplify Daily Arcade Mission Banner Into a Sleek Compact Strip Matching Catalog Grid Width",
+    "body": "## Problem\n`#daily-challenge-mount` renders as an oversized dark box between the hero and catalog with heavy padding, pushing the catalog further below the fold.\n\n## Proposed Fix\nTighten `#daily-challenge-mount` vertical padding into a compact horizontal mission strip (`max-width`, subtle gradient border, inline timer + `Deploy Mission` button) aligned cleanly with `#games`.\n\n## Affected Files\n- `assets/css/daily-challenge.css`\n- `assets/js/daily-challenge.js`\n\n## Acceptance Criteria\n- Reduce vertical footprint of `#daily-challenge-mount` by ~35–40% while improving light/dark contrast.\n- Countdown timer and `Deploy Mission` action remain readable at mobile widths.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Fix 'Game Modal' Topbar Wrapping & Standardize 40x40 Touch Targets on Action Buttons",
+    "body": "## Problem\n`.modal-topbar` packs `10` small action buttons (`Share`, `Fav`, `Volume`, `Pause`, `Reload`, `Fullscreen`, `Theater`, `New Tab`, `Report`, `Close`) which crowd `.modal-game-info` on tablets/mobile.\n\n## Proposed Fix\nGive every modal control consistent `36px–40px` sizing, wrap `.modal-topbar` gracefully below `720px`, move optional utility actions into a compact overflow menu on mobile, and highlight `Close` clearly.\n\n## Affected Files\n- `index.html`\n- `assets/css/style.css`\n- `assets/css/modal-fullscreen.css`\n- `assets/css/theater-mode.css`\n\n## Acceptance Criteria\n- Game title never truncates to unreadable widths inside `#game-modal` at `390px`–`768px`.\n- Close and Pause buttons remain immediately accessible with clear focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Add Smooth Shimmer Skeleton Placeholder While Games Registry Cards Render or Filter",
+    "body": "## Problem\nBefore `virtual-grid.js` mounts cards—or during heavy filter updates—users briefly see an empty blank `#games-grid` container.\n\n## Proposed Fix\nRender 6 lightweight CSS shimmer skeleton cards immediately inside `#games-grid` on load and swap them cleanly once `renderGames()` completes.\n\n## Affected Files\n- `index.html`\n- `assets/css/style.css`\n- `assets/js/app.js`\n- `assets/js/virtual-grid.js`\n\n## Acceptance Criteria\n- Zero empty-void flash inside `#games-grid` during initial page hydration.\n- Skeleton animation stops completely when `prefers-reduced-motion: reduce` is enabled.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Polish Light Theme Surface Hierarchy, Card Shadows & Pill Contrast Across All Catalog Toolbars",
+    "body": "## Problem\nSwitching to `data-theme='light'` leaves several dark-coded pill backgrounds, translucent borders, and shadow tokens looking muddy against `#fcf9f2` warm cream surfaces.\n\n## Proposed Fix\nAudit and unify `:root[data-theme='light']` variables in `style.css` and `pages.css` so category pills, search box, sort dropdown, and stats cards have crisp 4.5:1+ contrast and clean subtle elevation.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/css/pages.css`\n- `assets/css/card-flip-manual.css`\n\n## Acceptance Criteria\n- All toolbar inputs, pills, and card metadata maintain >= 4.5:1 WCAG AA contrast in light mode.\n- Light mode toggle transitions smoothly without unstyled dark boxes.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Modernize 'Tools Showcase' Portal Grid Cards & Remove Redundant Outer Borders",
+    "body": "## Problem\n`.tools-showcase-section` cards below `#games-grid` have inconsistent icon box alignment and plain link underlines when CSS layers overlap.\n\n## Proposed Fix\nApply cohesive glass card borders, aligned 4-column desktop / 2-column tablet / 1-column mobile grid metrics, consistent arrow hover micro-translation, and balanced section padding.\n\n## Affected Files\n- `assets/css/style.css`\n- `index.html`\n\n## Acceptance Criteria\n- All 4 portal cards match height across every row from `390px` to `1440px`.\n- Remove unexpected text underline artifacts on portal card anchors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Restyle Footer Bottom Utility Strip & Admin Banner For Balanced Mobile & Desktop Wrapping",
+    "body": "## Problem\n`.footer-bottom-links` mixes plain anchors and raw default buttons (`Toggle lensing starfield`, `Storage`) separated by middots, wrapping unevenly across lines.\n\n## Proposed Fix\nStyle every footer utility control identically as crisp low-profile inline links, convert `.footer-admin-strip` to a centered responsive flex bar on mobile, and tidy section link columns.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/css/gravitational-lensing-canvas.css`\n- `index.html`\n\n## Acceptance Criteria\n- `#lens-toggle` and `#footer-storage-manager-btn` visually match surrounding footer links.\n- Footer renders cleanly in 3 columns on desktop and stacked accordion/rows on mobile.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Upgrade Hall of Fame Podium Visual Balance & Contributor Tier Badge Readability in leaderboard.html",
+    "body": "## Problem\n`leaderboard.html` displays dense rank cards, search filters, and badge pills that crowd narrow viewports and lack visual podium hierarchy.\n\n## Proposed Fix\nRefine 1st/2nd/3rd podium height proportions and metallic accent borders, add horizontal scroll shadow hints on `#leaderboard-table-body`, and align pagination controls.\n\n## Affected Files\n- `leaderboard.html`\n- `assets/css/pages.css`\n- `assets/js/leaderboard.js`\n\n## Acceptance Criteria\n- 1st, 2nd, and 3rd podium cards display unmistakable visual elevation hierarchy on desktop and clean stacking on mobile.\n- Keep `npm run test:leaderboard` passing (`13 Passed, 0 Failed`).",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Improve docs.html & faqs.html Reading Layout, Code Block Overflow & Sticky Navigation",
+    "body": "## Problem\nLong technical sections in `docs.html` and `faqs.html` suffer from wide `<pre>/<code>` overflow on mobile and dense unspaced headings.\n\n## Proposed Fix\nAdd comfortable `65ch–72ch` content measure, styled `overflow-x: auto` code cards with subtle copy feedback, smooth accordion animations in `faqs.html`, and responsive TOC spacing.\n\n## Affected Files\n- `docs.html`\n- `faqs.html`\n- `assets/css/pages.css`\n\n## Acceptance Criteria\n- Zero horizontal page overflow from long code blocks in `docs.html` at `390px`.\n- `faqs.html` accordion headers have visible focus states and smooth expand/collapse.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Align contributing.html, code-of-conduct.html, terms.html & privacy.html Visual Styling With Main Design System",
+    "body": "## Problem\nSecondary hub pages (`contributing.html`, `code-of-conduct.html`, `terms.html`, `privacy.html`) show subtle navbar, typography, and card spacing drift compared to `index.html`.\n\n## Proposed Fix\nAlign shared navbar markup, typography tokens, section callouts, and footer structure across all four legal/guide pages using `style.css` and `pages.css`.\n\n## Affected Files\n- `contributing.html`\n- `code-of-conduct.html`\n- `terms.html`\n- `privacy.html`\n- `assets/css/pages.css`\n\n## Acceptance Criteria\n- Consistent header height, typography, and footer across all secondary hub pages in both light and dark themes.\n- Preserve passing `validate-games.js --audit-hub` checks.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UI]: Enhance 404.html & embed.html Minimal Framing, Aspect Scaling & Fallback Navigation",
+    "body": "## Problem\n`404.html` and `embed.html` need cleaner visual polish, crisp centered error typography on `404.html`, and aspect-ratio-preserving responsive iframe framing on `embed.html`.\n\n## Proposed Fix\nUpgrade `404.html` with a styled card recovery panel + quick links (`Home`, `Hall of Fame`, `Docs`), and add crisp responsive sizing/loading states to `embed.html`.\n\n## Affected Files\n- `404.html`\n- `embed.html`\n- `assets/css/embed-game.css`\n- `assets/css/pages.css`\n\n## Acceptance Criteria\n- `404.html` remains centered with zero overflow on mobile and passes hub audit.\n- `embed.html` preserves clean aspect ratio and `npm run test:embed-game` remains green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UI]: Make Ambient Background Grid, Glow Orbs & Gravitational Lensing Non-Intrusive Behind Card Content",
+    "body": "## Problem\nBackground `.glow-orb`, `.cyber-grid`, gravitational lensing canvas, and cursor trails stack over subtle cards or trigger high paint costs on scroll.\n\n## Proposed Fix\nThrottle cursor/particle effects when modals open or reduced motion is enabled, enforce `pointer-events: none; z-index: -1;` on ambient canvases, and keep lensing disabled by default unless toggled.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/css/gravitational-lensing-canvas.css`\n- `assets/js/gravitational-lensing-canvas.js`\n- `assets/js/cursor-trails.js`\n\n## Acceptance Criteria\n- Ambient effects never intercept clicks or muddy card text readability.\n- `npm run test:cursor-trails` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Perf/Frontend]: Consolidate & Defer Non-Critical CSS Links in index.html to Eliminate Render-Blocking Chain",
+    "body": "## Problem\n`index.html` currently loads 69 synchronous `<link rel=\"stylesheet\">` files in `<head>`, causing slow first paint and occasional CSS drop-offs over HTTP/1.1.\n\n## Proposed Fix\nMerge small CSS modules or load modal-only stylesheets (`theme-studio`, `hardware-arcade-bridge`, `gist-cloud-sync`, lab CSS) non-blockingly (`media=\"print\" onload=\"this.media='all'\"` with `<noscript>` fallback) while keeping core layout styles immediate.\n\n## Affected Files\n- `index.html`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- Critical above-the-fold styles (`style.css`, `marquee-header.css`, `mobile-dock.css`) render immediately with zero FOUC.\n- All visual widget styles apply smoothly once opened, and `npm test` remains green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Perf/Frontend]: Defer Non-Critical Overlay JS Scripts in index.html to Speed Up First Contentful Interactive State",
+    "body": "## Problem\n`index.html` synchronously evaluates 86 `<script>` tags in sequence before interactive catalog hydration stabilizes.\n\n## Proposed Fix\nAdd `defer` or lazy initialization to standalone interactive labs/studios/overlays not needed during initial paint while keeping `games-registry.js`, `virtual-grid.js`, `app.js`, and `navbar.js` deterministically ordered.\n\n## Affected Files\n- `index.html`\n- `assets/js/app.js`\n\n## Acceptance Criteria\n- Initial game grid renders faster with zero JS console errors or undefined global race conditions.\n- `npm test` and `npm run test:catalog` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish '#a11y-hub' Accessibility Drawer Visual Layout, Toggles & Active Badge Indicators",
+    "body": "## Problem\nThe Accessibility Hub drawer in `a11y-engine.css` uses cramped spacing and generic toggle switches that look dated in both themes.\n\n## Proposed Fix\nRedesign the drawer with clear categorized toggle cards (`Visual Comfort`, `Reading & Typography`, `Motion & Sound`), accessible switch states, and a concise `Reset All` action.\n\n## Affected Files\n- `assets/css/a11y-engine.css`\n- `assets/js/a11y-engine.js`\n- `assets/css/reduced-motion-toggle.css`\n\n## Acceptance Criteria\n- All toggles show unmistakable checked/unchecked visual contrast in dark and light themes.\n- `npm run test:a11y-flat-borders`, `test:a11y-reading-ruler`, and `test:reduced-motion` stay green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish Theme Studio Modal Preview Grid & Live Contrast Badge Styling",
+    "body": "## Problem\n`theme-studio.css` / `theme-studio.js` renders a dense custom color modal that clips on small screens and lacks clear WCAG AA/AAA pass/fail badges.\n\n## Proposed Fix\nConvert the Theme Studio layout to a clean responsive 2-column inspector (`Swatches` + `Live Preview Card`) on desktop and stacked single-column on mobile with crisp pass/fail pills.\n\n## Affected Files\n- `assets/css/theme-studio.css`\n- `assets/js/theme-studio.js`\n- `assets/js/theme-customizer.js`\n\n## Acceptance Criteria\n- Color inputs and contrast readouts never clip at `390px`–`768px` widths.\n- Preset theme switching (`Solarized`, `Amber`, `Vector`, `Synthwave`, `GameBoy`) applies cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish Search Autocomplete Dropdown Spacing, Highlight Badges & Keyboard Active Item Contrast",
+    "body": "## Problem\n`search-autocomplete.css` dropdown items can appear cramped beneath `#game-search-input` and blend into the dark surface without a strong active indicator.\n\n## Proposed Fix\nAdd elevated surface shadow, category color pills per suggestion row, clear `↑ ↓` keyboard highlight border, and mobile-safe max-height scrolling.\n\n## Affected Files\n- `assets/css/search-autocomplete.css`\n- `assets/js/search-autocomplete.js`\n\n## Acceptance Criteria\n- Autocomplete suggestions remain crisp and legible over catalog filters in both themes.\n- `npm run test:search-autocomplete` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Refine Roulette Wheel Modal ('Surprise Me!') Typography, Pointer & Spin Result Card",
+    "body": "## Problem\n`roulette-picker.css` modal sizing and slice label truncation look crowded when 583 games feed the catalog pool.\n\n## Proposed Fix\nIncrease wheel canvas DPR sharpness, cleanly truncate long slice titles with smooth radial alignment, and style the winner preview card with a crisp `Launch Now` button.\n\n## Affected Files\n- `assets/css/roulette-picker.css`\n- `assets/js/roulette-picker.js`\n\n## Acceptance Criteria\n- Winner card displays clean title, category badge, and instant launch trigger.\n- `npm run test:roulette-picker` remains green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Improve Card Preview Hover Popover Positioning & Smooth Entrance Without Flicker",
+    "body": "## Problem\n`card-preview-popover.css` hover popovers can overlap neighboring cards awkwardly or flash at screen edges on fast cursor sweeps.\n\n## Proposed Fix\nRefine viewport edge clamping, add subtle border glow + crisp control icons, and suppress popovers automatically on touch-only viewports.\n\n## Affected Files\n- `assets/css/card-preview-popover.css`\n- `assets/js/card-preview-popover.js`\n\n## Acceptance Criteria\n- Popover never clips off viewport edges and disables cleanly on coarse pointers (`hover: none`).\n- `npm run test:card-preview-popover` stays green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Upgrade 'Quick Peek' Card Modal & Keyboard Shortcuts Cheatsheet Table Styling",
+    "body": "## Problem\n`card-quickpeek.css` and `keyboard-shortcuts.css` use tight internal margins and uneven `<kbd>` keycap sizing.\n\n## Proposed Fix\nStandardize crisp 3D keycap `<kbd>` styling across modals and give `#quickpeek-modal` clean spacing, clear metadata chips, and single-click Play CTA.\n\n## Affected Files\n- `assets/css/card-quickpeek.css`\n- `assets/js/card-quickpeek.js`\n- `assets/css/keyboard-shortcuts.css`\n- `assets/js/keyboard-shortcuts.js`\n\n## Acceptance Criteria\n- All `<kbd>` shortcuts align cleanly in a 2-column desktop / 1-column mobile table.\n- Escape key closes either overlay cleanly without touching underlying page state.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish 'Recently Played' Shelf & Play Milestones Progress Strip Visual Integration",
+    "body": "## Problem\n`recently-played.css` and `play-milestones.css` inject shelves and badges that visually clash with surrounding catalog spacing.\n\n## Proposed Fix\nConvert `Recently Played` into a horizontal snap-scroll carousel strip (`scroll-snap-type: x mandatory`) with compact mini-cards and subtle progress bars on milestones.\n\n## Affected Files\n- `assets/css/recently-played.css`\n- `assets/js/recently-played.js`\n- `assets/css/play-milestones.css`\n- `assets/js/play-milestones.js`\n\n## Acceptance Criteria\n- `Recently Played` cards align horizontally with smooth touch swipe and clean empty-state handling.\n- `npm run test:recently-played` and `npm run test:play-milestones` pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Refine List View Card Layout in Catalog Layout Switcher for Scannability",
+    "body": "## Problem\nSwitching to Compact List View (`#view-list-btn`) compresses card badges and action icons inconsistently across narrow and wide screens.\n\n## Proposed Fix\nStyle `.catalog-list-mode` rows as clean 1-line/2-line horizontal flex bars (`Icon + Title + Category + Tags + Rating + Play CTA`) with responsive collapse on mobile.\n\n## Affected Files\n- `assets/css/catalog-view-toggle.css`\n- `assets/js/catalog-view-toggle.js`\n\n## Acceptance Criteria\n- List mode rows align columns neatly with zero overlapping badges.\n- `npm run test:catalog-view-toggle` remains green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish Playlist Drawer & Shareable AVPL QR Modal Visual Hierarchy",
+    "body": "## Problem\n`playlist-share-engine.css` and `playlist-manager.js` render dense share dialogs with unspaced QR preview frames and input boxes.\n\n## Proposed Fix\nFrame the QR SVG inside a clean padded high-contrast white card (`padding: 12px`) so cameras always scan reliably even in dark mode, and refine playlist row delete/copy controls.\n\n## Affected Files\n- `assets/css/playlist-share-engine.css`\n- `assets/js/playlist-share-engine.js`\n- `assets/js/playlist-manager.js`\n\n## Acceptance Criteria\n- QR code maintains quiet-zone white margin in both dark and light themes.\n- `npm run test:playlist` and `npm run test:playlist-share` pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish Backup/Restore, Gist Cloud Sync & Hardware Bridge Modals With Consistent Header/Card Styling",
+    "body": "## Problem\n`#backup-restore-modal`, `gist-cloud-sync.css`, and `hardware-arcade-bridge.css` use slightly different modal padding, close-button placement, and button styles.\n\n## Proposed Fix\nUnify modal card surface tokens, header borders, input focus rings, and responsive button grids across all three utility dialogs.\n\n## Affected Files\n- `index.html`\n- `assets/css/gist-cloud-sync.css`\n- `assets/css/hardware-arcade-bridge.css`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- All three modals share identical header alignment, backdrop blur, and mobile spacing.\n- `npm run test:cloud-sync` and `npm run test:hardware-bridge` stay passing.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Style Virtual Grid Empty Search Result Panel With Actionable One-Click Reset & Random Pick",
+    "body": "## Problem\nWhen filters yield `0` results, users only see minimal empty text without an obvious recovery action inside `#games-grid`.\n\n## Proposed Fix\nRender a clean centered empty-state card inside `#games-grid` explaining active filters and offering `Clear All Filters` + `Pick a Random Game` buttons.\n\n## Affected Files\n- `assets/js/virtual-grid.js`\n- `assets/js/app.js`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- Empty filter states display clear recovery actions inside `#games-grid`.\n- Clicking `Clear All Filters` immediately restores full catalog.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Improve Halloween Special Theme Transition & Banner Styling Without Clashing With Default Dark Mode",
+    "body": "## Problem\n`assets/css/halloween.css` overrides several root variables and category pill styles strongly when the `Halloween` filter/mode activates.\n\n## Proposed Fix\nScope `halloween.css` accents cleanly to `.halloween-active` / `[data-category='Halloween']` so default dark and light palettes stay visually crisp unless Halloween mode is chosen.\n\n## Affected Files\n- `assets/css/halloween.css`\n- `assets/js/halloween.js`\n\n## Acceptance Criteria\n- Default dark/light palettes remain unaffected when Halloween mode is off.\n- Halloween accents retain crisp text contrast when activated.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish Audio Labs (`Otomata`, `Sidechain`, `Phase Vocoder`, `Rhodes`, `DTMF`, `Tube Amp`, `Chimes`) Toggle Drawer UI",
+    "body": "## Problem\nThe audio lab modules loaded in `index.html` open panels with inconsistent widths and canvas scaling when invoked from the Tools menu.\n\n## Proposed Fix\nEnsure consistent max-width container sizing, HiDPI canvas crispness, and clean light/dark surface variables across the loaded audio lab overlays.\n\n## Affected Files\n- `assets/css/otomata-grid-synth.css`\n- `assets/css/sidechain-compressor-lab.css`\n- `assets/css/phase-vocoder-lab.css`\n- `assets/css/jazz-voicing-rhodes.css`\n\n## Acceptance Criteria\n- Lab panels fit cleanly inside `390px`–`1440px` viewports with readable meter labels.\n- Related `npm run test:otomata-grid`, `test:sidechain-compressor`, `test:phase-vocoder`, and `test:jazz-voicing` tests pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish Geometry & Algorithm Visualizers (`Apollonian`, `Delaunay`, `Bentley-Ottmann`, `SDF`, `KD-Tree`, `Spur Gears`) Panel Layout",
+    "body": "## Problem\nLoaded algorithmic visualizers in `index.html` have tight control strips and unclipped labels on smaller laptop screens.\n\n## Proposed Fix\nAdd responsive flex-wrapping control toolbars, clear numeric slider readouts, and proper dark/light border variables across the loaded visualizer CSS sheets.\n\n## Affected Files\n- `assets/css/apollonian-gasket-studio.css`\n- `assets/css/delaunay-bowyer-watson.css`\n- `assets/css/bentley-ottmann-sweep.css`\n- `assets/css/kdtree-knn-lab.css`\n\n## Acceptance Criteria\n- Control strips never horizontally overflow their visualizer drawer.\n- `npm run test:apollonian`, `test:delaunay`, `test:bentley-ottmann`, and `test:kdtree-knn` pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Redesign/UX]: Polish Standalone Labs (`lensing.html`, `morse.html`, `pe-coff-inspector.html`) Header & Back-to-Hub Bar",
+    "body": "## Problem\nThe three linked lab pages under `assets/labs/` use standalone minimal headers that feel disconnected from ArcadeVerse's main UI and lack theme persistence.\n\n## Proposed Fix\nAdd a unified lightweight top bar linking back to `../../index.html`, syncing `arcadeverse_theme` from `localStorage`, and adding crisp responsive margins.\n\n## Affected Files\n- `assets/labs/lensing.html`\n- `assets/labs/morse.html`\n- `assets/labs/pe-coff-inspector.html`\n\n## Acceptance Criteria\n- Each lab page inherits user dark/light theme preference and offers a clear `Back to ArcadeVerse` button.\n- Zero external CDN scripts or CSS links introduced.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Ensure Visible Focus Outlines & Keyboard Arrow Navigation Across Category Pills & A–Z Jump Bar",
+    "body": "## Problem\nKeyboard users tabbing across `#category-pills` and `#az-jump-bar` encounter 28 consecutive tab stops and inconsistent focus ring visibility.\n\n## Proposed Fix\nImplement clean roving `tabindex` (`Left`/`Right` arrows + `Home`/`End`) on `#category-pills` and `#az-jump-bar` with a crisp `2px` high-contrast `:focus-visible` ring.\n\n## Affected Files\n- `assets/js/app.js`\n- `assets/css/style.css`\n\n## Acceptance Criteria\n- `ArrowLeft`/`ArrowRight` moves focus smoothly across `#category-pills` and `#az-jump-bar`.\n- Active tab stop and `:focus-visible` ring are clearly visible in both themes.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Pause Veil Dimming & Live Sound Captions Pill Styling Polish During Modal Gameplay",
+    "body": "## Problem\n`pause-banner-veil.css` and `a11y-sound-captions.css` overlays inside `#game-modal` can clash with game HUD text or flash abruptly.\n\n## Proposed Fix\nAdd smooth opacity backdrop-blur on `#pause-banner-veil` with clear `Resume (P)` hint and compact rounded bottom caption badges that avoid covering game controls.\n\n## Affected Files\n- `assets/css/pause-banner-veil.css`\n- `assets/js/pause-banner-veil.js`\n- `assets/css/a11y-sound-captions.css`\n- `assets/js/a11y-sound-captions.js`\n\n## Acceptance Criteria\n- Pause veil centers cleanly inside `.modal-frame-wrapper` without clipping.\n- `npm run test:a11y-sound-captions` stays green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Improve Trophy Card & Game Ratings Star Selector Interactive Hover & Keyboard Accessibility",
+    "body": "## Problem\n`trophy-card.css` and `game-ratings.css` star inputs lack crisp keyboard focus styling and hover fill preview feedback.\n\n## Proposed Fix\nSupport full `ArrowLeft`/`ArrowRight` keyboard rating selection with `aria-checked`, smooth star scale preview on hover, and balanced trophy card print/export margins.\n\n## Affected Files\n- `assets/css/game-ratings.css`\n- `assets/js/game-ratings.js`\n- `assets/css/trophy-card.css`\n- `assets/js/trophy-card.js`\n\n## Acceptance Criteria\n- Star rating buttons are fully keyboard operable with clear visual selection preview.\n- Trophy cards render cleanly in dark and light modes.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/PWA]: Prune Deprecated Legacy Cache Entries During Service Worker Activate & Surface Update Toast Cleanly",
+    "body": "## Problem\n`sw.js` preserves active scope caches while `network-detector.css` / `network-detector.js` renders an update/offline toast that can overlap the navbar.\n\n## Proposed Fix\nPosition `#network-status-toast` cleanly below `.navbar` (`top: calc(var(--navbar-height, 68px) + 12px)`) with crisp dismiss button and verify `sw.js` cleanup syntax passes.\n\n## Affected Files\n- `sw.js`\n- `assets/js/network-detector.js`\n- `assets/css/network-detector.css`\n\n## Acceptance Criteria\n- Update/offline toast never overlaps fixed `.navbar` actions on desktop or mobile.\n- `npm run test:sw` passes `18 Passed, 0 Failed` + shell generation tests.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tooling]: Deduplicate Scripts Check & Add CSS Brace/Size Audit to scripts/verify-catalog-syntax.js",
+    "body": "## Problem\nLarge stylesheets such as `style.css` (`13,863` lines) and `pages.css` (`4,174` lines) make visual maintenance error-prone if an unclosed CSS rule slips into a PR.\n\n## Proposed Fix\nExtend `scripts/verify-catalog-syntax.js` to validate balanced CSS braces (`{` vs `}`) across all stylesheets linked by `index.html` and `leaderboard.html`.\n\n## Affected Files\n- `scripts/verify-catalog-syntax.js`\n\n## Acceptance Criteria\n- `npm run test:catalog` checks brace balance across all active HTML stylesheets and fails with file name on mismatch.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UI]: Add Smooth CRT Page Transition Fallback Guard & Respect Reduced Motion When Navigating Between Hub Pages",
+    "body": "## Problem\n`crt-page-transitions.js` / `crt-page-transitions.css` can briefly show `#page-transition-loader` stuck if browser back-forward cache (`bfcache`) restores a page.\n\n## Proposed Fix\nListen for `pageshow` (`event.persisted`) to force-clear `#page-transition-loader` and bypass transition delay when `prefers-reduced-motion: reduce` is active.\n\n## Affected Files\n- `assets/js/crt-page-transitions.js`\n- `assets/css/crt-page-transitions.css`\n\n## Acceptance Criteria\n- Back/Forward browser navigation never leaves `#page-transition-loader` blocking the screen.\n- `npm run test:crt-transitions` remains green.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UI]: Polish 'Navbar' Active Page Indicator & Mobile Drawer Backdrop Blur on Scroll",
+    "body": "## Problem\nOn scroll, `.navbar.scrolled` changes font-size and padding causing minor horizontal link jitter (`style.css` lines 387–410) while the mobile drawer lacks smooth backdrop dimming.\n\n## Proposed Fix\nKeep `.nav-item` font-size constant on `.navbar.scrolled` (adjust only container height/shadow cleanly) and add smooth semi-transparent backdrop behind `#mobile-nav-drawer`.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/js/navbar.js`\n\n## Acceptance Criteria\n- Navbar nav-links never jump horizontally when scrolling past the threshold.\n- Mobile drawer cleanly dims background content and traps Escape key.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Improve Search Clear Button, Sort Select Focus Styling & Live Results Count Readability",
+    "body": "## Problem\n`.search-clear-btn`, `#catalog-sort-select`, and `.results-count` show slight vertical misalignment inside `.games-toolbar-controls` across browsers.\n\n## Proposed Fix\nAlign search input, clear button, sort `<select>`, and layout toggle buttons to a uniform `42px` control height with matching radius and border focus highlight.\n\n## Affected Files\n- `assets/css/style.css`\n- `assets/css/search-clear-btn.css`\n- `assets/js/search-clear-btn.js`\n\n## Acceptance Criteria\n- All toolbar controls share identical height and vertical centering in Chrome/Firefox/Edge.\n- `npm run test:search-clear` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acoustic-echo_babin",
+    "body": "## Problem\n`Acoustic Echo` (`games/acoustic-echo_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/acoustic-echo_babin/game.js` and `games/acoustic-echo_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/acoustic-echo_babin/game.js`\n- `games/acoustic-echo_babin/style.css`\n- `games/acoustic-echo_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/acoustic-echo_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acoustic-fork_Babin123456",
+    "body": "## Problem\n`Acoustic Fork` (`games/acoustic-fork_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/acoustic-fork_Babin123456/game.js` and `games/acoustic-fork_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/acoustic-fork_Babin123456/game.js`\n- `games/acoustic-fork_Babin123456/style.css`\n- `games/acoustic-fork_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/acoustic-fork_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acousto-buoy_babin123456",
+    "body": "## Problem\n`Acousto Buoy` (`games/acousto-buoy_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/acousto-buoy_babin123456/game.js` and `games/acousto-buoy_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/acousto-buoy_babin123456/game.js`\n- `games/acousto-buoy_babin123456/style.css`\n- `games/acousto-buoy_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/acousto-buoy_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/airlock-valve_babin123456",
+    "body": "## Problem\n`Airlock Valve` (`games/airlock-valve_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/airlock-valve_babin123456/game.js` and `games/airlock-valve_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/airlock-valve_babin123456/game.js`\n- `games/airlock-valve_babin123456/style.css`\n- `games/airlock-valve_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/airlock-valve_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/altimeter-aneroid_Babin123456",
+    "body": "## Problem\n`Altimeter Aneroid` (`games/altimeter-aneroid_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/altimeter-aneroid_Babin123456/game.js` and `games/altimeter-aneroid_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/altimeter-aneroid_Babin123456/game.js`\n- `games/altimeter-aneroid_Babin123456/style.css`\n- `games/altimeter-aneroid_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/altimeter-aneroid_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/altimeter-baric_Babin123456",
+    "body": "## Problem\n`Altimeter Baric` (`games/altimeter-baric_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/altimeter-baric_Babin123456/game.js` and `games/altimeter-baric_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/altimeter-baric_Babin123456/game.js`\n- `games/altimeter-baric_Babin123456/style.css`\n- `games/altimeter-baric_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/altimeter-baric_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/anchor-drop_chanchall26",
+    "body": "## Problem\n`Anchor Drop: Harbor Anchoring Watch` (`games/anchor-drop_chanchall26`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/anchor-drop_chanchall26/game.js` and `games/anchor-drop_chanchall26/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/anchor-drop_chanchall26/game.js`\n- `games/anchor-drop_chanchall26/style.css`\n- `games/anchor-drop_chanchall26/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/anchor-drop_chanchall26` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/anemometer-watch_babin123456",
+    "body": "## Problem\n`Anemometer Watch` (`games/anemometer-watch_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/anemometer-watch_babin123456/game.js` and `games/anemometer-watch_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/anemometer-watch_babin123456/game.js`\n- `games/anemometer-watch_babin123456/style.css`\n- `games/anemometer-watch_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/anemometer-watch_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/annealing-lehr_Babin123456",
+    "body": "## Problem\n`Annealing Lehr` (`games/annealing-lehr_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/annealing-lehr_Babin123456/game.js` and `games/annealing-lehr_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/annealing-lehr_Babin123456/game.js`\n- `games/annealing-lehr_Babin123456/style.css`\n- `games/annealing-lehr_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/annealing-lehr_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/apogee-kick_babin123456",
+    "body": "## Problem\n`Apogee Kick` (`games/apogee-kick_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/apogee-kick_babin123456/game.js` and `games/apogee-kick_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/apogee-kick_babin123456/game.js`\n- `games/apogee-kick_babin123456/style.css`\n- `games/apogee-kick_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/apogee-kick_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/aqueduct-siphon_babin",
+    "body": "## Problem\n`Aqueduct Siphon` (`games/aqueduct-siphon_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/aqueduct-siphon_babin/game.js` and `games/aqueduct-siphon_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/aqueduct-siphon_babin/game.js`\n- `games/aqueduct-siphon_babin/style.css`\n- `games/aqueduct-siphon_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/aqueduct-siphon_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/arch-keystone_babin123456",
+    "body": "## Problem\n`Arch Keystone` (`games/arch-keystone_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/arch-keystone_babin123456/game.js` and `games/arch-keystone_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/arch-keystone_babin123456/game.js`\n- `games/arch-keystone_babin123456/style.css`\n- `games/arch-keystone_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/arch-keystone_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/archimedes-screw_babin123456",
+    "body": "## Problem\n`Archimedes Screw` (`games/archimedes-screw_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/archimedes-screw_babin123456/game.js` and `games/archimedes-screw_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/archimedes-screw_babin123456/game.js`\n- `games/archimedes-screw_babin123456/style.css`\n- `games/archimedes-screw_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/archimedes-screw_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/ashlar-vault_Babin123456",
+    "body": "## Problem\n`Ashlar Vault` (`games/ashlar-vault_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/ashlar-vault_Babin123456/game.js` and `games/ashlar-vault_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/ashlar-vault_Babin123456/game.js`\n- `games/ashlar-vault_Babin123456/style.css`\n- `games/ashlar-vault_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/ashlar-vault_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/asteroid-miner_babin",
+    "body": "## Problem\n`Asteroid Miner: Deep Space Extraction` (`games/asteroid-miner_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/asteroid-miner_babin/game.js` and `games/asteroid-miner_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/asteroid-miner_babin/game.js`\n- `games/asteroid-miner_babin/style.css`\n- `games/asteroid-miner_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/asteroid-miner_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/astro-defense-turret_babin",
+    "body": "## Problem\n`Astro Defense Turret` (`games/astro-defense-turret_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/astro-defense-turret_babin/game.js` and `games/astro-defense-turret_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/astro-defense-turret_babin/game.js`\n- `games/astro-defense-turret_babin/style.css`\n- `games/astro-defense-turret_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/astro-defense-turret_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/astro-infinite-jumper_pragna7",
+    "body": "## Problem\n`Astro Infinite Jumper` (`games/astro-infinite-jumper_pragna7`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/astro-infinite-jumper_pragna7/game.js` and `games/astro-infinite-jumper_pragna7/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/astro-infinite-jumper_pragna7/game.js`\n- `games/astro-infinite-jumper_pragna7/style.css`\n- `games/astro-infinite-jumper_pragna7/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/astro-infinite-jumper_pragna7` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/astrolabe-navigator_babin123456",
+    "body": "## Problem\n`Astrolabe Navigator` (`games/astrolabe-navigator_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/astrolabe-navigator_babin123456/game.js` and `games/astrolabe-navigator_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/astrolabe-navigator_babin123456/game.js`\n- `games/astrolabe-navigator_babin123456/style.css`\n- `games/astrolabe-navigator_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/astrolabe-navigator_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/autogyro-mail_babin123456",
+    "body": "## Problem\n`Autogyro Mail` (`games/autogyro-mail_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/autogyro-mail_babin123456/game.js` and `games/autogyro-mail_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/autogyro-mail_babin123456/game.js`\n- `games/autogyro-mail_babin123456/style.css`\n- `games/autogyro-mail_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/autogyro-mail_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bale-press_chanchall26",
+    "body": "## Problem\n`Bale Press: Hydraulic Baler Shift` (`games/bale-press_chanchall26`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bale-press_chanchall26/game.js` and `games/bale-press_chanchall26/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bale-press_chanchall26/game.js`\n- `games/bale-press_chanchall26/style.css`\n- `games/bale-press_chanchall26/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bale-press_chanchall26` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bale-stitcher_Babin123456",
+    "body": "## Problem\n`Bale Stitcher` (`games/bale-stitcher_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bale-stitcher_Babin123456/game.js` and `games/bale-stitcher_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bale-stitcher_Babin123456/game.js`\n- `games/bale-stitcher_Babin123456/style.css`\n- `games/bale-stitcher_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bale-stitcher_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/ballast-trim_babin123456",
+    "body": "## Problem\n`Ballast Trim` (`games/ballast-trim_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/ballast-trim_babin123456/game.js` and `games/ballast-trim_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/ballast-trim_babin123456/game.js`\n- `games/ballast-trim_babin123456/style.css`\n- `games/ballast-trim_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/ballast-trim_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/balloon-burn_Babin123456",
+    "body": "## Problem\n`Balloon Burn` (`games/balloon-burn_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/balloon-burn_Babin123456/game.js` and `games/balloon-burn_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/balloon-burn_Babin123456/game.js`\n- `games/balloon-burn_Babin123456/style.css`\n- `games/balloon-burn_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/balloon-burn_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/barograph-drum_babin123456",
+    "body": "## Problem\n`Barograph Drum` (`games/barograph-drum_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/barograph-drum_babin123456/game.js` and `games/barograph-drum_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/barograph-drum_babin123456/game.js`\n- `games/barograph-drum_babin123456/style.css`\n- `games/barograph-drum_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/barograph-drum_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/basalt-columns_Babin123456",
+    "body": "## Problem\n`Basalt Columns` (`games/basalt-columns_Babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/basalt-columns_Babin123456/game.js` and `games/basalt-columns_Babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/basalt-columns_Babin123456/game.js`\n- `games/basalt-columns_Babin123456/style.css`\n- `games/basalt-columns_Babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/basalt-columns_Babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bascule-ferry_babin123456",
+    "body": "## Problem\n`Bascule Ferry` (`games/bascule-ferry_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bascule-ferry_babin123456/game.js` and `games/bascule-ferry_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bascule-ferry_babin123456/game.js`\n- `games/bascule-ferry_babin123456/style.css`\n- `games/bascule-ferry_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bascule-ferry_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bastion-siege_babin",
+    "body": "## Problem\n`Bastion Siege` (`games/bastion-siege_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bastion-siege_babin/game.js` and `games/bastion-siege_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bastion-siege_babin/game.js`\n- `games/bastion-siege_babin/style.css`\n- `games/bastion-siege_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bastion-siege_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bathyscaphe-dive_babin",
+    "body": "## Problem\n`Bathyscaphe Dive` (`games/bathyscaphe-dive_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bathyscaphe-dive_babin/game.js` and `games/bathyscaphe-dive_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bathyscaphe-dive_babin/game.js`\n- `games/bathyscaphe-dive_babin/style.css`\n- `games/bathyscaphe-dive_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bathyscaphe-dive_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bathytherm-drop_babin123456",
+    "body": "## Problem\n`Bathytherm Drop` (`games/bathytherm-drop_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bathytherm-drop_babin123456/game.js` and `games/bathytherm-drop_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bathytherm-drop_babin123456/game.js`\n- `games/bathytherm-drop_babin123456/style.css`\n- `games/bathytherm-drop_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bathytherm-drop_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/beacon-buoy_babin",
+    "body": "## Problem\n`Beacon Buoy` (`games/beacon-buoy_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/beacon-buoy_babin/game.js` and `games/beacon-buoy_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/beacon-buoy_babin/game.js`\n- `games/beacon-buoy_babin/style.css`\n- `games/beacon-buoy_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/beacon-buoy_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/beam-compass_babin123456",
+    "body": "## Problem\n`Beam Compass` (`games/beam-compass_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/beam-compass_babin123456/game.js` and `games/beam-compass_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/beam-compass_babin123456/game.js`\n- `games/beam-compass_babin123456/style.css`\n- `games/beam-compass_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/beam-compass_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bell-foundry_babin123456",
+    "body": "## Problem\n`Bell Foundry` (`games/bell-foundry_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bell-foundry_babin123456/game.js` and `games/bell-foundry_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bell-foundry_babin123456/game.js`\n- `games/bell-foundry_babin123456/style.css`\n- `games/bell-foundry_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bell-foundry_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-anvil_babin",
+    "body": "## Problem\n`Bellows & Anvil` (`games/bellows-anvil_babin`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bellows-anvil_babin/game.js` and `games/bellows-anvil_babin/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bellows-anvil_babin/game.js`\n- `games/bellows-anvil_babin/style.css`\n- `games/bellows-anvil_babin/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bellows-anvil_babin` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-carillon_babin123456",
+    "body": "## Problem\n`Bellows Carillon` (`games/bellows-carillon_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bellows-carillon_babin123456/game.js` and `games/bellows-carillon_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bellows-carillon_babin123456/game.js`\n- `games/bellows-carillon_babin123456/style.css`\n- `games/bellows-carillon_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bellows-carillon_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-organ_babin123456",
+    "body": "## Problem\n`Bellows Organ` (`games/bellows-organ_babin123456`) sizes its `<canvas>` in CSS/raw pixels without multiplying backing resolution by `window.devicePixelRatio`, causing blurry lines, text, and sprites on Retina/HiDPI displays.\n\n## Proposed Fix\nUpdate `games/bellows-organ_babin123456/game.js` and `games/bellows-organ_babin123456/style.css` so canvas backing width/height scales smoothly by `Math.min(window.devicePixelRatio || 1, 2)` with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and aspect-preserving resize fit inside `index.html`.\n\n## Affected Files\n- `games/bellows-organ_babin123456/game.js`\n- `games/bellows-organ_babin123456/style.css`\n- `games/bellows-organ_babin123456/index.html`\n\n## Acceptance Criteria\n- Canvas draws sharply on 1x and 2x DPI screens inside `games/bellows-organ_babin123456` without coordinate drift.\n- Layout fits cleanly inside modal/iframe viewports with zero clipping or `validate-games.js` warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/abacus-master_babin123456",
+    "body": "## Problem\n`Abacus Master` (`games/abacus-master_babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/abacus-master_babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/abacus-master_babin123456/game.js`\n- `games/abacus-master_babin123456/style.css`\n- `games/abacus-master_babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Abacus Master` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/alembic-still_babin123456",
+    "body": "## Problem\n`Alembic Still` (`games/alembic-still_babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/alembic-still_babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/alembic-still_babin123456/game.js`\n- `games/alembic-still_babin123456/style.css`\n- `games/alembic-still_babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Alembic Still` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/amber-fossil_Babin123456",
+    "body": "## Problem\n`Amber Fossil` (`games/amber-fossil_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/amber-fossil_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/amber-fossil_Babin123456/game.js`\n- `games/amber-fossil_Babin123456/style.css`\n- `games/amber-fossil_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Amber Fossil` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/analemma-dial_Babin123456",
+    "body": "## Problem\n`Analemma Dial` (`games/analemma-dial_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/analemma-dial_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/analemma-dial_Babin123456/game.js`\n- `games/analemma-dial_Babin123456/style.css`\n- `games/analemma-dial_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Analemma Dial` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/apiary-frame_pratik",
+    "body": "## Problem\n`Apiary Frame` (`games/apiary-frame_pratik`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/apiary-frame_pratik/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/apiary-frame_pratik/game.js`\n- `games/apiary-frame_pratik/style.css`\n- `games/apiary-frame_pratik/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Apiary Frame` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/astrolabe-sight_Babin123456",
+    "body": "## Problem\n`Astrolabe Sight` (`games/astrolabe-sight_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/astrolabe-sight_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/astrolabe-sight_Babin123456/game.js`\n- `games/astrolabe-sight_Babin123456/style.css`\n- `games/astrolabe-sight_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Astrolabe Sight` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bio-hazard_babin",
+    "body": "## Problem\n`Bio Hazard` (`games/bio-hazard_babin`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/bio-hazard_babin/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/bio-hazard_babin/game.js`\n- `games/bio-hazard_babin/style.css`\n- `games/bio-hazard_babin/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Bio Hazard` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/blacksmith-tongs_Babin123456",
+    "body": "## Problem\n`Blacksmith Tongs` (`games/blacksmith-tongs_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/blacksmith-tongs_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/blacksmith-tongs_Babin123456/game.js`\n- `games/blacksmith-tongs_Babin123456/style.css`\n- `games/blacksmith-tongs_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Blacksmith Tongs` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/blast-furnace_babin123456",
+    "body": "## Problem\n`Blast Furnace` (`games/blast-furnace_babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/blast-furnace_babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/blast-furnace_babin123456/game.js`\n- `games/blast-furnace_babin123456/style.css`\n- `games/blast-furnace_babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Blast Furnace` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bobbin-traverser_Babin123456",
+    "body": "## Problem\n`Bobbin Traverser` (`games/bobbin-traverser_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/bobbin-traverser_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/bobbin-traverser_Babin123456/game.js`\n- `games/bobbin-traverser_Babin123456/style.css`\n- `games/bobbin-traverser_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Bobbin Traverser` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bog-iron_Babin123456",
+    "body": "## Problem\n`Bog Iron` (`games/bog-iron_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/bog-iron_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/bog-iron_Babin123456/game.js`\n- `games/bog-iron_Babin123456/style.css`\n- `games/bog-iron_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Bog Iron` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/boid-shepherd_babin",
+    "body": "## Problem\n`Boid Shepherd` (`games/boid-shepherd_babin`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/boid-shepherd_babin/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/boid-shepherd_babin/game.js`\n- `games/boid-shepherd_babin/style.css`\n- `games/boid-shepherd_babin/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Boid Shepherd` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/boiler-stoker_babin123456",
+    "body": "## Problem\n`Boiler Stoker` (`games/boiler-stoker_babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/boiler-stoker_babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/boiler-stoker_babin123456/game.js`\n- `games/boiler-stoker_babin123456/style.css`\n- `games/boiler-stoker_babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Boiler Stoker` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/borehole-miner_babin",
+    "body": "## Problem\n`Borehole Miner` (`games/borehole-miner_babin`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/borehole-miner_babin/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/borehole-miner_babin/game.js`\n- `games/borehole-miner_babin/style.css`\n- `games/borehole-miner_babin/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Borehole Miner` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/braid-maypole_Babin123456",
+    "body": "## Problem\n`Braid Maypole` (`games/braid-maypole_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/braid-maypole_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/braid-maypole_Babin123456/game.js`\n- `games/braid-maypole_Babin123456/style.css`\n- `games/braid-maypole_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Braid Maypole` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/brine-shrimp_Babin123456",
+    "body": "## Problem\n`Brine Shrimp` (`games/brine-shrimp_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/brine-shrimp_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/brine-shrimp_Babin123456/game.js`\n- `games/brine-shrimp_Babin123456/style.css`\n- `games/brine-shrimp_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Brine Shrimp` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bungee-catapult_Babin123456",
+    "body": "## Problem\n`Bungee Catapult` (`games/bungee-catapult_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/bungee-catapult_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/bungee-catapult_Babin123456/game.js`\n- `games/bungee-catapult_Babin123456/style.css`\n- `games/bungee-catapult_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Bungee Catapult` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/buon-fresco_pratik",
+    "body": "## Problem\n`Buon Fresco` (`games/buon-fresco_pratik`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/buon-fresco_pratik/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/buon-fresco_pratik/game.js`\n- `games/buon-fresco_pratik/style.css`\n- `games/buon-fresco_pratik/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Buon Fresco` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cable-car_babin",
+    "body": "## Problem\n`Cable Car` (`games/cable-car_babin`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/cable-car_babin/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/cable-car_babin/game.js`\n- `games/cable-car_babin/style.css`\n- `games/cable-car_babin/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Cable Car` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cable-sheave_babin123456",
+    "body": "## Problem\n`Cable Sheave` (`games/cable-sheave_babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/cable-sheave_babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/cable-sheave_babin123456/game.js`\n- `games/cable-sheave_babin123456/style.css`\n- `games/cable-sheave_babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Cable Sheave` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cablecar-grip_Babin123456",
+    "body": "## Problem\n`Cablecar Grip` (`games/cablecar-grip_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/cablecar-grip_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/cablecar-grip_Babin123456/game.js`\n- `games/cablecar-grip_Babin123456/style.css`\n- `games/cablecar-grip_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Cablecar Grip` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cairn-trail_babin123456",
+    "body": "## Problem\n`Cairn Trail` (`games/cairn-trail_babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/cairn-trail_babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/cairn-trail_babin123456/game.js`\n- `games/cairn-trail_babin123456/style.css`\n- `games/cairn-trail_babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Cairn Trail` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/calender-roll_babin123456",
+    "body": "## Problem\n`Calender Roll` (`games/calender-roll_babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/calender-roll_babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/calender-roll_babin123456/game.js`\n- `games/calender-roll_babin123456/style.css`\n- `games/calender-roll_babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Calender Roll` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/calico-roller_Babin123456",
+    "body": "## Problem\n`Calico Roller` (`games/calico-roller_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/calico-roller_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/calico-roller_Babin123456/game.js`\n- `games/calico-roller_Babin123456/style.css`\n- `games/calico-roller_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Calico Roller` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/camber-shim_Babin123456",
+    "body": "## Problem\n`Camber Shim` (`games/camber-shim_Babin123456`) currently lacks responsive `pointerdown`/`touchstart` input controls or touch-friendly sizing, making it difficult to play inside mobile browser modals.\n\n## Proposed Fix\nAdd clean pointer/touch interaction (tap/drag or compact on-screen SVG touch controls visible on coarse pointers) in `games/camber-shim_Babin123456/game.js`, `index.html`, and `style.css` while keeping desktop keyboard controls intact.\n\n## Affected Files\n- `games/camber-shim_Babin123456/game.js`\n- `games/camber-shim_Babin123456/style.css`\n- `games/camber-shim_Babin123456/index.html`\n\n## Acceptance Criteria\n- Players on 390px mobile viewports can control `Camber Shim` comfortably with touch (`touch-action: none` where needed).\n- Zero Unicode emojis added and strictly 4 files kept in the game folder.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/brick-breaker-dx_babin",
+    "body": "## Problem\n`Neon Brick Breaker DX: Cyber Shatter` (`games/brick-breaker-dx_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/brick-breaker-dx_babin`.\n\n## Affected Files\n- `games/brick-breaker-dx_babin/game.js`\n- `games/brick-breaker-dx_babin/style.css`\n- `games/brick-breaker-dx_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/canal-sluice_babin123456",
+    "body": "## Problem\n`Canal Sluice` (`games/canal-sluice_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/canal-sluice_babin123456`.\n\n## Affected Files\n- `games/canal-sluice_babin123456/game.js`\n- `games/canal-sluice_babin123456/style.css`\n- `games/canal-sluice_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/canal-tug_babin",
+    "body": "## Problem\n`Canal Tug` (`games/canal-tug_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/canal-tug_babin`.\n\n## Affected Files\n- `games/canal-tug_babin/game.js`\n- `games/canal-tug_babin/style.css`\n- `games/canal-tug_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/capstan-warp_pratik",
+    "body": "## Problem\n`Capstan Warp` (`games/capstan-warp_pratik`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/capstan-warp_pratik`.\n\n## Affected Files\n- `games/capstan-warp_pratik/game.js`\n- `games/capstan-warp_pratik/style.css`\n- `games/capstan-warp_pratik/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/capstan-winch_babin123456",
+    "body": "## Problem\n`Capstan Winch` (`games/capstan-winch_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/capstan-winch_babin123456`.\n\n## Affected Files\n- `games/capstan-winch_babin123456/game.js`\n- `games/capstan-winch_babin123456/style.css`\n- `games/capstan-winch_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cargo-crane_babin",
+    "body": "## Problem\n`Cargo Crane` (`games/cargo-crane_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/cargo-crane_babin`.\n\n## Affected Files\n- `games/cargo-crane_babin/game.js`\n- `games/cargo-crane_babin/style.css`\n- `games/cargo-crane_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cartographer-contour_babin123456",
+    "body": "## Problem\n`Cartographer Contour` (`games/cartographer-contour_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/cartographer-contour_babin123456`.\n\n## Affected Files\n- `games/cartographer-contour_babin123456/game.js`\n- `games/cartographer-contour_babin123456/style.css`\n- `games/cartographer-contour_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/catapult-counterpoise_babin",
+    "body": "## Problem\n`Catapult Counterpoise` (`games/catapult-counterpoise_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/catapult-counterpoise_babin`.\n\n## Affected Files\n- `games/catapult-counterpoise_babin/game.js`\n- `games/catapult-counterpoise_babin/style.css`\n- `games/catapult-counterpoise_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/catenary-bridge_babin123456",
+    "body": "## Problem\n`Catenary Bridge` (`games/catenary-bridge_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/catenary-bridge_babin123456`.\n\n## Affected Files\n- `games/catenary-bridge_babin123456/game.js`\n- `games/catenary-bridge_babin123456/style.css`\n- `games/catenary-bridge_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/channel-buoy_pratik",
+    "body": "## Problem\n`Channel Buoy` (`games/channel-buoy_pratik`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/channel-buoy_pratik`.\n\n## Affected Files\n- `games/channel-buoy_pratik/game.js`\n- `games/channel-buoy_pratik/style.css`\n- `games/channel-buoy_pratik/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/chrono-heist_babin",
+    "body": "## Problem\n`Chrono Heist` (`games/chrono-heist_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/chrono-heist_babin`.\n\n## Affected Files\n- `games/chrono-heist_babin/game.js`\n- `games/chrono-heist_babin/style.css`\n- `games/chrono-heist_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/chrono-shift_babin",
+    "body": "## Problem\n`Chrono-Shift: Temporal Paradox` (`games/chrono-shift_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/chrono-shift_babin`.\n\n## Affected Files\n- `games/chrono-shift_babin/game.js`\n- `games/chrono-shift_babin/style.css`\n- `games/chrono-shift_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/chronometer-cage_babin123456",
+    "body": "## Problem\n`Chronometer Cage` (`games/chronometer-cage_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/chronometer-cage_babin123456`.\n\n## Affected Files\n- `games/chronometer-cage_babin123456/game.js`\n- `games/chronometer-cage_babin123456/style.css`\n- `games/chronometer-cage_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cipher-signal_babin",
+    "body": "## Problem\n`Cipher Signal` (`games/cipher-signal_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/cipher-signal_babin`.\n\n## Affected Files\n- `games/cipher-signal_babin/game.js`\n- `games/cipher-signal_babin/style.css`\n- `games/cipher-signal_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/circuit-connect_arshi",
+    "body": "## Problem\n`Circuit Connect` (`games/circuit-connect_arshi`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/circuit-connect_arshi`.\n\n## Affected Files\n- `games/circuit-connect_arshi/game.js`\n- `games/circuit-connect_arshi/style.css`\n- `games/circuit-connect_arshi/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/circuit-hashi_babin",
+    "body": "## Problem\n`Circuit Hashi` (`games/circuit-hashi_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/circuit-hashi_babin`.\n\n## Affected Files\n- `games/circuit-hashi_babin/game.js`\n- `games/circuit-hashi_babin/style.css`\n- `games/circuit-hashi_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/clockwork-beacon_babin123456",
+    "body": "## Problem\n`Clockwork Beacon` (`games/clockwork-beacon_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/clockwork-beacon_babin123456`.\n\n## Affected Files\n- `games/clockwork-beacon_babin123456/game.js`\n- `games/clockwork-beacon_babin123456/style.css`\n- `games/clockwork-beacon_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/code-breaker_babin",
+    "body": "## Problem\n`Cryptic Code Breaker: Mastermind Terminal` (`games/code-breaker_babin`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/code-breaker_babin`.\n\n## Affected Files\n- `games/code-breaker_babin/game.js`\n- `games/code-breaker_babin/style.css`\n- `games/code-breaker_babin/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cofferdam-pump_babin123456",
+    "body": "## Problem\n`Cofferdam Pump` (`games/cofferdam-pump_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/cofferdam-pump_babin123456`.\n\n## Affected Files\n- `games/cofferdam-pump_babin123456/game.js`\n- `games/cofferdam-pump_babin123456/style.css`\n- `games/cofferdam-pump_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/compass-rose_babin123456",
+    "body": "## Problem\n`Compass Rose` (`games/compass-rose_babin123456`) lacks a dedicated `P`/`Escape` keyboard pause state or clean pause overlay card to halt simulation timers safely when reviewing controls or switching away.\n\n## Proposed Fix\nImplement deterministic pause/resume handling (`P`/`Escape`, plus `ARCADEVERSE_PAUSE`/`ARCADEVERSE_RESUME` message support) and an accessible crisp pause/help overlay inside `games/compass-rose_babin123456`.\n\n## Affected Files\n- `games/compass-rose_babin123456/game.js`\n- `games/compass-rose_babin123456/style.css`\n- `games/compass-rose_babin123456/index.html`\n\n## Acceptance Criteria\n- Pressing `P` or `Escape` pauses/resumes physics, timers, and AudioContext gain cleanly.\n- Overlay buttons use SVG/Lucide icons only and pass `node scripts/validate-games.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/camphor-skiff_Babin123456",
+    "body": "## Problem\n`Camphor Skiff` (`games/camphor-skiff_Babin123456`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/camphor-skiff_Babin123456/game.js` and add a matching CSS media rule in `games/camphor-skiff_Babin123456/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/camphor-skiff_Babin123456/game.js`\n- `games/camphor-skiff_Babin123456/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/capstan-breakwater_Babin123456",
+    "body": "## Problem\n`Capstan Breakwater` (`games/capstan-breakwater_Babin123456`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/capstan-breakwater_Babin123456/game.js` and add a matching CSS media rule in `games/capstan-breakwater_Babin123456/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/capstan-breakwater_Babin123456/game.js`\n- `games/capstan-breakwater_Babin123456/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chime-nodal_Babin123456",
+    "body": "## Problem\n`Chime Nodal` (`games/chime-nodal_Babin123456`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/chime-nodal_Babin123456/game.js` and add a matching CSS media rule in `games/chime-nodal_Babin123456/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/chime-nodal_Babin123456/game.js`\n- `games/chime-nodal_Babin123456/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chroma-tear_Babin123456",
+    "body": "## Problem\n`Chroma Tear` (`games/chroma-tear_Babin123456`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/chroma-tear_Babin123456/game.js` and add a matching CSS media rule in `games/chroma-tear_Babin123456/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/chroma-tear_Babin123456/game.js`\n- `games/chroma-tear_Babin123456/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-breakout_babin",
+    "body": "## Problem\n`Chrono Breakout: Quantum Time Shatter` (`games/chrono-breakout_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/chrono-breakout_babin/game.js` and add a matching CSS media rule in `games/chrono-breakout_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/chrono-breakout_babin/game.js`\n- `games/chrono-breakout_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-domino-fall_babin",
+    "body": "## Problem\n`Chrono Domino Fall` (`games/chrono-domino-fall_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/chrono-domino-fall_babin/game.js` and add a matching CSS media rule in `games/chrono-domino-fall_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/chrono-domino-fall_babin/game.js`\n- `games/chrono-domino-fall_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-laser-mirror_babin",
+    "body": "## Problem\n`Chrono Laser Mirror` (`games/chrono-laser-mirror_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/chrono-laser-mirror_babin/game.js` and add a matching CSS media rule in `games/chrono-laser-mirror_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/chrono-laser-mirror_babin/game.js`\n- `games/chrono-laser-mirror_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-portal-jump_babin",
+    "body": "## Problem\n`Chrono Portal Jump` (`games/chrono-portal-jump_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/chrono-portal-jump_babin/game.js` and add a matching CSS media rule in `games/chrono-portal-jump_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/chrono-portal-jump_babin/game.js`\n- `games/chrono-portal-jump_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/clockwork-escapement_babin",
+    "body": "## Problem\n`Clockwork Escapement` (`games/clockwork-escapement_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/clockwork-escapement_babin/game.js` and add a matching CSS media rule in `games/clockwork-escapement_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/clockwork-escapement_babin/game.js`\n- `games/clockwork-escapement_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/coolant-flow_babin",
+    "body": "## Problem\n`Coolant Flow` (`games/coolant-flow_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/coolant-flow_babin/game.js` and add a matching CSS media rule in `games/coolant-flow_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/coolant-flow_babin/game.js`\n- `games/coolant-flow_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/coracle-eddy_Babin123456",
+    "body": "## Problem\n`Coracle Eddy` (`games/coracle-eddy_Babin123456`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/coracle-eddy_Babin123456/game.js` and add a matching CSS media rule in `games/coracle-eddy_Babin123456/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/coracle-eddy_Babin123456/game.js`\n- `games/coracle-eddy_Babin123456/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cosmic-orbit-slingshot_babin",
+    "body": "## Problem\n`Cosmic Orbit Slingshot` (`games/cosmic-orbit-slingshot_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cosmic-orbit-slingshot_babin/game.js` and add a matching CSS media rule in `games/cosmic-orbit-slingshot_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cosmic-orbit-slingshot_babin/game.js`\n- `games/cosmic-orbit-slingshot_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cosmic-surge_debasmita",
+    "body": "## Problem\n`Cosmic Surge: Galaxy Defender` (`games/cosmic-surge_debasmita`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cosmic-surge_debasmita/game.js` and add a matching CSS media rule in `games/cosmic-surge_debasmita/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cosmic-surge_debasmita/game.js`\n- `games/cosmic-surge_debasmita/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cream-separator_pratik",
+    "body": "## Problem\n`Cream Separator` (`games/cream-separator_pratik`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cream-separator_pratik/game.js` and add a matching CSS media rule in `games/cream-separator_pratik/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cream-separator_pratik/game.js`\n- `games/cream-separator_pratik/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cryostat-trap_babin123456",
+    "body": "## Problem\n`Cryostat Trap` (`games/cryostat-trap_babin123456`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cryostat-trap_babin123456/game.js` and add a matching CSS media rule in `games/cryostat-trap_babin123456/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cryostat-trap_babin123456/game.js`\n- `games/cryostat-trap_babin123456/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/culvert-surge_babin123456",
+    "body": "## Problem\n`Culvert Surge` (`games/culvert-surge_babin123456`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/culvert-surge_babin123456/game.js` and add a matching CSS media rule in `games/culvert-surge_babin123456/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/culvert-surge_babin123456/game.js`\n- `games/culvert-surge_babin123456/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyanotype-press_pratik",
+    "body": "## Problem\n`Cyanotype Press` (`games/cyanotype-press_pratik`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cyanotype-press_pratik/game.js` and add a matching CSS media rule in `games/cyanotype-press_pratik/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cyanotype-press_pratik/game.js`\n- `games/cyanotype-press_pratik/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyber-block-matrix_babin",
+    "body": "## Problem\n`Cyber Block Matrix` (`games/cyber-block-matrix_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cyber-block-matrix_babin/game.js` and add a matching CSS media rule in `games/cyber-block-matrix_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cyber-block-matrix_babin/game.js`\n- `games/cyber-block-matrix_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyber-brick-breaker_babin",
+    "body": "## Problem\n`Cyber Brick Breaker: Precision Breakout` (`games/cyber-brick-breaker_babin`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cyber-brick-breaker_babin/game.js` and add a matching CSS media rule in `games/cyber-brick-breaker_babin/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cyber-brick-breaker_babin/game.js`\n- `games/cyber-brick-breaker_babin/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyber-brick-breaker_hrshjswniii",
+    "body": "## Problem\n`Cyber Brick Breaker: Neon Velocity` (`games/cyber-brick-breaker_hrshjswniii`) runs continuous `requestAnimationFrame` visual effects/shakes without checking `@media (prefers-reduced-motion: reduce)` or `window.matchMedia`, which can overwhelm motion-sensitive players.\n\n## Proposed Fix\nDetect `window.matchMedia('(prefers-reduced-motion: reduce)')` in `games/cyber-brick-breaker_hrshjswniii/game.js` and add a matching CSS media rule in `games/cyber-brick-breaker_hrshjswniii/style.css` to dampen screen shake, background strobes, and ambient particle churn without affecting core gameplay.\n\n## Affected Files\n- `games/cyber-brick-breaker_hrshjswniii/game.js`\n- `games/cyber-brick-breaker_hrshjswniii/style.css`\n\n## Acceptance Criteria\n- Screen shake and decorative particle churn gracefully reduce when `prefers-reduced-motion: reduce` is active.\n- Core gameplay remains responsive and `node scripts/validate-games.js` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  }
+]
