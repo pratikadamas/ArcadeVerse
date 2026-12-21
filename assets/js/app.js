@@ -8077,3 +8077,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+/* Deduplicate secondary Favorites & Touch Ready tag pills (#4492) */
+(function () {
+  "use strict";
+  function dedupSecondaryPills() {
+    const bar = document.getElementById("tag-filter-bar");
+    if (!bar) return;
+    bar.querySelectorAll("button, .tag-pill").forEach(function (el) {
+      const label = (el.textContent || "").trim().toLowerCase();
+      if (label === "favorites" || label === "touch ready" || label === "touch") {
+        el.setAttribute("data-dedup-hidden", "true");
+        el.style.display = "none";
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", dedupSecondaryPills, { once: true });
+  } else {
+    dedupSecondaryPills();
+  }
+})();
