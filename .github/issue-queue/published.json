@@ -9964,5 +9964,65 @@
     "title": "[Redesign/UX]: Polish Audio Labs (`Otomata`, `Sidechain`, `Phase Vocoder`, `Rhodes`, `DTMF`, `Tube Amp`, `Chimes`) Toggle Drawer UI",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4525",
     "published_at": "2026-12-21T18:05:30.312Z"
+  },
+  {
+    "number": 4526,
+    "title": "[Redesign/UX]: Polish Geometry & Algorithm Visualizers (`Apollonian`, `Delaunay`, `Bentley-Ottmann`, `SDF`, `KD-Tree`, `Spur Gears`) Panel Layout",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4526",
+    "published_at": "2026-12-21T18:06:15.227Z"
+  },
+  {
+    "number": 4527,
+    "title": "[Redesign/UX]: Polish Standalone Labs (`lensing.html`, `morse.html`, `pe-coff-inspector.html`) Header & Back-to-Hub Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4527",
+    "published_at": "2026-12-21T18:06:20.779Z"
+  },
+  {
+    "number": 4528,
+    "title": "[Fix/A11y]: Ensure Visible Focus Outlines & Keyboard Arrow Navigation Across Category Pills & A–Z Jump Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4528",
+    "published_at": "2026-12-21T18:06:26.362Z"
+  },
+  {
+    "number": 4529,
+    "title": "[Fix/A11y]: Add Pause Veil Dimming & Live Sound Captions Pill Styling Polish During Modal Gameplay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4529",
+    "published_at": "2026-12-21T18:06:31.893Z"
+  },
+  {
+    "number": 4530,
+    "title": "[Fix/UX]: Improve Trophy Card & Game Ratings Star Selector Interactive Hover & Keyboard Accessibility",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4530",
+    "published_at": "2026-12-21T18:06:37.438Z"
+  },
+  {
+    "number": 4531,
+    "title": "[Fix/PWA]: Prune Deprecated Legacy Cache Entries During Service Worker Activate & Surface Update Toast Cleanly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4531",
+    "published_at": "2026-12-21T18:06:42.954Z"
+  },
+  {
+    "number": 4532,
+    "title": "[Fix/Tooling]: Deduplicate Scripts Check & Add CSS Brace/Size Audit to scripts/verify-catalog-syntax.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4532",
+    "published_at": "2026-12-21T18:06:48.536Z"
+  },
+  {
+    "number": 4533,
+    "title": "[Fix/UI]: Add Smooth CRT Page Transition Fallback Guard & Respect Reduced Motion When Navigating Between Hub Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4533",
+    "published_at": "2026-12-21T18:06:54.241Z"
+  },
+  {
+    "number": 4534,
+    "title": "[Fix/UI]: Polish 'Navbar' Active Page Indicator & Mobile Drawer Backdrop Blur on Scroll",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4534",
+    "published_at": "2026-12-21T18:06:59.845Z"
+  },
+  {
+    "number": 4535,
+    "title": "[Fix/UX]: Improve Search Clear Button, Sort Select Focus Styling & Live Results Count Readability",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4535",
+    "published_at": "2026-12-21T18:07:05.498Z"
   }
 ]
