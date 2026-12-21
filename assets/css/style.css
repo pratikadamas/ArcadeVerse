@@ -13860,3 +13860,30 @@ body.light-theme .mutator-ribbon-btn:hover {
     padding: 16px;
   }
 }
+
+/* Game Card Typography, 2-Line Clamp & Hover Elevation (#4496) */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.game-card:hover {
+  border-color: var(--accent-primary, #3b82f6);
+}
+.game-card .game-desc,
+.game-card .game-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+.game-card .game-footer,
+.game-card .card-meta-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
