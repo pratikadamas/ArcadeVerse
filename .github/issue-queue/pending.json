@@ -1,1 +1,1202 @@
-[]
+[
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Daily Challenge Widget (daily-challenge.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/daily-challenge.css` forces hardcoded dark palette backgrounds (`background: linear-gradient(135deg, rgba(22, 27, 40, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);` near line 15) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/daily-challenge.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 15 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/daily-challenge.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/daily-challenge.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Audio Resume Banner (audio-resume-banner.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/audio-resume-banner.css` forces hardcoded dark palette backgrounds (`background: rgba(15, 23, 42, 0.94);` near line 15) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/audio-resume-banner.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 15 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/audio-resume-banner.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/audio-resume-banner.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Arcade Marathon HUD & Gameover Card (arcade-marathon-mode.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/arcade-marathon-mode.css` forces hardcoded dark palette backgrounds (`background: rgba(15, 23, 42, 0.85);` near line 270) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/arcade-marathon-mode.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 270 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/arcade-marathon-mode.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/arcade-marathon-mode.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Alphabetical Jump Ribbon (alpha-jump-ribbon.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/alpha-jump-ribbon.css` forces hardcoded dark palette backgrounds (`background: #0f172a;` near line 7) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/alpha-jump-ribbon.css` uses literal dark color tokens (`#0f172a...`) at line 7 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/alpha-jump-ribbon.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/alpha-jump-ribbon.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Alphabetical Range Filter Chips (alpha-range-chips.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/alpha-range-chips.css` forces hardcoded dark palette backgrounds (`--alpha-chip-bg: rgba(15, 23, 42, 0.7);` near line 3) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/alpha-range-chips.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 3 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/alpha-range-chips.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/alpha-range-chips.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Card Hover Sound Toggle Pill (card-hover-sound.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/card-hover-sound.css` forces hardcoded dark palette backgrounds (`background: rgba(15, 23, 42, 0.72);` near line 11) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/card-hover-sound.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 11 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/card-hover-sound.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/card-hover-sound.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Card Quick-Preview Popover (card-preview-popover.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/card-preview-popover.css` forces hardcoded dark palette backgrounds (`background: var(--bg-card, rgba(15, 23, 42, 0.96));` near line 10) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/card-preview-popover.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 10 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/card-preview-popover.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/card-preview-popover.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Card Thumbnail Fallback Shimmer (card-thumb-fallback-banner.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/card-thumb-fallback-banner.css` forces hardcoded dark palette backgrounds (`background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);` near line 2) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/card-thumb-fallback-banner.css` uses literal dark color tokens (`#0f172a...`) at line 2 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/card-thumb-fallback-banner.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/card-thumb-fallback-banner.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Catalog Duration Sort Controls (catalog-duration-sort.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/catalog-duration-sort.css` forces hardcoded dark palette backgrounds (`color: #0f172a;` near line 68) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/catalog-duration-sort.css` uses literal dark color tokens (`#0f172a...`) at line 68 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/catalog-duration-sort.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/catalog-duration-sort.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Play-Frequency Sort Controls (catalog-play-frequency-sort.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/catalog-play-frequency-sort.css` forces hardcoded dark palette backgrounds (`background: rgba(15, 23, 42, 0.85);` near line 5) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/catalog-play-frequency-sort.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 5 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/catalog-play-frequency-sort.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/catalog-play-frequency-sort.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Quick-Pin Slots Bar (catalog-quick-pin-slots.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/catalog-quick-pin-slots.css` forces hardcoded dark palette backgrounds (`background: rgba(15, 23, 42, 0.82);` near line 15) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/catalog-quick-pin-slots.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 15 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/catalog-quick-pin-slots.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/catalog-quick-pin-slots.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Release-Era Filter Chips (catalog-release-era-chips.css)",
+    "body": "## Problem\nWhen `[data-theme=\"light\"]` is active, `assets/css/catalog-release-era-chips.css` forces hardcoded dark palette backgrounds (`background: rgba(15, 23, 42, 0.78);` near line 15) without `[data-theme=\"light\"]` overrides, creating stark dark islands and low-contrast labels on light surfaces.\n\n### Root Cause\n1. `assets/css/catalog-release-era-chips.css` uses literal dark color tokens (`rgba(15, 23, 42...`) at line 15 instead of adaptive CSS variables or theme-aware `[data-theme=\"light\"]` blocks.\n2. Light-mode foreground text and subtle borders lose readability against the unadapted surface.\n\n## Proposed Fix\n1. Add explicit `:root[data-theme=\"light\"]` / `[data-theme=\"light\"]` surface, border, and foreground rules in `assets/css/catalog-release-era-chips.css` aligned with `--bg-card`, `--text-primary`, and WCAG AA contrast ratios (>= 4.5:1).\n2. Do NOT edit `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/catalog-release-era-chips.css` includes `[data-theme=\"light\"]` surface and text contrast rules.\n- [ ] Both dark and light themes render readable contrast with zero Unicode emojis.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Alphabetical Index Rail & Contributor Compare Overlay",
+    "body": "## Problem\n`assets/css/alphabetical-index.css` (line 15: `backdrop-filter: blur(6px);`) and `assets/css/contributor-compare.css` (line 13: `backdrop-filter: blur(6px);`) declare `backdrop-filter` without the vendor-prefixed `-webkit-backdrop-filter` rule, causing WebKit/Safari browsers to skip frosted-glass blur.\n\n### Root Cause\nBoth `assets/css/alphabetical-index.css` and `assets/css/contributor-compare.css` omit `-webkit-backdrop-filter` prior to `backdrop-filter` and lack `@supports` opaque surface fallbacks when blur is unavailable.\n\n## Proposed Fix\n1. Prepend matching `-webkit-backdrop-filter` declarations directly before every `backdrop-filter` rule in `assets/css/alphabetical-index.css` and `assets/css/contributor-compare.css`.\n2. Provide an accessible fallback background opacity under `@supports not (backdrop-filter: blur(1px))`.\n3. Verify CSS syntax cleanly without modifying `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/alphabetical-index.css` and `assets/css/contributor-compare.css` include `-webkit-backdrop-filter` alongside `backdrop-filter`.\n- [ ] Contrast remains legible when backdrop blur is unsupported.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Empty Favorites Starter & Exit Confirmation Backdrop",
+    "body": "## Problem\n`assets/css/empty-favorites-starter.css` (line 66: `backdrop-filter: blur(8px);`) and `assets/css/exit-confirmation.css` (line 13: `backdrop-filter: blur(4px);`) declare `backdrop-filter` without the vendor-prefixed `-webkit-backdrop-filter` rule, causing WebKit/Safari browsers to skip frosted-glass blur.\n\n### Root Cause\nBoth `assets/css/empty-favorites-starter.css` and `assets/css/exit-confirmation.css` omit `-webkit-backdrop-filter` prior to `backdrop-filter` and lack `@supports` opaque surface fallbacks when blur is unavailable.\n\n## Proposed Fix\n1. Prepend matching `-webkit-backdrop-filter` declarations directly before every `backdrop-filter` rule in `assets/css/empty-favorites-starter.css` and `assets/css/exit-confirmation.css`.\n2. Provide an accessible fallback background opacity under `@supports not (backdrop-filter: blur(1px))`.\n3. Verify CSS syntax cleanly without modifying `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/empty-favorites-starter.css` and `assets/css/exit-confirmation.css` include `-webkit-backdrop-filter` alongside `backdrop-filter`.\n- [ ] Contrast remains legible when backdrop blur is unsupported.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Sweep-Line & Delaunay Geometry Visualizer Glass Overlays",
+    "body": "## Problem\n`assets/css/bentley-ottmann-sweep.css` (line 32: `backdrop-filter: blur(8px);`) and `assets/css/delaunay-bowyer-watson.css` (line 32: `backdrop-filter: blur(8px);`) declare `backdrop-filter` without the vendor-prefixed `-webkit-backdrop-filter` rule, causing WebKit/Safari browsers to skip frosted-glass blur.\n\n### Root Cause\nBoth `assets/css/bentley-ottmann-sweep.css` and `assets/css/delaunay-bowyer-watson.css` omit `-webkit-backdrop-filter` prior to `backdrop-filter` and lack `@supports` opaque surface fallbacks when blur is unavailable.\n\n## Proposed Fix\n1. Prepend matching `-webkit-backdrop-filter` declarations directly before every `backdrop-filter` rule in `assets/css/bentley-ottmann-sweep.css` and `assets/css/delaunay-bowyer-watson.css`.\n2. Provide an accessible fallback background opacity under `@supports not (backdrop-filter: blur(1px))`.\n3. Verify CSS syntax cleanly without modifying `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/bentley-ottmann-sweep.css` and `assets/css/delaunay-bowyer-watson.css` include `-webkit-backdrop-filter` alongside `backdrop-filter`.\n- [ ] Contrast remains legible when backdrop blur is unsupported.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Boids Flocking & Cellular Automata Overlay Panels",
+    "body": "## Problem\n`assets/css/boids-flocking.css` (line 30: `backdrop-filter: blur(8px);`) and `assets/css/cellular-automata.css` (line 30: `backdrop-filter: blur(8px);`) declare `backdrop-filter` without the vendor-prefixed `-webkit-backdrop-filter` rule, causing WebKit/Safari browsers to skip frosted-glass blur.\n\n### Root Cause\nBoth `assets/css/boids-flocking.css` and `assets/css/cellular-automata.css` omit `-webkit-backdrop-filter` prior to `backdrop-filter` and lack `@supports` opaque surface fallbacks when blur is unavailable.\n\n## Proposed Fix\n1. Prepend matching `-webkit-backdrop-filter` declarations directly before every `backdrop-filter` rule in `assets/css/boids-flocking.css` and `assets/css/cellular-automata.css`.\n2. Provide an accessible fallback background opacity under `@supports not (backdrop-filter: blur(1px))`.\n3. Verify CSS syntax cleanly without modifying `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/boids-flocking.css` and `assets/css/cellular-automata.css` include `-webkit-backdrop-filter` alongside `backdrop-filter`.\n- [ ] Contrast remains legible when backdrop blur is unsupported.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Cloth Physics & Audio Resume Banner Glass Panels",
+    "body": "## Problem\n`assets/css/cloth-physics.css` (line 29: `backdrop-filter: blur(8px);`) and `assets/css/audio-resume-banner.css` (line 18: `backdrop-filter: blur(8px);`) declare `backdrop-filter` without the vendor-prefixed `-webkit-backdrop-filter` rule, causing WebKit/Safari browsers to skip frosted-glass blur.\n\n### Root Cause\nBoth `assets/css/cloth-physics.css` and `assets/css/audio-resume-banner.css` omit `-webkit-backdrop-filter` prior to `backdrop-filter` and lack `@supports` opaque surface fallbacks when blur is unavailable.\n\n## Proposed Fix\n1. Prepend matching `-webkit-backdrop-filter` declarations directly before every `backdrop-filter` rule in `assets/css/cloth-physics.css` and `assets/css/audio-resume-banner.css`.\n2. Provide an accessible fallback background opacity under `@supports not (backdrop-filter: blur(1px))`.\n3. Verify CSS syntax cleanly without modifying `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/cloth-physics.css` and `assets/css/audio-resume-banner.css` include `-webkit-backdrop-filter` alongside `backdrop-filter`.\n- [ ] Contrast remains legible when backdrop blur is unsupported.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Flat-Borders Override & Barnes-Hut Galaxy Glass Panel",
+    "body": "## Problem\n`assets/css/a11y-flat-borders.css` (line 11: `backdrop-filter: none !important;`) and `assets/css/barnes-hut-galaxy.css` (line 12: `backdrop-filter: blur(8px);`) declare `backdrop-filter` without the vendor-prefixed `-webkit-backdrop-filter` rule, causing WebKit/Safari browsers to skip frosted-glass blur.\n\n### Root Cause\nBoth `assets/css/a11y-flat-borders.css` and `assets/css/barnes-hut-galaxy.css` omit `-webkit-backdrop-filter` prior to `backdrop-filter` and lack `@supports` opaque surface fallbacks when blur is unavailable.\n\n## Proposed Fix\n1. Prepend matching `-webkit-backdrop-filter` declarations directly before every `backdrop-filter` rule in `assets/css/a11y-flat-borders.css` and `assets/css/barnes-hut-galaxy.css`.\n2. Provide an accessible fallback background opacity under `@supports not (backdrop-filter: blur(1px))`.\n3. Verify CSS syntax cleanly without modifying `assets/js/games-registry.js`.\n\n## Acceptance Criteria\n- [ ] `assets/css/a11y-flat-borders.css` and `assets/css/barnes-hut-galaxy.css` include `-webkit-backdrop-filter` alongside `backdrop-filter`.\n- [ ] Contrast remains legible when backdrop blur is unsupported.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Catalog Grid/List View Toggle (catalog-view-toggle.css)",
+    "body": "## Problem\n`assets/css/catalog-view-toggle.css` relies on `28` `!important` declarations (e.g., line 12: `display: flex !important;`), blocking Accessibility Hub overrides and custom theme cascading rules.\n\n### Root Cause\nHigh reliance on `!important` in `assets/css/catalog-view-toggle.css` forces downstream stylesheets (such as `a11y-reduced-motion`, high-contrast, and user themes) into specificity escalation.\n\n## Proposed Fix\n1. Refactor non-accessibility rules in `assets/css/catalog-view-toggle.css` to use proper selector specificity (`[data-theme=...]` / class scoping) instead of `!important`.\n2. Keep `!important` strictly limited to user-forced accessibility safety overrides where required.\n3. Verify dark, light, and high-contrast visual parity across desktop and mobile viewports.\n\n## Acceptance Criteria\n- [ ] `!important` count in `assets/css/catalog-view-toggle.css` is reduced below essential utility/a11y overrides.\n- [ ] `a11y-engine.css` modes remain effective when `catalog-view-toggle.css` is active.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Game Modal Fullscreen Layout (modal-fullscreen.css)",
+    "body": "## Problem\n`assets/css/modal-fullscreen.css` relies on `25` `!important` declarations (e.g., line 4: `overflow: hidden !important;`), blocking Accessibility Hub overrides and custom theme cascading rules.\n\n### Root Cause\nHigh reliance on `!important` in `assets/css/modal-fullscreen.css` forces downstream stylesheets (such as `a11y-reduced-motion`, high-contrast, and user themes) into specificity escalation.\n\n## Proposed Fix\n1. Refactor non-accessibility rules in `assets/css/modal-fullscreen.css` to use proper selector specificity (`[data-theme=...]` / class scoping) instead of `!important`.\n2. Keep `!important` strictly limited to user-forced accessibility safety overrides where required.\n3. Verify dark, light, and high-contrast visual parity across desktop and mobile viewports.\n\n## Acceptance Criteria\n- [ ] `!important` count in `assets/css/modal-fullscreen.css` is reduced below essential utility/a11y overrides.\n- [ ] `a11y-engine.css` modes remain effective when `modal-fullscreen.css` is active.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Responsive Breakpoints Stylesheet (mobile-responsive.css)",
+    "body": "## Problem\n`assets/css/mobile-responsive.css` relies on `21` `!important` declarations (e.g., line 67: `grid-template-columns: 1fr !important;`), blocking Accessibility Hub overrides and custom theme cascading rules.\n\n### Root Cause\nHigh reliance on `!important` in `assets/css/mobile-responsive.css` forces downstream stylesheets (such as `a11y-reduced-motion`, high-contrast, and user themes) into specificity escalation.\n\n## Proposed Fix\n1. Refactor non-accessibility rules in `assets/css/mobile-responsive.css` to use proper selector specificity (`[data-theme=...]` / class scoping) instead of `!important`.\n2. Keep `!important` strictly limited to user-forced accessibility safety overrides where required.\n3. Verify dark, light, and high-contrast visual parity across desktop and mobile viewports.\n\n## Acceptance Criteria\n- [ ] `!important` count in `assets/css/mobile-responsive.css` is reduced below essential utility/a11y overrides.\n- [ ] `a11y-engine.css` modes remain effective when `mobile-responsive.css` is active.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Sound Engine HUD & Controls (sound-engine.css)",
+    "body": "## Problem\n`assets/css/sound-engine.css` relies on `22` `!important` declarations (e.g., line 33: `animation: none !important;`), blocking Accessibility Hub overrides and custom theme cascading rules.\n\n### Root Cause\nHigh reliance on `!important` in `assets/css/sound-engine.css` forces downstream stylesheets (such as `a11y-reduced-motion`, high-contrast, and user themes) into specificity escalation.\n\n## Proposed Fix\n1. Refactor non-accessibility rules in `assets/css/sound-engine.css` to use proper selector specificity (`[data-theme=...]` / class scoping) instead of `!important`.\n2. Keep `!important` strictly limited to user-forced accessibility safety overrides where required.\n3. Verify dark, light, and high-contrast visual parity across desktop and mobile viewports.\n\n## Acceptance Criteria\n- [ ] `!important` count in `assets/css/sound-engine.css` is reduced below essential utility/a11y overrides.\n- [ ] `a11y-engine.css` modes remain effective when `sound-engine.css` is active.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Amber Terminal Retro Theme (theme-amber-terminal.css)",
+    "body": "## Problem\n`assets/css/theme-amber-terminal.css` relies on `38` `!important` declarations (e.g., line 81: `color: var(--text-primary) !important;`), blocking Accessibility Hub overrides and custom theme cascading rules.\n\n### Root Cause\nHigh reliance on `!important` in `assets/css/theme-amber-terminal.css` forces downstream stylesheets (such as `a11y-reduced-motion`, high-contrast, and user themes) into specificity escalation.\n\n## Proposed Fix\n1. Refactor non-accessibility rules in `assets/css/theme-amber-terminal.css` to use proper selector specificity (`[data-theme=...]` / class scoping) instead of `!important`.\n2. Keep `!important` strictly limited to user-forced accessibility safety overrides where required.\n3. Verify dark, light, and high-contrast visual parity across desktop and mobile viewports.\n\n## Acceptance Criteria\n- [ ] `!important` count in `assets/css/theme-amber-terminal.css` is reduced below essential utility/a11y overrides.\n- [ ] `a11y-engine.css` modes remain effective when `theme-amber-terminal.css` is active.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Apple II Retro Theme Overrides (theme-apple-ii.css)",
+    "body": "## Problem\n`assets/css/theme-apple-ii.css` relies on `23` `!important` declarations (e.g., line 38: `background-color: #000000 !important;`), blocking Accessibility Hub overrides and custom theme cascading rules.\n\n### Root Cause\nHigh reliance on `!important` in `assets/css/theme-apple-ii.css` forces downstream stylesheets (such as `a11y-reduced-motion`, high-contrast, and user themes) into specificity escalation.\n\n## Proposed Fix\n1. Refactor non-accessibility rules in `assets/css/theme-apple-ii.css` to use proper selector specificity (`[data-theme=...]` / class scoping) instead of `!important`.\n2. Keep `!important` strictly limited to user-forced accessibility safety overrides where required.\n3. Verify dark, light, and high-contrast visual parity across desktop and mobile viewports.\n\n## Acceptance Criteria\n- [ ] `!important` count in `assets/css/theme-apple-ii.css` is reduced below essential utility/a11y overrides.\n- [ ] `a11y-engine.css` modes remain effective when `theme-apple-ii.css` is active.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Ticket & Token Dispenser HUD Layers (z-index 2147483000)",
+    "body": "## Problem\n`assets/css/arcade-ticket-dispenser.css` (line 16: `.av-ticket-spool{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-`) and `assets/css/arcade-token-dispenser.css` (line 21: `.av-token-drop{position:fixed;z-index:2147483000;top:90px;left:50%;transform:translateX(-50%);pointe`) hardcode arbitrary 5-to-10-digit `z-index` values, causing tooltips, toast alerts, modals, and accessibility overlays to render out of order.\n\n### Root Cause\nUnbounded numeric stacking integers in `assets/css/arcade-ticket-dispenser.css` and `assets/css/arcade-token-dispenser.css` bypass a shared z-index hierarchy and unexpectedly occlude skip links or confirmation dialogs.\n\n## Proposed Fix\n1. Replace raw magic integers in `assets/css/arcade-ticket-dispenser.css` and `assets/css/arcade-token-dispenser.css` with documented CSS custom properties (`--z-toast`, `--z-modal`, `--z-popover`, `--z-critical-dialog`) backed by sane defaults.\n2. Verify focusable dialogs, skip links, and non-blocking HUD badges layer in deterministic order.\n\n## Acceptance Criteria\n- [ ] Arbitrary 5+ digit `z-index` magic constants are replaced in `assets/css/arcade-ticket-dispenser.css` and `assets/css/arcade-token-dispenser.css`.\n- [ ] Dialogs remain above passive HUD notifications while skip-links remain topmost on focus.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Tab-Order Audit Overlay & Bug Report Widget (z-index 99990-1000000)",
+    "body": "## Problem\n`assets/css/tab-order-audit.css` (line 17: `z-index: 999999;`) and `assets/css/bug-report-widget.css` (line 10: `z-index: 99990;`) hardcode arbitrary 5-to-10-digit `z-index` values, causing tooltips, toast alerts, modals, and accessibility overlays to render out of order.\n\n### Root Cause\nUnbounded numeric stacking integers in `assets/css/tab-order-audit.css` and `assets/css/bug-report-widget.css` bypass a shared z-index hierarchy and unexpectedly occlude skip links or confirmation dialogs.\n\n## Proposed Fix\n1. Replace raw magic integers in `assets/css/tab-order-audit.css` and `assets/css/bug-report-widget.css` with documented CSS custom properties (`--z-toast`, `--z-modal`, `--z-popover`, `--z-critical-dialog`) backed by sane defaults.\n2. Verify focusable dialogs, skip links, and non-blocking HUD badges layer in deterministic order.\n\n## Acceptance Criteria\n- [ ] Arbitrary 5+ digit `z-index` magic constants are replaced in `assets/css/tab-order-audit.css` and `assets/css/bug-report-widget.css`.\n- [ ] Dialogs remain above passive HUD notifications while skip-links remain topmost on focus.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Share Modal & Keyboard Shortcut Legend Stack (z-index 99999-999999)",
+    "body": "## Problem\n`assets/css/share-game.css` (line 45: `z-index: 999999;`) and `assets/css/shortcut-legend.css` (line 14: `z-index: 99999;`) hardcode arbitrary 5-to-10-digit `z-index` values, causing tooltips, toast alerts, modals, and accessibility overlays to render out of order.\n\n### Root Cause\nUnbounded numeric stacking integers in `assets/css/share-game.css` and `assets/css/shortcut-legend.css` bypass a shared z-index hierarchy and unexpectedly occlude skip links or confirmation dialogs.\n\n## Proposed Fix\n1. Replace raw magic integers in `assets/css/share-game.css` and `assets/css/shortcut-legend.css` with documented CSS custom properties (`--z-toast`, `--z-modal`, `--z-popover`, `--z-critical-dialog`) backed by sane defaults.\n2. Verify focusable dialogs, skip links, and non-blocking HUD badges layer in deterministic order.\n\n## Acceptance Criteria\n- [ ] Arbitrary 5+ digit `z-index` magic constants are replaced in `assets/css/share-game.css` and `assets/css/shortcut-legend.css`.\n- [ ] Dialogs remain above passive HUD notifications while skip-links remain topmost on focus.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Contributor Compare & Exit Confirmation Modals (z-index 100000)",
+    "body": "## Problem\n`assets/css/contributor-compare.css` (line 14: `z-index: 100000;`) and `assets/css/exit-confirmation.css` (line 14: `z-index: 100000;`) hardcode arbitrary 5-to-10-digit `z-index` values, causing tooltips, toast alerts, modals, and accessibility overlays to render out of order.\n\n### Root Cause\nUnbounded numeric stacking integers in `assets/css/contributor-compare.css` and `assets/css/exit-confirmation.css` bypass a shared z-index hierarchy and unexpectedly occlude skip links or confirmation dialogs.\n\n## Proposed Fix\n1. Replace raw magic integers in `assets/css/contributor-compare.css` and `assets/css/exit-confirmation.css` with documented CSS custom properties (`--z-toast`, `--z-modal`, `--z-popover`, `--z-critical-dialog`) backed by sane defaults.\n2. Verify focusable dialogs, skip links, and non-blocking HUD badges layer in deterministic order.\n\n## Acceptance Criteria\n- [ ] Arbitrary 5+ digit `z-index` magic constants are replaced in `assets/css/contributor-compare.css` and `assets/css/exit-confirmation.css`.\n- [ ] Dialogs remain above passive HUD notifications while skip-links remain topmost on focus.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Screenshot Lightbox & Skip-Link Layer Priority (z-index 100001-999999)",
+    "body": "## Problem\n`assets/css/game-screenshot.css` (line 54: `z-index: 100001;`) and `assets/css/skip-to-content.css` (line 10: `z-index: 999999;`) hardcode arbitrary 5-to-10-digit `z-index` values, causing tooltips, toast alerts, modals, and accessibility overlays to render out of order.\n\n### Root Cause\nUnbounded numeric stacking integers in `assets/css/game-screenshot.css` and `assets/css/skip-to-content.css` bypass a shared z-index hierarchy and unexpectedly occlude skip links or confirmation dialogs.\n\n## Proposed Fix\n1. Replace raw magic integers in `assets/css/game-screenshot.css` and `assets/css/skip-to-content.css` with documented CSS custom properties (`--z-toast`, `--z-modal`, `--z-popover`, `--z-critical-dialog`) backed by sane defaults.\n2. Verify focusable dialogs, skip links, and non-blocking HUD badges layer in deterministic order.\n\n## Acceptance Criteria\n- [ ] Arbitrary 5+ digit `z-index` magic constants are replaced in `assets/css/game-screenshot.css` and `assets/css/skip-to-content.css`.\n- [ ] Dialogs remain above passive HUD notifications while skip-links remain topmost on focus.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Audio Captions & Volume Hotkeys Overlay Stacking (z-index 10080-10090)",
+    "body": "## Problem\n`assets/css/a11y-sound-captions.css` (line 8: `z-index: 10080;`) and `assets/css/volume-hotkeys.css` (line 8: `z-index: 10090;`) hardcode arbitrary 5-to-10-digit `z-index` values, causing tooltips, toast alerts, modals, and accessibility overlays to render out of order.\n\n### Root Cause\nUnbounded numeric stacking integers in `assets/css/a11y-sound-captions.css` and `assets/css/volume-hotkeys.css` bypass a shared z-index hierarchy and unexpectedly occlude skip links or confirmation dialogs.\n\n## Proposed Fix\n1. Replace raw magic integers in `assets/css/a11y-sound-captions.css` and `assets/css/volume-hotkeys.css` with documented CSS custom properties (`--z-toast`, `--z-modal`, `--z-popover`, `--z-critical-dialog`) backed by sane defaults.\n2. Verify focusable dialogs, skip links, and non-blocking HUD badges layer in deterministic order.\n\n## Acceptance Criteria\n- [ ] Arbitrary 5+ digit `z-index` magic constants are replaced in `assets/css/a11y-sound-captions.css` and `assets/css/volume-hotkeys.css`.\n- [ ] Dialogs remain above passive HUD notifications while skip-links remain topmost on focus.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in Author Filter & Catalog Sort Controls",
+    "body": "## Problem\n`assets/css/author-filter.css` (line 24: `outline: none;`) and `assets/css/catalog-sort.css` (line 24: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/author-filter.css` and `assets/css/catalog-sort.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/author-filter.css` and `assets/css/catalog-sort.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/author-filter.css` or `assets/css/catalog-sort.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in Favorite Button & Leaderboard Jump-to-Me Input",
+    "body": "## Problem\n`assets/css/favorite-animation.css` (line 14: `outline: none;`) and `assets/css/leaderboard-jump-me.css` (line 30: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/favorite-animation.css` and `assets/css/leaderboard-jump-me.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/favorite-animation.css` and `assets/css/leaderboard-jump-me.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/favorite-animation.css` or `assets/css/leaderboard-jump-me.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in Gist Cloud Sync Modal & Theater Dimmer Toggle",
+    "body": "## Problem\n`assets/css/gist-cloud-sync.css` (line 116: `outline: none;`) and `assets/css/theater-dimmer.css` (line 25: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/gist-cloud-sync.css` and `assets/css/theater-dimmer.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/gist-cloud-sync.css` and `assets/css/theater-dimmer.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/gist-cloud-sync.css` or `assets/css/theater-dimmer.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in Speaker Indicator & Master Volume Slider",
+    "body": "## Problem\n`assets/css/speaker-waves.css` (line 15: `outline: none;`) and `assets/css/volume-slider.css` (line 26: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/speaker-waves.css` and `assets/css/volume-slider.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/speaker-waves.css` and `assets/css/volume-slider.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/speaker-waves.css` or `assets/css/volume-slider.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in Vector Green Theme & ASCII Art Converter Focusable Controls",
+    "body": "## Problem\n`assets/css/theme-vector-green.css` (line 288: `outline: none;`) and `assets/css/ascii-art-converter.css` (line 181: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/theme-vector-green.css` and `assets/css/ascii-art-converter.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/theme-vector-green.css` and `assets/css/ascii-art-converter.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/theme-vector-green.css` or `assets/css/ascii-art-converter.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in 6502 CPU Emulator & Sandbox Inputs",
+    "body": "## Problem\n`assets/css/cpu-6502-emulator.css` (line 163: `outline: none;`) and `assets/css/mos6502-sandbox.css` (line 92: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/cpu-6502-emulator.css` or `assets/css/mos6502-sandbox.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in Boids Flocking & Cellular Automata Control Panels",
+    "body": "## Problem\n`assets/css/boids-flocking.css` (line 88: `outline: none;`) and `assets/css/cellular-automata.css` (line 74: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/boids-flocking.css` and `assets/css/cellular-automata.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/boids-flocking.css` and `assets/css/cellular-automata.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/boids-flocking.css` or `assets/css/cellular-automata.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Restore WCAG :focus-visible Outlines Where outline: none Suppresses Focus in Cloth Physics & Fluid Smoke Interactive Inputs",
+    "body": "## Problem\n`assets/css/cloth-physics.css` (line 87: `outline: none;`) and `assets/css/fluid-smoke-canvas.css` (line 108: `outline: none;`) strip the default focus outline with `outline: none` without defining `:focus-visible` ring styles, leaving keyboard-only users unable to see focus position.\n\n### Root Cause\nSuppressing `outline` globally on interactive buttons/inputs inside `assets/css/cloth-physics.css` and `assets/css/fluid-smoke-canvas.css` fails WCAG 2.4.7 (Focus Visible).\n\n## Proposed Fix\n1. Remove bare `:focus { outline: none; }` suppressions or pair every occurrence in `assets/css/cloth-physics.css` and `assets/css/fluid-smoke-canvas.css` with high-contrast `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`).\n2. Ensure Windows `forced-colors: active` keeps visible focus indicators.\n\n## Acceptance Criteria\n- [ ] No bare `outline: none` rules hide keyboard `:focus-visible` rings in `assets/css/cloth-physics.css` or `assets/css/fluid-smoke-canvas.css`.\n- [ ] Keyboard tabbing shows high-contrast focus outlines.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Mobile Bottom Dock & Network Badge Keyframe Animations",
+    "body": "## Problem\nThe stylesheets `assets/css/mobile-dock.css` (line 88: `@keyframes dockBounce {`), `assets/css/network-status-badge.css` (line 38: `@keyframes networkPulse {`) define active CSS `@keyframes` animations without `@media (prefers-reduced-motion: reduce)` or `.a11y-reduced-motion` pause rules.\n\n### Root Cause\nContinuous cursor blinks, pulses, spins, and shimmers continue animating for users who enable OS reduced-motion preferences or the ArcadeVerse Accessibility Hub reduced-motion mode.\n\n## Proposed Fix\n1. Add `@media (prefers-reduced-motion: reduce)` and `:root.a11y-reduced-motion` overrides in each stylesheet (`assets/css/mobile-dock.css`, `assets/css/network-status-badge.css`) setting `animation: none !important; transition-duration: 0.01ms !important;`.\n2. Keep static readable final states visible without motion.\n\n## Acceptance Criteria\n- [ ] Each listed CSS file pauses or disables animations under `prefers-reduced-motion: reduce` and `.a11y-reduced-motion`.\n- [ ] Functional focus and visibility states remain intact with zero motion.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Daily Challenge Pulse & Spotlight Ribbon Animations",
+    "body": "## Problem\nThe stylesheets `assets/css/daily-challenge.css` (line 60: `@keyframes dailyPulse {`), `assets/css/spotlight-ribbon.css` (line 44: `@keyframes ribbonGlowPulse {`) define active CSS `@keyframes` animations without `@media (prefers-reduced-motion: reduce)` or `.a11y-reduced-motion` pause rules.\n\n### Root Cause\nContinuous cursor blinks, pulses, spins, and shimmers continue animating for users who enable OS reduced-motion preferences or the ArcadeVerse Accessibility Hub reduced-motion mode.\n\n## Proposed Fix\n1. Add `@media (prefers-reduced-motion: reduce)` and `:root.a11y-reduced-motion` overrides in each stylesheet (`assets/css/daily-challenge.css`, `assets/css/spotlight-ribbon.css`) setting `animation: none !important; transition-duration: 0.01ms !important;`.\n2. Keep static readable final states visible without motion.\n\n## Acceptance Criteria\n- [ ] Each listed CSS file pauses or disables animations under `prefers-reduced-motion: reduce` and `.a11y-reduced-motion`.\n- [ ] Functional focus and visibility states remain intact with zero motion.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Game Ratings Pop, Screenshot Slide-In & Trophy Spin Keyframes",
+    "body": "## Problem\nThe stylesheets `assets/css/game-ratings.css` (line 129: `@keyframes ratingPop {`), `assets/css/game-screenshot.css` (line 62: `@keyframes screenshotSlideIn {`), `assets/css/trophy-card.css` (line 224: `@keyframes trophySpin {`) define active CSS `@keyframes` animations without `@media (prefers-reduced-motion: reduce)` or `.a11y-reduced-motion` pause rules.\n\n### Root Cause\nContinuous cursor blinks, pulses, spins, and shimmers continue animating for users who enable OS reduced-motion preferences or the ArcadeVerse Accessibility Hub reduced-motion mode.\n\n## Proposed Fix\n1. Add `@media (prefers-reduced-motion: reduce)` and `:root.a11y-reduced-motion` overrides in each stylesheet (`assets/css/game-ratings.css`, `assets/css/game-screenshot.css`, `assets/css/trophy-card.css`) setting `animation: none !important; transition-duration: 0.01ms !important;`.\n2. Keep static readable final states visible without motion.\n\n## Acceptance Criteria\n- [ ] Each listed CSS file pauses or disables animations under `prefers-reduced-motion: reduce` and `.a11y-reduced-motion`.\n- [ ] Functional focus and visibility states remain intact with zero motion.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Thumbnail Shimmers & Empty-Search Fade Keyframes",
+    "body": "## Problem\nThe stylesheets `assets/css/card-thumb-fallback-banner.css` (line 6: `@keyframes avShimmer {`), `assets/css/thumbnail-loader.css` (line 39: `@keyframes thumbnailShimmer {`), `assets/css/empty-search-state.css` (line 22: `@keyframes emptyFadeIn {`) define active CSS `@keyframes` animations without `@media (prefers-reduced-motion: reduce)` or `.a11y-reduced-motion` pause rules.\n\n### Root Cause\nContinuous cursor blinks, pulses, spins, and shimmers continue animating for users who enable OS reduced-motion preferences or the ArcadeVerse Accessibility Hub reduced-motion mode.\n\n## Proposed Fix\n1. Add `@media (prefers-reduced-motion: reduce)` and `:root.a11y-reduced-motion` overrides in each stylesheet (`assets/css/card-thumb-fallback-banner.css`, `assets/css/thumbnail-loader.css`, `assets/css/empty-search-state.css`) setting `animation: none !important; transition-duration: 0.01ms !important;`.\n2. Keep static readable final states visible without motion.\n\n## Acceptance Criteria\n- [ ] Each listed CSS file pauses or disables animations under `prefers-reduced-motion: reduce` and `.a11y-reduced-motion`.\n- [ ] Functional focus and visibility states remain intact with zero motion.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Leaderboard Modal Fade, Rank Pulse & Undo Countdown Animations",
+    "body": "## Problem\nThe stylesheets `assets/css/leaderboard.css` (line 192: `@keyframes legendModalFadeIn {`), `assets/css/leaderboard-jump-me.css` (line 82: `@keyframes myRankPulse {`), `assets/css/undo-toast-guard.css` (line 76: `@keyframes utg-countdown {`) define active CSS `@keyframes` animations without `@media (prefers-reduced-motion: reduce)` or `.a11y-reduced-motion` pause rules.\n\n### Root Cause\nContinuous cursor blinks, pulses, spins, and shimmers continue animating for users who enable OS reduced-motion preferences or the ArcadeVerse Accessibility Hub reduced-motion mode.\n\n## Proposed Fix\n1. Add `@media (prefers-reduced-motion: reduce)` and `:root.a11y-reduced-motion` overrides in each stylesheet (`assets/css/leaderboard.css`, `assets/css/leaderboard-jump-me.css`, `assets/css/undo-toast-guard.css`) setting `animation: none !important; transition-duration: 0.01ms !important;`.\n2. Keep static readable final states visible without motion.\n\n## Acceptance Criteria\n- [ ] Each listed CSS file pauses or disables animations under `prefers-reduced-motion: reduce` and `.a11y-reduced-motion`.\n- [ ] Functional focus and visibility states remain intact with zero motion.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Retro CRT Cursor-Blink & LED Theme Keyframes",
+    "body": "## Problem\nThe stylesheets `assets/css/theme-amber-terminal.css` (line 193: `@keyframes amber-cursor-blink {`), `assets/css/theme-amiga-wb.css` (line 91: `@keyframes guruBlink {`), `assets/css/theme-c64.css` (line 89: `@keyframes c64CursorBlink {`), `assets/css/theme-ibm-cga.css` (line 80: `@keyframes cgaCursorBlink {`) define active CSS `@keyframes` animations without `@media (prefers-reduced-motion: reduce)` or `.a11y-reduced-motion` pause rules.\n\n### Root Cause\nContinuous cursor blinks, pulses, spins, and shimmers continue animating for users who enable OS reduced-motion preferences or the ArcadeVerse Accessibility Hub reduced-motion mode.\n\n## Proposed Fix\n1. Add `@media (prefers-reduced-motion: reduce)` and `:root.a11y-reduced-motion` overrides in each stylesheet (`assets/css/theme-amber-terminal.css`, `assets/css/theme-amiga-wb.css`, `assets/css/theme-c64.css`, `assets/css/theme-ibm-cga.css`) setting `animation: none !important; transition-duration: 0.01ms !important;`.\n2. Keep static readable final states visible without motion.\n\n## Acceptance Criteria\n- [ ] Each listed CSS file pauses or disables animations under `prefers-reduced-motion: reduce` and `.a11y-reduced-motion`.\n- [ ] Functional focus and visibility states remain intact with zero motion.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Reading Ruler & Modal FPS Badge RAF Loops",
+    "body": "## Problem\n`assets/js/a11y-reading-ruler.js` (line 145: `if (!frame) frame = window.requestAnimationFrame(paint);`) and `assets/js/modal-fps-badge.js` (line 59: `rafId = requestAnimationFrame(loop);`) schedule `requestAnimationFrame` loops without checking `prefers-reduced-motion`, `.a11y-reduced-motion`, or cancelling frames on `document.hidden`.\n\n### Root Cause\nUnthrottled or unpaused RAF loops ignore user motion-sensitivity toggles and waste CPU/battery in background tabs.\n\n## Proposed Fix\n1. Check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and `.a11y-reduced-motion` inside `assets/js/a11y-reading-ruler.js` and `assets/js/modal-fps-badge.js` to render static frames or throttle non-essential motion.\n2. Listen to `visibilitychange` and expose clean `cancelAnimationFrame` teardown hooks.\n\n## Acceptance Criteria\n- [ ] `assets/js/a11y-reading-ruler.js` and `assets/js/modal-fps-badge.js` respect `prefers-reduced-motion` and `.a11y-reduced-motion`.\n- [ ] Background tabs (`document.hidden`) pause active RAF scheduling.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Gamepad Polling Loop & Hold-to-Reset Guard RAF",
+    "body": "## Problem\n`assets/js/arcade-gamepad.js` (line 529: `requestAnimationFrame(() => toast.classList.add('visible'));`) and `assets/js/hold-to-reset-guard.js` (line 43: `rafId = requestAnimationFrame(tick);`) schedule `requestAnimationFrame` loops without checking `prefers-reduced-motion`, `.a11y-reduced-motion`, or cancelling frames on `document.hidden`.\n\n### Root Cause\nUnthrottled or unpaused RAF loops ignore user motion-sensitivity toggles and waste CPU/battery in background tabs.\n\n## Proposed Fix\n1. Check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and `.a11y-reduced-motion` inside `assets/js/arcade-gamepad.js` and `assets/js/hold-to-reset-guard.js` to render static frames or throttle non-essential motion.\n2. Listen to `visibilitychange` and expose clean `cancelAnimationFrame` teardown hooks.\n\n## Acceptance Criteria\n- [ ] `assets/js/arcade-gamepad.js` and `assets/js/hold-to-reset-guard.js` respect `prefers-reduced-motion` and `.a11y-reduced-motion`.\n- [ ] Background tabs (`document.hidden`) pause active RAF scheduling.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Adaptive Resolution Monitor & Frametime Profiler RAF",
+    "body": "## Problem\n`assets/js/arcade-adaptive-resolution.js` (line 88: `state.rafId = requestAnimationFrame(monitorFrame);`) and `assets/js/frametime-profiler.js` (line 146: `rafId = requestAnimationFrame(function () {`) schedule `requestAnimationFrame` loops without checking `prefers-reduced-motion`, `.a11y-reduced-motion`, or cancelling frames on `document.hidden`.\n\n### Root Cause\nUnthrottled or unpaused RAF loops ignore user motion-sensitivity toggles and waste CPU/battery in background tabs.\n\n## Proposed Fix\n1. Check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and `.a11y-reduced-motion` inside `assets/js/arcade-adaptive-resolution.js` and `assets/js/frametime-profiler.js` to render static frames or throttle non-essential motion.\n2. Listen to `visibilitychange` and expose clean `cancelAnimationFrame` teardown hooks.\n\n## Acceptance Criteria\n- [ ] `assets/js/arcade-adaptive-resolution.js` and `assets/js/frametime-profiler.js` respect `prefers-reduced-motion` and `.a11y-reduced-motion`.\n- [ ] Background tabs (`document.hidden`) pause active RAF scheduling.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in LED Marquee Signage & Morse Code Visualizer RAF",
+    "body": "## Problem\n`assets/js/led-marquee-signage.js` (line 235: `self.rafId = requestAnimationFrame(loop);`) and `assets/js/morse-code-audio-keyer.js` (line 101: `if (voices.length || held) frame = requestAnimationFrame(draw);`) schedule `requestAnimationFrame` loops without checking `prefers-reduced-motion`, `.a11y-reduced-motion`, or cancelling frames on `document.hidden`.\n\n### Root Cause\nUnthrottled or unpaused RAF loops ignore user motion-sensitivity toggles and waste CPU/battery in background tabs.\n\n## Proposed Fix\n1. Check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and `.a11y-reduced-motion` inside `assets/js/led-marquee-signage.js` and `assets/js/morse-code-audio-keyer.js` to render static frames or throttle non-essential motion.\n2. Listen to `visibilitychange` and expose clean `cancelAnimationFrame` teardown hooks.\n\n## Acceptance Criteria\n- [ ] `assets/js/led-marquee-signage.js` and `assets/js/morse-code-audio-keyer.js` respect `prefers-reduced-motion` and `.a11y-reduced-motion`.\n- [ ] Background tabs (`document.hidden`) pause active RAF scheduling.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Ambisonics 2D Panner & Fluid Smoke Canvas RAF Loops",
+    "body": "## Problem\n`assets/js/ambisonics-2d-panner.js` (line 261: `rafId = requestAnimationFrame(loop);`) and `assets/js/fluid-smoke-canvas.js` (line 430: `animId = requestAnimationFrame(render);`) schedule `requestAnimationFrame` loops without checking `prefers-reduced-motion`, `.a11y-reduced-motion`, or cancelling frames on `document.hidden`.\n\n### Root Cause\nUnthrottled or unpaused RAF loops ignore user motion-sensitivity toggles and waste CPU/battery in background tabs.\n\n## Proposed Fix\n1. Check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and `.a11y-reduced-motion` inside `assets/js/ambisonics-2d-panner.js` and `assets/js/fluid-smoke-canvas.js` to render static frames or throttle non-essential motion.\n2. Listen to `visibilitychange` and expose clean `cancelAnimationFrame` teardown hooks.\n\n## Acceptance Criteria\n- [ ] `assets/js/ambisonics-2d-panner.js` and `assets/js/fluid-smoke-canvas.js` respect `prefers-reduced-motion` and `.a11y-reduced-motion`.\n- [ ] Background tabs (`document.hidden`) pause active RAF scheduling.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Add Accessible Label to #game-search-input in index.html",
+    "body": "## Problem\nIn `index.html` (line 370), `<input type=\"text\" id=\"game-search-input\" placeholder=\"Search games, contributors, tags...\">` relies solely on a placeholder without an associated `<label>` or `aria-label` attribute.\n\n### Root Cause\nScreen readers require an explicit programmatic name (`aria-label` or `<label for=\"game-search-input\">`) because HTML placeholders disappear on input and are not reliable accessible names under WCAG 4.1.2.\n\n## Proposed Fix\n1. Add `<label for=\"game-search-input\" class=\"sr-only\">Search games, contributors, and tags</label>` or explicit `aria-label` on `#game-search-input` in `index.html`.\n2. Verify `npm test` and Lighthouse accessibility checks pass.\n\n## Acceptance Criteria\n- [ ] `#game-search-input` has a valid programmatic accessible name (`aria-label` or associated `<label>`).\n- [ ] Existing search autocomplete and clear-button behavior remain intact.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Add Missing img alt Attributes & button type Attributes in code-of-conduct.html and contributing.html",
+    "body": "## Problem\nIn `code-of-conduct.html` (from line 56) and `contributing.html` (from line 57), `<img>` tags lack `alt` attributes and multiple navbar/mobile `<button>` controls omit `type=\"button\"`.\n\n### Root Cause\nImages without `alt` cause screen readers to announce raw filenames/URLs, and untyped `<button>` elements default to `submit` semantics.\n\n## Proposed Fix\n1. Add descriptive `alt` text (or `alt=\"\"` for purely decorative icons) on every `<img>` in `code-of-conduct.html` and `contributing.html`.\n2. Add explicit `type=\"button\"` to every non-submit `<button>` across both pages.\n\n## Acceptance Criteria\n- [ ] Zero `<img>` tags lack an `alt` attribute in `code-of-conduct.html` and `contributing.html`.\n- [ ] All interactive non-form buttons declare `type=\"button\"`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Add type=\"button\", aria-pressed & Accordion aria-expanded Semantics in faqs.html",
+    "body": "## Problem\nIn `faqs.html`, the mobile theme toggle button (line 107) and category filter buttons `.faq-pill` (starting at line 146) omit `type=\"button\"` and fail to expose active toggle state via `aria-pressed`.\n\n### Root Cause\nMissing `type=\"button\"` and `aria-pressed` prevent assistive technologies from announcing which FAQ filter pill is currently selected.\n\n## Proposed Fix\n1. Add `type=\"button\"` to all 7 untyped buttons in `faqs.html`.\n2. Keep `aria-pressed=\"true\"/\"false\"` synchronized on `.faq-pill` click events and ensure FAQ accordion triggers synchronize `aria-expanded`.\n\n## Acceptance Criteria\n- [ ] All buttons in `faqs.html` specify explicit `type=\"button\"`.\n- [ ] `.faq-pill` controls update `aria-pressed` accurately on selection.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Fix Missing button type, Switch Tab ARIA & Nav Current State in leaderboard.html",
+    "body": "## Problem\nIn `leaderboard.html`, the mobile theme button (line 145), view switcher buttons `#switch-contributors-btn` / `#switch-admin-btn` (lines 167–170), and `#fetch-github-btn` (line 184) lack `type=\"button\"` and complete tab/toggle ARIA attributes, while desktop nav item lacks `aria-current=\"page\"`.\n\n### Root Cause\nScreen readers cannot tell which Hall of Fame view switcher is pressed or identify current desktop page state cleanly.\n\n## Proposed Fix\n1. Add `type=\"button\"` to all 4 untyped buttons in `leaderboard.html` and add `aria-current=\"page\"` to the active desktop Hall of Fame nav link.\n2. Wire `aria-pressed` (or `role=\"tab\"` + `aria-selected`) across `#switch-contributors-btn` and `#switch-admin-btn` in `assets/js/leaderboard.js`.\n\n## Acceptance Criteria\n- [ ] All buttons in `leaderboard.html` declare explicit `type=\"button\"`.\n- [ ] Active nav and view-switch controls expose proper ARIA states.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Standardize Mobile Drawer <nav> Landmarks & Copy/Theme Button Types Across docs.html, privacy.html, terms.html & 404.html",
+    "body": "## Problem\n`docs.html` (lines 114, 1594, 1627), `privacy.html` (line 104), `terms.html` (line 104), and `404.html` use `<div class=\"mobile-nav-content\">` instead of `<nav aria-label=\"Mobile navigation\">`, and omit `type=\"button\"` on mobile theme toggles and docs `.btn-copy-code` controls.\n\n### Root Cause\nScreen-reader landmark navigation misses mobile drawer links when wrapped in generic `<div>` containers, and copy-code buttons in `docs.html` lack screen-reader feedback and button typing.\n\n## Proposed Fix\n1. Replace `<div class=\"mobile-nav-content\">` with `<nav class=\"mobile-nav-content\" aria-label=\"Mobile navigation\">` in `docs.html`, `privacy.html`, `terms.html`, `faqs.html`, `contributing.html`, and `code-of-conduct.html`.\n2. Add `type=\"button\"` and `aria-label` to mobile theme toggles and `.btn-copy-code` controls.\n\n## Acceptance Criteria\n- [ ] All secondary HTML pages expose a semantic `<nav>` landmark in the mobile drawer.\n- [ ] All copy and theme toggle buttons declare `type=\"button\"`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Add Escape Dismissal, Focus Trap & Button Types to ShortcutLegendOverlay in assets/js/shortcut-legend.js",
+    "body": "## Problem\nIn `assets/js/shortcut-legend.js` (`render()`, lines 100–139), the `ShortcutLegendOverlay` dialog (`role=\"dialog\"`, `aria-modal=\"true\"`) only closes on backdrop/close-button click, omits `type=\"button\"` on `.shortcut-legend-close`/`.shortcut-legend-print`, and fails to move or restore focus on Escape.\n\n### Root Cause\nKeyboard users opening the shortcut overlay become trapped without initial focus placement, `Tab` cycling, `Escape` closing, or focus restoration back to the invoking trigger.\n\n## Proposed Fix\n1. Add `type=\"button\"` to `.shortcut-legend-close` and `.shortcut-legend-print` in `assets/js/shortcut-legend.js`.\n2. Move initial focus into the dialog on `render()`, handle `Escape` to call `close()`, trap `Tab` inside the modal, and restore focus to `document.activeElement` on close.\n\n## Acceptance Criteria\n- [ ] `Escape` closes `.shortcut-legend-overlay` and restores prior focus.\n- [ ] Both buttons inside `ShortcutLegendOverlay` declare `type=\"button\"`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Author Spotlight Pill & Contributor Profile Drawer",
+    "body": "## Problem\n`assets/js/author-spotlight-pill.js` (line 39: `container.innerHTML = '';`) and `assets/js/contributor-profile-drawer.js` (line 62: `drawer.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/author-spotlight-pill.js` and `assets/js/contributor-profile-drawer.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/author-spotlight-pill.js` or `assets/js/contributor-profile-drawer.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Empty Favorites Starter & Saved Filter Presets",
+    "body": "## Problem\n`assets/js/empty-favorites-starter.js` (line 100: `this.element.innerHTML = ``) and `assets/js/filter-presets.js` (line 62: `container.innerHTML = '';`) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/empty-favorites-starter.js` and `assets/js/filter-presets.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/empty-favorites-starter.js` or `assets/js/filter-presets.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Filter Summary Banner & Alpha Range Chips",
+    "body": "## Problem\n`assets/js/filter-summary-banner.js` (line 49: `container.innerHTML = '';`) and `assets/js/alpha-range-chips.js` (line 133: `this.element.innerHTML = '';`) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/filter-summary-banner.js` and `assets/js/alpha-range-chips.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/filter-summary-banner.js` or `assets/js/alpha-range-chips.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Interactive Tour Guide & Daily Challenge Card",
+    "body": "## Problem\n`assets/js/arcade-tour-guide.js` (line 120: `this.cardElement.innerHTML = ``) and `assets/js/daily-challenge.js` (line 129: `targetMount.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/arcade-tour-guide.js` and `assets/js/daily-challenge.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/arcade-tour-guide.js` or `assets/js/daily-challenge.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Achievement Toast Engine & Bug Report Widget",
+    "body": "## Problem\n`assets/js/achievement-engine.js` (line 109: `toast.innerHTML = ``) and `assets/js/bug-report-widget.js` (line 87: `this.pillElement.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/achievement-engine.js` and `assets/js/bug-report-widget.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/achievement-engine.js` or `assets/js/bug-report-widget.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Marathon Mode HUD/Overlay & Loyalty Punchcard",
+    "body": "## Problem\n`assets/js/arcade-marathon-mode.js` (line 469: `hud.innerHTML = ``) and `assets/js/arcade-punchcard.js` (line 389: `this.el.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/arcade-marathon-mode.js` and `assets/js/arcade-punchcard.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/arcade-marathon-mode.js` or `assets/js/arcade-punchcard.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Category Jump Drawer & Breakdown Bar",
+    "body": "## Problem\n`assets/js/category-jump-drawer.js` (line 34: `drawer.innerHTML = ``) and `assets/js/category-breakdown-bar.js` (line 65: `card.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/category-jump-drawer.js` and `assets/js/category-breakdown-bar.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/category-jump-drawer.js` or `assets/js/category-breakdown-bar.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Modal Controls Strip & Network Status Badge",
+    "body": "## Problem\n`assets/js/modal-controls-strip.js` (line 50: `container.innerHTML = `<button type=\"button\" class=\"mcs-toggle\">Show Controls</button>`;`) and `assets/js/network-status-badge.js` (line 60: `badge.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/modal-controls-strip.js` and `assets/js/network-status-badge.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/modal-controls-strip.js` or `assets/js/network-status-badge.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Keyboard Shortcut Legend & Leaderboard Jump-Me Bar",
+    "body": "## Problem\n`assets/js/shortcut-legend.js` (line 124: `card.innerHTML = html;`) and `assets/js/leaderboard-jump-me.js` (line 96: `bar.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/shortcut-legend.js` and `assets/js/leaderboard-jump-me.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/shortcut-legend.js` or `assets/js/leaderboard-jump-me.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in BSP Dungeon FOV & CHIP-8 Telemetry Overlays",
+    "body": "## Problem\n`assets/js/bsp-dungeon-fov.js` (line 292: `container.innerHTML = ``) and `assets/js/chip8-emulator.js` (line 350: `container.innerHTML = ``) build HTML fragments via raw template literal `.innerHTML =` without an HTML-escaping helper (`escapeHtml` / `textContent`), risking DOM injection from untrusted game metadata, storage keys, or query inputs.\n\n### Root Cause\nUnescaped `${...}` template interpolations written directly to `.innerHTML` allow crafted metadata strings (like `<img onerror=...>`) to inject markup.\n\n## Proposed Fix\n1. Replace dynamic `.innerHTML` writes in `assets/js/bsp-dungeon-fov.js` and `assets/js/chip8-emulator.js` with DOM element construction (`document.createElement` + `textContent`) or pass every interpolated variable through an explicit `escapeHtml()` sanitizer.\n2. Verify existing behavior and add regression tests for HTML special characters (`<`, `>`, `&`, `\"`, `'`).\n\n## Acceptance Criteria\n- [ ] No unescaped dynamic variables are written directly into `.innerHTML` in `assets/js/bsp-dungeon-fov.js` or `assets/js/chip8-emulator.js`.\n- [ ] Crafted `<script>`/`<img onerror>` inputs render safely as inert text.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Add rel=\"noopener noreferrer\" to External target=\"_blank\" Links in index.html",
+    "body": "## Problem\nMultiple external links in `index.html` (including lines 160, 258, 306, 597, and 605 pointing to GitHub URLs) open with `target=\"_blank\"` while missing `rel=\"noopener noreferrer\"`.\n\n### Root Cause\nExternal `target=\"_blank\"` links without `noopener` fail Lighthouse Best Practices audits and risk legacy opener/referrer leakage.\n\n## Proposed Fix\n1. Audit all `<a target=\"_blank\">` anchors in `index.html` and add `rel=\"noopener noreferrer\"` consistently.\n2. Verify no navigation links break across header, hero, catalog banners, and footer.\n\n## Acceptance Criteria\n- [ ] Every `<a target=\"_blank\">` anchor in `index.html` includes `rel=\"noopener noreferrer\"`.\n- [ ] Lighthouse Best Practices external-link audit passes with zero warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Add rel=\"noopener noreferrer\" to External Links in code-of-conduct.html, contributing.html & leaderboard.html",
+    "body": "## Problem\n`code-of-conduct.html` (10 links starting at line 84), `contributing.html` (9 links starting at line 152), and `leaderboard.html` (line 307 admin profile link) use `target=\"_blank\"` without `rel=\"noopener noreferrer\"`.\n\n### Root Cause\nInconsistent link attributes leave secondary hub pages vulnerable to opener/referrer exposure and Lighthouse best-practices penalties.\n\n## Proposed Fix\n1. Add `rel=\"noopener noreferrer\"` to every `target=\"_blank\"` anchor across `code-of-conduct.html`, `contributing.html`, and `leaderboard.html`.\n\n## Acceptance Criteria\n- [ ] Zero `target=\"_blank\"` anchors omit `rel=\"noopener noreferrer\"` across `code-of-conduct.html`, `contributing.html`, and `leaderboard.html`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Remove CSP-Violating Inline Event Handlers in leaderboard.html and assets/js/shortcut-legend.js",
+    "body": "## Problem\n`leaderboard.html` (line 302) retains an inline event handler attribute on the admin avatar image, and `assets/js/shortcut-legend.js` (line 120) renders `<button class=\"shortcut-legend-print\" onclick=\"window.print()\">`.\n\n### Root Cause\nInline `onerror=`/`onclick=` attributes violate strict Content-Security-Policy (`script-src` without `'unsafe-inline'`) and bypass unified programmatic cleanup.\n\n## Proposed Fix\n1. Remove inline `onerror` attribute at `leaderboard.html` line 302 (already handled cleanly via JS `adminAvatarImg.addEventListener('error', ...)` in `leaderboard.js`).\n2. Replace inline `onclick=\"window.print()\"` in `assets/js/shortcut-legend.js` with programmatic `addEventListener('click', () => window.print())`.\n\n## Acceptance Criteria\n- [ ] Zero inline `on*=` attributes remain in `leaderboard.html` or `assets/js/shortcut-legend.js`.\n- [ ] Admin avatar fallback and print shortcut button continue working properly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Add AbortController Fetch Timeouts & Error Recovery in assets/js/gist-cloud-sync.js",
+    "body": "## Problem\nIn `assets/js/gist-cloud-sync.js` (lines 344 and 421), GitHub Gist API `fetch()` requests run without `AbortController` timeouts or `navigator.onLine`/abort classification, causing UI sync actions to hang indefinitely on stalled connections.\n\n### Root Cause\nMissing request timeouts leave Promise chains unresolved when the GitHub API drops packets or stalls behind proxies.\n\n## Proposed Fix\n1. Wrap `fetch()` calls in `assets/js/gist-cloud-sync.js` with a shared `fetchWithTimeout()` helper using `AbortController` (`clearTimeout` in `finally`).\n2. Return structured timeout/offline error messages without clearing stored Gist tokens or local save data.\n\n## Acceptance Criteria\n- [ ] Gist upload and restore requests in `assets/js/gist-cloud-sync.js` abort cleanly after configurable timeout.\n- [ ] `npm run test:cloud-sync` passes alongside timeout unit coverage.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Add AbortController Timeouts & Safe Non-2xx Handling to fetch() in leaderboard.js and trophy-card.js",
+    "body": "## Problem\n`assets/js/leaderboard.js` (line 1601) and `assets/js/trophy-card.js` (line 741) execute remote `fetch()` requests without `AbortController` timeout signals or HTTP status validation.\n\n### Root Cause\nSlow or rate-limited GitHub API / avatar requests stall leaderboard live refresh or throw unhandled blob conversion errors on non-200 responses.\n\n## Proposed Fix\n1. Add `AbortController` timeout guards (cleaning up timers in `finally`) and explicit `if (!res.ok)` checks to `fetch()` calls in `assets/js/leaderboard.js` and `assets/js/trophy-card.js`.\n2. Fall back cleanly to `CONTRIBUTORS_REGISTRY` / inline SVG avatars when network calls abort or return errors.\n\n## Acceptance Criteria\n- [ ] Timed-out or failed `fetch()` calls cleanly fall back to cached/registry data in `leaderboard.js` and `trophy-card.js`.\n- [ ] `npm run test:leaderboard` continues to pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Security]: Remove Prohibited Raw Unicode Emojis in contributing.html, arcade-punchcard.js & challenge-deep-link.js",
+    "body": "## Problem\n`contributing.html` (lines 327, 370, 620–622), `assets/js/arcade-punchcard.js` (lines 392, 400), and `assets/js/challenge-deep-link.js` (line 75) still contain raw Unicode emojis/dingbats contradicting the platform SVG/Lucide icon rule.\n\n### Root Cause\nDirect Unicode emojis render inconsistently across platforms and violate project SVG-only UI standards enforced in tests.\n\n## Proposed Fix\n1. Replace raw Unicode emojis/symbols across `contributing.html`, `assets/js/arcade-punchcard.js`, and `assets/js/challenge-deep-link.js` with crisp inline SVG or Lucide icons (`aria-hidden=\"true\"`).\n2. Verify zero Unicode emojis remain in those files.\n\n## Acceptance Criteria\n- [ ] Zero Unicode emoji codepoints remain in `contributing.html`, `assets/js/arcade-punchcard.js`, and `assets/js/challenge-deep-link.js`.\n- [ ] Visual icons retain clear semantics and accessibility attributes.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Modernize Deprecated document.execCommand('copy') Fallback in Core App & Hall of Fame Clipboard Copy",
+    "body": "## Problem\n`assets/js/app.js` (line 3687: `if (!document.execCommand(\"copy\")) throw new Error(\"Clipboard copy command was rejected\");`) and `assets/js/leaderboard.js` (line 1852: `const successful = document.execCommand(\"copy\");`) call the deprecated `document.execCommand(\"copy\")` API directly without checking `navigator.clipboard.writeText` error states or presenting clean manual-select fallback UX.\n\n### Root Cause\n`document.execCommand` is deprecated across modern browsers and silently fails in restricted iframe/non-focus contexts without actionable user feedback.\n\n## Proposed Fix\n1. Route clipboard writes through a shared async helper prioritizing `navigator.clipboard.writeText` inside secure contexts, with clean Selection-range fallback and clear copy-status messaging in `assets/js/app.js` and `assets/js/leaderboard.js`.\n2. Ensure temporary textarea helpers are always removed in `finally`.\n\n## Acceptance Criteria\n- [ ] Deprecated direct `document.execCommand` paths in `assets/js/app.js` and `assets/js/leaderboard.js` are modernized with clean error/selection handling.\n- [ ] Existing share/embed tests (`npm run test:embed-game`) pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Modernize Deprecated document.execCommand('copy') Fallback in Game Link Share & Embed Snippet Copy",
+    "body": "## Problem\n`assets/js/copy-game-link.js` (line 58: `ok = document.execCommand('copy');`) and `assets/js/embed-game.js` (line 172: `if (root.document.execCommand('copy')) resolve(); else reject(new Error('copy failed'));`) call the deprecated `document.execCommand(\"copy\")` API directly without checking `navigator.clipboard.writeText` error states or presenting clean manual-select fallback UX.\n\n### Root Cause\n`document.execCommand` is deprecated across modern browsers and silently fails in restricted iframe/non-focus contexts without actionable user feedback.\n\n## Proposed Fix\n1. Route clipboard writes through a shared async helper prioritizing `navigator.clipboard.writeText` inside secure contexts, with clean Selection-range fallback and clear copy-status messaging in `assets/js/copy-game-link.js` and `assets/js/embed-game.js`.\n2. Ensure temporary textarea helpers are always removed in `finally`.\n\n## Acceptance Criteria\n- [ ] Deprecated direct `document.execCommand` paths in `assets/js/copy-game-link.js` and `assets/js/embed-game.js` are modernized with clean error/selection handling.\n- [ ] Existing share/embed tests (`npm run test:embed-game`) pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Modernize Deprecated document.execCommand('copy') Fallback in ASCII Art Export & Theme CSS Clipboard Copy",
+    "body": "## Problem\n`assets/js/ascii-art-converter.js` (line 1060: `document.execCommand('copy');`) and `assets/js/theme-css-export.js` (line 106: `const success = document.execCommand('copy');`) call the deprecated `document.execCommand(\"copy\")` API directly without checking `navigator.clipboard.writeText` error states or presenting clean manual-select fallback UX.\n\n### Root Cause\n`document.execCommand` is deprecated across modern browsers and silently fails in restricted iframe/non-focus contexts without actionable user feedback.\n\n## Proposed Fix\n1. Route clipboard writes through a shared async helper prioritizing `navigator.clipboard.writeText` inside secure contexts, with clean Selection-range fallback and clear copy-status messaging in `assets/js/ascii-art-converter.js` and `assets/js/theme-css-export.js`.\n2. Ensure temporary textarea helpers are always removed in `finally`.\n\n## Acceptance Criteria\n- [ ] Deprecated direct `document.execCommand` paths in `assets/js/ascii-art-converter.js` and `assets/js/theme-css-export.js` are modernized with clean error/selection handling.\n- [ ] Existing share/embed tests (`npm run test:embed-game`) pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Gate Runtime console.log Diagnostics in assets/js/app.js and assets/js/arcadeverse-sdk.js",
+    "body": "## Problem\n`assets/js/app.js` (line 7524) and `assets/js/arcadeverse-sdk.js` (lines 1694, 1698) emit unconditional `console.log()` calls during normal browsing and LRU eviction.\n\n### Root Cause\nUnconditional console logs clutter end-user DevTools and lower Lighthouse Best Practices cleanliness during normal production sessions.\n\n## Proposed Fix\n1. Gate non-critical `console.log` telemetry behind explicit debug flags (`window.ARCADEVERSE_DEBUG`) or remove redundant logs in `assets/js/app.js` and `assets/js/arcadeverse-sdk.js`.\n2. Verify `npm test` passes with zero errors.\n\n## Acceptance Criteria\n- [ ] Zero unconditional `console.log` statements run in normal hub navigation in `app.js` or `arcadeverse-sdk.js`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Remove Stray console.log Output in assets/js/bsp-dungeon-fov.js and sw.js",
+    "body": "## Problem\n`assets/js/bsp-dungeon-fov.js` (line 405) and `sw.js` (line 228 inside `AV_EVICT_GAME_CACHES`) print unconditional `console.log` messages on export or cache eviction.\n\n### Root Cause\nLeftover development `console.log` calls leak internal state in production and worker logs.\n\n## Proposed Fix\n1. Guard or remove stray `console.log` calls in `assets/js/bsp-dungeon-fov.js` and `sw.js`.\n2. Verify `npm run test:sw` passes.\n\n## Acceptance Criteria\n- [ ] `bsp-dungeon-fov.js` and `sw.js` emit zero noisy `console.log` messages during normal runtime execution.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in ArcadeAudio Engine AudioContext Teardown & Tab Visibility Suspend/Resume",
+    "body": "## Problem\n`assets/js/arcade-audio.js` (line 84: `var AudioContextClass = window.AudioContext || window.webkitAudioContext;`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/arcade-audio.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/arcade-audio.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Card Flip & Card Hover AudioContext Leak Cleanup",
+    "body": "## Problem\n`assets/js/card-flip-manual.js` (line 84: `const AudioContextClass = window.AudioContext || window.webkitAudioContext;`) and `assets/js/card-hover-sound.js` (line 110: `function resolveAudioContext(ctxOverride) {`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/card-flip-manual.js`, `assets/js/card-hover-sound.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/card-flip-manual.js`, `assets/js/card-hover-sound.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Roulette Picker & Slot Reel AudioContext Resource Teardown",
+    "body": "## Problem\n`assets/js/roulette-picker.js` (line 165: `var AudioContextClass = window.AudioContext || window.webkitAudioContext;`) and `assets/js/slot-reel.js` (line 46: `function getAudioContext() {`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/roulette-picker.js`, `assets/js/slot-reel.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/roulette-picker.js`, `assets/js/slot-reel.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Flanger Comb & Haas Widener AudioContext Node Cleanup",
+    "body": "## Problem\n`assets/js/audio-flanger-comb.js` (line 34: `if (!this.ctx && typeof AudioContext !== 'undefined') {`) and `assets/js/stereo-haas-widener.js` (line 31: `if (!this.ctx && typeof AudioContext !== 'undefined') {`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/audio-flanger-comb.js`, `assets/js/stereo-haas-widener.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/audio-flanger-comb.js`, `assets/js/stereo-haas-widener.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Binaural Brainwave & Chiptune LFO Oscillator & Context Teardown",
+    "body": "## Problem\n`assets/js/binaural-brainwave.js` (line 26: `if (!this.ctx && typeof AudioContext !== 'undefined') {`) and `assets/js/chiptune-lfo.js` (line 15: `if (!this.ctx && typeof AudioContext !== 'undefined') {`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/binaural-brainwave.js`, `assets/js/chiptune-lfo.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/binaural-brainwave.js`, `assets/js/chiptune-lfo.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Bode Graphic EQ & LUFS Loudness Meter Audio Graph Disposal",
+    "body": "## Problem\n`assets/js/bode-graphic-eq.js` (line 195: `const AudioContext = window.AudioContext || window.webkitAudioContext;`) and `assets/js/lufs-loudness-meter.js` (line 278: `const AudioContext = window.AudioContext || window.webkitAudioContext;`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/bode-graphic-eq.js`, `assets/js/lufs-loudness-meter.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/bode-graphic-eq.js`, `assets/js/lufs-loudness-meter.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Euclidean Rhythm & Markov Composer Timer + AudioContext Cleanup",
+    "body": "## Problem\n`assets/js/euclidean-rhythm.js` (line 119: `const AudioContextClass = window.AudioContext || window.webkitAudioContext;`) and `assets/js/markov-melody-composer.js` (line 106: `MarkovComposer.prototype.getAudioContext = function () {`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/euclidean-rhythm.js`, `assets/js/markov-melody-composer.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/euclidean-rhythm.js`, `assets/js/markov-melody-composer.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in UI Sound Packs & Global Sound Engine Singleton Context Disposal",
+    "body": "## Problem\n`assets/js/ui-sound-packs.js` (line 18: `if (!this.ctx && typeof AudioContext !== 'undefined') {`) and `assets/js/sound-engine.js` (line 47: `* \"The AudioContext was not allowed to start\" if a context is created or`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/ui-sound-packs.js`, `assets/js/sound-engine.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/ui-sound-packs.js`, `assets/js/sound-engine.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Coordinate Hub ARCADEVERSE_TEARDOWN Audio Suspend When Switching or Closing Games",
+    "body": "## Problem\n`assets/js/app.js` (line 3250: `win.postMessage({ type: \"ARCADEVERSE_TEARDOWN\" }, \"*\");`) and `assets/js/arcadeverse-sdk.js` (line 8: `* - ARCADEVERSE_TEARDOWN: Informs the game to immediately stop requestAnimationFrame,`) instantiate `AudioContext` / WebAudio graphs without calling `.close()`, suspending on `document.hidden`, or tearing down active audio nodes on `pagehide` / `ARCADEVERSE_TEARDOWN`.\n\n### Root Cause\nLeaving unclosed `AudioContext` instances running hits Chromium's per-tab hardware context limit (typically 6 contexts) and continues draining battery or emitting background sound after modal exit.\n\n## Proposed Fix\n1. Reuse a guarded `AudioContext` helper and attach `visibilitychange` (`suspend`/`resume`) plus `pagehide` / `dispose()` `.close()` cleanup in `assets/js/app.js`, `assets/js/arcadeverse-sdk.js`.\n2. Disconnect oscillator/filter/gain nodes when stopping playback.\n\n## Acceptance Criteria\n- [ ] Every active `AudioContext` in `assets/js/app.js`, `assets/js/arcadeverse-sdk.js` supports clean suspension on hidden tabs and `.close()` on disposal.\n- [ ] Repeated open/close cycles do not exhaust browser AudioContext slots.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Debounce Window Resize Handler in assets/js/mobile-dock.js",
+    "body": "## Problem\nIn `assets/js/mobile-dock.js` (line 93: `window.addEventListener('resize', () => this.syncVisibility());`), Window resize recalculates dock visibility synchronously on every resize pixel without RAF/debounce throttling.\n\n### Root Cause\nSynchronous non-passive scroll/resize event handlers block browser frame commits and induce main-thread forced reflows on mobile and desktop.\n\n## Proposed Fix\n1. Add `{ passive: true }` to scroll/touch listeners where `preventDefault()` is unused, and coalesce/debounce updates via `requestAnimationFrame` in `assets/js/mobile-dock.js` (and companion files if listed).\n2. Ensure clean teardown removes registered listeners.\n\n## Acceptance Criteria\n- [ ] Listeners in `assets/js/mobile-dock.js` use `{ passive: true }` where appropriate and coalesce reflows via RAF/debounce.\n- [ ] `npm test` continues to pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Coalesce Resize Overflow Reflow with RAF in assets/js/navbar-priority-overflow.js",
+    "body": "## Problem\nIn `assets/js/navbar-priority-overflow.js` (line 119: `window.addEventListener('resize', updateLayout);`), Calling `updateLayout` directly on `resize` causes synchronous layout measurement thrashing during window resizing.\n\n### Root Cause\nSynchronous non-passive scroll/resize event handlers block browser frame commits and induce main-thread forced reflows on mobile and desktop.\n\n## Proposed Fix\n1. Add `{ passive: true }` to scroll/touch listeners where `preventDefault()` is unused, and coalesce/debounce updates via `requestAnimationFrame` in `assets/js/navbar-priority-overflow.js` (and companion files if listed).\n2. Ensure clean teardown removes registered listeners.\n\n## Acceptance Criteria\n- [ ] Listeners in `assets/js/navbar-priority-overflow.js` use `{ passive: true }` where appropriate and coalesce reflows via RAF/debounce.\n- [ ] `npm test` continues to pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Clean Up & Coalesce Resize Observer in assets/js/a11y-reading-ruler.js",
+    "body": "## Problem\nIn `assets/js/a11y-reading-ruler.js` (line 210: `window.addEventListener('resize', function () { schedule(); });`), Unthrottled window `resize` listener triggers frequent recalculation even when Reading Ruler is disabled.\n\n### Root Cause\nSynchronous non-passive scroll/resize event handlers block browser frame commits and induce main-thread forced reflows on mobile and desktop.\n\n## Proposed Fix\n1. Add `{ passive: true }` to scroll/touch listeners where `preventDefault()` is unused, and coalesce/debounce updates via `requestAnimationFrame` in `assets/js/a11y-reading-ruler.js` (and companion files if listed).\n2. Ensure clean teardown removes registered listeners.\n\n## Acceptance Criteria\n- [ ] Listeners in `assets/js/a11y-reading-ruler.js` use `{ passive: true }` where appropriate and coalesce reflows via RAF/debounce.\n- [ ] `npm test` continues to pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Debounce Passive Resize Handlers in mobile-filter-collapse.js and modal-tablet-safe.js",
+    "body": "## Problem\nIn `assets/js/mobile-filter-collapse.js` (line 85: `window.addEventListener('resize', this._boundResizeHandler, { passive: true });`), Both `mobile-filter-collapse.js` and `modal-tablet-safe.js` run resize handlers without debounce/RAF coalescing.\n\n### Root Cause\nSynchronous non-passive scroll/resize event handlers block browser frame commits and induce main-thread forced reflows on mobile and desktop.\n\n## Proposed Fix\n1. Add `{ passive: true }` to scroll/touch listeners where `preventDefault()` is unused, and coalesce/debounce updates via `requestAnimationFrame` in `assets/js/mobile-filter-collapse.js` (and companion files if listed).\n2. Ensure clean teardown removes registered listeners.\n\n## Acceptance Criteria\n- [ ] Listeners in `assets/js/mobile-filter-collapse.js` use `{ passive: true }` where appropriate and coalesce reflows via RAF/debounce.\n- [ ] `npm test` continues to pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Add { passive: true } Scroll & RAF-Coalesced Resize in assets/js/visualviewport-safe-modal.js",
+    "body": "## Problem\nIn `assets/js/visualviewport-safe-modal.js` (line 62: `vv.addEventListener('resize', update);`), `vv.addEventListener('scroll', update)` lacks `{ passive: true }` and runs alongside an unthrottled `resize` listener.\n\n### Root Cause\nSynchronous non-passive scroll/resize event handlers block browser frame commits and induce main-thread forced reflows on mobile and desktop.\n\n## Proposed Fix\n1. Add `{ passive: true }` to scroll/touch listeners where `preventDefault()` is unused, and coalesce/debounce updates via `requestAnimationFrame` in `assets/js/visualviewport-safe-modal.js` (and companion files if listed).\n2. Ensure clean teardown removes registered listeners.\n\n## Acceptance Criteria\n- [ ] Listeners in `assets/js/visualviewport-safe-modal.js` use `{ passive: true }` where appropriate and coalesce reflows via RAF/debounce.\n- [ ] `npm test` continues to pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Add { passive: true } Scroll & RAF Throttle in assets/js/category-scroll.js",
+    "body": "## Problem\nIn `assets/js/category-scroll.js` (line 25: `this.container.addEventListener('scroll', () => this.updateStepperVisibility());`), Horizontal container `scroll` listener runs `updateStepperVisibility()` synchronously without `{ passive: true }` or RAF gating.\n\n### Root Cause\nSynchronous non-passive scroll/resize event handlers block browser frame commits and induce main-thread forced reflows on mobile and desktop.\n\n## Proposed Fix\n1. Add `{ passive: true }` to scroll/touch listeners where `preventDefault()` is unused, and coalesce/debounce updates via `requestAnimationFrame` in `assets/js/category-scroll.js` (and companion files if listed).\n2. Ensure clean teardown removes registered listeners.\n\n## Acceptance Criteria\n- [ ] Listeners in `assets/js/category-scroll.js` use `{ passive: true }` where appropriate and coalesce reflows via RAF/debounce.\n- [ ] `npm test` continues to pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Mark Dual-Pane Scroll Sync Passive & Guard Re-Entrant Scroll in json-structural-diff.js",
+    "body": "## Problem\nIn `assets/js/json-structural-diff.js` (line 849: `leftTree.addEventListener('scroll', function () {`), `leftTree` and `rightTree` attach non-passive `scroll` listeners without RAF debouncing.\n\n### Root Cause\nSynchronous non-passive scroll/resize event handlers block browser frame commits and induce main-thread forced reflows on mobile and desktop.\n\n## Proposed Fix\n1. Add `{ passive: true }` to scroll/touch listeners where `preventDefault()` is unused, and coalesce/debounce updates via `requestAnimationFrame` in `assets/js/json-structural-diff.js` (and companion files if listed).\n2. Ensure clean teardown removes registered listeners.\n\n## Acceptance Criteria\n- [ ] Listeners in `assets/js/json-structural-diff.js` use `{ passive: true }` where appropriate and coalesce reflows via RAF/debounce.\n- [ ] `npm test` continues to pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/PWA]: Unify manifest.json vs manifest.webmanifest Across contributing.html & code-of-conduct.html",
+    "body": "## Problem\nThe repository maintains two identical PWA manifests (`manifest.json` and `manifest.webmanifest`), while `contributing.html` (line 25) and `code-of-conduct.html` (line 25) link `manifest.json` whereas all other hub pages and `sw.js` reference `manifest.webmanifest`.\n\n### Root Cause\nDual manifest files cause configuration drift and prevent offline pre-caching consistency when icons or shortcuts change.\n\n## Proposed Fix\n1. Standardize `contributing.html` and `code-of-conduct.html` to reference `manifest.webmanifest` (or keep `manifest.json` as an exact verified alias checked by CI).\n2. Verify `manifest.webmanifest` validates under Lighthouse PWA checks.\n\n## Acceptance Criteria\n- [ ] All root HTML pages point consistently to `manifest.webmanifest`.\n- [ ] PWA manifest metadata stays unified across every route.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/PWA]: Update Outdated '118+ arcade games' Shortcut Copy in manifest.webmanifest and manifest.json",
+    "body": "## Problem\nBoth `manifest.webmanifest` (line 39) and `manifest.json` (line 39) declare the shortcut description `\"Browse and launch all 118+ arcade games\"`, even though the catalog now contains 583+ community games.\n\n### Root Cause\nHardcoded legacy counts inside static PWA manifests misrepresent the installed app shortcuts as the catalog grows.\n\n## Proposed Fix\n1. Replace the stale numeric count in `manifest.webmanifest` (and `manifest.json`) with evergreen wording (e.g., `\"Browse and launch community arcade games\"`).\n2. Ensure `sw.js` shell cache version bumps cleanly to pick up the updated manifest.\n\n## Acceptance Criteria\n- [ ] Outdated `118+` text is removed from `manifest.webmanifest` and `manifest.json`.\n- [ ] JSON stays valid against PWA manifest schema.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/PWA]: Fix Offline Navigation Fallback Routing in sw.js for Secondary Hub Pages",
+    "body": "## Problem\nIn `sw.js` (lines 176–180), offline navigation fallback (`if (request.mode === 'navigate')`) skips per-route matching in `RUNTIME_CACHE` and unconditionally returns `index.html`, masking cached visits to `leaderboard.html`, `docs.html`, and `faqs.html`.\n\n### Root Cause\nWhen `network` rejects on a navigation request, `matchActiveCache(request)` only returned exact matches without ignoring query strings (`ignoreSearch: true`), falling back straight to `index.html` instead of serving the cached target page.\n\n## Proposed Fix\n1. Match navigation requests against `RUNTIME_CACHE` / `SHELL_CACHE` with `{ ignoreSearch: true }` before falling back to `./index.html` or `./404.html` in `sw.js`.\n2. Run `npm run test:sw` to verify service worker syntax and shell generation tests.\n\n## Acceptance Criteria\n- [ ] Offline navigation to previously visited subpages serves the matching cached HTML page cleanly.\n- [ ] `npm run test:sw` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/PWA]: Include GAME_VAULT_CACHE Cleanup & Quota Bound in sw.js AV_EVICT_GAME_CACHES",
+    "body": "## Problem\nIn `sw.js` (lines 15, 223–231), the message handler `AV_EVICT_GAME_CACHES` deletes individual `${GAME_CACHE_PREFIX}${gameId}` buckets but never evicts corresponding entries stored inside `GAME_VAULT_CACHE` (`arcadeverse-game-vault-v1`).\n\n### Root Cause\nEvicted games remain cached inside `GAME_VAULT_CACHE` indefinitely, causing offline storage quotas to grow past the intended LRU limit.\n\n## Proposed Fix\n1. Update `AV_EVICT_GAME_CACHES` in `sw.js` to also purge matching `/games/<gameId>/` request keys from `GAME_VAULT_CACHE`.\n2. Validate `gameId` against `/^[a-z0-9_-]+$/i` and test cleanly with `npm run test:sw`.\n\n## Acceptance Criteria\n- [ ] `AV_EVICT_GAME_CACHES` purges both per-game caches and matching entries in `GAME_VAULT_CACHE`.\n- [ ] Offline quota management respects budget across both cache tiers.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Audit & Update sw.js SHELL_ASSETS Precache List for Offline Hub Styling Parity",
+    "body": "## Problem\nIn `sw.js` (lines 19–38), `SHELL_ASSETS` caches 18 core URLs (`style.css`, `network-detector.css`, `trophy-card.css`, `sound-engine.css`, `game-ratings.css`, `pwa-cache-prewarmer.css`, etc.) while omitting `pages.css`, `a11y-engine.css`, `mobile-dock.css`, and `embed.html`.\n\n### Root Cause\nWhen offline prior to runtime caching, subpage styles (`pages.css`) and `a11y-engine.css` fail to load cleanly from shell storage.\n\n## Proposed Fix\n1. Audit `SHELL_ASSETS` in `sw.js` to include missing critical offline hub CSS/HTML assets (`pages.css`, `a11y-engine.css`, `embed.html`) whose URLs exist on disk, while keeping initial install size bounded.\n2. Verify every `SHELL_ASSETS` path exists on disk and passes `npm run test:sw`.\n\n## Acceptance Criteria\n- [ ] Every asset listed in `SHELL_ASSETS` exists on disk and installs without 404 failures.\n- [ ] `npm run test:sw` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Replace Dynamic Script Injection of pwa-cache-prewarmer.js in assets/js/app.js",
+    "body": "## Problem\nAt the top of `assets/js/app.js` (lines 6–11), `document.head.appendChild(prewarmerScript)` dynamically creates and injects `assets/js/pwa-cache-prewarmer.js` on every hub load instead of referencing a deferred `<script defer>` tag in `index.html`.\n\n### Root Cause\nRuntime script injection bypasses HTML parser preload scanning and delays prewarmer discovery until `app.js` executes.\n\n## Proposed Fix\n1. Load `assets/js/pwa-cache-prewarmer.js` via `<script defer src=\"assets/js/pwa-cache-prewarmer.js\"></script>` in `index.html` (or schedule initialization via `requestIdleCallback`).\n2. Keep a safe fallback guard in `app.js` without duplicate network fetches.\n\n## Acceptance Criteria\n- [ ] `pwa-cache-prewarmer.js` is discovered without runtime parser stalls or double loading.\n- [ ] Existing `npm test` passes.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Reduce Render-Blocking CSS Chain (69 Stylesheets) in index.html <head>",
+    "body": "## Problem\n`index.html` currently loads `69` synchronous `<link rel=\"stylesheet\">` files inside `<head>` (lines 58–126), forcing the browser to download and parse dozens of modal/lab/theme stylesheets before First Contentful Paint (FCP).\n\n### Root Cause\nLab visualizers (e.g., `apollonian-gasket-studio.css`, `verlet-softbody-gas.css`, `bentley-ottmann-sweep.css`) and non-critical drawers block initial rendering on `index.html` even when unopened.\n\n## Proposed Fix\n1. Keep critical above-the-fold stylesheets (`style.css`, `pages.css`, `a11y-engine.css`) synchronous in `index.html`, and defer or on-demand load secondary feature/lab CSS (`media=\"print\" onload=\"this.media='all'\"` or dynamic loader on open).\n2. Verify Lighthouse performance score improves without FOUC.\n\n## Acceptance Criteria\n- [ ] Initial render-blocking `<link rel=\"stylesheet\">` count in `index.html` is materially reduced.\n- [ ] Zero layout shift or FOUC occurs on catalog load or feature open.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Load Seasonal assets/css/halloween.css Conditionally Instead of Unconditionally in index.html",
+    "body": "## Problem\n`index.html` (line 125) loads `assets/css/halloween.css?v=20261103` unconditionally in `<head>` for all visits regardless of season or active theme.\n\n### Root Cause\nUnconditional loading adds extra HTTP requests and CSS selector matching overhead year-round on the critical path.\n\n## Proposed Fix\n1. Gate `halloween.css` loading inside seasonal theme detection in JS (or move behind an opt-in theme toggle) rather than blocking every `index.html` `<head>` load.\n\n## Acceptance Criteria\n- [ ] `halloween.css` is no longer loaded unconditionally on non-seasonal default visits.\n- [ ] Seasonal Halloween theme remains selectable when activated.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Eliminate Blocking document.write() Calls in embed.html",
+    "body": "## Problem\nIn `embed.html` (lines 14 and 25), both `<base>`/`embed-game.css` and `games-registry.js`/`embed-game.js` are injected using `document.write(...)`.\n\n### Root Cause\n`document.write()` blocks the HTML parser, triggers Lighthouse Best Practices penalties (`no-document-write`), and fails in asynchronous document contexts.\n\n## Proposed Fix\n1. Replace `document.write('<base ...>')` and `document.write('<script ...>')` in `embed.html` with DOM-based `<base>` / `<link>` creation and deterministic script element loading (or static `<script>` tags with root path resolution).\n2. Run `npm run test:embed-game` to verify `/games/<id>/embed` and `embed.html?game=<id>` routing.\n\n## Acceptance Criteria\n- [ ] Zero `document.write` calls remain in `embed.html`.\n- [ ] `npm run test:embed-game` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/HTML]: Remove Duplicate Theme & Font Links in docs.html <head>",
+    "body": "## Problem\n`docs.html` contains duplicate stylesheet imports for `assets/css/theme-synthwave-outrun.css`, `assets/css/theme-vector-green.css`, and `assets/css/theme-solarized-cyber.css`, plus duplicate `fonts.googleapis.com` `<link>` tags, while omitting `theme-amber-terminal.css`.\n\n### Root Cause\nDuplicate `<link>` entries waste network parsing cycles and can cause unexpected cascade ordering between theme stylesheets.\n\n## Proposed Fix\n1. Deduplicate all `<link rel=\"stylesheet\">` entries in `docs.html` `<head>` and include `assets/css/theme-amber-terminal.css` once if supported.\n2. Keep a single clean Google Fonts link block.\n\n## Acceptance Criteria\n- [ ] Zero duplicate `<link>` URLs exist in `docs.html`.\n- [ ] All supported docs themes apply consistently.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/HTML]: Deduplicate Assets & Clean External Dependency Loading in leaderboard.html",
+    "body": "## Problem\n`leaderboard.html` duplicates `assets/css/card-quickpeek.css` (lines 51 & 53), duplicates `https://fonts.googleapis.com` `<link>` entries, and blocks parsing with unpinned `https://unpkg.com/lucide@latest` without `defer`.\n\n### Root Cause\nRedundant stylesheet links and synchronous external `<script>` tags slow Hall of Fame first paint.\n\n## Proposed Fix\n1. Remove the duplicate `card-quickpeek.css` `<link>` tag in `leaderboard.html`.\n2. Pin Lucide CDN version with `defer` (and fallback) so external script latency does not block main-thread parsing.\n\n## Acceptance Criteria\n- [ ] Zero duplicate CSS `<link>` tags exist in `leaderboard.html`.\n- [ ] `npm run test:leaderboard` and Hall of Fame rendering work cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/HTML]: Add Missing Canonical, OpenGraph & Twitter Metadata in Documentation & FAQs Pages",
+    "body": "## Problem\n`docs.html` and `faqs.html` currently lack `<link rel=\"canonical\">`, OpenGraph (`og:title`, `og:description`, `og:url`, `og:image`), and Twitter Card metadata tags that `index.html` and `leaderboard.html` provide.\n\n### Root Cause\nMissing canonical and OpenGraph metadata degrade link previews when sharing documentation, rules, or policy pages on social channels and fail full-site SEO parity checks.\n\n## Proposed Fix\n1. Add `<link rel=\"canonical\" href=\"https://arcadeverse-web.vercel.app/docs.html\">` (and `/faqs.html`), OpenGraph (`og:*`), and `twitter:card` tags matching each page's `<title>` and `<meta name=\"description\">`.\n\n## Acceptance Criteria\n- [ ] `docs.html` and `faqs.html` both declare valid canonical, OpenGraph, and Twitter metadata tags.\n- [ ] URLs match production canonical paths.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/HTML]: Add Missing Canonical, OpenGraph & Twitter Metadata in Contributing & Code of Conduct Pages",
+    "body": "## Problem\n`contributing.html` and `code-of-conduct.html` currently lack `<link rel=\"canonical\">`, OpenGraph (`og:title`, `og:description`, `og:url`, `og:image`), and Twitter Card metadata tags that `index.html` and `leaderboard.html` provide.\n\n### Root Cause\nMissing canonical and OpenGraph metadata degrade link previews when sharing documentation, rules, or policy pages on social channels and fail full-site SEO parity checks.\n\n## Proposed Fix\n1. Add `<link rel=\"canonical\" href=\"https://arcadeverse-web.vercel.app/contributing.html\">` (and `/code-of-conduct.html`), OpenGraph (`og:*`), and `twitter:card` tags matching each page's `<title>` and `<meta name=\"description\">`.\n\n## Acceptance Criteria\n- [ ] `contributing.html` and `code-of-conduct.html` both declare valid canonical, OpenGraph, and Twitter metadata tags.\n- [ ] URLs match production canonical paths.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/HTML]: Add Missing Canonical, OpenGraph & Twitter Metadata in Privacy Policy & Terms of Service Pages",
+    "body": "## Problem\n`privacy.html` and `terms.html` currently lack `<link rel=\"canonical\">`, OpenGraph (`og:title`, `og:description`, `og:url`, `og:image`), and Twitter Card metadata tags that `index.html` and `leaderboard.html` provide.\n\n### Root Cause\nMissing canonical and OpenGraph metadata degrade link previews when sharing documentation, rules, or policy pages on social channels and fail full-site SEO parity checks.\n\n## Proposed Fix\n1. Add `<link rel=\"canonical\" href=\"https://arcadeverse-web.vercel.app/privacy.html\">` (and `/terms.html`), OpenGraph (`og:*`), and `twitter:card` tags matching each page's `<title>` and `<meta name=\"description\">`.\n\n## Acceptance Criteria\n- [ ] `privacy.html` and `terms.html` both declare valid canonical, OpenGraph, and Twitter metadata tags.\n- [ ] URLs match production canonical paths.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/HTML]: Clean Duplicate Google Fonts Preconnect & Pin CDN Script on 404.html",
+    "body": "## Problem\n`404.html` loads duplicate `fonts.googleapis.com` `<link>` URLs and an unpinned synchronous `<script src=\"https://unpkg.com/lucide@latest\">` in `<head>`, plus misses `<link rel=\"canonical\">`.\n\n### Root Cause\nSynchronous unpinned third-party scripts block rendering on the error page and break if upstream `@latest` introduces breaking API changes.\n\n## Proposed Fix\n1. Deduplicate `fonts.googleapis.com` links and defer/pin `lucide` with fallback handling in `404.html`.\n2. Run `npm test` to confirm `404.html` hub checks pass.\n\n## Acceptance Criteria\n- [ ] `404.html` contains zero duplicate `<link>` entries and uses pinned deferred Lucide script.\n- [ ] `npm test` passes.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Convert Blocking Google Fonts Stylesheets to Non-Blocking Swap Loading Across Hub HTML Pages",
+    "body": "## Problem\nAll primary hub HTML pages (`index.html`, `leaderboard.html`, `docs.html`, `faqs.html`, `contributing.html`, `code-of-conduct.html`, `privacy.html`, `terms.html`, `404.html`) load `fonts.googleapis.com/css2?...` as a synchronous render-blocking `<link rel=\"stylesheet\">`.\n\n### Root Cause\nExternal Google Fonts stylesheets pause first render across mobile networks even though `&display=swap` can load asynchronously.\n\n## Proposed Fix\n1. Append `&display=swap` where omitted and convert Google Fonts stylesheets to non-blocking `preload` + `onload` swap pattern (with `<noscript>` fallback) across root HTML pages.\n2. Verify fonts apply cleanly with zero flash of invisible text (FOIT).\n\n## Acceptance Criteria\n- [ ] Google Fonts CSS no longer blocks initial page render across root HTML pages.\n- [ ] `<noscript>` fallback preserves typography when JS is disabled.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Pin & Defer External unpkg.com/lucide@latest Scripts with Offline Fallback Across All 9 Hub HTML Pages",
+    "body": "## Problem\nNine root HTML pages (`index.html`, `leaderboard.html`, `docs.html`, `faqs.html`, `contributing.html`, `code-of-conduct.html`, `privacy.html`, `terms.html`, `404.html`) embed unpinned `https://unpkg.com/lucide@latest` synchronously in `<head>`.\n\n### Root Cause\nUnpinned `@latest` tags risk silent supply-chain regressions, block HTML parsing, and break all `<i data-lucide=\"...\">` icons when `unpkg.com` is unreachable.\n\n## Proposed Fix\n1. Pin an explicit tested Lucide version with `defer` (and optional SRI or local inline SVG sprite fallback) across all 9 root HTML files.\n2. Guard `lucide.createIcons()` calls so missing network icons do not throw exceptions.\n\n## Acceptance Criteria\n- [ ] No HTML page uses synchronous unpinned `lucide@latest` in `<head>`.\n- [ ] Hub UI renders icons cleanly both online and offline.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Perf]: Avoid Eager Full-Document lucide.createIcons() Re-Scans & Permanent will-change GPU Layers in app.js and virtual-grid.js",
+    "body": "## Problem\nIn `assets/js/virtual-grid.js` (line 112), `.virtual-grid-items` sets permanent `will-change: transform` via inline `cssText`, while `assets/js/app.js` triggers repeated full-DOM `lucide.createIcons()` scans on card updates.\n\n### Root Cause\nPersistent `will-change: transform` consumes composite GPU memory even during idle states, and full-DOM `createIcons()` walks hundreds of unrelated elements on filter updates.\n\n## Proposed Fix\n1. Scope `lucide.createIcons({ root: ... })` (or SVG cloning) to newly mounted card containers in `assets/js/app.js`.\n2. Toggle `will-change` only during active scroll or respect `.a11y-reduced-motion` in `assets/js/virtual-grid.js`.\n\n## Acceptance Criteria\n- [ ] Card updates no longer trigger unnecessary full-document Lucide DOM walks.\n- [ ] `npm test` (`verify-catalog-syntax.js` & virtual-grid suites) passes.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CI]: Fix Validate Manifests Workflow Failing npm ci Due to Missing package-lock.json",
+    "body": "## Problem\nIn `.github/workflows/validate-manifests.yml` (line 16), the `validate` job executes `npm ci` (`ajv` validation on `games/**/game.json`), which fails on every single game PR because the repository root does not include a `package-lock.json`.\n\n### Root Cause\n`npm ci` strictly requires `package-lock.json` or `npm-shrinkwrap.json`; without it, `.github/workflows/validate-manifests.yml` exits 1 before even running `npm run validate:manifests`.\n\n## Proposed Fix\n1. Either commit a verified `package-lock.json` for `ajv`/`ajv-formats`/`@lhci/cli` devDependencies OR update `.github/workflows/validate-manifests.yml` to run `npx --yes ajv-cli` / generate the lockfile cleanly.\n2. Verify `npm run validate:manifests` passes locally against all 583 `games/*/game.json` manifests.\n\n## Acceptance Criteria\n- [ ] `.github/workflows/validate-manifests.yml` no longer fails on `npm ci` due to missing lockfile.\n- [ ] `npm run validate:manifests` validates all community `game.json` manifests.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CI]: Expand .github/workflows/lighthouse.yml & .lighthouserc.json Audit Beyond index.html and leaderboard.html",
+    "body": "## Problem\n`.lighthouserc.json` (lines 5–8) only collects Lighthouse metrics for `/index.html` and `/leaderboard.html`, leaving `docs.html`, `faqs.html`, `contributing.html`, and `404.html` unmonitored for accessibility, SEO, and best-practices regressions.\n\n### Root Cause\nRegressions such as duplicate stylesheet tags in `docs.html` or untyped buttons in `faqs.html` pass CI unnoticed because secondary pages are absent from `collect.url`.\n\n## Proposed Fix\n1. Add `/docs.html` and `/faqs.html` (and optionally `/404.html`) to `.lighthouserc.json` `ci.collect.url` with realistic thresholds.\n2. Confirm `npx lhci collect` & assert pass locally cleanly.\n\n## Acceptance Criteria\n- [ ] `.lighthouserc.json` audits key secondary hub pages (`/docs.html`, `/faqs.html`) alongside `/index.html` and `/leaderboard.html`.\n- [ ] Accessibility & SEO assertions meet thresholds.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tooling]: Strip or Fail Clearly on UTF-8 BOM (\\uFEFF) in scripts/validate-games.js",
+    "body": "## Problem\nIn `scripts/validate-games.js`, `JSON.parse()` on `game.json` crashes with cryptic `Unexpected token` errors whenever a Windows editor saves files with a leading UTF-8 BOM (`\\uFEFF`), and `.js`/`.html`/`.css` BOM headers go unreported.\n\n### Root Cause\nContributors saving files on Windows PowerShell/Notepad introduce invisible `\\xEF\\xBB\\xBF` bytes that break `ajv` and Node JSON parsers on CI.\n\n## Proposed Fix\n1. Explicitly detect leading `\\uFEFF` in `game.json`, `index.html`, `style.css`, and `game.js` inside `scripts/validate-games.js` and emit a clear actionable diagnostic (`Remove UTF-8 BOM; save as UTF-8 without BOM`).\n2. Run `node scripts/validate-games.js --audit-hub --strict-assets`.\n\n## Acceptance Criteria\n- [ ] `scripts/validate-games.js` detects UTF-8 BOM explicitly with clear remediation instructions.\n- [ ] Existing clean games continue passing with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tooling]: Handle UTF-8 BOM & Abort Compilation on Broken game.json in scripts/build-registry.js",
+    "body": "## Problem\nIn `scripts/build-registry.js` (line 483), `catch (err)` logs parse failures for broken `game.json` manifests without setting `hasCollisionErrors` or failing the build — silently dropping broken games instead of catching errors cleanly.\n\n### Root Cause\nSilent catch handling masks malformed manifests or UTF-8 BOM errors during local `npm run build:registry` runs.\n\n## Proposed Fix\n1. Strip optional leading `\\uFEFF` cleanly (or track parse failures via an error counter that fails compilation if any `game.json` is invalid) in `scripts/build-registry.js` and `loadContributorOverrides()`.\n2. Run `node scripts/build-registry.js --check` cleanly.\n\n## Acceptance Criteria\n- [ ] Invalid `game.json` manifests cause `scripts/build-registry.js` to exit non-zero rather than silently skipping games.\n- [ ] `node scripts/build-registry.js --check` succeeds cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tooling]: Strengthen scripts/verify-registry-integrity.js Orphan Detection, BOM Guard & Metadata Hash Coverage",
+    "body": "## Problem\nIn `scripts/verify-registry-integrity.js` (lines 41–50 & 114), `canonicalizeMetadata()` omits `author` and `github` attribution fields and strips neither UTF-8 BOM nor flags stale orphaned entries present in `assets/js/games-registry.js` without matching folders in `games/`.\n\n### Root Cause\nDeleted or renamed game folders can linger inside `GAMES_REGISTRY`, and attribution tampering in `game.json` passes `canonicalizeMetadata()` checks unnoticed.\n\n## Proposed Fix\n1. Include normalized `author` and `github` fields in `canonicalizeMetadata()` inside `scripts/verify-registry-integrity.js`.\n2. Fail audit if `GAMES_REGISTRY` contains orphaned IDs whose folders no longer exist on disk, and verify `npm run verify:integrity` exits 0.\n\n## Acceptance Criteria\n- [ ] `npm run verify:integrity` verifies attribution fields and rejects orphaned registry entries.\n- [ ] Running `node scripts/verify-registry-integrity.js` succeeds cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tooling]: Sync LUCIDE_ICON_WHITELIST & Guarantee BOM-Free UTF-8 Writes in scripts/create-game.js",
+    "body": "## Problem\nIn `scripts/create-game.js` (lines 42–57), `LUCIDE_ICON_WHITELIST` restricts interactive scaffolder prompts to a small fixed subset missing many icons already used in the catalog, and template generation lacks `ARCADEVERSE_TEARDOWN` / explicit UTF-8 without BOM verification.\n\n### Root Cause\nNew contributors using `npm run create-game` hit arbitrary icon whitelist mismatches or miss teardown conventions audited by `--strict-assets`.\n\n## Proposed Fix\n1. Align `scripts/create-game.js` generated `game.js` / `index.html` / `game.json` templates with `validate-games.js --strict-assets` rules (zero warnings, `AV_RESIZE`, `ARCADEVERSE_TEARDOWN`, explicit UTF-8).\n2. Verify scaffolded games pass `node scripts/validate-games.js --strict-assets`.\n\n## Acceptance Criteria\n- [ ] Games scaffolded via `scripts/create-game.js` pass `validate-games.js --strict-assets` with zero warnings and zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tooling]: Expand Syntax & Payload Verification Scope in scripts/verify-catalog-syntax.js",
+    "body": "## Problem\n`scripts/verify-catalog-syntax.js` (lines 20–27) only syntax-checks 6 files (`app.js`, `virtual-grid.js`, `games-registry.js`, `validate-games.js`, `build-registry.js`, `sw.js`) and `testRegistryPayload()` only checks `GAMES_REGISTRY`, ignoring `navbar.js`, `leaderboard.js`, `embed-game.js`, `a11y-engine.js`, and `CONTRIBUTORS_REGISTRY`.\n\n### Root Cause\nSyntax mistakes in core runtime scripts like `leaderboard.js` or `navbar.js` are not caught by `npm run test:catalog`.\n\n## Proposed Fix\n1. Add core runtime modules (`navbar.js`, `leaderboard.js`, `embed-game.js`, `a11y-engine.js`, `storage-manager.js`, `arcadeverse-sdk.js`) to `TARGET_FILES` in `scripts/verify-catalog-syntax.js`.\n2. Assert `CONTRIBUTORS_REGISTRY` declaration inside `testRegistryPayload()` and verify `npm run test:catalog` exits 0.\n\n## Acceptance Criteria\n- [ ] `scripts/verify-catalog-syntax.js` checks all core hub JS entrypoints plus `CONTRIBUTORS_REGISTRY`.\n- [ ] `npm run test:catalog` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tests]: Wire Existing Unexecuted Feature Test Scripts Defined in package.json Into npm test",
+    "body": "## Problem\n`package.json` defines named scripts (`test:embed-game`, `test:card-preview-popover`, `test:roulette-picker`, `test:recently-played`, `test:modal-fullscreen`, `test:difficulty-filter`, `test:reduced-motion`, `test:card-hover-sound`, `test:play-milestones`, `test:crt-transitions`) that are NOT executed by `npm test`.\n\n### Root Cause\nCI workflows only invoke `npm test`, allowing regressions in existing feature test suites to merge undetected.\n\n## Proposed Fix\n1. Audit all runnable `test:*` suites declared in `package.json` and run/wire them into `npm test` (or a dedicated `npm run test:ci` invoked by `.github/workflows/build-registry.yml`).\n2. Fix any failing assertions cleanly so CI stays 100% green.\n\n## Acceptance Criteria\n- [ ] All declared feature test scripts in `package.json` execute cleanly in CI.\n- [ ] Zero failing or skipped tests remain.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tests]: Run Service Worker Tests (npm run test:sw) & Registry Integrity (npm run verify:integrity) During npm test",
+    "body": "## Problem\nNeither `npm run test:sw` (`scripts/test-service-worker-syntax.js` & `scripts/test-shell-generation.js`) nor `npm run verify:integrity` (`scripts/verify-registry-integrity.js`) runs inside `npm test` in `package.json`.\n\n### Root Cause\nBreaking edits to `sw.js` shell generation or `games-registry.js` checksums are missed by `npm test`.\n\n## Proposed Fix\n1. Include `test-service-worker-syntax.js`, `test-shell-generation.js`, and `verify-registry-integrity.js` inside `package.json`'s `test` pipeline (verify pass first).\n2. Confirm `npm test` finishes cleanly with zero failures.\n\n## Acceptance Criteria\n- [ ] `sw.js` syntax/shell tests and registry integrity verification execute automatically under `npm test`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tests]: Wire Accessibility Test Suites (Live Announcer, Sound Captions, Reading Ruler, Focus Ring & Jump Menu) Into CI",
+    "body": "## Problem\nReal accessibility unit suites in `scripts/` (`test-a11y-live-announcer.js`, `test-a11y-sound-captions.js`, `test-a11y-reading-ruler.js`, `test-a11y-char-key-guard.js`, `test-a11y-focus-ring.js`, `test-a11y-grid-roving-tabindex.js`, `test-a11y-landmark-jumpmenu.js`) are among the 927 test files excluded from `npm test`.\n\n### Root Cause\nCore WCAG accessibility helpers lack continuous regression protection on pull requests.\n\n## Proposed Fix\n1. Verify each listed `scripts/test-a11y-*.js` suite passes under `node --test` and add them cleanly into `package.json` (`test:a11y` wired into `npm test`).\n\n## Acceptance Criteria\n- [ ] All listed `scripts/test-a11y-*.js` suites pass and run via `npm test` / CI.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tests]: Wire Catalog Search, Autocomplete, Filter & Playlist Share Tests Into CI Test Pipeline",
+    "body": "## Problem\nVerified catalog test suites in `scripts/` (`test-search-autocomplete.js`, `test-search-clear-btn.js`, `test-catalog-view-toggle.js`, `test-author-filter.js`, `test-alphabetical-index.js`, `test-playlist-share-engine.js`, `test-leaderboard-top-pills.js`, `test-hero-spotlight-carousel.js`) are omitted from `npm test` in `package.json`.\n\n### Root Cause\nSearch ranking, autocomplete keyboard navigation, playlist sharing, and catalog toggle regressions can ship without CI test feedback.\n\n## Proposed Fix\n1. Verify and aggregate these catalog/leaderboard test suites in `package.json` so `npm test` executes them automatically on every PR.\n\n## Acceptance Criteria\n- [ ] Listed catalog search/filter/playlist suites pass cleanly under `node --test` and execute in CI.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tests]: Strip Leading UTF-8 BOM (0xEF 0xBB 0xBF) Across Existing assets/js/, assets/css/ & scripts/ Modules",
+    "body": "## Problem\nAll 161 newly merged utility/fix JS, CSS, and test files in `assets/js/`, `assets/css/`, and `scripts/test-*.js` begin with a leading UTF-8 BOM (`\\xEF\\xBB\\xBF`).\n\n### Root Cause\nMixed BOM headers cause inconsistent diffs, grep mismatches, and failures in strict static linters or bundlers/JSON tools.\n\n## Proposed Fix\n1. Normalize all affected `.js`, `.css`, and `.json` files in `assets/js/`, `assets/css/`, and `scripts/` to UTF-8 without BOM (`\\xEF\\xBB\\xBF` removed).\n2. Add a BOM guard check inside `npm test` / repository lint scripts.\n\n## Acceptance Criteria\n- [ ] Zero `.js`, `.css`, or `.json` files in `assets/` or `scripts/` contain a leading UTF-8 BOM.\n- [ ] `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CI]: Add Automated HTML Integrity Check for Duplicate Links, Untyped Buttons & Missing alt/noopener Attributes",
+    "body": "## Problem\nMultiple root HTML pages (`docs.html`, `leaderboard.html`, `faqs.html`, `contributing.html`, `code-of-conduct.html`, `index.html`) accumulated duplicate `<link>` stylesheets, untyped `<button>` tags, missing `alt` attributes, and unsafe `target=\"_blank\"` anchors because no script checks HTML integrity.\n\n### Root Cause\nSyntax and test scripts in `scripts/` audit JS and game manifests while leaving root hub `.html` files unlinted.\n\n## Proposed Fix\n1. Add a zero-dependency Node HTML audit script `scripts/verify-html-integrity.js` checking root `*.html` files for duplicate `<link href>`, missing `button[type]`, missing `img[alt]`, raw emojis, and missing `rel=\"noopener noreferrer\"` on `target=\"_blank\"`.\n2. Wire it cleanly once HTML fixes land.\n\n## Acceptance Criteria\n- [ ] `scripts/verify-html-integrity.js` audits all root HTML pages with zero external dependencies.\n- [ ] Violations are reported by exact file and line.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Tooling]: Fix Test Runner Architecture in package.json Using Glob/Directory Discovery Script",
+    "body": "## Problem\n`package.json`'s `\"test\"` script chains 26 hardcoded file commands with `&&`, leaving `927` of `994` test files in `scripts/test-*.js` invisible to `npm test`.\n\n### Root Cause\nStatic manual command chaining inside `package.json` scales poorly and causes contributors' new `scripts/test-*.js` files to never run automatically.\n\n## Proposed Fix\n1. Add a `scripts/run-test-suite.js` (or `test:all` script) that validates/discovers verified core test files safely with per-file reporting instead of dropping tests silently.\n2. Keep existing `npm test` fast, deterministic, and exit-code accurate.\n\n## Acceptance Criteria\n- [ ] New test runner script provides structured pass/fail reporting for configured suites without silently skipping files.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Fix Missing Modal Escape/Focus-Trap, Button Types & Outdated Prefix Whitelist in assets/js/storage-manager.js",
+    "body": "## Problem\nIn `assets/js/storage-manager.js` (lines 17–47, 70, 90), `GAME_STORAGE_PREFIXES` only scans a static 26-prefix list (missing 500+ newer games' save keys), `#btn-close-storage` and `#btn-export-all-saves` omit `type=\"button\"`, and `#storage-modal-overlay` lacks Escape-key dismissal and focus trapping.\n\n### Root Cause\nContributors' newer games fail to appear inside Local Game Storage Manager, and keyboard users cannot press `Escape` to close `#storage-manager-modal`.\n\n## Proposed Fix\n1. Derive known game IDs dynamically from `window.GAMES_REGISTRY` alongside `av_` / `arcadeverse_` prefixes in `assets/js/storage-manager.js`.\n2. Add `type=\"button\"` on modal controls, add `Escape` key handler + focus trap/restore, and sanitize displayed key names cleanly.\n\n## Acceptance Criteria\n- [ ] Storage Manager detects saves for all registered `GAMES_REGISTRY` titles.\n- [ ] `Escape` closes `#storage-manager-modal` and restores focus cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Integrate Semantic CSS Z-Index Scale Variables Directly Into style.css, a11y-engine.css & mobile-dock.css",
+    "body": "## Problem\nActual stacking conflicts still exist in the core stylesheets (`assets/css/a11y-engine.css` `.a11y-drawer` at `z-index: 1060` sitting below `assets/css/mobile-dock.css` `#mobile-dock` at `z-index: 1100`, and `assets/css/trophy-card.css` at `z-index: 1000` colliding with `.navbar` at `1000` in `assets/css/style.css`) because standalone utility files like `assets/js/zindex-layer-guard.js` do not alter those stylesheets.\n\n### Root Cause\nStandalone helper modules never updated the actual z-index values in `style.css`, `a11y-engine.css`, `mobile-dock.css`, and `trophy-card.css`.\n\n## Proposed Fix\n1. Define `--z-navbar`, `--z-dock`, `--z-drawer`, `--z-toast`, `--z-modal`, and `--z-critical-dialog` in `assets/css/style.css` and apply them directly inside `a11y-engine.css`, `mobile-dock.css`, and `trophy-card.css`.\n2. Remove any unused duplicate overlay styles cleanly.\n\n## Acceptance Criteria\n- [ ] Opening `#a11y-drawer` on mobile renders cleanly above `#mobile-dock`.\n- [ ] Modals, navbar, drawers, and bottom-right toasts follow a single documented stacking scale.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Enable 3D Card Perspective & Prevent Milestone Badge Clipping Directly in card-flip-manual.css & play-milestones.css",
+    "body": "## Problem\nGame cards still clip 3D flip faces and overlap milestone badges when `.game-card` sets `overflow: hidden` in `assets/css/style.css` / `assets/css/card-flip-manual.css` while `assets/css/play-milestones.css` pins badges in the top-left corner.\n\n### Root Cause\nAdding `assets/js/card-badge-flip-fix.js` alone did not modify the `overflow` or badge offset rules inside `card-flip-manual.css`, `play-milestones.css`, and `style.css`.\n\n## Proposed Fix\n1. Scope `overflow: visible` cleanly on flipped `.game-card` ancestors (`preserve-3d` & `backface-visibility: hidden`) inside `assets/css/card-flip-manual.css`.\n2. Offset milestone badges cleanly away from card category pills in `assets/css/play-milestones.css`.\n\n## Acceptance Criteria\n- [ ] Game card 3D flip transitions render cleanly without front/back clipping.\n- [ ] Milestone badges never overlap category badges on game cards.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/A11y]: Add Focus Trap, Escape Key Handler & Light-Theme Contrast to #backup-restore-modal in index.html, style.css & app.js",
+    "body": "## Problem\n`index.html` declares `#backup-restore-modal` without programmatic focus trapping or `Escape` dismissal synchronized in `assets/js/app.js` and light-theme styling in core modal CSS (existing `assets/js/backup-modal-a11y.js` is not loaded or wired to `#backup-restore-modal`).\n\n### Root Cause\nKeyboard users opening `#backup-restore-modal` can tab behind the modal overlay and suffer low-contrast text under `[data-theme=\"light\"]`.\n\n## Proposed Fix\n1. Wire Escape dismissal, focus trapping, and return-focus restoration directly to `#backup-restore-modal` and `#backup-modal-close-btn` inside `assets/js/app.js` (or include & bind the module in `index.html`).\n2. Add `[data-theme=\"light\"]` modal variables in core CSS.\n\n## Acceptance Criteria\n- [ ] `#backup-restore-modal` traps `Tab` focus, dismisses on `Escape`, and restores focus to its trigger.\n- [ ] Light-mode contrast passes WCAG AA.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/UI]: Repair #back-to-top-btn Visibility & Light-Theme Docs Viewport Scroll Container in docs.html & pages.css",
+    "body": "## Problem\nIn `docs.html`, `#back-to-top-btn` watches `window` scroll while `<html class=\"docs-viewport-html\">` / `<body class=\"docs-viewport-body\">` places scrolling inside an inner `.docs-content` pane, preventing `#back-to-top-btn` from appearing (not fixed by unlinked `docs-viewport-theme-fix.js`), while `theme-amber-terminal.css` is also missing in `docs.html`.\n\n### Root Cause\nInner-pane scrolling leaves `window.scrollY` at `0`, hiding `#back-to-top-btn`, and `docs.html` omits `assets/css/theme-amber-terminal.css`.\n\n## Proposed Fix\n1. Update `assets/js/navbar.js` (or `docs.html` scroll listener) to inspect `.docs-content.scrollTop` alongside `window.scrollY` and scroll the active container to `0` on `#back-to-top-btn` click.\n2. Include `assets/css/theme-amber-terminal.css` once in `docs.html`.\n\n## Acceptance Criteria\n- [ ] Scrolling inside `.docs-content` reveals `#back-to-top-btn` and returns cleanly to top on click.\n- [ ] Amber Terminal theme applies cleanly on `docs.html`.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Bug/JS]: Guard Duplicate Stylesheet Injection & Stale Registry Fallback in pwa-cache-prewarmer.js and network-detector.js",
+    "body": "## Problem\n`assets/js/pwa-cache-prewarmer.js` (`ensureVaultUi()`, lines 15–18) unconditionally creates and appends a `<link rel=\"stylesheet\" href=\"...pwa-cache-prewarmer.css\">` tag without checking if it already exists in `<head>`, while `assets/js/network-detector.js` (`getGameCount()`, lines 70–75) falls back to a hardcoded `118` catalog count.\n\n### Root Cause\nCalling `ensureVaultUi()` twice appends redundant `<link>` nodes, and `network-detector.js` assumes `document.body` exists during `createContainer()` (line 36) without readiness checks while reporting stale legacy `118` fallback totals.\n\n## Proposed Fix\n1. Check `document.querySelector('link[href*=\"pwa-cache-prewarmer.css\"]')` before appending the stylesheet in `assets/js/pwa-cache-prewarmer.js`.\n2. Guard `document.body` availability cleanly in `assets/js/network-detector.js` and remove the stale hardcoded `118` fallback count.\n\n## Acceptance Criteria\n- [ ] `pwa-cache-prewarmer.js` never appends duplicate `<link>` stylesheet elements.\n- [ ] `network-detector.js` safely handles DOM readiness and avoids stale hardcoded catalog totals.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Add ARCADEVERSE_TEARDOWN AudioContext Cleanup in games/bellfoundry-mold_Babin123456/game.js (Bellfoundry Mold)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` flags `games/bellfoundry-mold_Babin123456/game.js` (AudioContext near line 39: `if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();`) with `[WARN] Game instantiates AudioContext without listening to ARCADEVERSE_TEARDOWN or using ArcadeVerse SDK helper`.\n\n### Root Cause\n`games/bellfoundry-mold_Babin123456/game.js` constructs a WebAudio `AudioContext` without subscribing to `window.addEventListener('message', ...)` for `ARCADEVERSE_TEARDOWN` / `ARCADEVERSE_PAUSE` or closing/suspending the context on `pagehide`.\n\n## Proposed Fix\n1. Listen for `ARCADEVERSE_TEARDOWN` (`postMessage`), `ARCADEVERSE_PAUSE`, `ARCADEVERSE_RESUME`, and `pagehide` in `games/bellfoundry-mold_Babin123456/game.js`.\n2. Suspend or close the `AudioContext` cleanly on teardown/pause.\n3. Verify `node scripts/validate-games.js --audit-hub --strict-assets` reports 0 warnings for `bellfoundry-mold_Babin123456`.\n\n## Acceptance Criteria\n- [ ] `games/bellfoundry-mold_Babin123456/game.js` handles `ARCADEVERSE_TEARDOWN` and closes/suspends its `AudioContext`.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` passes `bellfoundry-mold_Babin123456` with 0 errors and 0 warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Add ARCADEVERSE_TEARDOWN AudioContext Cleanup in games/harp-regulating_Babin123456/game.js (Harp Regulating)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` flags `games/harp-regulating_Babin123456/game.js` (AudioContext near line 50: `if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();`) with `[WARN] Game instantiates AudioContext without listening to ARCADEVERSE_TEARDOWN or using ArcadeVerse SDK helper`.\n\n### Root Cause\n`games/harp-regulating_Babin123456/game.js` constructs a WebAudio `AudioContext` without subscribing to `window.addEventListener('message', ...)` for `ARCADEVERSE_TEARDOWN` / `ARCADEVERSE_PAUSE` or closing/suspending the context on `pagehide`.\n\n## Proposed Fix\n1. Listen for `ARCADEVERSE_TEARDOWN` (`postMessage`), `ARCADEVERSE_PAUSE`, `ARCADEVERSE_RESUME`, and `pagehide` in `games/harp-regulating_Babin123456/game.js`.\n2. Suspend or close the `AudioContext` cleanly on teardown/pause.\n3. Verify `node scripts/validate-games.js --audit-hub --strict-assets` reports 0 warnings for `harp-regulating_Babin123456`.\n\n## Acceptance Criteria\n- [ ] `games/harp-regulating_Babin123456/game.js` handles `ARCADEVERSE_TEARDOWN` and closes/suspends its `AudioContext`.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` passes `harp-regulating_Babin123456` with 0 errors and 0 warnings.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 01: bamboo-tippler .. bellows-hearth)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/bamboo-tippler_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/bell-buoy_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/bell-telegraph_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/bellows-hearth_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`bamboo-tippler_Babin123456, bell-buoy_Babin123456, bell-telegraph_Babin123456, bellows-hearth_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`bamboo-tippler_Babin123456`, `bell-buoy_Babin123456`, `bell-telegraph_Babin123456`, `bellows-hearth_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 02: bellringer-peal .. bronze-founding)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/bellringer-peal_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n- `games/bilge-sweeper_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/binnacle-spheres_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n- `games/bronze-founding_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`bellringer-peal_Babin123456, bilge-sweeper_Babin123456, binnacle-spheres_Babin123456, bronze-founding_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`bellringer-peal_Babin123456`, `bilge-sweeper_Babin123456`, `binnacle-spheres_Babin123456`, `bronze-founding_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 03: capstan-anchor .. dike-brush)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/capstan-anchor_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/coffer-caisson_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/copper-etcher_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n- `games/dike-brush_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`capstan-anchor_Babin123456, coffer-caisson_Babin123456, copper-etcher_Babin123456, dike-brush_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`capstan-anchor_Babin123456`, `coffer-caisson_Babin123456`, `copper-etcher_Babin123456`, `dike-brush_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 04: drawbridge-winch .. flax-scutcher)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/drawbridge-winch_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/dredge-ladder_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/eyewire-edger_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/flax-scutcher_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`drawbridge-winch_Babin123456, dredge-ladder_Babin123456, eyewire-edger_Babin123456, flax-scutcher_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`drawbridge-winch_Babin123456`, `dredge-ladder_Babin123456`, `eyewire-edger_Babin123456`, `flax-scutcher_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 05: fluke-scope .. gantry-trimmer)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/fluke-scope_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/freereed-suction_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/fretsaw-conical_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/gantry-trimmer_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`fluke-scope_Babin123456, freereed-suction_Babin123456, fretsaw-conical_Babin123456, gantry-trimmer_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`fluke-scope_Babin123456`, `freereed-suction_Babin123456`, `fretsaw-conical_Babin123456`, `gantry-trimmer_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 06: glass-annealing .. harmonic-snake)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/glass-annealing_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/grain-diverter_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/gyro-vacuum_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/harmonic-snake_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`glass-annealing_Babin123456, grain-diverter_Babin123456, gyro-vacuum_Babin123456, harmonic-snake_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`glass-annealing_Babin123456`, `grain-diverter_Babin123456`, `gyro-vacuum_Babin123456`, `harmonic-snake_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 07: heliostat-mirror .. kickwheel-center)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/heliostat-mirror_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/hourglass-sift_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/keel-cribbing_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/kickwheel-center_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`heliostat-mirror_Babin123456, hourglass-sift_Babin123456, keel-cribbing_Babin123456, kickwheel-center_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`heliostat-mirror_Babin123456`, `hourglass-sift_Babin123456`, `keel-cribbing_Babin123456`, `kickwheel-center_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 08: lebus-spooler .. madder-vat)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/lebus-spooler_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/lock-tender_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/loom-reed_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/madder-vat_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`lebus-spooler_Babin123456, lock-tender_Babin123456, loom-reed_Babin123456, madder-vat_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`lebus-spooler_Babin123456`, `lock-tender_Babin123456`, `loom-reed_Babin123456`, `madder-vat_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 09: maple-evaporator .. picket-fence)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 4 community games:\n- `games/maple-evaporator_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n- `games/mimeograph-roll_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/peat-slane_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n- `games/picket-fence_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`maple-evaporator_Babin123456, mimeograph-roll_Babin123456, peat-slane_Babin123456, picket-fence_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 4 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 4 games (`maple-evaporator_Babin123456`, `mimeograph-roll_Babin123456`, `peat-slane_Babin123456`, `picket-fence_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 10: pillar-drilling .. pinning-barrel)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/pillar-drilling_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/pinion-depthing_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/pinning-barrel_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`pillar-drilling_Babin123456, pinion-depthing_Babin123456, pinning-barrel_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`pillar-drilling_Babin123456`, `pinion-depthing_Babin123456`, `pinning-barrel_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 11: plow-furrow .. press-proof)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/plow-furrow_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/plumb-transit_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/press-proof_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`plow-furrow_Babin123456, plumb-transit_Babin123456, press-proof_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`plow-furrow_Babin123456`, `plumb-transit_Babin123456`, `press-proof_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 12: pulleys-reeving .. reed-organ)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/pulleys-reeving_Babin123456/game.js` (line 334: `window.addEventListener(\"resize\", function () {`)\n- `games/quarry-derrick_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/reed-organ_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`pulleys-reeving_Babin123456, quarry-derrick_Babin123456, reed-organ_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`pulleys-reeving_Babin123456`, `quarry-derrick_Babin123456`, `reed-organ_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 13: river-ferries .. salt-bittern)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/river-ferries_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/sakia-wheel_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/salt-bittern_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`river-ferries_Babin123456, sakia-wheel_Babin123456, salt-bittern_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`river-ferries_Babin123456`, `sakia-wheel_Babin123456`, `salt-bittern_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 14: salt-pans .. scythe-peening)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/salt-pans_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/scow-barge_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/scythe-peening_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`salt-pans_Babin123456, scow-barge_Babin123456, scythe-peening_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`salt-pans_Babin123456`, `scow-barge_Babin123456`, `scythe-peening_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 15: sextant-shot .. sluice-placer)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/sextant-shot_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/slate-riven_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/sluice-placer_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`sextant-shot_Babin123456, slate-riven_Babin123456, sluice-placer_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`sextant-shot_Babin123456`, `slate-riven_Babin123456`, `sluice-placer_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 16: spillway-jump .. tallow-dipping)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/spillway-jump_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/stone-voussoir_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/tallow-dipping_Babin123456/game.js` (line 175: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`spillway-jump_Babin123456, stone-voussoir_Babin123456, tallow-dipping_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`spillway-jump_Babin123456`, `stone-voussoir_Babin123456`, `tallow-dipping_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 17: tide-mill .. torch-brazing)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/tide-mill_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n- `games/timber-flume_Babin123456/game.js` (line 122: `window.addEventListener(\"resize\", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(`)\n- `games/torch-brazing_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`tide-mill_Babin123456, timber-flume_Babin123456, torch-brazing_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`tide-mill_Babin123456`, `timber-flume_Babin123456`, `torch-brazing_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 18: tower-jacking .. windlass-brake)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for these 3 community games:\n- `games/tower-jacking_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/trim-rudder_Babin123456/game.js` (line 227: `window.addEventListener(\"resize\", function () {`)\n- `games/windlass-brake_Babin123456/game.js` (line 176: `window.addEventListener(\"resize\", function () {`)\n\n### Root Cause\nEach listed `game.js` registers a raw `window.addEventListener('resize', ...)` callback without debounce/RAF throttling and does not respond to hub `AV_RESIZE` `postMessage` events, causing layout jitter or coordinate drift inside the modal iframe.\n\n## Proposed Fix\n1. Add a lightweight debounced/RAF resize handler and handle `event.data?.type === 'AV_RESIZE'` in each listed `games/<slug>/game.js` (`tower-jacking_Babin123456, trim-rudder_Babin123456, windlass-brake_Babin123456`) to resize canvas/viewport without coordinate drift.\n2. Preserve all existing 4-file rules (no extra files, zero emojis, no edits to `assets/js/games-registry.js`).\n3. Run `node scripts/validate-games.js --audit-hub --strict-assets` to confirm all 3 games pass with zero warnings.\n\n## Acceptance Criteria\n- [ ] All 3 games (`tower-jacking_Babin123456`, `trim-rudder_Babin123456`, `windlass-brake_Babin123456`) debounce resize and handle `AV_RESIZE` cleanly.\n- [ ] `node scripts/validate-games.js --audit-hub --strict-assets` prints `[PASS]` with 0 warnings for each game.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  }
+]
