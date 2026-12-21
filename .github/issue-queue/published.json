@@ -9604,5 +9604,65 @@
     "title": "[Bug/JS]: Guard Duplicate Stylesheet Injection & Stale Registry Fallback in pwa-cache-prewarmer.js and network-detector.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4432",
     "published_at": "2026-12-21T08:19:18.368Z"
+  },
+  {
+    "number": 4433,
+    "title": "[Fix/Games]: Add ARCADEVERSE_TEARDOWN AudioContext Cleanup in games/bellfoundry-mold_Babin123456/game.js (Bellfoundry Mold)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4433",
+    "published_at": "2026-12-21T08:19:51.078Z"
+  },
+  {
+    "number": 4434,
+    "title": "[Fix/Games]: Add ARCADEVERSE_TEARDOWN AudioContext Cleanup in games/harp-regulating_Babin123456/game.js (Harp Regulating)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4434",
+    "published_at": "2026-12-21T08:19:56.634Z"
+  },
+  {
+    "number": 4435,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 01: bamboo-tippler .. bellows-hearth)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4435",
+    "published_at": "2026-12-21T08:20:02.208Z"
+  },
+  {
+    "number": 4436,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 02: bellringer-peal .. bronze-founding)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4436",
+    "published_at": "2026-12-21T08:20:07.721Z"
+  },
+  {
+    "number": 4437,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 03: capstan-anchor .. dike-brush)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4437",
+    "published_at": "2026-12-21T08:20:13.234Z"
+  },
+  {
+    "number": 4438,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 04: drawbridge-winch .. flax-scutcher)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4438",
+    "published_at": "2026-12-21T08:20:18.836Z"
+  },
+  {
+    "number": 4439,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 05: fluke-scope .. gantry-trimmer)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4439",
+    "published_at": "2026-12-21T08:20:24.394Z"
+  },
+  {
+    "number": 4440,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 06: glass-annealing .. harmonic-snake)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4440",
+    "published_at": "2026-12-21T08:20:29.983Z"
+  },
+  {
+    "number": 4441,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 07: heliostat-mirror .. kickwheel-center)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4441",
+    "published_at": "2026-12-21T08:20:35.495Z"
+  },
+  {
+    "number": 4442,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 08: lebus-spooler .. madder-vat)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4442",
+    "published_at": "2026-12-21T08:20:41.011Z"
   }
 ]
