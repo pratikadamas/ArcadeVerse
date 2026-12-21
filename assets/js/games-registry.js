@@ -3389,6 +3389,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "dredge-ladder_Babin123456",
+    "title": "Dredge Ladder",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Pace endless bucket-chain depth and swing-winches carving channels without snapping shear pins.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/dredge-ladder_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "dry-stone_Babin123456",
     "title": "Dry Stone",
     "category": "Puzzle",
@@ -4857,6 +4877,26 @@ const GAMES_REGISTRY = [
       "laser",
       "holography",
       "interferometry"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "hourglass-sift_Babin123456",
+    "title": "Hourglass Sift",
+    "category": "Puzzle",
+    "lucideIcon": "clock",
+    "description": "Screen fine quartz sand and calibrate brass orifices for accurate maritime half-hour glasses.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/hourglass-sift_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -11118,8 +11158,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1480,
-    "gamesCount": 289,
+    "commits": 1483,
+    "gamesCount": 291,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -11223,6 +11263,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Double-Action Harp",
       "Drawbridge Keeper",
       "Drawbridge Winch",
+      "Dredge Ladder",
       "Drydock Blocks",
       "Echo Cavern",
       "Echo Chamber",
@@ -11256,6 +11297,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hex Match: Prismatic Tile Connect",
       "Hexa Alchemist",
       "Hologram Prism",
+      "Hourglass Sift",
       "Hydraulic Ram",
       "Hydrofoil Craft",
       "Hyper Spin Blaster",
