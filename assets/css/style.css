@@ -41,8 +41,9 @@
   --table-row-hover: rgba(255, 255, 255, 0.03);
   --preview-bg: #141824;
   
-  --font-body: 'Cambria Math', Cambria, Georgia, serif;
-  --font-display: 'Permanent Marker', cursive, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
   --font-heading: 'Permanent Marker', cursive, sans-serif;
   --font-code: 'JetBrains Mono', monospace;
   
@@ -13859,4 +13860,11 @@ body.light-theme .mutator-ribbon-btn:hover {
   .boundary-content {
     padding: 16px;
   }
+}
+
+/* Tabular numerals & tuned typography (#4485) */
+.stat-value,
+.quick-stats .stat-num,
+.results-count {
+  font-variant-numeric: tabular-nums;
 }
