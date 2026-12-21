@@ -640,3 +640,17 @@ html.a11y-reduced-motion .btn-card-manual-flip {
   position: static;
   margin-left: 0.35rem;
 }
+
+/* 3D Card Perspective & Overflow Fix (#4429) */
+.game-card.is-flipped,
+.game-card[data-flipped="true"],
+.game-card.flip-active {
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.game-card .card-face,
+.game-card .card-front,
+.game-card .card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
