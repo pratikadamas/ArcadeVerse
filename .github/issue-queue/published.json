@@ -8824,5 +8824,65 @@
     "title": "[Feature/Animation]: Shared-Element Card Thumbnail Hero Morph Preview Animator",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4285",
     "published_at": "2026-12-20T16:21:04.729Z"
+  },
+  {
+    "number": 4303,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Daily Challenge Widget (daily-challenge.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4303",
+    "published_at": "2026-12-21T06:44:28.278Z"
+  },
+  {
+    "number": 4304,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Audio Resume Banner (audio-resume-banner.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4304",
+    "published_at": "2026-12-21T06:44:33.854Z"
+  },
+  {
+    "number": 4305,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Arcade Marathon HUD & Gameover Card (arcade-marathon-mode.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4305",
+    "published_at": "2026-12-21T06:44:39.423Z"
+  },
+  {
+    "number": 4306,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Alphabetical Jump Ribbon (alpha-jump-ribbon.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4306",
+    "published_at": "2026-12-21T06:44:45.031Z"
+  },
+  {
+    "number": 4307,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Alphabetical Range Filter Chips (alpha-range-chips.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4307",
+    "published_at": "2026-12-21T06:44:50.669Z"
+  },
+  {
+    "number": 4308,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Card Hover Sound Toggle Pill (card-hover-sound.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4308",
+    "published_at": "2026-12-21T06:44:56.296Z"
+  },
+  {
+    "number": 4309,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Card Quick-Preview Popover (card-preview-popover.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4309",
+    "published_at": "2026-12-21T06:45:01.894Z"
+  },
+  {
+    "number": 4310,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Card Thumbnail Fallback Shimmer (card-thumb-fallback-banner.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4310",
+    "published_at": "2026-12-21T06:45:07.910Z"
+  },
+  {
+    "number": 4311,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Catalog Duration Sort Controls (catalog-duration-sort.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4311",
+    "published_at": "2026-12-21T06:45:13.503Z"
+  },
+  {
+    "number": 4312,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Play-Frequency Sort Controls (catalog-play-frequency-sort.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4312",
+    "published_at": "2026-12-21T06:45:19.087Z"
   }
 ]
