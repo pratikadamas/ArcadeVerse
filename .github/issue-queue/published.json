@@ -9844,5 +9844,65 @@
     "title": "[Redesign/UI]: Restyle Footer Bottom Utility Strip & Admin Banner For Balanced Mobile & Desktop Wrapping",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4504",
     "published_at": "2026-12-21T18:02:30.408Z"
+  },
+  {
+    "number": 4505,
+    "title": "[Redesign/UI]: Upgrade Hall of Fame Podium Visual Balance & Contributor Tier Badge Readability in leaderboard.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4505",
+    "published_at": "2026-12-21T18:03:12.192Z"
+  },
+  {
+    "number": 4506,
+    "title": "[Redesign/UI]: Improve docs.html & faqs.html Reading Layout, Code Block Overflow & Sticky Navigation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4506",
+    "published_at": "2026-12-21T18:03:17.706Z"
+  },
+  {
+    "number": 4508,
+    "title": "[Redesign/UI]: Align contributing.html, code-of-conduct.html, terms.html & privacy.html Visual Styling With Main Design System",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4508",
+    "published_at": "2026-12-21T18:03:23.267Z"
+  },
+  {
+    "number": 4509,
+    "title": "[Redesign/UI]: Enhance 404.html & embed.html Minimal Framing, Aspect Scaling & Fallback Navigation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4509",
+    "published_at": "2026-12-21T18:03:28.789Z"
+  },
+  {
+    "number": 4510,
+    "title": "[Fix/UI]: Make Ambient Background Grid, Glow Orbs & Gravitational Lensing Non-Intrusive Behind Card Content",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4510",
+    "published_at": "2026-12-21T18:03:34.322Z"
+  },
+  {
+    "number": 4511,
+    "title": "[Perf/Frontend]: Consolidate & Defer Non-Critical CSS Links in index.html to Eliminate Render-Blocking Chain",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4511",
+    "published_at": "2026-12-21T18:03:39.782Z"
+  },
+  {
+    "number": 4512,
+    "title": "[Perf/Frontend]: Defer Non-Critical Overlay JS Scripts in index.html to Speed Up First Contentful Interactive State",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4512",
+    "published_at": "2026-12-21T18:03:45.266Z"
+  },
+  {
+    "number": 4513,
+    "title": "[Redesign/UX]: Polish '#a11y-hub' Accessibility Drawer Visual Layout, Toggles & Active Badge Indicators",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4513",
+    "published_at": "2026-12-21T18:03:50.822Z"
+  },
+  {
+    "number": 4514,
+    "title": "[Redesign/UX]: Polish Theme Studio Modal Preview Grid & Live Contrast Badge Styling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4514",
+    "published_at": "2026-12-21T18:03:56.361Z"
+  },
+  {
+    "number": 4515,
+    "title": "[Redesign/UX]: Polish Search Autocomplete Dropdown Spacing, Highlight Badges & Keyboard Active Item Contrast",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4515",
+    "published_at": "2026-12-21T18:04:01.884Z"
   }
 ]
