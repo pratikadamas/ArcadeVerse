@@ -9424,5 +9424,65 @@
     "title": "[Fix/Perf]: Load Seasonal assets/css/halloween.css Conditionally Instead of Unconditionally in index.html",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4402",
     "published_at": "2026-12-21T08:15:08.277Z"
+  },
+  {
+    "number": 4403,
+    "title": "[Fix/Perf]: Eliminate Blocking document.write() Calls in embed.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4403",
+    "published_at": "2026-12-21T08:15:42.237Z"
+  },
+  {
+    "number": 4404,
+    "title": "[Fix/HTML]: Remove Duplicate Theme & Font Links in docs.html <head>",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4404",
+    "published_at": "2026-12-21T08:15:47.747Z"
+  },
+  {
+    "number": 4405,
+    "title": "[Fix/HTML]: Deduplicate Assets & Clean External Dependency Loading in leaderboard.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4405",
+    "published_at": "2026-12-21T08:15:53.297Z"
+  },
+  {
+    "number": 4406,
+    "title": "[Fix/HTML]: Add Missing Canonical, OpenGraph & Twitter Metadata in Documentation & FAQs Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4406",
+    "published_at": "2026-12-21T08:15:58.923Z"
+  },
+  {
+    "number": 4407,
+    "title": "[Fix/HTML]: Add Missing Canonical, OpenGraph & Twitter Metadata in Contributing & Code of Conduct Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4407",
+    "published_at": "2026-12-21T08:16:04.541Z"
+  },
+  {
+    "number": 4408,
+    "title": "[Fix/HTML]: Add Missing Canonical, OpenGraph & Twitter Metadata in Privacy Policy & Terms of Service Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4408",
+    "published_at": "2026-12-21T08:16:10.121Z"
+  },
+  {
+    "number": 4409,
+    "title": "[Fix/HTML]: Clean Duplicate Google Fonts Preconnect & Pin CDN Script on 404.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4409",
+    "published_at": "2026-12-21T08:16:15.624Z"
+  },
+  {
+    "number": 4410,
+    "title": "[Fix/Perf]: Convert Blocking Google Fonts Stylesheets to Non-Blocking Swap Loading Across Hub HTML Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4410",
+    "published_at": "2026-12-21T08:16:21.241Z"
+  },
+  {
+    "number": 4411,
+    "title": "[Fix/Perf]: Pin & Defer External unpkg.com/lucide@latest Scripts with Offline Fallback Across All 9 Hub HTML Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4411",
+    "published_at": "2026-12-21T08:16:26.870Z"
+  },
+  {
+    "number": 4412,
+    "title": "[Fix/Perf]: Avoid Eager Full-Document lucide.createIcons() Re-Scans & Permanent will-change GPU Layers in app.js and virtual-grid.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4412",
+    "published_at": "2026-12-21T08:16:32.894Z"
   }
 ]
