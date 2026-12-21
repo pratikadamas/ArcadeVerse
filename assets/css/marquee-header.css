@@ -496,3 +496,13 @@
 .arcade-marquee-frame.is-paused .marquee-badge-dot {
   animation-play-state: paused !important;
 }
+
+/* Fix 'AUDIO SYNTH' / 'SYNTH LIVE' spacing collision (#4487) */
+#arcade-cabinet-marquee .waveform-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
