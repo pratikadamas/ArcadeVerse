@@ -9544,5 +9544,65 @@
     "title": "[Fix/Tests]: Wire Accessibility Test Suites (Live Announcer, Sound Captions, Reading Ruler, Focus Ring & Jump Menu) Into CI",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4422",
     "published_at": "2026-12-21T08:17:55.722Z"
+  },
+  {
+    "number": 4423,
+    "title": "[Fix/Tests]: Wire Catalog Search, Autocomplete, Filter & Playlist Share Tests Into CI Test Pipeline",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4423",
+    "published_at": "2026-12-21T08:18:28.112Z"
+  },
+  {
+    "number": 4424,
+    "title": "[Fix/Tests]: Strip Leading UTF-8 BOM (0xEF 0xBB 0xBF) Across Existing assets/js/, assets/css/ & scripts/ Modules",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4424",
+    "published_at": "2026-12-21T08:18:33.684Z"
+  },
+  {
+    "number": 4425,
+    "title": "[Fix/CI]: Add Automated HTML Integrity Check for Duplicate Links, Untyped Buttons & Missing alt/noopener Attributes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4425",
+    "published_at": "2026-12-21T08:18:39.237Z"
+  },
+  {
+    "number": 4426,
+    "title": "[Fix/Tooling]: Fix Test Runner Architecture in package.json Using Glob/Directory Discovery Script",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4426",
+    "published_at": "2026-12-21T08:18:44.788Z"
+  },
+  {
+    "number": 4427,
+    "title": "[Bug/JS]: Fix Missing Modal Escape/Focus-Trap, Button Types & Outdated Prefix Whitelist in assets/js/storage-manager.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4427",
+    "published_at": "2026-12-21T08:18:50.288Z"
+  },
+  {
+    "number": 4428,
+    "title": "[Bug/UI]: Integrate Semantic CSS Z-Index Scale Variables Directly Into style.css, a11y-engine.css & mobile-dock.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4428",
+    "published_at": "2026-12-21T08:18:55.814Z"
+  },
+  {
+    "number": 4429,
+    "title": "[Bug/UI]: Enable 3D Card Perspective & Prevent Milestone Badge Clipping Directly in card-flip-manual.css & play-milestones.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4429",
+    "published_at": "2026-12-21T08:19:01.501Z"
+  },
+  {
+    "number": 4430,
+    "title": "[Bug/A11y]: Add Focus Trap, Escape Key Handler & Light-Theme Contrast to #backup-restore-modal in index.html, style.css & app.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4430",
+    "published_at": "2026-12-21T08:19:07.170Z"
+  },
+  {
+    "number": 4431,
+    "title": "[Bug/UI]: Repair #back-to-top-btn Visibility & Light-Theme Docs Viewport Scroll Container in docs.html & pages.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4431",
+    "published_at": "2026-12-21T08:19:12.784Z"
+  },
+  {
+    "number": 4432,
+    "title": "[Bug/JS]: Guard Duplicate Stylesheet Injection & Stale Registry Fallback in pwa-cache-prewarmer.js and network-detector.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4432",
+    "published_at": "2026-12-21T08:19:18.368Z"
   }
 ]
