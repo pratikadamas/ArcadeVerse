@@ -9364,5 +9364,65 @@
     "title": "[Fix/Perf]: Add { passive: true } Scroll & RAF-Coalesced Resize in assets/js/visualviewport-safe-modal.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4392",
     "published_at": "2026-12-21T08:13:43.709Z"
+  },
+  {
+    "number": 4393,
+    "title": "[Fix/Perf]: Add { passive: true } Scroll & RAF Throttle in assets/js/category-scroll.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4393",
+    "published_at": "2026-12-21T08:14:17.529Z"
+  },
+  {
+    "number": 4394,
+    "title": "[Fix/Perf]: Mark Dual-Pane Scroll Sync Passive & Guard Re-Entrant Scroll in json-structural-diff.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4394",
+    "published_at": "2026-12-21T08:14:23.059Z"
+  },
+  {
+    "number": 4395,
+    "title": "[Bug/PWA]: Unify manifest.json vs manifest.webmanifest Across contributing.html & code-of-conduct.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4395",
+    "published_at": "2026-12-21T08:14:28.743Z"
+  },
+  {
+    "number": 4396,
+    "title": "[Bug/PWA]: Update Outdated '118+ arcade games' Shortcut Copy in manifest.webmanifest and manifest.json",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4396",
+    "published_at": "2026-12-21T08:14:34.561Z"
+  },
+  {
+    "number": 4397,
+    "title": "[Bug/PWA]: Fix Offline Navigation Fallback Routing in sw.js for Secondary Hub Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4397",
+    "published_at": "2026-12-21T08:14:40.096Z"
+  },
+  {
+    "number": 4398,
+    "title": "[Bug/PWA]: Include GAME_VAULT_CACHE Cleanup & Quota Bound in sw.js AV_EVICT_GAME_CACHES",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4398",
+    "published_at": "2026-12-21T08:14:45.992Z"
+  },
+  {
+    "number": 4399,
+    "title": "[Fix/Perf]: Audit & Update sw.js SHELL_ASSETS Precache List for Offline Hub Styling Parity",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4399",
+    "published_at": "2026-12-21T08:14:51.534Z"
+  },
+  {
+    "number": 4400,
+    "title": "[Fix/Perf]: Replace Dynamic Script Injection of pwa-cache-prewarmer.js in assets/js/app.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4400",
+    "published_at": "2026-12-21T08:14:57.119Z"
+  },
+  {
+    "number": 4401,
+    "title": "[Fix/Perf]: Reduce Render-Blocking CSS Chain (69 Stylesheets) in index.html <head>",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4401",
+    "published_at": "2026-12-21T08:15:02.792Z"
+  },
+  {
+    "number": 4402,
+    "title": "[Fix/Perf]: Load Seasonal assets/css/halloween.css Conditionally Instead of Unconditionally in index.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4402",
+    "published_at": "2026-12-21T08:15:08.277Z"
   }
 ]
