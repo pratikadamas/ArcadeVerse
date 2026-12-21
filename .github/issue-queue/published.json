@@ -9484,5 +9484,65 @@
     "title": "[Fix/Perf]: Avoid Eager Full-Document lucide.createIcons() Re-Scans & Permanent will-change GPU Layers in app.js and virtual-grid.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4412",
     "published_at": "2026-12-21T08:16:32.894Z"
+  },
+  {
+    "number": 4413,
+    "title": "[Fix/CI]: Fix Validate Manifests Workflow Failing npm ci Due to Missing package-lock.json",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4413",
+    "published_at": "2026-12-21T08:17:04.508Z"
+  },
+  {
+    "number": 4414,
+    "title": "[Fix/CI]: Expand .github/workflows/lighthouse.yml & .lighthouserc.json Audit Beyond index.html and leaderboard.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4414",
+    "published_at": "2026-12-21T08:17:10.135Z"
+  },
+  {
+    "number": 4415,
+    "title": "[Fix/Tooling]: Strip or Fail Clearly on UTF-8 BOM (\\uFEFF) in scripts/validate-games.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4415",
+    "published_at": "2026-12-21T08:17:15.781Z"
+  },
+  {
+    "number": 4416,
+    "title": "[Fix/Tooling]: Handle UTF-8 BOM & Abort Compilation on Broken game.json in scripts/build-registry.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4416",
+    "published_at": "2026-12-21T08:17:21.444Z"
+  },
+  {
+    "number": 4417,
+    "title": "[Fix/Tooling]: Strengthen scripts/verify-registry-integrity.js Orphan Detection, BOM Guard & Metadata Hash Coverage",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4417",
+    "published_at": "2026-12-21T08:17:27.289Z"
+  },
+  {
+    "number": 4418,
+    "title": "[Fix/Tooling]: Sync LUCIDE_ICON_WHITELIST & Guarantee BOM-Free UTF-8 Writes in scripts/create-game.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4418",
+    "published_at": "2026-12-21T08:17:33.062Z"
+  },
+  {
+    "number": 4419,
+    "title": "[Fix/Tooling]: Expand Syntax & Payload Verification Scope in scripts/verify-catalog-syntax.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4419",
+    "published_at": "2026-12-21T08:17:38.887Z"
+  },
+  {
+    "number": 4420,
+    "title": "[Fix/Tests]: Wire Existing Unexecuted Feature Test Scripts Defined in package.json Into npm test",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4420",
+    "published_at": "2026-12-21T08:17:44.427Z"
+  },
+  {
+    "number": 4421,
+    "title": "[Fix/Tests]: Run Service Worker Tests (npm run test:sw) & Registry Integrity (npm run verify:integrity) During npm test",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4421",
+    "published_at": "2026-12-21T08:17:50.098Z"
+  },
+  {
+    "number": 4422,
+    "title": "[Fix/Tests]: Wire Accessibility Test Suites (Live Announcer, Sound Captions, Reading Ruler, Focus Ring & Jump Menu) Into CI",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4422",
+    "published_at": "2026-12-21T08:17:55.722Z"
   }
 ]
