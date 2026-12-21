@@ -9724,5 +9724,65 @@
     "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 18: tower-jacking .. windlass-brake)",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4452",
     "published_at": "2026-12-21T08:22:17.083Z"
+  },
+  {
+    "number": 4485,
+    "title": "[Redesign/UI]: Replace Clashing Permanent Marker & Cambria Math Typography With Cohesive Geometric System Stack",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4485",
+    "published_at": "2026-12-21T18:00:16.076Z"
+  },
+  {
+    "number": 4486,
+    "title": "[Redesign/UI]: Add Compact Collapsible Toggle to Marquee Banner So Hero CTA Fits Above the Fold at 1440x900",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4486",
+    "published_at": "2026-12-21T18:00:21.589Z"
+  },
+  {
+    "number": 4487,
+    "title": "[Fix/UI]: Fix 'AUDIO SYNTHSYNTH LIVE' Text Collision in Marquee Waveform Header",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4487",
+    "published_at": "2026-12-21T18:00:27.172Z"
+  },
+  {
+    "number": 4488,
+    "title": "[Fix/Responsive]: Eliminate Horizontal Overflow on Mobile 390px Viewports Across Marquee, Hero & Navbar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4488",
+    "published_at": "2026-12-21T18:00:32.864Z"
+  },
+  {
+    "number": 4489,
+    "title": "[Redesign/UI]: Consolidate Overflowing Hero CTA Row & Token/Ticket Pills Into Two Clean Hierarchy Tiers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4489",
+    "published_at": "2026-12-21T18:00:38.525Z"
+  },
+  {
+    "number": 4490,
+    "title": "[Fix/UI]: Sync Hero Fallback Stat Counts (124 Games / 48 Contributors) With Live Registry Before Hydration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4490",
+    "published_at": "2026-12-21T18:00:44.013Z"
+  },
+  {
+    "number": 4491,
+    "title": "[Redesign/UI]: Collapse Redundant Secondary Tag, Multi-Tag & Facet Filter Strips Into an Expandable Advanced Filter Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4491",
+    "published_at": "2026-12-21T18:00:49.576Z"
+  },
+  {
+    "number": 4492,
+    "title": "[Fix/UI]: Deduplicate Repeated Favorites & Touch Ready Pills Between Category Tabs and Secondary Tag Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4492",
+    "published_at": "2026-12-21T18:00:55.044Z"
+  },
+  {
+    "number": 4493,
+    "title": "[Fix/UI]: Align 'Random Spin', 'Playlists', and 'Fresh Additions' Inline With Their Toolbars Without Orphan Wrapping",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4493",
+    "published_at": "2026-12-21T18:01:00.577Z"
+  },
+  {
+    "number": 4494,
+    "title": "[Redesign/UI]: Relocate Full-Width 'Offline Game Vault' Banner From Main Catalog Flow Into Navbar Storage Modal / Compact Chip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4494",
+    "published_at": "2026-12-21T18:01:06.081Z"
   }
 ]
