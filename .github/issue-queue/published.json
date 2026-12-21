@@ -8944,5 +8944,65 @@
     "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Game Modal Fullscreen Layout (modal-fullscreen.css)",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4322",
     "published_at": "2026-12-21T06:46:46.199Z"
+  },
+  {
+    "number": 4323,
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Responsive Breakpoints Stylesheet (mobile-responsive.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4323",
+    "published_at": "2026-12-21T06:47:22.019Z"
+  },
+  {
+    "number": 4324,
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Sound Engine HUD & Controls (sound-engine.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4324",
+    "published_at": "2026-12-21T06:47:27.453Z"
+  },
+  {
+    "number": 4325,
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Amber Terminal Retro Theme (theme-amber-terminal.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4325",
+    "published_at": "2026-12-21T06:47:32.965Z"
+  },
+  {
+    "number": 4326,
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Apple II Retro Theme Overrides (theme-apple-ii.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4326",
+    "published_at": "2026-12-21T06:47:38.477Z"
+  },
+  {
+    "number": 4327,
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Ticket & Token Dispenser HUD Layers (z-index 2147483000)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4327",
+    "published_at": "2026-12-21T06:47:44.034Z"
+  },
+  {
+    "number": 4328,
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Tab-Order Audit Overlay & Bug Report Widget (z-index 99990-1000000)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4328",
+    "published_at": "2026-12-21T06:47:49.498Z"
+  },
+  {
+    "number": 4329,
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Share Modal & Keyboard Shortcut Legend Stack (z-index 99999-999999)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4329",
+    "published_at": "2026-12-21T06:47:54.931Z"
+  },
+  {
+    "number": 4330,
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Contributor Compare & Exit Confirmation Modals (z-index 100000)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4330",
+    "published_at": "2026-12-21T06:48:00.390Z"
+  },
+  {
+    "number": 4331,
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Screenshot Lightbox & Skip-Link Layer Priority (z-index 100001-999999)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4331",
+    "published_at": "2026-12-21T06:48:05.884Z"
+  },
+  {
+    "number": 4332,
+    "title": "[Bug/UI]: Normalize Unbounded Z-Index Layering in Audio Captions & Volume Hotkeys Overlay Stacking (z-index 10080-10090)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4332",
+    "published_at": "2026-12-21T06:48:11.319Z"
   }
 ]
