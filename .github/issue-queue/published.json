@@ -8884,5 +8884,65 @@
     "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Play-Frequency Sort Controls (catalog-play-frequency-sort.css)",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4312",
     "published_at": "2026-12-21T06:45:19.087Z"
+  },
+  {
+    "number": 4313,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Quick-Pin Slots Bar (catalog-quick-pin-slots.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4313",
+    "published_at": "2026-12-21T06:45:56.381Z"
+  },
+  {
+    "number": 4314,
+    "title": "[Fix/CSS]: Add Light-Theme Contrast Overrides to Release-Era Filter Chips (catalog-release-era-chips.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4314",
+    "published_at": "2026-12-21T06:46:01.915Z"
+  },
+  {
+    "number": 4315,
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Alphabetical Index Rail & Contributor Compare Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4315",
+    "published_at": "2026-12-21T06:46:07.424Z"
+  },
+  {
+    "number": 4316,
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Empty Favorites Starter & Exit Confirmation Backdrop",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4316",
+    "published_at": "2026-12-21T06:46:13.003Z"
+  },
+  {
+    "number": 4317,
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Sweep-Line & Delaunay Geometry Visualizer Glass Overlays",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4317",
+    "published_at": "2026-12-21T06:46:18.488Z"
+  },
+  {
+    "number": 4318,
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Boids Flocking & Cellular Automata Overlay Panels",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4318",
+    "published_at": "2026-12-21T06:46:23.998Z"
+  },
+  {
+    "number": 4319,
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Cloth Physics & Audio Resume Banner Glass Panels",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4319",
+    "published_at": "2026-12-21T06:46:29.486Z"
+  },
+  {
+    "number": 4320,
+    "title": "[Fix/CSS]: Add -webkit-backdrop-filter Safari Prefix & Fallback in Flat-Borders Override & Barnes-Hut Galaxy Glass Panel",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4320",
+    "published_at": "2026-12-21T06:46:35.181Z"
+  },
+  {
+    "number": 4321,
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Catalog Grid/List View Toggle (catalog-view-toggle.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4321",
+    "published_at": "2026-12-21T06:46:40.732Z"
+  },
+  {
+    "number": 4322,
+    "title": "[Fix/CSS]: Reduce Specificity-Breaking !important Rules in Game Modal Fullscreen Layout (modal-fullscreen.css)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4322",
+    "published_at": "2026-12-21T06:46:46.199Z"
   }
 ]
