@@ -43,6 +43,14 @@
   
   --font-body: 'Cambria Math', Cambria, Georgia, serif;
   --font-display: 'Permanent Marker', cursive, sans-serif;
+
+  /* Semantic Z-Index Stacking Scale (#4428) */
+  --z-navbar: 1000;
+  --z-dock: 1020;
+  --z-drawer: 1080;
+  --z-toast: 1120;
+  --z-modal: 1200;
+  --z-critical-dialog: 1300;
   --font-heading: 'Permanent Marker', cursive, sans-serif;
   --font-code: 'JetBrains Mono', monospace;
   
