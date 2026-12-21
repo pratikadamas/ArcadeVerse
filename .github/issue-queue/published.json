@@ -9904,5 +9904,65 @@
     "title": "[Redesign/UX]: Polish Search Autocomplete Dropdown Spacing, Highlight Badges & Keyboard Active Item Contrast",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4515",
     "published_at": "2026-12-21T18:04:01.884Z"
+  },
+  {
+    "number": 4516,
+    "title": "[Redesign/UX]: Refine Roulette Wheel Modal ('Surprise Me!') Typography, Pointer & Spin Result Card",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4516",
+    "published_at": "2026-12-21T18:04:39.907Z"
+  },
+  {
+    "number": 4517,
+    "title": "[Redesign/UX]: Improve Card Preview Hover Popover Positioning & Smooth Entrance Without Flicker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4517",
+    "published_at": "2026-12-21T18:04:45.541Z"
+  },
+  {
+    "number": 4518,
+    "title": "[Redesign/UX]: Upgrade 'Quick Peek' Card Modal & Keyboard Shortcuts Cheatsheet Table Styling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4518",
+    "published_at": "2026-12-21T18:04:51.170Z"
+  },
+  {
+    "number": 4519,
+    "title": "[Redesign/UX]: Polish 'Recently Played' Shelf & Play Milestones Progress Strip Visual Integration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4519",
+    "published_at": "2026-12-21T18:04:56.767Z"
+  },
+  {
+    "number": 4520,
+    "title": "[Redesign/UX]: Refine List View Card Layout in Catalog Layout Switcher for Scannability",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4520",
+    "published_at": "2026-12-21T18:05:02.332Z"
+  },
+  {
+    "number": 4521,
+    "title": "[Redesign/UX]: Polish Playlist Drawer & Shareable AVPL QR Modal Visual Hierarchy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4521",
+    "published_at": "2026-12-21T18:05:07.932Z"
+  },
+  {
+    "number": 4522,
+    "title": "[Redesign/UX]: Polish Backup/Restore, Gist Cloud Sync & Hardware Bridge Modals With Consistent Header/Card Styling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4522",
+    "published_at": "2026-12-21T18:05:13.599Z"
+  },
+  {
+    "number": 4523,
+    "title": "[Redesign/UX]: Style Virtual Grid Empty Search Result Panel With Actionable One-Click Reset & Random Pick",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4523",
+    "published_at": "2026-12-21T18:05:19.191Z"
+  },
+  {
+    "number": 4524,
+    "title": "[Redesign/UX]: Improve Halloween Special Theme Transition & Banner Styling Without Clashing With Default Dark Mode",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4524",
+    "published_at": "2026-12-21T18:05:24.784Z"
+  },
+  {
+    "number": 4525,
+    "title": "[Redesign/UX]: Polish Audio Labs (`Otomata`, `Sidechain`, `Phase Vocoder`, `Rhodes`, `DTMF`, `Tube Amp`, `Chimes`) Toggle Drawer UI",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4525",
+    "published_at": "2026-12-21T18:05:30.312Z"
   }
 ]
