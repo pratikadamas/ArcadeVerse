@@ -9784,5 +9784,65 @@
     "title": "[Redesign/UI]: Relocate Full-Width 'Offline Game Vault' Banner From Main Catalog Flow Into Navbar Storage Modal / Compact Chip",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4494",
     "published_at": "2026-12-21T18:01:06.081Z"
+  },
+  {
+    "number": 4495,
+    "title": "[Redesign/UI]: Generate Procedural Category-Themed SVG Backdrop Patterns on Game Cards Instead of Uniform Empty Boxes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4495",
+    "published_at": "2026-12-21T18:01:40.593Z"
+  },
+  {
+    "number": 4496,
+    "title": "[Redesign/UI]: Polish Game Card Typography, Rating/Difficulty Pills & Hover Elevation in Virtual Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4496",
+    "published_at": "2026-12-21T18:01:46.085Z"
+  },
+  {
+    "number": 4497,
+    "title": "[Redesign/UI]: Compact Navbar 'Tools' Trigger & Group Auxiliary Utility Popovers Cleanly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4497",
+    "published_at": "2026-12-21T18:01:51.590Z"
+  },
+  {
+    "number": 4498,
+    "title": "[Fix/Mobile]: Add Bottom Safe-Area Clearance Under Mobile Dock So Footer & Cards Are Never Obscured",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4498",
+    "published_at": "2026-12-21T18:01:57.088Z"
+  },
+  {
+    "number": 4499,
+    "title": "[Redesign/UI]: Simplify Daily Arcade Mission Banner Into a Sleek Compact Strip Matching Catalog Grid Width",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4499",
+    "published_at": "2026-12-21T18:02:02.796Z"
+  },
+  {
+    "number": 4500,
+    "title": "[Redesign/UI]: Fix 'Game Modal' Topbar Wrapping & Standardize 40x40 Touch Targets on Action Buttons",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4500",
+    "published_at": "2026-12-21T18:02:08.292Z"
+  },
+  {
+    "number": 4501,
+    "title": "[Redesign/UI]: Add Smooth Shimmer Skeleton Placeholder While Games Registry Cards Render or Filter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4501",
+    "published_at": "2026-12-21T18:02:13.823Z"
+  },
+  {
+    "number": 4502,
+    "title": "[Redesign/UI]: Polish Light Theme Surface Hierarchy, Card Shadows & Pill Contrast Across All Catalog Toolbars",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4502",
+    "published_at": "2026-12-21T18:02:19.344Z"
+  },
+  {
+    "number": 4503,
+    "title": "[Redesign/UI]: Modernize 'Tools Showcase' Portal Grid Cards & Remove Redundant Outer Borders",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4503",
+    "published_at": "2026-12-21T18:02:24.850Z"
+  },
+  {
+    "number": 4504,
+    "title": "[Redesign/UI]: Restyle Footer Bottom Utility Strip & Admin Banner For Balanced Mobile & Desktop Wrapping",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4504",
+    "published_at": "2026-12-21T18:02:30.408Z"
   }
 ]
