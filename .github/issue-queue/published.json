@@ -9064,5 +9064,65 @@
     "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Daily Challenge Pulse & Spotlight Ribbon Animations",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4342",
     "published_at": "2026-12-21T06:49:34.128Z"
+  },
+  {
+    "number": 4343,
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Game Ratings Pop, Screenshot Slide-In & Trophy Spin Keyframes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4343",
+    "published_at": "2026-12-21T06:50:07.351Z"
+  },
+  {
+    "number": 4344,
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Thumbnail Shimmers & Empty-Search Fade Keyframes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4344",
+    "published_at": "2026-12-21T06:50:12.856Z"
+  },
+  {
+    "number": 4345,
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Leaderboard Modal Fade, Rank Pulse & Undo Countdown Animations",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4345",
+    "published_at": "2026-12-21T06:50:18.385Z"
+  },
+  {
+    "number": 4346,
+    "title": "[Bug/A11y]: Guard Unprotected @keyframes Animations for prefers-reduced-motion in Retro CRT Cursor-Blink & LED Theme Keyframes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4346",
+    "published_at": "2026-12-21T06:50:23.949Z"
+  },
+  {
+    "number": 4347,
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Reading Ruler & Modal FPS Badge RAF Loops",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4347",
+    "published_at": "2026-12-21T06:50:29.448Z"
+  },
+  {
+    "number": 4348,
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Gamepad Polling Loop & Hold-to-Reset Guard RAF",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4348",
+    "published_at": "2026-12-21T06:50:34.976Z"
+  },
+  {
+    "number": 4349,
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Adaptive Resolution Monitor & Frametime Profiler RAF",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4349",
+    "published_at": "2026-12-21T06:50:40.533Z"
+  },
+  {
+    "number": 4350,
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in LED Marquee Signage & Morse Code Visualizer RAF",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4350",
+    "published_at": "2026-12-21T06:50:46.103Z"
+  },
+  {
+    "number": 4351,
+    "title": "[Bug/A11y]: Pause JS requestAnimationFrame Loops on Reduced Motion & Hidden Tabs in Ambisonics 2D Panner & Fluid Smoke Canvas RAF Loops",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4351",
+    "published_at": "2026-12-21T06:50:51.630Z"
+  },
+  {
+    "number": 4352,
+    "title": "[Bug/A11y]: Add Accessible Label to #game-search-input in index.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4352",
+    "published_at": "2026-12-21T06:50:57.189Z"
   }
 ]
