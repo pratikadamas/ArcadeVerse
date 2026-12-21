@@ -9304,5 +9304,65 @@
     "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Flanger Comb & Haas Widener AudioContext Node Cleanup",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4382",
     "published_at": "2026-12-21T06:55:19.268Z"
+  },
+  {
+    "number": 4383,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Binaural Brainwave & Chiptune LFO Oscillator & Context Teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4383",
+    "published_at": "2026-12-21T08:12:52.540Z"
+  },
+  {
+    "number": 4384,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Bode Graphic EQ & LUFS Loudness Meter Audio Graph Disposal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4384",
+    "published_at": "2026-12-21T08:12:58.074Z"
+  },
+  {
+    "number": 4385,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Euclidean Rhythm & Markov Composer Timer + AudioContext Cleanup",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4385",
+    "published_at": "2026-12-21T08:13:04.071Z"
+  },
+  {
+    "number": 4386,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in UI Sound Packs & Global Sound Engine Singleton Context Disposal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4386",
+    "published_at": "2026-12-21T08:13:10.413Z"
+  },
+  {
+    "number": 4387,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Coordinate Hub ARCADEVERSE_TEARDOWN Audio Suspend When Switching or Closing Games",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4387",
+    "published_at": "2026-12-21T08:13:16.066Z"
+  },
+  {
+    "number": 4388,
+    "title": "[Fix/Perf]: Debounce Window Resize Handler in assets/js/mobile-dock.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4388",
+    "published_at": "2026-12-21T08:13:21.612Z"
+  },
+  {
+    "number": 4389,
+    "title": "[Fix/Perf]: Coalesce Resize Overflow Reflow with RAF in assets/js/navbar-priority-overflow.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4389",
+    "published_at": "2026-12-21T08:13:27.204Z"
+  },
+  {
+    "number": 4390,
+    "title": "[Fix/Perf]: Clean Up & Coalesce Resize Observer in assets/js/a11y-reading-ruler.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4390",
+    "published_at": "2026-12-21T08:13:32.677Z"
+  },
+  {
+    "number": 4391,
+    "title": "[Fix/Perf]: Debounce Passive Resize Handlers in mobile-filter-collapse.js and modal-tablet-safe.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4391",
+    "published_at": "2026-12-21T08:13:38.145Z"
+  },
+  {
+    "number": 4392,
+    "title": "[Fix/Perf]: Add { passive: true } Scroll & RAF-Coalesced Resize in assets/js/visualviewport-safe-modal.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4392",
+    "published_at": "2026-12-21T08:13:43.709Z"
   }
 ]
