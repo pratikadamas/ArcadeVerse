@@ -1,0 +1,31 @@
+﻿/* Target-Locked Circular Iris Aperture Level Wipe - Pure CSS3, zero external dependencies */
+.vfx-iris-aperture-wipe-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.vfx-iris-aperture-wipe-layer.is-active {
+  opacity: 1;
+}
+.vfx-iris-aperture-wipe-node {
+  position: absolute;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.vfx-iris-aperture-wipe-accent {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(245, 158, 11, 0.35));
+  border: 1px solid rgba(248, 250, 252, 0.18);
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vfx-iris-aperture-wipe-layer,
+  .vfx-iris-aperture-wipe-node {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
