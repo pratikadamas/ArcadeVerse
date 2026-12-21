@@ -9244,5 +9244,65 @@
     "title": "[Bug/JS]: Add AbortController Timeouts & Safe Non-2xx Handling to fetch() in leaderboard.js and trophy-card.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4372",
     "published_at": "2026-12-21T06:53:53.698Z"
+  },
+  {
+    "number": 4373,
+    "title": "[Fix/Security]: Remove Prohibited Raw Unicode Emojis in contributing.html, arcade-punchcard.js & challenge-deep-link.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4373",
+    "published_at": "2026-12-21T06:54:30.071Z"
+  },
+  {
+    "number": 4374,
+    "title": "[Bug/JS]: Modernize Deprecated document.execCommand('copy') Fallback in Core App & Hall of Fame Clipboard Copy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4374",
+    "published_at": "2026-12-21T06:54:35.548Z"
+  },
+  {
+    "number": 4375,
+    "title": "[Bug/JS]: Modernize Deprecated document.execCommand('copy') Fallback in Game Link Share & Embed Snippet Copy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4375",
+    "published_at": "2026-12-21T06:54:41.022Z"
+  },
+  {
+    "number": 4376,
+    "title": "[Bug/JS]: Modernize Deprecated document.execCommand('copy') Fallback in ASCII Art Export & Theme CSS Clipboard Copy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4376",
+    "published_at": "2026-12-21T06:54:46.495Z"
+  },
+  {
+    "number": 4377,
+    "title": "[Bug/JS]: Gate Runtime console.log Diagnostics in assets/js/app.js and assets/js/arcadeverse-sdk.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4377",
+    "published_at": "2026-12-21T06:54:51.953Z"
+  },
+  {
+    "number": 4378,
+    "title": "[Bug/JS]: Remove Stray console.log Output in assets/js/bsp-dungeon-fov.js and sw.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4378",
+    "published_at": "2026-12-21T06:54:57.413Z"
+  },
+  {
+    "number": 4379,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in ArcadeAudio Engine AudioContext Teardown & Tab Visibility Suspend/Resume",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4379",
+    "published_at": "2026-12-21T06:55:02.846Z"
+  },
+  {
+    "number": 4380,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Card Flip & Card Hover AudioContext Leak Cleanup",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4380",
+    "published_at": "2026-12-21T06:55:08.371Z"
+  },
+  {
+    "number": 4381,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Roulette Picker & Slot Reel AudioContext Resource Teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4381",
+    "published_at": "2026-12-21T06:55:13.826Z"
+  },
+  {
+    "number": 4382,
+    "title": "[Fix/Audio]: Implement Lifecycle Close & Visibility Suspend in Flanger Comb & Haas Widener AudioContext Node Cleanup",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4382",
+    "published_at": "2026-12-21T06:55:19.268Z"
   }
 ]
