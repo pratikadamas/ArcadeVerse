@@ -9184,5 +9184,65 @@
     "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Achievement Toast Engine & Bug Report Widget",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4362",
     "published_at": "2026-12-21T06:52:32.228Z"
+  },
+  {
+    "number": 4363,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Marathon Mode HUD/Overlay & Loyalty Punchcard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4363",
+    "published_at": "2026-12-21T06:53:04.473Z"
+  },
+  {
+    "number": 4364,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Category Jump Drawer & Breakdown Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4364",
+    "published_at": "2026-12-21T06:53:09.936Z"
+  },
+  {
+    "number": 4365,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Modal Controls Strip & Network Status Badge",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4365",
+    "published_at": "2026-12-21T06:53:15.404Z"
+  },
+  {
+    "number": 4366,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Keyboard Shortcut Legend & Leaderboard Jump-Me Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4366",
+    "published_at": "2026-12-21T06:53:20.857Z"
+  },
+  {
+    "number": 4367,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in BSP Dungeon FOV & CHIP-8 Telemetry Overlays",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4367",
+    "published_at": "2026-12-21T06:53:26.342Z"
+  },
+  {
+    "number": 4368,
+    "title": "[Fix/Security]: Add rel=\"noopener noreferrer\" to External target=\"_blank\" Links in index.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4368",
+    "published_at": "2026-12-21T06:53:31.868Z"
+  },
+  {
+    "number": 4369,
+    "title": "[Fix/Security]: Add rel=\"noopener noreferrer\" to External Links in code-of-conduct.html, contributing.html & leaderboard.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4369",
+    "published_at": "2026-12-21T06:53:37.365Z"
+  },
+  {
+    "number": 4370,
+    "title": "[Fix/Security]: Remove CSP-Violating Inline Event Handlers in leaderboard.html and assets/js/shortcut-legend.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4370",
+    "published_at": "2026-12-21T06:53:42.814Z"
+  },
+  {
+    "number": 4371,
+    "title": "[Bug/JS]: Add AbortController Fetch Timeouts & Error Recovery in assets/js/gist-cloud-sync.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4371",
+    "published_at": "2026-12-21T06:53:48.272Z"
+  },
+  {
+    "number": 4372,
+    "title": "[Bug/JS]: Add AbortController Timeouts & Safe Non-2xx Handling to fetch() in leaderboard.js and trophy-card.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4372",
+    "published_at": "2026-12-21T06:53:53.698Z"
   }
 ]
