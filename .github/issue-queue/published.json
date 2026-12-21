@@ -9664,5 +9664,65 @@
     "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 08: lebus-spooler .. madder-vat)",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4442",
     "published_at": "2026-12-21T08:20:41.011Z"
+  },
+  {
+    "number": 4443,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 4 Flagged Games (Batch 09: maple-evaporator .. picket-fence)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4443",
+    "published_at": "2026-12-21T08:21:27.061Z"
+  },
+  {
+    "number": 4444,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 10: pillar-drilling .. pinning-barrel)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4444",
+    "published_at": "2026-12-21T08:21:32.678Z"
+  },
+  {
+    "number": 4445,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 11: plow-furrow .. press-proof)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4445",
+    "published_at": "2026-12-21T08:21:38.367Z"
+  },
+  {
+    "number": 4446,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 12: pulleys-reeving .. reed-organ)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4446",
+    "published_at": "2026-12-21T08:21:43.897Z"
+  },
+  {
+    "number": 4447,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 13: river-ferries .. salt-bittern)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4447",
+    "published_at": "2026-12-21T08:21:49.439Z"
+  },
+  {
+    "number": 4448,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 14: salt-pans .. scythe-peening)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4448",
+    "published_at": "2026-12-21T08:21:54.942Z"
+  },
+  {
+    "number": 4449,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 15: sextant-shot .. sluice-placer)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4449",
+    "published_at": "2026-12-21T08:22:00.416Z"
+  },
+  {
+    "number": 4450,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 16: spillway-jump .. tallow-dipping)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4450",
+    "published_at": "2026-12-21T08:22:05.995Z"
+  },
+  {
+    "number": 4451,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 17: tide-mill .. torch-brazing)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4451",
+    "published_at": "2026-12-21T08:22:11.527Z"
+  },
+  {
+    "number": 4452,
+    "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 18: tower-jacking .. windlass-brake)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4452",
+    "published_at": "2026-12-21T08:22:17.083Z"
   }
 ]
