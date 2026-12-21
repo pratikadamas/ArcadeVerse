@@ -9124,5 +9124,65 @@
     "title": "[Bug/A11y]: Add Accessible Label to #game-search-input in index.html",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4352",
     "published_at": "2026-12-21T06:50:57.189Z"
+  },
+  {
+    "number": 4353,
+    "title": "[Bug/A11y]: Add Missing img alt Attributes & button type Attributes in code-of-conduct.html and contributing.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4353",
+    "published_at": "2026-12-21T06:51:42.949Z"
+  },
+  {
+    "number": 4354,
+    "title": "[Bug/A11y]: Add type=\"button\", aria-pressed & Accordion aria-expanded Semantics in faqs.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4354",
+    "published_at": "2026-12-21T06:51:48.387Z"
+  },
+  {
+    "number": 4355,
+    "title": "[Bug/A11y]: Fix Missing button type, Switch Tab ARIA & Nav Current State in leaderboard.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4355",
+    "published_at": "2026-12-21T06:51:53.863Z"
+  },
+  {
+    "number": 4356,
+    "title": "[Bug/A11y]: Standardize Mobile Drawer <nav> Landmarks & Copy/Theme Button Types Across docs.html, privacy.html, terms.html & 404.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4356",
+    "published_at": "2026-12-21T06:51:59.348Z"
+  },
+  {
+    "number": 4357,
+    "title": "[Bug/A11y]: Add Escape Dismissal, Focus Trap & Button Types to ShortcutLegendOverlay in assets/js/shortcut-legend.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4357",
+    "published_at": "2026-12-21T06:52:04.802Z"
+  },
+  {
+    "number": 4358,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Author Spotlight Pill & Contributor Profile Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4358",
+    "published_at": "2026-12-21T06:52:10.252Z"
+  },
+  {
+    "number": 4359,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Empty Favorites Starter & Saved Filter Presets",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4359",
+    "published_at": "2026-12-21T06:52:15.718Z"
+  },
+  {
+    "number": 4360,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Filter Summary Banner & Alpha Range Chips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4360",
+    "published_at": "2026-12-21T06:52:21.227Z"
+  },
+  {
+    "number": 4361,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Interactive Tour Guide & Daily Challenge Card",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4361",
+    "published_at": "2026-12-21T06:52:26.707Z"
+  },
+  {
+    "number": 4362,
+    "title": "[Fix/Security]: Escape Dynamic Interpolations & Replace Raw innerHTML Sinks in Achievement Toast Engine & Bug Report Widget",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4362",
+    "published_at": "2026-12-21T06:52:32.228Z"
   }
 ]
