@@ -10024,5 +10024,65 @@
     "title": "[Fix/UX]: Improve Search Clear Button, Sort Select Focus Styling & Live Results Count Readability",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4535",
     "published_at": "2026-12-21T18:07:05.498Z"
+  },
+  {
+    "number": 4536,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acoustic-echo_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4536",
+    "published_at": "2026-12-21T18:07:47.733Z"
+  },
+  {
+    "number": 4537,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acoustic-fork_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4537",
+    "published_at": "2026-12-21T18:07:53.253Z"
+  },
+  {
+    "number": 4538,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acousto-buoy_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4538",
+    "published_at": "2026-12-21T18:07:58.742Z"
+  },
+  {
+    "number": 4539,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/airlock-valve_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4539",
+    "published_at": "2026-12-21T18:08:04.234Z"
+  },
+  {
+    "number": 4540,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/altimeter-aneroid_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4540",
+    "published_at": "2026-12-21T18:08:09.729Z"
+  },
+  {
+    "number": 4541,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/altimeter-baric_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4541",
+    "published_at": "2026-12-21T18:08:15.328Z"
+  },
+  {
+    "number": 4542,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/anchor-drop_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4542",
+    "published_at": "2026-12-21T18:08:20.873Z"
+  },
+  {
+    "number": 4543,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/anemometer-watch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4543",
+    "published_at": "2026-12-21T18:08:26.374Z"
+  },
+  {
+    "number": 4544,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/annealing-lehr_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4544",
+    "published_at": "2026-12-21T18:08:32.046Z"
+  },
+  {
+    "number": 4545,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/apogee-kick_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4545",
+    "published_at": "2026-12-21T18:08:37.557Z"
   }
 ]
