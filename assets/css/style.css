@@ -13986,3 +13986,42 @@ html.light-mode #hero-marathon-btn {
   flex: 0 0 auto;
   white-space: nowrap;
 }
+
+/* Procedural Category-Themed Geometric SVG Backdrop Patterns (#4495) */
+.game-card .game-thumb {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.14), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.06) 0 1px, transparent 1px 14px);
+}
+.game-card[data-category="Puzzle"] .game-thumb,
+.game-card[data-category="puzzle"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.22), transparent 55%),
+    linear-gradient(rgba(167, 139, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.08) 1px, transparent 1px);
+  background-size: auto, 18px 18px, 18px 18px;
+}
+.game-card[data-category="Action"] .game-thumb,
+.game-card[data-category="action"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 25% 75%, rgba(244, 63, 94, 0.22), transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(244, 63, 94, 0.08) 0 2px, transparent 2px 12px);
+}
+.game-card[data-category="Strategy"] .game-thumb,
+.game-card[data-category="strategy"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.22), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(16, 185, 129, 0.08) 0 1px, transparent 1px 16px);
+}
+.game-card[data-category="Rhythm"] .game-thumb,
+.game-card[data-category="rhythm"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.22), transparent 60%),
+    repeating-radial-gradient(circle, rgba(245, 158, 11, 0.08) 0 1px, transparent 1px 12px);
+}
+.game-card[data-category="Retro"] .game-thumb,
+.game-card[data-category="retro"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(251, 146, 60, 0.22), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(251, 146, 60, 0.08) 0 1px, transparent 1px 6px);
+}
