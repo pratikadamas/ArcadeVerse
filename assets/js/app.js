@@ -8136,3 +8136,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+/* Sync Hero Stat Counts From Live Registries (#4490) */
+(function () {
+  "use strict";
+  function syncHeroStats() {
+    const games = Array.isArray(window.GAMES_REGISTRY) ? window.GAMES_REGISTRY.length : null;
+    const contribs = Array.isArray(window.CONTRIBUTORS_REGISTRY) ? window.CONTRIBUTORS_REGISTRY.length : null;
+    if (games !== null) {
+      document.querySelectorAll(".quick-stats .stat-item").forEach(function (item) {
+        const label = (item.textContent || "").toLowerCase();
+        const num = item.querySelector(".stat-value, .stat-num, strong, h3");
+        if (num && label.includes("game")) num.textContent = String(games);
+        if (num && label.includes("contributor") && contribs !== null) num.textContent = String(contribs);
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncHeroStats, { once: true });
+  } else {
+    syncHeroStats();
+  }
+})();
