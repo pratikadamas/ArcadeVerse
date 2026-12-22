@@ -10744,5 +10744,65 @@
     "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/orbital-tug_babin",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4722",
     "published_at": "2026-12-22T17:32:35.707Z"
+  },
+  {
+    "number": 4723,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/packet-storm_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4723",
+    "published_at": "2026-12-22T17:37:55.269Z"
+  },
+  {
+    "number": 4724,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/pendulum-swing_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4724",
+    "published_at": "2026-12-22T17:38:00.810Z"
+  },
+  {
+    "number": 4725,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/quantum-sokoban_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4725",
+    "published_at": "2026-12-22T17:38:06.539Z"
+  },
+  {
+    "number": 4726,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/robo-factory_mistu7debnath",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4726",
+    "published_at": "2026-12-22T17:38:12.144Z"
+  },
+  {
+    "number": 4727,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/sluice-lock_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4727",
+    "published_at": "2026-12-22T17:38:17.733Z"
+  },
+  {
+    "number": 4728,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/subspace-sonar_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4728",
+    "published_at": "2026-12-22T17:38:23.331Z"
+  },
+  {
+    "number": 4729,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/time-warp_mistu7debnath",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4729",
+    "published_at": "2026-12-22T17:38:29.084Z"
+  },
+  {
+    "number": 4730,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in bubble-burst-arena & cipher-garden",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4730",
+    "published_at": "2026-12-22T17:38:34.678Z"
+  },
+  {
+    "number": 4731,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-katana & cyber-rogue",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4731",
+    "published_at": "2026-12-22T17:38:40.292Z"
+  },
+  {
+    "number": 4732,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-runner & cyber-sudoku",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4732",
+    "published_at": "2026-12-22T17:38:45.998Z"
   }
 ]
