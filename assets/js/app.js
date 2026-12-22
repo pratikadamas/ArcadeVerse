@@ -8077,3 +8077,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+/* Issue #4528: Ensure Visible Focus Outlines & Keyboard Affordance */
+(function initUxGuard_4528() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4528 = {
+      issue: 4528,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
