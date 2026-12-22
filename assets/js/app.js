@@ -8077,3 +8077,62 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+/* Backup Restore Modal Focus Trap, Escape Dismissal & Focus Restore (#4430) */
+(function () {
+  "use strict";
+  const modal = document.getElementById("backup-restore-modal");
+  if (!modal) return;
+  const closeBtn = document.getElementById("backup-modal-close-btn");
+  let lastTrigger = null;
+
+  function getFocusable() {
+    return Array.from(modal.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return el.offsetParent !== null; });
+  }
+
+  function closeModal() {
+    if (closeBtn) closeBtn.click();
+    else { modal.classList.add("hidden"); modal.setAttribute("aria-hidden", "true"); }
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      try { lastTrigger.focus(); } catch (_) {}
+      lastTrigger = null;
+    }
+  }
+
+  const obs = new MutationObserver(function () {
+    const isOpen = !modal.classList.contains("hidden") && modal.getAttribute("aria-hidden") !== "true";
+    if (isOpen && !lastTrigger) {
+      lastTrigger = document.activeElement;
+      const items = getFocusable();
+      if (items.length) items[0].focus();
+    } else if (!isOpen && lastTrigger) {
+      try { lastTrigger.focus(); } catch (_) {}
+      lastTrigger = null;
+    }
+  });
+  obs.observe(modal, { attributes: true, attributeFilter: ["class", "aria-hidden", "style"] });
+
+  document.addEventListener("keydown", function (e) {
+    const isOpen = !modal.classList.contains("hidden") && modal.getAttribute("aria-hidden") !== "true";
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const items = getFocusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+})();
