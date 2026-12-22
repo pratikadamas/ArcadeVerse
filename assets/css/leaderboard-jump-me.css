@@ -87,3 +87,17 @@
     box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
   }
 }
+
+/* Issue #4345: Reduced-Motion Safety Overrides */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:root.a11y-reduced-motion *,
+:root.a11y-reduced-motion *::before,
+:root.a11y-reduced-motion *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
