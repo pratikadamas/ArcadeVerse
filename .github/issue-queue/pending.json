@@ -1,1 +1,962 @@
-[]
+[
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in agate-gilding, aldis-shutter, clavichord-bebung (Batch 01)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/agate-gilding_Babin123456/game.js`\n- `games/aldis-shutter_Babin123456/game.js`\n- `games/clavichord-bebung_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/agate-gilding_Babin123456/game.js`\n- `games/aldis-shutter_Babin123456/game.js`\n- `games/clavichord-bebung_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in cloisonne-frit, cog-railway, enfleurage-tray (Batch 02)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/cloisonne-frit_Babin123456/game.js`\n- `games/cog-railway_Babin123456/game.js`\n- `games/enfleurage-tray_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/cloisonne-frit_Babin123456/game.js`\n- `games/cog-railway_Babin123456/game.js`\n- `games/enfleurage-tray_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in hurdy-rosinwheel, mezzotint-rocker, nodal-chime (Batch 03)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/hurdy-rosinwheel_Babin123456/game.js`\n- `games/mezzotint-rocker_Babin123456/game.js`\n- `games/nodal-chime_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/hurdy-rosinwheel_Babin123456/game.js`\n- `games/mezzotint-rocker_Babin123456/game.js`\n- `games/nodal-chime_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in oyster-cultch, picot-tatting, pietra-dura (Batch 04)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/oyster-cultch_Babin123456/game.js`\n- `games/picot-tatting_Babin123456/game.js`\n- `games/pietra-dura_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/oyster-cultch_Babin123456/game.js`\n- `games/picot-tatting_Babin123456/game.js`\n- `games/pietra-dura_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in rail-cant, raku-tongs, seebeck-thermopile (Batch 05)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/rail-cant_Babin123456/game.js`\n- `games/raku-tongs_Babin123456/game.js`\n- `games/seebeck-thermopile_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/rail-cant_Babin123456/game.js`\n- `games/raku-tongs_Babin123456/game.js`\n- `games/seebeck-thermopile_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in shellac-polish, skerry-pilot, soxhlet-reflux (Batch 06)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/shellac-polish_Babin123456/game.js`\n- `games/skerry-pilot_Babin123456/game.js`\n- `games/soxhlet-reflux_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/shellac-polish_Babin123456/game.js`\n- `games/skerry-pilot_Babin123456/game.js`\n- `games/soxhlet-reflux_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in spindle-whirl, tadelakt-soap, timber-boom (Batch 07)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/spindle-whirl_Babin123456/game.js`\n- `games/tadelakt-soap_Babin123456/game.js`\n- `games/timber-boom_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/spindle-whirl_Babin123456/game.js`\n- `games/tadelakt-soap_Babin123456/game.js`\n- `games/timber-boom_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in timpani-lug, torricelli-cistern, torsion-gravimeter (Batch 08)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/timpani-lug_Babin123456/game.js`\n- `games/torricelli-cistern_Babin123456/game.js`\n- `games/torsion-gravimeter_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/timpani-lug_Babin123456/game.js`\n- `games/torricelli-cistern_Babin123456/game.js`\n- `games/torsion-gravimeter_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in turnspan-pier, volvelle-dial, wampum-loom (Batch 09)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/turnspan-pier_Babin123456/game.js`\n- `games/volvelle-dial_Babin123456/game.js`\n- `games/wampum-loom_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/turnspan-pier_Babin123456/game.js`\n- `games/volvelle-dial_Babin123456/game.js`\n- `games/wampum-loom_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in waterstone-honing, wicker-wale (Batch 10)",
+    "body": "## Problem\n`node scripts/validate-games.js --audit-hub --strict-assets` emits `[WARN] Window resize listener without debouncing or ArcadeVerse responsive aspect-ratio handling (#501)` for the following newly merged games:\n- `games/waterstone-honing_Babin123456/game.js`\n- `games/wicker-wale_Babin123456/game.js`\n\nUnthrottled `window.addEventListener('resize', ...)` triggers redundant layout/canvas recalculations and ignores hub `AV_RESIZE` and `ARCADEVERSE_TEARDOWN` postMessage lifecycle signals.\n\n## Proposed Fix\nWrap the resize handler in a ~120ms debounce + `requestAnimationFrame` guard, add passive listener options, and handle `window` `message` events for `AV_RESIZE` (re-fit responsive canvas bounds) and `ARCADEVERSE_TEARDOWN` (clear pending resize timers/rAF handles).\n\n## Affected Files\n- `games/waterstone-honing_Babin123456/game.js`\n- `games/wicker-wale_Babin123456/game.js`\n\n## Acceptance Criteria\n- `node scripts/validate-games.js --audit-hub --strict-assets` reports zero `#501` resize warnings for all games in this batch.\n- Responsive canvas sizing remains intact across viewport resizes and `AV_RESIZE` messages.\n- Pending timers and `requestAnimationFrame` IDs are cancelled cleanly on `ARCADEVERSE_TEARDOWN`.\n- Existing `npm test` and game validator checks pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-hex-collapse_babin",
+    "body": "## Problem\n`games/cyber-hex-collapse_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/cyber-hex-collapse_babin/game.js`\n\n## Acceptance Criteria\n- `games/cyber-hex-collapse_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-light-cycle_babin",
+    "body": "## Problem\n`games/cyber-light-cycle_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/cyber-light-cycle_babin/game.js`\n\n## Acceptance Criteria\n- `games/cyber-light-cycle_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-rogue_babin",
+    "body": "## Problem\n`games/cyber-rogue_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/cyber-rogue_babin/game.js`\n\n## Acceptance Criteria\n- `games/cyber-rogue_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/deep-sea-explorer_mistu7debnath",
+    "body": "## Problem\n`games/deep-sea-explorer_mistu7debnath/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/deep-sea-explorer_mistu7debnath/game.js`\n\n## Acceptance Criteria\n- `games/deep-sea-explorer_mistu7debnath/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/hexa-alchemist_babin",
+    "body": "## Problem\n`games/hexa-alchemist_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/hexa-alchemist_babin/game.js`\n\n## Acceptance Criteria\n- `games/hexa-alchemist_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/laser-loom_babin",
+    "body": "## Problem\n`games/laser-loom_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/laser-loom_babin/game.js`\n\n## Acceptance Criteria\n- `games/laser-loom_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/mirror-sanctum_babin",
+    "body": "## Problem\n`games/mirror-sanctum_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/mirror-sanctum_babin/game.js`\n\n## Acceptance Criteria\n- `games/mirror-sanctum_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/neon-laser-pathfinder_babin",
+    "body": "## Problem\n`games/neon-laser-pathfinder_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/neon-laser-pathfinder_babin/game.js`\n\n## Acceptance Criteria\n- `games/neon-laser-pathfinder_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/neon-precision-target_babin",
+    "body": "## Problem\n`games/neon-precision-target_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/neon-precision-target_babin/game.js`\n\n## Acceptance Criteria\n- `games/neon-precision-target_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/orbital-tug_babin",
+    "body": "## Problem\n`games/orbital-tug_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/orbital-tug_babin/game.js`\n\n## Acceptance Criteria\n- `games/orbital-tug_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/packet-storm_babin",
+    "body": "## Problem\n`games/packet-storm_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/packet-storm_babin/game.js`\n\n## Acceptance Criteria\n- `games/packet-storm_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/pendulum-swing_babin",
+    "body": "## Problem\n`games/pendulum-swing_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/pendulum-swing_babin/game.js`\n\n## Acceptance Criteria\n- `games/pendulum-swing_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/quantum-sokoban_babin",
+    "body": "## Problem\n`games/quantum-sokoban_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/quantum-sokoban_babin/game.js`\n\n## Acceptance Criteria\n- `games/quantum-sokoban_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/robo-factory_mistu7debnath",
+    "body": "## Problem\n`games/robo-factory_mistu7debnath/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/robo-factory_mistu7debnath/game.js`\n\n## Acceptance Criteria\n- `games/robo-factory_mistu7debnath/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/sluice-lock_babin",
+    "body": "## Problem\n`games/sluice-lock_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/sluice-lock_babin/game.js`\n\n## Acceptance Criteria\n- `games/sluice-lock_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/subspace-sonar_babin",
+    "body": "## Problem\n`games/subspace-sonar_babin/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/subspace-sonar_babin/game.js`\n\n## Acceptance Criteria\n- `games/subspace-sonar_babin/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/time-warp_mistu7debnath",
+    "body": "## Problem\n`games/time-warp_mistu7debnath/game.js` instantiates a Web Audio `AudioContext` / `webkitAudioContext` without listening for ArcadeVerse's `ARCADEVERSE_TEARDOWN` `postMessage` event or calling `.close()` / `.suspend()` on teardown. Switching games or closing the hub modal leaves active Web Audio contexts allocated in memory.\n\n## Proposed Fix\nListen for `window.addEventListener('message', ...)` handling `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (and `pagehide` / `beforeunload` fallback), close or suspend active `AudioContext` instances safely inside a `try/catch` block and cancel active `requestAnimationFrame` / timer loops. Guard against headless/Node environments where `window` or `AudioContext` may be unavailable.\n\n## Affected Files\n- `games/time-warp_mistu7debnath/game.js`\n\n## Acceptance Criteria\n- `games/time-warp_mistu7debnath/game.js` handles `ARCADEVERSE_TEARDOWN` by closing/suspending active `AudioContext` instances.\n- Audio playback still initializes properly on user interaction without uncaught exceptions.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in bubble-burst-arena & cipher-garden",
+    "body": "## Problem\n`games/bubble-burst-arena_mistu7debnath/index.html` and `games/cipher-garden_joitapaul/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/bubble-burst-arena_mistu7debnath/index.html`\n- `games/cipher-garden_joitapaul/index.html`\n\n## Acceptance Criteria\n- Neither `games/bubble-burst-arena_mistu7debnath/index.html` nor `games/cipher-garden_joitapaul/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-katana & cyber-rogue",
+    "body": "## Problem\n`games/cyber-katana_babin/index.html` and `games/cyber-rogue_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/cyber-katana_babin/index.html`\n- `games/cyber-rogue_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/cyber-katana_babin/index.html` nor `games/cyber-rogue_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-runner & cyber-sudoku",
+    "body": "## Problem\n`games/cyber-runner_mistu7debnath/index.html` and `games/cyber-sudoku_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/cyber-runner_mistu7debnath/index.html`\n- `games/cyber-sudoku_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/cyber-runner_mistu7debnath/index.html` nor `games/cyber-sudoku_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-tower-defense & deep-sea-explorer",
+    "body": "## Problem\n`games/cyber-tower-defense_babin/index.html` and `games/deep-sea-explorer_mistu7debnath/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/cyber-tower-defense_babin/index.html`\n- `games/deep-sea-explorer_mistu7debnath/index.html`\n\n## Acceptance Criteria\n- Neither `games/cyber-tower-defense_babin/index.html` nor `games/deep-sea-explorer_mistu7debnath/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in detective-mystery & dino-dig",
+    "body": "## Problem\n`games/detective-mystery_babin/index.html` and `games/dino-dig_mistu7debnath/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/detective-mystery_babin/index.html`\n- `games/dino-dig_mistu7debnath/index.html`\n\n## Acceptance Criteria\n- Neither `games/detective-mystery_babin/index.html` nor `games/dino-dig_mistu7debnath/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in fishing-frenzy & flappy-jet",
+    "body": "## Problem\n`games/fishing-frenzy_mistu7debnath/index.html` and `games/flappy-jet_mistu7debnath/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/fishing-frenzy_mistu7debnath/index.html`\n- `games/flappy-jet_mistu7debnath/index.html`\n\n## Acceptance Criteria\n- Neither `games/fishing-frenzy_mistu7debnath/index.html` nor `games/flappy-jet_mistu7debnath/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in fruit-fury & gravity-well",
+    "body": "## Problem\n`games/fruit-fury_mistu7debnath/index.html` and `games/gravity-well_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/fruit-fury_mistu7debnath/index.html`\n- `games/gravity-well_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/fruit-fury_mistu7debnath/index.html` nor `games/gravity-well_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in haunted-house & hex-match",
+    "body": "## Problem\n`games/haunted-house_debasmita/index.html` and `games/hex-match_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/haunted-house_debasmita/index.html`\n- `games/hex-match_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/haunted-house_debasmita/index.html` nor `games/hex-match_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in island-survival & meteor-minecart",
+    "body": "## Problem\n`games/island-survival_debasmita/index.html` and `games/meteor-minecart_joitapaul/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/island-survival_debasmita/index.html`\n- `games/meteor-minecart_joitapaul/index.html`\n\n## Acceptance Criteria\n- Neither `games/island-survival_debasmita/index.html` nor `games/meteor-minecart_joitapaul/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in micro-sculptor & neon-blaster",
+    "body": "## Problem\n`games/micro-sculptor_hrshjswniii/index.html` and `games/neon-blaster_mistu7debnath/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/micro-sculptor_hrshjswniii/index.html`\n- `games/neon-blaster_mistu7debnath/index.html`\n\n## Acceptance Criteria\n- Neither `games/micro-sculptor_hrshjswniii/index.html` nor `games/neon-blaster_mistu7debnath/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in neon-grid-defense & neon-pinball-dx",
+    "body": "## Problem\n`games/neon-grid-defense_mistu7debnath/index.html` and `games/neon-pinball-dx_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/neon-grid-defense_mistu7debnath/index.html`\n- `games/neon-pinball-dx_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/neon-grid-defense_mistu7debnath/index.html` nor `games/neon-pinball-dx_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in neon-rhythm-blaster & quantum-2048",
+    "body": "## Problem\n`games/neon-rhythm-blaster_babin/index.html` and `games/quantum-2048_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/neon-rhythm-blaster_babin/index.html`\n- `games/quantum-2048_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/neon-rhythm-blaster_babin/index.html` nor `games/quantum-2048_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in quantum-minesweeper-dx & quantum-pulse",
+    "body": "## Problem\n`games/quantum-minesweeper-dx_babin/index.html` and `games/quantum-pulse_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/quantum-minesweeper-dx_babin/index.html`\n- `games/quantum-pulse_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/quantum-minesweeper-dx_babin/index.html` nor `games/quantum-pulse_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in quantum-slide & retro-space-lander",
+    "body": "## Problem\n`games/quantum-slide_babin/index.html` and `games/retro-space-lander_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/quantum-slide_babin/index.html`\n- `games/retro-space-lander_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/quantum-slide_babin/index.html` nor `games/retro-space-lander_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in robo-factory & solar-flare",
+    "body": "## Problem\n`games/robo-factory_mistu7debnath/index.html` and `games/solar-flare_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/robo-factory_mistu7debnath/index.html`\n- `games/solar-flare_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/robo-factory_mistu7debnath/index.html` nor `games/solar-flare_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in time-warp & wave-rider",
+    "body": "## Problem\n`games/time-warp_mistu7debnath/index.html` and `games/wave-rider_babin/index.html` set `user-scalable=no` or `maximum-scale=1` inside `<meta name=\"viewport\">`, preventing users with low vision from pinch-zooming and triggering accessibility audit failures under WCAG 2.1 SC 1.4.4 (Resize Text).\n\n## Proposed Fix\nUpdate `<meta name=\"viewport\">` in both HTML files to `content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"` (removing `user-scalable=no` and `maximum-scale=1`) and use CSS `touch-action: manipulation` on game canvases/buttons if accidental double-tap zoom needs prevention.\n\n## Affected Files\n- `games/time-warp_mistu7debnath/index.html`\n- `games/wave-rider_babin/index.html`\n\n## Acceptance Criteria\n- Neither `games/time-warp_mistu7debnath/index.html` nor `games/wave-rider_babin/index.html` contains `user-scalable=no` or `maximum-scale=1`.\n- Mobile pinch-to-zoom remains enabled without breaking canvas scaling inside the game modal.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Apollonian Gasket Studio & DTMF Goertzel Lab",
+    "body": "## Problem\n`assets/css/apollonian-gasket-studio.css` and `assets/css/dtmf-goertzel-lab.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/apollonian-gasket-studio.css`\n- `assets/css/dtmf-goertzel-lab.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/apollonian-gasket-studio.css` and `assets/css/dtmf-goertzel-lab.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Daily Challenge Strip & Play Milestones Drawer",
+    "body": "## Problem\n`assets/css/daily-challenge.css` and `assets/css/play-milestones.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/daily-challenge.css`\n- `assets/css/play-milestones.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/daily-challenge.css` and `assets/css/play-milestones.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Hardware Arcade Bridge & Pause Banner Veil",
+    "body": "## Problem\n`assets/css/hardware-arcade-bridge.css` and `assets/css/pause-banner-veil.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/hardware-arcade-bridge.css`\n- `assets/css/pause-banner-veil.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/hardware-arcade-bridge.css` and `assets/css/pause-banner-veil.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Jazz Voicing Rhodes & JSON Structural Diff",
+    "body": "## Problem\n`assets/css/jazz-voicing-rhodes.css` and `assets/css/json-structural-diff.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/jazz-voicing-rhodes.css`\n- `assets/css/json-structural-diff.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/jazz-voicing-rhodes.css` and `assets/css/json-structural-diff.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in KD-Tree KNN Lab & Mid-Side Goniometer",
+    "body": "## Problem\n`assets/css/kdtree-knn-lab.css` and `assets/css/midside-goniometer.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/kdtree-knn-lab.css`\n- `assets/css/midside-goniometer.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/kdtree-knn-lab.css` and `assets/css/midside-goniometer.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Otomata Grid Synth & Pendulum Harmonic Chimes",
+    "body": "## Problem\n`assets/css/otomata-grid-synth.css` and `assets/css/pendulum-harmonic-chimes.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/otomata-grid-synth.css`\n- `assets/css/pendulum-harmonic-chimes.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/otomata-grid-synth.css` and `assets/css/pendulum-harmonic-chimes.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Phase Vocoder Lab & Playlist Share Engine",
+    "body": "## Problem\n`assets/css/phase-vocoder-lab.css` and `assets/css/playlist-share-engine.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/phase-vocoder-lab.css`\n- `assets/css/playlist-share-engine.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/phase-vocoder-lab.css` and `assets/css/playlist-share-engine.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Poisson Stipple Lab & Roulette Picker",
+    "body": "## Problem\n`assets/css/poisson-stipple-lab.css` and `assets/css/roulette-picker.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/poisson-stipple-lab.css`\n- `assets/css/roulette-picker.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/poisson-stipple-lab.css` and `assets/css/roulette-picker.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in SDF Raymarch Stepper & Seam Carving DP",
+    "body": "## Problem\n`assets/css/sdf-raymarch-stepper.css` and `assets/css/seam-carving-dp.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/sdf-raymarch-stepper.css`\n- `assets/css/seam-carving-dp.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/sdf-raymarch-stepper.css` and `assets/css/seam-carving-dp.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Sidechain Compressor Lab & Spur Gear Kinematics",
+    "body": "## Problem\n`assets/css/sidechain-compressor-lab.css` and `assets/css/spur-gear-kinematics.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/sidechain-compressor-lab.css`\n- `assets/css/spur-gear-kinematics.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/sidechain-compressor-lab.css` and `assets/css/spur-gear-kinematics.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Sticky Catalog Subbar & Trophy Card",
+    "body": "## Problem\n`assets/css/sticky-catalog-subbar.css` and `assets/css/trophy-card.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/sticky-catalog-subbar.css`\n- `assets/css/trophy-card.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/sticky-catalog-subbar.css` and `assets/css/trophy-card.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Game Boy DMG & Vector Green Retro Themes",
+    "body": "## Problem\n`assets/css/theme-gameboy-dmg.css` and `assets/css/theme-vector-green.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/theme-gameboy-dmg.css`\n- `assets/css/theme-vector-green.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/theme-gameboy-dmg.css` and `assets/css/theme-vector-green.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Tube Amp Waveshaper & Verlet Softbody Gas",
+    "body": "## Problem\n`assets/css/tube-amp-waveshaper.css` and `assets/css/verlet-softbody-gas.css` use `backdrop-filter: blur(...)` without a vendor-prefixed `-webkit-backdrop-filter` rule or an `@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` opaque surface fallback. On Safari/iOS WebKit and low-end software renderers, blurred glass overlays can degrade to transparent low-contrast surfaces.\n\n## Proposed Fix\nPrepend `-webkit-backdrop-filter` alongside every `backdrop-filter` declaration in both stylesheets and add an `@supports not (...)` fallback supplying readable solid/high-opacity backgrounds for both dark and `[data-theme=\"light\"]` surfaces.\n\n## Affected Files\n- `assets/css/tube-amp-waveshaper.css`\n- `assets/css/verlet-softbody-gas.css`\n\n## Acceptance Criteria\n- Every `backdrop-filter:` property in `assets/css/tube-amp-waveshaper.css` and `assets/css/verlet-softbody-gas.css` is paired with `-webkit-backdrop-filter:`.\n- An `@supports not` fallback provides accessible surface contrast when backdrop blur is unsupported.\n- `npm test` passes with valid balanced CSS braces and zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Apollonian Gasket Studio & Bentley-Ottmann Sweep",
+    "body": "## Problem\n`assets/css/apollonian-gasket-studio.css` and `assets/css/bentley-ottmann-sweep.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/apollonian-gasket-studio.css`\n- `assets/css/bentley-ottmann-sweep.css`\n\n## Acceptance Criteria\n- Both `assets/css/apollonian-gasket-studio.css` and `assets/css/bentley-ottmann-sweep.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Badge Color Studio & Controls Tooltip Pill",
+    "body": "## Problem\n`assets/css/badge-color-studio.css` and `assets/css/controls-tooltip-pill.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/badge-color-studio.css`\n- `assets/css/controls-tooltip-pill.css`\n\n## Acceptance Criteria\n- Both `assets/css/badge-color-studio.css` and `assets/css/controls-tooltip-pill.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "body": "## Problem\n`assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/cpu-6502-emulator.css`\n- `assets/css/mos6502-sandbox.css`\n\n## Acceptance Criteria\n- Both `assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Delaunay Bowyer-Watson & KD-Tree KNN Lab",
+    "body": "## Problem\n`assets/css/delaunay-bowyer-watson.css` and `assets/css/kdtree-knn-lab.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/delaunay-bowyer-watson.css`\n- `assets/css/kdtree-knn-lab.css`\n\n## Acceptance Criteria\n- Both `assets/css/delaunay-bowyer-watson.css` and `assets/css/kdtree-knn-lab.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Difficulty Filter & Input Mode Facet",
+    "body": "## Problem\n`assets/css/difficulty-filter.css` and `assets/css/input-mode-facet.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/difficulty-filter.css`\n- `assets/css/input-mode-facet.css`\n\n## Acceptance Criteria\n- Both `assets/css/difficulty-filter.css` and `assets/css/input-mode-facet.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in DTMF Goertzel Lab & Phase Vocoder Lab",
+    "body": "## Problem\n`assets/css/dtmf-goertzel-lab.css` and `assets/css/phase-vocoder-lab.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/dtmf-goertzel-lab.css`\n- `assets/css/phase-vocoder-lab.css`\n\n## Acceptance Criteria\n- Both `assets/css/dtmf-goertzel-lab.css` and `assets/css/phase-vocoder-lab.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Empty Search State & Footer Trivia Ticker",
+    "body": "## Problem\n`assets/css/empty-search-state.css` and `assets/css/footer-trivia-ticker.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/empty-search-state.css`\n- `assets/css/footer-trivia-ticker.css`\n\n## Acceptance Criteria\n- Both `assets/css/empty-search-state.css` and `assets/css/footer-trivia-ticker.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Game Screenshot Modal & Playtime Tracker",
+    "body": "## Problem\n`assets/css/game-screenshot.css` and `assets/css/playtime-tracker.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/game-screenshot.css`\n- `assets/css/playtime-tracker.css`\n\n## Acceptance Criteria\n- Both `assets/css/game-screenshot.css` and `assets/css/playtime-tracker.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Hardware Arcade Bridge & Modal Session Timer",
+    "body": "## Problem\n`assets/css/hardware-arcade-bridge.css` and `assets/css/modal-session-timer.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/hardware-arcade-bridge.css`\n- `assets/css/modal-session-timer.css`\n\n## Acceptance Criteria\n- Both `assets/css/hardware-arcade-bridge.css` and `assets/css/modal-session-timer.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Hero Spotlight Carousel & Leaderboard Jump-to-Me",
+    "body": "## Problem\n`assets/css/hero-spotlight-carousel.css` and `assets/css/leaderboard-jump-me.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/hero-spotlight-carousel.css`\n- `assets/css/leaderboard-jump-me.css`\n\n## Acceptance Criteria\n- Both `assets/css/hero-spotlight-carousel.css` and `assets/css/leaderboard-jump-me.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Jazz Voicing Rhodes & Otomata Grid Synth",
+    "body": "## Problem\n`assets/css/jazz-voicing-rhodes.css` and `assets/css/otomata-grid-synth.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/jazz-voicing-rhodes.css`\n- `assets/css/otomata-grid-synth.css`\n\n## Acceptance Criteria\n- Both `assets/css/jazz-voicing-rhodes.css` and `assets/css/otomata-grid-synth.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in JSON Structural Diff & Playlist Share Engine",
+    "body": "## Problem\n`assets/css/json-structural-diff.css` and `assets/css/playlist-share-engine.css` define CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` override, bypassing user OS and ArcadeVerse Accessibility Hub motion preferences.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` rules in both stylesheets setting `animation: none; transition: none;` on animated/transitioning selectors.\n\n## Affected Files\n- `assets/css/json-structural-diff.css`\n- `assets/css/playlist-share-engine.css`\n\n## Acceptance Criteria\n- Both `assets/css/json-structural-diff.css` and `assets/css/playlist-share-engine.css` disable non-essential transitions and keyframe animations under `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion`.\n- Existing visual appearance when motion is enabled remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in A11y Focus Ring & Live Sound Captions",
+    "body": "## Problem\n`assets/css/a11y-focus-ring.css` and `assets/css/a11y-sound-captions.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/a11y-focus-ring.css`\n- `assets/css/a11y-sound-captions.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/a11y-focus-ring.css` and `assets/css/a11y-sound-captions.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Arcade Ticket & Token Dispensers",
+    "body": "## Problem\n`assets/css/arcade-ticket-dispenser.css` and `assets/css/arcade-token-dispenser.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/arcade-ticket-dispenser.css`\n- `assets/css/arcade-token-dispenser.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/arcade-ticket-dispenser.css` and `assets/css/arcade-token-dispenser.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Wallpaper Generator & Dev Asset Auditor",
+    "body": "## Problem\n`assets/css/arcade-wallpaper-generator.css` and `assets/css/dev-asset-auditor.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/arcade-wallpaper-generator.css`\n- `assets/css/dev-asset-auditor.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/arcade-wallpaper-generator.css` and `assets/css/dev-asset-auditor.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Badge Color Studio & Fresh Additions Pill",
+    "body": "## Problem\n`assets/css/badge-color-studio.css` and `assets/css/catalog-new-batch-pill.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/badge-color-studio.css`\n- `assets/css/catalog-new-batch-pill.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/badge-color-studio.css` and `assets/css/catalog-new-batch-pill.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Chaotic Billiard Poincare & Halbach Field Solver",
+    "body": "## Problem\n`assets/css/chaotic-billiard-poincare.css` and `assets/css/halbach-field-solver.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/chaotic-billiard-poincare.css`\n- `assets/css/halbach-field-solver.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/chaotic-billiard-poincare.css` and `assets/css/halbach-field-solver.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Clothoid Track Builder & Gravitational Lensing",
+    "body": "## Problem\n`assets/css/clothoid-track-builder.css` and `assets/css/gravitational-lensing-canvas.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/clothoid-track-builder.css`\n- `assets/css/gravitational-lensing-canvas.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/clothoid-track-builder.css` and `assets/css/gravitational-lensing-canvas.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Controls Tooltip Pill & Pause Banner Veil",
+    "body": "## Problem\n`assets/css/controls-tooltip-pill.css` and `assets/css/pause-banner-veil.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/controls-tooltip-pill.css`\n- `assets/css/pause-banner-veil.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/controls-tooltip-pill.css` and `assets/css/pause-banner-veil.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "body": "## Problem\n`assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/cpu-6502-emulator.css`\n- `assets/css/mos6502-sandbox.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in CRT Page Transitions & Photosensitive Flash Cap",
+    "body": "## Problem\n`assets/css/crt-page-transitions.css` and `assets/css/photosensitive-flash-cap.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/crt-page-transitions.css`\n- `assets/css/photosensitive-flash-cap.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/crt-page-transitions.css` and `assets/css/photosensitive-flash-cap.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Difficulty Filter & Input Mode Facet",
+    "body": "## Problem\n`assets/css/difficulty-filter.css` and `assets/css/input-mode-facet.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/difficulty-filter.css`\n- `assets/css/input-mode-facet.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/difficulty-filter.css` and `assets/css/input-mode-facet.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Empty Search State & Footer Trivia Ticker",
+    "body": "## Problem\n`assets/css/empty-search-state.css` and `assets/css/footer-trivia-ticker.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/empty-search-state.css`\n- `assets/css/footer-trivia-ticker.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/empty-search-state.css` and `assets/css/footer-trivia-ticker.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Game Screenshot Capture & Modal Session Timer",
+    "body": "## Problem\n`assets/css/game-screenshot.css` and `assets/css/modal-session-timer.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/game-screenshot.css`\n- `assets/css/modal-session-timer.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/game-screenshot.css` and `assets/css/modal-session-timer.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Genre Coverage Meter & Hero Spotlight Carousel",
+    "body": "## Problem\n`assets/css/genre-coverage-meter.css` and `assets/css/hero-spotlight-carousel.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/genre-coverage-meter.css`\n- `assets/css/hero-spotlight-carousel.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/genre-coverage-meter.css` and `assets/css/hero-spotlight-carousel.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Hardware Arcade Bridge & Multi-Tag Filter",
+    "body": "## Problem\n`assets/css/hardware-arcade-bridge.css` and `assets/css/multi-tag-filter.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/hardware-arcade-bridge.css`\n- `assets/css/multi-tag-filter.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/hardware-arcade-bridge.css` and `assets/css/multi-tag-filter.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in 2D KD-Tree Debugger & KD-Tree KNN Lab",
+    "body": "## Problem\n`assets/css/kd-tree-2d-debugger.css` and `assets/css/kdtree-knn-lab.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/kd-tree-2d-debugger.css`\n- `assets/css/kdtree-knn-lab.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/kd-tree-2d-debugger.css` and `assets/css/kdtree-knn-lab.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Leaderboard Jump-to-Me & Top Tier Pills",
+    "body": "## Problem\n`assets/css/leaderboard-jump-me.css` and `assets/css/leaderboard-top-pills.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/leaderboard-jump-me.css`\n- `assets/css/leaderboard-top-pills.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/leaderboard-jump-me.css` and `assets/css/leaderboard-top-pills.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Left-Handed Touch Flip & PE/COFF Inspector",
+    "body": "## Problem\n`assets/css/left-handed-touch-flip.css` and `assets/css/pe-coff-inspector.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/left-handed-touch-flip.css`\n- `assets/css/pe-coff-inspector.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/left-handed-touch-flip.css` and `assets/css/pe-coff-inspector.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Morse Code Audio Keyer & Playlist Share Engine",
+    "body": "## Problem\n`assets/css/morse-code-audio-keyer.css` and `assets/css/playlist-share-engine.css` hardcode dark-theme background and text colors (e.g. `#0...` or dark `rgba(...)` surfaces) without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` overrides. Switching ArcadeVerse to Light Mode causes dark widgets or low-contrast labels to clash visually with light pages.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` surface, border, and foreground contrast rules meeting WCAG AA (>= 4.5:1 text contrast) across interactive controls, cards, and badges in both stylesheets.\n\n## Affected Files\n- `assets/css/morse-code-audio-keyer.css`\n- `assets/css/playlist-share-engine.css`\n\n## Acceptance Criteria\n- Light-mode selectors cover container backgrounds, borders, primary/muted text, and hover/focus states in `assets/css/morse-code-audio-keyer.css` and `assets/css/playlist-share-engine.css`.\n- Dark-mode styles remain untouched.\n- `npm test` and CSS brace integrity checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in A11y Font Switcher & Marquee Header",
+    "body": "## Problem\n`assets/css/a11y-font-switcher.css` and `assets/css/marquee-header.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/a11y-font-switcher.css`\n- `assets/css/marquee-header.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/a11y-font-switcher.css` and `assets/css/marquee-header.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Apollonian Gasket Studio & Bentley-Ottmann Sweep",
+    "body": "## Problem\n`assets/css/apollonian-gasket-studio.css` and `assets/css/bentley-ottmann-sweep.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/apollonian-gasket-studio.css`\n- `assets/css/bentley-ottmann-sweep.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/apollonian-gasket-studio.css` and `assets/css/bentley-ottmann-sweep.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Badge Color Studio & Game Screenshot Modal",
+    "body": "## Problem\n`assets/css/badge-color-studio.css` and `assets/css/game-screenshot.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/badge-color-studio.css`\n- `assets/css/game-screenshot.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/badge-color-studio.css` and `assets/css/game-screenshot.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "body": "## Problem\n`assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/cpu-6502-emulator.css`\n- `assets/css/mos6502-sandbox.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/cpu-6502-emulator.css` and `assets/css/mos6502-sandbox.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Delaunay Bowyer-Watson & KD-Tree KNN Lab",
+    "body": "## Problem\n`assets/css/delaunay-bowyer-watson.css` and `assets/css/kdtree-knn-lab.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/delaunay-bowyer-watson.css`\n- `assets/css/kdtree-knn-lab.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/delaunay-bowyer-watson.css` and `assets/css/kdtree-knn-lab.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in DTMF Goertzel Lab & Mid-Side Goniometer",
+    "body": "## Problem\n`assets/css/dtmf-goertzel-lab.css` and `assets/css/midside-goniometer.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/dtmf-goertzel-lab.css`\n- `assets/css/midside-goniometer.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/dtmf-goertzel-lab.css` and `assets/css/midside-goniometer.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Fluid Smoke Canvas & Poisson Stipple Lab",
+    "body": "## Problem\n`assets/css/fluid-smoke-canvas.css` and `assets/css/poisson-stipple-lab.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/fluid-smoke-canvas.css`\n- `assets/css/poisson-stipple-lab.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/fluid-smoke-canvas.css` and `assets/css/poisson-stipple-lab.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Hardware Arcade Bridge & Playtime Tracker",
+    "body": "## Problem\n`assets/css/hardware-arcade-bridge.css` and `assets/css/playtime-tracker.css` define interactive buttons, tabs, or form inputs without explicit `:focus-visible` indicator rules, leaving keyboard users without a consistent high-contrast focus ring.\n\n## Proposed Fix\nAdd explicit `:focus-visible` styles (e.g. `outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in both stylesheets while keeping pointer-only clicks uncluttered via `:focus:not(:focus-visible)` only where needed.\n\n## Affected Files\n- `assets/css/hardware-arcade-bridge.css`\n- `assets/css/playtime-tracker.css`\n\n## Acceptance Criteria\n- All buttons, toggles, and inputs styled in `assets/css/hardware-arcade-bridge.css` and `assets/css/playtime-tracker.css` expose clear `:focus-visible` outlines.\n- Both dark and light theme backgrounds maintain >= 3:1 focus indicator contrast.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Flat Borders & Focus Ring Overlays",
+    "body": "## Problem\n`assets/css/a11y-flat-borders.css` (`9` occurrences) and `assets/css/a11y-focus-ring.css` (`5` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/a11y-flat-borders.css`\n- `assets/css/a11y-focus-ring.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Font Switcher & Reduced-Motion Toggle",
+    "body": "## Problem\n`assets/css/a11y-font-switcher.css` (`16` occurrences) and `assets/css/reduced-motion-toggle.css` (`12` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/a11y-font-switcher.css`\n- `assets/css/reduced-motion-toggle.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Live Announcer & Badge Color Studio",
+    "body": "## Problem\n`assets/css/a11y-live-announcer.css` (`10` occurrences) and `assets/css/badge-color-studio.css` (`18` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/a11y-live-announcer.css`\n- `assets/css/badge-color-studio.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Marquee Header & Speaker Waves Indicator",
+    "body": "## Problem\n`assets/css/marquee-header.css` (`9` occurrences) and `assets/css/speaker-waves.css` (`5` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/marquee-header.css`\n- `assets/css/speaker-waves.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Game Boy DMG Retro Theme Overrides",
+    "body": "## Problem\n`assets/css/theme-gameboy-dmg.css` (`62` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/theme-gameboy-dmg.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Vector Green Phosphor Theme Overrides",
+    "body": "## Problem\n`assets/css/theme-vector-green.css` (`69` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/theme-vector-green.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Amiga Workbench & Commodore 64 Retro Themes",
+    "body": "## Problem\n`assets/css/theme-amiga-wb.css` (`13` occurrences) and `assets/css/theme-c64.css` (`12` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/theme-amiga-wb.css`\n- `assets/css/theme-c64.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in IBM CGA Retro Theme & Theater Mode",
+    "body": "## Problem\n`assets/css/theme-ibm-cga.css` (`12` occurrences) and `assets/css/theater-mode.css` (`4` occurrences) rely heavily on `!important` declarations that override cascading theme tokens, accessibility modes, and component hover/focus states.\n\n## Proposed Fix\nIncrease selector specificity cleanly (e.g., scoping with `html[data-theme=\"...\"]` or component wrapper selectors) and remove unnecessary `!important` flags while keeping accessibility enforcement (`a11y-reduced-motion` / `a11y-high-contrast`) intact.\n\n## Affected Files\n- `assets/css/theme-ibm-cga.css`\n- `assets/css/theater-mode.css`\n\n## Acceptance Criteria\n- Unnecessary `!important` declarations are eliminated or significantly reduced without breaking theme/mode precedence.\n- High-contrast, light-theme, and reduced-motion visual states behave identically.\n- `npm test` and CSS structural checks pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Docs]: Update Hardcoded '118+' Game Count References in docs.html and faqs.html",
+    "body": "## Problem\nBoth `docs.html` (lines 1198 and 1336) and `faqs.html` (line 663) still reference a hardcoded catalog size of `118+` games, even though `assets/js/games-registry.js` now tracks 612+ verified community games.\n\n## Proposed Fix\nUpdate those static references to dynamically reflect `window.GAMES_REGISTRY.length` on DOM load (with an accurate fallback or generic copy such as `600+` / `the full community game catalog`) so the documentation stays accurate as new games merge.\n\n## Affected Files\n- `docs.html`\n- `faqs.html`\n\n## Acceptance Criteria\n- `docs.html` and `faqs.html` contain zero stale `118+` game count strings.\n- Dynamic or updated copy matches current catalog totals cleanly.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Docs]: Update Deprecated Font Stack Disclosure in privacy.html",
+    "body": "## Problem\n`privacy.html` line 289 still tells users that Google Fonts delivers *Cambria Math* and *Permanent Marker*, whereas ArcadeVerse migrated UI typography tokens to the system-ui / monospace stack in `assets/css/style.css` (#4485 / #4574). Furthermore, hub HTML `<head>` templates still load those unused legacy Google Font families.\n\n## Proposed Fix\nSynchronize the Google Fonts list documented in `privacy.html` with the actual fonts requested by ArcadeVerse hub pages (retaining only `JetBrains Mono` if kept, or removing legacy font disclosure once dropped from `<head>`).\n\n## Affected Files\n- `privacy.html`\n\n## Acceptance Criteria\n- `privacy.html` accurately describes the active typography assets loaded by ArcadeVerse.\n- No stale `Cambria Math` or `Permanent Marker` claims remain out of sync with active stylesheets.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Games]: Normalize Non-Canonical game.json Categories in echo-cavern_babin & glyph-weaver_babin",
+    "body": "## Problem\nRunning `node scripts/build-registry.js --check` emits two registry compilation warnings:\n- `[Category Warning] echo-cavern_babin: Category \"stealth\" is not in canonical allow-list. Defaulting to \"Arcade\".`\n- `[Category Warning] glyph-weaver_babin: Category \"tactics\" is not in canonical allow-list. Defaulting to \"Arcade\".`\n\nAlso clarify canonical `game.json` category values cleanly in `GAMES.md` so contributors avoid invalid values.\n\n## Proposed Fix\nUpdate `category` in `games/echo-cavern_babin/game.json` and `games/glyph-weaver_babin/game.json` to canonical allow-list categories (e.g., `\"Arcade\"` or `\"Strategy\"`), and document valid canonical categories prominently in `GAMES.md` (`scripts/build-registry.js` will auto-rebuild on merge).\n\n## Affected Files\n- `games/echo-cavern_babin/game.json`\n- `games/glyph-weaver_babin/game.json`\n- `GAMES.md`\n\n## Acceptance Criteria\n- `node scripts/build-registry.js --check` completes with zero `[Category Warning]` messages.\n- Do NOT manually edit `assets/js/games-registry.js` (CI recompiles it automatically on merge).\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-a11y-engine.js) for a11y-engine.js",
+    "body": "## Problem\n`assets/js/a11y-engine.js` (395 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in high-contrast, reduced-motion, font scaling, focus-highlight toggles, and storage persistence undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-a11y-engine.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-a11y-engine.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-a11y-engine.js` (new)\n- `assets/js/a11y-engine.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-a11y-engine.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-a11y-engine.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-audio.js) for arcade-audio.js",
+    "body": "## Problem\n`assets/js/arcade-audio.js` (981 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in oscillator synthesis presets, mute state persistence, and safe headless/no-AudioContext guards undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-arcade-audio.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-arcade-audio.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-arcade-audio.js` (new)\n- `assets/js/arcade-audio.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-arcade-audio.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-arcade-audio.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-gamepad.js) for arcade-gamepad.js",
+    "body": "## Problem\n`assets/js/arcade-gamepad.js` (803 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in button/axis deadzone mapping, polling lifecycle, and keyboard fallback dispatch undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-arcade-gamepad.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-arcade-gamepad.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-arcade-gamepad.js` (new)\n- `assets/js/arcade-gamepad.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-arcade-gamepad.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-arcade-gamepad.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-marathon-mode.js) for arcade-marathon-mode.js",
+    "body": "## Problem\n`assets/js/arcade-marathon-mode.js` (1025 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in streak tracking, playlist queueing, state serialization, and safe DOM-less guards undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-arcade-marathon-mode.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-arcade-marathon-mode.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-arcade-marathon-mode.js` (new)\n- `assets/js/arcade-marathon-mode.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-arcade-marathon-mode.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-arcade-marathon-mode.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-card-flip-manual.js) for card-flip-manual.js",
+    "body": "## Problem\n`assets/js/card-flip-manual.js` (846 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in card flip toggle state, ARIA expanded updates, and teardown cleanup undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-card-flip-manual.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-card-flip-manual.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-card-flip-manual.js` (new)\n- `assets/js/card-flip-manual.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-card-flip-manual.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-card-flip-manual.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-playlist-manager.js) for playlist-manager.js",
+    "body": "## Problem\n`assets/js/playlist-manager.js` (550 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in playlist CRUD validation, deduplication, and localStorage recovery on malformed JSON undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-playlist-manager.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-playlist-manager.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-playlist-manager.js` (new)\n- `assets/js/playlist-manager.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-playlist-manager.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-playlist-manager.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-slot-reel.js) for slot-reel.js",
+    "body": "## Problem\n`assets/js/slot-reel.js` (515 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in deterministic weighted spin selection, reduced-motion short-circuit, and timer cleanup undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-slot-reel.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-slot-reel.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-slot-reel.js` (new)\n- `assets/js/slot-reel.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-slot-reel.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-slot-reel.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-sound-engine.js) for sound-engine.js",
+    "body": "## Problem\n`assets/js/sound-engine.js` (724 LOC) currently has no dedicated `node:test` unit test script under `scripts/`, leaving regressions in SFX pack selection, volume clamping, mute persistence, and safe headless guards undetected by `npm test`.\n\n## Proposed Fix\nCreate `scripts/test-sound-engine.js` using pure Node built-ins (`node:test`, `node:assert/strict`, `node:fs`, `node:path`) and register `node --test scripts/test-sound-engine.js` in `package.json` `test` script (keeping zero external test dependencies and full headless Node compatibility).\n\n## Affected Files\n- `scripts/test-sound-engine.js` (new)\n- `assets/js/sound-engine.js` (export helpers cleanly via UMD if needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-sound-engine.js` passes deterministically offline with 0 skipped tests.\n- `npm test` includes and passes `scripts/test-sound-engine.js` with zero regressions.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in theme-studio.js",
+    "body": "## Problem\n`assets/js/theme-studio.js` (1363 LOC) attaches persistent `window` / `document` event listeners (Studio modal listeners, keyboard escape handlers, and swatch preview controls) without storing references or exposing a `destroy()` / `removeEventListener` cleanup path. Repeated initialization or modal teardown can stack duplicate listeners.\n\n## Proposed Fix\nTrack attached global listeners (via stored handler references or an `AbortController`), guard against duplicate `init()` bindings, and expose/wire a safe `destroy()` method that removes listeners and cancels active timers/rAF handles.\n\n## Affected Files\n- `assets/js/theme-studio.js`\n\n## Acceptance Criteria\n- Calling initialization multiple times or invoking `destroy()` cleanly detaches global `window`/`document` listeners without leaks.\n- All interactive UI features continue functioning cleanly in browser and headless Node requires.\n- `npm test` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in ascii-art-converter.js",
+    "body": "## Problem\n`assets/js/ascii-art-converter.js` (1137 LOC) attaches persistent `window` / `document` event listeners (file dropzone, keyboard shortcuts, and canvas conversion listeners) without storing references or exposing a `destroy()` / `removeEventListener` cleanup path. Repeated initialization or modal teardown can stack duplicate listeners.\n\n## Proposed Fix\nTrack attached global listeners (via stored handler references or an `AbortController`), guard against duplicate `init()` bindings, and expose/wire a safe `destroy()` method that removes listeners and cancels active timers/rAF handles.\n\n## Affected Files\n- `assets/js/ascii-art-converter.js`\n\n## Acceptance Criteria\n- Calling initialization multiple times or invoking `destroy()` cleanly detaches global `window`/`document` listeners without leaks.\n- All interactive UI features continue functioning cleanly in browser and headless Node requires.\n- `npm test` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in verlet-softbody-gas.js",
+    "body": "## Problem\n`assets/js/verlet-softbody-gas.js` (1108 LOC) attaches persistent `window` / `document` event listeners (window resize, pointer drag, and animation loop lifecycle listeners) without storing references or exposing a `destroy()` / `removeEventListener` cleanup path. Repeated initialization or modal teardown can stack duplicate listeners.\n\n## Proposed Fix\nTrack attached global listeners (via stored handler references or an `AbortController`), guard against duplicate `init()` bindings, and expose/wire a safe `destroy()` method that removes listeners and cancels active timers/rAF handles.\n\n## Affected Files\n- `assets/js/verlet-softbody-gas.js`\n\n## Acceptance Criteria\n- Calling initialization multiple times or invoking `destroy()` cleanly detaches global `window`/`document` listeners without leaks.\n- All interactive UI features continue functioning cleanly in browser and headless Node requires.\n- `npm test` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in hardware-arcade-bridge.js",
+    "body": "## Problem\n`assets/js/hardware-arcade-bridge.js` (909 LOC) attaches persistent `window` / `document` event listeners (Gamepad connect/disconnect, key remap, and window resize listeners) without storing references or exposing a `destroy()` / `removeEventListener` cleanup path. Repeated initialization or modal teardown can stack duplicate listeners.\n\n## Proposed Fix\nTrack attached global listeners (via stored handler references or an `AbortController`), guard against duplicate `init()` bindings, and expose/wire a safe `destroy()` method that removes listeners and cancels active timers/rAF handles.\n\n## Affected Files\n- `assets/js/hardware-arcade-bridge.js`\n\n## Acceptance Criteria\n- Calling initialization multiple times or invoking `destroy()` cleanly detaches global `window`/`document` listeners without leaks.\n- All interactive UI features continue functioning cleanly in browser and headless Node requires.\n- `npm test` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in playlist-share-engine.js",
+    "body": "## Problem\n`assets/js/playlist-share-engine.js` (803 LOC) attaches persistent `window` / `document` event listeners (modal click/keydown listeners and URL hash synchronization) without storing references or exposing a `destroy()` / `removeEventListener` cleanup path. Repeated initialization or modal teardown can stack duplicate listeners.\n\n## Proposed Fix\nTrack attached global listeners (via stored handler references or an `AbortController`), guard against duplicate `init()` bindings, and expose/wire a safe `destroy()` method that removes listeners and cancels active timers/rAF handles.\n\n## Affected Files\n- `assets/js/playlist-share-engine.js`\n\n## Acceptance Criteria\n- Calling initialization multiple times or invoking `destroy()` cleanly detaches global `window`/`document` listeners without leaks.\n- All interactive UI features continue functioning cleanly in browser and headless Node requires.\n- `npm test` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in navbar.js",
+    "body": "## Problem\n`assets/js/navbar.js` (662 LOC) attaches persistent `window` / `document` event listeners (document scroll, click-outside drawer close, and escape key listeners) without storing references or exposing a `destroy()` / `removeEventListener` cleanup path. Repeated initialization or modal teardown can stack duplicate listeners.\n\n## Proposed Fix\nTrack attached global listeners (via stored handler references or an `AbortController`), guard against duplicate `init()` bindings, and expose/wire a safe `destroy()` method that removes listeners and cancels active timers/rAF handles.\n\n## Affected Files\n- `assets/js/navbar.js`\n\n## Acceptance Criteria\n- Calling initialization multiple times or invoking `destroy()` cleanly detaches global `window`/`document` listeners without leaks.\n- All interactive UI features continue functioning cleanly in browser and headless Node requires.\n- `npm test` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in theme-customizer.js",
+    "body": "## Problem\n`assets/js/theme-customizer.js` (621 LOC) attaches persistent `window` / `document` event listeners (window theme-change and interactive picker input listeners) without storing references or exposing a `destroy()` / `removeEventListener` cleanup path. Repeated initialization or modal teardown can stack duplicate listeners.\n\n## Proposed Fix\nTrack attached global listeners (via stored handler references or an `AbortController`), guard against duplicate `init()` bindings, and expose/wire a safe `destroy()` method that removes listeners and cancels active timers/rAF handles.\n\n## Affected Files\n- `assets/js/theme-customizer.js`\n\n## Acceptance Criteria\n- Calling initialization multiple times or invoking `destroy()` cleanly detaches global `window`/`document` listeners without leaks.\n- All interactive UI features continue functioning cleanly in browser and headless Node requires.\n- `npm test` passes with zero errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  }
+]
