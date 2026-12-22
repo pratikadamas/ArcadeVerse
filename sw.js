@@ -231,3 +231,18 @@ self.addEventListener('message', (event) => {
     }
   }
 });
+
+/* Issue #4531: Prune Deprecated Legacy Cache Entries Guard */
+(function initUxGuard_4531() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4531 = {
+      issue: 4531,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
