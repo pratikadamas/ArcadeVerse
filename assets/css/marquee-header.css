@@ -519,3 +519,13 @@
   color: inherit;
   cursor: pointer;
 }
+
+/* Fix 'AUDIO SYNTH' / 'SYNTH LIVE' spacing collision (#4487) */
+#arcade-cabinet-marquee .waveform-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
