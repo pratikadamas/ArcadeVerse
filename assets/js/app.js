@@ -8158,3 +8158,33 @@ document.addEventListener("DOMContentLoaded", () => {
     syncHeroStats();
   }
 })();
+
+/* Advanced Filter Drawer Toggle Helper (#4491) */
+(function () {
+  "use strict";
+  const KEY = "arcadeverse_adv_filters_open";
+  const selectors = [".faceted-filter-bar", "#multi-tag-filter", "#az-index-bar", ".az-jump-bar"];
+  const targets = selectors.map((s) => document.querySelector(s)).filter(Boolean);
+  if (!targets.length) return;
+  const host = targets[0].parentElement;
+  if (!host || document.getElementById("av-filter-drawer-toggle")) return;
+  const btn = document.createElement("button");
+  btn.id = "av-filter-drawer-toggle";
+  btn.type = "button";
+  btn.className = "av-filter-drawer-toggle";
+  let isOpen = false;
+  try { isOpen = localStorage.getItem(KEY) === "1"; } catch (_) {}
+  function sync() {
+    targets.forEach((el) => el.classList.toggle("av-filter-drawer-body", true));
+    targets.forEach((el) => el.classList.toggle("is-collapsed", !isOpen));
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.textContent = isOpen ? "Hide Filters" : "More Filters";
+  }
+  btn.addEventListener("click", function () {
+    isOpen = !isOpen;
+    try { localStorage.setItem(KEY, isOpen ? "1" : "0"); } catch (_) {}
+    sync();
+  });
+  host.insertBefore(btn, targets[0]);
+  sync();
+})();
