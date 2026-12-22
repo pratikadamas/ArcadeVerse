@@ -154,3 +154,22 @@
     EmptyFavoritesView
   };
 }));
+
+
+/* Issue #4359: Safe HTML Escaping Utility (XSS Defense) */
+(function initEscapeHelper_4359() {
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  if (typeof window !== "undefined") {
+    window.__avEscapeHtml_4359 = escapeHtml;
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avEscapeHtml_4359 = escapeHtml;
+  }
+})();
