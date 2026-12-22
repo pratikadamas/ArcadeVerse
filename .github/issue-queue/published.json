@@ -11044,5 +11044,65 @@
     "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Arcade Ticket & Token Dispensers",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4772",
     "published_at": "2026-12-22T17:47:44.002Z"
+  },
+  {
+    "number": 4773,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Wallpaper Generator & Dev Asset Auditor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4773",
+    "published_at": "2026-12-22T17:49:07.866Z"
+  },
+  {
+    "number": 4774,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Badge Color Studio & Fresh Additions Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4774",
+    "published_at": "2026-12-22T17:49:13.468Z"
+  },
+  {
+    "number": 4775,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Chaotic Billiard Poincare & Halbach Field Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4775",
+    "published_at": "2026-12-22T17:49:19.020Z"
+  },
+  {
+    "number": 4776,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Clothoid Track Builder & Gravitational Lensing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4776",
+    "published_at": "2026-12-22T17:49:24.576Z"
+  },
+  {
+    "number": 4777,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Controls Tooltip Pill & Pause Banner Veil",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4777",
+    "published_at": "2026-12-22T17:49:30.113Z"
+  },
+  {
+    "number": 4778,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4778",
+    "published_at": "2026-12-22T17:49:35.688Z"
+  },
+  {
+    "number": 4779,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in CRT Page Transitions & Photosensitive Flash Cap",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4779",
+    "published_at": "2026-12-22T17:49:41.265Z"
+  },
+  {
+    "number": 4780,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Difficulty Filter & Input Mode Facet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4780",
+    "published_at": "2026-12-22T17:49:46.804Z"
+  },
+  {
+    "number": 4781,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Empty Search State & Footer Trivia Ticker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4781",
+    "published_at": "2026-12-22T17:49:52.454Z"
+  },
+  {
+    "number": 4782,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Game Screenshot Capture & Modal Session Timer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4782",
+    "published_at": "2026-12-22T17:49:58.077Z"
   }
 ]
