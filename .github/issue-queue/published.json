@@ -10984,5 +10984,65 @@
     "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Delaunay Bowyer-Watson & KD-Tree KNN Lab",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4762",
     "published_at": "2026-12-22T17:45:18.716Z"
+  },
+  {
+    "number": 4763,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Difficulty Filter & Input Mode Facet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4763",
+    "published_at": "2026-12-22T17:46:54.375Z"
+  },
+  {
+    "number": 4764,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in DTMF Goertzel Lab & Phase Vocoder Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4764",
+    "published_at": "2026-12-22T17:46:59.866Z"
+  },
+  {
+    "number": 4765,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Empty Search State & Footer Trivia Ticker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4765",
+    "published_at": "2026-12-22T17:47:05.477Z"
+  },
+  {
+    "number": 4766,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Game Screenshot Modal & Playtime Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4766",
+    "published_at": "2026-12-22T17:47:10.973Z"
+  },
+  {
+    "number": 4767,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Hardware Arcade Bridge & Modal Session Timer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4767",
+    "published_at": "2026-12-22T17:47:16.481Z"
+  },
+  {
+    "number": 4768,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Hero Spotlight Carousel & Leaderboard Jump-to-Me",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4768",
+    "published_at": "2026-12-22T17:47:21.972Z"
+  },
+  {
+    "number": 4769,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Jazz Voicing Rhodes & Otomata Grid Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4769",
+    "published_at": "2026-12-22T17:47:27.550Z"
+  },
+  {
+    "number": 4770,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in JSON Structural Diff & Playlist Share Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4770",
+    "published_at": "2026-12-22T17:47:33.044Z"
+  },
+  {
+    "number": 4771,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in A11y Focus Ring & Live Sound Captions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4771",
+    "published_at": "2026-12-22T17:47:38.524Z"
+  },
+  {
+    "number": 4772,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Arcade Ticket & Token Dispensers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4772",
+    "published_at": "2026-12-22T17:47:44.002Z"
   }
 ]
