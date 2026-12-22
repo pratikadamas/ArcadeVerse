@@ -10864,5 +10864,65 @@
     "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in quantum-minesweeper-dx & quantum-pulse",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4742",
     "published_at": "2026-12-22T17:41:09.440Z"
+  },
+  {
+    "number": 4743,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in quantum-slide & retro-space-lander",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4743",
+    "published_at": "2026-12-22T17:42:34.683Z"
+  },
+  {
+    "number": 4744,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in robo-factory & solar-flare",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4744",
+    "published_at": "2026-12-22T17:42:40.341Z"
+  },
+  {
+    "number": 4745,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in time-warp & wave-rider",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4745",
+    "published_at": "2026-12-22T17:42:45.981Z"
+  },
+  {
+    "number": 4746,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Apollonian Gasket Studio & DTMF Goertzel Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4746",
+    "published_at": "2026-12-22T17:42:51.633Z"
+  },
+  {
+    "number": 4747,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Daily Challenge Strip & Play Milestones Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4747",
+    "published_at": "2026-12-22T17:42:57.260Z"
+  },
+  {
+    "number": 4748,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Hardware Arcade Bridge & Pause Banner Veil",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4748",
+    "published_at": "2026-12-22T17:43:02.907Z"
+  },
+  {
+    "number": 4749,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Jazz Voicing Rhodes & JSON Structural Diff",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4749",
+    "published_at": "2026-12-22T17:43:08.573Z"
+  },
+  {
+    "number": 4750,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in KD-Tree KNN Lab & Mid-Side Goniometer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4750",
+    "published_at": "2026-12-22T17:43:14.169Z"
+  },
+  {
+    "number": 4751,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Otomata Grid Synth & Pendulum Harmonic Chimes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4751",
+    "published_at": "2026-12-22T17:43:19.777Z"
+  },
+  {
+    "number": 4752,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Phase Vocoder Lab & Playlist Share Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4752",
+    "published_at": "2026-12-22T17:43:25.302Z"
   }
 ]
