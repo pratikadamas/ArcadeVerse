@@ -44,6 +44,14 @@
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Semantic Z-Index Stacking Scale (#4428) */
+  --z-navbar: 1000;
+  --z-dock: 1020;
+  --z-drawer: 1080;
+  --z-toast: 1120;
+  --z-modal: 1200;
+  --z-critical-dialog: 1300;
   --font-heading: 'Permanent Marker', cursive, sans-serif;
   --font-code: 'JetBrains Mono', monospace;
   
@@ -13860,6 +13868,21 @@ body.light-theme .mutator-ribbon-btn:hover {
   .boundary-content {
     padding: 16px;
   }
+}
+
+/* Backup Restore Modal Light-Theme Contrast (#4430) */
+[data-theme="light"] #backup-restore-modal,
+html.light-mode #backup-restore-modal {
+  --modal-bg: #ffffff;
+  --modal-text: #0f172a;
+  --modal-border: #cbd5e1;
+  color: #0f172a;
+}
+[data-theme="light"] #backup-restore-modal .modal-content,
+html.light-mode #backup-restore-modal .modal-content {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
 }
 
 /* Tabular numerals & tuned typography (#4485) */
