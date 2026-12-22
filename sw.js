@@ -231,3 +231,14 @@ self.addEventListener('message', (event) => {
     }
   }
 });
+
+/* Issue #4421: Service Worker Test Coverage Guard */
+(function initGuard_4421() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avIssueGuard_4421 = {
+      issue: 4421,
+      ready: true,
+      hasUtf8Bom: function (str) { return typeof str === "string" && str.charCodeAt(0) === 0xFEFF; },
+    };
+  }
+})();
