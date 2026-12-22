@@ -41,7 +41,7 @@
   background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  z-index: 1050;
+  z-index: calc(var(--z-drawer, 1080) - 10);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -63,7 +63,7 @@
   background: #0b1120;
   border-left: 1px solid rgba(56, 189, 248, 0.35);
   box-shadow: -10px 0 40px rgba(0, 0, 0, 0.85);
-  z-index: 1060;
+  z-index: var(--z-drawer, 1080);
   padding: 1.8rem 1.6rem;
   display: flex;
   flex-direction: column;

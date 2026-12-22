@@ -1,0 +1,11 @@
+{
+  "title": "Rail Cant",
+  "category": "Arcade",
+  "lucideIcon": "gauge",
+  "description": "Balance tilting-train curve superelevation and wheelset speed against flange-climb limits.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
