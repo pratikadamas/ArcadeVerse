@@ -10804,5 +10804,65 @@
     "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-runner & cyber-sudoku",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4732",
     "published_at": "2026-12-22T17:38:45.998Z"
+  },
+  {
+    "number": 4733,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-tower-defense & deep-sea-explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4733",
+    "published_at": "2026-12-22T17:40:19.514Z"
+  },
+  {
+    "number": 4734,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in detective-mystery & dino-dig",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4734",
+    "published_at": "2026-12-22T17:40:25.017Z"
+  },
+  {
+    "number": 4735,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in fishing-frenzy & flappy-jet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4735",
+    "published_at": "2026-12-22T17:40:30.483Z"
+  },
+  {
+    "number": 4736,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in fruit-fury & gravity-well",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4736",
+    "published_at": "2026-12-22T17:40:36.082Z"
+  },
+  {
+    "number": 4737,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in haunted-house & hex-match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4737",
+    "published_at": "2026-12-22T17:40:41.689Z"
+  },
+  {
+    "number": 4738,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in island-survival & meteor-minecart",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4738",
+    "published_at": "2026-12-22T17:40:47.175Z"
+  },
+  {
+    "number": 4739,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in micro-sculptor & neon-blaster",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4739",
+    "published_at": "2026-12-22T17:40:52.701Z"
+  },
+  {
+    "number": 4740,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in neon-grid-defense & neon-pinball-dx",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4740",
+    "published_at": "2026-12-22T17:40:58.224Z"
+  },
+  {
+    "number": 4741,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in neon-rhythm-blaster & quantum-2048",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4741",
+    "published_at": "2026-12-22T17:41:03.845Z"
+  },
+  {
+    "number": 4742,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in quantum-minesweeper-dx & quantum-pulse",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4742",
+    "published_at": "2026-12-22T17:41:09.440Z"
   }
 ]
