@@ -10624,5 +10624,65 @@
     "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyber-brick-breaker_hrshjswniii",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4681",
     "published_at": "2026-12-22T05:27:14.633Z"
+  },
+  {
+    "number": 4703,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in agate-gilding, aldis-shutter, clavichord-bebung (Batch 01)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4703",
+    "published_at": "2026-12-22T16:55:12.245Z"
+  },
+  {
+    "number": 4704,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in cloisonne-frit, cog-railway, enfleurage-tray (Batch 02)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4704",
+    "published_at": "2026-12-22T16:55:17.842Z"
+  },
+  {
+    "number": 4705,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in hurdy-rosinwheel, mezzotint-rocker, nodal-chime (Batch 03)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4705",
+    "published_at": "2026-12-22T16:55:24.011Z"
+  },
+  {
+    "number": 4706,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in oyster-cultch, picot-tatting, pietra-dura (Batch 04)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4706",
+    "published_at": "2026-12-22T16:55:29.641Z"
+  },
+  {
+    "number": 4707,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in rail-cant, raku-tongs, seebeck-thermopile (Batch 05)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4707",
+    "published_at": "2026-12-22T16:55:35.521Z"
+  },
+  {
+    "number": 4708,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in shellac-polish, skerry-pilot, soxhlet-reflux (Batch 06)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4708",
+    "published_at": "2026-12-22T16:55:41.136Z"
+  },
+  {
+    "number": 4709,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in spindle-whirl, tadelakt-soap, timber-boom (Batch 07)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4709",
+    "published_at": "2026-12-22T16:55:46.817Z"
+  },
+  {
+    "number": 4710,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in timpani-lug, torricelli-cistern, torsion-gravimeter (Batch 08)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4710",
+    "published_at": "2026-12-22T16:55:52.412Z"
+  },
+  {
+    "number": 4711,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in turnspan-pier, volvelle-dial, wampum-loom (Batch 09)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4711",
+    "published_at": "2026-12-22T16:55:58.035Z"
+  },
+  {
+    "number": 4712,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in waterstone-honing, wicker-wale (Batch 10)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4712",
+    "published_at": "2026-12-22T16:56:03.556Z"
   }
 ]
