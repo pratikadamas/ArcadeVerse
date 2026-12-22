@@ -89,7 +89,7 @@
   padding: 8px;
   box-sizing: border-box;
   resize: none;
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 #mos-display-canvas {
@@ -111,4 +111,32 @@
   font-size: 0.72rem;
   color: #10b981;
   text-align: center;
+}
+
+
+/* Issue #4338: WCAG 2.4.7 :focus-visible & forced-colors Recovery */
+:root { --av-focus-4338-ring: #2563eb; --av-focus-4338-halo: rgba(37, 99, 235, 0.35); }
+.mos-sandbox-wrapper:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-sandbox-wrapper:focus-visible { outline-color: #1d4ed8; }
+.mos-header:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-header:focus-visible { outline-color: #1d4ed8; }
+.mos-header h2:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-header h2:focus-visible { outline-color: #1d4ed8; }
+.mos-actions:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-actions:focus-visible { outline-color: #1d4ed8; }
+.mos-btn:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-btn:focus-visible { outline-color: #1d4ed8; }
+.mos-btn:hover:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-btn:hover:focus-visible { outline-color: #1d4ed8; }
+.mos-grid:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-grid:focus-visible { outline-color: #1d4ed8; }
+.mos-card:focus-visible { outline: 2px solid var(--av-focus-4338-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4338-halo); }
+[data-theme="light"] .mos-card:focus-visible { outline-color: #1d4ed8; }
+@media (forced-colors: active) {
+  .mos-sandbox-wrapper:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .mos-header:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .mos-header h2:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .mos-actions:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .mos-btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .mos-btn:hover:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
