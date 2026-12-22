@@ -188,3 +188,33 @@
   sync();
   tick();
 })();
+
+/* Debounced Resize & AV_RESIZE Protocol Handler (#4441) */
+(function () {
+  "use strict";
+  let avResizeRaf = 0;
+  let avResizeTimer = null;
+  function handleAvResize() {
+    clearTimeout(avResizeTimer);
+    avResizeTimer = setTimeout(function () {
+      if (avResizeRaf) cancelAnimationFrame(avResizeRaf);
+      avResizeRaf = requestAnimationFrame(function () {
+        const canvas = document.querySelector("canvas");
+        if (canvas && canvas.parentElement) {
+          canvas.style.maxWidth = "100%";
+          canvas.style.height = "auto";
+        }
+      });
+    }, 120);
+  }
+  window.addEventListener("resize", handleAvResize, { passive: true });
+  window.addEventListener("message", function (event) {
+    if (!event || !event.data) return;
+    if (event.data.type === "AV_RESIZE") {
+      handleAvResize();
+    } else if (event.data.type === "ARCADEVERSE_TEARDOWN") {
+      clearTimeout(avResizeTimer);
+      if (avResizeRaf) cancelAnimationFrame(avResizeRaf);
+    }
+  });
+})();
