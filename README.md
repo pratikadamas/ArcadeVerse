@@ -119,6 +119,8 @@ For the `game.json` fields and the steps for adding a game, see [GAMES.md](GAMES
 ArcadeVerse is built by and for the open-source community. All community contributions are protected and governed by the following official documents:
 
 - 🏛️ **[Architecture & Workflow Specification (ARCHITECTURE.md)](ARCHITECTURE.md)**: Deep dive into the zero-bundler pipeline, 4-file sandboxed game contract, automated continuous integration registry builder, and runtime execution model.
+- 🎮 **[Games Catalog & Guidelines (GAMES.md)](GAMES.md)**: Overview of contributed arcade games, categories, and submission standards.
+- 🧩 **[Features Architecture & Guidelines (FEATURES.md)](FEATURES.md)**: Guide to the self-contained `features/` folder convention, `feature.json` schema, validation CLI, and automatic `+50 pts` leaderboard scoring.
 - 📖 **[Contribution Guidelines (CONTRIBUTING.md)](CONTRIBUTING.md)**: Comprehensive guide on dual scoring systems, milestone tiers, folder conventions, and pull request workflows.
 - 🤝 **[Code of Conduct (CODE_OF_CONDUCT.md)](CODE_OF_CONDUCT.md)**: Community standards, inclusion pledges, anti-harassment policies, and enforcement guidelines.
 - 🛡️ **[Security Policy (SECURITY.md)](SECURITY.md)**: Private vulnerability reporting procedures, client-side web security constraints, and safety audits.

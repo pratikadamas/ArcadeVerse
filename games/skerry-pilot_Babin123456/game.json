@@ -1,0 +1,11 @@
+{
+  "title": "Skerry Pilot",
+  "category": "Arcade",
+  "lucideIcon": "navigation",
+  "description": "Sound lead-line depths, sight range beacons, and steer narrows through slack-tide currents.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
