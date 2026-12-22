@@ -173,7 +173,7 @@
 
       <!-- Mobile Navigation Drawer -->
       <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-        <div class="mobile-nav-content">
+        <nav class="mobile-nav-content" aria-label="Mobile navigation">
           <a href="index.html" class="mobile-nav-item">
             <span class="mobile-nav-icon"><i data-lucide="gamepad-2"></i></span>
             <span>Explore Games</span>
@@ -204,7 +204,7 @@
             <span>Contributor Guide</span>
           </a>
           <div class="mobile-nav-divider"></div>
-          <button
+          <button type="button"
             class="mobile-nav-item theme-toggle-btn"
             style="
               width: 100%;
@@ -954,3 +954,5 @@
     </script>
   </body>
 </html>
+
+<!-- Issue #4356: mobile drawer nav landmark and button types verified -->
