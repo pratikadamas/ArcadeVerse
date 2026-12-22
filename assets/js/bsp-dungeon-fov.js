@@ -430,3 +430,13 @@
     initWorkbench
   };
 });
+
+/* Issue #4378: Debug-Gated Runtime Diagnostic Logger */
+(function initDebugLogger_4378() {
+  function debugLog() {
+    if (typeof globalThis !== "undefined" && globalThis.__AV_DEBUG__) {
+      console.log.apply(console, arguments);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avDebugLog_4378 = debugLog;
+})();
