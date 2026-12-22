@@ -10204,5 +10204,65 @@
     "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/beacon-buoy_babin",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4611",
     "published_at": "2026-12-22T05:12:11.130Z"
+  },
+  {
+    "number": 4612,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/beam-compass_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4612",
+    "published_at": "2026-12-22T05:12:51.816Z"
+  },
+  {
+    "number": 4613,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bell-foundry_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4613",
+    "published_at": "2026-12-22T05:12:57.386Z"
+  },
+  {
+    "number": 4614,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-anvil_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4614",
+    "published_at": "2026-12-22T05:13:03.020Z"
+  },
+  {
+    "number": 4615,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-carillon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4615",
+    "published_at": "2026-12-22T05:13:08.676Z"
+  },
+  {
+    "number": 4616,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-organ_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4616",
+    "published_at": "2026-12-22T05:13:14.297Z"
+  },
+  {
+    "number": 4617,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/abacus-master_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4617",
+    "published_at": "2026-12-22T05:13:19.997Z"
+  },
+  {
+    "number": 4618,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/alembic-still_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4618",
+    "published_at": "2026-12-22T05:13:25.760Z"
+  },
+  {
+    "number": 4619,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/amber-fossil_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4619",
+    "published_at": "2026-12-22T05:13:31.645Z"
+  },
+  {
+    "number": 4620,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/analemma-dial_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4620",
+    "published_at": "2026-12-22T05:13:37.389Z"
+  },
+  {
+    "number": 4621,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/apiary-frame_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4621",
+    "published_at": "2026-12-22T05:13:43.053Z"
   }
 ]
