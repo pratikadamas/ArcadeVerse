@@ -26,6 +26,7 @@
   top: 14px;
   left: 14px;
   background: rgba(13, 17, 23, 0.88);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(88, 166, 255, 0.3);
   border-radius: 6px;
@@ -96,4 +97,65 @@
   background: #58a6ff;
   border-radius: 50%;
   cursor: pointer;
+}
+
+
+/* =========================================================================
+ * Issue #4319: Safari -webkit-backdrop-filter & @supports fallback
+ * ========================================================================= */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .cloth-physics-container {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-physics-container {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-canvas {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-canvas {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-tools-panel {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-tools-panel {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-panel-title {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-panel-title {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-btn-group {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-btn-group {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-tool-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-tool-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
 }
