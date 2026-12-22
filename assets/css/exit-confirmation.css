@@ -10,6 +10,7 @@
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.85);
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     z-index: 100000;
     display: flex;
@@ -92,4 +93,65 @@
 .exit-btn-confirm:hover {
     background: #e6004c;
     transform: translateY(-1px);
+}
+
+
+/* =========================================================================
+ * Issue #4316: Safari -webkit-backdrop-filter & @supports fallback
+ * ========================================================================= */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .exit-dialog-overlay {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .exit-dialog-overlay {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .exit-dialog-card {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .exit-dialog-card {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .exit-dialog-card h3 {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .exit-dialog-card h3 {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .exit-dialog-card p {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .exit-dialog-card p {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .exit-dialog-checkbox-label {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .exit-dialog-checkbox-label {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .exit-dialog-actions {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .exit-dialog-actions {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
 }
