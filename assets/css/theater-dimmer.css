@@ -22,7 +22,7 @@
   height: 4px;
   background: #30363d;
   border-radius: 2px;
-  outline: none;
+  outline: 2px solid transparent;
   cursor: pointer;
 }
 
@@ -57,4 +57,28 @@
 /* Modal backdrop overlay affected by dimmer */
 .modal-backdrop.theater-active {
   transition: background-color 0.25s ease;
+}
+
+
+/* Issue #4335: WCAG 2.4.7 :focus-visible & forced-colors Recovery */
+:root { --av-focus-4335-ring: #2563eb; --av-focus-4335-halo: rgba(37, 99, 235, 0.35); }
+.theater-dimmer-control:focus-visible { outline: 2px solid var(--av-focus-4335-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4335-halo); }
+[data-theme="light"] .theater-dimmer-control:focus-visible { outline-color: #1d4ed8; }
+.theater-dimmer-slider:focus-visible { outline: 2px solid var(--av-focus-4335-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4335-halo); }
+[data-theme="light"] .theater-dimmer-slider:focus-visible { outline-color: #1d4ed8; }
+.theater-dimmer-slider::-webkit-slider-thumb:focus-visible { outline: 2px solid var(--av-focus-4335-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4335-halo); }
+[data-theme="light"] .theater-dimmer-slider::-webkit-slider-thumb:focus-visible { outline-color: #1d4ed8; }
+.theater-dimmer-slider::-moz-range-thumb:focus-visible { outline: 2px solid var(--av-focus-4335-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4335-halo); }
+[data-theme="light"] .theater-dimmer-slider::-moz-range-thumb:focus-visible { outline-color: #1d4ed8; }
+.theater-dimmer-value:focus-visible { outline: 2px solid var(--av-focus-4335-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4335-halo); }
+[data-theme="light"] .theater-dimmer-value:focus-visible { outline-color: #1d4ed8; }
+.modal-backdrop.theater-active:focus-visible { outline: 2px solid var(--av-focus-4335-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4335-halo); }
+[data-theme="light"] .modal-backdrop.theater-active:focus-visible { outline-color: #1d4ed8; }
+@media (forced-colors: active) {
+  .theater-dimmer-control:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .theater-dimmer-slider:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .theater-dimmer-slider::-webkit-slider-thumb:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .theater-dimmer-slider::-moz-range-thumb:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .theater-dimmer-value:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .modal-backdrop.theater-active:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
