@@ -23,7 +23,7 @@
     height: 4px;
     background: #21262d;
     border-radius: 2px;
-    outline: none;
+    outline: 2px solid transparent;
     cursor: pointer;
     transition: background 0.2s ease;
 }
@@ -62,4 +62,28 @@
     min-width: 38px;
     text-align: right;
     font-family: monospace;
+}
+
+
+/* Issue #4336: WCAG 2.4.7 :focus-visible & forced-colors Recovery */
+:root { --av-focus-4336-ring: #2563eb; --av-focus-4336-halo: rgba(37, 99, 235, 0.35); }
+.volume-control-hud:focus-visible { outline: 2px solid var(--av-focus-4336-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4336-halo); }
+[data-theme="light"] .volume-control-hud:focus-visible { outline-color: #1d4ed8; }
+.volume-slider-input:focus-visible { outline: 2px solid var(--av-focus-4336-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4336-halo); }
+[data-theme="light"] .volume-slider-input:focus-visible { outline-color: #1d4ed8; }
+.volume-slider-input::-webkit-slider-thumb:focus-visible { outline: 2px solid var(--av-focus-4336-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4336-halo); }
+[data-theme="light"] .volume-slider-input::-webkit-slider-thumb:focus-visible { outline-color: #1d4ed8; }
+.volume-slider-input::-webkit-slider-thumb:hover:focus-visible { outline: 2px solid var(--av-focus-4336-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4336-halo); }
+[data-theme="light"] .volume-slider-input::-webkit-slider-thumb:hover:focus-visible { outline-color: #1d4ed8; }
+.volume-slider-input::-moz-range-thumb:focus-visible { outline: 2px solid var(--av-focus-4336-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4336-halo); }
+[data-theme="light"] .volume-slider-input::-moz-range-thumb:focus-visible { outline-color: #1d4ed8; }
+.volume-readout:focus-visible { outline: 2px solid var(--av-focus-4336-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4336-halo); }
+[data-theme="light"] .volume-readout:focus-visible { outline-color: #1d4ed8; }
+@media (forced-colors: active) {
+  .volume-control-hud:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .volume-slider-input:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .volume-slider-input::-webkit-slider-thumb:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .volume-slider-input::-webkit-slider-thumb:hover:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .volume-slider-input::-moz-range-thumb:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .volume-readout:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
