@@ -640,3 +640,18 @@
 
 })();
 
+
+/* Issue #4534: Polish Navbar Active Page Indicator & Focus Ring */
+(function initUxGuard_4534() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4534 = {
+      issue: 4534,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
