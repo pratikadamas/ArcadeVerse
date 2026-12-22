@@ -10924,5 +10924,65 @@
     "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Phase Vocoder Lab & Playlist Share Engine",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4752",
     "published_at": "2026-12-22T17:43:25.302Z"
+  },
+  {
+    "number": 4753,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Poisson Stipple Lab & Roulette Picker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4753",
+    "published_at": "2026-12-22T17:44:28.685Z"
+  },
+  {
+    "number": 4754,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in SDF Raymarch Stepper & Seam Carving DP",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4754",
+    "published_at": "2026-12-22T17:44:34.241Z"
+  },
+  {
+    "number": 4755,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Sidechain Compressor Lab & Spur Gear Kinematics",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4755",
+    "published_at": "2026-12-22T17:44:39.787Z"
+  },
+  {
+    "number": 4756,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Sticky Catalog Subbar & Trophy Card",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4756",
+    "published_at": "2026-12-22T17:44:45.272Z"
+  },
+  {
+    "number": 4757,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Game Boy DMG & Vector Green Retro Themes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4757",
+    "published_at": "2026-12-22T17:44:50.836Z"
+  },
+  {
+    "number": 4758,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Tube Amp Waveshaper & Verlet Softbody Gas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4758",
+    "published_at": "2026-12-22T17:44:56.379Z"
+  },
+  {
+    "number": 4759,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Apollonian Gasket Studio & Bentley-Ottmann Sweep",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4759",
+    "published_at": "2026-12-22T17:45:02.093Z"
+  },
+  {
+    "number": 4760,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Badge Color Studio & Controls Tooltip Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4760",
+    "published_at": "2026-12-22T17:45:07.609Z"
+  },
+  {
+    "number": 4761,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4761",
+    "published_at": "2026-12-22T17:45:13.164Z"
+  },
+  {
+    "number": 4762,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Delaunay Bowyer-Watson & KD-Tree KNN Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4762",
+    "published_at": "2026-12-22T17:45:18.716Z"
   }
 ]
