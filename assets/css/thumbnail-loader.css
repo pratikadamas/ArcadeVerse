@@ -62,3 +62,38 @@
   font-size: 1.5rem;
   color: #58a6ff;
 }
+
+
+/* Issue #4344: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .game-thumbnail-wrapper, .game-thumbnail-wrapper::before, .game-thumbnail-wrapper::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-thumbnail-img, .game-thumbnail-img::before, .game-thumbnail-img::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-thumbnail-img.loaded, .game-thumbnail-img.loaded::before, .game-thumbnail-img.loaded::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-thumbnail-skeleton, .game-thumbnail-skeleton::before, .game-thumbnail-skeleton::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-thumbnail-fallback, .game-thumbnail-fallback::before, .game-thumbnail-fallback::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-thumbnail-fallback-badge, .game-thumbnail-fallback-badge::before, .game-thumbnail-fallback-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

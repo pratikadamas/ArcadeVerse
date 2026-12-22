@@ -7,3 +7,13 @@
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+
+/* Issue #4344: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .av-thumb-shimmer, .av-thumb-shimmer::before, .av-thumb-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
