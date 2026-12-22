@@ -27,7 +27,7 @@
   color: #f8fafc;
   font-size: 0.85rem;
   font-family: inherit;
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 .leaderboard-jump-me-input::placeholder {
@@ -85,5 +85,123 @@
   }
   100% {
     box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+  }
+}
+
+
+/* =========================================================================
+ * Issue #4334: WCAG 2.4.7 :focus-visible & forced-colors Recovery
+ * ========================================================================= */
+:root {
+  --av-focus-4334-ring: #2563eb;
+  --av-focus-4334-halo: rgba(37, 99, 235, 0.35);
+  --av-focus-4334-light-ring: #1d4ed8;
+}
+
+.leaderboard-jump-me-bar:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-bar:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-input:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-input:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-input::placeholder:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-input::placeholder:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-btn:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-btn:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-btn:hover:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-btn:hover:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-btn:active:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-btn:active:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-notice:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-notice:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-notice.is-visible:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-notice.is-visible:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.is-my-rank-highlight:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .is-my-rank-highlight:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+@media (forced-colors: active) {
+  .leaderboard-jump-me-bar:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-input::placeholder:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-btn:hover:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-btn:active:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }

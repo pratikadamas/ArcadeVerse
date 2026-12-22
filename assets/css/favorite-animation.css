@@ -11,7 +11,7 @@
     font-size: 1.25rem;
     color: #484f58;
     transition: color 0.2s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    outline: none;
+    outline: 2px solid transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -86,4 +86,95 @@
     .sparkle-particle {
         display: none !important;
     }
+}
+
+
+/* =========================================================================
+ * Issue #4334: WCAG 2.4.7 :focus-visible & forced-colors Recovery
+ * ========================================================================= */
+:root {
+  --av-focus-4334-ring: #2563eb;
+  --av-focus-4334-halo: rgba(37, 99, 235, 0.35);
+  --av-focus-4334-light-ring: #1d4ed8;
+}
+
+.favorite-star-btn:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .favorite-star-btn:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.favorite-star-btn.favorited:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .favorite-star-btn.favorited:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.favorite-star-btn.star-pop-active:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .favorite-star-btn.star-pop-active:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.favorite-sparkle-burst:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .favorite-sparkle-burst:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.sparkle-particle:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .sparkle-particle:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.sr-only:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .sr-only:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+@media (forced-colors: active) {
+  .favorite-star-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .favorite-star-btn.favorited:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .favorite-star-btn.star-pop-active:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .favorite-sparkle-burst:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .sparkle-particle:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .sr-only:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
