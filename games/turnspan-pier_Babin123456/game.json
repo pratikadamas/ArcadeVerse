@@ -1,0 +1,11 @@
+{
+  "title": "Turnspan Pier",
+  "category": "Strategy",
+  "lucideIcon": "compass",
+  "description": "Rotate center-pivot truss swing bridges with balanced counterweights for safe river-barge clearance.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
