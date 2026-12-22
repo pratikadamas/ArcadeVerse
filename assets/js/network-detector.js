@@ -35,6 +35,10 @@
       container.className = 'arcade-network-toast-wrapper';
       container.setAttribute('aria-live', 'polite');
       container.setAttribute('role', 'status');
+      if (!document.body) {
+        document.addEventListener('DOMContentLoaded', () => this.createContainer(), { once: true });
+        return;
+      }
       document.body.appendChild(container);
       this.toastContainer = container;
     },
@@ -73,10 +77,10 @@
     },
 
     getGameCount() {
-      if (typeof window !== 'undefined' && Array.isArray(window.GAMES_REGISTRY) && window.GAMES_REGISTRY.length > 0) {
+      if (typeof window !== 'undefined' && Array.isArray(window.GAMES_REGISTRY)) {
         return window.GAMES_REGISTRY.length;
       }
-      return 118;
+      return 0;
     },
 
     createOfflineIcon() {

@@ -1,0 +1,11 @@
+{
+  "title": "Volvelle Dial",
+  "category": "Puzzle",
+  "lucideIcon": "clock",
+  "description": "Align nested brass astronomical volvelle discs to solve lunar-ephemeris calendar alignments.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
