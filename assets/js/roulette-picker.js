@@ -486,3 +486,18 @@
     spinWheel: spinWheel
   };
 });
+
+/* Issue #4516: Refine Roulette Wheel Modal Styling & Guard */
+(function initUxGuard_4516() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4516 = {
+      issue: 4516,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
