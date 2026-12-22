@@ -12,10 +12,12 @@
   const gameModal = document.getElementById('game-modal');
 
   function ensureVaultUi() {
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('assets/css/pwa-cache-prewarmer.css', document.baseURI).href;
-    document.head.appendChild(stylesheet);
+    if (!document.querySelector('link[href*="pwa-cache-prewarmer.css"]')) {
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = new URL('assets/css/pwa-cache-prewarmer.css', document.baseURI).href;
+      document.head.appendChild(stylesheet);
+    }
 
     let root = document.getElementById('offline-game-vault');
     const grid = document.getElementById('games-grid');
