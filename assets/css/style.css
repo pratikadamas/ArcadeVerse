@@ -13919,3 +13919,24 @@ html.light-mode #backup-restore-modal .modal-content {
     visibility: visible;
   }
 }
+
+/* Consolidate Hero CTA Row & Soften Marathon Button Surface (#4489) */
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+#hero-marathon-btn {
+  background: var(--bg-surface-elevated, rgba(30, 41, 59, 0.9));
+  color: var(--text-primary, #f8fafc);
+  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.16));
+}
+[data-theme="light"] #hero-marathon-btn,
+html.light-mode #hero-marathon-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
