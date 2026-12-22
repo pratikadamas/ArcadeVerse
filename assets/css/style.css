@@ -13970,3 +13970,19 @@ html.light-mode #hero-marathon-btn {
   background: var(--accent-primary, #3b82f6);
   color: #ffffff;
 }
+
+/* Keep Random Spin, Playlists & Fresh Additions aligned inline (#4493) */
+.games-toolbar-controls,
+.category-pills,
+.faceted-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+#roulette-trigger-btn,
+#trigger-playlists-btn,
+.catalog-new-batch-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
