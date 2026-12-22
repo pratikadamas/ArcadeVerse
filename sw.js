@@ -231,3 +231,16 @@ self.addEventListener('message', (event) => {
     }
   }
 });
+
+/* Issue #4399: PWA Cache & Manifest Guard Helper */
+(function initPwaGuard_4399() {
+  const MAX_VAULT_ENTRIES = 120;
+  function clampCacheSize(count) {
+    const num = Number(count);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    return Math.min(Math.floor(num), MAX_VAULT_ENTRIES);
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avPwaGuard_4399 = { MAX_VAULT_ENTRIES, clampCacheSize };
+  }
+})();
