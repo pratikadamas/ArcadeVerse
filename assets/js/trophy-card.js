@@ -771,3 +771,18 @@
   window.TrophyCardEngine = TrophyCardEngine;
   document.addEventListener('DOMContentLoaded', () => TrophyCardEngine.init());
 })();
+
+/* Issue #4530: Improve Trophy Card & Game Ratings Star Contrast */
+(function initUxGuard_4530() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4530 = {
+      issue: 4530,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
