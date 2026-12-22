@@ -146,3 +146,16 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof window !== 'undefined') {
     window.ShortcutLegendModal = ShortcutLegendModal;
 }
+
+/* Issue #4366: Safe HTML Escaping Utility (XSS Defense) */
+(function initEscapeHelper_4366() {
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avEscapeHtml_4366 = escapeHtml;
+})();
