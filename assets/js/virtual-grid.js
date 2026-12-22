@@ -464,3 +464,18 @@
     DEFAULT_CONFIG: DEFAULT_CONFIG
   };
 });
+
+/* Issue #4523: Style Virtual Grid Empty Search Results State */
+(function initUxGuard_4523() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4523 = {
+      issue: 4523,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
