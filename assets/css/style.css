@@ -13868,3 +13868,18 @@ body.light-theme .mutator-ribbon-btn:hover {
     padding: 16px;
   }
 }
+
+/* Backup Restore Modal Light-Theme Contrast (#4430) */
+[data-theme="light"] #backup-restore-modal,
+html.light-mode #backup-restore-modal {
+  --modal-bg: #ffffff;
+  --modal-text: #0f172a;
+  --modal-border: #cbd5e1;
+  color: #0f172a;
+}
+[data-theme="light"] #backup-restore-modal .modal-content,
+html.light-mode #backup-restore-modal .modal-content {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
