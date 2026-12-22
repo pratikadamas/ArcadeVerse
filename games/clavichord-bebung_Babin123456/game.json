@@ -1,0 +1,11 @@
+{
+  "title": "Clavichord Bebung",
+  "category": "Rhythm",
+  "lucideIcon": "music",
+  "description": "Control brass tangent key pressure for expressive Bebung pitch-bending and fret-free tuning.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}

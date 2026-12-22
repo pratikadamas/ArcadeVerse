@@ -404,3 +404,31 @@
 
   return ArcadeMarqueeHeader;
 });
+
+/* Marquee Compact Mode Persistence (#4486) */
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  const KEY = "arcadeverse_marquee_compact";
+  const root = document.getElementById("arcade-cabinet-marquee");
+  if (!root) return;
+  try {
+    if (localStorage.getItem(KEY) === "1") root.classList.add("is-compact");
+  } catch (_) {}
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "marquee-collapse-btn";
+  btn.setAttribute("aria-label", "Toggle compact marquee banner");
+  function sync() {
+    const compact = root.classList.contains("is-compact");
+    btn.textContent = compact ? "Expand" : "Compact";
+    btn.setAttribute("aria-expanded", String(!compact));
+  }
+  btn.addEventListener("click", function () {
+    root.classList.toggle("is-compact");
+    try { localStorage.setItem(KEY, root.classList.contains("is-compact") ? "1" : "0"); } catch (_) {}
+    sync();
+  });
+  sync();
+  root.appendChild(btn);
+})();

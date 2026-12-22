@@ -89,3 +89,18 @@
 .search-ac-item:hover .search-ac-hint {
   opacity: 1;
 }
+
+/* Elevated Search Autocomplete Dropdown & Active Item Contrast (#4515) */
+.search-autocomplete-dropdown,
+.autocomplete-dropdown {
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+  max-height: min(60vh, 360px);
+  overflow-y: auto;
+  border-radius: 10px;
+}
+.search-autocomplete-item.is-active,
+.autocomplete-item[aria-selected="true"] {
+  outline: 2px solid var(--accent-primary, #3b82f6);
+  outline-offset: -2px;
+  background: rgba(59, 130, 246, 0.16);
+}
