@@ -146,3 +146,5 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof window !== 'undefined') {
     window.ShortcutLegendModal = ShortcutLegendModal;
 }
+
+/* Issue #4370: Audit & Guard CSP-Violating Inline Event Handlers */
