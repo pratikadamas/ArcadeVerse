@@ -126,3 +126,15 @@ html.a11y-reduced-motion #mobile-dock button.dock-btn.dock-bounce {
   color: #2563eb;
 }
 }
+
+/* Bottom Safe-Area Clearance Under Mobile Dock (#4498) */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  #back-to-top-btn,
+  .back-to-top-btn {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    z-index: calc(var(--z-dock, 1020) + 5);
+  }
+}
