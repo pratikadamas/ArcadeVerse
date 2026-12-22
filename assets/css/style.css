@@ -14052,3 +14052,16 @@ html.light-mode #hero-marathon-btn {
   justify-content: space-between;
   gap: 0.5rem;
 }
+
+/* Compact Navbar Actions Between 960px and 1440px (#4497) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+}
+@media (max-width: 960px) {
+  .nav-actions .nav-aux-btn {
+    display: none;
+  }
+}
