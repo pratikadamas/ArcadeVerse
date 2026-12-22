@@ -13860,3 +13860,31 @@ body.light-theme .mutator-ribbon-btn:hover {
     padding: 16px;
   }
 }
+
+/* =========================================================================
+ * Issue #4504: Restyle Footer Bottom Utility Strip
+ * ========================================================================= */
+:root {
+  --av-ui-4504-surface: #0f172a;
+  --av-ui-4504-surface-light: #ffffff;
+  --av-ui-4504-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4504-accent: #38bdf8;
+  --av-ui-4504-radius: 0.75rem;
+}
+.av-ui-4504-card {
+  border-radius: var(--av-ui-4504-radius);
+  border: 1px solid var(--av-ui-4504-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4504-card {
+  background-color: var(--av-ui-4504-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4504-card {
+    animation: none;
+    transition: none;
+  }
+}
