@@ -1,0 +1,11 @@
+{
+  "title": "Timber Boom",
+  "category": "Strategy",
+  "lucideIcon": "anchor",
+  "description": "Assemble herringbone boom-chains, sort logs with pike-poles, and tow rafts across crosswinds.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
