@@ -13891,3 +13891,31 @@ html.light-mode #backup-restore-modal .modal-content {
 .results-count {
   font-variant-numeric: tabular-nums;
 }
+
+/* Eliminate Horizontal Overflow on 390px Mobile Viewports (#4488) */
+@media (max-width: 480px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .navbar,
+  #arcade-cabinet-marquee,
+  .hero-section,
+  .hero-badge,
+  .hero-title {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .hero-badge,
+  .hero-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.5rem);
+  }
+  #mobile-menu-btn {
+    flex-shrink: 0;
+    visibility: visible;
+  }
+}
