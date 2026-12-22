@@ -508,6 +508,50 @@ function buildRegistry() {
     unifiedUserKeys.add(canonical);
   }
 
+  // 2.5. Scan features/ directory and auto-score verified features (#4302)
+  const FEATURES_DIR = path.join(ROOT_DIR, 'features');
+  const featuresRegistry = [];
+  const featuresByUser = new Map();
+
+  if (fs.existsSync(FEATURES_DIR)) {
+    const featureEntries = fs.readdirSync(FEATURES_DIR, { withFileTypes: true });
+    for (const entry of featureEntries) {
+      if (!entry.isDirectory()) continue;
+      const folderName = entry.name;
+      const metaPath = path.join(FEATURES_DIR, folderName, 'feature.json');
+      if (!fs.existsSync(metaPath)) continue;
+      try {
+        const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+        const required = ['title', 'category', 'description', 'author', 'github', 'target'];
+        const missing = required.filter(f => !meta[f] || typeof meta[f] !== 'string' || !meta[f].trim());
+        if (missing.length > 0) {
+          console.warn(`[Warning] Skipping invalid feature "${folderName}" (missing: ${missing.join(', ')})`);
+          continue;
+        }
+        const canonicalGh = resolveCanonicalUser(meta.github);
+        const featureObj = {
+          id: folderName,
+          title: meta.title.trim(),
+          category: meta.category.trim(),
+          description: meta.description.trim(),
+          author: meta.author.trim(),
+          github: meta.github.trim(),
+          target: meta.target.trim(),
+          enabled: meta.enabled !== false,
+          path: `features/${folderName}`
+        };
+        featuresRegistry.push(featureObj);
+        if (canonicalGh && !canonicalGh.includes('bot')) {
+          featuresByUser.set(canonicalGh, (featuresByUser.get(canonicalGh) || 0) + 1);
+          unifiedUserKeys.add(canonicalGh);
+        }
+      } catch (err) {
+        console.error(`[Error] Failed parsing ${metaPath}:`, err.message);
+      }
+    }
+    featuresRegistry.sort((a, b) => a.title.localeCompare(b.title));
+  }
+
   const contributorsRegistry = [];
 
   for (const key of unifiedUserKeys) {
@@ -523,7 +567,8 @@ function buildRegistry() {
     const commits = Math.max(gitCommits.get(key) || 0, profile.commits || 1);
     const gamesCount = gamesList.length;
     const mechanicsBonus = profile.mechanicsBonus || 0;
-    const platformPRs = profile.platformPRs || 0;
+    const scannedFeatures = featuresByUser.get(key) || 0;
+    const platformPRs = (profile.platformPRs || 0) + scannedFeatures;
     const qualityPRs = profile.qualityPRs || 0;
     const bonusPts = profile.bonusPts || 0;
 
@@ -567,9 +612,6 @@ function buildRegistry() {
     delete copy.arcadeScore;
     return copy;
   });
-
-  // Features registry is empty following the retirement of others/
-  const featuresRegistry = [];
 
   const code = `const GAMES_REGISTRY = ${JSON.stringify(gamesRegistry, null, 2)};\n\nconst FEATURES_REGISTRY = ${JSON.stringify(featuresRegistry, null, 2)};\n\nconst CONTRIBUTORS_REGISTRY = ${JSON.stringify(cleanContributors, null, 2)};\n\nif (typeof window !== 'undefined') {\n  window.GAMES_REGISTRY = GAMES_REGISTRY;\n  window.FEATURES_REGISTRY = FEATURES_REGISTRY;\n  window.CONTRIBUTORS_REGISTRY = CONTRIBUTORS_REGISTRY;\n}\n`;
 
