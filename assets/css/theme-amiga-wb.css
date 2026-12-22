@@ -108,3 +108,28 @@ body.theme-amiga-workbench-13 .game-card:hover {
   );
   background-size: 100% 4px;
 }
+
+
+/* Issue #4346: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .amiga-titlebar, .amiga-titlebar::before, .amiga-titlebar::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .amiga-gadget-box, .amiga-gadget-box::before, .amiga-gadget-box::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .guru-meditation-banner, .guru-meditation-banner::before, .guru-meditation-banner::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .amiga-scanlines, .amiga-scanlines::before, .amiga-scanlines::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

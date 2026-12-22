@@ -220,3 +220,13 @@ html.a11y-reduced-motion[data-theme="amber-terminal"] input[type="search"]:focus
   box-shadow: 0 0 12px rgba(255, 176, 0, 0.6) !important;
   border-radius: 4px;
 }
+
+
+/* Issue #4346: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  :root, :root::before, :root::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
