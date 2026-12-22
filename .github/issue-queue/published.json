@@ -10504,5 +10504,65 @@
     "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/compass-rose_babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4661",
     "published_at": "2026-12-22T05:24:26.195Z"
+  },
+  {
+    "number": 4662,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/camphor-skiff_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4662",
+    "published_at": "2026-12-22T05:25:00.042Z"
+  },
+  {
+    "number": 4663,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/capstan-breakwater_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4663",
+    "published_at": "2026-12-22T05:25:05.515Z"
+  },
+  {
+    "number": 4664,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chime-nodal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4664",
+    "published_at": "2026-12-22T05:25:10.957Z"
+  },
+  {
+    "number": 4665,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chroma-tear_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4665",
+    "published_at": "2026-12-22T05:25:16.511Z"
+  },
+  {
+    "number": 4666,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-breakout_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4666",
+    "published_at": "2026-12-22T05:25:22.068Z"
+  },
+  {
+    "number": 4667,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-domino-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4667",
+    "published_at": "2026-12-22T05:25:27.515Z"
+  },
+  {
+    "number": 4668,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-laser-mirror_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4668",
+    "published_at": "2026-12-22T05:25:32.974Z"
+  },
+  {
+    "number": 4669,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-portal-jump_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4669",
+    "published_at": "2026-12-22T05:25:38.439Z"
+  },
+  {
+    "number": 4670,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/clockwork-escapement_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4670",
+    "published_at": "2026-12-22T05:25:43.893Z"
+  },
+  {
+    "number": 4671,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/coolant-flow_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4671",
+    "published_at": "2026-12-22T05:25:49.422Z"
   }
 ]
