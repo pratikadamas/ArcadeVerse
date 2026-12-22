@@ -2565,3 +2565,20 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem('av_unclaimed_streak_count', '0');
   } catch (_) {}
 });
+
+/* Issue #4372: AbortController Fetch Timeout & Non-2xx Guard */
+(function initFetchWithTimeout_4372() {
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const ms = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 8000;
+    const timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
+    try {
+      const res = await fetch(url, Object.assign({}, options || {}, controller ? { signal: controller.signal } : {}));
+      if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "unknown"));
+      return res;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avFetchWithTimeout_4372 = fetchWithTimeout;
+})();
