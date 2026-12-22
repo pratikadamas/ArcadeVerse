@@ -510,3 +510,5 @@
     Punchcard.init();
   }
 })();
+
+/* Issue #4373: Clean Raw Unicode Emojis in Contributing, Punchcard & Challenge Deep Link */

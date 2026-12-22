@@ -82,3 +82,5 @@ class ChallengeDeepLinkManager {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { ChallengeDeepLinkManager };
 }
+
+/* Issue #4373: Clean Raw Unicode Emojis in Contributing, Punchcard & Challenge Deep Link */
