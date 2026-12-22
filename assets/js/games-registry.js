@@ -9694,6 +9694,23 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sluice-lock",
+    "title": "Sluice Lock",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sluice-lock_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
     "id": "sluice-lockage_Babin123456",
     "title": "Sluice Lockage",
     "category": "Strategy",
@@ -9712,23 +9729,6 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": false
-  },
-  {
-    "id": "sluice-lock",
-    "title": "Sluice Lock",
-    "category": "Puzzle",
-    "lucideIcon": "gamepad-2",
-    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
-    "author": "Babin Bid",
-    "github": "Babin123456",
-    "role": "Arcade Developer",
-    "path": "games/sluice-lock_babin/index.html",
-    "tags": [
-      "Arcade"
-    ],
-    "stars": 25,
-    "featured": false,
-    "difficulty": "Medium"
   },
   {
     "id": "sluice-placer_Babin123456",
@@ -11718,7 +11718,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1088,
+    "commits": 1084,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -11738,7 +11738,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1795,
+    "commits": 1724,
     "gamesCount": 320,
     "mechanicsBonus": 2,
     "platformPRs": 29,
@@ -12417,7 +12417,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "hrshjswniii",
     "avatarInitial": "H",
     "role": "Active Contributor (NSOC '26)",
-    "commits": 51,
+    "commits": 48,
     "gamesCount": 8,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -12499,7 +12499,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Anshuu2004",
     "avatarInitial": "A",
     "role": "Contributor (NSOC '26)",
-    "commits": 21,
+    "commits": 20,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -12600,39 +12600,9 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
-    "name": "sutanjoybhattacharjee",
-    "github": "sutanjoybhattacharjee",
-    "avatarInitial": "S",
-    "role": "Contributor (NSOC '26)",
-    "commits": 2,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
     "name": "khushishah0307",
     "github": "khushishah0307",
     "avatarInitial": "K",
-    "role": "Contributor (NSOC '26)",
-    "commits": 2,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "sutanjoyb",
-    "github": "sutanjoyb",
-    "avatarInitial": "S",
     "role": "Contributor (NSOC '26)",
     "commits": 2,
     "gamesCount": 0,
