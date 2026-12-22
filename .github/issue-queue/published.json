@@ -11104,5 +11104,65 @@
     "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Game Screenshot Capture & Modal Session Timer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4782",
     "published_at": "2026-12-22T17:49:58.077Z"
+  },
+  {
+    "number": 4783,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Genre Coverage Meter & Hero Spotlight Carousel",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4783",
+    "published_at": "2026-12-22T18:00:07.303Z"
+  },
+  {
+    "number": 4784,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Hardware Arcade Bridge & Multi-Tag Filter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4784",
+    "published_at": "2026-12-22T18:00:12.897Z"
+  },
+  {
+    "number": 4785,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in 2D KD-Tree Debugger & KD-Tree KNN Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4785",
+    "published_at": "2026-12-22T18:00:18.522Z"
+  },
+  {
+    "number": 4786,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Leaderboard Jump-to-Me & Top Tier Pills",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4786",
+    "published_at": "2026-12-22T18:00:24.060Z"
+  },
+  {
+    "number": 4787,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Left-Handed Touch Flip & PE/COFF Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4787",
+    "published_at": "2026-12-22T18:00:29.705Z"
+  },
+  {
+    "number": 4788,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Morse Code Audio Keyer & Playlist Share Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4788",
+    "published_at": "2026-12-22T18:00:35.229Z"
+  },
+  {
+    "number": 4789,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in A11y Font Switcher & Marquee Header",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4789",
+    "published_at": "2026-12-22T18:00:40.913Z"
+  },
+  {
+    "number": 4790,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Apollonian Gasket Studio & Bentley-Ottmann Sweep",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4790",
+    "published_at": "2026-12-22T18:00:46.443Z"
+  },
+  {
+    "number": 4791,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Badge Color Studio & Game Screenshot Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4791",
+    "published_at": "2026-12-22T18:00:52.104Z"
+  },
+  {
+    "number": 4792,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4792",
+    "published_at": "2026-12-22T18:00:57.674Z"
   }
 ]
