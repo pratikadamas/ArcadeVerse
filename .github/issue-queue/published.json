@@ -10684,5 +10684,65 @@
     "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in waterstone-honing, wicker-wale (Batch 10)",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4712",
     "published_at": "2026-12-22T16:56:03.556Z"
+  },
+  {
+    "number": 4713,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-hex-collapse_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4713",
+    "published_at": "2026-12-22T17:31:45.715Z"
+  },
+  {
+    "number": 4714,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-light-cycle_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4714",
+    "published_at": "2026-12-22T17:31:51.340Z"
+  },
+  {
+    "number": 4715,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-rogue_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4715",
+    "published_at": "2026-12-22T17:31:56.959Z"
+  },
+  {
+    "number": 4716,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/deep-sea-explorer_mistu7debnath",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4716",
+    "published_at": "2026-12-22T17:32:02.512Z"
+  },
+  {
+    "number": 4717,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/hexa-alchemist_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4717",
+    "published_at": "2026-12-22T17:32:08.120Z"
+  },
+  {
+    "number": 4718,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/laser-loom_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4718",
+    "published_at": "2026-12-22T17:32:13.593Z"
+  },
+  {
+    "number": 4719,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/mirror-sanctum_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4719",
+    "published_at": "2026-12-22T17:32:19.131Z"
+  },
+  {
+    "number": 4720,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/neon-laser-pathfinder_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4720",
+    "published_at": "2026-12-22T17:32:24.652Z"
+  },
+  {
+    "number": 4721,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/neon-precision-target_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4721",
+    "published_at": "2026-12-22T17:32:30.215Z"
+  },
+  {
+    "number": 4722,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/orbital-tug_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4722",
+    "published_at": "2026-12-22T17:32:35.707Z"
   }
 ]
