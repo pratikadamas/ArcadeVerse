@@ -408,6 +408,7 @@
 /* Marquee Compact Mode Persistence (#4486) */
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   const KEY = "arcadeverse_marquee_compact";
   const root = document.getElementById("arcade-cabinet-marquee");
   if (!root) return;
