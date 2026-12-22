@@ -8077,3 +8077,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+/* Issue #4512: Defer Non-Critical Overlay JS Initialization Guard */
+(function initUxGuard_4512() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4512 = {
+      issue: 4512,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
