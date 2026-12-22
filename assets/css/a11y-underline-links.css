@@ -1,9 +1,0 @@
-body.a11y-underline-links a {
-  text-decoration: underline !important;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-}
-body.a11y-underline-links a:focus-visible {
-  outline: 2px solid #facc15;
-  outline-offset: 2px;
-}

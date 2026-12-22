@@ -8,7 +8,7 @@
   justify-content: center;
   align-items: center;
   padding: 1.5rem;
-  z-index: 1000;
+  z-index: var(--z-modal, 1200);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
