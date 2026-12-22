@@ -1,0 +1,11 @@
+{
+  "title": "Waterstone Honing",
+  "category": "Puzzle",
+  "lucideIcon": "sliders",
+  "description": "Progress across three-grit Japanese waterstones, manage slurry mud, and strip foil wire-burrs.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
