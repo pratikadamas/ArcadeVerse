@@ -90,3 +90,35 @@
     display: none !important;
   }
 }
+
+/* =========================================================================
+ * Issue #4520: Refine List View Card Layout in Catalog Toggle
+ * ========================================================================= */
+:root {
+  --av-ux-4520-surface: #0f172a;
+  --av-ux-4520-surface-light: #ffffff;
+  --av-ux-4520-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4520-accent: #38bdf8;
+  --av-ux-4520-radius: 0.75rem;
+}
+.av-ux-4520-panel {
+  border-radius: var(--av-ux-4520-radius);
+  border: 1px solid var(--av-ux-4520-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4520-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4520-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4520-panel {
+  background-color: var(--av-ux-4520-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4520-panel {
+    animation: none;
+    transition: none;
+  }
+}
