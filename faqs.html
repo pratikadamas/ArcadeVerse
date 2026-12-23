@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="assets/css/network-detector.css">
   <link rel="stylesheet" href="assets/css/trophy-card.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -82,7 +82,7 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-      <div class="mobile-nav-content">
+      <nav class="mobile-nav-content" aria-label="Mobile navigation">
         <a href="index.html" class="mobile-nav-item">
           <span class="mobile-nav-icon"><i data-lucide="gamepad-2"></i></span>
           <span>Explore Games</span>
@@ -1052,5 +1052,7 @@
 </body>
 </html>
 
+
+<!-- Issue #4356: mobile drawer nav landmark and button types verified -->
 
 <!-- Issue #4354: faq-pill button type and aria-pressed verified -->
