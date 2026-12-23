@@ -11464,5 +11464,65 @@
     "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-keyboard-shortcuts.js) for keyboard-shortcuts.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5000",
     "published_at": "2026-12-23T17:19:34.759Z"
+  },
+  {
+    "number": 5001,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-card-quickpeek.js) for card-quickpeek.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5001",
+    "published_at": "2026-12-23T17:22:31.674Z"
+  },
+  {
+    "number": 5002,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-snapshot-studio.js) for snapshot-studio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5002",
+    "published_at": "2026-12-23T17:22:37.402Z"
+  },
+  {
+    "number": 5003,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-markov-melody-composer.js) for markov-melody-composer.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5003",
+    "published_at": "2026-12-23T17:22:43.000Z"
+  },
+  {
+    "number": 5004,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-pe-coff-inspector.js) for pe-coff-inspector.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5004",
+    "published_at": "2026-12-23T17:22:48.546Z"
+  },
+  {
+    "number": 5005,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-virtual-controller.js) for virtual-controller.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5005",
+    "published_at": "2026-12-23T17:22:54.025Z"
+  },
+  {
+    "number": 5006,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-keyboard-quickjump.js) for keyboard-quickjump.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5006",
+    "published_at": "2026-12-23T17:22:59.625Z"
+  },
+  {
+    "number": 5007,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-ambisonics-2d-panner.js) for ambisonics-2d-panner.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5007",
+    "published_at": "2026-12-23T17:23:05.166Z"
+  },
+  {
+    "number": 5008,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-card-badge-flip-fix.js) for card-badge-flip-fix.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5008",
+    "published_at": "2026-12-23T17:23:10.699Z"
+  },
+  {
+    "number": 5009,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-docs-viewport-theme-fix.js) for docs-viewport-theme-fix.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5009",
+    "published_at": "2026-12-23T17:23:16.256Z"
+  },
+  {
+    "number": 5010,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-zindex-layer-guard.js) for zindex-layer-guard.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5010",
+    "published_at": "2026-12-23T17:23:21.821Z"
   }
 ]
