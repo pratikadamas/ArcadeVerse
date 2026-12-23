@@ -2565,3 +2565,36 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem('av_unclaimed_streak_count', '0');
   } catch (_) {}
 });
+
+/* Issue #4355: Switch tab aria-pressed sync helper */
+(function () { if (typeof document === "undefined") return; document.addEventListener("click", function (e) { const btn = e.target && e.target.closest ? e.target.closest("#switch-contributors-btn, #switch-admin-btn") : null; if (!btn) return; ["switch-contributors-btn", "switch-admin-btn"].forEach(function (id) { const el = document.getElementById(id); if (el) el.setAttribute("aria-pressed", String(el === btn)); }); }); })();
+
+/* Issue #4372: AbortController Fetch Timeout & Non-2xx Guard */
+(function initFetchWithTimeout_4372() {
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const ms = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 8000;
+    const timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
+    try {
+      const res = await fetch(url, Object.assign({}, options || {}, controller ? { signal: controller.signal } : {}));
+      if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "unknown"));
+      return res;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avFetchWithTimeout_4372 = fetchWithTimeout;
+})();
+
+/* Issue #4374: Async Clipboard API Copy Utility */
+(function initClipboardHelper_4374() {
+  async function copyTextSafe(text) {
+    const str = String(text == null ? "" : text);
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(str);
+      return { ok: true, method: "clipboard-api" };
+    }
+    return { ok: false, method: "unavailable" };
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avCopyTextSafe_4374 = copyTextSafe;
+})();

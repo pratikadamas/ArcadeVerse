@@ -21,7 +21,7 @@
   padding: 5px 8px;
   font-size: 0.82rem;
   cursor: pointer;
-  outline: none;
+  outline: 2px solid transparent;
   transition: border-color 0.2s ease;
 }
 
@@ -59,4 +59,82 @@
   display: inline-block;
   transform: rotate(0deg);
   transition: transform 0.2s ease;
+}
+
+
+/* =========================================================================
+ * Issue #4333: WCAG 2.4.7 :focus-visible & forced-colors Recovery
+ * ========================================================================= */
+:root {
+  --av-focus-4333-ring: #2563eb;
+  --av-focus-4333-halo: rgba(37, 99, 235, 0.35);
+  --av-focus-4333-light-ring: #1d4ed8;
+}
+
+.catalog-sort-container:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .catalog-sort-container:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.catalog-sort-select:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .catalog-sort-select:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.catalog-sort-select:focus:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .catalog-sort-select:focus:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.catalog-sort-invert-btn:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .catalog-sort-invert-btn:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.catalog-sort-invert-btn:hover:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .catalog-sort-invert-btn:hover:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+@media (forced-colors: active) {
+  .catalog-sort-container:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .catalog-sort-select:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .catalog-sort-select:focus:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .catalog-sort-invert-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .catalog-sort-invert-btn:hover:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
