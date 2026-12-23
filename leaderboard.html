@@ -40,7 +40,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cambria+Math&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cambria+Math&family=Permanent+Marker&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cambria+Math&family=Permanent+Marker&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/theme-studio.css">
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
@@ -49,7 +50,6 @@
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
   <link rel="stylesheet" href="assets/css/card-quickpeek.css">
   <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
-  <link rel="stylesheet" href="assets/css/card-quickpeek.css">
   <link rel="stylesheet" href="assets/css/theater-mode.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/a11y-font-switcher.css">
@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="assets/css/leaderboard.css">
   <link rel="stylesheet" href="assets/css/playtime-heatmap.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -304,7 +304,7 @@
         </div>
         <div style="flex-grow: 1;">
           <span class="role-badge"><i data-lucide="shield-check"></i> PROJECT LEAD & LEAD ARCHITECT</span>
-          <h2>Debasmita Bose <a href="https://github.com/DebasmitaBose0" target="_blank" class="admin-github-link">@DebasmitaBose0</a></h2>
+          <h2>Debasmita Bose <a href="https://github.com/DebasmitaBose0" target="_blank" rel="noopener noreferrer" class="admin-github-link">@DebasmitaBose0</a></h2>
           <p>Architect of ArcadeVerse core platform, Quantum Memory Matrix starter game, and NSOC '26 contributor framework. Oversees manual PR reviews and repository governance.</p>
           <div class="admin-badges-row" id="admin-badges-row" style="margin-top: 0.6rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
             <span class="role-pill-badge role-admin"><i data-lucide="crown"></i> Project Admin & Lead</span>
