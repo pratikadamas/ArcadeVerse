@@ -11164,5 +11164,65 @@
     "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in 6502 CPU Emulator & MOS 6502 Sandbox",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4792",
     "published_at": "2026-12-22T18:00:57.674Z"
+  },
+  {
+    "number": 4948,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Delaunay Bowyer-Watson & KD-Tree KNN Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4948",
+    "published_at": "2026-12-23T06:09:00.533Z"
+  },
+  {
+    "number": 4949,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in DTMF Goertzel Lab & Mid-Side Goniometer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4949",
+    "published_at": "2026-12-23T06:09:06.046Z"
+  },
+  {
+    "number": 4950,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Fluid Smoke Canvas & Poisson Stipple Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4950",
+    "published_at": "2026-12-23T06:09:11.510Z"
+  },
+  {
+    "number": 4951,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Hardware Arcade Bridge & Playtime Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4951",
+    "published_at": "2026-12-23T06:09:17.047Z"
+  },
+  {
+    "number": 4952,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Flat Borders & Focus Ring Overlays",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4952",
+    "published_at": "2026-12-23T06:09:22.539Z"
+  },
+  {
+    "number": 4953,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Font Switcher & Reduced-Motion Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4953",
+    "published_at": "2026-12-23T06:09:28.021Z"
+  },
+  {
+    "number": 4954,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Live Announcer & Badge Color Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4954",
+    "published_at": "2026-12-23T06:09:33.515Z"
+  },
+  {
+    "number": 4955,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Marquee Header & Speaker Waves Indicator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4955",
+    "published_at": "2026-12-23T06:09:38.967Z"
+  },
+  {
+    "number": 4956,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Game Boy DMG Retro Theme Overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4956",
+    "published_at": "2026-12-23T06:09:44.439Z"
+  },
+  {
+    "number": 4957,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Vector Green Phosphor Theme Overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4957",
+    "published_at": "2026-12-23T06:09:49.947Z"
   }
 ]
