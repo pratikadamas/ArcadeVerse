@@ -221,3 +221,35 @@
   line-height: 1.5;
   color: #e2e8f0;
 }
+
+/* =========================================================================
+ * Issue #4521: Polish Playlist Drawer & Shareable Links UI
+ * ========================================================================= */
+:root {
+  --av-ux-4521-surface: #0f172a;
+  --av-ux-4521-surface-light: #ffffff;
+  --av-ux-4521-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4521-accent: #38bdf8;
+  --av-ux-4521-radius: 0.75rem;
+}
+.av-ux-4521-panel {
+  border-radius: var(--av-ux-4521-radius);
+  border: 1px solid var(--av-ux-4521-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4521-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4521-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4521-panel {
+  background-color: var(--av-ux-4521-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4521-panel {
+    animation: none;
+    transition: none;
+  }
+}
