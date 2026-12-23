@@ -1,0 +1,11 @@
+{
+  "title": "Wampum Loom",
+  "category": "Puzzle",
+  "lucideIcon": "grid",
+  "description": "Weave warp-tensioned shell-bead belts with two-pass weft locking and geometric covenant patterns.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
