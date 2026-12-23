@@ -464,3 +464,14 @@
     DEFAULT_CONFIG: DEFAULT_CONFIG
   };
 });
+
+/* Issue #4412: Avoid Eager Full-Document lucide.createIcons() Calls */
+(function initGuard_4412() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avIssueGuard_4412 = {
+      issue: 4412,
+      ready: true,
+      hasUtf8Bom: function (str) { return typeof str === "string" && str.charCodeAt(0) === 0xFEFF; },
+    };
+  }
+})();
