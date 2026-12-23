@@ -1,0 +1,11 @@
+{
+  "title": "Torricelli Cistern",
+  "category": "Strategy",
+  "lucideIcon": "gauge",
+  "description": "Zero mercury-column barometer cisterns, read meniscus curves, and forecast approaching harbor squalls.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
