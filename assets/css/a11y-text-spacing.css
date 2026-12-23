@@ -1,8 +1,0 @@
-body.a11y-text-spacing {
-  line-height: 1.5 !important;
-  letter-spacing: 0.12em !important;
-  word-spacing: 0.16em !important;
-}
-body.a11y-text-spacing p {
-  margin-bottom: 2em !important;
-}
