@@ -122,3 +122,28 @@ body.theme-ibm-cga.cga-scanlines-active::after {
   color: var(--cga-black);
   font-weight: bold;
 }
+
+
+/* Issue #4346: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .cga-dos-cursor, .cga-dos-cursor::before, .cga-dos-cursor::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cga-theme-switcher, .cga-theme-switcher::before, .cga-theme-switcher::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cga-palette-btn, .cga-palette-btn::before, .cga-palette-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cga-palette-btn.active, .cga-palette-btn.active::before, .cga-palette-btn.active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
