@@ -58,3 +58,63 @@ html.a11y-reduced-motion .sound-caption-pill {
   .sound-captions-host { top: 4.25rem; }
   .sound-caption-pill { font-size: 0.9rem; padding: 0.45rem 0.75rem; }
 }
+
+/* Issue #4771: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .sound-captions-host {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .sound-captions-host:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .sound-captions-host:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .sound-caption-pill {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .sound-caption-pill:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .sound-caption-pill:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .sound-caption-pill svg {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .sound-caption-pill svg:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .sound-caption-pill svg:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .sound-caption-text {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .sound-caption-text:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .sound-caption-text:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .sound-captions-host { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .sound-caption-pill { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .sound-caption-pill svg { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .sound-caption-text { color: #000000; border-color: #0f172a; }
+}
