@@ -68,3 +68,28 @@
     attachHoldToReset: attachHoldToReset
   };
 }));
+
+
+/* Issue #4348: Reduced-Motion & Visibility Loop Guard */
+(function initLoopGuard_4348() {
+  if (typeof window === "undefined") return;
+  const mq = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const state = { paused: Boolean(mq && mq.matches) || Boolean(typeof document !== "undefined" && document.hidden) };
+  function syncState() {
+    state.paused = Boolean(mq && mq.matches) || Boolean(typeof document !== "undefined" && document.hidden);
+    window.__avLoopPaused_4348 = state.paused;
+  }
+  syncState();
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", syncState);
+  }
+  if (mq && typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", syncState);
+  }
+  window.addEventListener("message", function (event) {
+    if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") {
+      state.paused = true;
+      window.__avLoopPaused_4348 = true;
+    }
+  });
+})();
