@@ -27,6 +27,7 @@
   top: 14px;
   left: 14px;
   background: rgba(13, 17, 23, 0.9);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(46, 160, 67, 0.4);
   border-radius: 6px;
@@ -81,6 +82,66 @@
   margin-left: auto;
 }
 
+
+/* =========================================================================
+ * Issue #4318: Safari -webkit-backdrop-filter & @supports fallback
+ * ========================================================================= */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .cellular-automata-container {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cellular-automata-container {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cellular-canvas {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cellular-canvas {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cellular-toolbar {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cellular-toolbar {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cellular-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cellular-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cellular-btn:hover {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cellular-btn:hover {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cellular-btn.primary {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cellular-btn.primary {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+}
 
 /* Issue #4339: WCAG 2.4.7 :focus-visible & forced-colors Recovery */
 :root { --av-focus-4339-ring: #2563eb; --av-focus-4339-halo: rgba(37, 99, 235, 0.35); }
