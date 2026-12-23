@@ -9724,5 +9724,1625 @@
     "title": "[Fix/Games]: Debounce Window Resize & Support AV_RESIZE Protocol Across 3 Flagged Games (Batch 18: tower-jacking .. windlass-brake)",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4452",
     "published_at": "2026-12-21T08:22:17.083Z"
+  },
+  {
+    "number": 4485,
+    "title": "[Redesign/UI]: Replace Clashing Permanent Marker & Cambria Math Typography With Cohesive Geometric System Stack",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4485",
+    "published_at": "2026-12-21T18:00:16.076Z"
+  },
+  {
+    "number": 4486,
+    "title": "[Redesign/UI]: Add Compact Collapsible Toggle to Marquee Banner So Hero CTA Fits Above the Fold at 1440x900",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4486",
+    "published_at": "2026-12-21T18:00:21.589Z"
+  },
+  {
+    "number": 4487,
+    "title": "[Fix/UI]: Fix 'AUDIO SYNTHSYNTH LIVE' Text Collision in Marquee Waveform Header",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4487",
+    "published_at": "2026-12-21T18:00:27.172Z"
+  },
+  {
+    "number": 4488,
+    "title": "[Fix/Responsive]: Eliminate Horizontal Overflow on Mobile 390px Viewports Across Marquee, Hero & Navbar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4488",
+    "published_at": "2026-12-21T18:00:32.864Z"
+  },
+  {
+    "number": 4489,
+    "title": "[Redesign/UI]: Consolidate Overflowing Hero CTA Row & Token/Ticket Pills Into Two Clean Hierarchy Tiers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4489",
+    "published_at": "2026-12-21T18:00:38.525Z"
+  },
+  {
+    "number": 4490,
+    "title": "[Fix/UI]: Sync Hero Fallback Stat Counts (124 Games / 48 Contributors) With Live Registry Before Hydration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4490",
+    "published_at": "2026-12-21T18:00:44.013Z"
+  },
+  {
+    "number": 4491,
+    "title": "[Redesign/UI]: Collapse Redundant Secondary Tag, Multi-Tag & Facet Filter Strips Into an Expandable Advanced Filter Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4491",
+    "published_at": "2026-12-21T18:00:49.576Z"
+  },
+  {
+    "number": 4492,
+    "title": "[Fix/UI]: Deduplicate Repeated Favorites & Touch Ready Pills Between Category Tabs and Secondary Tag Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4492",
+    "published_at": "2026-12-21T18:00:55.044Z"
+  },
+  {
+    "number": 4493,
+    "title": "[Fix/UI]: Align 'Random Spin', 'Playlists', and 'Fresh Additions' Inline With Their Toolbars Without Orphan Wrapping",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4493",
+    "published_at": "2026-12-21T18:01:00.577Z"
+  },
+  {
+    "number": 4494,
+    "title": "[Redesign/UI]: Relocate Full-Width 'Offline Game Vault' Banner From Main Catalog Flow Into Navbar Storage Modal / Compact Chip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4494",
+    "published_at": "2026-12-21T18:01:06.081Z"
+  },
+  {
+    "number": 4495,
+    "title": "[Redesign/UI]: Generate Procedural Category-Themed SVG Backdrop Patterns on Game Cards Instead of Uniform Empty Boxes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4495",
+    "published_at": "2026-12-21T18:01:40.593Z"
+  },
+  {
+    "number": 4496,
+    "title": "[Redesign/UI]: Polish Game Card Typography, Rating/Difficulty Pills & Hover Elevation in Virtual Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4496",
+    "published_at": "2026-12-21T18:01:46.085Z"
+  },
+  {
+    "number": 4497,
+    "title": "[Redesign/UI]: Compact Navbar 'Tools' Trigger & Group Auxiliary Utility Popovers Cleanly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4497",
+    "published_at": "2026-12-21T18:01:51.590Z"
+  },
+  {
+    "number": 4498,
+    "title": "[Fix/Mobile]: Add Bottom Safe-Area Clearance Under Mobile Dock So Footer & Cards Are Never Obscured",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4498",
+    "published_at": "2026-12-21T18:01:57.088Z"
+  },
+  {
+    "number": 4499,
+    "title": "[Redesign/UI]: Simplify Daily Arcade Mission Banner Into a Sleek Compact Strip Matching Catalog Grid Width",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4499",
+    "published_at": "2026-12-21T18:02:02.796Z"
+  },
+  {
+    "number": 4500,
+    "title": "[Redesign/UI]: Fix 'Game Modal' Topbar Wrapping & Standardize 40x40 Touch Targets on Action Buttons",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4500",
+    "published_at": "2026-12-21T18:02:08.292Z"
+  },
+  {
+    "number": 4501,
+    "title": "[Redesign/UI]: Add Smooth Shimmer Skeleton Placeholder While Games Registry Cards Render or Filter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4501",
+    "published_at": "2026-12-21T18:02:13.823Z"
+  },
+  {
+    "number": 4502,
+    "title": "[Redesign/UI]: Polish Light Theme Surface Hierarchy, Card Shadows & Pill Contrast Across All Catalog Toolbars",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4502",
+    "published_at": "2026-12-21T18:02:19.344Z"
+  },
+  {
+    "number": 4503,
+    "title": "[Redesign/UI]: Modernize 'Tools Showcase' Portal Grid Cards & Remove Redundant Outer Borders",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4503",
+    "published_at": "2026-12-21T18:02:24.850Z"
+  },
+  {
+    "number": 4504,
+    "title": "[Redesign/UI]: Restyle Footer Bottom Utility Strip & Admin Banner For Balanced Mobile & Desktop Wrapping",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4504",
+    "published_at": "2026-12-21T18:02:30.408Z"
+  },
+  {
+    "number": 4505,
+    "title": "[Redesign/UI]: Upgrade Hall of Fame Podium Visual Balance & Contributor Tier Badge Readability in leaderboard.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4505",
+    "published_at": "2026-12-21T18:03:12.192Z"
+  },
+  {
+    "number": 4506,
+    "title": "[Redesign/UI]: Improve docs.html & faqs.html Reading Layout, Code Block Overflow & Sticky Navigation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4506",
+    "published_at": "2026-12-21T18:03:17.706Z"
+  },
+  {
+    "number": 4508,
+    "title": "[Redesign/UI]: Align contributing.html, code-of-conduct.html, terms.html & privacy.html Visual Styling With Main Design System",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4508",
+    "published_at": "2026-12-21T18:03:23.267Z"
+  },
+  {
+    "number": 4509,
+    "title": "[Redesign/UI]: Enhance 404.html & embed.html Minimal Framing, Aspect Scaling & Fallback Navigation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4509",
+    "published_at": "2026-12-21T18:03:28.789Z"
+  },
+  {
+    "number": 4510,
+    "title": "[Fix/UI]: Make Ambient Background Grid, Glow Orbs & Gravitational Lensing Non-Intrusive Behind Card Content",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4510",
+    "published_at": "2026-12-21T18:03:34.322Z"
+  },
+  {
+    "number": 4511,
+    "title": "[Perf/Frontend]: Consolidate & Defer Non-Critical CSS Links in index.html to Eliminate Render-Blocking Chain",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4511",
+    "published_at": "2026-12-21T18:03:39.782Z"
+  },
+  {
+    "number": 4512,
+    "title": "[Perf/Frontend]: Defer Non-Critical Overlay JS Scripts in index.html to Speed Up First Contentful Interactive State",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4512",
+    "published_at": "2026-12-21T18:03:45.266Z"
+  },
+  {
+    "number": 4513,
+    "title": "[Redesign/UX]: Polish '#a11y-hub' Accessibility Drawer Visual Layout, Toggles & Active Badge Indicators",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4513",
+    "published_at": "2026-12-21T18:03:50.822Z"
+  },
+  {
+    "number": 4514,
+    "title": "[Redesign/UX]: Polish Theme Studio Modal Preview Grid & Live Contrast Badge Styling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4514",
+    "published_at": "2026-12-21T18:03:56.361Z"
+  },
+  {
+    "number": 4515,
+    "title": "[Redesign/UX]: Polish Search Autocomplete Dropdown Spacing, Highlight Badges & Keyboard Active Item Contrast",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4515",
+    "published_at": "2026-12-21T18:04:01.884Z"
+  },
+  {
+    "number": 4516,
+    "title": "[Redesign/UX]: Refine Roulette Wheel Modal ('Surprise Me!') Typography, Pointer & Spin Result Card",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4516",
+    "published_at": "2026-12-21T18:04:39.907Z"
+  },
+  {
+    "number": 4517,
+    "title": "[Redesign/UX]: Improve Card Preview Hover Popover Positioning & Smooth Entrance Without Flicker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4517",
+    "published_at": "2026-12-21T18:04:45.541Z"
+  },
+  {
+    "number": 4518,
+    "title": "[Redesign/UX]: Upgrade 'Quick Peek' Card Modal & Keyboard Shortcuts Cheatsheet Table Styling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4518",
+    "published_at": "2026-12-21T18:04:51.170Z"
+  },
+  {
+    "number": 4519,
+    "title": "[Redesign/UX]: Polish 'Recently Played' Shelf & Play Milestones Progress Strip Visual Integration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4519",
+    "published_at": "2026-12-21T18:04:56.767Z"
+  },
+  {
+    "number": 4520,
+    "title": "[Redesign/UX]: Refine List View Card Layout in Catalog Layout Switcher for Scannability",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4520",
+    "published_at": "2026-12-21T18:05:02.332Z"
+  },
+  {
+    "number": 4521,
+    "title": "[Redesign/UX]: Polish Playlist Drawer & Shareable AVPL QR Modal Visual Hierarchy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4521",
+    "published_at": "2026-12-21T18:05:07.932Z"
+  },
+  {
+    "number": 4522,
+    "title": "[Redesign/UX]: Polish Backup/Restore, Gist Cloud Sync & Hardware Bridge Modals With Consistent Header/Card Styling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4522",
+    "published_at": "2026-12-21T18:05:13.599Z"
+  },
+  {
+    "number": 4523,
+    "title": "[Redesign/UX]: Style Virtual Grid Empty Search Result Panel With Actionable One-Click Reset & Random Pick",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4523",
+    "published_at": "2026-12-21T18:05:19.191Z"
+  },
+  {
+    "number": 4524,
+    "title": "[Redesign/UX]: Improve Halloween Special Theme Transition & Banner Styling Without Clashing With Default Dark Mode",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4524",
+    "published_at": "2026-12-21T18:05:24.784Z"
+  },
+  {
+    "number": 4525,
+    "title": "[Redesign/UX]: Polish Audio Labs (`Otomata`, `Sidechain`, `Phase Vocoder`, `Rhodes`, `DTMF`, `Tube Amp`, `Chimes`) Toggle Drawer UI",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4525",
+    "published_at": "2026-12-21T18:05:30.312Z"
+  },
+  {
+    "number": 4526,
+    "title": "[Redesign/UX]: Polish Geometry & Algorithm Visualizers (`Apollonian`, `Delaunay`, `Bentley-Ottmann`, `SDF`, `KD-Tree`, `Spur Gears`) Panel Layout",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4526",
+    "published_at": "2026-12-21T18:06:15.227Z"
+  },
+  {
+    "number": 4527,
+    "title": "[Redesign/UX]: Polish Standalone Labs (`lensing.html`, `morse.html`, `pe-coff-inspector.html`) Header & Back-to-Hub Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4527",
+    "published_at": "2026-12-21T18:06:20.779Z"
+  },
+  {
+    "number": 4528,
+    "title": "[Fix/A11y]: Ensure Visible Focus Outlines & Keyboard Arrow Navigation Across Category Pills & A–Z Jump Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4528",
+    "published_at": "2026-12-21T18:06:26.362Z"
+  },
+  {
+    "number": 4529,
+    "title": "[Fix/A11y]: Add Pause Veil Dimming & Live Sound Captions Pill Styling Polish During Modal Gameplay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4529",
+    "published_at": "2026-12-21T18:06:31.893Z"
+  },
+  {
+    "number": 4530,
+    "title": "[Fix/UX]: Improve Trophy Card & Game Ratings Star Selector Interactive Hover & Keyboard Accessibility",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4530",
+    "published_at": "2026-12-21T18:06:37.438Z"
+  },
+  {
+    "number": 4531,
+    "title": "[Fix/PWA]: Prune Deprecated Legacy Cache Entries During Service Worker Activate & Surface Update Toast Cleanly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4531",
+    "published_at": "2026-12-21T18:06:42.954Z"
+  },
+  {
+    "number": 4532,
+    "title": "[Fix/Tooling]: Deduplicate Scripts Check & Add CSS Brace/Size Audit to scripts/verify-catalog-syntax.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4532",
+    "published_at": "2026-12-21T18:06:48.536Z"
+  },
+  {
+    "number": 4533,
+    "title": "[Fix/UI]: Add Smooth CRT Page Transition Fallback Guard & Respect Reduced Motion When Navigating Between Hub Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4533",
+    "published_at": "2026-12-21T18:06:54.241Z"
+  },
+  {
+    "number": 4534,
+    "title": "[Fix/UI]: Polish 'Navbar' Active Page Indicator & Mobile Drawer Backdrop Blur on Scroll",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4534",
+    "published_at": "2026-12-21T18:06:59.845Z"
+  },
+  {
+    "number": 4535,
+    "title": "[Fix/UX]: Improve Search Clear Button, Sort Select Focus Styling & Live Results Count Readability",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4535",
+    "published_at": "2026-12-21T18:07:05.498Z"
+  },
+  {
+    "number": 4536,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acoustic-echo_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4536",
+    "published_at": "2026-12-21T18:07:47.733Z"
+  },
+  {
+    "number": 4537,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acoustic-fork_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4537",
+    "published_at": "2026-12-21T18:07:53.253Z"
+  },
+  {
+    "number": 4538,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/acousto-buoy_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4538",
+    "published_at": "2026-12-21T18:07:58.742Z"
+  },
+  {
+    "number": 4539,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/airlock-valve_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4539",
+    "published_at": "2026-12-21T18:08:04.234Z"
+  },
+  {
+    "number": 4540,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/altimeter-aneroid_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4540",
+    "published_at": "2026-12-21T18:08:09.729Z"
+  },
+  {
+    "number": 4541,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/altimeter-baric_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4541",
+    "published_at": "2026-12-21T18:08:15.328Z"
+  },
+  {
+    "number": 4542,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/anchor-drop_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4542",
+    "published_at": "2026-12-21T18:08:20.873Z"
+  },
+  {
+    "number": 4543,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/anemometer-watch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4543",
+    "published_at": "2026-12-21T18:08:26.374Z"
+  },
+  {
+    "number": 4544,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/annealing-lehr_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4544",
+    "published_at": "2026-12-21T18:08:32.046Z"
+  },
+  {
+    "number": 4545,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/apogee-kick_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4545",
+    "published_at": "2026-12-21T18:08:37.557Z"
+  },
+  {
+    "number": 4592,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/aqueduct-siphon_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4592",
+    "published_at": "2026-12-22T05:09:46.083Z"
+  },
+  {
+    "number": 4593,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/arch-keystone_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4593",
+    "published_at": "2026-12-22T05:09:51.526Z"
+  },
+  {
+    "number": 4594,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/archimedes-screw_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4594",
+    "published_at": "2026-12-22T05:09:57.056Z"
+  },
+  {
+    "number": 4595,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/ashlar-vault_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4595",
+    "published_at": "2026-12-22T05:10:02.577Z"
+  },
+  {
+    "number": 4596,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/asteroid-miner_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4596",
+    "published_at": "2026-12-22T05:10:08.209Z"
+  },
+  {
+    "number": 4597,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/astro-defense-turret_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4597",
+    "published_at": "2026-12-22T05:10:13.806Z"
+  },
+  {
+    "number": 4598,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/astro-infinite-jumper_pragna7",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4598",
+    "published_at": "2026-12-22T05:10:19.322Z"
+  },
+  {
+    "number": 4599,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/astrolabe-navigator_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4599",
+    "published_at": "2026-12-22T05:10:24.827Z"
+  },
+  {
+    "number": 4600,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/autogyro-mail_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4600",
+    "published_at": "2026-12-22T05:10:30.289Z"
+  },
+  {
+    "number": 4601,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bale-press_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4601",
+    "published_at": "2026-12-22T05:10:35.861Z"
+  },
+  {
+    "number": 4602,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bale-stitcher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4602",
+    "published_at": "2026-12-22T05:11:17.530Z"
+  },
+  {
+    "number": 4603,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/ballast-trim_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4603",
+    "published_at": "2026-12-22T05:11:23.035Z"
+  },
+  {
+    "number": 4604,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/balloon-burn_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4604",
+    "published_at": "2026-12-22T05:11:30.163Z"
+  },
+  {
+    "number": 4605,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/barograph-drum_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4605",
+    "published_at": "2026-12-22T05:11:35.782Z"
+  },
+  {
+    "number": 4606,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/basalt-columns_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4606",
+    "published_at": "2026-12-22T05:11:41.446Z"
+  },
+  {
+    "number": 4607,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bascule-ferry_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4607",
+    "published_at": "2026-12-22T05:11:48.114Z"
+  },
+  {
+    "number": 4608,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bastion-siege_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4608",
+    "published_at": "2026-12-22T05:11:53.744Z"
+  },
+  {
+    "number": 4609,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bathyscaphe-dive_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4609",
+    "published_at": "2026-12-22T05:11:59.296Z"
+  },
+  {
+    "number": 4610,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bathytherm-drop_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4610",
+    "published_at": "2026-12-22T05:12:04.830Z"
+  },
+  {
+    "number": 4611,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/beacon-buoy_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4611",
+    "published_at": "2026-12-22T05:12:11.130Z"
+  },
+  {
+    "number": 4612,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/beam-compass_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4612",
+    "published_at": "2026-12-22T05:12:51.816Z"
+  },
+  {
+    "number": 4613,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bell-foundry_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4613",
+    "published_at": "2026-12-22T05:12:57.386Z"
+  },
+  {
+    "number": 4614,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-anvil_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4614",
+    "published_at": "2026-12-22T05:13:03.020Z"
+  },
+  {
+    "number": 4615,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-carillon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4615",
+    "published_at": "2026-12-22T05:13:08.676Z"
+  },
+  {
+    "number": 4616,
+    "title": "[Fix/Visual]: Add HiDPI DevicePixelRatio Canvas Scaling & Crisp Resize Layout in games/bellows-organ_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4616",
+    "published_at": "2026-12-22T05:13:14.297Z"
+  },
+  {
+    "number": 4617,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/abacus-master_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4617",
+    "published_at": "2026-12-22T05:13:19.997Z"
+  },
+  {
+    "number": 4618,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/alembic-still_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4618",
+    "published_at": "2026-12-22T05:13:25.760Z"
+  },
+  {
+    "number": 4619,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/amber-fossil_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4619",
+    "published_at": "2026-12-22T05:13:31.645Z"
+  },
+  {
+    "number": 4620,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/analemma-dial_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4620",
+    "published_at": "2026-12-22T05:13:37.389Z"
+  },
+  {
+    "number": 4621,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/apiary-frame_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4621",
+    "published_at": "2026-12-22T05:13:43.053Z"
+  },
+  {
+    "number": 4622,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/astrolabe-sight_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4622",
+    "published_at": "2026-12-22T05:14:16.152Z"
+  },
+  {
+    "number": 4623,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bio-hazard_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4623",
+    "published_at": "2026-12-22T05:14:21.777Z"
+  },
+  {
+    "number": 4624,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/blacksmith-tongs_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4624",
+    "published_at": "2026-12-22T05:14:27.436Z"
+  },
+  {
+    "number": 4625,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/blast-furnace_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4625",
+    "published_at": "2026-12-22T05:14:33.363Z"
+  },
+  {
+    "number": 4626,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bobbin-traverser_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4626",
+    "published_at": "2026-12-22T05:14:38.910Z"
+  },
+  {
+    "number": 4627,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bog-iron_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4627",
+    "published_at": "2026-12-22T05:14:44.642Z"
+  },
+  {
+    "number": 4628,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/boid-shepherd_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4628",
+    "published_at": "2026-12-22T05:14:50.175Z"
+  },
+  {
+    "number": 4629,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/boiler-stoker_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4629",
+    "published_at": "2026-12-22T05:14:55.748Z"
+  },
+  {
+    "number": 4630,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/borehole-miner_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4630",
+    "published_at": "2026-12-22T05:15:01.345Z"
+  },
+  {
+    "number": 4631,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/braid-maypole_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4631",
+    "published_at": "2026-12-22T05:15:06.959Z"
+  },
+  {
+    "number": 4632,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/brine-shrimp_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4632",
+    "published_at": "2026-12-22T05:20:45.685Z"
+  },
+  {
+    "number": 4633,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/bungee-catapult_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4633",
+    "published_at": "2026-12-22T05:20:51.265Z"
+  },
+  {
+    "number": 4634,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/buon-fresco_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4634",
+    "published_at": "2026-12-22T05:20:56.817Z"
+  },
+  {
+    "number": 4635,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cable-car_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4635",
+    "published_at": "2026-12-22T05:21:02.398Z"
+  },
+  {
+    "number": 4636,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cable-sheave_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4636",
+    "published_at": "2026-12-22T05:21:07.992Z"
+  },
+  {
+    "number": 4637,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cablecar-grip_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4637",
+    "published_at": "2026-12-22T05:21:13.519Z"
+  },
+  {
+    "number": 4638,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/cairn-trail_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4638",
+    "published_at": "2026-12-22T05:21:19.022Z"
+  },
+  {
+    "number": 4639,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/calender-roll_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4639",
+    "published_at": "2026-12-22T05:21:24.605Z"
+  },
+  {
+    "number": 4640,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/calico-roller_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4640",
+    "published_at": "2026-12-22T05:21:30.056Z"
+  },
+  {
+    "number": 4641,
+    "title": "[Fix/UX]: Add Responsive Mobile Touch/Pointer Controls & Safe HUD Padding in games/camber-shim_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4641",
+    "published_at": "2026-12-22T05:21:35.550Z"
+  },
+  {
+    "number": 4642,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/brick-breaker-dx_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4642",
+    "published_at": "2026-12-22T05:22:13.690Z"
+  },
+  {
+    "number": 4643,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/canal-sluice_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4643",
+    "published_at": "2026-12-22T05:22:19.194Z"
+  },
+  {
+    "number": 4644,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/canal-tug_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4644",
+    "published_at": "2026-12-22T05:22:24.764Z"
+  },
+  {
+    "number": 4645,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/capstan-warp_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4645",
+    "published_at": "2026-12-22T05:22:30.238Z"
+  },
+  {
+    "number": 4646,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/capstan-winch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4646",
+    "published_at": "2026-12-22T05:22:35.815Z"
+  },
+  {
+    "number": 4647,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cargo-crane_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4647",
+    "published_at": "2026-12-22T05:22:41.321Z"
+  },
+  {
+    "number": 4648,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cartographer-contour_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4648",
+    "published_at": "2026-12-22T05:22:46.836Z"
+  },
+  {
+    "number": 4649,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/catapult-counterpoise_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4649",
+    "published_at": "2026-12-22T05:22:52.366Z"
+  },
+  {
+    "number": 4650,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/catenary-bridge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4650",
+    "published_at": "2026-12-22T05:22:57.811Z"
+  },
+  {
+    "number": 4651,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/channel-buoy_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4651",
+    "published_at": "2026-12-22T05:23:03.312Z"
+  },
+  {
+    "number": 4652,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/chrono-heist_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4652",
+    "published_at": "2026-12-22T05:23:35.888Z"
+  },
+  {
+    "number": 4653,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/chrono-shift_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4653",
+    "published_at": "2026-12-22T05:23:41.574Z"
+  },
+  {
+    "number": 4654,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/chronometer-cage_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4654",
+    "published_at": "2026-12-22T05:23:47.163Z"
+  },
+  {
+    "number": 4655,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cipher-signal_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4655",
+    "published_at": "2026-12-22T05:23:52.807Z"
+  },
+  {
+    "number": 4656,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/circuit-connect_arshi",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4656",
+    "published_at": "2026-12-22T05:23:58.416Z"
+  },
+  {
+    "number": 4657,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/circuit-hashi_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4657",
+    "published_at": "2026-12-22T05:24:04.006Z"
+  },
+  {
+    "number": 4658,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/clockwork-beacon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4658",
+    "published_at": "2026-12-22T05:24:09.563Z"
+  },
+  {
+    "number": 4659,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/code-breaker_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4659",
+    "published_at": "2026-12-22T05:24:15.129Z"
+  },
+  {
+    "number": 4660,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/cofferdam-pump_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4660",
+    "published_at": "2026-12-22T05:24:20.712Z"
+  },
+  {
+    "number": 4661,
+    "title": "[Fix/UX]: Add Keyboard Pause Toggle (P / Esc), HUD Button & How-to-Play Overlay Polish in games/compass-rose_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4661",
+    "published_at": "2026-12-22T05:24:26.195Z"
+  },
+  {
+    "number": 4662,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/camphor-skiff_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4662",
+    "published_at": "2026-12-22T05:25:00.042Z"
+  },
+  {
+    "number": 4663,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/capstan-breakwater_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4663",
+    "published_at": "2026-12-22T05:25:05.515Z"
+  },
+  {
+    "number": 4664,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chime-nodal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4664",
+    "published_at": "2026-12-22T05:25:10.957Z"
+  },
+  {
+    "number": 4665,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chroma-tear_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4665",
+    "published_at": "2026-12-22T05:25:16.511Z"
+  },
+  {
+    "number": 4666,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-breakout_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4666",
+    "published_at": "2026-12-22T05:25:22.068Z"
+  },
+  {
+    "number": 4667,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-domino-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4667",
+    "published_at": "2026-12-22T05:25:27.515Z"
+  },
+  {
+    "number": 4668,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-laser-mirror_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4668",
+    "published_at": "2026-12-22T05:25:32.974Z"
+  },
+  {
+    "number": 4669,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/chrono-portal-jump_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4669",
+    "published_at": "2026-12-22T05:25:38.439Z"
+  },
+  {
+    "number": 4670,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/clockwork-escapement_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4670",
+    "published_at": "2026-12-22T05:25:43.893Z"
+  },
+  {
+    "number": 4671,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/coolant-flow_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4671",
+    "published_at": "2026-12-22T05:25:49.422Z"
+  },
+  {
+    "number": 4672,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/coracle-eddy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4672",
+    "published_at": "2026-12-22T05:26:25.177Z"
+  },
+  {
+    "number": 4673,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cosmic-orbit-slingshot_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4673",
+    "published_at": "2026-12-22T05:26:30.676Z"
+  },
+  {
+    "number": 4674,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cosmic-surge_debasmita",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4674",
+    "published_at": "2026-12-22T05:26:36.160Z"
+  },
+  {
+    "number": 4675,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cream-separator_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4675",
+    "published_at": "2026-12-22T05:26:41.672Z"
+  },
+  {
+    "number": 4676,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cryostat-trap_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4676",
+    "published_at": "2026-12-22T05:26:47.211Z"
+  },
+  {
+    "number": 4677,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/culvert-surge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4677",
+    "published_at": "2026-12-22T05:26:52.677Z"
+  },
+  {
+    "number": 4678,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyanotype-press_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4678",
+    "published_at": "2026-12-22T05:26:58.136Z"
+  },
+  {
+    "number": 4679,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyber-block-matrix_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4679",
+    "published_at": "2026-12-22T05:27:03.668Z"
+  },
+  {
+    "number": 4680,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyber-brick-breaker_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4680",
+    "published_at": "2026-12-22T05:27:09.149Z"
+  },
+  {
+    "number": 4681,
+    "title": "[Fix/A11y]: Respect prefers-reduced-motion & Cap Visual Shake/Flash Effects in games/cyber-brick-breaker_hrshjswniii",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4681",
+    "published_at": "2026-12-22T05:27:14.633Z"
+  },
+  {
+    "number": 4703,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in agate-gilding, aldis-shutter, clavichord-bebung (Batch 01)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4703",
+    "published_at": "2026-12-22T16:55:12.245Z"
+  },
+  {
+    "number": 4704,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in cloisonne-frit, cog-railway, enfleurage-tray (Batch 02)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4704",
+    "published_at": "2026-12-22T16:55:17.842Z"
+  },
+  {
+    "number": 4705,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in hurdy-rosinwheel, mezzotint-rocker, nodal-chime (Batch 03)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4705",
+    "published_at": "2026-12-22T16:55:24.011Z"
+  },
+  {
+    "number": 4706,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in oyster-cultch, picot-tatting, pietra-dura (Batch 04)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4706",
+    "published_at": "2026-12-22T16:55:29.641Z"
+  },
+  {
+    "number": 4707,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in rail-cant, raku-tongs, seebeck-thermopile (Batch 05)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4707",
+    "published_at": "2026-12-22T16:55:35.521Z"
+  },
+  {
+    "number": 4708,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in shellac-polish, skerry-pilot, soxhlet-reflux (Batch 06)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4708",
+    "published_at": "2026-12-22T16:55:41.136Z"
+  },
+  {
+    "number": 4709,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in spindle-whirl, tadelakt-soap, timber-boom (Batch 07)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4709",
+    "published_at": "2026-12-22T16:55:46.817Z"
+  },
+  {
+    "number": 4710,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in timpani-lug, torricelli-cistern, torsion-gravimeter (Batch 08)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4710",
+    "published_at": "2026-12-22T16:55:52.412Z"
+  },
+  {
+    "number": 4711,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in turnspan-pier, volvelle-dial, wampum-loom (Batch 09)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4711",
+    "published_at": "2026-12-22T16:55:58.035Z"
+  },
+  {
+    "number": 4712,
+    "title": "[Fix/Games]: Debounce Resize & Handle AV_RESIZE / Teardown in waterstone-honing, wicker-wale (Batch 10)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4712",
+    "published_at": "2026-12-22T16:56:03.556Z"
+  },
+  {
+    "number": 4713,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-hex-collapse_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4713",
+    "published_at": "2026-12-22T17:31:45.715Z"
+  },
+  {
+    "number": 4714,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-light-cycle_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4714",
+    "published_at": "2026-12-22T17:31:51.340Z"
+  },
+  {
+    "number": 4715,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/cyber-rogue_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4715",
+    "published_at": "2026-12-22T17:31:56.959Z"
+  },
+  {
+    "number": 4716,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/deep-sea-explorer_mistu7debnath",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4716",
+    "published_at": "2026-12-22T17:32:02.512Z"
+  },
+  {
+    "number": 4717,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/hexa-alchemist_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4717",
+    "published_at": "2026-12-22T17:32:08.120Z"
+  },
+  {
+    "number": 4718,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/laser-loom_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4718",
+    "published_at": "2026-12-22T17:32:13.593Z"
+  },
+  {
+    "number": 4719,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/mirror-sanctum_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4719",
+    "published_at": "2026-12-22T17:32:19.131Z"
+  },
+  {
+    "number": 4720,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/neon-laser-pathfinder_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4720",
+    "published_at": "2026-12-22T17:32:24.652Z"
+  },
+  {
+    "number": 4721,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/neon-precision-target_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4721",
+    "published_at": "2026-12-22T17:32:30.215Z"
+  },
+  {
+    "number": 4722,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/orbital-tug_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4722",
+    "published_at": "2026-12-22T17:32:35.707Z"
+  },
+  {
+    "number": 4723,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/packet-storm_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4723",
+    "published_at": "2026-12-22T17:37:55.269Z"
+  },
+  {
+    "number": 4724,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/pendulum-swing_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4724",
+    "published_at": "2026-12-22T17:38:00.810Z"
+  },
+  {
+    "number": 4725,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/quantum-sokoban_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4725",
+    "published_at": "2026-12-22T17:38:06.539Z"
+  },
+  {
+    "number": 4726,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/robo-factory_mistu7debnath",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4726",
+    "published_at": "2026-12-22T17:38:12.144Z"
+  },
+  {
+    "number": 4727,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/sluice-lock_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4727",
+    "published_at": "2026-12-22T17:38:17.733Z"
+  },
+  {
+    "number": 4728,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/subspace-sonar_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4728",
+    "published_at": "2026-12-22T17:38:23.331Z"
+  },
+  {
+    "number": 4729,
+    "title": "[Fix/Audio]: Add ARCADEVERSE_TEARDOWN AudioContext & Lifecycle Cleanup in games/time-warp_mistu7debnath",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4729",
+    "published_at": "2026-12-22T17:38:29.084Z"
+  },
+  {
+    "number": 4730,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in bubble-burst-arena & cipher-garden",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4730",
+    "published_at": "2026-12-22T17:38:34.678Z"
+  },
+  {
+    "number": 4731,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-katana & cyber-rogue",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4731",
+    "published_at": "2026-12-22T17:38:40.292Z"
+  },
+  {
+    "number": 4732,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-runner & cyber-sudoku",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4732",
+    "published_at": "2026-12-22T17:38:45.998Z"
+  },
+  {
+    "number": 4733,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in cyber-tower-defense & deep-sea-explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4733",
+    "published_at": "2026-12-22T17:40:19.514Z"
+  },
+  {
+    "number": 4734,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in detective-mystery & dino-dig",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4734",
+    "published_at": "2026-12-22T17:40:25.017Z"
+  },
+  {
+    "number": 4735,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in fishing-frenzy & flappy-jet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4735",
+    "published_at": "2026-12-22T17:40:30.483Z"
+  },
+  {
+    "number": 4736,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in fruit-fury & gravity-well",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4736",
+    "published_at": "2026-12-22T17:40:36.082Z"
+  },
+  {
+    "number": 4737,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in haunted-house & hex-match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4737",
+    "published_at": "2026-12-22T17:40:41.689Z"
+  },
+  {
+    "number": 4738,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in island-survival & meteor-minecart",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4738",
+    "published_at": "2026-12-22T17:40:47.175Z"
+  },
+  {
+    "number": 4739,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in micro-sculptor & neon-blaster",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4739",
+    "published_at": "2026-12-22T17:40:52.701Z"
+  },
+  {
+    "number": 4740,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in neon-grid-defense & neon-pinball-dx",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4740",
+    "published_at": "2026-12-22T17:40:58.224Z"
+  },
+  {
+    "number": 4741,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in neon-rhythm-blaster & quantum-2048",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4741",
+    "published_at": "2026-12-22T17:41:03.845Z"
+  },
+  {
+    "number": 4742,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in quantum-minesweeper-dx & quantum-pulse",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4742",
+    "published_at": "2026-12-22T17:41:09.440Z"
+  },
+  {
+    "number": 4743,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in quantum-slide & retro-space-lander",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4743",
+    "published_at": "2026-12-22T17:42:34.683Z"
+  },
+  {
+    "number": 4744,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in robo-factory & solar-flare",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4744",
+    "published_at": "2026-12-22T17:42:40.341Z"
+  },
+  {
+    "number": 4745,
+    "title": "[Fix/A11y]: Remove Viewport Zoom Restrictions (WCAG 1.4.4) in time-warp & wave-rider",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4745",
+    "published_at": "2026-12-22T17:42:45.981Z"
+  },
+  {
+    "number": 4746,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Apollonian Gasket Studio & DTMF Goertzel Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4746",
+    "published_at": "2026-12-22T17:42:51.633Z"
+  },
+  {
+    "number": 4747,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Daily Challenge Strip & Play Milestones Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4747",
+    "published_at": "2026-12-22T17:42:57.260Z"
+  },
+  {
+    "number": 4748,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Hardware Arcade Bridge & Pause Banner Veil",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4748",
+    "published_at": "2026-12-22T17:43:02.907Z"
+  },
+  {
+    "number": 4749,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Jazz Voicing Rhodes & JSON Structural Diff",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4749",
+    "published_at": "2026-12-22T17:43:08.573Z"
+  },
+  {
+    "number": 4750,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in KD-Tree KNN Lab & Mid-Side Goniometer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4750",
+    "published_at": "2026-12-22T17:43:14.169Z"
+  },
+  {
+    "number": 4751,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Otomata Grid Synth & Pendulum Harmonic Chimes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4751",
+    "published_at": "2026-12-22T17:43:19.777Z"
+  },
+  {
+    "number": 4752,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Phase Vocoder Lab & Playlist Share Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4752",
+    "published_at": "2026-12-22T17:43:25.302Z"
+  },
+  {
+    "number": 4753,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Poisson Stipple Lab & Roulette Picker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4753",
+    "published_at": "2026-12-22T17:44:28.685Z"
+  },
+  {
+    "number": 4754,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in SDF Raymarch Stepper & Seam Carving DP",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4754",
+    "published_at": "2026-12-22T17:44:34.241Z"
+  },
+  {
+    "number": 4755,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Sidechain Compressor Lab & Spur Gear Kinematics",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4755",
+    "published_at": "2026-12-22T17:44:39.787Z"
+  },
+  {
+    "number": 4756,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Sticky Catalog Subbar & Trophy Card",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4756",
+    "published_at": "2026-12-22T17:44:45.272Z"
+  },
+  {
+    "number": 4757,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Game Boy DMG & Vector Green Retro Themes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4757",
+    "published_at": "2026-12-22T17:44:50.836Z"
+  },
+  {
+    "number": 4758,
+    "title": "[Fix/CSS]: Add Safari -webkit-backdrop-filter Prefix & @supports Fallback in Tube Amp Waveshaper & Verlet Softbody Gas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4758",
+    "published_at": "2026-12-22T17:44:56.379Z"
+  },
+  {
+    "number": 4759,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Apollonian Gasket Studio & Bentley-Ottmann Sweep",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4759",
+    "published_at": "2026-12-22T17:45:02.093Z"
+  },
+  {
+    "number": 4760,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Badge Color Studio & Controls Tooltip Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4760",
+    "published_at": "2026-12-22T17:45:07.609Z"
+  },
+  {
+    "number": 4761,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4761",
+    "published_at": "2026-12-22T17:45:13.164Z"
+  },
+  {
+    "number": 4762,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Delaunay Bowyer-Watson & KD-Tree KNN Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4762",
+    "published_at": "2026-12-22T17:45:18.716Z"
+  },
+  {
+    "number": 4763,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Difficulty Filter & Input Mode Facet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4763",
+    "published_at": "2026-12-22T17:46:54.375Z"
+  },
+  {
+    "number": 4764,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in DTMF Goertzel Lab & Phase Vocoder Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4764",
+    "published_at": "2026-12-22T17:46:59.866Z"
+  },
+  {
+    "number": 4765,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Empty Search State & Footer Trivia Ticker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4765",
+    "published_at": "2026-12-22T17:47:05.477Z"
+  },
+  {
+    "number": 4766,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Game Screenshot Modal & Playtime Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4766",
+    "published_at": "2026-12-22T17:47:10.973Z"
+  },
+  {
+    "number": 4767,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Hardware Arcade Bridge & Modal Session Timer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4767",
+    "published_at": "2026-12-22T17:47:16.481Z"
+  },
+  {
+    "number": 4768,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Hero Spotlight Carousel & Leaderboard Jump-to-Me",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4768",
+    "published_at": "2026-12-22T17:47:21.972Z"
+  },
+  {
+    "number": 4769,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in Jazz Voicing Rhodes & Otomata Grid Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4769",
+    "published_at": "2026-12-22T17:47:27.550Z"
+  },
+  {
+    "number": 4770,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Media Guards in JSON Structural Diff & Playlist Share Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4770",
+    "published_at": "2026-12-22T17:47:33.044Z"
+  },
+  {
+    "number": 4771,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in A11y Focus Ring & Live Sound Captions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4771",
+    "published_at": "2026-12-22T17:47:38.524Z"
+  },
+  {
+    "number": 4772,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Arcade Ticket & Token Dispensers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4772",
+    "published_at": "2026-12-22T17:47:44.002Z"
+  },
+  {
+    "number": 4773,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Wallpaper Generator & Dev Asset Auditor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4773",
+    "published_at": "2026-12-22T17:49:07.866Z"
+  },
+  {
+    "number": 4774,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Badge Color Studio & Fresh Additions Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4774",
+    "published_at": "2026-12-22T17:49:13.468Z"
+  },
+  {
+    "number": 4775,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Chaotic Billiard Poincare & Halbach Field Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4775",
+    "published_at": "2026-12-22T17:49:19.020Z"
+  },
+  {
+    "number": 4776,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Clothoid Track Builder & Gravitational Lensing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4776",
+    "published_at": "2026-12-22T17:49:24.576Z"
+  },
+  {
+    "number": 4777,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Controls Tooltip Pill & Pause Banner Veil",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4777",
+    "published_at": "2026-12-22T17:49:30.113Z"
+  },
+  {
+    "number": 4778,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4778",
+    "published_at": "2026-12-22T17:49:35.688Z"
+  },
+  {
+    "number": 4779,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in CRT Page Transitions & Photosensitive Flash Cap",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4779",
+    "published_at": "2026-12-22T17:49:41.265Z"
+  },
+  {
+    "number": 4780,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Difficulty Filter & Input Mode Facet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4780",
+    "published_at": "2026-12-22T17:49:46.804Z"
+  },
+  {
+    "number": 4781,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Empty Search State & Footer Trivia Ticker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4781",
+    "published_at": "2026-12-22T17:49:52.454Z"
+  },
+  {
+    "number": 4782,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Game Screenshot Capture & Modal Session Timer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4782",
+    "published_at": "2026-12-22T17:49:58.077Z"
+  },
+  {
+    "number": 4783,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Genre Coverage Meter & Hero Spotlight Carousel",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4783",
+    "published_at": "2026-12-22T18:00:07.303Z"
+  },
+  {
+    "number": 4784,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Hardware Arcade Bridge & Multi-Tag Filter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4784",
+    "published_at": "2026-12-22T18:00:12.897Z"
+  },
+  {
+    "number": 4785,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in 2D KD-Tree Debugger & KD-Tree KNN Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4785",
+    "published_at": "2026-12-22T18:00:18.522Z"
+  },
+  {
+    "number": 4786,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Leaderboard Jump-to-Me & Top Tier Pills",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4786",
+    "published_at": "2026-12-22T18:00:24.060Z"
+  },
+  {
+    "number": 4787,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Left-Handed Touch Flip & PE/COFF Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4787",
+    "published_at": "2026-12-22T18:00:29.705Z"
+  },
+  {
+    "number": 4788,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Morse Code Audio Keyer & Playlist Share Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4788",
+    "published_at": "2026-12-22T18:00:35.229Z"
+  },
+  {
+    "number": 4789,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in A11y Font Switcher & Marquee Header",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4789",
+    "published_at": "2026-12-22T18:00:40.913Z"
+  },
+  {
+    "number": 4790,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Apollonian Gasket Studio & Bentley-Ottmann Sweep",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4790",
+    "published_at": "2026-12-22T18:00:46.443Z"
+  },
+  {
+    "number": 4791,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Badge Color Studio & Game Screenshot Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4791",
+    "published_at": "2026-12-22T18:00:52.104Z"
+  },
+  {
+    "number": 4792,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in 6502 CPU Emulator & MOS 6502 Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4792",
+    "published_at": "2026-12-22T18:00:57.674Z"
+  },
+  {
+    "number": 4948,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Delaunay Bowyer-Watson & KD-Tree KNN Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4948",
+    "published_at": "2026-12-23T06:09:00.533Z"
+  },
+  {
+    "number": 4949,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in DTMF Goertzel Lab & Mid-Side Goniometer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4949",
+    "published_at": "2026-12-23T06:09:06.046Z"
+  },
+  {
+    "number": 4950,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Fluid Smoke Canvas & Poisson Stipple Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4950",
+    "published_at": "2026-12-23T06:09:11.510Z"
+  },
+  {
+    "number": 4951,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Outlines in Hardware Arcade Bridge & Playtime Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4951",
+    "published_at": "2026-12-23T06:09:17.047Z"
+  },
+  {
+    "number": 4952,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Flat Borders & Focus Ring Overlays",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4952",
+    "published_at": "2026-12-23T06:09:22.539Z"
+  },
+  {
+    "number": 4953,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Font Switcher & Reduced-Motion Toggle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4953",
+    "published_at": "2026-12-23T06:09:28.021Z"
+  },
+  {
+    "number": 4954,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in A11y Live Announcer & Badge Color Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4954",
+    "published_at": "2026-12-23T06:09:33.515Z"
+  },
+  {
+    "number": 4955,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Marquee Header & Speaker Waves Indicator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4955",
+    "published_at": "2026-12-23T06:09:38.967Z"
+  },
+  {
+    "number": 4956,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Game Boy DMG Retro Theme Overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4956",
+    "published_at": "2026-12-23T06:09:44.439Z"
+  },
+  {
+    "number": 4957,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Vector Green Phosphor Theme Overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4957",
+    "published_at": "2026-12-23T06:09:49.947Z"
+  },
+  {
+    "number": 4958,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Amiga Workbench & Commodore 64 Retro Themes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4958",
+    "published_at": "2026-12-23T06:16:05.916Z"
+  },
+  {
+    "number": 4959,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in IBM CGA Retro Theme & Theater Mode",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4959",
+    "published_at": "2026-12-23T06:16:11.468Z"
+  },
+  {
+    "number": 4960,
+    "title": "[Fix/Docs]: Update Hardcoded '118+' Game Count References in docs.html and faqs.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4960",
+    "published_at": "2026-12-23T06:16:17.089Z"
+  },
+  {
+    "number": 4961,
+    "title": "[Fix/Docs]: Update Deprecated Font Stack Disclosure in privacy.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4961",
+    "published_at": "2026-12-23T06:16:22.762Z"
+  },
+  {
+    "number": 4962,
+    "title": "[Fix/Games]: Normalize Non-Canonical game.json Categories in echo-cavern_babin & glyph-weaver_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4962",
+    "published_at": "2026-12-23T06:16:28.378Z"
+  },
+  {
+    "number": 4963,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-a11y-engine.js) for a11y-engine.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4963",
+    "published_at": "2026-12-23T06:16:33.963Z"
+  },
+  {
+    "number": 4964,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-audio.js) for arcade-audio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4964",
+    "published_at": "2026-12-23T06:16:39.562Z"
+  },
+  {
+    "number": 4965,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-gamepad.js) for arcade-gamepad.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4965",
+    "published_at": "2026-12-23T06:16:45.144Z"
+  },
+  {
+    "number": 4966,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-marathon-mode.js) for arcade-marathon-mode.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4966",
+    "published_at": "2026-12-23T06:16:50.764Z"
+  },
+  {
+    "number": 4967,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-card-flip-manual.js) for card-flip-manual.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4967",
+    "published_at": "2026-12-23T06:16:56.373Z"
+  },
+  {
+    "number": 4971,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-playlist-manager.js) for playlist-manager.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4971",
+    "published_at": "2026-12-23T15:16:31.911Z"
+  },
+  {
+    "number": 4972,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-slot-reel.js) for slot-reel.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4972",
+    "published_at": "2026-12-23T15:16:37.420Z"
+  },
+  {
+    "number": 4973,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-sound-engine.js) for sound-engine.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4973",
+    "published_at": "2026-12-23T15:16:43.024Z"
+  },
+  {
+    "number": 4974,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in theme-studio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4974",
+    "published_at": "2026-12-23T15:16:48.534Z"
+  },
+  {
+    "number": 4975,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in ascii-art-converter.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4975",
+    "published_at": "2026-12-23T15:16:54.038Z"
+  },
+  {
+    "number": 4976,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in verlet-softbody-gas.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4976",
+    "published_at": "2026-12-23T15:16:59.613Z"
+  },
+  {
+    "number": 4977,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in hardware-arcade-bridge.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4977",
+    "published_at": "2026-12-23T15:17:05.115Z"
+  },
+  {
+    "number": 4978,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in playlist-share-engine.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4978",
+    "published_at": "2026-12-23T15:17:10.597Z"
+  },
+  {
+    "number": 4979,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in navbar.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4979",
+    "published_at": "2026-12-23T15:17:16.106Z"
+  },
+  {
+    "number": 4980,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in theme-customizer.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4980",
+    "published_at": "2026-12-23T15:17:21.794Z"
   }
 ]
