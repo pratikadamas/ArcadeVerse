@@ -87,3 +87,56 @@
     box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
   }
 }
+
+/* Issue #4768: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard-jump-me-bar, .leaderboard-jump-me-bar::before, .leaderboard-jump-me-bar::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-input, .leaderboard-jump-me-input::before, .leaderboard-jump-me-input::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-input::placeholder, .leaderboard-jump-me-input::placeholder::before, .leaderboard-jump-me-input::placeholder::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-btn, .leaderboard-jump-me-btn::before, .leaderboard-jump-me-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-btn:hover, .leaderboard-jump-me-btn:hover::before, .leaderboard-jump-me-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-btn:active, .leaderboard-jump-me-btn:active::before, .leaderboard-jump-me-btn:active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-notice, .leaderboard-jump-me-notice::before, .leaderboard-jump-me-notice::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-notice.is-visible, .leaderboard-jump-me-notice.is-visible::before, .leaderboard-jump-me-notice.is-visible::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .leaderboard-jump-me-bar,
+html.a11y-reduced-motion .leaderboard-jump-me-input,
+html.a11y-reduced-motion .leaderboard-jump-me-input::placeholder,
+html.a11y-reduced-motion .leaderboard-jump-me-btn,
+html.a11y-reduced-motion .leaderboard-jump-me-btn:hover,
+html.a11y-reduced-motion .leaderboard-jump-me-btn:active {
+  animation: none !important;
+  transition: none !important;
+}
