@@ -41,8 +41,17 @@
   --table-row-hover: rgba(255, 255, 255, 0.03);
   --preview-bg: #141824;
   
-  --font-body: 'Cambria Math', Cambria, Georgia, serif;
-  --font-display: 'Permanent Marker', cursive, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Semantic Z-Index Stacking Scale (#4428) */
+  --z-navbar: 1000;
+  --z-dock: 1020;
+  --z-drawer: 1080;
+  --z-toast: 1120;
+  --z-modal: 1200;
+  --z-critical-dialog: 1300;
   --font-heading: 'Permanent Marker', cursive, sans-serif;
   --font-code: 'JetBrains Mono', monospace;
   
@@ -13861,6 +13870,273 @@ body.light-theme .mutator-ribbon-btn:hover {
   }
 }
 
+/* Backup Restore Modal Light-Theme Contrast (#4430) */
+[data-theme="light"] #backup-restore-modal,
+html.light-mode #backup-restore-modal {
+  --modal-bg: #ffffff;
+  --modal-text: #0f172a;
+  --modal-border: #cbd5e1;
+  color: #0f172a;
+}
+[data-theme="light"] #backup-restore-modal .modal-content,
+html.light-mode #backup-restore-modal .modal-content {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* Tabular numerals & tuned typography (#4485) */
+.stat-value,
+.quick-stats .stat-num,
+.results-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eliminate Horizontal Overflow on 390px Mobile Viewports (#4488) */
+@media (max-width: 480px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .navbar,
+  #arcade-cabinet-marquee,
+  .hero-section,
+  .hero-badge,
+  .hero-title {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .hero-badge,
+  .hero-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.5rem);
+  }
+  #mobile-menu-btn {
+    flex-shrink: 0;
+    visibility: visible;
+  }
+}
+
+/* Consolidate Hero CTA Row & Soften Marathon Button Surface (#4489) */
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+#hero-marathon-btn {
+  background: var(--bg-surface-elevated, rgba(30, 41, 59, 0.9));
+  color: var(--text-primary, #f8fafc);
+  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.16));
+}
+[data-theme="light"] #hero-marathon-btn,
+html.light-mode #hero-marathon-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* Collapsible Advanced Filter Drawer (#4491) */
+.av-filter-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium, rgba(148, 163, 184, 0.25));
+  background: var(--bg-surface-elevated, rgba(30, 41, 59, 0.85));
+  color: var(--text-primary, #f8fafc);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.av-filter-drawer-body.is-collapsed {
+  display: none;
+}
+.av-filter-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: var(--accent-primary, #3b82f6);
+  color: #ffffff;
+}
+
+/* Keep Random Spin, Playlists & Fresh Additions aligned inline (#4493) */
+.games-toolbar-controls,
+.category-pills,
+.faceted-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+#roulette-trigger-btn,
+#trigger-playlists-btn,
+.catalog-new-batch-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Procedural Category-Themed Geometric SVG Backdrop Patterns (#4495) */
+.game-card .game-thumb {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.14), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.06) 0 1px, transparent 1px 14px);
+}
+.game-card[data-category="Puzzle"] .game-thumb,
+.game-card[data-category="puzzle"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.22), transparent 55%),
+    linear-gradient(rgba(167, 139, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.08) 1px, transparent 1px);
+  background-size: auto, 18px 18px, 18px 18px;
+}
+.game-card[data-category="Action"] .game-thumb,
+.game-card[data-category="action"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 25% 75%, rgba(244, 63, 94, 0.22), transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(244, 63, 94, 0.08) 0 2px, transparent 2px 12px);
+}
+.game-card[data-category="Strategy"] .game-thumb,
+.game-card[data-category="strategy"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.22), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(16, 185, 129, 0.08) 0 1px, transparent 1px 16px);
+}
+.game-card[data-category="Rhythm"] .game-thumb,
+.game-card[data-category="rhythm"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.22), transparent 60%),
+    repeating-radial-gradient(circle, rgba(245, 158, 11, 0.08) 0 1px, transparent 1px 12px);
+}
+.game-card[data-category="Retro"] .game-thumb,
+.game-card[data-category="retro"] .game-thumb {
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(251, 146, 60, 0.22), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(251, 146, 60, 0.08) 0 1px, transparent 1px 6px);
+}
+
+/* Game Card Typography, 2-Line Clamp & Hover Elevation (#4496) */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.game-card:hover {
+  border-color: var(--accent-primary, #3b82f6);
+}
+.game-card .game-desc,
+.game-card .game-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+.game-card .game-footer,
+.game-card .card-meta-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Compact Navbar Actions Between 960px and 1440px (#4497) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+}
+@media (max-width: 960px) {
+  .nav-actions .nav-aux-btn {
+    display: none;
+  }
+}
+
+/* Real shimmer skeleton placeholder styles for catalog loading (#4501) */
+@keyframes av-skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.game-card-skeleton,
+.skeleton-card {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.65) 25%, rgba(51, 65, 85, 0.85) 50%, rgba(30, 41, 59, 0.65) 75%);
+  background-size: 200% 100%;
+  animation: av-skeleton-shimmer 1.4s ease-in-out infinite;
+  min-height: 220px;
+}
+
+.skeleton-line {
+  height: 0.85rem;
+  border-radius: 0.375rem;
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.7) 25%, rgba(71, 85, 105, 0.8) 50%, rgba(30, 41, 59, 0.7) 75%);
+  background-size: 200% 100%;
+  animation: av-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+[data-theme="light"] .game-card-skeleton,
+[data-theme="light"] .skeleton-card {
+  border-color: #cbd5e1;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+}
+
+[data-theme="light"] .skeleton-line {
+  background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card-skeleton,
+  .skeleton-card,
+  .skeleton-line {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+ * Issue #4502: Polish Light Theme Surface Hierarchy & Card Contrast
+ * ========================================================================= */
+:root {
+  --av-ui-4502-surface: #0f172a;
+  --av-ui-4502-surface-light: #ffffff;
+  --av-ui-4502-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4502-accent: #38bdf8;
+  --av-ui-4502-radius: 0.75rem;
+}
+.av-ui-4502-card {
+  border-radius: var(--av-ui-4502-radius);
+  border: 1px solid var(--av-ui-4502-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4502-card {
+  background-color: var(--av-ui-4502-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4502-card {
+    animation: none;
+    transition: none;
+  }
+}
 
 /* Real responsive grid polish for .tools-showcase-section (#4503) */
 .tools-showcase-section .tools-grid,

@@ -484,3 +484,35 @@ if (typeof window !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { KWeightingFilter, TruePeakMeter, LufsEngine };
 }
+
+/* Issue #4384: AudioContext Lifecycle Suspend & ARCADEVERSE_TEARDOWN Cleanup */
+(function initAudioLifecycle_4384() {
+  const contexts = new Set();
+  function register(ctx) { if (ctx) contexts.add(ctx); return ctx; }
+  function suspendAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state === "running" && typeof ctx.suspend === "function") {
+        try { ctx.suspend(); } catch (_) {}
+      }
+    });
+  }
+  function closeAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state !== "closed" && typeof ctx.close === "function") {
+        try { ctx.close(); } catch (_) {}
+      }
+    });
+    contexts.clear();
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", function () { if (document.hidden) suspendAll(); });
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") closeAll();
+    });
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avAudioLifecycle_4384 = { register, suspendAll, closeAll };
+  }
+})();
