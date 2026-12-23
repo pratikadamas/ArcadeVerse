@@ -80,3 +80,19 @@ html.a11y-reduced-motion .theater-spotlight {
     rgba(255, 250, 240, 0.96) 65%
   );
 }
+
+[data-theme="light"] .theater-mode-btn.theater-active {
+  color: #b45309 !important;
+  border-color: rgba(180, 83, 9, 0.55) !important;
+  box-shadow: 0 0 10px rgba(180, 83, 9, 0.25) !important;
+}
+
+/* Mobile spotlight sizing to prevent horizontal overflow */
+@media (max-width: 640px) {
+  .theater-spotlight {
+    width: 92vw;
+    height: 60vh;
+    margin-top: -30vh;
+    margin-left: -46vw;
+  }
+}
