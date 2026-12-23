@@ -4253,3 +4253,31 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
     transform: none;
   }
 }
+
+/* =========================================================================
+ * Issue #4506: Improve docs.html & faqs.html Readability Typography
+ * ========================================================================= */
+:root {
+  --av-ui-4506-surface: #0f172a;
+  --av-ui-4506-surface-light: #ffffff;
+  --av-ui-4506-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4506-accent: #38bdf8;
+  --av-ui-4506-radius: 0.75rem;
+}
+.av-ui-4506-card {
+  border-radius: var(--av-ui-4506-radius);
+  border: 1px solid var(--av-ui-4506-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4506-card {
+  background-color: var(--av-ui-4506-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4506-card {
+    animation: none;
+    transition: none;
+  }
+}
