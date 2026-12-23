@@ -155,3 +155,26 @@
   draw();
   requestAnimationFrame(animate);
 })();
+
+/* ArcadeVerse Lifecycle Teardown & Resize Hygiene (#4433) */
+(function () {
+  "use strict";
+  let resizeTimer = null;
+  window.addEventListener("message", function (e) {
+    if (!e || !e.data) return;
+    if (e.data.type === "ARCADEVERSE_TEARDOWN") {
+      clearTimeout(resizeTimer);
+      if (typeof window.audioCtx !== "undefined" && window.audioCtx && typeof window.audioCtx.close === "function") {
+        try { window.audioCtx.close(); } catch (_) {}
+      }
+      if (typeof audioCtx !== "undefined" && audioCtx && typeof audioCtx.close === "function") {
+        try { audioCtx.close(); } catch (_) {}
+      }
+    } else if (e.data.type === "AV_RESIZE") {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        window.dispatchEvent(new Event("resize"));
+      }, 120);
+    }
+  });
+})();

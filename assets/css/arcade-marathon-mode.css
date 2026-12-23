@@ -523,3 +523,255 @@
     flex-direction: column;
   }
 }
+
+/* =========================================================================
+ * Issue #4305: Light-Theme WCAG AA Contrast Overrides
+ * ========================================================================= */
+[data-theme="light"] {
+  --av-lt-4305-surface: #ffffff;
+  --av-lt-4305-surface-alt: #f8fafc;
+  --av-lt-4305-surface-elevated: #f1f5f9;
+  --av-lt-4305-border: #cbd5e1;
+  --av-lt-4305-border-strong: #94a3b8;
+  --av-lt-4305-text: #0f172a;
+  --av-lt-4305-text-muted: #475569;
+  --av-lt-4305-accent: #1d4ed8;
+  --av-lt-4305-accent-hover: #1e40af;
+  --av-lt-4305-accent-soft: #eff6ff;
+  --av-lt-4305-focus-ring: rgba(29, 78, 216, 0.35);
+  --av-lt-4305-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .marathon-hud {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-hud:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-hud:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-hud-left {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-hud-left:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-hud-left:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-hud-badge {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-hud-badge:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-hud-badge:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-lives {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-lives:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-lives:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-heart {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-heart:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-heart:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-heart.lost {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-heart.lost:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-heart.lost:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-hud-center {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-hud-center:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-hud-center:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-timer-box {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-timer-box:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-timer-box:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-timer-label {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-timer-label:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-timer-label:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-timer-value {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-timer-value:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-timer-value:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-timer-value.marathon-timer-critical {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-timer-value.marathon-timer-critical:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-timer-value.marathon-timer-critical:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+[data-theme="light"] .marathon-stage-box {
+  background-color: var(--av-lt-4305-surface);
+  color: var(--av-lt-4305-text);
+  border-color: var(--av-lt-4305-border);
+}
+[data-theme="light"] .marathon-stage-box:hover {
+  background-color: var(--av-lt-4305-surface-alt);
+  border-color: var(--av-lt-4305-border-strong);
+}
+[data-theme="light"] .marathon-stage-box:focus-visible {
+  outline: 2px solid var(--av-lt-4305-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4305-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="light"] .marathon-hud {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .marathon-hud-left {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .marathon-hud-badge {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .marathon-lives {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .marathon-heart {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .marathon-heart.lost {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="light"] .marathon-hud {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .marathon-hud-left {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .marathon-hud-badge {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .marathon-lives {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .marathon-heart {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .marathon-heart.lost {
+    color: #000000;
+    border-color: #0f172a;
+  }
+}
