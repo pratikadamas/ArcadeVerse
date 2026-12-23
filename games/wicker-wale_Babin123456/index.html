@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wicker Wale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path>
+        </svg>
+        <div>
+          <h1>Wicker Wale</h1>
+          <p class="subtitle">Puzzle Calibration Workbench</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span class="label">Stage</span><span id="hudStage">1 / 10</span></div>
+        <div class="stat"><span class="label">Precision</span><span id="hudPrec">0%</span></div>
+        <div class="stat"><span class="label">Streak</span><span id="hudStreak">0</span></div>
+        <div class="stat"><span class="label">Score</span><span id="hudScore">0</span></div>
+        <button id="btnHelp" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="canvas-panel">
+        <canvas id="gameCanvas" width="840" height="420" aria-label="Wicker Wale interactive simulation"></canvas>
+        <div id="statusBar" class="status-bar">Weave dampened willow rods in Catalan randing, three-rod waling, and plait border basketry.</div>
+        <div class="telemetry-strip">
+          <div class="telemetry-box"><span class="k">RMS Index</span><span class="v" id="telRms">0.0</span></div>
+          <div class="telemetry-box"><span class="k">Phase Drift</span><span class="v" id="telDrift">0.0 deg</span></div>
+          <div class="telemetry-box"><span class="k">Stability</span><span class="v" id="telStab">100%</span></div>
+          <div class="telemetry-box"><span class="k">Best Match</span><span class="v" id="telBest">0%</span></div>
+          <div class="telemetry-box"><span class="k">Attempts</span><span class="v" id="telAtt">0</span></div>
+          <div class="telemetry-box"><span class="k">Error Delta</span><span class="v" id="telDelta">0.0</span></div>
+        </div>
+        <div class="badge-row">
+          <span class="badge ok">Pure Vanilla JS</span>
+          <span class="badge">Zero External CDNs</span>
+          <span class="badge">Keyboard: Arrows / Enter / R / Esc</span>
+          <span class="badge">10 Calibration Stages</span>
+        </div>
+      </section>
+      <aside class="controls-panel">
+        <div class="card">
+          <h2>Calibration Controls</h2>
+          <label class="slider-label" for="ctrlA">Primary Gain: <span id="valA">50%</span></label>
+          <input id="ctrlA" type="range" min="10" max="100" value="50">
+          <label class="slider-label" for="ctrlB">Phase Trim: <span id="valB">50%</span></label>
+          <input id="ctrlB" type="range" min="10" max="100" value="50">
+          <label class="slider-label" for="ctrlC">Damping Ratio: <span id="valC">50%</span></label>
+          <input id="ctrlC" type="range" min="10" max="100" value="50">
+          <div class="btn-grid">
+            <button id="btnVerify" class="btn primary" type="button">Verify Run</button>
+            <button id="btnNext" class="btn accent" type="button" disabled>Next Stage</button>
+            <button id="btnReset" class="btn secondary" type="button">Reset Stage</button>
+            <button id="btnAuto" class="btn secondary" type="button">Preview Ideal</button>
+          </div>
+          <div class="preset-row">
+            <button id="btnPresetLow" class="btn secondary small" type="button">Low Preset</button>
+            <button id="btnPresetMid" class="btn secondary small" type="button">Mid Preset</button>
+            <button id="btnPresetHigh" class="btn secondary small" type="button">High Preset</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Run Log</h2>
+          <ol id="runLog" class="history-list"></ol>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header"><h2>How to Play - Wicker Wale</h2><button id="btnCloseHelp" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body">
+        <p>Weave dampened willow rods in Catalan randing, three-rod waling, and plait border basketry.</p>
+        <ul>
+          <li>Match the glowing amber curve to the dashed green target curve above the stage threshold.</li>
+          <li>Adjust <strong>Primary Gain</strong>, <strong>Phase Trim</strong>, and <strong>Damping Ratio</strong> for peak precision.</li>
+          <li>Keyboard: <strong>Arrow keys</strong> fine-tune, <strong>Enter</strong> verifies, <strong>R</strong> resets, and <strong>Esc</strong> closes this modal.</li>
+          <li>Monitor <strong>RMS Index</strong>, <strong>Phase Drift</strong>, <strong>Stability</strong>, and <strong>Error Delta</strong> in real time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
