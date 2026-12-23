@@ -9,6 +9,7 @@
   justify-content: center;
   padding: 20px;
   background: rgba(2, 6, 23, 0.85);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -129,5 +130,66 @@
 @media (max-width: 820px) {
   .bhg-body {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================================
+ * Issue #4320: Safari -webkit-backdrop-filter & @supports fallback
+ * ========================================================================= */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .bhg-modal {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .bhg-modal {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .bhg-modal.is-open {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .bhg-modal.is-open {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .bhg-dialog {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .bhg-dialog {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .bhg-header {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .bhg-header {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .bhg-header h2 {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .bhg-header h2 {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .bhg-subtitle {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .bhg-subtitle {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
   }
 }

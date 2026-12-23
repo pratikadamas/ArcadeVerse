@@ -431,6 +431,19 @@
   };
 });
 
+/* Issue #4367: Safe HTML Escaping Utility (XSS Defense) */
+(function initEscapeHelper_4367() {
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avEscapeHtml_4367 = escapeHtml;
+})();
+
 /* Issue #4378: Debug-Gated Runtime Diagnostic Logger */
 (function initDebugLogger_4378() {
   function debugLog() {

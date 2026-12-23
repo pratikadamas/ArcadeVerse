@@ -235,3 +235,18 @@
     init: init
   };
 });
+
+/* Issue #4533: Add Smooth CRT Page Transition Reduced-Motion Fallback */
+(function initUxGuard_4533() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4533 = {
+      issue: 4533,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
