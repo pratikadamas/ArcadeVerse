@@ -496,3 +496,36 @@
 .arcade-marquee-frame.is-paused .marquee-badge-dot {
   animation-play-state: paused !important;
 }
+
+/* Compact Marquee Mode So Hero Fits Above the Fold at 1440x900 (#4486) */
+#arcade-cabinet-marquee.is-compact {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+#arcade-cabinet-marquee.is-compact .marquee-details,
+#arcade-cabinet-marquee.is-compact .waveform-container {
+  display: none;
+}
+.marquee-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.65);
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Fix 'AUDIO SYNTH' / 'SYNTH LIVE' spacing collision (#4487) */
+#arcade-cabinet-marquee .waveform-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
