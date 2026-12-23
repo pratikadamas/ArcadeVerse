@@ -8209,3 +8209,16 @@ document.addEventListener("DOMContentLoaded", () => {
     dedupSecondaryPills();
   }
 })();
+
+/* Issue #4374: Async Clipboard API Copy Utility */
+(function initClipboardHelper_4374() {
+  async function copyTextSafe(text) {
+    const str = String(text == null ? "" : text);
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(str);
+      return { ok: true, method: "clipboard-api" };
+    }
+    return { ok: false, method: "unavailable" };
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avCopyTextSafe_4374 = copyTextSafe;
+})();
