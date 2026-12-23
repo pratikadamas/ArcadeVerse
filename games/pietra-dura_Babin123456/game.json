@@ -1,0 +1,11 @@
+{
+  "title": "Pietra Dura",
+  "category": "Puzzle",
+  "lucideIcon": "gem",
+  "description": "Cut hardstone jasper and lapis-lazuli with bow-saws for bevel-edge stone marquetry and rosin backing.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["puzzle", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}

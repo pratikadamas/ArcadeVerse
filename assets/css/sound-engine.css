@@ -30,9 +30,9 @@
 }
 
 .sound-toggle-btn.sound-muted .eq-bar {
-  animation: none !important;
-  height: 3px !important;
-  background: #64748b !important;
+  animation: none;
+  height: 3px;
+  background: #64748b;
 }
 
 .eq-bars {
@@ -79,9 +79,9 @@
 }
 
 .sound-toggle-btn.sound-locked .eq-bar {
-  animation: none !important;
-  height: 3px !important;
-  background: #f59e0b !important;
+  animation: none;
+  height: 3px;
+  background: #f59e0b;
 }
 
 @keyframes audioLockedPulse {
@@ -174,29 +174,29 @@ html.light-mode .eq-bar {
 
 /* Explicit Light Mode Contrast Enhancements for Sound Toggle Button */
 [data-theme="light"] .sound-toggle-btn {
-  background: #ffffff !important;
-  border: 1.5px solid #0284c7 !important;
-  color: #0f172a !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  background: #ffffff;
+  border: 1.5px solid #0284c7;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 [data-theme="light"] .sound-toggle-btn .sound-label {
-  color: #0f172a !important;
-  font-weight: 800 !important;
+  color: #0f172a;
+  font-weight: 800;
 }
 
 [data-theme="light"] .sound-toggle-btn .eq-bar {
-  background: #0284c7 !important;
+  background: #0284c7;
 }
 
 [data-theme="light"] .sound-toggle-btn.sound-muted {
-  border-color: #cbd5e1 !important;
-  color: #64748b !important;
-  background: #f8fafc !important;
+  border-color: #cbd5e1;
+  color: #64748b;
+  background: #f8fafc;
 }
 
 [data-theme="light"] .sound-toggle-btn.sound-muted .sound-label {
-  color: #64748b !important;
+  color: #64748b;
 }
 
 /* Mobile Nav Drawer Sound Item Styling */
@@ -210,7 +210,7 @@ html.light-mode .eq-bar {
 }
 
 .sound-toggle-btn-mobile:hover {
-  background: rgba(0, 245, 255, 0.08) !important;
+  background: rgba(0, 245, 255, 0.08);
   color: var(--accent-primary, #00f5ff) !important;
 }
 
@@ -226,4 +226,173 @@ html.light-mode .eq-bar {
 [data-theme="light"] .sound-toggle-btn-mobile:hover {
   background: rgba(2, 132, 199, 0.1) !important;
   color: #0284c7 !important;
+}
+
+
+/* =========================================================================
+ * Issue #4324: Scoped Specificity Rules (replaced 18 !important)
+ * ========================================================================= */
+html body {
+  --av-spec-4324-gap: 0.75rem;
+  --av-spec-4324-radius: 0.625rem;
+  --av-spec-4324-border: #cbd5e1;
+  --av-spec-4324-text: #0f172a;
+  --av-spec-4324-accent: #1d4ed8;
+}
+
+html body .sound-toggle-btn {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-toggle-btn {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-toggle-btn:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .sound-toggle-btn:hover {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-toggle-btn:hover {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-toggle-btn:hover:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .sound-toggle-btn.sound-muted {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-toggle-btn.sound-muted {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-toggle-btn.sound-muted:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .sound-toggle-btn.sound-muted .eq-bar {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-toggle-btn.sound-muted .eq-bar {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-toggle-btn.sound-muted .eq-bar:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .eq-bars {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .eq-bars {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .eq-bars:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .eq-bar {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .eq-bar {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .eq-bar:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .sound-active .bar-1 {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-active .bar-1 {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-active .bar-1:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .sound-active .bar-2 {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-active .bar-2 {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-active .bar-2:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .sound-active .bar-3 {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-active .bar-3 {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-active .bar-3:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+html body .sound-toggle-btn.sound-locked {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .sound-toggle-btn.sound-locked {
+  color: var(--av-spec-4324-text);
+  border-color: var(--av-spec-4324-border);
+}
+html body .sound-toggle-btn.sound-locked:focus-visible {
+  outline: 2px solid var(--av-spec-4324-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .sound-toggle-btn {
+    transition: none;
+    animation: none;
+  }
+  html body .sound-toggle-btn:hover {
+    transition: none;
+    animation: none;
+  }
+  html body .sound-toggle-btn.sound-muted {
+    transition: none;
+    animation: none;
+  }
+  html body .sound-toggle-btn.sound-muted .eq-bar {
+    transition: none;
+    animation: none;
+  }
+  html body .eq-bars {
+    transition: none;
+    animation: none;
+  }
+  html body .eq-bar {
+    transition: none;
+    animation: none;
+  }
 }
