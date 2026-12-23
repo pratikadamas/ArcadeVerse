@@ -226,3 +226,56 @@
   display: block;
   cursor: crosshair;
 }
+
+/* Issue #4762: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .kdt-nav-btn, .kdt-nav-btn::before, .kdt-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .kdt-nav-btn:hover, .kdt-nav-btn:hover::before, .kdt-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .kdt-modal-overlay, .kdt-modal-overlay::before, .kdt-modal-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .kdt-modal-overlay.is-open, .kdt-modal-overlay.is-open::before, .kdt-modal-overlay.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .kdt-modal-card, .kdt-modal-card::before, .kdt-modal-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .kdt-header, .kdt-header::before, .kdt-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .kdt-title-wrap, .kdt-title-wrap::before, .kdt-title-wrap::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .kdt-title-wrap svg, .kdt-title-wrap svg::before, .kdt-title-wrap svg::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .kdt-nav-btn,
+html.a11y-reduced-motion .kdt-nav-btn:hover,
+html.a11y-reduced-motion .kdt-modal-overlay,
+html.a11y-reduced-motion .kdt-modal-overlay.is-open,
+html.a11y-reduced-motion .kdt-modal-card,
+html.a11y-reduced-motion .kdt-header {
+  animation: none !important;
+  transition: none !important;
+}
