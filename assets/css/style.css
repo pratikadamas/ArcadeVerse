@@ -13860,3 +13860,53 @@ body.light-theme .mutator-ribbon-btn:hover {
     padding: 16px;
   }
 }
+
+
+/* Real responsive grid polish for .tools-showcase-section (#4503) */
+.tools-showcase-section .tools-grid,
+.tools-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.tools-showcase-section .tool-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.tools-showcase-section .tool-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-2px);
+}
+
+.tools-showcase-section .tool-card:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .tools-showcase-section .tool-card {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+@media (max-width: 640px) {
+  .tools-showcase-section .tools-grid,
+  .tools-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-showcase-section .tool-card {
+    transition: none;
+    transform: none;
+  }
+}
