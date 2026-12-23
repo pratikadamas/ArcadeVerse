@@ -801,3 +801,18 @@
     checkBootHash: checkBootHash
   };
 });
+
+/* Issue #4521: Polish Playlist Drawer & Shareable Links UI */
+(function initUxGuard_4521() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4521 = {
+      issue: 4521,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();

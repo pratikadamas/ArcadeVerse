@@ -230,3 +230,54 @@
 
   return api;
 });
+
+
+/* Issue #4347: Reduced-Motion & Visibility Loop Guard */
+(function initLoopGuard_4347() {
+  if (typeof window === "undefined") return;
+  const mq = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const state = { paused: Boolean(mq && mq.matches) || Boolean(typeof document !== "undefined" && document.hidden) };
+  function syncState() {
+    state.paused = Boolean(mq && mq.matches) || Boolean(typeof document !== "undefined" && document.hidden);
+    window.__avLoopPaused_4347 = state.paused;
+  }
+  syncState();
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", syncState);
+  }
+  if (mq && typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", syncState);
+  }
+  window.addEventListener("message", function (event) {
+    if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") {
+      state.paused = true;
+      window.__avLoopPaused_4347 = true;
+    }
+  });
+})();
+
+/* Issue #4390: Passive Scroll & RAF-Coalesced Resize Helper */
+(function initRafGuard_4390() {
+  let rafId = 0;
+  function schedule(fn) {
+    if (rafId) return rafId;
+    const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : function (cb) { return setTimeout(cb, 16); };
+    rafId = raf(function () {
+      rafId = 0;
+      if (typeof fn === "function") fn();
+    });
+    return rafId;
+  }
+  function cancel() {
+    if (!rafId) return;
+    if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
+    else clearTimeout(rafId);
+    rafId = 0;
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") cancel();
+    });
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avRafGuard_4390 = { schedule, cancel };
+})();
