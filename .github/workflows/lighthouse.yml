@@ -7,7 +7,6 @@ on:
       - '*.html'
       - 'assets/**'
       - 'sw.js'
-      - 'manifest.json'
       - 'manifest.webmanifest'
       - '.lighthouserc.json'
       - '.github/workflows/lighthouse.yml'

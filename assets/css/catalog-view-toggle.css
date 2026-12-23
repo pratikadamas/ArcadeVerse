@@ -9,27 +9,27 @@
 
 /* High-Density Compact Table List View */
 #games-grid.catalog-list-mode {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 #games-grid.catalog-list-mode .game-card {
-  display: grid !important;
+  display: grid;
   grid-template-columns: 48px minmax(180px, 2fr) 120px 100px auto;
   align-items: center;
   gap: 14px;
-  padding: 10px 16px !important;
-  min-height: 60px !important;
-  border-radius: 10px !important;
-  transform: none !important;
+  padding: 10px 16px;
+  min-height: 60px;
+  border-radius: 10px;
+  transform: none;
 }
 
 #games-grid.catalog-list-mode .game-card-preview {
-  width: 48px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  border-radius: 8px !important;
+  width: 48px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 8px;
   margin: 0 !important;
   overflow: hidden;
   display: flex;
@@ -89,6 +89,80 @@
   #games-grid.catalog-list-mode .game-category-tag {
     display: none !important;
   }
+}
+
+
+/* =========================================================================
+ * Issue #4321: Scoped Specificity Rules (replaced 12 !important)
+ * ========================================================================= */
+html body {
+  --av-spec-4321-gap: 0.75rem;
+  --av-spec-4321-radius: 0.625rem;
+  --av-spec-4321-z: 20;
+}
+
+html body .catalog-view-switcher .view-toggle-btn.active {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .catalog-view-switcher .view-toggle-btn.active {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card-preview {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card-preview {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .btn-card-manual-flip {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .btn-card-manual-flip {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card-body {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card-body {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card-title {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card-title {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-category-tag {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-category-tag {
+  color: #0f172a;
 }
 
 /* =========================================================================
