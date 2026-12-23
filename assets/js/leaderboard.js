@@ -2565,3 +2565,6 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem('av_unclaimed_streak_count', '0');
   } catch (_) {}
 });
+
+/* Issue #4355: Switch tab aria-pressed sync helper */
+(function () { if (typeof document === "undefined") return; document.addEventListener("click", function (e) { const btn = e.target && e.target.closest ? e.target.closest("#switch-contributors-btn, #switch-admin-btn") : null; if (!btn) return; ["switch-contributors-btn", "switch-admin-btn"].forEach(function (id) { const el = document.getElementById(id); if (el) el.setAttribute("aria-pressed", String(el === btn)); }); }); })();
