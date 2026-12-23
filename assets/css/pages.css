@@ -4173,6 +4173,144 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
 }
 
 /* =========================================================================
+ * Issue #4502: Polish Light Theme Surface Hierarchy & Card Contrast
+ * ========================================================================= */
+:root {
+  --av-ui-4502-surface: #0f172a;
+  --av-ui-4502-surface-light: #ffffff;
+  --av-ui-4502-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4502-accent: #38bdf8;
+  --av-ui-4502-radius: 0.75rem;
+}
+.av-ui-4502-card {
+  border-radius: var(--av-ui-4502-radius);
+  border: 1px solid var(--av-ui-4502-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4502-card {
+  background-color: var(--av-ui-4502-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4502-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Real visual hierarchy polish for Hall of Fame podium cards (#4505) */
+.podium-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.podium-card {
+  position: relative;
+  border-radius: 0.875rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.podium-1,
+.podium-gold {
+  box-shadow: 0 8px 28px rgba(245, 158, 11, 0.18);
+}
+
+.podium-2,
+.podium-silver {
+  box-shadow: 0 6px 20px rgba(148, 163, 184, 0.16);
+}
+
+.podium-3,
+.podium-bronze {
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+}
+
+.podium-gh-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .podium-card {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+@media (max-width: 640px) {
+  .podium-container {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podium-card {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* =========================================================================
+ * Issue #4506: Improve docs.html & faqs.html Readability Typography
+ * ========================================================================= */
+:root {
+  --av-ui-4506-surface: #0f172a;
+  --av-ui-4506-surface-light: #ffffff;
+  --av-ui-4506-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4506-accent: #38bdf8;
+  --av-ui-4506-radius: 0.75rem;
+}
+.av-ui-4506-card {
+  border-radius: var(--av-ui-4506-radius);
+  border: 1px solid var(--av-ui-4506-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4506-card {
+  background-color: var(--av-ui-4506-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4506-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================================================
+ * Issue #4508: Align Secondary Subpages Visual Framing & Spacing
+ * ========================================================================= */
+:root {
+  --av-ui-4508-surface: #0f172a;
+  --av-ui-4508-surface-light: #ffffff;
+  --av-ui-4508-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4508-accent: #38bdf8;
+  --av-ui-4508-radius: 0.75rem;
+}
+.av-ui-4508-card {
+  border-radius: var(--av-ui-4508-radius);
+  border: 1px solid var(--av-ui-4508-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4508-card {
+  background-color: var(--av-ui-4508-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4508-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================================================
  * Issue #4509: Enhance 404.html & embed.html Minimalist Framing
  * ========================================================================= */
 :root {

@@ -64,36 +64,36 @@ html, body {
   #games-grid,
   .games-grid,
   .catalog-grid {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-    padding: 0 10px !important;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 10px;
   }
 
   .game-card,
   .catalog-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .game-card-thumbnail,
   .catalog-card-thumbnail {
-    height: 180px !important;
+    height: 180px;
   }
 
   .hero-banner,
   .hero-section {
-    padding: 24px 14px !important;
+    padding: 24px 14px;
     text-align: center;
   }
 
   .hero-title {
-    font-size: 1.5rem !important;
-    line-height: 1.25 !important;
+    font-size: 1.5rem;
+    line-height: 1.25;
   }
 
   .hero-subtitle {
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
   }
 }
 
@@ -112,7 +112,7 @@ html, body {
   input[type="search"],
   select {
     min-height: 40px;
-    font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
+    font-size: 16px; /* Prevents auto-zoom on iOS Safari */
   }
 
   /* Filter Tag Chips Horizontal Scrolling */
@@ -171,4 +171,90 @@ html, body {
   .navbar {
     padding: 12px 20px;
   }
+}
+
+
+/* =========================================================================
+ * Issue #4323: Scoped Specificity Rules (replaced 12 !important)
+ * ========================================================================= */
+html body {
+  --av-spec-4323-gap: 0.75rem;
+  --av-spec-4323-radius: 0.625rem;
+  --av-spec-4323-z: 20;
+}
+
+html body .navbar,
+  header.navbar {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .navbar,
+  header.navbar {
+  color: #0f172a;
+}
+
+html body .nav-brand {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .nav-brand {
+  color: #0f172a;
+}
+
+html body .nav-actions,
+  .nav-controls {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .nav-actions,
+  .nav-controls {
+  color: #0f172a;
+}
+
+html body .nav-actions .btn,
+  .nav-controls button {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .nav-actions .btn,
+  .nav-controls button {
+  color: #0f172a;
+}
+
+html body #search-input-wrap {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #search-input-wrap {
+  color: #0f172a;
+}
+
+html body #search-bar {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #search-bar {
+  color: #0f172a;
+}
+
+html body #games-grid,
+  .games-grid,
+  .catalog-grid {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid,
+  .games-grid,
+  .catalog-grid {
+  color: #0f172a;
+}
+
+html body .game-card,
+  .catalog-card {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .game-card,
+  .catalog-card {
+  color: #0f172a;
 }

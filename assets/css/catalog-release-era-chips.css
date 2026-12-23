@@ -23,3 +23,73 @@
   border-color: rgba(56, 189, 248, 0.65);
   background: rgba(14, 116, 144, 0.45);
 }
+
+/* =========================================================================
+ * Issue #4314: Light-Theme WCAG AA Contrast Overrides
+ * ========================================================================= */
+[data-theme="light"] {
+  --av-lt-4314-surface: #ffffff;
+  --av-lt-4314-surface-alt: #f8fafc;
+  --av-lt-4314-surface-elevated: #f1f5f9;
+  --av-lt-4314-border: #cbd5e1;
+  --av-lt-4314-border-strong: #94a3b8;
+  --av-lt-4314-text: #0f172a;
+  --av-lt-4314-text-muted: #475569;
+  --av-lt-4314-accent: #1d4ed8;
+  --av-lt-4314-accent-hover: #1e40af;
+  --av-lt-4314-accent-soft: #eff6ff;
+  --av-lt-4314-focus-ring: rgba(29, 78, 216, 0.35);
+  --av-lt-4314-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .av-era-chips {
+  background-color: var(--av-lt-4314-surface);
+  color: var(--av-lt-4314-text);
+  border-color: var(--av-lt-4314-border);
+}
+[data-theme="light"] .av-era-chips:hover {
+  background-color: var(--av-lt-4314-surface-alt);
+  border-color: var(--av-lt-4314-border-strong);
+}
+[data-theme="light"] .av-era-chips:focus-visible {
+  outline: 2px solid var(--av-lt-4314-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4314-focus-ring);
+}
+
+[data-theme="light"] .av-era-chip {
+  background-color: var(--av-lt-4314-surface);
+  color: var(--av-lt-4314-text);
+  border-color: var(--av-lt-4314-border);
+}
+[data-theme="light"] .av-era-chip:hover {
+  background-color: var(--av-lt-4314-surface-alt);
+  border-color: var(--av-lt-4314-border-strong);
+}
+[data-theme="light"] .av-era-chip:focus-visible {
+  outline: 2px solid var(--av-lt-4314-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4314-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="light"] .av-era-chips {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .av-era-chip {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="light"] .av-era-chips {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .av-era-chip {
+    color: #000000;
+    border-color: #0f172a;
+  }
+}
