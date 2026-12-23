@@ -1,1 +1,962 @@
-[]
+[
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Johnson Reweight APSP & Welzl Min-Disc Visualizers",
+    "body": "## Problem\n`assets/css/johnson-reweight-apsp.css` and `assets/css/welzl-min-disc.css` define dark surface backgrounds and foreground text/borders without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` light-mode contrast overrides. Toggling Light Mode leaves low-contrast text or jarring dark cards against light backgrounds.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` variables and element rules ensuring >= 4.5:1 text contrast and clean surface borders across both stylesheets while keeping dark mode untouched.\n\n## Affected Files\n- `assets/css/johnson-reweight-apsp.css`\n- `assets/css/welzl-min-disc.css`\n\n## Acceptance Criteria\n- Light-mode selectors style containers, borders, badges, and text cleanly in `assets/css/johnson-reweight-apsp.css` and `assets/css/welzl-min-disc.css`.\n- Dark-theme styling remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Playtime Heatmap & Storage Inspector Lab",
+    "body": "## Problem\n`assets/css/playtime-heatmap.css` and `assets/css/storage-inspector-lab.css` define dark surface backgrounds and foreground text/borders without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` light-mode contrast overrides. Toggling Light Mode leaves low-contrast text or jarring dark cards against light backgrounds.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` variables and element rules ensuring >= 4.5:1 text contrast and clean surface borders across both stylesheets while keeping dark mode untouched.\n\n## Affected Files\n- `assets/css/playtime-heatmap.css`\n- `assets/css/storage-inspector-lab.css`\n\n## Acceptance Criteria\n- Light-mode selectors style containers, borders, badges, and text cleanly in `assets/css/playtime-heatmap.css` and `assets/css/storage-inspector-lab.css`.\n- Dark-theme styling remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in PWA Cache Prewarmer & Lazy Thumbnail Loader",
+    "body": "## Problem\n`assets/css/pwa-cache-prewarmer.css` and `assets/css/thumbnail-loader.css` define dark surface backgrounds and foreground text/borders without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` light-mode contrast overrides. Toggling Light Mode leaves low-contrast text or jarring dark cards against light backgrounds.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` variables and element rules ensuring >= 4.5:1 text contrast and clean surface borders across both stylesheets while keeping dark mode untouched.\n\n## Affected Files\n- `assets/css/pwa-cache-prewarmer.css`\n- `assets/css/thumbnail-loader.css`\n\n## Acceptance Criteria\n- Light-mode selectors style containers, borders, badges, and text cleanly in `assets/css/pwa-cache-prewarmer.css` and `assets/css/thumbnail-loader.css`.\n- Dark-theme styling remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Search Synonym Resolver & Typo Suggester",
+    "body": "## Problem\n`assets/css/search-synonym-resolver.css` and `assets/css/search-typo-suggest.css` define dark surface backgrounds and foreground text/borders without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` light-mode contrast overrides. Toggling Light Mode leaves low-contrast text or jarring dark cards against light backgrounds.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` variables and element rules ensuring >= 4.5:1 text contrast and clean surface borders across both stylesheets while keeping dark mode untouched.\n\n## Affected Files\n- `assets/css/search-synonym-resolver.css`\n- `assets/css/search-typo-suggest.css`\n\n## Acceptance Criteria\n- Light-mode selectors style containers, borders, badges, and text cleanly in `assets/css/search-synonym-resolver.css` and `assets/css/search-typo-suggest.css`.\n- Dark-theme styling remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Undo Toast Guard & Unplayed Filter Controls",
+    "body": "## Problem\n`assets/css/undo-toast-guard.css` and `assets/css/unplayed-filter.css` define dark surface backgrounds and foreground text/borders without `[data-theme=\"light\"]`, `html.light-mode`, or `body.light-theme` light-mode contrast overrides. Toggling Light Mode leaves low-contrast text or jarring dark cards against light backgrounds.\n\n## Proposed Fix\nAdd explicit `[data-theme=\"light\"]`, `html.light-mode`, and `body.light-theme` variables and element rules ensuring >= 4.5:1 text contrast and clean surface borders across both stylesheets while keeping dark mode untouched.\n\n## Affected Files\n- `assets/css/undo-toast-guard.css`\n- `assets/css/unplayed-filter.css`\n\n## Acceptance Criteria\n- Light-mode selectors style containers, borders, badges, and text cleanly in `assets/css/undo-toast-guard.css` and `assets/css/unplayed-filter.css`.\n- Dark-theme styling remains unchanged.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Network Detector Toast & Thumbnail Loader",
+    "body": "## Problem\n`assets/css/network-detector.css` and `assets/css/thumbnail-loader.css` use CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` guard, ignoring OS-level and Accessibility Hub reduced-motion settings.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` blocks setting `animation: none; transition: none;` on animated elements in both stylesheets.\n\n## Affected Files\n- `assets/css/network-detector.css`\n- `assets/css/thumbnail-loader.css`\n\n## Acceptance Criteria\n- Transitions and keyframe animations halt immediately when `prefers-reduced-motion: reduce` or `html.a11y-reduced-motion` is active.\n- Existing motion remains intact under default settings.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Search Clear Button & Synonym Resolver",
+    "body": "## Problem\n`assets/css/search-clear-btn.css` and `assets/css/search-synonym-resolver.css` use CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` guard, ignoring OS-level and Accessibility Hub reduced-motion settings.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` blocks setting `animation: none; transition: none;` on animated elements in both stylesheets.\n\n## Affected Files\n- `assets/css/search-clear-btn.css`\n- `assets/css/search-synonym-resolver.css`\n\n## Acceptance Criteria\n- Transitions and keyframe animations halt immediately when `prefers-reduced-motion: reduce` or `html.a11y-reduced-motion` is active.\n- Existing motion remains intact under default settings.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Search Typo Suggest & Unplayed Filter",
+    "body": "## Problem\n`assets/css/search-typo-suggest.css` and `assets/css/unplayed-filter.css` use CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` guard, ignoring OS-level and Accessibility Hub reduced-motion settings.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` blocks setting `animation: none; transition: none;` on animated elements in both stylesheets.\n\n## Affected Files\n- `assets/css/search-typo-suggest.css`\n- `assets/css/unplayed-filter.css`\n\n## Acceptance Criteria\n- Transitions and keyframe animations halt immediately when `prefers-reduced-motion: reduce` or `html.a11y-reduced-motion` is active.\n- Existing motion remains intact under default settings.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Solarized Cyber Theme & Undo Toast Guard",
+    "body": "## Problem\n`assets/css/theme-solarized-cyber.css` and `assets/css/undo-toast-guard.css` use CSS transitions or `@keyframes` animations without an `@media (prefers-reduced-motion: reduce)` or `html.a11y-reduced-motion` guard, ignoring OS-level and Accessibility Hub reduced-motion settings.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` and `html.a11y-reduced-motion` blocks setting `animation: none; transition: none;` on animated elements in both stylesheets.\n\n## Affected Files\n- `assets/css/theme-solarized-cyber.css`\n- `assets/css/undo-toast-guard.css`\n\n## Acceptance Criteria\n- Transitions and keyframe animations halt immediately when `prefers-reduced-motion: reduce` or `html.a11y-reduced-motion` is active.\n- Existing motion remains intact under default settings.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Focus Outlines in network-detector.css",
+    "body": "## Problem\n`assets/css/network-detector.css` styles interactive controls (Offline/online status banner dismiss and retry buttons) without explicit `:focus-visible` outlines, reducing keyboard navigation visibility.\n\n## Proposed Fix\nAdd clear `:focus-visible` ring styling (`outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in `assets/css/network-detector.css` across dark and light themes.\n\n## Affected Files\n- `assets/css/network-detector.css`\n\n## Acceptance Criteria\n- Interactive buttons and controls styled in `assets/css/network-detector.css` display high-contrast `:focus-visible` outlines under keyboard navigation.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Focus Outlines in pwa-cache-prewarmer.css",
+    "body": "## Problem\n`assets/css/pwa-cache-prewarmer.css` styles interactive controls (Offline Game Vault cache toggle and clear actions) without explicit `:focus-visible` outlines, reducing keyboard navigation visibility.\n\n## Proposed Fix\nAdd clear `:focus-visible` ring styling (`outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in `assets/css/pwa-cache-prewarmer.css` across dark and light themes.\n\n## Affected Files\n- `assets/css/pwa-cache-prewarmer.css`\n\n## Acceptance Criteria\n- Interactive buttons and controls styled in `assets/css/pwa-cache-prewarmer.css` display high-contrast `:focus-visible` outlines under keyboard navigation.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Focus Outlines in welzl-min-disc.css",
+    "body": "## Problem\n`assets/css/welzl-min-disc.css` styles interactive controls (Minimum enclosing disc interactive point canvas buttons and controls) without explicit `:focus-visible` outlines, reducing keyboard navigation visibility.\n\n## Proposed Fix\nAdd clear `:focus-visible` ring styling (`outline: 2px solid var(--accent-primary, #38bdf8); outline-offset: 2px;`) for all interactive controls in `assets/css/welzl-min-disc.css` across dark and light themes.\n\n## Affected Files\n- `assets/css/welzl-min-disc.css`\n\n## Acceptance Criteria\n- Interactive buttons and controls styled in `assets/css/welzl-min-disc.css` display high-contrast `:focus-visible` outlines under keyboard navigation.\n- `npm test` passes cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-halloween.js) for halloween.js",
+    "body": "## Problem\n`assets/js/halloween.js` (579 LOC) currently has zero `node:test` coverage under `scripts/`, leaving seasonal toggle state, particle configuration, and headless/DOM-less safety untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-halloween.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/halloween.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-halloween.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-halloween.js` (new)\n- `assets/js/halloween.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-halloween.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-halloween.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-chip8-emulator.js) for chip8-emulator.js",
+    "body": "## Problem\n`assets/js/chip8-emulator.js` (510 LOC) currently has zero `node:test` coverage under `scripts/`, leaving opcode decoding, register/memory bounds, keypad state, and timer decrement untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-chip8-emulator.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/chip8-emulator.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-chip8-emulator.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-chip8-emulator.js` (new)\n- `assets/js/chip8-emulator.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-chip8-emulator.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-chip8-emulator.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-bode-graphic-eq.js) for bode-graphic-eq.js",
+    "body": "## Problem\n`assets/js/bode-graphic-eq.js` (507 LOC) currently has zero `node:test` coverage under `scripts/`, leaving frequency band gain clamping, Q calculation, and filter response curve values untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-bode-graphic-eq.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/bode-graphic-eq.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-bode-graphic-eq.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-bode-graphic-eq.js` (new)\n- `assets/js/bode-graphic-eq.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-bode-graphic-eq.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-bode-graphic-eq.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-lufs-loudness-meter.js) for lufs-loudness-meter.js",
+    "body": "## Problem\n`assets/js/lufs-loudness-meter.js` (486 LOC) currently has zero `node:test` coverage under `scripts/`, leaving momentary/short-term/integrated LUFS gating and K-weighting coefficients untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-lufs-loudness-meter.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/lufs-loudness-meter.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-lufs-loudness-meter.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-lufs-loudness-meter.js` (new)\n- `assets/js/lufs-loudness-meter.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-lufs-loudness-meter.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-lufs-loudness-meter.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-ambient-arcade-hall.js) for ambient-arcade-hall.js",
+    "body": "## Problem\n`assets/js/ambient-arcade-hall.js` (452 LOC) currently has zero `node:test` coverage under `scripts/`, leaving crowd/cabinet audio gain mixing, mute persistence, and safe headless initialization untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-ambient-arcade-hall.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/ambient-arcade-hall.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-ambient-arcade-hall.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-ambient-arcade-hall.js` (new)\n- `assets/js/ambient-arcade-hall.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-ambient-arcade-hall.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-ambient-arcade-hall.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-euclidean-rhythm.js) for euclidean-rhythm.js",
+    "body": "## Problem\n`assets/js/euclidean-rhythm.js` (448 LOC) currently has zero `node:test` coverage under `scripts/`, leaving Bjorklund step distribution, pattern rotation, and invalid parameter clamping untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-euclidean-rhythm.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/euclidean-rhythm.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-euclidean-rhythm.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-euclidean-rhythm.js` (new)\n- `assets/js/euclidean-rhythm.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-euclidean-rhythm.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-euclidean-rhythm.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-fluid-smoke-canvas.js) for fluid-smoke-canvas.js",
+    "body": "## Problem\n`assets/js/fluid-smoke-canvas.js` (448 LOC) currently has zero `node:test` coverage under `scripts/`, leaving velocity advection bounds, vorticity confinement steps, and grid clamping untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-fluid-smoke-canvas.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/fluid-smoke-canvas.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-fluid-smoke-canvas.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-fluid-smoke-canvas.js` (new)\n- `assets/js/fluid-smoke-canvas.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-fluid-smoke-canvas.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-fluid-smoke-canvas.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-keyboard-shortcuts.js) for keyboard-shortcuts.js",
+    "body": "## Problem\n`assets/js/keyboard-shortcuts.js` (402 LOC) currently has zero `node:test` coverage under `scripts/`, leaving shortcut registration, input-element suppression, and Escape handling untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-keyboard-shortcuts.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/keyboard-shortcuts.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-keyboard-shortcuts.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-keyboard-shortcuts.js` (new)\n- `assets/js/keyboard-shortcuts.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-keyboard-shortcuts.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-keyboard-shortcuts.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-card-quickpeek.js) for card-quickpeek.js",
+    "body": "## Problem\n`assets/js/card-quickpeek.js` (377 LOC) currently has zero `node:test` coverage under `scripts/`, leaving modal preview metadata extraction, open/close state, and escape handling untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-card-quickpeek.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/card-quickpeek.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-card-quickpeek.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-card-quickpeek.js` (new)\n- `assets/js/card-quickpeek.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-card-quickpeek.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-card-quickpeek.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-snapshot-studio.js) for snapshot-studio.js",
+    "body": "## Problem\n`assets/js/snapshot-studio.js` (371 LOC) currently has zero `node:test` coverage under `scripts/`, leaving canvas PNG dataURL framing, watermark formatting, and safe storage handling untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-snapshot-studio.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/snapshot-studio.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-snapshot-studio.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-snapshot-studio.js` (new)\n- `assets/js/snapshot-studio.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-snapshot-studio.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-snapshot-studio.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-markov-melody-composer.js) for markov-melody-composer.js",
+    "body": "## Problem\n`assets/js/markov-melody-composer.js` (332 LOC) currently has zero `node:test` coverage under `scripts/`, leaving transition probability normalization, seeded note generation, and scale quantizing untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-markov-melody-composer.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/markov-melody-composer.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-markov-melody-composer.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-markov-melody-composer.js` (new)\n- `assets/js/markov-melody-composer.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-markov-melody-composer.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-markov-melody-composer.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-pe-coff-inspector.js) for pe-coff-inspector.js",
+    "body": "## Problem\n`assets/js/pe-coff-inspector.js` (316 LOC) currently has zero `node:test` coverage under `scripts/`, leaving DOS/PE header magic validation, section table bounds parsing, and malformed input guards untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-pe-coff-inspector.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/pe-coff-inspector.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-pe-coff-inspector.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-pe-coff-inspector.js` (new)\n- `assets/js/pe-coff-inspector.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-pe-coff-inspector.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-pe-coff-inspector.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-virtual-controller.js) for virtual-controller.js",
+    "body": "## Problem\n`assets/js/virtual-controller.js` (312 LOC) currently has zero `node:test` coverage under `scripts/`, leaving D-pad angle quantization, multi-touch pointer tracking, and button event dispatch untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-virtual-controller.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/virtual-controller.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-virtual-controller.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-virtual-controller.js` (new)\n- `assets/js/virtual-controller.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-virtual-controller.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-virtual-controller.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-keyboard-quickjump.js) for keyboard-quickjump.js",
+    "body": "## Problem\n`assets/js/keyboard-quickjump.js` (289 LOC) currently has zero `node:test` coverage under `scripts/`, leaving keychord jump navigation, index wrapping, and focus management untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-keyboard-quickjump.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/keyboard-quickjump.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-keyboard-quickjump.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-keyboard-quickjump.js` (new)\n- `assets/js/keyboard-quickjump.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-keyboard-quickjump.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-keyboard-quickjump.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-ambisonics-2d-panner.js) for ambisonics-2d-panner.js",
+    "body": "## Problem\n`assets/js/ambisonics-2d-panner.js` (285 LOC) currently has zero `node:test` coverage under `scripts/`, leaving first-order B-format W/X/Y decoding weights and azimuth normalization untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-ambisonics-2d-panner.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/ambisonics-2d-panner.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-ambisonics-2d-panner.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-ambisonics-2d-panner.js` (new)\n- `assets/js/ambisonics-2d-panner.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-ambisonics-2d-panner.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-ambisonics-2d-panner.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-card-badge-flip-fix.js) for card-badge-flip-fix.js",
+    "body": "## Problem\n`assets/js/card-badge-flip-fix.js` (270 LOC) currently has zero `node:test` coverage under `scripts/`, leaving flipped card state toggle, z-index isolation, and ARIA pressed sync untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-card-badge-flip-fix.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/card-badge-flip-fix.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-card-badge-flip-fix.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-card-badge-flip-fix.js` (new)\n- `assets/js/card-badge-flip-fix.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-card-badge-flip-fix.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-card-badge-flip-fix.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-docs-viewport-theme-fix.js) for docs-viewport-theme-fix.js",
+    "body": "## Problem\n`assets/js/docs-viewport-theme-fix.js` (270 LOC) currently has zero `node:test` coverage under `scripts/`, leaving theme class sync, inner-pane scroll restoration, and mobile drawer resize bounds untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-docs-viewport-theme-fix.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/docs-viewport-theme-fix.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-docs-viewport-theme-fix.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-docs-viewport-theme-fix.js` (new)\n- `assets/js/docs-viewport-theme-fix.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-docs-viewport-theme-fix.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-docs-viewport-theme-fix.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-zindex-layer-guard.js) for zindex-layer-guard.js",
+    "body": "## Problem\n`assets/js/zindex-layer-guard.js` (270 LOC) currently has zero `node:test` coverage under `scripts/`, leaving stacking order lookup, modal z-index token resolution, and collision detection untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-zindex-layer-guard.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/zindex-layer-guard.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-zindex-layer-guard.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-zindex-layer-guard.js` (new)\n- `assets/js/zindex-layer-guard.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-zindex-layer-guard.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-zindex-layer-guard.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-frametime-profiler.js) for frametime-profiler.js",
+    "body": "## Problem\n`assets/js/frametime-profiler.js` (263 LOC) currently has zero `node:test` coverage under `scripts/`, leaving frame delta ring buffer, percentile p95/p99 calculation, and jank threshold counting untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-frametime-profiler.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/frametime-profiler.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-frametime-profiler.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-frametime-profiler.js` (new)\n- `assets/js/frametime-profiler.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-frametime-profiler.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-frametime-profiler.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-game-comparison.js) for game-comparison.js",
+    "body": "## Problem\n`assets/js/game-comparison.js` (261 LOC) currently has zero `node:test` coverage under `scripts/`, leaving side-by-side spec diffing, duplicate ID prevention, and max-slot enforcement untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-game-comparison.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/game-comparison.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-game-comparison.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-game-comparison.js` (new)\n- `assets/js/game-comparison.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-game-comparison.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-game-comparison.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-led-marquee-signage.js) for led-marquee-signage.js",
+    "body": "## Problem\n`assets/js/led-marquee-signage.js` (256 LOC) currently has zero `node:test` coverage under `scripts/`, leaving 5x7 dot-matrix glyph encoding, scroll offset wrapping, and color palette lookup untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-led-marquee-signage.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/led-marquee-signage.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-led-marquee-signage.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-led-marquee-signage.js` (new)\n- `assets/js/led-marquee-signage.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-led-marquee-signage.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-led-marquee-signage.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-theater-mode.js) for theater-mode.js",
+    "body": "## Problem\n`assets/js/theater-mode.js` (248 LOC) currently has zero `node:test` coverage under `scripts/`, leaving theater dimming toggle, localStorage persistence, and Escape exit handler untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-theater-mode.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/theater-mode.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-theater-mode.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-theater-mode.js` (new)\n- `assets/js/theater-mode.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-theater-mode.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-theater-mode.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-a11y-screen-magnifier.js) for a11y-screen-magnifier.js",
+    "body": "## Problem\n`assets/js/a11y-screen-magnifier.js` (246 LOC) currently has zero `node:test` coverage under `scripts/`, leaving zoom factor clamping, lens coordinate transform, and toggle state teardown untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-a11y-screen-magnifier.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/a11y-screen-magnifier.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-a11y-screen-magnifier.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-a11y-screen-magnifier.js` (new)\n- `assets/js/a11y-screen-magnifier.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-a11y-screen-magnifier.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-a11y-screen-magnifier.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-morse-code-audio-keyer.js) for morse-code-audio-keyer.js",
+    "body": "## Problem\n`assets/js/morse-code-audio-keyer.js` (229 LOC) currently has zero `node:test` coverage under `scripts/`, leaving ASCII-to-Morse encoding, WPM dot duration timing, and audio tone guards untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-morse-code-audio-keyer.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/morse-code-audio-keyer.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-morse-code-audio-keyer.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-morse-code-audio-keyer.js` (new)\n- `assets/js/morse-code-audio-keyer.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-morse-code-audio-keyer.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-morse-code-audio-keyer.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-theme-css-export.js) for theme-css-export.js",
+    "body": "## Problem\n`assets/js/theme-css-export.js` (201 LOC) currently has zero `node:test` coverage under `scripts/`, leaving CSS custom-property serialization, sanitization, and preset JSON validation untested by CI.\n\n## Proposed Fix\nAdd `scripts/test-theme-css-export.js` using Node built-ins (`node:test`, `node:assert/strict`) to test `assets/js/theme-css-export.js` deterministically offline, ensure safe UMD/CommonJS imports in Node without a DOM, and wire `scripts/test-theme-css-export.js` into `package.json` `test`.\n\n## Affected Files\n- `scripts/test-theme-css-export.js` (new)\n- `assets/js/theme-css-export.js` (if Node-safe guard/exports are needed)\n- `package.json`\n\n## Acceptance Criteria\n- `node --test scripts/test-theme-css-export.js` passes with 0 failures and 0 skipped tests.\n- `npm test` runs `scripts/test-theme-css-export.js` cleanly without requiring browser APIs.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/bentley-ottmann-sweep.js",
+    "body": "## Problem\n`assets/js/bentley-ottmann-sweep.js` (866 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/bentley-ottmann-sweep.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/bentley-ottmann-sweep.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/seam-carving-dp.js",
+    "body": "## Problem\n`assets/js/seam-carving-dp.js` (779 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/seam-carving-dp.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/seam-carving-dp.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/sdf-raymarch-stepper.js",
+    "body": "## Problem\n`assets/js/sdf-raymarch-stepper.js` (741 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/sdf-raymarch-stepper.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/sdf-raymarch-stepper.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/delaunay-bowyer-watson.js",
+    "body": "## Problem\n`assets/js/delaunay-bowyer-watson.js` (717 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/delaunay-bowyer-watson.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/delaunay-bowyer-watson.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/pendulum-harmonic-chimes.js",
+    "body": "## Problem\n`assets/js/pendulum-harmonic-chimes.js` (713 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/pendulum-harmonic-chimes.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/pendulum-harmonic-chimes.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/a11y-audio-beacon.js",
+    "body": "## Problem\n`assets/js/a11y-audio-beacon.js` (694 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/a11y-audio-beacon.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/a11y-audio-beacon.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/kdtree-knn-lab.js",
+    "body": "## Problem\n`assets/js/kdtree-knn-lab.js` (662 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/kdtree-knn-lab.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/kdtree-knn-lab.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/spur-gear-kinematics.js",
+    "body": "## Problem\n`assets/js/spur-gear-kinematics.js` (643 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/spur-gear-kinematics.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/spur-gear-kinematics.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/apollonian-gasket-studio.js",
+    "body": "## Problem\n`assets/js/apollonian-gasket-studio.js` (616 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/apollonian-gasket-studio.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/apollonian-gasket-studio.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/otomata-grid-synth.js",
+    "body": "## Problem\n`assets/js/otomata-grid-synth.js` (611 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/otomata-grid-synth.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/otomata-grid-synth.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/poisson-stipple-lab.js",
+    "body": "## Problem\n`assets/js/poisson-stipple-lab.js` (609 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/poisson-stipple-lab.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/poisson-stipple-lab.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/phase-vocoder-lab.js",
+    "body": "## Problem\n`assets/js/phase-vocoder-lab.js` (605 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/phase-vocoder-lab.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/phase-vocoder-lab.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/midside-goniometer.js",
+    "body": "## Problem\n`assets/js/midside-goniometer.js` (578 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/midside-goniometer.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/midside-goniometer.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/jazz-voicing-rhodes.js",
+    "body": "## Problem\n`assets/js/jazz-voicing-rhodes.js` (576 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/jazz-voicing-rhodes.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/jazz-voicing-rhodes.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/dtmf-goertzel-lab.js",
+    "body": "## Problem\n`assets/js/dtmf-goertzel-lab.js` (546 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/dtmf-goertzel-lab.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/dtmf-goertzel-lab.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/tube-amp-waveshaper.js",
+    "body": "## Problem\n`assets/js/tube-amp-waveshaper.js` (543 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/tube-amp-waveshaper.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/tube-amp-waveshaper.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/sidechain-compressor-lab.js",
+    "body": "## Problem\n`assets/js/sidechain-compressor-lab.js` (542 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/sidechain-compressor-lab.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/sidechain-compressor-lab.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/roulette-picker.js",
+    "body": "## Problem\n`assets/js/roulette-picker.js` (488 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/roulette-picker.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/roulette-picker.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/search-autocomplete.js",
+    "body": "## Problem\n`assets/js/search-autocomplete.js` (345 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/search-autocomplete.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/search-autocomplete.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/play-milestones.js",
+    "body": "## Problem\n`assets/js/play-milestones.js` (341 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/play-milestones.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/play-milestones.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/playtime-tracker.js",
+    "body": "## Problem\n`assets/js/playtime-tracker.js` (326 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/playtime-tracker.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/playtime-tracker.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/card-hover-sound.js",
+    "body": "## Problem\n`assets/js/card-hover-sound.js` (315 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/card-hover-sound.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/card-hover-sound.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/badge-color-studio.js",
+    "body": "## Problem\n`assets/js/badge-color-studio.js` (302 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/badge-color-studio.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/badge-color-studio.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/volume-hotkeys.js",
+    "body": "## Problem\n`assets/js/volume-hotkeys.js` (299 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/volume-hotkeys.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/volume-hotkeys.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/multi-tag-filter.js",
+    "body": "## Problem\n`assets/js/multi-tag-filter.js` (290 LOC) registers `window` or `document` event listeners via `addEventListener` without tracking listener references or providing a `destroy()` / `removeEventListener` cleanup path, risking leaked handlers if re-initialized or torn down.\n\n## Proposed Fix\nTrack attached global listeners cleanly (via an `AbortController` signal or stored handler references), guard against duplicate initialization bindings, and expose/call a `destroy()` method that removes listeners and clears pending timers/rAF handles.\n\n## Affected Files\n- `assets/js/multi-tag-filter.js`\n\n## Acceptance Criteria\n- Invoking `destroy()` or re-initializing cleans up all global `window`/`document` listeners attached by `assets/js/multi-tag-filter.js`.\n- Existing browser and Node CommonJS behavior remains intact.\n- `npm test` passes with 0 errors.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/astro-courier_joitapaul",
+    "body": "## Problem\n`games/astro-courier_joitapaul/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/astro-courier_joitapaul/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/astro-courier_joitapaul/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/astro-courier_joitapaul/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cloud-seeder_chanchall26",
+    "body": "## Problem\n`games/cloud-seeder_chanchall26/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/cloud-seeder_chanchall26/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/cloud-seeder_chanchall26/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/cloud-seeder_chanchall26/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cyber-bomber-grid_chanchall26",
+    "body": "## Problem\n`games/cyber-bomber-grid_chanchall26/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/cyber-bomber-grid_chanchall26/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/cyber-bomber-grid_chanchall26/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/cyber-bomber-grid_chanchall26/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/derrick-barge_babin123456",
+    "body": "## Problem\n`games/derrick-barge_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/derrick-barge_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/derrick-barge_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/derrick-barge_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/derrick-rig_pratik",
+    "body": "## Problem\n`games/derrick-rig_pratik/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/derrick-rig_pratik/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/derrick-rig_pratik/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/derrick-rig_pratik/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/diaphragm-valve_babin123456",
+    "body": "## Problem\n`games/diaphragm-valve_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/diaphragm-valve_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/diaphragm-valve_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/diaphragm-valve_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/dividing-head_babin123456",
+    "body": "## Problem\n`games/dividing-head_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/dividing-head_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/dividing-head_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/dividing-head_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/diving-bell_babin123456",
+    "body": "## Problem\n`games/diving-bell_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/diving-bell_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/diving-bell_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/diving-bell_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drawbridge-keeper_babin",
+    "body": "## Problem\n`games/drawbridge-keeper_babin/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/drawbridge-keeper_babin/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/drawbridge-keeper_babin/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/drawbridge-keeper_babin/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drydock-blocks_babin123456",
+    "body": "## Problem\n`games/drydock-blocks_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/drydock-blocks_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/drydock-blocks_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/drydock-blocks_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drydock-caisson_pratikadamas",
+    "body": "## Problem\n`games/drydock-caisson_pratikadamas/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/drydock-caisson_pratikadamas/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/drydock-caisson_pratikadamas/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/drydock-caisson_pratikadamas/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/dyke-watch_chanchall26",
+    "body": "## Problem\n`games/dyke-watch_chanchall26/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/dyke-watch_chanchall26/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/dyke-watch_chanchall26/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/dyke-watch_chanchall26/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/echolocator-bat_babin123456",
+    "body": "## Problem\n`games/echolocator-bat_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/echolocator-bat_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/echolocator-bat_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/echolocator-bat_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/eddy-current_babin123456",
+    "body": "## Problem\n`games/eddy-current_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/eddy-current_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/eddy-current_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/eddy-current_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/electromagnet-crane_babin123456",
+    "body": "## Problem\n`games/electromagnet-crane_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/electromagnet-crane_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/electromagnet-crane_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/electromagnet-crane_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/electroplater-bath_chanchall26",
+    "body": "## Problem\n`games/electroplater-bath_chanchall26/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/electroplater-bath_chanchall26/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/electroplater-bath_chanchall26/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/electroplater-bath_chanchall26/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ember-trail_Babin123456",
+    "body": "## Problem\n`games/ember-trail_Babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/ember-trail_Babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/ember-trail_Babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/ember-trail_Babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/escapement-watch_babin123456",
+    "body": "## Problem\n`games/escapement-watch_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/escapement-watch_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/escapement-watch_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/escapement-watch_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/expansion-joint_babin123456",
+    "body": "## Problem\n`games/expansion-joint_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/expansion-joint_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/expansion-joint_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/expansion-joint_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ferryman-cross_babin123456",
+    "body": "## Problem\n`games/ferryman-cross_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/ferryman-cross_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/ferryman-cross_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/ferryman-cross_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/flashlight-crypt_Babin123456",
+    "body": "## Problem\n`games/flashlight-crypt_Babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/flashlight-crypt_Babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/flashlight-crypt_Babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/flashlight-crypt_Babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/foucault-ring_Babin123456",
+    "body": "## Problem\n`games/foucault-ring_Babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/foucault-ring_Babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/foucault-ring_Babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/foucault-ring_Babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/funicular-haul_Babin123456",
+    "body": "## Problem\n`games/funicular-haul_Babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/funicular-haul_Babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/funicular-haul_Babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/funicular-haul_Babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/furnace-bessemer_babin123456",
+    "body": "## Problem\n`games/furnace-bessemer_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/furnace-bessemer_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/furnace-bessemer_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/furnace-bessemer_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gantry-crane_babin123456",
+    "body": "## Problem\n`games/gantry-crane_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/gantry-crane_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/gantry-crane_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/gantry-crane_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gearbox-shift_babin123456",
+    "body": "## Problem\n`games/gearbox-shift_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/gearbox-shift_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/gearbox-shift_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/gearbox-shift_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/geodesic-dome_babin123456",
+    "body": "## Problem\n`games/geodesic-dome_babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/geodesic-dome_babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/geodesic-dome_babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/geodesic-dome_babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/geyser-conduit_Babin123456",
+    "body": "## Problem\n`games/geyser-conduit_Babin123456/game.js` starts `requestAnimationFrame` and/or timer intervals without listening for the ArcadeVerse hub `ARCADEVERSE_TEARDOWN` `postMessage` event. Leaving or switching games in the sandbox modal can leave animation loops and timers active in the torn-down frame.\n\n## Proposed Fix\nTrack active `requestAnimationFrame` IDs, `setInterval`/`setTimeout` handles, and global event listeners in `games/geyser-conduit_Babin123456/game.js`, and register a `window.addEventListener('message', ...)` handler for `event.data?.type === 'ARCADEVERSE_TEARDOWN'` (plus `pagehide` fallback) to stop loops cleanly.\n\n## Affected Files\n- `games/geyser-conduit_Babin123456/game.js`\n\n## Acceptance Criteria\n- Sending `{ type: 'ARCADEVERSE_TEARDOWN' }` cancels active `requestAnimationFrame` and interval handles in `games/geyser-conduit_Babin123456/game.js`.\n- Normal gameplay loop startup and restarts behave identically.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bell-buoy_Babin123456",
+    "body": "## Problem\nNeither `games/bell-buoy_Babin123456/style.css` nor `games/bell-buoy_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/bell-buoy_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/bell-buoy_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/bell-buoy_Babin123456/style.css`\n- `games/bell-buoy_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/bell-buoy_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/bell-buoy_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bell-telegraph_Babin123456",
+    "body": "## Problem\nNeither `games/bell-telegraph_Babin123456/style.css` nor `games/bell-telegraph_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/bell-telegraph_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/bell-telegraph_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/bell-telegraph_Babin123456/style.css`\n- `games/bell-telegraph_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/bell-telegraph_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/bell-telegraph_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bilge-sweeper_Babin123456",
+    "body": "## Problem\nNeither `games/bilge-sweeper_Babin123456/style.css` nor `games/bilge-sweeper_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/bilge-sweeper_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/bilge-sweeper_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/bilge-sweeper_Babin123456/style.css`\n- `games/bilge-sweeper_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/bilge-sweeper_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/bilge-sweeper_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/binnacle-spheres_Babin123456",
+    "body": "## Problem\nNeither `games/binnacle-spheres_Babin123456/style.css` nor `games/binnacle-spheres_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/binnacle-spheres_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/binnacle-spheres_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/binnacle-spheres_Babin123456/style.css`\n- `games/binnacle-spheres_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/binnacle-spheres_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/binnacle-spheres_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/camera-obscura_Babin123456",
+    "body": "## Problem\nNeither `games/camera-obscura_Babin123456/style.css` nor `games/camera-obscura_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/camera-obscura_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/camera-obscura_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/camera-obscura_Babin123456/style.css`\n- `games/camera-obscura_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/camera-obscura_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/camera-obscura_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/carburetor-dyno_Babin123456",
+    "body": "## Problem\nNeither `games/carburetor-dyno_Babin123456/style.css` nor `games/carburetor-dyno_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/carburetor-dyno_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/carburetor-dyno_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/carburetor-dyno_Babin123456/style.css`\n- `games/carburetor-dyno_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/carburetor-dyno_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/carburetor-dyno_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/cask-cooper_Babin123456",
+    "body": "## Problem\nNeither `games/cask-cooper_Babin123456/style.css` nor `games/cask-cooper_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/cask-cooper_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/cask-cooper_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/cask-cooper_Babin123456/style.css`\n- `games/cask-cooper_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/cask-cooper_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/cask-cooper_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/chappe-tower_Babin123456",
+    "body": "## Problem\nNeither `games/chappe-tower_Babin123456/style.css` nor `games/chappe-tower_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/chappe-tower_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/chappe-tower_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/chappe-tower_Babin123456/style.css`\n- `games/chappe-tower_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/chappe-tower_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/chappe-tower_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/charcoal-clamp_Babin123456",
+    "body": "## Problem\nNeither `games/charcoal-clamp_Babin123456/style.css` nor `games/charcoal-clamp_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/charcoal-clamp_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/charcoal-clamp_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/charcoal-clamp_Babin123456/style.css`\n- `games/charcoal-clamp_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/charcoal-clamp_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/charcoal-clamp_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/clock-chiming_Babin123456",
+    "body": "## Problem\nNeither `games/clock-chiming_Babin123456/style.css` nor `games/clock-chiming_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/clock-chiming_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/clock-chiming_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/clock-chiming_Babin123456/style.css`\n- `games/clock-chiming_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/clock-chiming_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/clock-chiming_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/coffer-caisson_Babin123456",
+    "body": "## Problem\nNeither `games/coffer-caisson_Babin123456/style.css` nor `games/coffer-caisson_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/coffer-caisson_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/coffer-caisson_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/coffer-caisson_Babin123456/style.css`\n- `games/coffer-caisson_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/coffer-caisson_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/coffer-caisson_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/coffer-dam_Babin123456",
+    "body": "## Problem\nNeither `games/coffer-dam_Babin123456/style.css` nor `games/coffer-dam_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/coffer-dam_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/coffer-dam_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/coffer-dam_Babin123456/style.css`\n- `games/coffer-dam_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/coffer-dam_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/coffer-dam_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/cooperage-hoop_pratik",
+    "body": "## Problem\nNeither `games/cooperage-hoop_pratik/style.css` nor `games/cooperage-hoop_pratik/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/cooperage-hoop_pratik/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/cooperage-hoop_pratik/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/cooperage-hoop_pratik/style.css`\n- `games/cooperage-hoop_pratik/game.js`\n\n## Acceptance Criteria\n- `games/cooperage-hoop_pratik/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/cooperage-hoop_pratik/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/copper-etcher_Babin123456",
+    "body": "## Problem\nNeither `games/copper-etcher_Babin123456/style.css` nor `games/copper-etcher_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/copper-etcher_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/copper-etcher_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/copper-etcher_Babin123456/style.css`\n- `games/copper-etcher_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/copper-etcher_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/copper-etcher_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/coral-lagoon_Babin123456",
+    "body": "## Problem\nNeither `games/coral-lagoon_Babin123456/style.css` nor `games/coral-lagoon_Babin123456/game.js` checks `prefers-reduced-motion: reduce`, so decorative CSS transitions/animations and high-frequency canvas screen shake or flash effects remain active for motion-sensitive players.\n\n## Proposed Fix\nAdd `@media (prefers-reduced-motion: reduce)` rules in `games/coral-lagoon_Babin123456/style.css` to disable non-essential transitions/animations, and check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in `games/coral-lagoon_Babin123456/game.js` to suppress screen-shake/flash effects without blocking core gameplay.\n\n## Affected Files\n- `games/coral-lagoon_Babin123456/style.css`\n- `games/coral-lagoon_Babin123456/game.js`\n\n## Acceptance Criteria\n- `games/coral-lagoon_Babin123456/style.css` disables decorative animations under `prefers-reduced-motion: reduce`.\n- `games/coral-lagoon_Babin123456/game.js` skips/attenuates camera shake and flash particles when reduced motion is enabled.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cryptic-wordle_babin",
+    "body": "## Problem\n`games/cryptic-wordle_babin/style.css` styles interactive buttons/inputs for `games/cryptic-wordle_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cryptic-wordle_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cryptic-wordle_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cryptic-wordle_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-circuit-scramble_babin",
+    "body": "## Problem\n`games/cyber-circuit-scramble_babin/style.css` styles interactive buttons/inputs for `games/cyber-circuit-scramble_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-circuit-scramble_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-circuit-scramble_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-circuit-scramble_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-curling_babin",
+    "body": "## Problem\n`games/cyber-curling_babin/style.css` styles interactive buttons/inputs for `games/cyber-curling_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-curling_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-curling_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-curling_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-glider_babin",
+    "body": "## Problem\n`games/cyber-glider_babin/style.css` styles interactive buttons/inputs for `games/cyber-glider_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-glider_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-glider_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-glider_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-grapple_hrshjswniii",
+    "body": "## Problem\n`games/cyber-grapple_hrshjswniii/style.css` styles interactive buttons/inputs for `games/cyber-grapple_hrshjswniii` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-grapple_hrshjswniii/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-grapple_hrshjswniii/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-grapple_hrshjswniii` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-gravity-hopper_babin",
+    "body": "## Problem\n`games/cyber-gravity-hopper_babin/style.css` styles interactive buttons/inputs for `games/cyber-gravity-hopper_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-gravity-hopper_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-gravity-hopper_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-gravity-hopper_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-helix-fall_babin",
+    "body": "## Problem\n`games/cyber-helix-fall_babin/style.css` styles interactive buttons/inputs for `games/cyber-helix-fall_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-helix-fall_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-helix-fall_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-helix-fall_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-logic-gates_hrshjswniii",
+    "body": "## Problem\n`games/cyber-logic-gates_hrshjswniii/style.css` styles interactive buttons/inputs for `games/cyber-logic-gates_hrshjswniii` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-logic-gates_hrshjswniii/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-logic-gates_hrshjswniii/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-logic-gates_hrshjswniii` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-neon-pong_debasmita",
+    "body": "## Problem\n`games/cyber-neon-pong_debasmita/style.css` styles interactive buttons/inputs for `games/cyber-neon-pong_debasmita` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-neon-pong_debasmita/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-neon-pong_debasmita/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-neon-pong_debasmita` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-orbit-defense_babin",
+    "body": "## Problem\n`games/cyber-orbit-defense_babin/style.css` styles interactive buttons/inputs for `games/cyber-orbit-defense_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-orbit-defense_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-orbit-defense_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-orbit-defense_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-pachinko_babin",
+    "body": "## Problem\n`games/cyber-pachinko_babin/style.css` styles interactive buttons/inputs for `games/cyber-pachinko_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-pachinko_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-pachinko_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-pachinko_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-pulse-rhythm_babin",
+    "body": "## Problem\n`games/cyber-pulse-rhythm_babin/style.css` styles interactive buttons/inputs for `games/cyber-pulse-rhythm_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-pulse-rhythm_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-pulse-rhythm_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-pulse-rhythm_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-ramen-dash_babin",
+    "body": "## Problem\n`games/cyber-ramen-dash_babin/style.css` styles interactive buttons/inputs for `games/cyber-ramen-dash_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-ramen-dash_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-ramen-dash_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-ramen-dash_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-shield-rebound_babin",
+    "body": "## Problem\n`games/cyber-shield-rebound_babin/style.css` styles interactive buttons/inputs for `games/cyber-shield-rebound_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-shield-rebound_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-shield-rebound_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-shield-rebound_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  },
+  {
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-snake_babin",
+    "body": "## Problem\n`games/cyber-snake_babin/style.css` styles interactive buttons/inputs for `games/cyber-snake_babin` without `:focus-visible` indicator rules, making keyboard focus invisible or low-contrast across game HUD and overlay buttons.\n\n## Proposed Fix\nAdd explicit `:focus-visible` outlines (`outline: 2px solid ...; outline-offset: 2px;`) for buttons, toggles, and focusable controls in `games/cyber-snake_babin/style.css` while avoiding distracting outlines on pointer clicks.\n\n## Affected Files\n- `games/cyber-snake_babin/style.css`\n\n## Acceptance Criteria\n- All interactive controls in `games/cyber-snake_babin` show clear `:focus-visible` focus rings under keyboard Tab navigation.\n- `node scripts/validate-games.js --audit-hub --strict-assets` and `npm test` pass cleanly.",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ]
+  }
+]

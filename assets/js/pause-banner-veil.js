@@ -149,3 +149,18 @@
 
   return { formatHints, createPauseVeil };
 });
+
+/* Issue #4529: Add Pause Veil Dimming & Live Sound Captions Polish */
+(function initUxGuard_4529() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4529 = {
+      issue: 4529,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();

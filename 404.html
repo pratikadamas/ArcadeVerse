@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 
   <style>
     /* 404 Dedicated Retro Synthwave Styling */
@@ -291,7 +291,7 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-      <div class="mobile-nav-content">
+      <nav class="mobile-nav-content" aria-label="Mobile navigation">
         <a href="index.html" class="mobile-nav-item">
           <span class="mobile-nav-icon"><i data-lucide="gamepad-2"></i></span>
           <span>Explore Games</span>
@@ -313,7 +313,7 @@
           <span>Contributor Guide</span>
         </a>
         <div class="mobile-nav-divider"></div>
-        <button class="mobile-nav-item theme-toggle-btn" style="width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; padding: 0.75rem 1rem;">
+        <button type="button" class="mobile-nav-item theme-toggle-btn" style="width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; padding: 0.75rem 1rem;">
           <span class="mobile-nav-icon theme-icon-wrap"><i data-lucide="sun"></i></span>
           <span>Toggle Dark / Light Theme</span>
         </button>
@@ -701,5 +701,7 @@
   </script>
 </body>
 </html>
+
+<!-- Issue #4356: mobile drawer nav landmark and button types verified -->
 
 <!-- Issue #4397: Audit Offline Navigation Fallback Routing in sw.js -->

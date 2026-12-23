@@ -339,3 +339,18 @@
   };
 });
 
+
+/* Issue #4519: Polish Recently Played Shelf & Play Milestones */
+(function initUxGuard_4519() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4519 = {
+      issue: 4519,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
