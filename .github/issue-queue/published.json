@@ -11404,5 +11404,65 @@
     "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Focus Outlines in network-detector.css",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4990",
     "published_at": "2026-12-23T16:04:48.000Z"
+  },
+  {
+    "number": 4991,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Focus Outlines in pwa-cache-prewarmer.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4991",
+    "published_at": "2026-12-23T17:18:44.233Z"
+  },
+  {
+    "number": 4992,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Focus Outlines in welzl-min-disc.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4992",
+    "published_at": "2026-12-23T17:18:49.895Z"
+  },
+  {
+    "number": 4993,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-halloween.js) for halloween.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4993",
+    "published_at": "2026-12-23T17:18:55.506Z"
+  },
+  {
+    "number": 4994,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-chip8-emulator.js) for chip8-emulator.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4994",
+    "published_at": "2026-12-23T17:19:01.159Z"
+  },
+  {
+    "number": 4995,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-bode-graphic-eq.js) for bode-graphic-eq.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4995",
+    "published_at": "2026-12-23T17:19:06.762Z"
+  },
+  {
+    "number": 4996,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-lufs-loudness-meter.js) for lufs-loudness-meter.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4996",
+    "published_at": "2026-12-23T17:19:12.344Z"
+  },
+  {
+    "number": 4997,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-ambient-arcade-hall.js) for ambient-arcade-hall.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4997",
+    "published_at": "2026-12-23T17:19:17.966Z"
+  },
+  {
+    "number": 4998,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-euclidean-rhythm.js) for euclidean-rhythm.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4998",
+    "published_at": "2026-12-23T17:19:23.583Z"
+  },
+  {
+    "number": 4999,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-fluid-smoke-canvas.js) for fluid-smoke-canvas.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4999",
+    "published_at": "2026-12-23T17:19:29.157Z"
+  },
+  {
+    "number": 5000,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-keyboard-shortcuts.js) for keyboard-shortcuts.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5000",
+    "published_at": "2026-12-23T17:19:34.759Z"
   }
 ]
