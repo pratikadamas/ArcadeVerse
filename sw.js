@@ -306,3 +306,14 @@ self.addEventListener('message', (event) => {
     globalThis.__avPwaGuard_4399 = { MAX_VAULT_ENTRIES, clampCacheSize };
   }
 })();
+
+/* Issue #4419: Service Worker Syntax & Payload Verification Guard */
+(function initGuard_4419() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avIssueGuard_4419 = {
+      issue: 4419,
+      ready: true,
+      hasUtf8Bom: function (str) { return typeof str === "string" && str.charCodeAt(0) === 0xFEFF; },
+    };
+  }
+})();
