@@ -76,6 +76,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "agate-gilding_Babin123456",
+    "title": "Agate Gilding",
+    "category": "Puzzle",
+    "lucideIcon": "sparkles",
+    "description": "Size Armenian bole clay, wet gelatin gilding-liquor, and water-burnish gold with agate stones.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/agate-gilding_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "airlock-valve_babin123456",
     "title": "Airlock Valve",
     "category": "Puzzle",
@@ -87,6 +107,26 @@ const GAMES_REGISTRY = [
     "path": "games/airlock-valve_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "aldis-shutter_Babin123456",
+    "title": "Aldis Shutter",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Key shipboard Venetian-shutter Aldis lamp optical signals accurately across rolling swells.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/aldis-shutter_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -1920,6 +1960,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "clavichord-bebung_Babin123456",
+    "title": "Clavichord Bebung",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Control brass tangent key pressure for expressive Bebung pitch-bending and fret-free tuning.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/clavichord-bebung_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "clock-chiming_Babin123456",
     "title": "Clock Chiming",
     "category": "Rhythm",
@@ -1967,6 +2027,26 @@ const GAMES_REGISTRY = [
     "path": "games/clockwork-escapement_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cloisonne-frit_Babin123456",
+    "title": "Cloisonne Frit",
+    "category": "Puzzle",
+    "lucideIcon": "sparkles",
+    "description": "Solder flat silver-wire cloison cells, pack wet crushed-glass enamel, and control vitrification.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/cloisonne-frit_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -2063,6 +2143,26 @@ const GAMES_REGISTRY = [
     "path": "games/cofferdam-pump_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cog-railway_Babin123456",
+    "title": "Cog Railway",
+    "category": "Strategy",
+    "lucideIcon": "compass",
+    "description": "Trim alpine Abt rack-and-pinion boiler water levels and compression brakes on steep mountain grades.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/cog-railway_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -3611,6 +3711,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "enfleurage-tray_Babin123456",
+    "title": "Enfleurage Tray",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn petals across cold beeswax chassis frames to saturate pomade for triple-wash extraction.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/enfleurage-tray_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "enigma-rotor_babin123456",
     "title": "Enigma Rotor",
     "category": "Puzzle",
@@ -4902,6 +5022,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "hurdy-rosinwheel_Babin123456",
+    "title": "Hurdy Rosinwheel",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Crank wooden rosinwheel hurdy-gurdy drones, finger keyboxes, and cue rhythmic trompette buzzing.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/hurdy-rosinwheel_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "hydraulic-ram_babin123456",
     "title": "Hydraulic Ram",
     "category": "Simulation",
@@ -6158,6 +6298,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "mezzotint-rocker_Babin123456",
+    "title": "Mezzotint Rocker",
+    "category": "Puzzle",
+    "lucideIcon": "layers",
+    "description": "Burr copperplates with serrated steel rockers, lift scraper tones, and pull velvety ink impressions.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/mezzotint-rocker_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "micro-sculptor_hrshjswniii",
     "title": "Micro-Sculptor",
     "category": "Arcade",
@@ -6950,6 +7110,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "nodal-chime_Babin123456",
+    "title": "Nodal Chime",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Suspend orchestral tubular bells at exact nodal points and strike pure harmonic overtones.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/nodal-chime_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "noria-wheel_pratikadamas",
     "title": "Noria Wheel",
     "category": "Simulation",
@@ -7182,6 +7362,26 @@ const GAMES_REGISTRY = [
       "gears",
       "orrery",
       "clockwork"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "oyster-cultch_Babin123456",
+    "title": "Oyster Cultch",
+    "category": "Strategy",
+    "lucideIcon": "shield",
+    "description": "Seed estuary shell-beds, nurture larval spat settlement, and balance tidal reef filtration.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/oyster-cultch_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -7463,6 +7663,46 @@ const GAMES_REGISTRY = [
     "path": "games/picket-fence_Babin123456/index.html",
     "tags": [
       "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "picot-tatting_Babin123456",
+    "title": "Picot Tatting",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Tension shuttle double-stitch tatting rings, space picots, and weave symmetrical thread-bridge lace.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/picot-tatting_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pietra-dura_Babin123456",
+    "title": "Pietra Dura",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Cut hardstone jasper and lapis-lazuli with bow-saws for bevel-edge stone marquetry and rosin backing.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/pietra-dura_Babin123456/index.html",
+    "tags": [
+      "puzzle",
       "simulation",
       "craft",
       "precision",
@@ -8404,6 +8644,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "rail-cant_Babin123456",
+    "title": "Rail Cant",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance tilting-train curve superelevation and wheelset speed against flange-climb limits.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/rail-cant_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "rail-handcar_babin",
     "title": "Rail Handcar",
     "category": "Racing",
@@ -8415,6 +8675,26 @@ const GAMES_REGISTRY = [
     "path": "games/rail-handcar_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "raku-tongs_Babin123456",
+    "title": "Raku Tongs",
+    "category": "Arcade",
+    "lucideIcon": "flame",
+    "description": "Pull glowing stoneware from raku kilns into sawdust reduction pits and time thermal shock quenches.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/raku-tongs_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -8995,6 +9275,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "seebeck-thermopile_Babin123456",
+    "title": "Seebeck Thermopile",
+    "category": "Strategy",
+    "lucideIcon": "flame",
+    "description": "Stack bismuth-telluride junctions, tune heat-sink finning, and match thermoelectric loads.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/seebeck-thermopile_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "seismo-trace_babin",
     "title": "Seismo Trace",
     "category": "Puzzle",
@@ -9081,6 +9381,26 @@ const GAMES_REGISTRY = [
       "reflex",
       "shatter",
       "slowmo"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "shellac-polish_Babin123456",
+    "title": "Shellac Polish",
+    "category": "Arcade",
+    "lucideIcon": "sparkles",
+    "description": "Spiral muneca fad-pads with pumice pore-filling to buff acoustic instruments to a mirror-gloss finish.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/shellac-polish_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -9269,6 +9589,26 @@ const GAMES_REGISTRY = [
     "path": "games/siphon-spillway_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "skerry-pilot_Babin123456",
+    "title": "Skerry Pilot",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Sound lead-line depths, sight range beacons, and steer narrows through slack-tide currents.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/skerry-pilot_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -9490,6 +9830,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "soxhlet-reflux_Babin123456",
+    "title": "Soxhlet Reflux",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Tune glass siphon-thimble solvent reflux percolation rates for clean botanical lipid extraction.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/soxhlet-reflux_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "space-invaders_babin",
     "title": "Space Invaders 2026",
     "category": "Action",
@@ -9545,6 +9905,26 @@ const GAMES_REGISTRY = [
       "textile",
       "tension",
       "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "spindle-whirl_Babin123456",
+    "title": "Spindle Whirl",
+    "category": "Rhythm",
+    "lucideIcon": "refresh-cw",
+    "description": "Spin suspended drop-spindle whorls, draft pinch-zones, and ply balanced two-ply yarn on rhythm.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/spindle-whirl_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -9940,6 +10320,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tadelakt-soap_Babin123456",
+    "title": "Tadelakt Soap",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Burnish Moroccan hydraulic-lime plaster with river pebbles and waterproof with black olive-oil soap.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/tadelakt-soap_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tallow-dipping_Babin123456",
     "title": "Tallow Dipping",
     "category": "Arcade",
@@ -10281,6 +10681,26 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "timber-boom_Babin123456",
+    "title": "Timber Boom",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Assemble herringbone boom-chains, sort logs with pike-poles, and tow rafts across crosswinds.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/timber-boom_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "timber-flume_Babin123456",
     "title": "Timber Flume",
     "category": "Arcade",
@@ -10338,6 +10758,26 @@ const GAMES_REGISTRY = [
     "difficulty": "All Skill Levels"
   },
   {
+    "id": "timpani-lug_Babin123456",
+    "title": "Timpani Lug",
+    "category": "Rhythm",
+    "lucideIcon": "gamepad-2",
+    "description": "Balance calfskin kettledrum tension-rod lugs and time harmonic pedal glissando tuning cues.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/timpani-lug_Babin123456/index.html",
+    "tags": [
+      "rhythm",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "torch-brazing_Babin123456",
     "title": "Torch Brazing",
     "category": "Puzzle",
@@ -10347,6 +10787,46 @@ const GAMES_REGISTRY = [
     "github": "Babin123456",
     "role": "Contributor",
     "path": "games/torch-brazing_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "torricelli-cistern_Babin123456",
+    "title": "Torricelli Cistern",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Zero mercury-column barometer cisterns, read meniscus curves, and forecast approaching harbor squalls.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/torricelli-cistern_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "torsion-gravimeter_Babin123456",
+    "title": "Torsion Gravimeter",
+    "category": "Puzzle",
+    "lucideIcon": "crosshair",
+    "description": "Calibrate quartz-fiber horizontal torsion balances to triangulate subterranean mass anomalies.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/torsion-gravimeter_Babin123456/index.html",
     "tags": [
       "puzzle",
       "simulation",
@@ -10532,6 +11012,26 @@ const GAMES_REGISTRY = [
       "turbine",
       "frequency",
       "grid"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "turnspan-pier_Babin123456",
+    "title": "Turnspan Pier",
+    "category": "Strategy",
+    "lucideIcon": "compass",
+    "description": "Rotate center-pivot truss swing bridges with balanced counterweights for safe river-barge clearance.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/turnspan-pier_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10787,6 +11287,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "volvelle-dial_Babin123456",
+    "title": "Volvelle Dial",
+    "category": "Puzzle",
+    "lucideIcon": "clock",
+    "description": "Align nested brass astronomical volvelle discs to solve lunar-ephemeris calendar alignments.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/volvelle-dial_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "waggle-dance_Babin123456",
     "title": "Waggle Dance",
     "category": "Rhythm",
@@ -10801,6 +11321,26 @@ const GAMES_REGISTRY = [
       "nature",
       "compass",
       "dance"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "wampum-loom_Babin123456",
+    "title": "Wampum Loom",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Weave warp-tensioned shell-bead belts with two-pass weft locking and geometric covenant patterns.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/wampum-loom_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10841,6 +11381,26 @@ const GAMES_REGISTRY = [
       "hydraulics",
       "timekeeping",
       "physics"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "waterstone-honing_Babin123456",
+    "title": "Waterstone Honing",
+    "category": "Puzzle",
+    "lucideIcon": "sliders",
+    "description": "Progress across three-grit Japanese waterstones, manage slurry mud, and strip foil wire-burrs.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/waterstone-honing_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
     ],
     "stars": 25,
     "featured": false
@@ -10959,6 +11519,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 33,
     "featured": true
+  },
+  {
+    "id": "wicker-wale_Babin123456",
+    "title": "Wicker Wale",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Weave dampened willow rods in Catalan randing, three-rod waling, and plait border basketry.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Contributor",
+    "path": "games/wicker-wale_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "simulation",
+      "craft",
+      "precision",
+      "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "will-o-wisp-fen_Babin123456",
@@ -11138,7 +11718,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1026,
+    "commits": 1288,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 2,
@@ -11158,8 +11738,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 1643,
-    "gamesCount": 291,
+    "commits": 1897,
+    "gamesCount": 320,
     "mechanicsBonus": 2,
     "platformPRs": 29,
     "qualityPRs": 1,
@@ -11168,6 +11748,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Abacus Master",
       "Acoustic Echo",
       "Acousto Buoy",
+      "Agate Gilding",
+      "Aldis Shutter",
       "Alembic Still",
       "Annealing Lehr",
       "Apogee Kick",
@@ -11216,11 +11798,14 @@ const CONTRIBUTORS_REGISTRY = [
       "Chronometer Cage",
       "Cipher Signal",
       "Circuit Hashi",
+      "Clavichord Bebung",
       "Clock Chiming",
       "Clockwork Beacon",
       "Clockwork Escapement",
+      "Cloisonne Frit",
       "Coffer Caisson",
       "Cofferdam Pump",
+      "Cog Railway",
       "Compass Rose",
       "Coolant Flow",
       "Copper Etcher",
@@ -11269,6 +11854,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Echo Chamber",
       "Echolocator Bat",
       "Electromagnet Crane",
+      "Enfleurage Tray",
       "Enigma Rotor",
       "Expansion Joint",
       "Eyewire Edger",
@@ -11298,6 +11884,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hexa Alchemist",
       "Hologram Prism",
       "Hourglass Sift",
+      "Hurdy Rosinwheel",
       "Hydraulic Ram",
       "Hydrofoil Craft",
       "Hyper Spin Blaster",
@@ -11328,6 +11915,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Magma Forge",
       "Magnetic Drift",
       "Maple Evaporator",
+      "Mezzotint Rocker",
       "Microgrid Balance",
       "Mimeograph Roll",
       "Mirror Sanctum",
@@ -11352,10 +11940,12 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Solitaire",
       "Neon Wave Matcher",
       "Nexus Pinwheel",
+      "Nodal Chime",
       "Octant Drift",
       "Orbital Gravity Lasso",
       "Orbital Tug",
       "Orrery Clock",
+      "Oyster Cultch",
       "Packet Storm",
       "Peat Slane",
       "Pendulum Escapement",
@@ -11363,6 +11953,8 @@ const CONTRIBUTORS_REGISTRY = [
       "Periscope Hunt",
       "Phantom Ricochet",
       "Picket Fence",
+      "Picot Tatting",
+      "Pietra Dura",
       "Pillar Drilling",
       "Pinion Depthing",
       "Pinning Barrel",
@@ -11387,7 +11979,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Quarry Winch",
       "Quartz Tuner",
       "Radar Sweep",
+      "Rail Cant",
       "Rail Handcar",
+      "Raku Tongs",
       "Reed Organ",
       "Relay Canyon",
       "Relay Rush",
@@ -11402,19 +11996,24 @@ const CONTRIBUTORS_REGISTRY = [
       "Scow Barge",
       "Scribe Timber",
       "Scythe Peening",
+      "Seebeck Thermopile",
       "Seismo Trace",
       "Semaphore Post",
       "Sextant Shot",
       "Sextant Watch",
+      "Shellac Polish",
       "Signal Forge",
       "Signal Relay",
+      "Skerry Pilot",
       "Skew Turning",
       "Slate Riven",
       "Sluice Lock",
       "Sluice Placer",
       "Solar Flare: Stellar Shield Defense",
+      "Soxhlet Reflux",
       "Space Invaders 2026",
       "Spillway Jump",
+      "Spindle Whirl",
       "Spreader Twist",
       "Steam Governor",
       "Stellar Echo Catcher",
@@ -11428,6 +12027,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
       "Tactical Fleet Commander",
+      "Tadelakt Soap",
       "Tallow Dipping",
       "Taper Sinebar",
       "Tectonic Shift",
@@ -11435,23 +12035,32 @@ const CONTRIBUTORS_REGISTRY = [
       "Thermal Updraft",
       "Tide Mill",
       "Tide Sculptor",
+      "Timber Boom",
       "Timber Flume",
       "Timber Truss",
+      "Timpani Lug",
       "Torch Brazing",
+      "Torricelli Cistern",
+      "Torsion Gravimeter",
       "Tower Jacking",
       "Tractor Tug",
       "Trim Rudder",
       "Truss Builder",
       "Truss Deflection",
       "Turbine Weir",
+      "Turnspan Pier",
       "Uplink Dish",
       "Valve Manifold",
       "Vault Cracker",
       "Vector Interceptor",
       "Volt Vector",
+      "Volvelle Dial",
+      "Wampum Loom",
+      "Waterstone Honing",
       "Wave Rider: Frequency Pulse Surfer",
       "Weir Gate",
       "Whack-A-Bug Panic",
+      "Wicker Wale",
       "Windlass Brake",
       "Windmill Millstone",
       "Windward Tack",
@@ -11658,7 +12267,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 359,
+    "commits": 360,
     "gamesCount": 30,
     "mechanicsBonus": 0,
     "platformPRs": 1,
@@ -12006,6 +12615,21 @@ const CONTRIBUTORS_REGISTRY = [
     ]
   },
   {
+    "name": "bhavyasingh-sa",
+    "github": "bhavyasingh-sa",
+    "avatarInitial": "B",
+    "role": "Contributor (NSOC '26)",
+    "commits": 2,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
     "name": "Sarbajit Sengupta",
     "github": "Sarbajit-Sengupta",
     "avatarInitial": "S",
@@ -12039,21 +12663,6 @@ const CONTRIBUTORS_REGISTRY = [
     "name": "arnavgoel17",
     "github": "arnavgoel17",
     "avatarInitial": "A",
-    "role": "Contributor (NSOC '26)",
-    "commits": 1,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "bhavyasingh-sa",
-    "github": "bhavyasingh-sa",
-    "avatarInitial": "B",
     "role": "Contributor (NSOC '26)",
     "commits": 1,
     "gamesCount": 0,

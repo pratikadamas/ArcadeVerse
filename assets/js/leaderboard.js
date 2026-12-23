@@ -2566,6 +2566,9 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (_) {}
 });
 
+/* Issue #4355: Switch tab aria-pressed sync helper */
+(function () { if (typeof document === "undefined") return; document.addEventListener("click", function (e) { const btn = e.target && e.target.closest ? e.target.closest("#switch-contributors-btn, #switch-admin-btn") : null; if (!btn) return; ["switch-contributors-btn", "switch-admin-btn"].forEach(function (id) { const el = document.getElementById(id); if (el) el.setAttribute("aria-pressed", String(el === btn)); }); }); })();
+
 /* Issue #4372: AbortController Fetch Timeout & Non-2xx Guard */
 (function initFetchWithTimeout_4372() {
   async function fetchWithTimeout(url, options, timeoutMs) {
