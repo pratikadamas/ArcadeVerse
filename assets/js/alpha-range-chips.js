@@ -186,3 +186,16 @@
     AlphaRangeChipsController
   };
 }));
+
+/* Issue #4360: Safe HTML Escaping Utility (XSS Defense) */
+(function initEscapeHelper_4360() {
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avEscapeHtml_4360 = escapeHtml;
+})();

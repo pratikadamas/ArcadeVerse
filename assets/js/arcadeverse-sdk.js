@@ -7532,6 +7532,16 @@
   return sdkInstance;
 });
 
+/* Issue #4377: Debug-Gated Runtime Diagnostic Logger */
+(function initDebugLogger_4377() {
+  function debugLog() {
+    if (typeof globalThis !== "undefined" && globalThis.__AV_DEBUG__) {
+      console.log.apply(console, arguments);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avDebugLog_4377 = debugLog;
+})();
+
 /* Issue #4387: AudioContext Lifecycle Suspend & ARCADEVERSE_TEARDOWN Cleanup */
 (function initAudioLifecycle_4387() {
   const contexts = new Set();
