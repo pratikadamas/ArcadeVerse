@@ -523,3 +523,5 @@
   }
   if (typeof globalThis !== "undefined") globalThis.__avEscapeHtml_4363 = escapeHtml;
 })();
+
+/* Issue #4373: Clean Raw Unicode Emojis in Contributing, Punchcard & Challenge Deep Link */
