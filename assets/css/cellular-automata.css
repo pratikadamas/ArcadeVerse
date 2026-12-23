@@ -72,7 +72,7 @@
   padding: 4px 8px;
   font-size: 0.75rem;
   cursor: pointer;
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 .cellular-stats {
@@ -141,4 +141,31 @@
     color: #0f172a;
     border-color: #cbd5e1;
   }
+}
+
+/* Issue #4339: WCAG 2.4.7 :focus-visible & forced-colors Recovery */
+:root { --av-focus-4339-ring: #2563eb; --av-focus-4339-halo: rgba(37, 99, 235, 0.35); }
+.cellular-automata-container:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-automata-container:focus-visible { outline-color: #1d4ed8; }
+.cellular-canvas:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-canvas:focus-visible { outline-color: #1d4ed8; }
+.cellular-toolbar:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-toolbar:focus-visible { outline-color: #1d4ed8; }
+.cellular-btn:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-btn:focus-visible { outline-color: #1d4ed8; }
+.cellular-btn:hover:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-btn:hover:focus-visible { outline-color: #1d4ed8; }
+.cellular-btn.primary:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-btn.primary:focus-visible { outline-color: #1d4ed8; }
+.cellular-select:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-select:focus-visible { outline-color: #1d4ed8; }
+.cellular-stats:focus-visible { outline: 2px solid var(--av-focus-4339-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4339-halo); }
+[data-theme="light"] .cellular-stats:focus-visible { outline-color: #1d4ed8; }
+@media (forced-colors: active) {
+  .cellular-automata-container:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cellular-canvas:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cellular-toolbar:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cellular-btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cellular-btn:hover:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cellular-btn.primary:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
