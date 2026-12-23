@@ -8,12 +8,21 @@
   <script>
     /* Served at /games/<id>/embed (see vercel.json) or embed.html?game=<id>.
        Pin <base> to the site root, then load the stylesheet, so relative paths
-       resolve the same way on both URLs. */
+       resolve the same way on both URLs without blocking document.write(). */
     (function () {
       var p = location.pathname;
       var m = /(^|\/)games\/[^\/?#]+\/embed\/?$/.exec(p);
       var base = (m ? p.slice(0, m.index + m[1].length) : p.replace(/[^\/]*$/, '')) || '/';
-      document.write('<base href="' + base + '"><link rel="stylesheet" href="assets/css/embed-game.css">');
+      var head = document.head || document.getElementsByTagName('head')[0];
+
+      var baseEl = document.createElement('base');
+      baseEl.setAttribute('href', base);
+      head.appendChild(baseEl);
+
+      var cssEl = document.createElement('link');
+      cssEl.setAttribute('rel', 'stylesheet');
+      cssEl.setAttribute('href', 'assets/css/embed-game.css');
+      head.appendChild(cssEl);
     })();
   </script>
 </head>
@@ -21,9 +30,19 @@
   <main id="embed-stage" class="embed-stage">
     <noscript><p class="embed-message">JavaScript is required to play this game.</p></noscript>
   </main>
-  <a id="embed-credit" class="embed-credit" href="./" target="_blank" rel="noopener" hidden>Play more on ArcadeVerse</a>
+  <a id="embed-credit" class="embed-credit" href="./" target="_blank" rel="noopener noreferrer" hidden>Play more on ArcadeVerse</a>
   <script>
-    document.write('<script src="assets/js/games-registry.js"><\/script><script src="assets/js/embed-game.js"><\/script>');
+    /* Load registry then embed controller in strict execution order without document.write(). */
+    (function () {
+      var body = document.body || document.getElementsByTagName('body')[0];
+      var sources = ['assets/js/games-registry.js', 'assets/js/embed-game.js'];
+      for (var i = 0; i < sources.length; i += 1) {
+        var s = document.createElement('script');
+        s.src = sources[i];
+        s.async = false;
+        body.appendChild(s);
+      }
+    })();
   </script>
 </body>
 </html>

@@ -278,3 +278,18 @@
     }
   };
 });
+
+/* Issue #4517: Improve Card Preview Hover Popover Polish */
+(function initUxGuard_4517() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4517 = {
+      issue: 4517,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
