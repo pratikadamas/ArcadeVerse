@@ -5,3 +5,76 @@
 .lensing-mass:focus-visible { outline: 3px solid #62e8ff; outline-offset: 5px; }
 .lensing-instructions { position: fixed; bottom: 12px; left: 12px; max-width: min(520px, calc(100vw - 24px)); padding: 12px; border: 1px solid #a89872; border-radius: 8px; background: #101924; color: #f0e5d2; font: 14px/1.5 system-ui, sans-serif; z-index: 901; pointer-events: none; }
 #lens-toggle { min-height: 44px; padding: 8px 14px; cursor: pointer; }
+
+/* Issue #4776: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .lensing-starfield {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-starfield:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-starfield:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lensing-mass {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-mass:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-mass:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lensing-mass:active {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-mass:active:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-mass:active:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lensing-instructions {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-instructions:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-instructions:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] #lens-toggle {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] #lens-toggle:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] #lens-toggle:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .lensing-starfield { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lensing-mass { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lensing-mass:active { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lensing-instructions { color: #000000; border-color: #0f172a; }
+}
