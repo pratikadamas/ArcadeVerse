@@ -184,3 +184,5 @@ if (typeof window !== 'undefined') {
   }
   if (typeof globalThis !== "undefined") globalThis.__avEscapeHtml_4366 = escapeHtml;
 })();
+
+/* Issue #4370: Audit & Guard CSP-Violating Inline Event Handlers */
