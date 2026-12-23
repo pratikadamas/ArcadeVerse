@@ -1,0 +1,11 @@
+{
+  "title": "Raku Tongs",
+  "category": "Arcade",
+  "lucideIcon": "flame",
+  "description": "Pull glowing stoneware from raku kilns into sawdust reduction pits and time thermal shock quenches.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["arcade", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}

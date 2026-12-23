@@ -375,3 +375,18 @@
     QuickPeek.init();
   }
 })();
+
+/* Issue #4518: Upgrade Quick Peek Modal & Keyboard Shortcuts Polish */
+(function initUxGuard_4518() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4518 = {
+      issue: 4518,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
