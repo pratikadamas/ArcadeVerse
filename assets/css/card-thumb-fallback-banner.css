@@ -54,3 +54,12 @@
     border-color: #0f172a;
   }
 }
+
+/* Issue #4344: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .av-thumb-shimmer, .av-thumb-shimmer::before, .av-thumb-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
