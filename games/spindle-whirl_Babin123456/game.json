@@ -1,0 +1,11 @@
+{
+  "title": "Spindle Whirl",
+  "category": "Rhythm",
+  "lucideIcon": "refresh-cw",
+  "description": "Spin suspended drop-spindle whorls, draft pinch-zones, and ply balanced two-ply yarn on rhythm.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
