@@ -254,3 +254,16 @@ self.addEventListener('message', (event) => {
   }
   if (typeof globalThis !== "undefined") globalThis.__avDebugLog_4378 = debugLog;
 })();
+
+/* Issue #4396: PWA Cache & Manifest Guard Helper */
+(function initPwaGuard_4396() {
+  const MAX_VAULT_ENTRIES = 120;
+  function clampCacheSize(count) {
+    const num = Number(count);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    return Math.min(Math.floor(num), MAX_VAULT_ENTRIES);
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avPwaGuard_4396 = { MAX_VAULT_ENTRIES, clampCacheSize };
+  }
+})();
