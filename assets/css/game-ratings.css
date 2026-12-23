@@ -141,3 +141,51 @@ html.light-mode .rate-star-btn:hover {
   color: #d97706;
   filter: drop-shadow(0 0 4px rgba(217, 119, 6, 0.4));
 }
+
+
+/* Issue #4343: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .game-card-rating-row, .game-card-rating-row::before, .game-card-rating-row::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-rating-stars, .game-rating-stars::before, .game-rating-stars::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rate-star-btn, .rate-star-btn::before, .rate-star-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rate-star-btn svg, .rate-star-btn svg::before, .rate-star-btn svg::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rate-star-btn:hover,
+.rate-star-btn.hover-active, .rate-star-btn:hover,
+.rate-star-btn.hover-active::before, .rate-star-btn:hover,
+.rate-star-btn.hover-active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rate-star-btn.voted, .rate-star-btn.voted::before, .rate-star-btn.voted::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rating-badge, .rating-badge::before, .rating-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-card-trophy, .btn-card-trophy::before, .btn-card-trophy::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
