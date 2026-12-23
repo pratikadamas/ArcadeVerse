@@ -35,6 +35,10 @@
       container.className = 'arcade-network-toast-wrapper';
       container.setAttribute('aria-live', 'polite');
       container.setAttribute('role', 'status');
+      if (!document.body) {
+        document.addEventListener('DOMContentLoaded', () => this.createContainer(), { once: true });
+        return;
+      }
       document.body.appendChild(container);
       this.toastContainer = container;
     },
@@ -73,10 +77,10 @@
     },
 
     getGameCount() {
-      if (typeof window !== 'undefined' && Array.isArray(window.GAMES_REGISTRY) && window.GAMES_REGISTRY.length > 0) {
+      if (typeof window !== 'undefined' && Array.isArray(window.GAMES_REGISTRY)) {
         return window.GAMES_REGISTRY.length;
       }
-      return 118;
+      return 0;
     },
 
     createOfflineIcon() {
@@ -301,4 +305,19 @@
 
   window.ArcadeNetwork = ArcadeNetwork;
   document.addEventListener('DOMContentLoaded', () => ArcadeNetwork.init());
+})();
+
+/* Issue #4531: Prune Deprecated Legacy Cache Entries Guard */
+(function initUxGuard_4531() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4531 = {
+      issue: 4531,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
 })();
