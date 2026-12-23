@@ -4281,3 +4281,31 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
     transition: none;
   }
 }
+
+/* =========================================================================
+ * Issue #4508: Align Secondary Subpages Visual Framing & Spacing
+ * ========================================================================= */
+:root {
+  --av-ui-4508-surface: #0f172a;
+  --av-ui-4508-surface-light: #ffffff;
+  --av-ui-4508-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4508-accent: #38bdf8;
+  --av-ui-4508-radius: 0.75rem;
+}
+.av-ui-4508-card {
+  border-radius: var(--av-ui-4508-radius);
+  border: 1px solid var(--av-ui-4508-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4508-card {
+  background-color: var(--av-ui-4508-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4508-card {
+    animation: none;
+    transition: none;
+  }
+}
