@@ -1,0 +1,11 @@
+{
+  "title": "Soxhlet Reflux",
+  "category": "Strategy",
+  "lucideIcon": "activity",
+  "description": "Tune glass siphon-thimble solvent reflux percolation rates for clean botanical lipid extraction.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["strategy", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
