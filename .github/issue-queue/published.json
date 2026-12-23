@@ -11284,5 +11284,65 @@
     "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-card-flip-manual.js) for card-flip-manual.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4967",
     "published_at": "2026-12-23T06:16:56.373Z"
+  },
+  {
+    "number": 4971,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-playlist-manager.js) for playlist-manager.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4971",
+    "published_at": "2026-12-23T15:16:31.911Z"
+  },
+  {
+    "number": 4972,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-slot-reel.js) for slot-reel.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4972",
+    "published_at": "2026-12-23T15:16:37.420Z"
+  },
+  {
+    "number": 4973,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-sound-engine.js) for sound-engine.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4973",
+    "published_at": "2026-12-23T15:16:43.024Z"
+  },
+  {
+    "number": 4974,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in theme-studio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4974",
+    "published_at": "2026-12-23T15:16:48.534Z"
+  },
+  {
+    "number": 4975,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in ascii-art-converter.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4975",
+    "published_at": "2026-12-23T15:16:54.038Z"
+  },
+  {
+    "number": 4976,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in verlet-softbody-gas.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4976",
+    "published_at": "2026-12-23T15:16:59.613Z"
+  },
+  {
+    "number": 4977,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in hardware-arcade-bridge.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4977",
+    "published_at": "2026-12-23T15:17:05.115Z"
+  },
+  {
+    "number": 4978,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in playlist-share-engine.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4978",
+    "published_at": "2026-12-23T15:17:10.597Z"
+  },
+  {
+    "number": 4979,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in navbar.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4979",
+    "published_at": "2026-12-23T15:17:16.106Z"
+  },
+  {
+    "number": 4980,
+    "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in theme-customizer.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4980",
+    "published_at": "2026-12-23T15:17:21.794Z"
   }
 ]
