@@ -111,3 +111,23 @@
     transition: none;
   }
 }
+
+/* Compact Offline Game Vault Chip Layout (#4494) */
+#offline-game-vault.offline-game-vault {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.85rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+}
+#offline-game-vault .offline-game-vault-usage,
+#offline-game-vault .offline-game-vault-usage-label {
+  display: none;
+}
+#offline-game-vault.is-caching .offline-game-vault-usage,
+#offline-game-vault.is-caching .offline-game-vault-usage-label {
+  display: block;
+}
