@@ -546,3 +546,47 @@
     border-color: #0f172a;
   }
 }
+
+/* Issue #4342: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .daily-challenge-section, .daily-challenge-section::before, .daily-challenge-section::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-quest-card, .daily-quest-card::before, .daily-quest-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-quest-card:hover, .daily-quest-card:hover::before, .daily-quest-card:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-quest-header, .daily-quest-header::before, .daily-quest-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-badge, .daily-badge::before, .daily-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-pulse-dot, .daily-pulse-dot::before, .daily-pulse-dot::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-streak-badge, .daily-streak-badge::before, .daily-streak-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .streak-flame-icon, .streak-flame-icon::before, .streak-flame-icon::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

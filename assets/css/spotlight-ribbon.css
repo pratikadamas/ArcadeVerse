@@ -50,3 +50,38 @@
 .game-spotlight-ribbon.ribbon-animated {
   animation: ribbonGlowPulse 2.5s infinite ease-in-out;
 }
+
+
+/* Issue #4342: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .game-card-ribbon-wrapper, .game-card-ribbon-wrapper::before, .game-card-ribbon-wrapper::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-spotlight-ribbon, .game-spotlight-ribbon::before, .game-spotlight-ribbon::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-spotlight-ribbon.ribbon-new, .game-spotlight-ribbon.ribbon-new::before, .game-spotlight-ribbon.ribbon-new::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-spotlight-ribbon.ribbon-featured, .game-spotlight-ribbon.ribbon-featured::before, .game-spotlight-ribbon.ribbon-featured::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-spotlight-ribbon.ribbon-hot, .game-spotlight-ribbon.ribbon-hot::before, .game-spotlight-ribbon.ribbon-hot::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .game-spotlight-ribbon.ribbon-animated, .game-spotlight-ribbon.ribbon-animated::before, .game-spotlight-ribbon.ribbon-animated::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
