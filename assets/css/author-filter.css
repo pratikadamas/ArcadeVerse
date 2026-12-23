@@ -21,7 +21,7 @@
   padding: 5px 8px;
   font-size: 0.82rem;
   cursor: pointer;
-  outline: none;
+  outline: 2px solid transparent;
   max-width: 200px;
 }
 
@@ -46,4 +46,95 @@
 
 .author-attribution-link:hover {
   text-decoration: underline;
+}
+
+
+/* =========================================================================
+ * Issue #4333: WCAG 2.4.7 :focus-visible & forced-colors Recovery
+ * ========================================================================= */
+:root {
+  --av-focus-4333-ring: #2563eb;
+  --av-focus-4333-halo: rgba(37, 99, 235, 0.35);
+  --av-focus-4333-light-ring: #1d4ed8;
+}
+
+.author-filter-wrapper:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .author-filter-wrapper:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.author-filter-select:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .author-filter-select:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.author-filter-select:focus:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .author-filter-select:focus:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.author-attribution-badge:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .author-attribution-badge:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.author-attribution-link:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .author-attribution-link:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+.author-attribution-link:hover:focus-visible {
+  outline: 2px solid var(--av-focus-4333-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4333-halo);
+}
+[data-theme="light"] .author-attribution-link:hover:focus-visible {
+  outline-color: var(--av-focus-4333-light-ring);
+}
+
+@media (forced-colors: active) {
+  .author-filter-wrapper:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .author-filter-select:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .author-filter-select:focus:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .author-attribution-badge:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .author-attribution-link:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .author-attribution-link:hover:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
