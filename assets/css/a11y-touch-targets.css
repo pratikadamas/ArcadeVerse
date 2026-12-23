@@ -1,9 +1,0 @@
-body.a11y-touch-targets button,
-body.a11y-touch-targets a.av-nav-link,
-body.a11y-touch-targets [role="button"] {
-  min-width: 44px;
-  min-height: 44px;
-}
-body.a11y-touch-targets .filter-chip {
-  padding: 10px 16px;
-}
