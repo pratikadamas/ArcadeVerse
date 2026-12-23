@@ -129,10 +129,25 @@
   <link rel="stylesheet" href="assets/css/playlist-share-engine.css">
   <link rel="stylesheet" href="assets/css/hardware-arcade-bridge.css">
   <link rel="stylesheet" href="assets/css/marquee-header.css">
-  <link rel="stylesheet" href="assets/css/halloween.css?v=20261103">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var active = new Date().getMonth() === 9 ||
+          params.get("seasonal") === "halloween" ||
+          localStorage.getItem("arcadeverse_seasonal") === "halloween";
+        if (active) {
+          var link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = "assets/css/halloween.css?v=20261103";
+          document.head.appendChild(link);
+        }
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/gravitational-lensing-canvas.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
 <body>
