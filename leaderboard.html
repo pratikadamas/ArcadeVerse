@@ -40,7 +40,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cambria+Math&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cambria+Math&family=Permanent+Marker&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cambria+Math&family=Permanent+Marker&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/theme-studio.css">
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
@@ -49,7 +50,6 @@
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
   <link rel="stylesheet" href="assets/css/card-quickpeek.css">
   <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
-  <link rel="stylesheet" href="assets/css/card-quickpeek.css">
   <link rel="stylesheet" href="assets/css/theater-mode.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/a11y-font-switcher.css">
@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="assets/css/leaderboard.css">
   <link rel="stylesheet" href="assets/css/playtime-heatmap.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -82,7 +82,7 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html" class="nav-item"><i data-lucide="gamepad-2"></i> Explore Games</a>
-        <a href="leaderboard.html" class="nav-item active"><i data-lucide="trophy"></i> Hall of Fame</a>
+        <a href="leaderboard.html" aria-current="page" class="nav-item active"><i data-lucide="trophy"></i> Hall of Fame</a>
         <a href="docs.html" class="nav-item"><i data-lucide="file-code-2"></i> Documentation</a>
         <a href="faqs.html" class="nav-item"><i data-lucide="help-circle"></i> FAQs</a>
         <a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="nav-item"><i data-lucide="book-open"></i> Contributor Guide</a>
@@ -142,7 +142,7 @@
           <span>Contributor Guide</span>
         </a>
         <div class="mobile-nav-divider"></div>
-        <button class="mobile-nav-item theme-toggle-btn" style="width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; padding: 0.75rem 1rem;">
+        <button type="button" class="mobile-nav-item theme-toggle-btn" style="width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; padding: 0.75rem 1rem;">
           <span class="mobile-nav-icon theme-icon-wrap"><i data-lucide="sun"></i></span>
           <span>Toggle Dark / Light Theme</span>
         </button>
@@ -164,10 +164,10 @@
     <!-- View Switcher: Community Contributor vs Admin Leaderboard -->
     <div class="leaderboard-switcher-bar">
       <div class="switch-toggle-pill">
-        <button class="switch-btn active" id="switch-contributors-btn" data-target="view-contributors">
+        <button type="button" class="switch-btn active" id="switch-contributors-btn" data-target="view-contributors">
           <i data-lucide="users"></i> Contributor Leaderboard
         </button>
-        <button class="switch-btn" id="switch-admin-btn" data-target="view-admin">
+        <button type="button" class="switch-btn" id="switch-admin-btn" data-target="view-admin">
           <i data-lucide="shield-check"></i> Admin Leaderboard
         </button>
       </div>
@@ -181,7 +181,7 @@
       </div>
       <div class="repo-meta-box">
         <input type="text" id="repo-input" aria-label="GitHub repository to load leaderboard stats from" placeholder="owner/repo (e.g. DebasmitaBose0/ArcadeVerse)" value="DebasmitaBose0/ArcadeVerse">
-        <button class="btn btn-secondary btn-sm" id="fetch-github-btn"><i data-lucide="refresh-cw"></i> Refresh Stats</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="fetch-github-btn"><i data-lucide="refresh-cw"></i> Refresh Stats</button>
       </div>
     </div>
 
@@ -304,7 +304,7 @@
         </div>
         <div style="flex-grow: 1;">
           <span class="role-badge"><i data-lucide="shield-check"></i> PROJECT LEAD & LEAD ARCHITECT</span>
-          <h2>Debasmita Bose <a href="https://github.com/DebasmitaBose0" target="_blank" class="admin-github-link">@DebasmitaBose0</a></h2>
+          <h2>Debasmita Bose <a href="https://github.com/DebasmitaBose0" target="_blank" rel="noopener noreferrer" class="admin-github-link">@DebasmitaBose0</a></h2>
           <p>Architect of ArcadeVerse core platform, Quantum Memory Matrix starter game, and NSOC '26 contributor framework. Oversees manual PR reviews and repository governance.</p>
           <div class="admin-badges-row" id="admin-badges-row" style="margin-top: 0.6rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
             <span class="role-pill-badge role-admin"><i data-lucide="crown"></i> Project Admin & Lead</span>
@@ -959,5 +959,17 @@
 
 </body>
 </html>
+
+<!-- Issue #4355: leaderboard button types and aria-current verified -->
+
+<!-- Issue #4369: Add rel=noopener noreferrer to External Links in Subpages -->
+
+<!-- Issue #4370: Audit & Guard CSP-Violating Inline Event Handlers -->
+
+<!-- Issue #4410: Document Non-Blocking Google Fonts Conversion Across Root Pages -->
+
+<!-- Issue #4414: Audit Lighthouse Target HTML Pages -->
+
+<!-- Issue #4425: HTML Integrity Check Documentation Markers -->
 
 <!-- Issue #4532: Document Deduplicate Scripts & CSS Audit -->

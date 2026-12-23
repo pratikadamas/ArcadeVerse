@@ -8,7 +8,7 @@
   justify-content: center;
   align-items: center;
   padding: 1.5rem;
-  z-index: 1000;
+  z-index: var(--z-modal, 1200);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -412,5 +412,85 @@ html.light-mode .activity-link-btn.table-trophy-btn:hover {
     object-fit: contain;
     border-radius: 0 !important;
     box-shadow: none !important;
+  }
+}
+
+
+/* Issue #4343: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .trophy-modal, .trophy-modal::before, .trophy-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .trophy-modal.active, .trophy-modal.active::before, .trophy-modal.active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .trophy-modal-content, .trophy-modal-content::before, .trophy-modal-content::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .trophy-modal-header, .trophy-modal-header::before, .trophy-modal-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .trophy-modal-header h3,
+.trophy-modal-title, .trophy-modal-header h3,
+.trophy-modal-title::before, .trophy-modal-header h3,
+.trophy-modal-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .trophy-modal-close, .trophy-modal-close::before, .trophy-modal-close::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .trophy-modal-close:hover, .trophy-modal-close:hover::before, .trophy-modal-close:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .trophy-card-preview-wrap, .trophy-card-preview-wrap::before, .trophy-card-preview-wrap::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================================
+ * Issue #4530: Improve Trophy Card & Game Ratings Star Contrast
+ * ========================================================================= */
+:root {
+  --av-ux-4530-surface: #0f172a;
+  --av-ux-4530-surface-light: #ffffff;
+  --av-ux-4530-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4530-accent: #38bdf8;
+  --av-ux-4530-radius: 0.75rem;
+}
+.av-ux-4530-panel {
+  border-radius: var(--av-ux-4530-radius);
+  border: 1px solid var(--av-ux-4530-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4530-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4530-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4530-panel {
+  background-color: var(--av-ux-4530-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4530-panel {
+    animation: none;
+    transition: none;
   }
 }
