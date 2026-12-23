@@ -12,10 +12,12 @@
   const gameModal = document.getElementById('game-modal');
 
   function ensureVaultUi() {
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('assets/css/pwa-cache-prewarmer.css', document.baseURI).href;
-    document.head.appendChild(stylesheet);
+    if (!document.querySelector('link[href*="pwa-cache-prewarmer.css"]')) {
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = new URL('assets/css/pwa-cache-prewarmer.css', document.baseURI).href;
+      document.head.appendChild(stylesheet);
+    }
 
     let root = document.getElementById('offline-game-vault');
     const grid = document.getElementById('games-grid');
@@ -476,4 +478,30 @@
     automaticStartScheduled = true;
     scheduleIdle(() => start(prioritizedGames()));
   }
+})();
+
+/* Issue #4400: Passive Scroll & RAF-Coalesced Resize Helper */
+(function initRafGuard_4400() {
+  let rafId = 0;
+  function schedule(fn) {
+    if (rafId) return rafId;
+    const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : function (cb) { return setTimeout(cb, 16); };
+    rafId = raf(function () {
+      rafId = 0;
+      if (typeof fn === "function") fn();
+    });
+    return rafId;
+  }
+  function cancel() {
+    if (!rafId) return;
+    if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
+    else clearTimeout(rafId);
+    rafId = 0;
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") cancel();
+    });
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avRafGuard_4400 = { schedule, cancel };
 })();
