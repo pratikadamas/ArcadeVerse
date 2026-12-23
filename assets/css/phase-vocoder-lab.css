@@ -29,6 +29,7 @@
   justify-content: center;
   padding: 20px;
   background: rgba(2, 6, 23, 0.85);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -177,5 +178,63 @@
 @media (max-width: 840px) {
   .pv-body {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Issue #4752: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pv-nav-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-nav-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-nav-btn:hover {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-modal {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-modal {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-modal.is-open {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-modal.is-open {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-dialog {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-dialog {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-header {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-header {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
   }
 }
