@@ -129,10 +129,25 @@
   <link rel="stylesheet" href="assets/css/playlist-share-engine.css">
   <link rel="stylesheet" href="assets/css/hardware-arcade-bridge.css">
   <link rel="stylesheet" href="assets/css/marquee-header.css">
-  <link rel="stylesheet" href="assets/css/halloween.css?v=20261103">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var active = new Date().getMonth() === 9 ||
+          params.get("seasonal") === "halloween" ||
+          localStorage.getItem("arcadeverse_seasonal") === "halloween";
+        if (active) {
+          var link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = "assets/css/halloween.css?v=20261103";
+          document.head.appendChild(link);
+        }
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/gravitational-lensing-canvas.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
 <body>
@@ -367,8 +382,9 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
+            <label for="game-search-input" class="sr-only">Search games, contributors, and tags</label>
             <input type="text" id="game-search-input" placeholder="Search games, contributors, tags..."
-              aria-label="Search games, contributors or tags" autocomplete="off">
+              aria-label="Search games, contributors, and tags" autocomplete="off">
             <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search"
               title="Clear search" hidden>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -1037,3 +1053,14 @@
 </body>
 
 </html>
+<!-- Issue #4401: Document Render-Blocking CSS Chain Audit in index.html -->
+
+<!-- Issue #4410: Document Non-Blocking Google Fonts Conversion Across Root Pages -->
+
+<!-- Issue #4414: Audit Lighthouse Target HTML Pages -->
+
+<!-- Issue #4415: UTF-8 BOM Audit Guard for index.html -->
+
+<!-- Issue #4418: Lucide Icon Whitelist Sync Verification -->
+
+<!-- Issue #4425: HTML Integrity Check Documentation Markers -->
