@@ -124,3 +124,33 @@ body.theme-commodore-64 .game-card:hover {
   font-size: 0.8rem;
   margin: 10px 0;
 }
+
+
+/* Issue #4346: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .c64-ready-prompt, .c64-ready-prompt::before, .c64-ready-prompt::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .c64-ready-prompt::after, .c64-ready-prompt::after::before, .c64-ready-prompt::after::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .c64-crt-scanlines, .c64-crt-scanlines::before, .c64-crt-scanlines::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .c64-ntsc-bleed, .c64-ntsc-bleed::before, .c64-ntsc-bleed::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .c64-theme-control-bar, .c64-theme-control-bar::before, .c64-theme-control-bar::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
