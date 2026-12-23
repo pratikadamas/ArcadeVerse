@@ -14,3 +14,115 @@
 .asset-audit-table caption{text-align:left;padding:8px;color:var(--text-secondary,#94a3b8)}
 .asset-audit-dialog textarea{box-sizing:border-box;width:100%;height:180px;font:12px monospace;margin-top:12px;background:var(--bg-surface-elevated,#1a1f2e);color:var(--text-primary,#f8fafc)}
 @media(max-width:480px){.asset-audit-dialog{padding:12px}.asset-audit-dialog h2{font-size:1.1rem}}
+
+/* Issue #4773: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .asset-audit-launch {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-launch:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-launch:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .asset-audit-dialog {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-dialog:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-dialog:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .asset-audit-dialog::backdrop {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-dialog::backdrop:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-dialog::backdrop:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .asset-audit-dialog header {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-dialog header:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-dialog header:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .asset-audit-dialog h2 {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-dialog h2:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-dialog h2:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .asset-audit-dialog p {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-dialog p:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-dialog p:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .asset-audit-dialog button {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-dialog button:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-dialog button:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .asset-audit-actions {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .asset-audit-actions:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .asset-audit-actions:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .asset-audit-launch { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .asset-audit-dialog { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .asset-audit-dialog::backdrop { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .asset-audit-dialog header { color: #000000; border-color: #0f172a; }
+}
