@@ -11344,5 +11344,65 @@
     "title": "[Fix/JS]: Implement Listener Teardown & destroy() Lifecycle Guard in theme-customizer.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4980",
     "published_at": "2026-12-23T15:17:21.794Z"
+  },
+  {
+    "number": 4981,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Johnson Reweight APSP & Welzl Min-Disc Visualizers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4981",
+    "published_at": "2026-12-23T16:03:56.000Z"
+  },
+  {
+    "number": 4982,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Playtime Heatmap & Storage Inspector Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4982",
+    "published_at": "2026-12-23T16:04:02.000Z"
+  },
+  {
+    "number": 4983,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in PWA Cache Prewarmer & Lazy Thumbnail Loader",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4983",
+    "published_at": "2026-12-23T16:04:08.000Z"
+  },
+  {
+    "number": 4984,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Search Synonym Resolver & Typo Suggester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4984",
+    "published_at": "2026-12-23T16:04:13.000Z"
+  },
+  {
+    "number": 4985,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Undo Toast Guard & Unplayed Filter Controls",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4985",
+    "published_at": "2026-12-23T16:04:19.000Z"
+  },
+  {
+    "number": 4986,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Network Detector Toast & Thumbnail Loader",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4986",
+    "published_at": "2026-12-23T16:04:25.000Z"
+  },
+  {
+    "number": 4987,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Search Clear Button & Synonym Resolver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4987",
+    "published_at": "2026-12-23T16:04:31.000Z"
+  },
+  {
+    "number": 4988,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Search Typo Suggest & Unplayed Filter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4988",
+    "published_at": "2026-12-23T16:04:36.000Z"
+  },
+  {
+    "number": 4989,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Animation Guards in Solarized Cyber Theme & Undo Toast Guard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4989",
+    "published_at": "2026-12-23T16:04:42.000Z"
+  },
+  {
+    "number": 4990,
+    "title": "[Fix/A11y]: Add Visible Keyboard :focus-visible Focus Outlines in network-detector.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4990",
+    "published_at": "2026-12-23T16:04:48.000Z"
   }
 ]
