@@ -577,3 +577,18 @@
   }
 })();
 
+
+/* Issue #4524: Improve Halloween Theme Transition Safety */
+(function initUxGuard_4524() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4524 = {
+      issue: 4524,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
