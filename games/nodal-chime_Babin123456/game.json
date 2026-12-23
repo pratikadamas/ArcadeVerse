@@ -1,0 +1,11 @@
+{
+  "title": "Nodal Chime",
+  "category": "Rhythm",
+  "lucideIcon": "bell",
+  "description": "Suspend orchestral tubular bells at exact nodal points and strike pure harmonic overtones.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Contributor",
+  "tags": ["rhythm", "simulation", "craft", "precision", "vanilla"],
+  "featured": false
+}
