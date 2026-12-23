@@ -186,3 +186,124 @@
     flex-direction: column;
   }
 }
+
+/* Issue #4787: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .pci-page {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-page:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-page:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .pci-page main {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-page main:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-page main:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .pci-page > main > a {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-page > main > a:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-page > main > a:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .pci-page > main > header {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-page > main > header:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-page > main > header:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .pci-page > main > header h1,
+.pci-page > main > header p {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-page > main > header h1,
+.pci-page > main > header p:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-page > main > header h1,
+.pci-page > main > header p:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .pci-page > main > header p {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-page > main > header p:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-page > main > header p:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .pci-shell {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-shell:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-shell:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .pci-header,
+.pci-summary,
+.pci-rva-form {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .pci-header,
+.pci-summary,
+.pci-rva-form:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .pci-header,
+.pci-summary,
+.pci-rva-form:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .pci-page { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .pci-page main { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .pci-page > main > a { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .pci-page > main > header { color: #000000; border-color: #0f172a; }
+}
