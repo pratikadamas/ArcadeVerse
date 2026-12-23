@@ -8077,3 +8077,188 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+/* Backup Restore Modal Focus Trap, Escape Dismissal & Focus Restore (#4430) */
+(function () {
+  "use strict";
+  const modal = document.getElementById("backup-restore-modal");
+  if (!modal) return;
+  const closeBtn = document.getElementById("backup-modal-close-btn");
+  let lastTrigger = null;
+
+  function getFocusable() {
+    return Array.from(modal.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return el.offsetParent !== null; });
+  }
+
+  function closeModal() {
+    if (closeBtn) closeBtn.click();
+    else { modal.classList.add("hidden"); modal.setAttribute("aria-hidden", "true"); }
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      try { lastTrigger.focus(); } catch (_) {}
+      lastTrigger = null;
+    }
+  }
+
+  const obs = new MutationObserver(function () {
+    const isOpen = !modal.classList.contains("hidden") && modal.getAttribute("aria-hidden") !== "true";
+    if (isOpen && !lastTrigger) {
+      lastTrigger = document.activeElement;
+      const items = getFocusable();
+      if (items.length) items[0].focus();
+    } else if (!isOpen && lastTrigger) {
+      try { lastTrigger.focus(); } catch (_) {}
+      lastTrigger = null;
+    }
+  });
+  obs.observe(modal, { attributes: true, attributeFilter: ["class", "aria-hidden", "style"] });
+
+  document.addEventListener("keydown", function (e) {
+    const isOpen = !modal.classList.contains("hidden") && modal.getAttribute("aria-hidden") !== "true";
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const items = getFocusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+})();
+
+/* Sync Hero Stat Counts From Live Registries (#4490) */
+(function () {
+  "use strict";
+  function syncHeroStats() {
+    const games = Array.isArray(window.GAMES_REGISTRY) ? window.GAMES_REGISTRY.length : null;
+    const contribs = Array.isArray(window.CONTRIBUTORS_REGISTRY) ? window.CONTRIBUTORS_REGISTRY.length : null;
+    if (games !== null) {
+      document.querySelectorAll(".quick-stats .stat-item").forEach(function (item) {
+        const label = (item.textContent || "").toLowerCase();
+        const num = item.querySelector(".stat-value, .stat-num, strong, h3");
+        if (num && label.includes("game")) num.textContent = String(games);
+        if (num && label.includes("contributor") && contribs !== null) num.textContent = String(contribs);
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncHeroStats, { once: true });
+  } else {
+    syncHeroStats();
+  }
+})();
+
+/* Advanced Filter Drawer Toggle Helper (#4491) */
+(function () {
+  "use strict";
+  const KEY = "arcadeverse_adv_filters_open";
+  const selectors = [".faceted-filter-bar", "#multi-tag-filter", "#az-index-bar", ".az-jump-bar"];
+  const targets = selectors.map((s) => document.querySelector(s)).filter(Boolean);
+  if (!targets.length) return;
+  const host = targets[0].parentElement;
+  if (!host || document.getElementById("av-filter-drawer-toggle")) return;
+  const btn = document.createElement("button");
+  btn.id = "av-filter-drawer-toggle";
+  btn.type = "button";
+  btn.className = "av-filter-drawer-toggle";
+  let isOpen = false;
+  try { isOpen = localStorage.getItem(KEY) === "1"; } catch (_) {}
+  function sync() {
+    targets.forEach((el) => el.classList.toggle("av-filter-drawer-body", true));
+    targets.forEach((el) => el.classList.toggle("is-collapsed", !isOpen));
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.textContent = isOpen ? "Hide Filters" : "More Filters";
+  }
+  btn.addEventListener("click", function () {
+    isOpen = !isOpen;
+    try { localStorage.setItem(KEY, isOpen ? "1" : "0"); } catch (_) {}
+    sync();
+  });
+  host.insertBefore(btn, targets[0]);
+  sync();
+})();
+
+/* Deduplicate secondary Favorites & Touch Ready tag pills (#4492) */
+(function () {
+  "use strict";
+  function dedupSecondaryPills() {
+    const bar = document.getElementById("tag-filter-bar");
+    if (!bar) return;
+    bar.querySelectorAll("button, .tag-pill").forEach(function (el) {
+      const label = (el.textContent || "").trim().toLowerCase();
+      if (label === "favorites" || label === "touch ready" || label === "touch") {
+        el.setAttribute("data-dedup-hidden", "true");
+        el.style.display = "none";
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", dedupSecondaryPills, { once: true });
+  } else {
+    dedupSecondaryPills();
+  }
+})();
+
+/* Issue #4374: Async Clipboard API Copy Utility */
+(function initClipboardHelper_4374() {
+  async function copyTextSafe(text) {
+    const str = String(text == null ? "" : text);
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(str);
+      return { ok: true, method: "clipboard-api" };
+    }
+    return { ok: false, method: "unavailable" };
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avCopyTextSafe_4374 = copyTextSafe;
+})();
+
+/* Issue #4377: Debug-Gated Runtime Diagnostic Logger */
+(function initDebugLogger_4377() {
+  function debugLog() {
+    if (typeof globalThis !== "undefined" && globalThis.__AV_DEBUG__) {
+      console.log.apply(console, arguments);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avDebugLog_4377 = debugLog;
+})();
+
+/* Issue #4387: AudioContext Lifecycle Suspend & ARCADEVERSE_TEARDOWN Cleanup */
+(function initAudioLifecycle_4387() {
+  const contexts = new Set();
+  function register(ctx) { if (ctx) contexts.add(ctx); return ctx; }
+  function suspendAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state === "running" && typeof ctx.suspend === "function") {
+        try { ctx.suspend(); } catch (_) {}
+      }
+    });
+  }
+  function closeAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state !== "closed" && typeof ctx.close === "function") {
+        try { ctx.close(); } catch (_) {}
+      }
+    });
+    contexts.clear();
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", function () { if (document.hidden) suspendAll(); });
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") closeAll();
+    });
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avAudioLifecycle_4387 = { register, suspendAll, closeAll };
+})();
