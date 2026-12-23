@@ -272,3 +272,56 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Issue #4761: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .cpu6502-container, .cpu6502-container::before, .cpu6502-container::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cpu6502-header, .cpu6502-header::before, .cpu6502-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cpu6502-title, .cpu6502-title::before, .cpu6502-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cpu6502-badge, .cpu6502-badge::before, .cpu6502-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cpu6502-registers-panel, .cpu6502-registers-panel::before, .cpu6502-registers-panel::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cpu6502-reg-group, .cpu6502-reg-group::before, .cpu6502-reg-group::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cpu6502-reg-box, .cpu6502-reg-box::before, .cpu6502-reg-box::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cpu6502-reg-label, .cpu6502-reg-label::before, .cpu6502-reg-label::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .cpu6502-container,
+html.a11y-reduced-motion .cpu6502-header,
+html.a11y-reduced-motion .cpu6502-title,
+html.a11y-reduced-motion .cpu6502-badge,
+html.a11y-reduced-motion .cpu6502-registers-panel,
+html.a11y-reduced-motion .cpu6502-reg-group {
+  animation: none !important;
+  transition: none !important;
+}
