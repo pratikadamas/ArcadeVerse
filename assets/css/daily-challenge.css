@@ -280,3 +280,313 @@
   background: #f1f5f9;
   border-color: #cbd5e1;
 }
+
+/* Compact Daily Arcade Mission Strip (#4499) */
+#daily-challenge-mount {
+  max-width: 1280px;
+  margin: 0.75rem auto;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.22));
+}
+@media (max-width: 640px) {
+  #daily-challenge-mount {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+/* =========================================================================
+ * Issue #4303: Light-Theme WCAG AA Contrast Overrides
+ * ========================================================================= */
+[data-theme="light"] {
+  --av-lt-4303-surface: #ffffff;
+  --av-lt-4303-surface-alt: #f8fafc;
+  --av-lt-4303-surface-elevated: #f1f5f9;
+  --av-lt-4303-border: #cbd5e1;
+  --av-lt-4303-border-strong: #94a3b8;
+  --av-lt-4303-text: #0f172a;
+  --av-lt-4303-text-muted: #475569;
+  --av-lt-4303-accent: #1d4ed8;
+  --av-lt-4303-accent-hover: #1e40af;
+  --av-lt-4303-accent-soft: #eff6ff;
+  --av-lt-4303-focus-ring: rgba(29, 78, 216, 0.35);
+  --av-lt-4303-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .daily-challenge-section {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-challenge-section:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-challenge-section:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-card {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-card:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-card:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-card:hover {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-card:hover:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-card:hover:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-header {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-header:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-header:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-badge {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-badge:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-badge:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-pulse-dot {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-pulse-dot:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-pulse-dot:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-streak-badge {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-streak-badge:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-streak-badge:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .streak-flame-icon {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .streak-flame-icon:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .streak-flame-icon:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-content {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-content:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-content:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-info {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-info:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-info:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-title {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-title:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-title:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .accent-text {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .accent-text:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .accent-text:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="light"] .daily-challenge-section {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-quest-card {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-quest-card:hover {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-quest-header {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-badge {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-pulse-dot {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="light"] .daily-challenge-section {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-quest-card {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-quest-card:hover {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-quest-header {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-badge {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-pulse-dot {
+    color: #000000;
+    border-color: #0f172a;
+  }
+}
+
+/* Issue #4342: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .daily-challenge-section, .daily-challenge-section::before, .daily-challenge-section::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-quest-card, .daily-quest-card::before, .daily-quest-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-quest-card:hover, .daily-quest-card:hover::before, .daily-quest-card:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-quest-header, .daily-quest-header::before, .daily-quest-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-badge, .daily-badge::before, .daily-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-pulse-dot, .daily-pulse-dot::before, .daily-pulse-dot::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .daily-streak-badge, .daily-streak-badge::before, .daily-streak-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .streak-flame-icon, .streak-flame-icon::before, .streak-flame-icon::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
