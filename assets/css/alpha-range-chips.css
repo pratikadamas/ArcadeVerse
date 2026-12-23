@@ -88,3 +88,195 @@
     font-size: 0.75rem;
   }
 }
+
+/* =========================================================================
+ * Issue #4307: Light-Theme WCAG AA Contrast Overrides
+ * ========================================================================= */
+[data-theme="light"] {
+  --av-lt-4307-surface: #ffffff;
+  --av-lt-4307-surface-alt: #f8fafc;
+  --av-lt-4307-surface-elevated: #f1f5f9;
+  --av-lt-4307-border: #cbd5e1;
+  --av-lt-4307-border-strong: #94a3b8;
+  --av-lt-4307-text: #0f172a;
+  --av-lt-4307-text-muted: #475569;
+  --av-lt-4307-accent: #1d4ed8;
+  --av-lt-4307-accent-hover: #1e40af;
+  --av-lt-4307-accent-soft: #eff6ff;
+  --av-lt-4307-focus-ring: rgba(29, 78, 216, 0.35);
+  --av-lt-4307-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .alpha-range-chips-bar {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chips-bar:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chips-bar:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+[data-theme="light"] .alpha-range-chip {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chip:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chip:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+[data-theme="light"] .alpha-range-chip:hover {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chip:hover:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chip:hover:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+[data-theme="light"] .alpha-range-chip:focus-visible {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chip:focus-visible:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chip:focus-visible:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+[data-theme="light"] .alpha-range-chip.is-active {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chip.is-active:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chip.is-active:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+[data-theme="light"] .alpha-range-chip .chip-count {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chip .chip-count:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chip .chip-count:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+[data-theme="light"] .alpha-range-chip.is-active .chip-count {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chip.is-active .chip-count:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chip.is-active .chip-count:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+[data-theme="light"] .alpha-range-chip.is-disabled {
+  background-color: var(--av-lt-4307-surface);
+  color: var(--av-lt-4307-text);
+  border-color: var(--av-lt-4307-border);
+}
+[data-theme="light"] .alpha-range-chip.is-disabled:hover {
+  background-color: var(--av-lt-4307-surface-alt);
+  border-color: var(--av-lt-4307-border-strong);
+}
+[data-theme="light"] .alpha-range-chip.is-disabled:focus-visible {
+  outline: 2px solid var(--av-lt-4307-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4307-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="light"] .alpha-range-chips-bar {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .alpha-range-chip {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .alpha-range-chip:hover {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .alpha-range-chip:focus-visible {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .alpha-range-chip.is-active {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .alpha-range-chip .chip-count {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="light"] .alpha-range-chips-bar {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .alpha-range-chip {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .alpha-range-chip:hover {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .alpha-range-chip:focus-visible {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .alpha-range-chip.is-active {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .alpha-range-chip .chip-count {
+    color: #000000;
+    border-color: #0f172a;
+  }
+}
