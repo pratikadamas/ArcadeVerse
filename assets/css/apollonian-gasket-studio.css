@@ -241,3 +241,56 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Issue #4759: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .ags-nav-btn, .ags-nav-btn::before, .ags-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ags-nav-btn:hover, .ags-nav-btn:hover::before, .ags-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ags-modal-overlay, .ags-modal-overlay::before, .ags-modal-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ags-modal-overlay.is-open, .ags-modal-overlay.is-open::before, .ags-modal-overlay.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ags-modal-card, .ags-modal-card::before, .ags-modal-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ags-header, .ags-header::before, .ags-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ags-title-wrap, .ags-title-wrap::before, .ags-title-wrap::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ags-title-wrap svg, .ags-title-wrap svg::before, .ags-title-wrap svg::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .ags-nav-btn,
+html.a11y-reduced-motion .ags-nav-btn:hover,
+html.a11y-reduced-motion .ags-modal-overlay,
+html.a11y-reduced-motion .ags-modal-overlay.is-open,
+html.a11y-reduced-motion .ags-modal-card,
+html.a11y-reduced-motion .ags-header {
+  animation: none !important;
+  transition: none !important;
+}
