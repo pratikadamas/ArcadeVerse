@@ -11224,5 +11224,65 @@
     "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Vector Green Phosphor Theme Overrides",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4957",
     "published_at": "2026-12-23T06:09:49.947Z"
+  },
+  {
+    "number": 4958,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in Amiga Workbench & Commodore 64 Retro Themes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4958",
+    "published_at": "2026-12-23T06:16:05.916Z"
+  },
+  {
+    "number": 4959,
+    "title": "[Refactor/CSS]: Reduce Specificity-Breaking !important Rules in IBM CGA Retro Theme & Theater Mode",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4959",
+    "published_at": "2026-12-23T06:16:11.468Z"
+  },
+  {
+    "number": 4960,
+    "title": "[Fix/Docs]: Update Hardcoded '118+' Game Count References in docs.html and faqs.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4960",
+    "published_at": "2026-12-23T06:16:17.089Z"
+  },
+  {
+    "number": 4961,
+    "title": "[Fix/Docs]: Update Deprecated Font Stack Disclosure in privacy.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4961",
+    "published_at": "2026-12-23T06:16:22.762Z"
+  },
+  {
+    "number": 4962,
+    "title": "[Fix/Games]: Normalize Non-Canonical game.json Categories in echo-cavern_babin & glyph-weaver_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4962",
+    "published_at": "2026-12-23T06:16:28.378Z"
+  },
+  {
+    "number": 4963,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-a11y-engine.js) for a11y-engine.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4963",
+    "published_at": "2026-12-23T06:16:33.963Z"
+  },
+  {
+    "number": 4964,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-audio.js) for arcade-audio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4964",
+    "published_at": "2026-12-23T06:16:39.562Z"
+  },
+  {
+    "number": 4965,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-gamepad.js) for arcade-gamepad.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4965",
+    "published_at": "2026-12-23T06:16:45.144Z"
+  },
+  {
+    "number": 4966,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-arcade-marathon-mode.js) for arcade-marathon-mode.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4966",
+    "published_at": "2026-12-23T06:16:50.764Z"
+  },
+  {
+    "number": 4967,
+    "title": "[Test/JS]: Add Node Unit Test Suite (scripts/test-card-flip-manual.js) for card-flip-manual.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/4967",
+    "published_at": "2026-12-23T06:16:56.373Z"
   }
 ]
