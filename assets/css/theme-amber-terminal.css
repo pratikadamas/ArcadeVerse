@@ -252,3 +252,12 @@ html body :root:focus-visible {
     animation: none;
   }
 }
+
+/* Issue #4346: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  :root, :root::before, :root::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
