@@ -28,3 +28,63 @@
   color: #ffffff;
   border-color: #38bdf8;
 }
+
+/* Issue #4780: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .imf-bar {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .imf-bar:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .imf-bar:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .imf-chip {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .imf-chip:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .imf-chip:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .imf-chip:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .imf-chip:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .imf-chip:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .imf-chip.is-active {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .imf-chip.is-active:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .imf-chip.is-active:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .imf-bar { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .imf-chip { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .imf-chip:hover { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .imf-chip.is-active { color: #000000; border-color: #0f172a; }
+}
