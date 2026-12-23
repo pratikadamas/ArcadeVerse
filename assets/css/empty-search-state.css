@@ -112,3 +112,56 @@
     border-color: #58a6ff;
     transform: translateY(-2px);
 }
+
+/* Issue #4765: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .empty-search-container, .empty-search-container::before, .empty-search-container::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-icon, .empty-search-icon::before, .empty-search-icon::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-title, .empty-search-title::before, .empty-search-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-desc, .empty-search-desc::before, .empty-search-desc::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-desc strong, .empty-search-desc strong::before, .empty-search-desc strong::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-suggestion, .empty-search-suggestion::before, .empty-search-suggestion::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .suggestion-link, .suggestion-link::before, .suggestion-link::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .suggestion-link:hover, .suggestion-link:hover::before, .suggestion-link:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .empty-search-container,
+html.a11y-reduced-motion .empty-search-icon,
+html.a11y-reduced-motion .empty-search-title,
+html.a11y-reduced-motion .empty-search-desc,
+html.a11y-reduced-motion .empty-search-desc strong,
+html.a11y-reduced-motion .empty-search-suggestion {
+  animation: none !important;
+  transition: none !important;
+}
