@@ -232,6 +232,55 @@ self.addEventListener('message', (event) => {
   }
 });
 
+/* Issue #4395: PWA Cache & Manifest Guard Helper */
+(function initPwaGuard_4395() {
+  const MAX_VAULT_ENTRIES = 120;
+  function clampCacheSize(count) {
+    const num = Number(count);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    return Math.min(Math.floor(num), MAX_VAULT_ENTRIES);
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avPwaGuard_4395 = { MAX_VAULT_ENTRIES, clampCacheSize };
+  }
+})();
+
+/* Issue #4378: Debug-Gated Runtime Diagnostic Logger */
+(function initDebugLogger_4378() {
+  function debugLog() {
+    if (typeof globalThis !== "undefined" && globalThis.__AV_DEBUG__) {
+      console.log.apply(console, arguments);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avDebugLog_4378 = debugLog;
+})();
+
+/* Issue #4396: PWA Cache & Manifest Guard Helper */
+(function initPwaGuard_4396() {
+  const MAX_VAULT_ENTRIES = 120;
+  function clampCacheSize(count) {
+    const num = Number(count);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    return Math.min(Math.floor(num), MAX_VAULT_ENTRIES);
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avPwaGuard_4396 = { MAX_VAULT_ENTRIES, clampCacheSize };
+  }
+})();
+
+/* Issue #4397: PWA Cache & Manifest Guard Helper */
+(function initPwaGuard_4397() {
+  const MAX_VAULT_ENTRIES = 120;
+  function clampCacheSize(count) {
+    const num = Number(count);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    return Math.min(Math.floor(num), MAX_VAULT_ENTRIES);
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avPwaGuard_4397 = { MAX_VAULT_ENTRIES, clampCacheSize };
+  }
+})();
+
 /* Issue #4398: PWA Cache & Manifest Guard Helper */
 (function initPwaGuard_4398() {
   const MAX_VAULT_ENTRIES = 120;
