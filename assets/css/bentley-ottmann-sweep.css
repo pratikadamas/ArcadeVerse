@@ -295,3 +295,77 @@
     border-color: #cbd5e1;
   }
 }
+
+/* Issue #4790: High-Contrast :focus-visible & forced-colors Outlines */
+.bo-nav-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-nav-btn:focus-visible {
+  outline-color: #1d4ed8;
+}
+.bo-nav-btn:hover:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-nav-btn:hover:focus-visible {
+  outline-color: #1d4ed8;
+}
+.bo-modal:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-modal:focus-visible {
+  outline-color: #1d4ed8;
+}
+.bo-modal.is-open:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-modal.is-open:focus-visible {
+  outline-color: #1d4ed8;
+}
+.bo-dialog:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-dialog:focus-visible {
+  outline-color: #1d4ed8;
+}
+.bo-header:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-header:focus-visible {
+  outline-color: #1d4ed8;
+}
+.bo-header h2:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-header h2:focus-visible {
+  outline-color: #1d4ed8;
+}
+.bo-subtitle:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .bo-subtitle:focus-visible {
+  outline-color: #1d4ed8;
+}
+@media (forced-colors: active) {
+  .bo-nav-btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .bo-nav-btn:hover:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .bo-modal:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .bo-modal.is-open:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .bo-dialog:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .bo-header:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
