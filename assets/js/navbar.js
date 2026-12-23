@@ -640,3 +640,23 @@
 
 })();
 
+
+/* Docs Inner-Pane Back-to-Top Scroll Visibility (#4431) */
+(function () {
+  "use strict";
+  const btn = document.getElementById("back-to-top-btn");
+  const pane = document.querySelector(".docs-content");
+  if (!btn || !pane) return;
+  function syncVisibility() {
+    const scrolled = (window.scrollY || 0) > 280 || (pane.scrollTop || 0) > 280;
+    btn.classList.toggle("visible", scrolled);
+    btn.style.display = scrolled ? "flex" : "";
+  }
+  pane.addEventListener("scroll", syncVisibility, { passive: true });
+  window.addEventListener("scroll", syncVisibility, { passive: true });
+  btn.addEventListener("click", function () {
+    if (pane.scrollTop > 0) pane.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  syncVisibility();
+})();

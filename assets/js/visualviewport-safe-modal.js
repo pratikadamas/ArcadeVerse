@@ -84,3 +84,29 @@
 
   return { computeSafeStageBounds, attach };
 });
+
+/* Issue #4392: Passive Scroll & RAF-Coalesced Resize Helper */
+(function initRafGuard_4392() {
+  let rafId = 0;
+  function schedule(fn) {
+    if (rafId) return rafId;
+    const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : function (cb) { return setTimeout(cb, 16); };
+    rafId = raf(function () {
+      rafId = 0;
+      if (typeof fn === "function") fn();
+    });
+    return rafId;
+  }
+  function cancel() {
+    if (!rafId) return;
+    if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
+    else clearTimeout(rafId);
+    rafId = 0;
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") cancel();
+    });
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avRafGuard_4392 = { schedule, cancel };
+})();
