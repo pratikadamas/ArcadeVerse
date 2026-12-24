@@ -1,0 +1,9 @@
+{
+  "title": "Embed Game",
+  "category": "Tools",
+  "description": "Platform feature Embed Game migrated from assets/ into features/ (#5233).",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "target": "hub",
+  "enabled": true
+}
