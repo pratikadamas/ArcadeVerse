@@ -11704,5 +11704,65 @@
     "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/badge-color-studio.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5211",
     "published_at": "2026-12-24T04:42:13.366Z"
+  },
+  {
+    "number": 5212,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/volume-hotkeys.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5212",
+    "published_at": "2026-12-24T06:44:24.218Z"
+  },
+  {
+    "number": 5213,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/multi-tag-filter.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5213",
+    "published_at": "2026-12-24T06:44:29.765Z"
+  },
+  {
+    "number": 5214,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/astro-courier_joitapaul",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5214",
+    "published_at": "2026-12-24T06:44:35.326Z"
+  },
+  {
+    "number": 5215,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cloud-seeder_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5215",
+    "published_at": "2026-12-24T06:44:40.861Z"
+  },
+  {
+    "number": 5216,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cyber-bomber-grid_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5216",
+    "published_at": "2026-12-24T06:44:46.392Z"
+  },
+  {
+    "number": 5217,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/derrick-barge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5217",
+    "published_at": "2026-12-24T06:44:51.948Z"
+  },
+  {
+    "number": 5218,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/derrick-rig_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5218",
+    "published_at": "2026-12-24T06:44:57.471Z"
+  },
+  {
+    "number": 5219,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/diaphragm-valve_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5219",
+    "published_at": "2026-12-24T06:45:03.007Z"
+  },
+  {
+    "number": 5220,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/dividing-head_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5220",
+    "published_at": "2026-12-24T06:45:08.582Z"
+  },
+  {
+    "number": 5221,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/diving-bell_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5221",
+    "published_at": "2026-12-24T06:45:14.190Z"
   }
 ]
