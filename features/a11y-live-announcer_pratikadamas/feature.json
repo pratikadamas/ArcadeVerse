@@ -1,0 +1,9 @@
+{
+  "title": "A11y Live Announcer",
+  "category": "A11y",
+  "description": "Standalone A11y Live Announcer platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

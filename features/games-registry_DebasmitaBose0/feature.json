@@ -1,0 +1,9 @@
+{
+  "title": "Games Registry",
+  "category": "Tools",
+  "description": "Platform feature Games Registry migrated from assets/ into features/ (#5233).",
+  "author": "Debasmita Bose",
+  "github": "DebasmitaBose0",
+  "target": "hub",
+  "enabled": true
+}

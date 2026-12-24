@@ -1,0 +1,188 @@
+/* ==========================================================================
+   INTERACTIVE 2D CLOTH & SOFT-BODY MESH VERLET INTEGRATION (#1513)
+   Cloth simulation workbench, interactive tool modes (Drag, Scissor Cutter, Pin),
+   and environmental physics sliders (gravity, tension, wind).
+   ========================================================================== */
+
+.cloth-physics-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #090c10;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  user-select: none;
+}
+
+.cloth-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloth-tools-panel {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(13, 17, 23, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+  max-width: 260px;
+}
+
+.cloth-panel-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #58a6ff;
+  letter-spacing: 0.5px;
+}
+
+.cloth-btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.cloth-tool-btn {
+  flex: 1;
+  background: #161b22;
+  border: 1px solid #30363d;
+  color: #c9d1d9;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cloth-tool-btn.active {
+  background: rgba(88, 166, 255, 0.2);
+  border-color: #58a6ff;
+  color: #58a6ff;
+}
+
+.cloth-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: #8b949e;
+}
+
+.cloth-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 90px;
+  height: 4px;
+  background: #21262d;
+  border-radius: 2px;
+  outline: 2px solid transparent;
+  cursor: pointer;
+}
+
+.cloth-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #58a6ff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+
+/* =========================================================================
+ * Issue #4319: Safari -webkit-backdrop-filter & @supports fallback
+ * ========================================================================= */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .cloth-physics-container {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-physics-container {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-canvas {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-canvas {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-tools-panel {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-tools-panel {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-panel-title {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-panel-title {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-btn-group {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-btn-group {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .cloth-tool-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .cloth-tool-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+}
+
+/* Issue #4340: WCAG 2.4.7 :focus-visible & forced-colors Recovery */
+:root { --av-focus-4340-ring: #2563eb; --av-focus-4340-halo: rgba(37, 99, 235, 0.35); }
+.cloth-physics-container:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-physics-container:focus-visible { outline-color: #1d4ed8; }
+.cloth-canvas:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-canvas:focus-visible { outline-color: #1d4ed8; }
+.cloth-tools-panel:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-tools-panel:focus-visible { outline-color: #1d4ed8; }
+.cloth-panel-title:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-panel-title:focus-visible { outline-color: #1d4ed8; }
+.cloth-btn-group:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-btn-group:focus-visible { outline-color: #1d4ed8; }
+.cloth-tool-btn:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-tool-btn:focus-visible { outline-color: #1d4ed8; }
+.cloth-tool-btn.active:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-tool-btn.active:focus-visible { outline-color: #1d4ed8; }
+.cloth-slider-row:focus-visible { outline: 2px solid var(--av-focus-4340-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--av-focus-4340-halo); }
+[data-theme="light"] .cloth-slider-row:focus-visible { outline-color: #1d4ed8; }
+@media (forced-colors: active) {
+  .cloth-physics-container:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cloth-canvas:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cloth-tools-panel:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cloth-panel-title:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cloth-btn-group:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .cloth-tool-btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
