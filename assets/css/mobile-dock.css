@@ -138,3 +138,37 @@ html.a11y-reduced-motion #mobile-dock button.dock-btn.dock-bounce {
     z-index: calc(var(--z-dock, 1020) + 5);
   }
 }
+
+/* Issue #4341: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  #mobile-dock, #mobile-dock::before, #mobile-dock::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #mobile-dock button.dock-btn, #mobile-dock button.dock-btn::before, #mobile-dock button.dock-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #mobile-dock button.dock-btn svg, #mobile-dock button.dock-btn svg::before, #mobile-dock button.dock-btn svg::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #mobile-dock button.dock-btn .dock-label, #mobile-dock button.dock-btn .dock-label::before, #mobile-dock button.dock-btn .dock-label::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #mobile-dock button.dock-btn:active, #mobile-dock button.dock-btn:active::before, #mobile-dock button.dock-btn:active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #mobile-dock button.dock-btn.dock-bounce, #mobile-dock button.dock-btn.dock-bounce::before, #mobile-dock button.dock-btn.dock-bounce::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

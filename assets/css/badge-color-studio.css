@@ -151,3 +151,250 @@
   background: transparent;
   cursor: pointer;
 }
+
+/* Issue #4760: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .badge-studio-panel, .badge-studio-panel::before, .badge-studio-panel::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-header, .badge-studio-header::before, .badge-studio-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-title, .badge-studio-title::before, .badge-studio-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-reset-btn, .badge-studio-reset-btn::before, .badge-studio-reset-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-reset-btn:hover, .badge-studio-reset-btn:hover::before, .badge-studio-reset-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-presets, .badge-studio-presets::before, .badge-studio-presets::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-preset-btn, .badge-preset-btn::before, .badge-preset-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-preset-btn:hover,
+.badge-preset-btn.is-active, .badge-preset-btn:hover,
+.badge-preset-btn.is-active::before, .badge-preset-btn:hover,
+.badge-preset-btn.is-active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .badge-studio-panel,
+html.a11y-reduced-motion .badge-studio-header,
+html.a11y-reduced-motion .badge-studio-title,
+html.a11y-reduced-motion .badge-studio-reset-btn,
+html.a11y-reduced-motion .badge-studio-reset-btn:hover,
+html.a11y-reduced-motion .badge-studio-presets {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Issue #4774: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .badge-studio-panel {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-studio-panel:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-studio-panel:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .badge-studio-header {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-studio-header:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-studio-header:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .badge-studio-title {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-studio-title:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-studio-title:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .badge-studio-reset-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-studio-reset-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-studio-reset-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .badge-studio-reset-btn:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-studio-reset-btn:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-studio-reset-btn:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .badge-studio-presets {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-studio-presets:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-studio-presets:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .badge-preset-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-preset-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-preset-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .badge-preset-btn:hover,
+.badge-preset-btn.is-active {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .badge-preset-btn:hover,
+.badge-preset-btn.is-active:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .badge-preset-btn:hover,
+.badge-preset-btn.is-active:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .badge-studio-panel { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .badge-studio-header { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .badge-studio-title { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .badge-studio-reset-btn { color: #000000; border-color: #0f172a; }
+}
+
+/* Issue #4791: High-Contrast :focus-visible & forced-colors Outlines */
+.badge-studio-panel:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-studio-panel:focus-visible {
+  outline-color: #1d4ed8;
+}
+.badge-studio-header:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-studio-header:focus-visible {
+  outline-color: #1d4ed8;
+}
+.badge-studio-title:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-studio-title:focus-visible {
+  outline-color: #1d4ed8;
+}
+.badge-studio-reset-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-studio-reset-btn:focus-visible {
+  outline-color: #1d4ed8;
+}
+.badge-studio-reset-btn:hover:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-studio-reset-btn:hover:focus-visible {
+  outline-color: #1d4ed8;
+}
+.badge-studio-presets:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-studio-presets:focus-visible {
+  outline-color: #1d4ed8;
+}
+.badge-preset-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-preset-btn:focus-visible {
+  outline-color: #1d4ed8;
+}
+.badge-preset-btn:hover,
+.badge-preset-btn.is-active:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .badge-preset-btn:hover,
+.badge-preset-btn.is-active:focus-visible {
+  outline-color: #1d4ed8;
+}
+@media (forced-colors: active) {
+  .badge-studio-panel:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .badge-studio-header:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .badge-studio-title:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .badge-studio-reset-btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .badge-studio-reset-btn:hover:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .badge-studio-presets:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}

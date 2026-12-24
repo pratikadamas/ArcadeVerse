@@ -27,7 +27,7 @@
   color: #f8fafc;
   font-size: 0.85rem;
   font-family: inherit;
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 .leaderboard-jump-me-input::placeholder {
@@ -86,4 +86,301 @@
   100% {
     box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
   }
+}
+
+
+/* =========================================================================
+ * Issue #4334: WCAG 2.4.7 :focus-visible & forced-colors Recovery
+ * ========================================================================= */
+:root {
+  --av-focus-4334-ring: #2563eb;
+  --av-focus-4334-halo: rgba(37, 99, 235, 0.35);
+  --av-focus-4334-light-ring: #1d4ed8;
+}
+
+.leaderboard-jump-me-bar:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-bar:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-input:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-input:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-input::placeholder:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-input::placeholder:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-btn:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-btn:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-btn:hover:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-btn:hover:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-btn:active:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-btn:active:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-notice:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-notice:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.leaderboard-jump-me-notice.is-visible:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .leaderboard-jump-me-notice.is-visible:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+.is-my-rank-highlight:focus-visible {
+  outline: 2px solid var(--av-focus-4334-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-focus-4334-halo);
+}
+[data-theme="light"] .is-my-rank-highlight:focus-visible {
+  outline-color: var(--av-focus-4334-light-ring);
+}
+
+@media (forced-colors: active) {
+  .leaderboard-jump-me-bar:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-input::placeholder:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-btn:hover:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .leaderboard-jump-me-btn:active:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Issue #4345: Reduced-Motion Safety Overrides */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:root.a11y-reduced-motion *,
+:root.a11y-reduced-motion *::before,
+:root.a11y-reduced-motion *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Issue #4768: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard-jump-me-bar, .leaderboard-jump-me-bar::before, .leaderboard-jump-me-bar::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-input, .leaderboard-jump-me-input::before, .leaderboard-jump-me-input::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-input::placeholder, .leaderboard-jump-me-input::placeholder::before, .leaderboard-jump-me-input::placeholder::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-btn, .leaderboard-jump-me-btn::before, .leaderboard-jump-me-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-btn:hover, .leaderboard-jump-me-btn:hover::before, .leaderboard-jump-me-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-btn:active, .leaderboard-jump-me-btn:active::before, .leaderboard-jump-me-btn:active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-notice, .leaderboard-jump-me-notice::before, .leaderboard-jump-me-notice::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .leaderboard-jump-me-notice.is-visible, .leaderboard-jump-me-notice.is-visible::before, .leaderboard-jump-me-notice.is-visible::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .leaderboard-jump-me-bar,
+html.a11y-reduced-motion .leaderboard-jump-me-input,
+html.a11y-reduced-motion .leaderboard-jump-me-input::placeholder,
+html.a11y-reduced-motion .leaderboard-jump-me-btn,
+html.a11y-reduced-motion .leaderboard-jump-me-btn:hover,
+html.a11y-reduced-motion .leaderboard-jump-me-btn:active {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Issue #4786: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .leaderboard-jump-me-bar {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-bar:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-bar:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .leaderboard-jump-me-input {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-input:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-input:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .leaderboard-jump-me-input::placeholder {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-input::placeholder:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-input::placeholder:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .leaderboard-jump-me-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:active {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:active:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-btn:active:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .leaderboard-jump-me-notice {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-notice:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-notice:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .leaderboard-jump-me-notice.is-visible {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .leaderboard-jump-me-notice.is-visible:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .leaderboard-jump-me-notice.is-visible:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .leaderboard-jump-me-bar { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .leaderboard-jump-me-input { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .leaderboard-jump-me-input::placeholder { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .leaderboard-jump-me-btn { color: #000000; border-color: #0f172a; }
 }

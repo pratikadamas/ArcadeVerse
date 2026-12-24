@@ -1,0 +1,9 @@
+{
+  "title": "Card Badge Flip Fix",
+  "category": "UI",
+  "description": "Platform feature Card Badge Flip Fix migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

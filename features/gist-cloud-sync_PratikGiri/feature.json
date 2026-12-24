@@ -1,0 +1,9 @@
+{
+  "title": "Gist Cloud Sync",
+  "category": "Tools",
+  "description": "Standalone Gist Cloud Sync platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Pratik Giri",
+  "github": "PratikGiri",
+  "target": "hub",
+  "enabled": true
+}

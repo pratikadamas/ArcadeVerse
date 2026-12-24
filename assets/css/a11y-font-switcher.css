@@ -88,3 +88,16 @@ html.a11y-font-atkinson .leaderboard-table-card {
   overflow: visible !important;
 }
 }
+
+/* Issue #4789: High-Contrast :focus-visible & forced-colors Outlines */
+:root:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] :root:focus-visible {
+  outline-color: #1d4ed8;
+}
+@media (forced-colors: active) {
+  :root:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
