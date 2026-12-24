@@ -1,0 +1,75 @@
+.csn-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #334155;
+  padding: 14px 18px;
+  transition: padding 0.18s ease, background-color 0.18s ease;
+}
+
+[data-theme="light"] .csn-nav {
+  background: rgba(248, 250, 252, 0.88);
+  color: #0f172a;
+  border-bottom-color: #cbd5e1;
+}
+
+.csn-nav.csn-shrunk {
+  padding: 7px 18px;
+}
+
+.csn-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.csn-brand {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.csn-links {
+  display: flex;
+  gap: 12px;
+}
+
+.csn-link {
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.csn-link[aria-current="page"] {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+[data-theme="light"] .csn-link[aria-current="page"] {
+  color: #0284c7;
+}
+
+.csn-route-badge {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csn-nav {
+    transition: none;
+  }
+}
+
+html.a11y-reduced-motion .csn-nav,
+body.arcade-reduced-motion .csn-nav {
+  transition: none;
+}
