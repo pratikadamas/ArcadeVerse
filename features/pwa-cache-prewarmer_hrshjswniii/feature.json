@@ -1,0 +1,9 @@
+{
+  "title": "Pwa Cache Prewarmer",
+  "category": "Tools",
+  "description": "Platform feature Pwa Cache Prewarmer migrated from assets/ into features/ (#5233).",
+  "author": "hrshjswniii",
+  "github": "hrshjswniii",
+  "target": "hub",
+  "enabled": true
+}
