@@ -11884,5 +11884,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/geyser-conduit_Babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5249",
     "published_at": "2026-12-24T14:40:34.072Z"
+  },
+  {
+    "number": 5251,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bell-buoy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5251",
+    "published_at": "2026-12-24T14:42:07.799Z"
+  },
+  {
+    "number": 5252,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bell-telegraph_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5252",
+    "published_at": "2026-12-24T14:42:13.431Z"
+  },
+  {
+    "number": 5253,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bilge-sweeper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5253",
+    "published_at": "2026-12-24T14:42:19.144Z"
+  },
+  {
+    "number": 5254,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/binnacle-spheres_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5254",
+    "published_at": "2026-12-24T14:42:24.802Z"
+  },
+  {
+    "number": 5255,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/camera-obscura_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5255",
+    "published_at": "2026-12-24T14:42:30.434Z"
+  },
+  {
+    "number": 5256,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/carburetor-dyno_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5256",
+    "published_at": "2026-12-24T14:42:36.092Z"
+  },
+  {
+    "number": 5257,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/cask-cooper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5257",
+    "published_at": "2026-12-24T14:42:41.707Z"
+  },
+  {
+    "number": 5258,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/chappe-tower_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5258",
+    "published_at": "2026-12-24T14:42:47.327Z"
+  },
+  {
+    "number": 5259,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/charcoal-clamp_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5259",
+    "published_at": "2026-12-24T14:42:52.985Z"
+  },
+  {
+    "number": 5260,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/clock-chiming_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5260",
+    "published_at": "2026-12-24T14:42:58.641Z"
   }
 ]
