@@ -12124,5 +12124,65 @@
     "title": "[Fix/Tests]: Update Relative Feature Paths in features/alphabetical-index_Babin123456/test.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5290",
     "published_at": "2026-12-24T15:49:39.741Z"
+  },
+  {
+    "number": 5291,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/apollonian-gasket-studio_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5291",
+    "published_at": "2026-12-24T15:50:50.209Z"
+  },
+  {
+    "number": 5292,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/audio-resume-banner_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5292",
+    "published_at": "2026-12-24T15:50:55.823Z"
+  },
+  {
+    "number": 5293,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/author-filter_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5293",
+    "published_at": "2026-12-24T15:51:01.450Z"
+  },
+  {
+    "number": 5294,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/a11y-engine_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5294",
+    "published_at": "2026-12-24T15:51:07.120Z"
+  },
+  {
+    "number": 5295,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/a11y-freeze-ambient_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5295",
+    "published_at": "2026-12-24T15:51:12.763Z"
+  },
+  {
+    "number": 5296,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/alphabetical-index_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5296",
+    "published_at": "2026-12-24T15:51:18.404Z"
+  },
+  {
+    "number": 5297,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/ascii-art-converter_PratikGiri/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5297",
+    "published_at": "2026-12-24T15:51:24.083Z"
+  },
+  {
+    "number": 5298,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/catalog-tag-affinity_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5298",
+    "published_at": "2026-12-24T15:51:29.734Z"
+  },
+  {
+    "number": 5299,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/daily-pick-spotlight_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5299",
+    "published_at": "2026-12-24T15:51:35.371Z"
+  },
+  {
+    "number": 5300,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/discovery-unplayed-spin_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5300",
+    "published_at": "2026-12-24T15:51:41.018Z"
   }
 ]
