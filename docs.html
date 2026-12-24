@@ -22,15 +22,15 @@
   <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/theme-amber-terminal.css">
-  <link rel="stylesheet" href="assets/css/crt-page-transitions.css">
+  <link rel="stylesheet" href="features/crt-page-transitions_pratikadamas/feature.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
-  <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css">
+  <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/network-detector.css">
-  <link rel="stylesheet" href="assets/css/trophy-card.css">
+  <link rel="stylesheet" href="features/trophy-card_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/inverse-kinematics-lab.css">
   <link rel="stylesheet" href="assets/css/split-depth-studio.css">
-  <link rel="stylesheet" href="assets/css/arcade-wallpaper-generator.css">
+  <link rel="stylesheet" href="features/arcade-wallpaper-generator_divyanshAgarwal123/feature.css">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
@@ -697,7 +697,7 @@ soundNode.connect(masterGain);</code></pre>
                   <h5 style="color: var(--text-primary); margin-top: 14px; margin-bottom: 6px; font-size: 0.95rem;">Usage in Game Projects</h5>
                   <div class="code-block-wrapper" style="margin-top: 10px; margin-bottom: 10px;">
                     <pre class="code-pre"><code class="language-html">&lt;!-- Include in game index.html --&gt;
-&lt;script src="../../assets/js/arcade-audio.js"&gt;&lt;/script&gt;
+&lt;script src="../../features/arcade-audio_Babin123456/feature.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   // Trigger retro chiptune SFX on game events
   player.onJump = () => ArcadeAudio.playJump();
@@ -1065,7 +1065,7 @@ arcadeverse.requestPause();
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Universal Spatial Audio Beacon &amp; Stereo Sonification</h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/a11y-audio-beacon.js</code>, this subsystem provides real-time 3D binaural spatial sound guidance for blind and visually impaired players across 2D arcade games. Built on the native Web Audio API with zero external audio samples or dependencies:
+            Implemented in <code>features/a11y-audio-beacon_PratikGiri/feature.js</code>, this subsystem provides real-time 3D binaural spatial sound guidance for blind and visually impaired players across 2D arcade games. Built on the native Web Audio API with zero external audio samples or dependencies:
           </p>
           <ul>
             <li><strong>Stereo Panning Mapping:</strong> Translates horizontal coordinate positions into binaural stereo panning from <code>-1.0</code> (Hard Left) through <code>0.0</code> (Center) to <code>+1.0</code> (Hard Right) via <code>StereoPannerNode</code>.</li>
@@ -1099,7 +1099,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Holographic Trophy Certificate Canvas </h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/trophy-card.js</code>, this engine dynamically draws a high-resolution <code>1200x750</code> certificate on an offscreen <code>&lt;canvas&gt;</code>.
+            Implemented in <code>features/trophy-card_Babin123456/feature.js</code>, this engine dynamically draws a high-resolution <code>1200x750</code> certificate on an offscreen <code>&lt;canvas&gt;</code>.
           </p>
           <p class="docs-paragraph">
             It renders cyber matrix grids, luxury gradient borders, user GitHub profile avatar with CORS resolution, verified NSOC 2026 seal, Project Lead signature, and provides instant PNG download and clipboard copying.
@@ -1111,7 +1111,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Keyboard Shortcuts Engine </h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/keyboard-shortcuts.js</code>, it injects a keyboard icon in the navbar and captures global hotkeys:
+            Implemented in <code>features/keyboard-shortcuts_Babin123456/feature.js</code>, it injects a keyboard icon in the navbar and captures global hotkeys:
           </p>
           <ul>
             <li><kbd>?</kbd> or <kbd>Shift</kbd>+<kbd>/</kbd>: Toggle Shortcuts Cheatsheet Modal</li>
@@ -1128,7 +1128,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Web Serial &amp; Web Bluetooth DIY Hardware Bridge</h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/hardware-arcade-bridge.js</code>, this gateway lets hardware builders connect custom Arduino, ESP32, and Raspberry Pi Pico arcade controllers directly to ArcadeVerse in Chrome/Edge without OS-level drivers:
+            Implemented in <code>features/hardware-arcade-bridge_pratikadamas/feature.js</code>, this gateway lets hardware builders connect custom Arduino, ESP32, and Raspberry Pi Pico arcade controllers directly to ArcadeVerse in Chrome/Edge without OS-level drivers:
           </p>
           <ul>
             <li><strong>Web Serial &amp; Web Bluetooth:</strong> Supports USB/UART serial streams (<code>9600</code> to <code>921600</code> baud, default <code>115200</code>) via <code>navigator.serial.requestPort()</code> and wireless BLE GATT notifications via <code>navigator.bluetooth.requestDevice()</code>.</li>
@@ -1143,7 +1143,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Quick Resume & Recently Played Engine </h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/recently-played.js</code>, this subsystem maintains a FIFO queue of recently launched titles in LocalStorage (key: <code>arcadeverse_recently_played_v2</code>). It displays recent game chips with time-ago metrics and a one-click history clearing option.
+            Implemented in <code>features/recently-played_Babin123456/feature.js</code>, this subsystem maintains a FIFO queue of recently launched titles in LocalStorage (key: <code>arcadeverse_recently_played_v2</code>). It displays recent game chips with time-ago metrics and a one-click history clearing option.
           </p>
         </section>
 
@@ -1216,7 +1216,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
             <div class="arch-card">
               <div class="arch-card-icon"><i data-lucide="cloud"></i></div>
               <h3 class="arch-card-title">GitHub Gist Cloud Sync</h3>
-              <p class="arch-card-desc">Direct client-side synchronization with GitHub Gist API (<code>assets/js/gist-cloud-sync.js</code>). Backup and restore game progress across devices using private Gists.</p>
+              <p class="arch-card-desc">Direct client-side synchronization with GitHub Gist API (<code>features/gist-cloud-sync_PratikGiri/feature.js</code>). Backup and restore game progress across devices using private Gists.</p>
             </div>
           </div>
         </section>
@@ -1226,7 +1226,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Retro Snapshot Studio & Canvas Engine</h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/snapshot-studio.js</code>, this subsystem enables players to capture instant gameplay screenshots directly from active game iframes and export them as retro Polaroid-style arcade cards.
+            Implemented in <code>features/snapshot-studio_Babin123456/feature.js</code>, this subsystem enables players to capture instant gameplay screenshots directly from active game iframes and export them as retro Polaroid-style arcade cards.
           </p>
           <ul>
             <li><strong>Cross-Frame Canvas Capture:</strong> Safely samples <code>&lt;canvas&gt;</code> rendering contexts from same-origin game instances.</li>
@@ -1240,7 +1240,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Retro ASCII & ANSI Canvas Art Terminal Converter</h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/ascii-art-converter.js</code> and styled in <code>assets/css/ascii-art-converter.css</code>, this subsystem translates dynamic game canvas frames into authentic 1980s retro ASCII and ANSI text cards for sharing across Discord, Reddit, BBS forums, and terminal MOTDs.
+            Implemented in <code>features/ascii-art-converter_PratikGiri/feature.js</code> and styled in <code>features/ascii-art-converter_PratikGiri/feature.css</code>, this subsystem translates dynamic game canvas frames into authentic 1980s retro ASCII and ANSI text cards for sharing across Discord, Reddit, BBS forums, and terminal MOTDs.
           </p>
           <ul>
             <li><strong>Luminance Quantization:</strong> Downscales active game canvas frames into an 80x40 (or 60x30, 40x20) grid using standard ITU-R BT.709 perceived photometric luminance.</li>
@@ -1306,7 +1306,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Slot Reel Roulette Random Game Picker</h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/slot-reel.js</code>, this playful discoverability subsystem turns game selection into a classic triple-reel arcade slot machine.
+            Implemented in <code>features/slot-reel_Babin123456/feature.js</code>, this playful discoverability subsystem turns game selection into a classic triple-reel arcade slot machine.
           </p>
           <p class="docs-paragraph">
             Reels spin through registered games with procedural Web Audio whirring sound effects, stopping sequentially with deceleration curves. Winning a roll highlights the selected game and provides a 1-click launch shortcut.
@@ -1318,13 +1318,13 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Custom Game Playlists & Shareable Codes</h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/playlist-manager.js</code>, players can assemble personalized gaming mixtapes (e.g. "Cyberpunk Favorites", "Quick Lunch Breaks", "Retro Shooters").
+            Implemented in <code>features/playlist-manager_Babin123456/feature.js</code>, players can assemble personalized gaming mixtapes (e.g. "Cyberpunk Favorites", "Quick Lunch Breaks", "Retro Shooters").
           </p>
           <p class="docs-paragraph">
             Playlists are serializable into compact Base64/UTF-8 URL strings that can be shared with friends or imported across browsers with 1-click clipboard integration.
           </p>
           <p class="docs-paragraph">
-            Additionally, <code>assets/js/playlist-share-engine.js</code> provides URL hash serialization (<code>#playlist=...</code>), boot-time <code>GAMES_REGISTRY</code> validation with an interactive Importer prompt, and a zero-dependency Vanilla JS QR Code matrix generator for crisp SVG previews and downloadable PNG QR cards.
+            Additionally, <code>features/playlist-share-engine_pratikadamas/feature.js</code> provides URL hash serialization (<code>#playlist=...</code>), boot-time <code>GAMES_REGISTRY</code> validation with an interactive Importer prompt, and a zero-dependency Vanilla JS QR Code matrix generator for crisp SVG previews and downloadable PNG QR cards.
           </p>
         </section>
 
@@ -1460,7 +1460,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           <span class="docs-section-tag">04 / Platform Subsystems</span>
           <h2 class="docs-section-title">Game Bug Report Diagnostic Helper</h2>
           <p class="docs-paragraph">
-            Implemented in <code>assets/js/report-bug-helper.js</code>, every game card and modal launcher includes an integrated bug reporting trigger.
+            Implemented in <code>features/report-bug-helper_Babin123456/feature.js</code>, every game card and modal launcher includes an integrated bug reporting trigger.
           </p>
           <p class="docs-paragraph">
             Clicking it opens a pre-filled GitHub Issue template containing the target game ID, author github username, browser user agent, viewport resolution, and active error logs, streamlining triage for community maintainers.
@@ -1678,7 +1678,7 @@ function updateCategoryPillCounts() {
             <p data-depth-metrics></p><p data-depth-status role="status" aria-live="polite"></p>
           </div>
           <p class="docs-paragraph">Auto uses a static flat preview for low-power hints or sustained slow frame cadence. Full mode keeps the layered effect; Flat 2D removes the bars and motion. Reduced-motion settings pause animation. Downloads pause the preview and export its current 800 × 450 frame.</p>
-          <pre class="code-pre"><code>// Load the SDK, then assets/js/split-depth-3d.js.
+          <pre class="code-pre"><code>// Load the SDK, then features/split-depth-3d_divyanshAgarwal123/feature.js.
 const renderer = new ArcadeVerse.effects.SplitDepthRenderer(canvas);
 renderer.configure({ axis: 'horizontal', count: 2, quality: 'full' });
 renderer.start(); // Stop on your game lifecycle; dispose when unmounting.</code></pre>
@@ -1694,7 +1694,7 @@ renderer.start(); // Stop on your game lifecycle; dispose when unmounting.</code
             <p class="docs-paragraph">Move the pointer or drag on touch. Focus the canvas and use arrow keys (Shift for larger steps), or Home to reset the target.</p>
             <p data-ik-reading></p><p data-ik-status role="status" aria-live="polite"></p>
           </div>
-          <p class="docs-paragraph">Load the SDK before <code>assets/js/inverse-kinematics-physics.js</code>. Joint count includes the fixed root. Angles are radians relative to the parent link; the first link is relative to the root heading. Limits default to the full circle. A target inside total reach can still be blocked by angular limits; inspect <code>converged</code> and <code>error</code>.</p>
+          <p class="docs-paragraph">Load the SDK before <code>features/inverse-kinematics-physics_divyanshAgarwal123/feature.js</code>. Joint count includes the fixed root. Angles are radians relative to the parent link; the first link is relative to the root heading. Limits default to the full circle. A target inside total reach can still be blocked by angular limits; inspect <code>converged</code> and <code>error</code>.</p>
           <pre class="code-pre"><code>const chain = ArcadeVerse.physics.createIKChain(8, 20);
 chain.setRoot({ x: 100, y: 150 });
 const result = chain.solve({ x: 180, y: 200 }, { iterations: 5 });
@@ -1723,19 +1723,19 @@ const joints = chain.getPoints(); // independent snapshot for your renderer</cod
 
   <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
-  <script src="assets/js/crt-page-transitions.js"></script>
+  <script src="features/crt-page-transitions_pratikadamas/feature.js"></script>
   <script src="assets/js/games-registry.js"></script>
-  <script src="assets/js/arcade-wallpaper-generator.js"></script>
-  <script src="assets/js/a11y-audio-beacon.js"></script>
+  <script src="features/arcade-wallpaper-generator_divyanshAgarwal123/feature.js"></script>
+  <script src="features/a11y-audio-beacon_PratikGiri/feature.js"></script>
   <script src="assets/js/a11y-engine.js"></script>
-  <script src="assets/js/cursor-trails.js"></script>
+  <script src="features/cursor-trails_SumitTiwari/feature.js"></script>
   <script src="assets/js/sound-engine.js"></script>
-  <script src="assets/js/keyboard-shortcuts.js"></script>
+  <script src="features/keyboard-shortcuts_Babin123456/feature.js"></script>
   <script src="assets/js/network-detector.js"></script>
-  <script src="assets/js/arcade-audio.js"></script>
+  <script src="features/arcade-audio_Babin123456/feature.js"></script>
   <script src="assets/js/arcadeverse-sdk.js"></script>
-  <script src="assets/js/inverse-kinematics-physics.js"></script>
-  <script src="assets/js/split-depth-3d.js"></script>
+  <script src="features/inverse-kinematics-physics_divyanshAgarwal123/feature.js"></script>
+  <script src="features/split-depth-3d_divyanshAgarwal123/feature.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Copy code snippet buttons
