@@ -1,0 +1,9 @@
+{
+  "title": "Left Handed Touch Flip",
+  "category": "Tools",
+  "description": "Standalone Left Handed Touch Flip platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

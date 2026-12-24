@@ -1,0 +1,43 @@
+@media (forced-colors: active) {
+  .game-card,
+  .modal-content,
+  .av-card {
+    border: 1px solid CanvasText !important;
+    forced-color-adjust: auto;
+  }
+
+  button,
+  .btn,
+  .chip {
+    border: 1px solid ButtonText !important;
+    color: ButtonText !important;
+  }
+
+  button:focus-visible,
+  .game-card:focus-visible,
+  a:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+
+  svg {
+    color: currentColor;
+    forced-color-adjust: auto;
+  }
+}
+
+.av-forced-colors-active .game-card,
+.av-forced-colors-active .modal-content,
+.av-forced-colors-active .av-card {
+  border: 1px solid CanvasText !important;
+}
+
+.av-forced-colors-active button,
+.av-forced-colors-active .btn,
+.av-forced-colors-active .chip {
+  border: 1px solid ButtonText !important;
+}
+
+.av-forced-colors-active svg {
+  color: currentColor;
+}

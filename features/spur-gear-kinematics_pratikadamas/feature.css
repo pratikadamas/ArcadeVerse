@@ -1,0 +1,241 @@
+/* ArcadeVerse - Meshing Spur Gear-Train Kinematics Sandbox (#1813) */
+
+.sgk-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text-primary, #f8fafc);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.sgk-nav-btn:hover {
+  border-color: #f59e0b;
+  color: #fbbf24;
+  transform: translateY(-1px);
+}
+
+.sgk-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10085;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.sgk-modal-overlay.is-open {
+  display: flex;
+}
+
+.sgk-modal-card {
+  width: 100%;
+  max-width: 1080px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: var(--bg-card, #0f172a);
+  color: var(--text-primary, #f8fafc);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+
+.sgk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sgk-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sgk-title-wrap svg {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.sgk-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sgk-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.sgk-close-btn:hover {
+  border-color: #f43f5e;
+  color: #f43f5e;
+}
+
+.sgk-workspace {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+@media (max-width: 820px) {
+  .sgk-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sgk-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sgk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sgk-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.sgk-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-size: 0.82rem;
+}
+
+.sgk-range {
+  width: 100%;
+  accent-color: #f59e0b;
+}
+
+.sgk-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sgk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sgk-btn:hover {
+  border-color: #fbbf24;
+}
+
+.sgk-btn.is-active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.sgk-jam-banner {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 63, 94, 0.55);
+  background: rgba(244, 63, 94, 0.16);
+  color: #fecdd3;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: none;
+}
+
+.sgk-jam-banner.is-visible {
+  display: block;
+}
+
+.sgk-challenge-banner {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: #a7f3d0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.sgk-readout-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.sgk-readout-table th,
+.sgk-readout-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.sgk-readout-table th {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.sgk-canvas-stage {
+  position: relative;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, #0b162c 0%, #020617 100%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.sgk-canvas {
+  width: 100%;
+  height: 480px;
+  display: block;
+  cursor: crosshair;
+}
