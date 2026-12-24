@@ -9,7 +9,7 @@ const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const FEATURES_DIR = path.join(ROOT_DIR, 'features');
 const REQUIRED_FIELDS = ['title', 'category', 'description', 'author', 'github', 'target'];
-const ALLOWED_FILES = new Set(['feature.json', 'feature.js', 'feature.css', 'test.js']);
+const ALLOWED_FILES = new Set(['feature.json', 'feature.js', 'feature.css', 'feature.html', 'test.js']);
 const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 const CDN_RE = /https?:\/\/(?:cdn\.|unpkg\.com|fonts\.googleapis\.com|cdnjs\.)/i;
 
@@ -49,7 +49,7 @@ function validateFeatureFolder(folderPath) {
   }
 
   for (const file of entries) {
-    if (file === 'feature.js' || file === 'feature.css' || file === 'test.js') {
+    if (file === 'feature.js' || file === 'feature.css' || file === 'feature.html' || file === 'test.js') {
       const content = fs.readFileSync(path.join(folderPath, file), 'utf8');
       if (CDN_RE.test(content)) {
         errors.push(`External CDN URL detected in ${name}/${file}. Keep features offline-safe.`);

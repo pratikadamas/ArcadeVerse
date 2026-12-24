@@ -11,6 +11,7 @@ features/<feature-slug>_<github-username>/
 ├── feature.json   # Required metadata manifest
 ├── feature.js     # Pure Vanilla JS module (UMD export)
 ├── feature.css    # Optional pure CSS3 styles
+├── feature.html   # Optional pure HTML5 markup/preview
 └── test.js        # Optional node:test unit test
 ```
 
