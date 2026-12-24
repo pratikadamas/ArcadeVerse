@@ -95,6 +95,51 @@
   color: #000000;
 }
 
+
+/* Issue #4343: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .screenshot-btn, .screenshot-btn::before, .screenshot-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-btn:hover, .screenshot-btn:hover::before, .screenshot-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-flash-overlay, .screenshot-flash-overlay::before, .screenshot-flash-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-flash-overlay.flashing, .screenshot-flash-overlay.flashing::before, .screenshot-flash-overlay.flashing::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-toast, .screenshot-toast::before, .screenshot-toast::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-preview-img, .screenshot-preview-img::before, .screenshot-preview-img::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-toast-actions, .screenshot-toast-actions::before, .screenshot-toast-actions::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-action-btn, .screenshot-action-btn::before, .screenshot-action-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Issue #4766: prefers-reduced-motion Media Guards & Static Fallbacks */
 @media (prefers-reduced-motion: reduce) {
   .screenshot-btn, .screenshot-btn::before, .screenshot-btn::after {

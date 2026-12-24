@@ -1,0 +1,9 @@
+{
+  "title": "Spur Gear Kinematics",
+  "category": "Physics",
+  "description": "Standalone Spur Gear Kinematics platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

@@ -228,3 +228,98 @@
   sync();
   tick();
 })();
+
+
+/* Debounced Resize, AV_RESIZE & Teardown Coordinator (#4704: cog-railway) */
+(function initResizeCoordinator_4704_cog_railway() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  let rafId = 0;
+  let timerId = 0;
+  let destroyed = false;
+  const observers = [];
+
+  function clampDpr() {
+    const raw = Number(window.devicePixelRatio || 1);
+    if (!Number.isFinite(raw) || raw < 1) return 1;
+    return Math.min(raw, 2);
+  }
+
+  function syncCanvases() {
+    if (destroyed) return;
+    const dpr = clampDpr();
+    const list = document.querySelectorAll("canvas");
+    for (let i = 0; i < list.length; i += 1) {
+      const c = list[i];
+      if (!c || typeof c.getBoundingClientRect !== "function") continue;
+      const rect = c.getBoundingClientRect();
+      const w = Math.round(rect.width || c.clientWidth || 0);
+      const h = Math.round(rect.height || c.clientHeight || 0);
+      if (w <= 0 || h <= 0) continue;
+      const bw = Math.round(w * dpr);
+      const bh = Math.round(h * dpr);
+      if (c.width !== bw || c.height !== bh) {
+        c.width = bw;
+        c.height = bh;
+      }
+      const ctx = typeof c.getContext === "function" ? c.getContext("2d") : null;
+      if (ctx && typeof ctx.setTransform === "function") {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+  }
+
+  function scheduleSync() {
+    if (destroyed) return;
+    if (timerId) clearTimeout(timerId);
+    timerId = window.setTimeout(function () {
+      timerId = 0;
+      if (rafId || destroyed) return;
+      const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : function (cb) { return setTimeout(cb, 16); };
+      rafId = raf(function () { rafId = 0; syncCanvases(); });
+    }, 50);
+  }
+
+  function onMessage(event) {
+    const t = event && event.data && event.data.type;
+    if (t === "AV_RESIZE") scheduleSync();
+    else if (t === "ARCADEVERSE_TEARDOWN") teardown();
+  }
+
+  function teardown() {
+    destroyed = true;
+    if (timerId) clearTimeout(timerId);
+    if (rafId) {
+      if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
+      else clearTimeout(rafId);
+      rafId = 0;
+    }
+    while (observers.length) {
+      const ro = observers.pop();
+      if (ro && typeof ro.disconnect === "function") ro.disconnect();
+    }
+    window.removeEventListener("resize", scheduleSync);
+    window.removeEventListener("orientationchange", scheduleSync);
+    window.removeEventListener("message", onMessage);
+  }
+
+  function init() {
+    if (destroyed) return;
+    syncCanvases();
+    if (typeof ResizeObserver === "function") {
+      document.querySelectorAll("canvas").forEach(function (c) {
+        const ro = new ResizeObserver(scheduleSync);
+        ro.observe(c.parentElement || c);
+        observers.push(ro);
+      });
+    }
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    window.addEventListener("orientationchange", scheduleSync);
+    window.addEventListener("message", onMessage);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
