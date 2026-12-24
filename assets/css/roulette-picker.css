@@ -38,6 +38,7 @@
   justify-content: center;
   padding: 16px;
   background: rgba(2, 6, 23, 0.86);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -265,5 +266,63 @@
   .av-ux-4516-panel {
     animation: none;
     transition: none;
+  }
+}
+
+/* Issue #4753: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .btn-roulette-wheel-trigger {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .btn-roulette-wheel-trigger {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .btn-roulette-wheel-trigger:hover {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .btn-roulette-wheel-trigger:hover {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .btn-roulette-wheel-trigger:focus-visible {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .btn-roulette-wheel-trigger:focus-visible {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .roulette-modal-overlay {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .roulette-modal-overlay {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .roulette-modal-overlay.is-open {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .roulette-modal-overlay.is-open {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .roulette-modal-card {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .roulette-modal-card {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
   }
 }
