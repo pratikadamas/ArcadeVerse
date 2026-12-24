@@ -1,0 +1,220 @@
+/* ArcadeVerse - Bridson Poisson-Disc Blue-Noise & Weighted Stipple Art Lab (#1811) */
+
+.psl-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text-primary, #f8fafc);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.psl-nav-btn:hover {
+  border-color: #38bdf8;
+  color: #7dd3fc;
+  transform: translateY(-1px);
+}
+
+.psl-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10085;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.psl-modal-overlay.is-open {
+  display: flex;
+}
+
+.psl-modal-card {
+  width: 100%;
+  max-width: 1080px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: var(--bg-card, #0f172a);
+  color: var(--text-primary, #f8fafc);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+
+.psl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.psl-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.psl-title-wrap svg {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.psl-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.psl-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.psl-close-btn:hover {
+  border-color: #f43f5e;
+  color: #f43f5e;
+}
+
+.psl-workspace {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+@media (max-width: 820px) {
+  .psl-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.psl-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.psl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.psl-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.psl-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-size: 0.82rem;
+}
+
+.psl-range {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+
+.psl-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.psl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.psl-btn:hover {
+  border-color: #38bdf8;
+}
+
+.psl-btn-primary {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: #38bdf8;
+}
+
+.psl-stats-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  color: #7dd3fc;
+  line-height: 1.5;
+}
+
+.psl-spectrum-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.psl-spectrum-canvas {
+  width: 100%;
+  height: 90px;
+  border-radius: 8px;
+  background: #020617;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.psl-canvas-stage {
+  position: relative;
+  border-radius: 12px;
+  background: #020617;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.psl-canvas {
+  width: 100%;
+  height: 480px;
+  display: block;
+}

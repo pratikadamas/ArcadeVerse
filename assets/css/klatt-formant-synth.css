@@ -1,0 +1,72 @@
+.kfs-root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+  max-width: 520px;
+}
+
+[data-theme="light"] .kfs-root {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.kfs-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.kfs-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.kfs-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.kfs-select,
+.kfs-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+[data-theme="light"] .kfs-select,
+[data-theme="light"] .kfs-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.kfs-canvas {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+[data-theme="light"] .kfs-canvas {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.kfs-info {
+  margin-top: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

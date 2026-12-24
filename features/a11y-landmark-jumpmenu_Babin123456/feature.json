@@ -1,0 +1,9 @@
+{
+  "title": "A11y Landmark Jumpmenu",
+  "category": "A11y",
+  "description": "Platform feature A11y Landmark Jumpmenu migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}
