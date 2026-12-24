@@ -12184,5 +12184,65 @@
     "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/discovery-unplayed-spin_pratikadamas/feature.css",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5300",
     "published_at": "2026-12-24T15:51:41.018Z"
+  },
+  {
+    "number": 5301,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/empty-favorites-starter_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5301",
+    "published_at": "2026-12-24T15:52:39.351Z"
+  },
+  {
+    "number": 5302,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/fluid-smoke-canvas_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5302",
+    "published_at": "2026-12-24T15:52:44.912Z"
+  },
+  {
+    "number": 5303,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/leaderboard-top-pills_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5303",
+    "published_at": "2026-12-24T15:52:50.420Z"
+  },
+  {
+    "number": 5304,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/midside-goniometer_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5304",
+    "published_at": "2026-12-24T15:52:55.946Z"
+  },
+  {
+    "number": 5305,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/mobile-dock_khushishah0307/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5305",
+    "published_at": "2026-12-24T15:53:01.516Z"
+  },
+  {
+    "number": 5306,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/multi-tag-filter_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5306",
+    "published_at": "2026-12-24T15:53:07.048Z"
+  },
+  {
+    "number": 5307,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/network-detector_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5307",
+    "published_at": "2026-12-24T15:53:12.593Z"
+  },
+  {
+    "number": 5308,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/network-status-badge_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5308",
+    "published_at": "2026-12-24T15:53:18.140Z"
+  },
+  {
+    "number": 5309,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/a11y-forced-colors-sync_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5309",
+    "published_at": "2026-12-24T15:53:23.663Z"
+  },
+  {
+    "number": 5310,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/a11y-freeze-ambient_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5310",
+    "published_at": "2026-12-24T15:53:29.158Z"
   }
 ]
