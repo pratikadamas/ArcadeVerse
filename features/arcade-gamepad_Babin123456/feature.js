@@ -384,9 +384,13 @@
         this.openCalibrationModal();
       });
 
-      // Insert before the shortcuts or theme button
+      // Insert before the shortcuts or theme button (guard when nested inside a wrapper)
       const ref = navActions.querySelector('#shortcuts-trigger-btn') || navActions.firstChild;
-      navActions.insertBefore(btn, ref);
+      if (ref && ref.parentNode === navActions) {
+        navActions.insertBefore(btn, ref);
+      } else {
+        navActions.appendChild(btn);
+      }
       this.indicatorElement = btn;
     }
 
