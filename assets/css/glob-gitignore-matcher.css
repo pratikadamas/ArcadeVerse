@@ -1,0 +1,100 @@
+.ggm-root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+  max-width: 780px;
+}
+
+[data-theme="light"] .ggm-root {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.ggm-header {
+  margin-bottom: 12px;
+}
+
+.ggm-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ggm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ggm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ggm-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ggm-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  background: #020617;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 8px;
+  resize: vertical;
+}
+
+[data-theme="light"] .ggm-textarea {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.ggm-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ggm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ggm-ignored {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.ggm-kept {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.ggm-badge {
+  font-weight: 700;
+  font-size: 10px;
+  min-width: 58px;
+}
+
+.ggm-path {
+  flex: 1;
+}
+
+.ggm-rule {
+  opacity: 0.75;
+  font-size: 11px;
+}

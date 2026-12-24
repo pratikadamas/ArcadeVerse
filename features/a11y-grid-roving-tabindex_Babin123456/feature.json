@@ -1,0 +1,9 @@
+{
+  "title": "A11y Grid Roving Tabindex",
+  "category": "A11y",
+  "description": "Platform feature A11y Grid Roving Tabindex migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

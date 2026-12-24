@@ -1,0 +1,149 @@
+.wpc-root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+  max-width: 780px;
+}
+
+[data-theme="light"] .wpc-root {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.wpc-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.wpc-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wpc-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wpc-label {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wpc-select {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+[data-theme="light"] .wpc-select {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.wpc-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.wpc-canvas {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  cursor: crosshair;
+  max-width: 100%;
+  height: auto;
+}
+
+[data-theme="light"] .wpc-canvas {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.wpc-sidebar {
+  flex: 1 1 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wpc-stats {
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+[data-theme="light"] .wpc-stats {
+  background: #e2e8f0;
+}
+
+.wpc-weights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wpc-weight-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.wpc-w-label {
+  width: 24px;
+  font-weight: 600;
+}
+
+.wpc-w-track {
+  flex: 1;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+[data-theme="light"] .wpc-w-track {
+  background: #cbd5e1;
+}
+
+.wpc-w-fill {
+  height: 100%;
+  transition: width 0.08s linear;
+}
+
+.wpc-w-val {
+  width: 48px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.wpc-error {
+  color: #f87171;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpc-w-fill {
+    transition: none;
+  }
+}

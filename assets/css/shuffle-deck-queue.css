@@ -1,0 +1,21 @@
+.sdq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #38bdf8;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.sdq-btn:hover,
+.sdq-btn:focus-visible {
+  background: #0284c7;
+  color: #ffffff;
+}

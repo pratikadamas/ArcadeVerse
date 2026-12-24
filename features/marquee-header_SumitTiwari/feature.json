@@ -1,0 +1,9 @@
+{
+  "title": "Marquee Header",
+  "category": "UI",
+  "description": "Platform feature Marquee Header migrated from assets/ into features/ (#5233).",
+  "author": "Sumit Tiwari",
+  "github": "SumitTiwari",
+  "target": "hub",
+  "enabled": true
+}
