@@ -29,6 +29,7 @@
   justify-content: center;
   padding: 16px;
   background: rgba(2, 6, 23, 0.88);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -217,4 +218,62 @@
   width: 100%;
   height: 480px;
   display: block;
+}
+
+/* Issue #4753: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .psl-nav-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .psl-nav-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .psl-nav-btn:hover {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .psl-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .psl-modal-overlay {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .psl-modal-overlay {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .psl-modal-overlay.is-open {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .psl-modal-overlay.is-open {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .psl-modal-card {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .psl-modal-card {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .psl-header {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .psl-header {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
 }

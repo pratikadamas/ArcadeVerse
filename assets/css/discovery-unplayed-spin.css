@@ -1,0 +1,21 @@
+.dus-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.dus-btn:hover,
+.dus-btn:focus-visible {
+  background: #0369a1;
+  transform: translateY(-1px);
+}

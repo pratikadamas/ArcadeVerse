@@ -26,3 +26,74 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* Issue #4760: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .ctp-host, .ctp-host::before, .ctp-host::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ctp-pill, .ctp-pill::before, .ctp-pill::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ctp-pill.is-visible, .ctp-pill.is-visible::before, .ctp-pill.is-visible::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .ctp-host,
+html.a11y-reduced-motion .ctp-pill,
+html.a11y-reduced-motion .ctp-pill.is-visible {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Issue #4777: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .ctp-host {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ctp-host:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ctp-host:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .ctp-pill {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ctp-pill:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ctp-pill:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .ctp-pill.is-visible {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ctp-pill.is-visible:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ctp-pill.is-visible:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .ctp-host { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .ctp-pill { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .ctp-pill.is-visible { color: #000000; border-color: #0f172a; }
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Modal Controls Strip",
+  "category": "UI",
+  "description": "Platform feature Modal Controls Strip migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}
