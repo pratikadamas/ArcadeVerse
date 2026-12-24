@@ -1,0 +1,9 @@
+{
+  "title": "Modal Fps Badge",
+  "category": "UI",
+  "description": "Platform feature Modal Fps Badge migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

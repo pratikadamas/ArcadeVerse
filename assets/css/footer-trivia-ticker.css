@@ -63,3 +63,132 @@
     flex-wrap: wrap;
   }
 }
+
+/* Issue #4765: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .footer-trivia-ticker, .footer-trivia-ticker::before, .footer-trivia-ticker::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-badge, .ftt-badge::before, .ftt-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-fact-text, .ftt-fact-text::before, .ftt-fact-text::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-fact-text.is-fading, .ftt-fact-text.is-fading::before, .ftt-fact-text.is-fading::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-next-btn, .ftt-next-btn::before, .ftt-next-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-next-btn:hover, .ftt-next-btn:hover::before, .ftt-next-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .footer-trivia-ticker,
+html.a11y-reduced-motion .ftt-badge,
+html.a11y-reduced-motion .ftt-fact-text,
+html.a11y-reduced-motion .ftt-fact-text.is-fading,
+html.a11y-reduced-motion .ftt-next-btn,
+html.a11y-reduced-motion .ftt-next-btn:hover {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Issue #4781: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .footer-trivia-ticker {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .footer-trivia-ticker:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .footer-trivia-ticker:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .ftt-badge {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ftt-badge:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ftt-badge:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .ftt-fact-text {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ftt-fact-text:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ftt-fact-text:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .ftt-fact-text.is-fading {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ftt-fact-text.is-fading:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ftt-fact-text.is-fading:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .ftt-next-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ftt-next-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ftt-next-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .ftt-next-btn:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .ftt-next-btn:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .ftt-next-btn:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .footer-trivia-ticker { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .ftt-badge { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .ftt-fact-text { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .ftt-fact-text.is-fading { color: #000000; border-color: #0f172a; }
+}
