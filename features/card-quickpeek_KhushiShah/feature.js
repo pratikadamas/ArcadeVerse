@@ -87,12 +87,14 @@
     bindDelegated() {
       // Use delegation so dynamically rendered cards are covered
       document.addEventListener('pointerenter', (e) => {
+        if (!e.target || typeof e.target.closest !== 'function') return;
         const card = e.target.closest(CARD_SELECTOR);
         if (!card) return;
         this.schedulePeek(card);
       }, { passive: true });
 
       document.addEventListener('pointerleave', (e) => {
+        if (!e.target || typeof e.target.closest !== 'function') return;
         const card = e.target.closest(CARD_SELECTOR);
         if (!card) return;
         this.cancelPeek(card);

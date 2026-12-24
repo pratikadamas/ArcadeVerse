@@ -36,6 +36,14 @@
     loadedJs.add(src);
   }
 
+  const CORE_SKIP = new Set([
+    "app", "navbar", "leaderboard", "virtual-grid", "games-registry",
+    "storage-manager", "arcadeverse-sdk", "mobile-dock", "sound-engine",
+    "a11y-engine", "theme-studio", "theme-customizer", "embed-game",
+    "pwa-cache-prewarmer", "network-detector", "daily-challenge",
+    "marquee-header", "card-flip-manual",
+  ]);
+
   function loadEnabledFeatures(targetFilter) {
     const registry = Array.isArray(window.FEATURES_REGISTRY) ? window.FEATURES_REGISTRY : [];
     let count = 0;
@@ -49,9 +57,13 @@
       const folder = entry.folder || entry.path;
       if (!folder || typeof folder !== "string") continue;
 
+      const folderName = folder.replace(/^features\//, "").split("/")[0];
+      const slug = folderName.split("_")[0];
+      if (CORE_SKIP.has(slug)) continue;
+
       const base = folder.startsWith("features/") ? folder : "features/" + folder;
-      if (entry.hasCss !== false) loadStylesheet(base + "/feature.css");
-      if (entry.hasJs !== false) loadScript(base + "/feature.js");
+      if (entry.hasCss === true) loadStylesheet(base + "/feature.css");
+      if (entry.hasJs === true) loadScript(base + "/feature.js");
       count += 1;
     }
     return count;
