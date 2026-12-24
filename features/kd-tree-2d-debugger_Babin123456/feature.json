@@ -1,0 +1,9 @@
+{
+  "title": "Kd Tree 2d Debugger",
+  "category": "Algorithms",
+  "description": "Standalone Kd Tree 2d Debugger platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

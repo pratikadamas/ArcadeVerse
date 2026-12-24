@@ -1,0 +1,9 @@
+{
+  "title": "Arcade Marathon Mode",
+  "category": "Tools",
+  "description": "Standalone Arcade Marathon Mode platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Pratik Giri",
+  "github": "PratikGiri",
+  "target": "hub",
+  "enabled": true
+}

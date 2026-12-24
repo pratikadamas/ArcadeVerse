@@ -1,0 +1,9 @@
+{
+  "title": "Leaderboard Jump Me",
+  "category": "Tools",
+  "description": "Standalone Leaderboard Jump Me platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}
