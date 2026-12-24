@@ -1,0 +1,9 @@
+{
+  "title": "Audio Flanger Comb",
+  "category": "Audio",
+  "description": "Platform feature Audio Flanger Comb migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

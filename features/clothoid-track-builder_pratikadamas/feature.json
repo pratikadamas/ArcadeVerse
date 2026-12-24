@@ -1,0 +1,9 @@
+{
+  "title": "Clothoid Track Builder",
+  "category": "Physics",
+  "description": "Standalone Clothoid Track Builder platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
