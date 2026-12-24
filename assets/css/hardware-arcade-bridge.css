@@ -554,3 +554,56 @@
     border-color: #cbd5e1;
   }
 }
+
+/* Issue #4767: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .hardware-bridge-nav-btn, .hardware-bridge-nav-btn::before, .hardware-bridge-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hardware-bridge-nav-btn:hover, .hardware-bridge-nav-btn:hover::before, .hardware-bridge-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hardware-bridge-nav-btn.is-connected, .hardware-bridge-nav-btn.is-connected::before, .hardware-bridge-nav-btn.is-connected::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hardware-bridge-status-dot, .hardware-bridge-status-dot::before, .hardware-bridge-status-dot::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hw-modal-overlay, .hw-modal-overlay::before, .hw-modal-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hw-modal-overlay.is-open, .hw-modal-overlay.is-open::before, .hw-modal-overlay.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hw-modal-card, .hw-modal-card::before, .hw-modal-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hw-modal-header, .hw-modal-header::before, .hw-modal-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .hardware-bridge-nav-btn,
+html.a11y-reduced-motion .hardware-bridge-nav-btn:hover,
+html.a11y-reduced-motion .hardware-bridge-nav-btn.is-connected,
+html.a11y-reduced-motion .hardware-bridge-status-dot,
+html.a11y-reduced-motion .hw-modal-overlay,
+html.a11y-reduced-motion .hw-modal-overlay.is-open {
+  animation: none !important;
+  transition: none !important;
+}
