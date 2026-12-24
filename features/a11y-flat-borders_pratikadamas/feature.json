@@ -1,0 +1,9 @@
+{
+  "title": "A11y Flat Borders",
+  "category": "A11y",
+  "description": "Standalone A11y Flat Borders platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

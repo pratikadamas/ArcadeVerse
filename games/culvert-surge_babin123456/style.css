@@ -33,3 +33,41 @@ body { background: var(--bg); color: var(--text); font-family: system-ui, sans-s
 .modal-body { font-size: 0.92rem; line-height: 1.55; color: var(--muted); display: flex; flex-direction: column; gap: 10px; }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+
+/* Motion-Safety & Reduced-Motion Subsystem (#4677: Culvert Surge) */
+.av-motion-toggle-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 0.6rem);
+  left: calc(env(safe-area-inset-left, 0px) + 0.6rem);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.82);
+  color: #f8fafc;
+  font: 600 0.78rem system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  z-index: 940;
+}
+.av-motion-toggle-btn[aria-pressed="true"] {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+.av-motion-toggle-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html.av-reduced-motion *,
+html.av-reduced-motion *::before,
+html.av-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

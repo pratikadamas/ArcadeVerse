@@ -1,0 +1,9 @@
+{
+  "title": "Catalog Duration Sort",
+  "category": "Algorithms",
+  "description": "Standalone Catalog Duration Sort platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "target": "hub",
+  "enabled": true
+}

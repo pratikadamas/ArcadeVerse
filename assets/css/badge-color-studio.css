@@ -152,6 +152,62 @@
   cursor: pointer;
 }
 
+/* Issue #4760: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .badge-studio-panel, .badge-studio-panel::before, .badge-studio-panel::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-header, .badge-studio-header::before, .badge-studio-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-title, .badge-studio-title::before, .badge-studio-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-reset-btn, .badge-studio-reset-btn::before, .badge-studio-reset-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-reset-btn:hover, .badge-studio-reset-btn:hover::before, .badge-studio-reset-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-studio-presets, .badge-studio-presets::before, .badge-studio-presets::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-preset-btn, .badge-preset-btn::before, .badge-preset-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .badge-preset-btn:hover,
+.badge-preset-btn.is-active, .badge-preset-btn:hover,
+.badge-preset-btn.is-active::before, .badge-preset-btn:hover,
+.badge-preset-btn.is-active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .badge-studio-panel,
+html.a11y-reduced-motion .badge-studio-header,
+html.a11y-reduced-motion .badge-studio-title,
+html.a11y-reduced-motion .badge-studio-reset-btn,
+html.a11y-reduced-motion .badge-studio-reset-btn:hover,
+html.a11y-reduced-motion .badge-studio-presets {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* Issue #4774: [data-theme="light"] WCAG AA Contrast Overrides */
 [data-theme="light"] .badge-studio-panel {
   background-color: #ffffff;
