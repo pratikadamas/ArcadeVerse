@@ -1,0 +1,9 @@
+{
+  "title": "Backup Modal A11y",
+  "category": "A11y",
+  "description": "Platform feature Backup Modal A11y migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

@@ -19,3 +19,115 @@ body.av-ticket-counter-open{overflow:hidden}
 @keyframes av-ticket-spool{to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.av-ticket-spool,.av-ticket-trail{display:none}.av-ticket-paper{animation:none}}
 @media(max-width:480px){.av-ticket-counter{padding:18px}.av-ticket-counter h2{font-size:1.35rem}[data-ticket-rewards]{grid-template-columns:1fr}.av-ticket-prize p{min-height:0}.av-ticket-profile{gap:18px}}
+
+/* Issue #4772: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .av-ticket-counter {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-counter:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-counter:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ticket-counter::backdrop {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-counter::backdrop:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-counter::backdrop:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ticket-counter header {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-counter header:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-counter header:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ticket-counter h2 {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-counter h2:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-counter h2:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ticket-counter p {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-counter p:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-counter p:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ticket-counter button {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-counter button:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-counter button:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ticket-counter button:disabled {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-counter button:disabled:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-counter button:disabled:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ticket-profile {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-ticket-profile:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-ticket-profile:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .av-ticket-counter { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .av-ticket-counter::backdrop { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .av-ticket-counter header { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .av-ticket-counter h2 { color: #000000; border-color: #0f172a; }
+}

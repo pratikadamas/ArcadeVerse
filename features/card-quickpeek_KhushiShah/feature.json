@@ -1,0 +1,9 @@
+{
+  "title": "Card Quickpeek",
+  "category": "Tools",
+  "description": "Standalone Card Quickpeek platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Khushi Shah",
+  "github": "KhushiShah",
+  "target": "hub",
+  "enabled": true
+}

@@ -5,3 +5,136 @@
 .lensing-mass:focus-visible { outline: 3px solid #62e8ff; outline-offset: 5px; }
 .lensing-instructions { position: fixed; bottom: 12px; left: 12px; max-width: min(520px, calc(100vw - 24px)); padding: 12px; border: 1px solid #a89872; border-radius: 8px; background: #101924; color: #f0e5d2; font: 14px/1.5 system-ui, sans-serif; z-index: 901; pointer-events: none; }
 #lens-toggle { min-height: 44px; padding: 8px 14px; cursor: pointer; }
+
+/* =========================================================================
+ * Issue #4504: Restyle Footer Bottom Utility Strip
+ * ========================================================================= */
+:root {
+  --av-ui-4504-surface: #0f172a;
+  --av-ui-4504-surface-light: #ffffff;
+  --av-ui-4504-border: rgba(148, 163, 184, 0.25);
+  --av-ui-4504-accent: #38bdf8;
+  --av-ui-4504-radius: 0.75rem;
+}
+.av-ui-4504-card {
+  border-radius: var(--av-ui-4504-radius);
+  border: 1px solid var(--av-ui-4504-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+[data-theme="light"] .av-ui-4504-card {
+  background-color: var(--av-ui-4504-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ui-4504-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================================================
+ * Issue #4510: Optimize Ambient Background Grid & Glow Orbs
+ * ========================================================================= */
+:root {
+  --av-ux-4510-surface: #0f172a;
+  --av-ux-4510-surface-light: #ffffff;
+  --av-ux-4510-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4510-accent: #38bdf8;
+  --av-ux-4510-radius: 0.75rem;
+}
+.av-ux-4510-panel {
+  border-radius: var(--av-ux-4510-radius);
+  border: 1px solid var(--av-ux-4510-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4510-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4510-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4510-panel {
+  background-color: var(--av-ux-4510-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4510-panel {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Issue #4776: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .lensing-starfield {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-starfield:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-starfield:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lensing-mass {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-mass:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-mass:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lensing-mass:active {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-mass:active:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-mass:active:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lensing-instructions {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lensing-instructions:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lensing-instructions:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] #lens-toggle {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] #lens-toggle:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] #lens-toggle:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .lensing-starfield { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lensing-mass { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lensing-mass:active { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lensing-instructions { color: #000000; border-color: #0f172a; }
+}

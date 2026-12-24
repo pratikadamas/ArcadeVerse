@@ -1,0 +1,9 @@
+{
+  "title": "Search Clear Btn",
+  "category": "Tools",
+  "description": "Standalone Search Clear Btn platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

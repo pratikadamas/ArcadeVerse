@@ -112,3 +112,213 @@
     border-color: #58a6ff;
     transform: translateY(-2px);
 }
+
+
+/* Issue #4344: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .empty-search-container, .empty-search-container::before, .empty-search-container::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-icon, .empty-search-icon::before, .empty-search-icon::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-title, .empty-search-title::before, .empty-search-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-desc, .empty-search-desc::before, .empty-search-desc::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-desc strong, .empty-search-desc strong::before, .empty-search-desc strong::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-suggestion, .empty-search-suggestion::before, .empty-search-suggestion::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .suggestion-link, .suggestion-link::before, .suggestion-link::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .suggestion-link:hover, .suggestion-link:hover::before, .suggestion-link:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Issue #4765: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .empty-search-container, .empty-search-container::before, .empty-search-container::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-icon, .empty-search-icon::before, .empty-search-icon::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-title, .empty-search-title::before, .empty-search-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-desc, .empty-search-desc::before, .empty-search-desc::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-desc strong, .empty-search-desc strong::before, .empty-search-desc strong::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .empty-search-suggestion, .empty-search-suggestion::before, .empty-search-suggestion::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .suggestion-link, .suggestion-link::before, .suggestion-link::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .suggestion-link:hover, .suggestion-link:hover::before, .suggestion-link:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .empty-search-container,
+html.a11y-reduced-motion .empty-search-icon,
+html.a11y-reduced-motion .empty-search-title,
+html.a11y-reduced-motion .empty-search-desc,
+html.a11y-reduced-motion .empty-search-desc strong,
+html.a11y-reduced-motion .empty-search-suggestion {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Issue #4781: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .empty-search-container {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .empty-search-container:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .empty-search-container:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .empty-search-icon {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .empty-search-icon:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .empty-search-icon:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .empty-search-title {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .empty-search-title:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .empty-search-title:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .empty-search-desc {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .empty-search-desc:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .empty-search-desc:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .empty-search-desc strong {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .empty-search-desc strong:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .empty-search-desc strong:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .empty-search-suggestion {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .empty-search-suggestion:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .empty-search-suggestion:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .suggestion-link {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .suggestion-link:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .suggestion-link:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .suggestion-link:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .suggestion-link:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .suggestion-link:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .empty-search-container { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .empty-search-icon { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .empty-search-title { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .empty-search-desc { color: #000000; border-color: #0f172a; }
+}
