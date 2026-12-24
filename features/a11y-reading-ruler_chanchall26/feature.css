@@ -1,0 +1,79 @@
+/* ArcadeVerse - Translucent Reading Ruler & Focus Line Guide (Issue #2863) */
+
+.a11y-reading-ruler {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  z-index: 9000;
+  pointer-events: none;
+  background: #facc15;
+  border-top: 1px solid #ca8a04;
+  border-bottom: 1px solid #ca8a04;
+  mix-blend-mode: normal;
+  will-change: transform;
+  transition: transform 0.08s linear, height 0.15s ease;
+}
+
+.a11y-reading-ruler[hidden] {
+  display: none;
+}
+
+[data-theme="light"] .a11y-reading-ruler {
+  background: #f59e0b;
+  border-color: #b45309;
+}
+
+html.a11y-reduced-motion .a11y-reading-ruler {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a11y-reading-ruler {
+    transition: none;
+  }
+}
+
+/* Accessibility Hub row */
+.a11y-ruler-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.a11y-ruler-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.a11y-ruler-checkbox {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.a11y-ruler-controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.a11y-ruler-controls input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  accent-color: #3b82f6;
+}
+
+.a11y-ruler-checkbox:focus-visible,
+.a11y-ruler-controls input:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}

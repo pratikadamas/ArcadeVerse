@@ -1,0 +1,9 @@
+{
+  "title": "Ambient Arcade Hall",
+  "category": "Tools",
+  "description": "Platform feature Ambient Arcade Hall migrated from assets/ into features/ (#5233).",
+  "author": "Khushi Shah",
+  "github": "KhushiShah",
+  "target": "hub",
+  "enabled": true
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Category Jump Drawer",
+  "category": "UI",
+  "description": "Platform feature Category Jump Drawer migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

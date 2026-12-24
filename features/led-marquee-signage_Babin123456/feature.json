@@ -1,0 +1,9 @@
+{
+  "title": "Led Marquee Signage",
+  "category": "UI",
+  "description": "Platform feature Led Marquee Signage migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

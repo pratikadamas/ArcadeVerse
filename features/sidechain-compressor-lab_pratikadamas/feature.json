@@ -1,0 +1,9 @@
+{
+  "title": "Sidechain Compressor Lab",
+  "category": "Tools",
+  "description": "Standalone Sidechain Compressor Lab platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

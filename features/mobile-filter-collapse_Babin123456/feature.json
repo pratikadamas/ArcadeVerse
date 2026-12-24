@@ -1,0 +1,9 @@
+{
+  "title": "Mobile Filter Collapse",
+  "category": "Tools",
+  "description": "Platform feature Mobile Filter Collapse migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

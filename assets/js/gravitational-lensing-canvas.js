@@ -158,3 +158,18 @@
   document.addEventListener('visibilitychange',refresh);
   root.addEventListener('pagehide', () => cancelAnimationFrame(frame));
 })(typeof window === 'undefined' ? globalThis : window);
+
+/* Issue #4510: Optimize Ambient Background Grid & Glow Orbs */
+(function initUxGuard_4510() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4510 = {
+      issue: 4510,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();

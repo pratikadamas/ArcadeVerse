@@ -670,3 +670,72 @@
     new MatrixGame();
   });
 })();
+
+
+/* Dynamic prefers-reduced-motion Observer & Shake/Flash Governor (#4679: Cyber Block Matrix) */
+(function initMotionSafety_4679() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const STORAGE_KEY = "av_reduced_motion_4679";
+  const mq = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  let override = null;
+  let lastFlashAt = 0;
+  let btn = null;
+  let destroyed = false;
+
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "true") override = true;
+    else if (saved === "false") override = false;
+  } catch (_) {}
+
+  function isReduced() { return override !== null ? override : Boolean(mq && mq.matches); }
+  function apply() {
+    const r = isReduced();
+    document.documentElement.classList.toggle("av-reduced-motion", r);
+    if (btn) {
+      btn.setAttribute("aria-pressed", r ? "true" : "false");
+      btn.textContent = r ? "Motion: Reduced" : "Motion: Full";
+    }
+  }
+  function capShake(amp, dur) {
+    if (isReduced()) return { amplitude: 0, durationMs: 0 };
+    return { amplitude: Math.min(Math.max(0, Number(amp || 0)), 12), durationMs: Math.min(Math.max(0, Number(dur || 0)), 450) };
+  }
+  function allowFlash() {
+    if (isReduced()) return false;
+    const now = Date.now();
+    if (now - lastFlashAt < 334) return false;
+    lastFlashAt = now;
+    return true;
+  }
+  function toggle() {
+    override = !isReduced();
+    try { window.localStorage.setItem(STORAGE_KEY, override ? "true" : "false"); } catch (_) {}
+    apply();
+  }
+  function onMessage(e) { if (e && e.data && e.data.type === "ARCADEVERSE_TEARDOWN") teardown(); }
+  function teardown() {
+    destroyed = true;
+    if (mq && typeof mq.removeEventListener === "function") mq.removeEventListener("change", apply);
+    window.removeEventListener("message", onMessage);
+    if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+  }
+  function init() {
+    if (destroyed) return;
+    if (!document.getElementById("av-motion-btn-4679")) {
+      btn = document.createElement("button");
+      btn.id = "av-motion-btn-4679";
+      btn.type = "button";
+      btn.className = "av-motion-toggle-btn";
+      btn.setAttribute("aria-label", "Toggle reduced motion for Cyber Block Matrix");
+      btn.addEventListener("click", toggle);
+      document.body.appendChild(btn);
+      apply();
+    }
+    if (mq && typeof mq.addEventListener === "function") mq.addEventListener("change", apply);
+    window.addEventListener("message", onMessage);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+  window.__avMotionGovernor_4679 = { isReduced, capShake, allowFlash, toggle, teardown };
+})();

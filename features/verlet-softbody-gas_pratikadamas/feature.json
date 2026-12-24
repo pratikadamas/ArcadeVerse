@@ -1,0 +1,9 @@
+{
+  "title": "Verlet Softbody Gas",
+  "category": "Physics",
+  "description": "Standalone Verlet Softbody Gas platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
