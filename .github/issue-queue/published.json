@@ -11764,5 +11764,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/diving-bell_babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5221",
     "published_at": "2026-12-24T06:45:14.190Z"
+  },
+  {
+    "number": 5222,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drawbridge-keeper_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5222",
+    "published_at": "2026-12-24T06:52:19.126Z"
+  },
+  {
+    "number": 5223,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drydock-blocks_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5223",
+    "published_at": "2026-12-24T06:52:24.692Z"
+  },
+  {
+    "number": 5224,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drydock-caisson_pratikadamas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5224",
+    "published_at": "2026-12-24T06:52:30.305Z"
+  },
+  {
+    "number": 5225,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/dyke-watch_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5225",
+    "published_at": "2026-12-24T06:52:35.821Z"
+  },
+  {
+    "number": 5226,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/echolocator-bat_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5226",
+    "published_at": "2026-12-24T06:52:41.385Z"
+  },
+  {
+    "number": 5227,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/eddy-current_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5227",
+    "published_at": "2026-12-24T06:52:46.922Z"
+  },
+  {
+    "number": 5228,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/electromagnet-crane_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5228",
+    "published_at": "2026-12-24T06:52:52.511Z"
+  },
+  {
+    "number": 5229,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/electroplater-bath_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5229",
+    "published_at": "2026-12-24T06:52:58.083Z"
+  },
+  {
+    "number": 5230,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ember-trail_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5230",
+    "published_at": "2026-12-24T06:53:03.623Z"
+  },
+  {
+    "number": 5231,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/escapement-watch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5231",
+    "published_at": "2026-12-24T06:53:09.182Z"
   }
 ]
