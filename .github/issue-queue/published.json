@@ -12064,5 +12064,65 @@
     "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-snake_babin",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5280",
     "published_at": "2026-12-24T14:59:36.532Z"
+  },
+  {
+    "number": 5281,
+    "title": "[Fix/Stability]: Guard localStorage Access with try/catch in games/signal-relay_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5281",
+    "published_at": "2026-12-24T15:48:49.000Z"
+  },
+  {
+    "number": 5282,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-audio-beacon_PratikGiri/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5282",
+    "published_at": "2026-12-24T15:48:54.668Z"
+  },
+  {
+    "number": 5283,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-char-key-guard_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5283",
+    "published_at": "2026-12-24T15:49:00.316Z"
+  },
+  {
+    "number": 5284,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-flat-borders_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5284",
+    "published_at": "2026-12-24T15:49:05.999Z"
+  },
+  {
+    "number": 5285,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-focus-ring_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5285",
+    "published_at": "2026-12-24T15:49:11.601Z"
+  },
+  {
+    "number": 5286,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-grid-roving-tabindex_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5286",
+    "published_at": "2026-12-24T15:49:17.189Z"
+  },
+  {
+    "number": 5287,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-landmark-jumpmenu_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5287",
+    "published_at": "2026-12-24T15:49:22.867Z"
+  },
+  {
+    "number": 5288,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-live-announcer_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5288",
+    "published_at": "2026-12-24T15:49:28.470Z"
+  },
+  {
+    "number": 5289,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-sound-captions_chanchall26/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5289",
+    "published_at": "2026-12-24T15:49:34.147Z"
+  },
+  {
+    "number": 5290,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/alphabetical-index_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5290",
+    "published_at": "2026-12-24T15:49:39.741Z"
   }
 ]
