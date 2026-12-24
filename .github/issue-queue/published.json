@@ -12304,5 +12304,65 @@
     "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/discovery-unplayed-spin_pratikadamas/feature.css",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5320",
     "published_at": "2026-12-24T15:55:17.086Z"
+  },
+  {
+    "number": 5321,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/agate-gilding_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5321",
+    "published_at": "2026-12-24T15:55:56.513Z"
+  },
+  {
+    "number": 5322,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/aldis-shutter_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5322",
+    "published_at": "2026-12-24T15:56:02.004Z"
+  },
+  {
+    "number": 5323,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bamboo-tippler_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5323",
+    "published_at": "2026-12-24T15:56:07.490Z"
+  },
+  {
+    "number": 5324,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bell-buoy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5324",
+    "published_at": "2026-12-24T15:56:13.038Z"
+  },
+  {
+    "number": 5325,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bell-telegraph_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5325",
+    "published_at": "2026-12-24T15:56:18.522Z"
+  },
+  {
+    "number": 5326,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bellfoundry-mold_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5326",
+    "published_at": "2026-12-24T15:56:24.091Z"
+  },
+  {
+    "number": 5327,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bellows-hearth_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5327",
+    "published_at": "2026-12-24T15:56:29.573Z"
+  },
+  {
+    "number": 5328,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bellringer-peal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5328",
+    "published_at": "2026-12-24T15:56:35.109Z"
+  },
+  {
+    "number": 5329,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bilge-sweeper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5329",
+    "published_at": "2026-12-24T15:56:40.776Z"
+  },
+  {
+    "number": 5330,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/binnacle-spheres_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5330",
+    "published_at": "2026-12-24T15:56:46.230Z"
   }
 ]
