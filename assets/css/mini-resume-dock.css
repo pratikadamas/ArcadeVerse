@@ -1,0 +1,73 @@
+.mrd-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+}
+
+[data-theme="light"] .mrd-pill {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.mrd-pill[hidden] {
+  display: none;
+}
+
+.mrd-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.mrd-status {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+}
+
+.mrd-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mrd-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.mrd-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+[data-theme="light"] .mrd-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mrd-pill,
+  .mrd-btn {
+    transition: none;
+  }
+}
