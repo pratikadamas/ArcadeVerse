@@ -382,3 +382,56 @@
     border-color: #cbd5e1;
   }
 }
+
+/* Issue #4770: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .jsd-nav-btn, .jsd-nav-btn::before, .jsd-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jsd-nav-btn:hover, .jsd-nav-btn:hover::before, .jsd-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jsd-modal-overlay, .jsd-modal-overlay::before, .jsd-modal-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jsd-modal-overlay.is-open, .jsd-modal-overlay.is-open::before, .jsd-modal-overlay.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jsd-modal-card, .jsd-modal-card::before, .jsd-modal-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jsd-header, .jsd-header::before, .jsd-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jsd-title-wrap, .jsd-title-wrap::before, .jsd-title-wrap::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jsd-title-wrap svg, .jsd-title-wrap svg::before, .jsd-title-wrap svg::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .jsd-nav-btn,
+html.a11y-reduced-motion .jsd-nav-btn:hover,
+html.a11y-reduced-motion .jsd-modal-overlay,
+html.a11y-reduced-motion .jsd-modal-overlay.is-open,
+html.a11y-reduced-motion .jsd-modal-card,
+html.a11y-reduced-motion .jsd-header {
+  animation: none !important;
+  transition: none !important;
+}

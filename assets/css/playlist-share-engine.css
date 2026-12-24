@@ -316,3 +316,64 @@
     border-color: #cbd5e1;
   }
 }
+
+/* Issue #4770: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .pl-share-modal-overlay,
+.pl-import-modal-overlay, .pl-share-modal-overlay,
+.pl-import-modal-overlay::before, .pl-share-modal-overlay,
+.pl-import-modal-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-import-modal-overlay.is-open, .pl-import-modal-overlay.is-open::before, .pl-import-modal-overlay.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-share-modal-card,
+.pl-import-modal-card, .pl-share-modal-card,
+.pl-import-modal-card::before, .pl-share-modal-card,
+.pl-import-modal-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-modal-header, .pl-modal-header::before, .pl-modal-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-modal-title-wrap, .pl-modal-title-wrap::before, .pl-modal-title-wrap::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-modal-title-wrap svg, .pl-modal-title-wrap svg::before, .pl-modal-title-wrap svg::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-modal-title, .pl-modal-title::before, .pl-modal-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-modal-close, .pl-modal-close::before, .pl-modal-close::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .pl-share-modal-overlay,
+.pl-import-modal-overlay,
+html.a11y-reduced-motion .pl-import-modal-overlay.is-open,
+html.a11y-reduced-motion .pl-share-modal-card,
+.pl-import-modal-card,
+html.a11y-reduced-motion .pl-modal-header,
+html.a11y-reduced-motion .pl-modal-title-wrap,
+html.a11y-reduced-motion .pl-modal-title-wrap svg {
+  animation: none !important;
+  transition: none !important;
+}
