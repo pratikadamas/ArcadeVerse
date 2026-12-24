@@ -43,9 +43,14 @@ function parseIssueSpec(fileName, source) {
     return { id: fileName, issue: issueNum, family: 'hidpi', targetFiles: [tf[1]] };
   }
 
-  const tfArr = source.match(/TARGET_FILES\s*=\s*\[([\s\S]*?)\]/);
-  if (!tfArr) return null;
-  const targetFiles = [...tfArr[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]);
+  const tfArr = source.match(/(?:TARGET_)?FILES\s*=\s*\[([\s\S]*?)\]/);
+  const pathJoinTargets = [
+    ...source.matchAll(/path\.join\(\s*(?:REPO_ROOT|ROOT)\s*,\s*["']([^"']+)["']\s*\)/g),
+  ].map((m) => m[1].replace(/\\+/g, '/'));
+  if (!tfArr && pathJoinTargets.length === 0) return null;
+  const targetFiles = tfArr
+    ? [...tfArr[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1].replace(/\\+/g, '/'))
+    : pathJoinTargets;
   const typeMatch = source.match(/ISSUE_TYPE\s*=\s*["']([^"']+)["']/);
   const requireIssueMarker =
     /assert\.ok\([^;]*includes\(\s*["']Issue #["']\s*\+\s*ISSUE_NUMBER\s*\)/.test(source) ||

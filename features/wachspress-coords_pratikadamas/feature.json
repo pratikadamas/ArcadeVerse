@@ -1,0 +1,9 @@
+{
+  "title": "Wachspress Coords",
+  "category": "UI",
+  "description": "Adds pure-JS Wachspress & Mean-Value polygon coordinat\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

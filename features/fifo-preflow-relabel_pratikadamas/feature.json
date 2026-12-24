@@ -1,0 +1,9 @@
+{
+  "title": "Fifo Preflow Relabel",
+  "category": "Algorithms",
+  "description": "Adds Push-Relabel FIFO active-queue and gap-heuristi\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

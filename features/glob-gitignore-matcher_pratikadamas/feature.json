@@ -1,0 +1,9 @@
+{
+  "title": "Glob Gitignore Matcher",
+  "category": "Tools",
+  "description": "Adds pure-JS glob & gitignore pattern matcher.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

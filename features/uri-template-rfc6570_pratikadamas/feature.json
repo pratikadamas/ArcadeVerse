@@ -1,0 +1,9 @@
+{
+  "title": "Uri Template RFC 6570",
+  "category": "Tools",
+  "description": "Adds pure-JS RFC 6570 URI template Level 1-4 expander (#4\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

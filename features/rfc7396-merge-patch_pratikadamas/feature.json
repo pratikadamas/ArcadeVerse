@@ -1,0 +1,9 @@
+{
+  "title": "RFC 7396 Merge Patch",
+  "category": "Tools",
+  "description": "Adds pure-JS RFC 7396 JSON Merge Patch and diff generator\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

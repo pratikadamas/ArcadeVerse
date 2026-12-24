@@ -1,0 +1,9 @@
+{
+  "title": "Superformula Gielis",
+  "category": "UI",
+  "description": "Adds pure-JS Gielis 2D Superformula evaluator.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

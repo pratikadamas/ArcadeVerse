@@ -1,0 +1,9 @@
+{
+  "title": "Bresenham Supercover",
+  "category": "UI",
+  "description": "Adds pure-JS Bresenham vs. Supercover grid traversal (\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

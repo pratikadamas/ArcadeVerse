@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 219,
+  "count": 270,
   "entries": [
     {
       "id": "test-a11y-hub-polish-4513.js",
@@ -2447,6 +2447,624 @@
         "index.html"
       ],
       "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4743.js",
+      "issue": 4743,
+      "family": "issue",
+      "targetFiles": [
+        "games/quantum-slide_babin/index.html",
+        "games/quantum-slide_babin/style.css",
+        "games/retro-space-lander_babin/index.html",
+        "games/retro-space-lander_babin/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4744.js",
+      "issue": 4744,
+      "family": "issue",
+      "targetFiles": [
+        "games/robo-factory_mistu7debnath/index.html",
+        "games/robo-factory_mistu7debnath/style.css",
+        "games/solar-flare_babin/index.html",
+        "games/solar-flare_babin/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4745.js",
+      "issue": 4745,
+      "family": "issue",
+      "targetFiles": [
+        "games/time-warp_mistu7debnath/index.html",
+        "games/time-warp_mistu7debnath/style.css",
+        "games/wave-rider_babin/index.html",
+        "games/wave-rider_babin/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4746.js",
+      "issue": 4746,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/apollonian-gasket-studio.css",
+        "assets/css/dtmf-goertzel-lab.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4747.js",
+      "issue": 4747,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/daily-challenge.css",
+        "assets/css/play-milestones.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4748.js",
+      "issue": 4748,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/hardware-arcade-bridge.css",
+        "assets/css/pause-banner-veil.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4749.js",
+      "issue": 4749,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/jazz-voicing-rhodes.css",
+        "assets/css/json-structural-diff.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4750.js",
+      "issue": 4750,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/kdtree-knn-lab.css",
+        "assets/css/midside-goniometer.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4751.js",
+      "issue": 4751,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/otomata-grid-synth.css",
+        "assets/css/pendulum-harmonic-chimes.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4752.js",
+      "issue": 4752,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/phase-vocoder-lab.css",
+        "assets/css/playlist-share-engine.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4753.js",
+      "issue": 4753,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/poisson-stipple-lab.css",
+        "assets/css/roulette-picker.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4754.js",
+      "issue": 4754,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/sdf-raymarch-stepper.css",
+        "assets/css/seam-carving-dp.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4755.js",
+      "issue": 4755,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/sidechain-compressor-lab.css",
+        "assets/css/spur-gear-kinematics.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4756.js",
+      "issue": 4756,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/sticky-catalog-subbar.css",
+        "assets/css/trophy-card.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4757.js",
+      "issue": 4757,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/theme-gameboy-dmg.css",
+        "assets/css/theme-vector-green.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4758.js",
+      "issue": 4758,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/tube-amp-waveshaper.css",
+        "assets/css/verlet-softbody-gas.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4759.js",
+      "issue": 4759,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/apollonian-gasket-studio.css",
+        "assets/css/bentley-ottmann-sweep.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4760.js",
+      "issue": 4760,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/badge-color-studio.css",
+        "assets/css/controls-tooltip-pill.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4761.js",
+      "issue": 4761,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/cpu-6502-emulator.css",
+        "assets/css/mos6502-sandbox.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4762.js",
+      "issue": 4762,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/delaunay-bowyer-watson.css",
+        "assets/css/kdtree-knn-lab.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4763.js",
+      "issue": 4763,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/difficulty-filter.css",
+        "assets/css/input-mode-facet.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4764.js",
+      "issue": 4764,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/dtmf-goertzel-lab.css",
+        "assets/css/phase-vocoder-lab.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4765.js",
+      "issue": 4765,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/empty-search-state.css",
+        "assets/css/footer-trivia-ticker.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4766.js",
+      "issue": 4766,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/game-screenshot.css",
+        "assets/css/playtime-tracker.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4767.js",
+      "issue": 4767,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/hardware-arcade-bridge.css",
+        "assets/css/modal-session-timer.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4768.js",
+      "issue": 4768,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/hero-spotlight-carousel.css",
+        "assets/css/leaderboard-jump-me.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4769.js",
+      "issue": 4769,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/jazz-voicing-rhodes.css",
+        "assets/css/otomata-grid-synth.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4770.js",
+      "issue": 4770,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/json-structural-diff.css",
+        "assets/css/playlist-share-engine.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4771.js",
+      "issue": 4771,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/a11y-focus-ring.css",
+        "assets/css/a11y-sound-captions.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4772.js",
+      "issue": 4772,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/arcade-ticket-dispenser.css",
+        "assets/css/arcade-token-dispenser.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4773.js",
+      "issue": 4773,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/arcade-wallpaper-generator.css",
+        "assets/css/dev-asset-auditor.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4774.js",
+      "issue": 4774,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/badge-color-studio.css",
+        "assets/css/catalog-new-batch-pill.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4775.js",
+      "issue": 4775,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/chaotic-billiard-poincare.css",
+        "assets/css/halbach-field-solver.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4776.js",
+      "issue": 4776,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/clothoid-track-builder.css",
+        "assets/css/gravitational-lensing-canvas.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4777.js",
+      "issue": 4777,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/controls-tooltip-pill.css",
+        "assets/css/pause-banner-veil.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4778.js",
+      "issue": 4778,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/cpu-6502-emulator.css",
+        "assets/css/mos6502-sandbox.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4779.js",
+      "issue": 4779,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/crt-page-transitions.css",
+        "assets/css/photosensitive-flash-cap.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4780.js",
+      "issue": 4780,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/difficulty-filter.css",
+        "assets/css/input-mode-facet.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4781.js",
+      "issue": 4781,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/empty-search-state.css",
+        "assets/css/footer-trivia-ticker.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4782.js",
+      "issue": 4782,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/game-screenshot.css",
+        "assets/css/modal-session-timer.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4783.js",
+      "issue": 4783,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/genre-coverage-meter.css",
+        "assets/css/hero-spotlight-carousel.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4784.js",
+      "issue": 4784,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/hardware-arcade-bridge.css",
+        "assets/css/multi-tag-filter.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4785.js",
+      "issue": 4785,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/kd-tree-2d-debugger.css",
+        "assets/css/kdtree-knn-lab.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4786.js",
+      "issue": 4786,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/leaderboard-jump-me.css",
+        "assets/css/leaderboard-top-pills.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4787.js",
+      "issue": 4787,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/left-handed-touch-flip.css",
+        "assets/css/pe-coff-inspector.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4788.js",
+      "issue": 4788,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/morse-code-audio-keyer.css",
+        "assets/css/playlist-share-engine.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4789.js",
+      "issue": 4789,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/a11y-font-switcher.css",
+        "assets/css/marquee-header.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4790.js",
+      "issue": 4790,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/apollonian-gasket-studio.css",
+        "assets/css/bentley-ottmann-sweep.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4791.js",
+      "issue": 4791,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/badge-color-studio.css",
+        "assets/css/game-screenshot.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4792.js",
+      "issue": 4792,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/cpu-6502-emulator.css",
+        "assets/css/mos6502-sandbox.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4948.js",
+      "issue": 4948,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/delaunay-bowyer-watson.css",
+        "assets/css/kdtree-knn-lab.css"
+      ],
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false
     },

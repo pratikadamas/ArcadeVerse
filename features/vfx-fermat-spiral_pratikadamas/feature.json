@@ -1,0 +1,9 @@
+{
+  "title": "VFX Fermat Spiral",
+  "category": "UI",
+  "description": "Adds Fermat spiral sunflower seed-dot bloom engine.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

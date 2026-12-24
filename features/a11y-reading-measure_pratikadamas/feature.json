@@ -1,0 +1,9 @@
+{
+  "title": "A11y Reading Measure",
+  "category": "A11y",
+  "description": "Adds 65ch reading measure limiter toggle.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

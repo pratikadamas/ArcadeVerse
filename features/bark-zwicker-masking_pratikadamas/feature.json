@@ -1,0 +1,9 @@
+{
+  "title": "Bark Zwicker Masking",
+  "category": "Audio",
+  "description": "Adds pure-JS Bark-scale Zwicker masking analyzer.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

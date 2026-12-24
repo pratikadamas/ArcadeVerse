@@ -1,0 +1,9 @@
+{
+  "title": "A11y Forced Colors Sync",
+  "category": "A11y",
+  "description": "Adds Windows high-contrast forced-colors card and SVG adap\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

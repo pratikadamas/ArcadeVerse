@@ -1,0 +1,9 @@
+{
+  "title": "Capacity Scaling Flow",
+  "category": "Algorithms",
+  "description": "Adds Ford-Fulkerson capacity-scaling max-flow visual\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

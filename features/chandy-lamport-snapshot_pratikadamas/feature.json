@@ -1,0 +1,9 @@
+{
+  "title": "Chandy Lamport Snapshot",
+  "category": "Algorithms",
+  "description": "Adds Chandy-Lamport distributed global snapshot simu\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

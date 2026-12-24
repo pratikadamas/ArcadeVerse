@@ -1,0 +1,9 @@
+{
+  "title": "Expr Shunting Yard",
+  "category": "Tools",
+  "description": "Adds pure-JS Shunting-Yard safe mathematical expression e\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

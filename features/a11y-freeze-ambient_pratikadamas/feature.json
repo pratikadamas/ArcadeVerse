@@ -1,0 +1,9 @@
+{
+  "title": "A11y Freeze Ambient",
+  "category": "A11y",
+  "description": "Adds global ambient motion freeze toggle.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Needleman Wunsch Align",
+  "category": "Algorithms",
+  "description": "Adds Needleman-Wunsch and Smith-Waterman affine-gap \u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

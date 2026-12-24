@@ -1,0 +1,9 @@
+{
+  "title": "VFX Radial Dot Wave",
+  "category": "UI",
+  "description": "Adds radial quantized dot-matrix wave interference backdrop\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

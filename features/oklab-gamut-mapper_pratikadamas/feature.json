@@ -1,0 +1,9 @@
+{
+  "title": "Oklab Gamut Mapper",
+  "category": "UI",
+  "description": "Adds pure-JS Oklab/Oklch gamut clipper & interpolator \u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Wigner Ville TFR",
+  "category": "Audio",
+  "description": "Adds pure-JS Wigner-Ville & PWVD chirp analyzer.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

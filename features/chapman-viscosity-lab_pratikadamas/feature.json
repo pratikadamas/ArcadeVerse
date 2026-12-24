@@ -1,0 +1,9 @@
+{
+  "title": "Chapman Viscosity Lab",
+  "category": "Physics",
+  "description": "Adds Chapman-Enskog hard-sphere mean-free-path and gas \u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

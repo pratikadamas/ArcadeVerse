@@ -1,0 +1,9 @@
+{
+  "title": "Daily Pick Spotlight",
+  "category": "UI",
+  "description": "Adds deterministic UTC date-seeded daily spotlight game badg\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

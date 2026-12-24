@@ -1,0 +1,9 @@
+{
+  "title": "Catalog Tag Affinity",
+  "category": "UI",
+  "description": "Adds multi-tag Jaccard related games recommender carous\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

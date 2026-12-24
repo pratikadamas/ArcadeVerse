@@ -1,0 +1,9 @@
+{
+  "title": "Klatt Formant Synth",
+  "category": "Audio",
+  "description": "Adds pure-JS Klatt formant vowel synthesizer.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

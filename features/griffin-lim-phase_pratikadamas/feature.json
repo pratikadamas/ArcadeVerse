@@ -1,0 +1,9 @@
+{
+  "title": "Griffin Lim Phase",
+  "category": "Audio",
+  "description": "Adds Griffin-Lim iterative spectrogram phase-reconstructi\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

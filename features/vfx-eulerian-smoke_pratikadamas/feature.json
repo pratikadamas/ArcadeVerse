@@ -1,0 +1,9 @@
+{
+  "title": "VFX Eulerian Smoke",
+  "category": "UI",
+  "description": "Adds 2D semi-Lagrangian Eulerian buoyancy smoke plume canva\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

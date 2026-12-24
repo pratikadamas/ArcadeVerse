@@ -1,0 +1,9 @@
+{
+  "title": "VFX Lenia Cellular",
+  "category": "UI",
+  "description": "Adds Lenia smooth continuous cellular-automaton bio-orb vis\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

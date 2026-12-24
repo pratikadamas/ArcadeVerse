@@ -1,0 +1,9 @@
+{
+  "title": "Lorentz Dispersion Lab",
+  "category": "Physics",
+  "description": "Adds Lorentz oscillator dielectric dispersion and Krame\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

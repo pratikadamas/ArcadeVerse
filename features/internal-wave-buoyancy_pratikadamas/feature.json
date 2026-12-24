@@ -1,0 +1,9 @@
+{
+  "title": "Internal Wave Buoyancy",
+  "category": "Physics",
+  "description": "Adds Brunt-Vaisala stratified buoyancy and internal wav\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

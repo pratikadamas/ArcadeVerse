@@ -1,0 +1,9 @@
+{
+  "title": "Shuffle Deck Queue",
+  "category": "UI",
+  "description": "Adds non-repeating shuffle-deck queue for filtered games (#3\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

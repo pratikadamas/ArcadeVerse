@@ -1,0 +1,9 @@
+{
+  "title": "VFX Karman Vortex",
+  "category": "UI",
+  "description": "Adds Karman vortex street cylinder-wake ink-ribbon canvas (\u2026.",
+  "author": "Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
