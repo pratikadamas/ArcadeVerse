@@ -1,0 +1,9 @@
+{
+  "title": "A11y Font Switcher",
+  "category": "A11y",
+  "description": "Platform feature A11y Font Switcher migrated from assets/ into features/ (#5233).",
+  "author": "khushishah0307",
+  "github": "khushishah0307",
+  "target": "hub",
+  "enabled": true
+}

@@ -1,0 +1,32 @@
+.a11y-reading-measure p,
+.a11y-reading-measure li,
+.a11y-reading-measure blockquote {
+  max-width: 65ch;
+  margin-inline: auto;
+  line-height: 1.65;
+}
+
+.a11y-reading-measure pre,
+.a11y-reading-measure code,
+.a11y-reading-measure table {
+  max-width: none;
+}
+
+.arm-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.arm-toggle.is-active {
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
