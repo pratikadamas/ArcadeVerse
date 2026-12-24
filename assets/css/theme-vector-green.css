@@ -161,6 +161,7 @@
   background: rgba(2, 13, 5, 0.92) !important;
   border-bottom: 1px solid var(--accent-primary) !important;
   box-shadow: 0 0 10px rgba(0, 255, 102, 0.3) !important;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -343,4 +344,26 @@
 @media (forced-colors: active) {
   .vector-wireframe-border:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   .vector-beam-glow:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+
+/* Issue #4757: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vector-wireframe-border {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .vector-wireframe-border {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .vector-beam-glow {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .vector-beam-glow {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
 }
