@@ -1,0 +1,88 @@
+.tbp-root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+  max-width: 560px;
+}
+
+[data-theme="light"] .tbp-root {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.tbp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tbp-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tbp-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.tbp-mode,
+.tbp-reset,
+.tbp-pill {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+[data-theme="light"] .tbp-mode,
+[data-theme="light"] .tbp-reset,
+[data-theme="light"] .tbp-pill {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.tbp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tbp-include {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+[data-theme="light"] .tbp-include {
+  color: #065f46;
+}
+
+.tbp-exclude {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+[data-theme="light"] .tbp-exclude {
+  color: #991b1b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tbp-mode,
+  .tbp-reset,
+  .tbp-pill {
+    transition: none;
+  }
+}
