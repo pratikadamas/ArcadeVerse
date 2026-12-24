@@ -1,0 +1,461 @@
+@layer base, components, themes, a11y;
+
+@layer a11y {
+/* ===================================================
+   ArcadeVerse Universal Accessibility (a11y) Engine
+   Styles for Settings Drawer, Triggers, & Modifiers
+   =================================================== */
+
+/* Accessibility Trigger Button (Navbar) */
+.a11y-btn-trigger {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm, 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 0;
+}
+
+.a11y-btn-trigger:hover {
+  color: #38bdf8;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+  transform: translateY(-1px);
+}
+
+.a11y-btn-trigger:active {
+  transform: translateY(0);
+}
+
+/* Modal Backdrop */
+.a11y-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: calc(var(--z-drawer, 1080) - 10);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.a11y-backdrop.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Sliding Drawer Panel */
+.a11y-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 380px;
+  background: #0b1120;
+  border-left: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.85);
+  z-index: var(--z-drawer, 1080);
+  padding: 1.8rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.a11y-drawer.active {
+  transform: translateX(0);
+}
+
+.a11y-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.8rem;
+}
+
+.a11y-drawer-header h3 {
+  font-family: var(--font-heading, sans-serif);
+  font-size: 1.3rem;
+  color: #38bdf8;
+  margin: 0;
+}
+
+.a11y-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.8rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.a11y-close-btn:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.a11y-desc {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.a11y-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.a11y-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.a11y-toggle-row:hover {
+  background: rgba(22, 34, 60, 0.85);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.a11y-toggle-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.a11y-toggle-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.a11y-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.a11y-select {
+  background: #0f172a;
+  color: #00f0ff;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.a11y-select:hover,
+.a11y-select:focus-visible {
+  border-color: #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+.a11y-reset-btn {
+  margin-top: auto;
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.a11y-reset-btn:hover {
+  border-color: #f43f5e;
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.08);
+}
+
+/* ===================================================
+   LIGHT MODE OVERRIDES FOR ACCESSIBILITY HUB
+   =================================================== */
+
+[data-theme="light"] .a11y-btn-trigger {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .a11y-btn-trigger:hover {
+  color: #2563eb;
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.06);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.25);
+}
+
+[data-theme="light"] .a11y-drawer {
+  background: #ffffff;
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .a11y-drawer-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .a11y-drawer-header h3 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .a11y-close-btn {
+  color: #64748b;
+}
+
+[data-theme="light"] .a11y-close-btn:hover {
+  color: #0f172a;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .a11y-desc {
+  color: #475569;
+}
+
+[data-theme="light"] .a11y-toggle-row {
+  background: rgba(241, 245, 249, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .a11y-toggle-row:hover {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+}
+
+[data-theme="light"] .a11y-toggle-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .a11y-toggle-sub {
+  color: #64748b;
+}
+
+[data-theme="light"] .a11y-checkbox {
+  accent-color: #2563eb;
+}
+
+[data-theme="light"] .a11y-reset-btn {
+  border: 1px dashed rgba(0, 0, 0, 0.25);
+  color: #475569;
+}
+
+[data-theme="light"] .a11y-reset-btn:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.06);
+}
+
+/* ===================================================
+   ACCESSIBILITY MODIFIERS (Applied to <html>)
+   =================================================== */
+
+/* 1. Reduced Motion */
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-reduced-motion .glow-orb,
+html.a11y-reduced-motion .orb-1,
+html.a11y-reduced-motion .orb-2,
+html.a11y-reduced-motion .cyber-grid,
+html.a11y-reduced-motion .pulse-dot,
+html.a11y-reduced-motion .daily-pulse-dot {
+  display: none !important;
+  animation: none !important;
+}
+
+/* 2. High Contrast Mode */
+html.a11y-high-contrast {
+  filter: contrast(115%);
+}
+
+html.a11y-high-contrast:not([data-theme="light"]) {
+  --bg-main: #000000 !important;
+  --bg-surface: #0a0a0a !important;
+  --bg-surface-elevated: #111111 !important;
+  --bg-card: #050505 !important;
+  --surface-main: #000000 !important;
+  --surface-card: #050505 !important;
+  --surface-elevated: #111111 !important;
+  --border-subtle: #ffffff !important;
+  --border-medium: #ffffff !important;
+  --text-primary: #ffffff !important;
+  --text-secondary: #e2e8f0 !important;
+  --text-muted: #cbd5e1 !important;
+  --focus-ring: #3b82f6 !important;
+}
+
+html.a11y-high-contrast[data-theme="light"] {
+  --bg-main: #ffffff !important;
+  --bg-surface: #ffffff !important;
+  --bg-surface-elevated: #f8fafc !important;
+  --bg-card: #ffffff !important;
+  --surface-main: #ffffff !important;
+  --surface-card: #ffffff !important;
+  --surface-elevated: #f8fafc !important;
+  --border-subtle: #000000 !important;
+  --border-medium: #000000 !important;
+  --text-primary: #000000 !important;
+  --text-secondary: #0f172a !important;
+  --text-muted: #1e293b !important;
+  --focus-ring: #2563eb !important;
+}
+
+html.a11y-high-contrast .game-card,
+html.a11y-high-contrast .stat-card,
+html.a11y-high-contrast .daily-quest-card,
+html.a11y-high-contrast .leaderboard-table th,
+html.a11y-high-contrast .leaderboard-table td,
+html.a11y-high-contrast .halloween-card,
+html.a11y-high-contrast .halloween-container,
+html.a11y-high-contrast .modal-window,
+html.a11y-high-contrast .modal-topbar {
+  border-width: 2px !important;
+}
+
+html.a11y-high-contrast .halloween-card {
+  background: var(--bg-card, #050505) !important;
+  border-color: var(--border-medium, #ffffff) !important;
+  box-shadow: none !important;
+}
+
+html.a11y-high-contrast .halloween-container {
+  background: var(--bg-main, #000000) !important;
+  border-color: var(--border-medium, #ffffff) !important;
+  box-shadow: none !important;
+}
+
+html.a11y-high-contrast .halloween-title,
+html.a11y-high-contrast .halloween-card-title {
+  color: var(--text-primary, #ffffff) !important;
+  text-shadow: none !important;
+}
+
+html.a11y-high-contrast .halloween-subtitle,
+html.a11y-high-contrast .halloween-card-desc {
+  color: var(--text-secondary, #e2e8f0) !important;
+  text-shadow: none !important;
+}
+
+html.a11y-high-contrast .halloween-card-category,
+html.a11y-high-contrast .halloween-author-name {
+  color: var(--text-muted, #cbd5e1) !important;
+}
+
+html.a11y-high-contrast .modal-topbar {
+  background: var(--bg-surface-elevated, #111111) !important;
+  border-bottom: 2px solid var(--border-medium, #ffffff) !important;
+}
+
+html.a11y-high-contrast .modal-game-info h3,
+html.a11y-high-contrast #modal-game-title {
+  color: var(--text-primary, #ffffff) !important;
+}
+
+html.a11y-high-contrast .modal-game-author {
+  color: var(--text-secondary, #e2e8f0) !important;
+}
+
+/* 3. Large Typography (Scales text by 118%) */
+html.a11y-large-text {
+  font-size: 118% !important;
+}
+
+html.a11y-large-text body {
+  line-height: 1.7 !important;
+}
+
+html.a11y-large-text .game-card-title,
+html.a11y-large-text .halloween-card-title {
+  font-size: 1.35rem !important;
+}
+
+html.a11y-large-text .game-card-desc,
+html.a11y-large-text .halloween-card-desc {
+  font-size: 1rem !important;
+}
+
+html.a11y-large-text .modal-game-info h3,
+html.a11y-large-text #modal-game-title {
+  font-size: 1.25rem !important;
+  max-width: none !important;
+}
+
+html.a11y-large-text .halloween-title {
+  font-size: 2.8rem !important;
+}
+
+html.a11y-large-text .halloween-subtitle {
+  font-size: 1.15rem !important;
+}
+
+/* 4. Enhanced Focus Rings */
+html.a11y-focus-highlight *:focus-visible {
+  outline: 3px solid var(--focus-ring, #3b82f6) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.85) !important;
+  border-radius: 4px;
+}
+}
+
+/* Accessibility Hub Drawer Polish (#4513) */
+.a11y-drawer {
+  padding: 1.1rem;
+  gap: 0.75rem;
+}
+.a11y-drawer .a11y-toggle-row,
+.a11y-drawer .a11y-option {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.2));
+}
+[data-theme="light"] .a11y-drawer,
+html.light-mode .a11y-drawer {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}

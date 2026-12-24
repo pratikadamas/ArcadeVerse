@@ -1,0 +1,20 @@
+.vrdw-canvas {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 10px;
+  background: #090e1a;
+  border: 1px solid #334155;
+}
+
+[data-theme="light"] .vrdw-canvas {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vrdw-canvas {
+    opacity: 0.9;
+  }
+}

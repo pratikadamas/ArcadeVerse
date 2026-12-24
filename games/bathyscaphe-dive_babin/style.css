@@ -26,3 +26,84 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 .bd-modal-body p { font-size: 0.88rem; margin-bottom: 10px; }
 .bd-modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
 .bd-modal-body code { background: #010409; padding: 2px 6px; border-radius: 3px; color: var(--accent); }
+
+
+/* HiDPI DevicePixelRatio Viewport & Crisp Canvas Layout (#4609: Bathyscaphe Dive) */
+:root {
+  --av-vp-safe-top: env(safe-area-inset-top, 0px);
+  --av-vp-safe-right: env(safe-area-inset-right, 0px);
+  --av-vp-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --av-vp-safe-left: env(safe-area-inset-left, 0px);
+  --av-vp-bg: #020617;
+  --av-vp-border: rgba(148, 163, 184, 0.25);
+  --av-vp-accent: #38bdf8;
+}
+
+html,
+body {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: var(--av-vp-safe-top) var(--av-vp-safe-right) var(--av-vp-safe-bottom) var(--av-vp-safe-left);
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  image-rendering: crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  touch-action: none;
+}
+
+.av-viewport-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100vw;
+  min-height: 0;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.av-viewport-badge {
+  position: fixed;
+  bottom: calc(var(--av-vp-safe-bottom) + 0.5rem);
+  right: calc(var(--av-vp-safe-right) + 0.65rem);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--av-vp-border);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(0.65rem, 1.4vw, 0.75rem);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 880;
+}
+
+canvas:focus-visible {
+  outline: 2px solid var(--av-vp-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .av-viewport-badge {
+    font-size: 0.65rem;
+    padding: 0.18rem 0.42rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  canvas,
+  .av-viewport-shell,
+  .av-viewport-badge {
+    transition: none;
+    animation: none;
+  }
+}
