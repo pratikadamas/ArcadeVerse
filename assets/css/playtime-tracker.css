@@ -145,3 +145,56 @@
     display: none;
   }
 }
+
+/* Issue #4766: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .playtime-stopwatch-pill, .playtime-stopwatch-pill::before, .playtime-stopwatch-pill::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .playtime-stopwatch-pill svg, .playtime-stopwatch-pill svg::before, .playtime-stopwatch-pill svg::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .playtime-stopwatch-pill.is-paused, .playtime-stopwatch-pill.is-paused::before, .playtime-stopwatch-pill.is-paused::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .playtime-rest-toast, .playtime-rest-toast::before, .playtime-rest-toast::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .playtime-rest-toast.is-visible, .playtime-rest-toast.is-visible::before, .playtime-rest-toast.is-visible::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .playtime-toast-header, .playtime-toast-header::before, .playtime-toast-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .playtime-toast-icon, .playtime-toast-icon::before, .playtime-toast-icon::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .playtime-toast-title, .playtime-toast-title::before, .playtime-toast-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .playtime-stopwatch-pill,
+html.a11y-reduced-motion .playtime-stopwatch-pill svg,
+html.a11y-reduced-motion .playtime-stopwatch-pill.is-paused,
+html.a11y-reduced-motion .playtime-rest-toast,
+html.a11y-reduced-motion .playtime-rest-toast.is-visible,
+html.a11y-reduced-motion .playtime-toast-header {
+  animation: none !important;
+  transition: none !important;
+}
