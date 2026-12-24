@@ -1,0 +1,9 @@
+{
+  "title": "Cursor Trails",
+  "category": "Tools",
+  "description": "Platform feature Cursor Trails migrated from assets/ into features/ (#5233).",
+  "author": "Sumit Tiwari",
+  "github": "SumitTiwari",
+  "target": "hub",
+  "enabled": true
+}

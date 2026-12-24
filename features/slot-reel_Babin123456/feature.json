@@ -1,0 +1,9 @@
+{
+  "title": "Slot Reel",
+  "category": "Tools",
+  "description": "Platform feature Slot Reel migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}
