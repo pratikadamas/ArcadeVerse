@@ -327,3 +327,56 @@
     transition: none;
   }
 }
+
+/* Issue #4759: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .bo-nav-btn, .bo-nav-btn::before, .bo-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bo-nav-btn:hover, .bo-nav-btn:hover::before, .bo-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bo-modal, .bo-modal::before, .bo-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bo-modal.is-open, .bo-modal.is-open::before, .bo-modal.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bo-dialog, .bo-dialog::before, .bo-dialog::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bo-header, .bo-header::before, .bo-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bo-header h2, .bo-header h2::before, .bo-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bo-subtitle, .bo-subtitle::before, .bo-subtitle::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .bo-nav-btn,
+html.a11y-reduced-motion .bo-nav-btn:hover,
+html.a11y-reduced-motion .bo-modal,
+html.a11y-reduced-motion .bo-modal.is-open,
+html.a11y-reduced-motion .bo-dialog,
+html.a11y-reduced-motion .bo-header {
+  animation: none !important;
+  transition: none !important;
+}
