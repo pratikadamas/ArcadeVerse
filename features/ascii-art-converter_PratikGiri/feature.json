@@ -1,0 +1,9 @@
+{
+  "title": "Ascii Art Converter",
+  "category": "Tools",
+  "description": "Standalone Ascii Art Converter platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Pratik Giri",
+  "github": "PratikGiri",
+  "target": "hub",
+  "enabled": true
+}

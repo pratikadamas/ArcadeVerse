@@ -1,0 +1,9 @@
+{
+  "title": "Phase Vocoder Lab",
+  "category": "Audio",
+  "description": "Standalone Phase Vocoder Lab platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
