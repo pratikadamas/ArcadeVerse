@@ -140,3 +140,56 @@
   .mos-btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   .mos-btn:hover:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
+
+/* Issue #4761: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .mos-sandbox-wrapper, .mos-sandbox-wrapper::before, .mos-sandbox-wrapper::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .mos-header, .mos-header::before, .mos-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .mos-header h2, .mos-header h2::before, .mos-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .mos-actions, .mos-actions::before, .mos-actions::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .mos-btn, .mos-btn::before, .mos-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .mos-btn:hover, .mos-btn:hover::before, .mos-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .mos-grid, .mos-grid::before, .mos-grid::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .mos-card, .mos-card::before, .mos-card::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .mos-sandbox-wrapper,
+html.a11y-reduced-motion .mos-header,
+html.a11y-reduced-motion .mos-header h2,
+html.a11y-reduced-motion .mos-actions,
+html.a11y-reduced-motion .mos-btn,
+html.a11y-reduced-motion .mos-btn:hover {
+  animation: none !important;
+  transition: none !important;
+}
