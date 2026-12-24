@@ -1,0 +1,9 @@
+{
+  "title": "Card Flip Manual",
+  "category": "Tools",
+  "description": "Platform feature Card Flip Manual migrated from assets/ into features/ (#5233).",
+  "author": "Pratik Giri",
+  "github": "PratikGiri",
+  "target": "hub",
+  "enabled": true
+}

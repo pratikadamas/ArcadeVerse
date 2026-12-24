@@ -1,0 +1,166 @@
+/* ArcadeVerse - Compact Table List View Mode Toggle (#1501) */
+
+.catalog-view-switcher .view-toggle-btn.active {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+}
+
+/* High-Density Compact Table List View */
+#games-grid.catalog-list-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#games-grid.catalog-list-mode .game-card {
+  display: grid;
+  grid-template-columns: 48px minmax(180px, 2fr) 120px 100px auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  min-height: 60px;
+  border-radius: 10px;
+  transform: none;
+}
+
+#games-grid.catalog-list-mode .game-card-preview {
+  width: 48px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  margin: 0 !important;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#games-grid.catalog-list-mode .card-micro-preview-canvas,
+#games-grid.catalog-list-mode .game-card-desc,
+#games-grid.catalog-list-mode .game-card-tags,
+#games-grid.catalog-list-mode .btn-card-manual-flip {
+  display: none !important;
+}
+
+#games-grid.catalog-list-mode .game-card-content,
+#games-grid.catalog-list-mode .game-card-body {
+  display: contents !important;
+}
+
+#games-grid.catalog-list-mode .game-card-title {
+  margin: 0 !important;
+  font-size: 0.94rem !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#games-grid.catalog-list-mode .game-category-tag {
+  position: static !important;
+  justify-self: start;
+  font-size: 0.72rem !important;
+  padding: 3px 9px !important;
+}
+
+#games-grid.catalog-list-mode .game-card-footer {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  justify-self: end;
+}
+
+#games-grid.catalog-list-mode .btn-play-trigger {
+  padding: 6px 14px !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  #games-grid.catalog-list-mode .game-card {
+    grid-template-columns: 40px 1fr auto;
+    gap: 10px;
+    padding: 10px 12px !important;
+  }
+  #games-grid.catalog-list-mode .game-category-tag {
+    display: none !important;
+  }
+}
+
+
+/* =========================================================================
+ * Issue #4321: Scoped Specificity Rules (replaced 12 !important)
+ * ========================================================================= */
+html body {
+  --av-spec-4321-gap: 0.75rem;
+  --av-spec-4321-radius: 0.625rem;
+  --av-spec-4321-z: 20;
+}
+
+html body .catalog-view-switcher .view-toggle-btn.active {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] .catalog-view-switcher .view-toggle-btn.active {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card-preview {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card-preview {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .btn-card-manual-flip {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .btn-card-manual-flip {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card-body {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card-body {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-card-title {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-card-title {
+  color: #0f172a;
+}
+
+html body #games-grid.catalog-list-mode .game-category-tag {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html body [data-theme="light"] #games-grid.catalog-list-mode .game-category-tag {
+  color: #0f172a;
+}

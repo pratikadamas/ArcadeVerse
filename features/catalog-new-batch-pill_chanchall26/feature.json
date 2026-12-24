@@ -1,0 +1,9 @@
+{
+  "title": "Catalog New Batch Pill",
+  "category": "UI",
+  "description": "Standalone Catalog New Batch Pill platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "target": "hub",
+  "enabled": true
+}

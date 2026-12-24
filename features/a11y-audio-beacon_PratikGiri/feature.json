@@ -1,0 +1,9 @@
+{
+  "title": "A11y Audio Beacon",
+  "category": "A11y",
+  "description": "Platform feature A11y Audio Beacon migrated from assets/ into features/ (#5233).",
+  "author": "Pratik Giri",
+  "github": "PratikGiri",
+  "target": "hub",
+  "enabled": true
+}

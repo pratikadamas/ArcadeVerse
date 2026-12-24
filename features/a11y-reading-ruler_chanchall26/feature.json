@@ -1,0 +1,9 @@
+{
+  "title": "A11y Reading Ruler",
+  "category": "A11y",
+  "description": "Standalone A11y Reading Ruler platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "target": "hub",
+  "enabled": true
+}

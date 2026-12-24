@@ -1,0 +1,9 @@
+{
+  "title": "Recent Tags Rail",
+  "category": "Tools",
+  "description": "Standalone Recent Tags Rail platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
