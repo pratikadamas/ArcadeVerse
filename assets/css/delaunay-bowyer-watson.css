@@ -310,3 +310,56 @@
     transition: none;
   }
 }
+
+/* Issue #4762: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .bw-nav-btn, .bw-nav-btn::before, .bw-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-nav-btn:hover, .bw-nav-btn:hover::before, .bw-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-modal, .bw-modal::before, .bw-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-modal.is-open, .bw-modal.is-open::before, .bw-modal.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-dialog, .bw-dialog::before, .bw-dialog::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-header, .bw-header::before, .bw-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-header h2, .bw-header h2::before, .bw-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-subtitle, .bw-subtitle::before, .bw-subtitle::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .bw-nav-btn,
+html.a11y-reduced-motion .bw-nav-btn:hover,
+html.a11y-reduced-motion .bw-modal,
+html.a11y-reduced-motion .bw-modal.is-open,
+html.a11y-reduced-motion .bw-dialog,
+html.a11y-reduced-motion .bw-header {
+  animation: none !important;
+  transition: none !important;
+}
