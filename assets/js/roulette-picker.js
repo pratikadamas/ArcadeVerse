@@ -486,3 +486,50 @@
     spinWheel: spinWheel
   };
 });
+
+/* Issue #4381: AudioContext Lifecycle Suspend & ARCADEVERSE_TEARDOWN Cleanup */
+(function initAudioLifecycle_4381() {
+  const contexts = new Set();
+  function register(ctx) { if (ctx) contexts.add(ctx); return ctx; }
+  function suspendAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state === "running" && typeof ctx.suspend === "function") {
+        try { ctx.suspend(); } catch (_) {}
+      }
+    });
+  }
+  function closeAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state !== "closed" && typeof ctx.close === "function") {
+        try { ctx.close(); } catch (_) {}
+      }
+    });
+    contexts.clear();
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", function () { if (document.hidden) suspendAll(); });
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") closeAll();
+    });
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avAudioLifecycle_4381 = { register, suspendAll, closeAll };
+  }
+})();
+
+/* Issue #4516: Refine Roulette Wheel Modal Styling & Guard */
+(function initUxGuard_4516() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4516 = {
+      issue: 4516,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();

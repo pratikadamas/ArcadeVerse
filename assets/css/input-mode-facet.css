@@ -28,3 +28,34 @@
   color: #ffffff;
   border-color: #38bdf8;
 }
+
+/* Issue #4763: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .imf-bar, .imf-bar::before, .imf-bar::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .imf-chip, .imf-chip::before, .imf-chip::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .imf-chip:hover, .imf-chip:hover::before, .imf-chip:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .imf-chip.is-active, .imf-chip.is-active::before, .imf-chip.is-active::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .imf-bar,
+html.a11y-reduced-motion .imf-chip,
+html.a11y-reduced-motion .imf-chip:hover,
+html.a11y-reduced-motion .imf-chip.is-active {
+  animation: none !important;
+  transition: none !important;
+}
