@@ -1,0 +1,304 @@
+/* ArcadeVerse - Web Audio Suspended State Auto-Resume Banner Styles (Issue #1643) */
+
+.audio-resume-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 580px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(15, 23, 42, 0.94);
+  color: #e2e8f0;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.audio-resume-banner.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.audio-resume-text {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.audio-resume-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(14, 116, 144, 0.45);
+  color: #e0f2fe;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.audio-resume-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+.audio-resume-dismiss {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.audio-resume-dismiss:hover {
+  color: #f8fafc;
+}
+
+/* =========================================================================
+ * Issue #4304: Light-Theme WCAG AA Contrast Overrides
+ * ========================================================================= */
+[data-theme="light"] {
+  --av-lt-4304-surface: #ffffff;
+  --av-lt-4304-surface-alt: #f8fafc;
+  --av-lt-4304-surface-elevated: #f1f5f9;
+  --av-lt-4304-border: #cbd5e1;
+  --av-lt-4304-border-strong: #94a3b8;
+  --av-lt-4304-text: #0f172a;
+  --av-lt-4304-text-muted: #475569;
+  --av-lt-4304-accent: #1d4ed8;
+  --av-lt-4304-accent-hover: #1e40af;
+  --av-lt-4304-accent-soft: #eff6ff;
+  --av-lt-4304-focus-ring: rgba(29, 78, 216, 0.35);
+  --av-lt-4304-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .audio-resume-banner {
+  background-color: var(--av-lt-4304-surface);
+  color: var(--av-lt-4304-text);
+  border-color: var(--av-lt-4304-border);
+}
+[data-theme="light"] .audio-resume-banner:hover {
+  background-color: var(--av-lt-4304-surface-alt);
+  border-color: var(--av-lt-4304-border-strong);
+}
+[data-theme="light"] .audio-resume-banner:focus-visible {
+  outline: 2px solid var(--av-lt-4304-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4304-focus-ring);
+}
+
+[data-theme="light"] .audio-resume-banner.is-visible {
+  background-color: var(--av-lt-4304-surface);
+  color: var(--av-lt-4304-text);
+  border-color: var(--av-lt-4304-border);
+}
+[data-theme="light"] .audio-resume-banner.is-visible:hover {
+  background-color: var(--av-lt-4304-surface-alt);
+  border-color: var(--av-lt-4304-border-strong);
+}
+[data-theme="light"] .audio-resume-banner.is-visible:focus-visible {
+  outline: 2px solid var(--av-lt-4304-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4304-focus-ring);
+}
+
+[data-theme="light"] .audio-resume-text {
+  background-color: var(--av-lt-4304-surface);
+  color: var(--av-lt-4304-text);
+  border-color: var(--av-lt-4304-border);
+}
+[data-theme="light"] .audio-resume-text:hover {
+  background-color: var(--av-lt-4304-surface-alt);
+  border-color: var(--av-lt-4304-border-strong);
+}
+[data-theme="light"] .audio-resume-text:focus-visible {
+  outline: 2px solid var(--av-lt-4304-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4304-focus-ring);
+}
+
+[data-theme="light"] .audio-resume-btn {
+  background-color: var(--av-lt-4304-surface);
+  color: var(--av-lt-4304-text);
+  border-color: var(--av-lt-4304-border);
+}
+[data-theme="light"] .audio-resume-btn:hover {
+  background-color: var(--av-lt-4304-surface-alt);
+  border-color: var(--av-lt-4304-border-strong);
+}
+[data-theme="light"] .audio-resume-btn:focus-visible {
+  outline: 2px solid var(--av-lt-4304-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4304-focus-ring);
+}
+
+[data-theme="light"] .audio-resume-btn:hover {
+  background-color: var(--av-lt-4304-surface);
+  color: var(--av-lt-4304-text);
+  border-color: var(--av-lt-4304-border);
+}
+[data-theme="light"] .audio-resume-btn:hover:hover {
+  background-color: var(--av-lt-4304-surface-alt);
+  border-color: var(--av-lt-4304-border-strong);
+}
+[data-theme="light"] .audio-resume-btn:hover:focus-visible {
+  outline: 2px solid var(--av-lt-4304-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4304-focus-ring);
+}
+
+[data-theme="light"] .audio-resume-dismiss {
+  background-color: var(--av-lt-4304-surface);
+  color: var(--av-lt-4304-text);
+  border-color: var(--av-lt-4304-border);
+}
+[data-theme="light"] .audio-resume-dismiss:hover {
+  background-color: var(--av-lt-4304-surface-alt);
+  border-color: var(--av-lt-4304-border-strong);
+}
+[data-theme="light"] .audio-resume-dismiss:focus-visible {
+  outline: 2px solid var(--av-lt-4304-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4304-focus-ring);
+}
+
+[data-theme="light"] .audio-resume-dismiss:hover {
+  background-color: var(--av-lt-4304-surface);
+  color: var(--av-lt-4304-text);
+  border-color: var(--av-lt-4304-border);
+}
+[data-theme="light"] .audio-resume-dismiss:hover:hover {
+  background-color: var(--av-lt-4304-surface-alt);
+  border-color: var(--av-lt-4304-border-strong);
+}
+[data-theme="light"] .audio-resume-dismiss:hover:focus-visible {
+  outline: 2px solid var(--av-lt-4304-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4304-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="light"] .audio-resume-banner {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .audio-resume-banner.is-visible {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .audio-resume-text {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .audio-resume-btn {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .audio-resume-btn:hover {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .audio-resume-dismiss {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="light"] .audio-resume-banner {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .audio-resume-banner.is-visible {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .audio-resume-text {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .audio-resume-btn {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .audio-resume-btn:hover {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .audio-resume-dismiss {
+    color: #000000;
+    border-color: #0f172a;
+  }
+}
+
+/* =========================================================================
+ * Issue #4319: Safari -webkit-backdrop-filter & @supports fallback
+ * ========================================================================= */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .audio-resume-banner {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .audio-resume-banner {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .audio-resume-banner.is-visible {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .audio-resume-banner.is-visible {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .audio-resume-text {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .audio-resume-text {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .audio-resume-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .audio-resume-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .audio-resume-btn:hover {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .audio-resume-btn:hover {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .audio-resume-dismiss {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+  [data-theme="light"] .audio-resume-dismiss {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+}

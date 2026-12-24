@@ -1,0 +1,9 @@
+{
+  "title": "Navbar Priority Overflow",
+  "category": "Tools",
+  "description": "Platform feature Navbar Priority Overflow migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

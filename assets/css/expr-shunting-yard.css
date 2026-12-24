@@ -1,0 +1,31 @@
+.esy-panel {
+  padding: 16px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.esy-panel h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.esy-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #090e1a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  margin-bottom: 8px;
+}
+
+.esy-result {
+  font-size: 0.85rem;
+  color: #38bdf8;
+  font-weight: 600;
+}

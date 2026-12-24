@@ -1,0 +1,54 @@
+.gcm-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.gcm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.gcm-row:hover,
+.gcm-row:focus-visible {
+  border-color: #38bdf8;
+}
+
+.gcm-name {
+  min-width: 64px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.gcm-track {
+  flex: 1;
+  height: 7px;
+  background: #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.gcm-fill {
+  display: block;
+  height: 100%;
+  background: #38bdf8;
+}
+
+.gcm-pct {
+  min-width: 34px;
+  text-align: right;
+  color: #94a3b8;
+}

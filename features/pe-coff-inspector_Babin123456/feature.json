@@ -1,0 +1,9 @@
+{
+  "title": "Pe Coff Inspector",
+  "category": "Tools",
+  "description": "Standalone Pe Coff Inspector platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

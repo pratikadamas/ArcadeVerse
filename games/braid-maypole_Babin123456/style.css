@@ -225,3 +225,161 @@ canvas {
     justify-content: center;
   }
 }
+
+
+/* Responsive Mobile Touch/Pointer Controls & Safe-Area HUD (#4631: Braid Maypole) */
+:root {
+  --av-safe-top: env(safe-area-inset-top, 0px);
+  --av-safe-right: env(safe-area-inset-right, 0px);
+  --av-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --av-safe-left: env(safe-area-inset-left, 0px);
+  --av-hud-font-sm: clamp(0.75rem, 1.8vw, 0.875rem);
+  --av-ctrl-surface: rgba(15, 23, 42, 0.78);
+  --av-ctrl-border: rgba(148, 163, 184, 0.35);
+  --av-ctrl-active: rgba(56, 189, 248, 0.42);
+  --av-ctrl-ring: #38bdf8;
+  --av-ctrl-text: #f8fafc;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: var(--av-safe-top) var(--av-safe-right) var(--av-safe-bottom) var(--av-safe-left);
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  max-width: 100%;
+}
+
+.av-touch-hud {
+  position: fixed;
+  inset: auto var(--av-safe-right) calc(var(--av-safe-bottom) + 0.75rem) var(--av-safe-left);
+  display: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.875rem;
+  pointer-events: none;
+  z-index: 900;
+  box-sizing: border-box;
+}
+
+.av-touch-hud.is-visible { display: flex; }
+
+@media (pointer: coarse), (max-width: 768px) {
+  .av-touch-hud { display: flex; }
+}
+
+.av-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, clamp(42px, 11vw, 56px));
+  grid-template-rows: repeat(3, clamp(42px, 11vw, 56px));
+  gap: 0.3rem;
+  pointer-events: auto;
+}
+
+.av-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.av-touch-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(44px, 12vw, 60px);
+  min-height: clamp(44px, 12vw, 60px);
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--av-ctrl-border);
+  background: var(--av-ctrl-surface);
+  color: var(--av-ctrl-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: var(--av-hud-font-sm);
+  font-weight: 600;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.av-touch-btn.is-pressed,
+.av-touch-btn:active {
+  transform: scale(0.94);
+  background: var(--av-ctrl-active);
+  border-color: var(--av-ctrl-ring);
+}
+
+.av-touch-btn:focus-visible {
+  outline: 2px solid var(--av-ctrl-ring);
+  outline-offset: 2px;
+}
+
+.av-dpad-up { grid-column: 2; grid-row: 1; }
+.av-dpad-left { grid-column: 1; grid-row: 2; }
+.av-dpad-right { grid-column: 3; grid-row: 2; }
+.av-dpad-down { grid-column: 2; grid-row: 3; }
+
+.av-touch-ripple {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border-radius: 999px;
+  border: 2px solid rgba(56, 189, 248, 0.75);
+  background: rgba(56, 189, 248, 0.16);
+  pointer-events: none;
+  z-index: 920;
+  animation: av-ripple-pop 280ms ease-out forwards;
+}
+
+@keyframes av-ripple-pop {
+  0% { transform: scale(0.45); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.av-kbd-hint-bar {
+  position: fixed;
+  top: calc(var(--av-safe-top) + 0.5rem);
+  right: calc(var(--av-safe-right) + 0.65rem);
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--av-ctrl-border);
+  background: var(--av-ctrl-surface);
+  color: var(--av-ctrl-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: var(--av-hud-font-sm);
+  z-index: 890;
+}
+
+.av-pause-veil {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.78);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(1rem, 2.8vw, 1.35rem);
+  font-weight: 700;
+  z-index: 950;
+}
+
+.av-pause-veil.is-open { display: flex; }
+
+@media (prefers-reduced-motion: reduce) {
+  .av-touch-btn, .av-touch-ripple { transition: none; animation: none; }
+}
