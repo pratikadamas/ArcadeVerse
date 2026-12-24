@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var bw = require('../../assets/js/delaunay-bowyer-watson.js');
+var bw = require('../../features/delaunay-bowyer-watson_pratikadamas/feature.js');
 
 function assertEmptyCircumcircleInvariant(pts, label) {
   var res = bw.triangulateBowyerWatson(pts, false);
@@ -68,8 +68,8 @@ test('Dual Voronoi edge extraction and sub-step animator phases', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'delaunay-bowyer-watson.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'delaunay-bowyer-watson.css'),
+    path.join(__dirname, '../..', 'features', 'delaunay-bowyer-watson_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'delaunay-bowyer-watson_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-delaunay-bowyer-watson.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

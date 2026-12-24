@@ -20,7 +20,7 @@ function createMockStorage() {
 
 global.localStorage = createMockStorage();
 
-const hoverSound = require('../../assets/js/card-hover-sound.js');
+const hoverSound = require('../../features/card-hover-sound_pratikadamas/feature.js');
 
 function createMockAudioContext() {
   const createdOscs = [];
@@ -146,8 +146,8 @@ test('Ensures zero Unicode emojis across all card-hover-sound files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/card-hover-sound.js',
-    'assets/css/card-hover-sound.css',
+    'features/card-hover-sound_pratikadamas/feature.js',
+    'features/card-hover-sound_pratikadamas/feature.css',
     'scripts/tests/test-card-hover-sound.js'
   ];
 

@@ -53,7 +53,7 @@ test('A11yFocusRingManager updates settings, persists to localStorage, and updat
 });
 
 test('a11y-focus-ring.css defines dual concentric outline and reduced motion rules', () => {
-    const cssPath = path.resolve(__dirname, '../../assets/css/a11y-focus-ring.css');
+    const cssPath = path.resolve(__dirname, '../../features/a11y-focus-ring_Babin123456/feature.css');
     assert.ok(fs.existsSync(cssPath), 'a11y-focus-ring.css must exist');
 
     const css = fs.readFileSync(cssPath, 'utf8');

@@ -20,7 +20,7 @@ function createMockStorage() {
 
 global.localStorage = createMockStorage();
 
-const reducedMotion = require('../../assets/js/reduced-motion-toggle.js');
+const reducedMotion = require('../../features/reduced-motion-toggle_pratikadamas/feature.js');
 
 test('ArcadeReducedMotion exports all required API methods and constants', () => {
   assert.equal(reducedMotion.STORAGE_KEY, 'arcadeverse_reduced_motion');
@@ -92,7 +92,7 @@ test('applyClass toggles .arcade-reduced-motion on document.body', () => {
 });
 
 test('CSS stylesheet defines .arcade-reduced-motion overrides for animations and transitions', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../../assets/css/reduced-motion-toggle.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../../features/reduced-motion-toggle_pratikadamas/feature.css'), 'utf8');
   assert.ok(css.includes('body.arcade-reduced-motion'));
   assert.ok(css.includes('animation-duration: 0.001ms !important'));
   assert.ok(css.includes('transition-property: opacity'));
@@ -102,8 +102,8 @@ test('Ensures zero Unicode emojis across all reduced-motion files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/reduced-motion-toggle.js',
-    'assets/css/reduced-motion-toggle.css',
+    'features/reduced-motion-toggle_pratikadamas/feature.js',
+    'features/reduced-motion-toggle_pratikadamas/feature.css',
     'scripts/tests/test-reduced-motion-toggle.js'
   ];
 

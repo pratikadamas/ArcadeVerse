@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const tickets = require('../assets/js/arcade-ticket-dispenser.js');
+const tickets = require('./feature.js');
 const receipt = id => createHash('sha256').update(String(id)).digest('hex');
 function store(raw) {
   const data = new Map(raw === undefined ? [] : [[tickets.key, raw]]);

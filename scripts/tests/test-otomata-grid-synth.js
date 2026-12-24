@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var otm = require('../../assets/js/otomata-grid-synth.js');
+var otm = require('../../features/otomata-grid-synth_pratikadamas/feature.js');
 
 test('Simultaneous multi-cell collision rotates each cell 90 degrees clockwise', function () {
   // Cell A at (2, 3) moving East -> (3, 3)
@@ -70,8 +70,8 @@ test('Pattern JSON serialization round-trip', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'otomata-grid-synth.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'otomata-grid-synth.css'),
+    path.join(__dirname, '../..', 'features', 'otomata-grid-synth_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'otomata-grid-synth_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-otomata-grid-synth.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

@@ -56,7 +56,7 @@ function createTestEnvironment(initialLocalStorage = {}, mockFetchHandler = null
   context.self = context;
   context.window = context;
 
-  const code = fs.readFileSync(path.join(__dirname, '../../assets/js/gist-cloud-sync.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '../../features/gist-cloud-sync_PratikGiri/feature.js'), 'utf8');
   vm.runInNewContext(code, context);
 
   return {

@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var scb = require('../assets/js/search-clear-btn.js');
+var scb = require('./feature.js');
 
 function createMockDom(initialValue) {
   var classes = {};
@@ -98,8 +98,8 @@ test('Empty-input guard prevents redundant clearing on empty query', function ()
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'search-clear-btn.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'search-clear-btn.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-search-clear-btn.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

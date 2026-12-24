@@ -13,5 +13,5 @@ test("style.css defines semantic z-index scale tokens in ascending order", () =>
 test("a11y-engine.css, mobile-dock.css and trophy-card.css use semantic tokens", () => {
   assert.ok(read("assets/css/a11y-engine.css").includes("var(--z-drawer"));
   assert.ok(read("assets/css/mobile-dock.css").includes("var(--z-dock"));
-  assert.ok(read("assets/css/trophy-card.css").includes("var(--z-modal"));
+  assert.ok(read("features/trophy-card_Babin123456/feature.css").includes("var(--z-modal"));
 });

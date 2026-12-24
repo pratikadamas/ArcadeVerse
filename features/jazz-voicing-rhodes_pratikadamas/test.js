@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var jvr = require('../assets/js/jazz-voicing-rhodes.js');
+var jvr = require('./feature.js');
 
 test('Exact pitch-class sets for extended and altered jazz chords', function () {
   assert.equal(Object.keys(jvr.CHORD_QUALITIES).length, 14);
@@ -45,8 +45,8 @@ test('Minimum-distance voice-leading selection on ii-V-I progression', function 
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'jazz-voicing-rhodes.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'jazz-voicing-rhodes.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-jazz-voicing-rhodes.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

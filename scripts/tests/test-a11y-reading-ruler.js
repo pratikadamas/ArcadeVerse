@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var rr = require('../../assets/js/a11y-reading-ruler.js');
+var rr = require('../../features/a11y-reading-ruler_chanchall26/feature.js');
 
 function memoryStorage(initial) {
   var store = {};
@@ -85,8 +85,8 @@ test('reset restores defaults and notifies listeners', function () {
 
 test('zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'a11y-reading-ruler.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'a11y-reading-ruler.css'),
+    path.join(__dirname, '../..', 'features', 'a11y-reading-ruler_chanchall26', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'a11y-reading-ruler_chanchall26', 'feature.css'),
     __filename
   ];
   var emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

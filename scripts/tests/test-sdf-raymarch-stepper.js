@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var sdf = require('../../assets/js/sdf-raymarch-stepper.js');
+var sdf = require('../../features/sdf-raymarch-stepper_pratikadamas/feature.js');
 
 test('Exact negative-inside, zero-boundary, and positive-outside SDF invariants', function () {
   // Circle centered at (100, 100), r = 40
@@ -98,8 +98,8 @@ test('Sphere-trace convergence steps, normal unit length, and soft shadow', func
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'sdf-raymarch-stepper.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'sdf-raymarch-stepper.css'),
+    path.join(__dirname, '../..', 'features', 'sdf-raymarch-stepper_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'sdf-raymarch-stepper_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-sdf-raymarch-stepper.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var mst = require('../../assets/js/modal-session-timer.js');
+var mst = require('../../features/modal-session-timer_pratikadamas/feature.js');
 
 test('formatElapsed formats MM:SS and H:MM:SS accurately', function () {
   assert.equal(mst.formatElapsed(0), '00:00');
@@ -58,8 +58,8 @@ test('Visibility pause and resume logic halts accumulation while tab is hidden',
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'modal-session-timer.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'modal-session-timer.css'),
+    path.join(__dirname, '../..', 'features', 'modal-session-timer_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'modal-session-timer_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-modal-session-timer.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

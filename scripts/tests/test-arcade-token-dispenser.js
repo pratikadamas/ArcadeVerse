@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const tokens = require('../../assets/js/arcade-token-dispenser.js');
+const tokens = require('../../features/arcade-token-dispenser_divyanshAgarwal123/feature.js');
 const day = new Date('2026-11-18T23:59:59Z');
 function store(raw) {
   const data = new Map(raw === undefined ? [] : [[tokens.key, raw]]);

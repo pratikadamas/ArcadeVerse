@@ -22,7 +22,7 @@ test('XSS-safe plain-text escaping', () => {
 test('zero Unicode emojis in JS and CSS files', () => {
   const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
   const jsSrc = fs.readFileSync(path.join(__dirname, '../../assets/standalone/js/controls-tooltip-pill.js'), 'utf8');
-  const cssSrc = fs.readFileSync(path.join(__dirname, '../../assets/css/controls-tooltip-pill.css'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(__dirname, '../../features/controls-tooltip-pill_pratikadamas/feature.css'), 'utf8');
   assert.equal(emojiRe.test(jsSrc), false, 'JS file must not contain Unicode emojis');
   assert.equal(emojiRe.test(cssSrc), false, 'CSS file must not contain Unicode emojis');
 });

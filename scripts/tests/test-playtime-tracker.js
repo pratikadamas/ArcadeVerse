@@ -20,7 +20,7 @@ function createMockStorage() {
 
 global.localStorage = createMockStorage();
 
-const tracker = require('../../assets/js/playtime-tracker.js');
+const tracker = require('../../features/playtime-tracker_pratikadamas/feature.js');
 
 test('ArcadePlaytimeTracker exports required API methods and constants', () => {
   assert.equal(tracker.STORAGE_KEY, 'arcadeverse_playtime_pref');
@@ -88,8 +88,8 @@ test('Ensures zero Unicode emojis across all playtime-tracker files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/playtime-tracker.js',
-    'assets/css/playtime-tracker.css',
+    'features/playtime-tracker_pratikadamas/feature.js',
+    'features/playtime-tracker_pratikadamas/feature.css',
     'scripts/tests/test-playtime-tracker.js'
   ];
 

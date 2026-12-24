@@ -19,7 +19,7 @@ test("launching a game names the frame after it", () => {
 });
 
 test("comparison frames are named", () => {
-  const source = read("assets/js/game-comparison.js");
+  const source = read("features/game-comparison_Babin123456/feature.js");
   const frames = source.match(/<iframe id="compare-iframe-[12]"[^\n]*/g);
   assert.strictEqual(frames.length, 2);
   frames.forEach((frame) => assert.match(frame, /title="[^\n]*ArcadeVerse Game"/));

@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var scs = require('../../assets/js/sticky-catalog-subbar.js');
+var scs = require('../../features/sticky-catalog-subbar_pratikadamas/feature.js');
 
 test('formatMatchSummary handles 0, 1, and N pluralization accurately', function () {
   var zeroRes = scs.formatMatchSummary(0, 24, 'Puzzle');
@@ -49,8 +49,8 @@ test('StickyCatalogSubbar toggles visibility on scroll threshold without layout 
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'sticky-catalog-subbar.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'sticky-catalog-subbar.css'),
+    path.join(__dirname, '../..', 'features', 'sticky-catalog-subbar_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'sticky-catalog-subbar_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-sticky-catalog-subbar.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

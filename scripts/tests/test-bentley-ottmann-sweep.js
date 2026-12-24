@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var bo = require('../../assets/js/bentley-ottmann-sweep.js');
+var bo = require('../../features/bentley-ottmann-sweep_pratikadamas/feature.js');
 
 function assertParity(segments, label) {
   var expected = bo.bruteForceIntersections(segments);
@@ -81,8 +81,8 @@ test('Disjoint parallel clusters yield 0 intersections and asymptotic speedup', 
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'bentley-ottmann-sweep.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'bentley-ottmann-sweep.css'),
+    path.join(__dirname, '../..', 'features', 'bentley-ottmann-sweep_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'bentley-ottmann-sweep_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-bentley-ottmann-sweep.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

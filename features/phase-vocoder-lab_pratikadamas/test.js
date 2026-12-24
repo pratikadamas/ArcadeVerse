@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var pv = require('../assets/js/phase-vocoder-lab.js');
+var pv = require('./feature.js');
 
 test('Radix-2 FFT/IFFT round-trip reconstruction accuracy (RMSE < 1e-6)', function () {
   var N = 512;
@@ -66,8 +66,8 @@ test('Phase Vocoder independent tempo stretch and pitch shift produce finite out
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'phase-vocoder-lab.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'phase-vocoder-lab.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-phase-vocoder-lab.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

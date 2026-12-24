@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const sc = require('../assets/js/a11y-sound-captions.js');
+const sc = require('./feature.js');
 
 function memoryStorage(initial) {
   const data = Object.assign({}, initial);
@@ -79,7 +79,7 @@ test('toggle persistence round-trips and survives broken storage', () => {
 
 test('sound captions files contain no emojis', () => {
   const emoji = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
-  ['assets/js/a11y-sound-captions.js', 'assets/css/a11y-sound-captions.css', 'scripts/test-a11y-sound-captions.js'].forEach((rel) => {
+  ['features/a11y-sound-captions_chanchall26/feature.js', 'features/a11y-sound-captions_chanchall26/feature.css', 'scripts/test-a11y-sound-captions.js'].forEach((rel) => {
     assert.equal(emoji.test(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8')), false, rel);
   });
 });

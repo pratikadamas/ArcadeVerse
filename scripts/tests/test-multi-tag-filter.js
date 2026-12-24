@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const mtf = require('../../assets/js/multi-tag-filter.js');
+const mtf = require('../../features/multi-tag-filter_pratikadamas/feature.js');
 
 const SAMPLE_GAMES = [
   { id: 'g1', title: 'Chess Arena', category: 'Strategy', tags: ['multiplayer', 'puzzle', 'board'] },
@@ -77,8 +77,8 @@ test('Ensures zero Unicode emojis across all multi-tag-filter files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/multi-tag-filter.js',
-    'assets/css/multi-tag-filter.css',
+    'features/multi-tag-filter_pratikadamas/feature.js',
+    'features/multi-tag-filter_pratikadamas/feature.css',
     'scripts/tests/test-multi-tag-filter.js'
   ];
 

@@ -14,7 +14,7 @@ test("card-flip-manual.css enables preserve-3d and overflow visible on flipped c
 });
 
 test("play-milestones.css offsets milestone badges below top-left category pills", () => {
-  const css = read("assets/css/play-milestones.css");
+  const css = read("features/play-milestones_pratikadamas/feature.css");
   assert.ok(css.includes(".milestone-badge"), "Expected .milestone-badge rule");
   assert.ok(css.includes("top: 2.75rem"), "Expected vertical offset to prevent overlap");
 });

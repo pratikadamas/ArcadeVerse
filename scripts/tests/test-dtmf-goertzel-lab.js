@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var dtmf = require('../../assets/js/dtmf-goertzel-lab.js');
+var dtmf = require('../../features/dtmf-goertzel-lab_pratikadamas/feature.js');
 
 var ALL_DIGITS = ['1', '2', '3', 'A', '4', '5', '6', 'B', '7', '8', '9', 'C', '*', '0', '#', 'D'];
 
@@ -62,8 +62,8 @@ test('Silence and broadband white noise false-positive rejection', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'dtmf-goertzel-lab.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'dtmf-goertzel-lab.css'),
+    path.join(__dirname, '../..', 'features', 'dtmf-goertzel-lab_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'dtmf-goertzel-lab_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-dtmf-goertzel-lab.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

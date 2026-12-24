@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const crtTransitions = require('../assets/js/crt-page-transitions.js');
+const crtTransitions = require('./feature.js');
 
 test('ArcadeCrtTransitions exports all required API methods and constants', () => {
   assert.ok(crtTransitions.TRANSITION_DURATION_MS <= 300, 'Transition must adhere to <= 300ms cap');
@@ -58,7 +58,7 @@ test('shouldBypassTransition respects modifier keys, non-primary mouse buttons, 
 });
 
 test('CSS stylesheet defines CRT shutdown, power-on keyframes, and prefers-reduced-motion fallback', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../assets/css/crt-page-transitions.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, './feature.css'), 'utf8');
   assert.ok(css.includes('@keyframes crt-tube-shutdown'));
   assert.ok(css.includes('@keyframes crt-tube-poweron'));
   assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'));
@@ -69,8 +69,8 @@ test('Ensures zero Unicode emojis across all CRT transition files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/crt-page-transitions.js',
-    'assets/css/crt-page-transitions.css',
+    'features/crt-page-transitions_pratikadamas/feature.js',
+    'features/crt-page-transitions_pratikadamas/feature.css',
     'scripts/test-crt-page-transitions.js'
   ];
 

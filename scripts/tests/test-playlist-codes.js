@@ -23,7 +23,7 @@ function setup() {
     CustomEvent: class { constructor(type) { this.type = type; } },
     GAMES_REGISTRY: [{ id: 'one' }, { id: 'two' }]
   };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../assets/js/playlist-manager.js'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../features/playlist-manager_Babin123456/feature.js'), 'utf8'), context);
   return { manager: context.window.ArcadePlaylists, saved,
     failStorage() { failStorage = true; }, updates: () => updates };
 }

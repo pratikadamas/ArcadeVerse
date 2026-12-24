@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var engine = require('../assets/js/verlet-softbody-gas.js');
+var engine = require('./feature.js');
 
 test('Shoelace signed polygon area exactness on rectangles and circles', function () {
   // 100x50 rectangle clockwise
@@ -145,8 +145,8 @@ test('NaN and blowup clamping under extreme compression', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'verlet-softbody-gas.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'verlet-softbody-gas.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-verlet-softbody-gas.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

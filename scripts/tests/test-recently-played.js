@@ -20,7 +20,7 @@ function createMockStorage() {
 
 global.localStorage = createMockStorage();
 
-const ArcadeRecent = require('../../assets/js/recently-played.js');
+const ArcadeRecent = require('../../features/recently-played_Babin123456/feature.js');
 
 test('ArcadeRecent exports required API methods and constants', () => {
   assert.equal(ArcadeRecent.STORAGE_KEY, 'arcadeverse_recent_games');
@@ -74,8 +74,8 @@ test('Ensures zero Unicode emojis across all recently-played files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/recently-played.js',
-    'assets/css/recently-played.css',
+    'features/recently-played_Babin123456/feature.js',
+    'features/recently-played_Babin123456/feature.css',
     'scripts/tests/test-recently-played.js'
   ];
 

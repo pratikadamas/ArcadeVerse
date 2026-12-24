@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var ta = require('../../assets/js/tube-amp-waveshaper.js');
+var ta = require('../../features/tube-amp-waveshaper_pratikadamas/feature.js');
 
 test('Asymmetric triode curve generates measurable H2 even harmonic while symmetric diode produces odd-only', function () {
   var sym = ta.analyzeHarmonicsDFT('diode', 6.0, 256);
@@ -50,8 +50,8 @@ test('Karplus-Strong string buffer generates decaying finite audio samples', fun
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'tube-amp-waveshaper.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'tube-amp-waveshaper.css'),
+    path.join(__dirname, '../..', 'features', 'tube-amp-waveshaper_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'tube-amp-waveshaper_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-tube-amp-waveshaper.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

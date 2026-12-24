@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var uf = require('../../assets/js/unplayed-filter.js');
+var uf = require('../../features/unplayed-filter_pratikadamas/feature.js');
 
 var SAMPLE_GAMES = [
   { id: 'snake', title: 'Snake' },
@@ -54,8 +54,8 @@ test('readPlayedGameIds reads arcadeverse_game_plays_* keys from storage', funct
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'unplayed-filter.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'unplayed-filter.css'),
+    path.join(__dirname, '../..', 'features', 'unplayed-filter_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'unplayed-filter_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-unplayed-filter.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

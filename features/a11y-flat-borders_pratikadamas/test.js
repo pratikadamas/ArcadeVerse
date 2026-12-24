@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var afb = require('../assets/js/a11y-flat-borders.js');
+var afb = require('./feature.js');
 
 function createMockEnv(initialSaved) {
   var classes = {};
@@ -70,8 +70,8 @@ test('localStorage persistence across sessions', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'a11y-flat-borders.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'a11y-flat-borders.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-a11y-flat-borders.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

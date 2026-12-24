@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var sc = require('../assets/js/seam-carving-dp.js');
+var sc = require('./feature.js');
 
 function makeBuffer(w, h, fillFn) {
   var data = new Uint8ClampedArray(w * h * 4);
@@ -104,8 +104,8 @@ test('Keep and Remove protection masks steer seam away from protected region', f
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'seam-carving-dp.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'seam-carving-dp.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-seam-carving-dp.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

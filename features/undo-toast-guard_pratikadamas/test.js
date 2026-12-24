@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var utg = require('../assets/js/undo-toast-guard.js');
+var utg = require('./feature.js');
 
 function createMockTimers() {
   var nextId = 1;
@@ -117,8 +117,8 @@ test('Overlapping destructive action flushes previous pending commit safely', fu
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'undo-toast-guard.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'undo-toast-guard.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-undo-toast-guard.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

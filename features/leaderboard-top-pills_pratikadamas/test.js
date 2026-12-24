@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var ltp = require('../assets/js/leaderboard-top-pills.js');
+var ltp = require('./feature.js');
 
 function makeEntries(count) {
   var out = [];
@@ -59,8 +59,8 @@ test('Persistence round-trip via localStorage interface', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'leaderboard-top-pills.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'leaderboard-top-pills.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-leaderboard-top-pills.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

@@ -20,7 +20,7 @@ function createMockStorage() {
 
 global.localStorage = createMockStorage();
 
-const viewToggle = require('../../assets/js/catalog-view-toggle.js');
+const viewToggle = require('../../features/catalog-view-toggle_pratikadamas/feature.js');
 
 function createMockClassList() {
   const set = new Set();
@@ -73,7 +73,7 @@ test('normalizeMode falls back cleanly to grid for invalid values', () => {
 });
 
 test('CSS stylesheet defines .catalog-list-mode compact row layout', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../../assets/css/catalog-view-toggle.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../../features/catalog-view-toggle_pratikadamas/feature.css'), 'utf8');
   assert.ok(css.includes('#games-grid.catalog-list-mode'));
   assert.ok(css.includes('grid-template-columns'));
 });
@@ -82,8 +82,8 @@ test('Ensures zero Unicode emojis across all catalog-view-toggle files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/catalog-view-toggle.js',
-    'assets/css/catalog-view-toggle.css',
+    'features/catalog-view-toggle_pratikadamas/feature.js',
+    'features/catalog-view-toggle_pratikadamas/feature.css',
     'scripts/tests/test-catalog-view-toggle.js'
   ];
 

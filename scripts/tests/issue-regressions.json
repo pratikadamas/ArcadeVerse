@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 270,
+  "count": 269,
   "entries": [
     {
       "id": "test-a11y-hub-polish-4513.js",
@@ -176,7 +176,7 @@
       "issue": 4304,
       "family": "css",
       "targetFiles": [
-        "assets/css/audio-resume-banner.css"
+        "features/audio-resume-banner_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -224,7 +224,7 @@
       "issue": 4308,
       "family": "css",
       "targetFiles": [
-        "assets/css/card-hover-sound.css"
+        "features/card-hover-sound_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -236,7 +236,7 @@
       "issue": 4309,
       "family": "css",
       "targetFiles": [
-        "assets/css/card-preview-popover.css"
+        "features/card-preview-popover_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -260,7 +260,7 @@
       "issue": 4311,
       "family": "css",
       "targetFiles": [
-        "assets/css/catalog-duration-sort.css"
+        "features/catalog-duration-sort_chanchall26/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -334,8 +334,8 @@
       "issue": 4317,
       "family": "css",
       "targetFiles": [
-        "assets/css/bentley-ottmann-sweep.css",
-        "assets/css/delaunay-bowyer-watson.css"
+        "features/bentley-ottmann-sweep_pratikadamas/feature.css",
+        "features/delaunay-bowyer-watson_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -361,7 +361,7 @@
       "family": "css",
       "targetFiles": [
         "assets/standalone/css/cloth-physics.css",
-        "assets/css/audio-resume-banner.css"
+        "features/audio-resume-banner_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -373,7 +373,7 @@
       "issue": 4320,
       "family": "css",
       "targetFiles": [
-        "assets/css/a11y-flat-borders.css",
+        "features/a11y-flat-borders_pratikadamas/feature.css",
         "assets/standalone/css/barnes-hut-galaxy.css"
       ],
       "requireIssueMarker": true,
@@ -386,7 +386,7 @@
       "issue": 4321,
       "family": "css",
       "targetFiles": [
-        "assets/css/catalog-view-toggle.css"
+        "features/catalog-view-toggle_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -398,7 +398,7 @@
       "issue": 4322,
       "family": "css",
       "targetFiles": [
-        "assets/css/modal-fullscreen.css"
+        "features/modal-fullscreen_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -472,7 +472,7 @@
       "family": "css",
       "targetFiles": [
         "assets/standalone/css/favorite-animation.css",
-        "assets/css/leaderboard-jump-me.css"
+        "features/leaderboard-jump-me_Babin123456/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -800,7 +800,7 @@
       "issue": 4335,
       "family": "issue",
       "targetFiles": [
-        "assets/css/gist-cloud-sync.css",
+        "features/gist-cloud-sync_PratikGiri/feature.css",
         "assets/standalone/css/theater-dimmer.css"
       ],
       "requireIssueMarker": true,
@@ -827,7 +827,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/theme-vector-green.css",
-        "assets/css/ascii-art-converter.css"
+        "features/ascii-art-converter_PratikGiri/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -904,9 +904,9 @@
       "issue": 4343,
       "family": "issue",
       "targetFiles": [
-        "assets/css/game-ratings.css",
+        "features/game-ratings_Babin123456/feature.css",
         "assets/css/game-screenshot.css",
-        "assets/css/trophy-card.css"
+        "features/trophy-card_Babin123456/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -933,8 +933,8 @@
       "family": "special",
       "targetFiles": [
         "assets/css/leaderboard.css",
-        "assets/css/leaderboard-jump-me.css",
-        "assets/css/undo-toast-guard.css"
+        "features/leaderboard-jump-me_Babin123456/feature.css",
+        "features/undo-toast-guard_pratikadamas/feature.css"
       ],
       "perFileMustInclude": [
         "prefers-reduced-motion: reduce",
@@ -963,7 +963,7 @@
       "issue": 4347,
       "family": "issue",
       "targetFiles": [
-        "assets/js/a11y-reading-ruler.js",
+        "features/a11y-reading-ruler_chanchall26/feature.js",
         "assets/standalone/js/modal-fps-badge.js"
       ],
       "requireIssueMarker": true,
@@ -976,7 +976,7 @@
       "issue": 4348,
       "family": "issue",
       "targetFiles": [
-        "assets/js/arcade-gamepad.js",
+        "features/arcade-gamepad_Babin123456/feature.js",
         "assets/standalone/js/hold-to-reset-guard.js"
       ],
       "requireIssueMarker": true,
@@ -1003,7 +1003,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/standalone/js/led-marquee-signage.js",
-        "assets/js/morse-code-audio-keyer.js"
+        "features/morse-code-audio-keyer_divyanshAgarwal123/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -1268,7 +1268,7 @@
       "issue": 4371,
       "family": "issue",
       "targetFiles": [
-        "assets/js/gist-cloud-sync.js"
+        "features/gist-cloud-sync_PratikGiri/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1281,7 +1281,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/js/leaderboard.js",
-        "assets/js/trophy-card.js"
+        "features/trophy-card_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1333,7 +1333,7 @@
       "issue": 4376,
       "family": "issue",
       "targetFiles": [
-        "assets/js/ascii-art-converter.js",
+        "features/ascii-art-converter_PratikGiri/feature.js",
         "assets/standalone/js/theme-css-export.js"
       ],
       "requireIssueMarker": true,
@@ -1372,7 +1372,7 @@
       "issue": 4379,
       "family": "issue",
       "targetFiles": [
-        "assets/js/arcade-audio.js"
+        "features/arcade-audio_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1385,7 +1385,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/js/card-flip-manual.js",
-        "assets/js/card-hover-sound.js"
+        "features/card-hover-sound_pratikadamas/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1397,8 +1397,8 @@
       "issue": 4381,
       "family": "issue",
       "targetFiles": [
-        "assets/js/roulette-picker.js",
-        "assets/js/slot-reel.js"
+        "features/roulette-picker_pratikadamas/feature.js",
+        "features/slot-reel_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1512,7 +1512,7 @@
       "issue": 4390,
       "family": "issue",
       "targetFiles": [
-        "assets/js/a11y-reading-ruler.js"
+        "features/a11y-reading-ruler_chanchall26/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1560,7 +1560,7 @@
       "issue": 4394,
       "family": "issue",
       "targetFiles": [
-        "assets/js/json-structural-diff.js"
+        "features/json-structural-diff_pratikadamas/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1665,11 +1665,11 @@
       ],
       "mustInclude": [
         "getMonth() === 9",
-        "assets/css/halloween.css?v=20261103",
+        "features/halloween_DebasmitaBose0/feature.css?v=20261103",
         "localStorage.getItem(\"arcadeverse_seasonal\")"
       ],
       "mustNotMatchRegex": [
-        "<link[^>]+href=\"assets\\/css\\/halloween\\.css[^\"]*\""
+        "<link[^>]+href=\"features\\/halloween_DebasmitaBose0\\/feature\\.css[^\"]*\""
       ]
     },
     {
@@ -1716,7 +1716,7 @@
       "uniqueHeadStylesheets": true,
       "exactRegexCounts": [
         {
-          "pattern": "href=\"assets\\/css\\/card-quickpeek\\.css\"",
+          "pattern": "href=\"features\\/card-quickpeek_KhushiShah\\/feature\\.css\"",
           "count": 1
         }
       ]
@@ -2014,8 +2014,8 @@
       "issue": 4500,
       "family": "special",
       "targetFiles": [
-        "assets/css/modal-fullscreen.css",
-        "assets/css/theater-mode.css"
+        "features/modal-fullscreen_pratikadamas/feature.css",
+        "features/theater-mode_KhushiShah/feature.css"
       ],
       "mustInclude": [
         ".game-modal-header",
@@ -2082,7 +2082,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/style.css",
-        "assets/css/gravitational-lensing-canvas.css"
+        "features/gravitational-lensing-canvas_divyanshAgarwal123/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2147,8 +2147,8 @@
       "issue": 4510,
       "family": "issue",
       "targetFiles": [
-        "assets/css/gravitational-lensing-canvas.css",
-        "assets/js/gravitational-lensing-canvas.js"
+        "features/gravitational-lensing-canvas_divyanshAgarwal123/feature.css",
+        "features/gravitational-lensing-canvas_divyanshAgarwal123/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2181,8 +2181,8 @@
       "issue": 4516,
       "family": "issue",
       "targetFiles": [
-        "assets/css/roulette-picker.css",
-        "assets/js/roulette-picker.js"
+        "features/roulette-picker_pratikadamas/feature.css",
+        "features/roulette-picker_pratikadamas/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2193,8 +2193,8 @@
       "issue": 4517,
       "family": "issue",
       "targetFiles": [
-        "assets/css/card-preview-popover.css",
-        "assets/js/card-preview-popover.js"
+        "features/card-preview-popover_pratikadamas/feature.css",
+        "features/card-preview-popover_pratikadamas/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2205,10 +2205,10 @@
       "issue": 4518,
       "family": "issue",
       "targetFiles": [
-        "assets/css/card-quickpeek.css",
-        "assets/js/card-quickpeek.js",
-        "assets/css/keyboard-shortcuts.css",
-        "assets/js/keyboard-shortcuts.js"
+        "features/card-quickpeek_KhushiShah/feature.css",
+        "features/card-quickpeek_KhushiShah/feature.js",
+        "features/keyboard-shortcuts_Babin123456/feature.css",
+        "features/keyboard-shortcuts_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2219,10 +2219,10 @@
       "issue": 4519,
       "family": "issue",
       "targetFiles": [
-        "assets/css/recently-played.css",
-        "assets/js/recently-played.js",
-        "assets/css/play-milestones.css",
-        "assets/js/play-milestones.js"
+        "features/recently-played_Babin123456/feature.css",
+        "features/recently-played_Babin123456/feature.js",
+        "features/play-milestones_pratikadamas/feature.css",
+        "features/play-milestones_pratikadamas/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2233,8 +2233,8 @@
       "issue": 4520,
       "family": "issue",
       "targetFiles": [
-        "assets/css/catalog-view-toggle.css",
-        "assets/js/catalog-view-toggle.js"
+        "features/catalog-view-toggle_pratikadamas/feature.css",
+        "features/catalog-view-toggle_pratikadamas/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2245,9 +2245,9 @@
       "issue": 4521,
       "family": "issue",
       "targetFiles": [
-        "assets/css/playlist-share-engine.css",
-        "assets/js/playlist-share-engine.js",
-        "assets/js/playlist-manager.js"
+        "features/playlist-share-engine_pratikadamas/feature.css",
+        "features/playlist-share-engine_pratikadamas/feature.js",
+        "features/playlist-manager_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2258,8 +2258,8 @@
       "issue": 4522,
       "family": "issue",
       "targetFiles": [
-        "assets/css/gist-cloud-sync.css",
-        "assets/css/hardware-arcade-bridge.css"
+        "features/gist-cloud-sync_PratikGiri/feature.css",
+        "features/hardware-arcade-bridge_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2282,8 +2282,8 @@
       "issue": 4524,
       "family": "issue",
       "targetFiles": [
-        "assets/css/halloween.css",
-        "assets/js/halloween.js"
+        "features/halloween_DebasmitaBose0/feature.css",
+        "features/halloween_DebasmitaBose0/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2294,10 +2294,10 @@
       "issue": 4525,
       "family": "issue",
       "targetFiles": [
-        "assets/css/otomata-grid-synth.css",
-        "assets/css/sidechain-compressor-lab.css",
-        "assets/css/phase-vocoder-lab.css",
-        "assets/css/jazz-voicing-rhodes.css"
+        "features/otomata-grid-synth_pratikadamas/feature.css",
+        "features/sidechain-compressor-lab_pratikadamas/feature.css",
+        "features/phase-vocoder-lab_pratikadamas/feature.css",
+        "features/jazz-voicing-rhodes_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2308,34 +2308,14 @@
       "issue": 4526,
       "family": "issue",
       "targetFiles": [
-        "assets/css/apollonian-gasket-studio.css",
-        "assets/css/delaunay-bowyer-watson.css",
-        "assets/css/bentley-ottmann-sweep.css",
-        "assets/css/kdtree-knn-lab.css"
+        "features/apollonian-gasket-studio_pratikadamas/feature.css",
+        "features/delaunay-bowyer-watson_pratikadamas/feature.css",
+        "features/bentley-ottmann-sweep_pratikadamas/feature.css",
+        "features/kdtree-knn-lab_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
       "checkNoDebugger": false
-    },
-    {
-      "id": "test-issue-4527.js",
-      "issue": 4527,
-      "family": "special",
-      "targetFiles": [
-        "assets/labs/lensing.html",
-        "assets/labs/morse.html",
-        "assets/labs/pe-coff-inspector.html"
-      ],
-      "perFileMustInclude": [
-        "href=\"../../index.html\"",
-        "Back to ArcadeVerse",
-        "localStorage.getItem(\"arcadeverse_theme\")",
-        "setAttribute(\"data-theme\", theme)",
-        "[data-theme=\"light\"] .av-lab-topbar"
-      ],
-      "mustNotMatchRegex": [
-        "cdn\\.jsdelivr\\.net|unpkg\\.com|cdnjs\\.cloudflare\\.com"
-      ]
     },
     {
       "id": "test-issue-4528.js",
@@ -2354,10 +2334,10 @@
       "issue": 4529,
       "family": "issue",
       "targetFiles": [
-        "assets/css/pause-banner-veil.css",
-        "assets/js/pause-banner-veil.js",
-        "assets/css/a11y-sound-captions.css",
-        "assets/js/a11y-sound-captions.js"
+        "features/pause-banner-veil_Babin123456/feature.css",
+        "features/pause-banner-veil_Babin123456/feature.js",
+        "features/a11y-sound-captions_chanchall26/feature.css",
+        "features/a11y-sound-captions_chanchall26/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2368,10 +2348,10 @@
       "issue": 4530,
       "family": "issue",
       "targetFiles": [
-        "assets/css/game-ratings.css",
-        "assets/js/game-ratings.js",
-        "assets/css/trophy-card.css",
-        "assets/js/trophy-card.js"
+        "features/game-ratings_Babin123456/feature.css",
+        "features/game-ratings_Babin123456/feature.js",
+        "features/trophy-card_Babin123456/feature.css",
+        "features/trophy-card_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2407,8 +2387,8 @@
       "issue": 4533,
       "family": "issue",
       "targetFiles": [
-        "assets/js/crt-page-transitions.js",
-        "assets/css/crt-page-transitions.css"
+        "features/crt-page-transitions_pratikadamas/feature.js",
+        "features/crt-page-transitions_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2432,8 +2412,8 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/style.css",
-        "assets/css/search-clear-btn.css",
-        "assets/js/search-clear-btn.js"
+        "features/search-clear-btn_pratikadamas/feature.css",
+        "features/search-clear-btn_pratikadamas/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -2497,8 +2477,8 @@
       "issue": 4746,
       "family": "issue",
       "targetFiles": [
-        "assets/css/apollonian-gasket-studio.css",
-        "assets/css/dtmf-goertzel-lab.css"
+        "features/apollonian-gasket-studio_pratikadamas/feature.css",
+        "features/dtmf-goertzel-lab_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2510,7 +2490,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/daily-challenge.css",
-        "assets/css/play-milestones.css"
+        "features/play-milestones_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2521,8 +2501,8 @@
       "issue": 4748,
       "family": "issue",
       "targetFiles": [
-        "assets/css/hardware-arcade-bridge.css",
-        "assets/css/pause-banner-veil.css"
+        "features/hardware-arcade-bridge_pratikadamas/feature.css",
+        "features/pause-banner-veil_Babin123456/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2533,8 +2513,8 @@
       "issue": 4749,
       "family": "issue",
       "targetFiles": [
-        "assets/css/jazz-voicing-rhodes.css",
-        "assets/css/json-structural-diff.css"
+        "features/jazz-voicing-rhodes_pratikadamas/feature.css",
+        "features/json-structural-diff_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2545,8 +2525,8 @@
       "issue": 4750,
       "family": "issue",
       "targetFiles": [
-        "assets/css/kdtree-knn-lab.css",
-        "assets/css/midside-goniometer.css"
+        "features/kdtree-knn-lab_pratikadamas/feature.css",
+        "features/midside-goniometer_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2557,8 +2537,8 @@
       "issue": 4751,
       "family": "issue",
       "targetFiles": [
-        "assets/css/otomata-grid-synth.css",
-        "assets/css/pendulum-harmonic-chimes.css"
+        "features/otomata-grid-synth_pratikadamas/feature.css",
+        "features/pendulum-harmonic-chimes_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2569,8 +2549,8 @@
       "issue": 4752,
       "family": "issue",
       "targetFiles": [
-        "assets/css/phase-vocoder-lab.css",
-        "assets/css/playlist-share-engine.css"
+        "features/phase-vocoder-lab_pratikadamas/feature.css",
+        "features/playlist-share-engine_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2581,8 +2561,8 @@
       "issue": 4753,
       "family": "issue",
       "targetFiles": [
-        "assets/css/poisson-stipple-lab.css",
-        "assets/css/roulette-picker.css"
+        "features/poisson-stipple-lab_pratikadamas/feature.css",
+        "features/roulette-picker_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2593,8 +2573,8 @@
       "issue": 4754,
       "family": "issue",
       "targetFiles": [
-        "assets/css/sdf-raymarch-stepper.css",
-        "assets/css/seam-carving-dp.css"
+        "features/sdf-raymarch-stepper_pratikadamas/feature.css",
+        "features/seam-carving-dp_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2605,8 +2585,8 @@
       "issue": 4755,
       "family": "issue",
       "targetFiles": [
-        "assets/css/sidechain-compressor-lab.css",
-        "assets/css/spur-gear-kinematics.css"
+        "features/sidechain-compressor-lab_pratikadamas/feature.css",
+        "features/spur-gear-kinematics_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2617,8 +2597,8 @@
       "issue": 4756,
       "family": "issue",
       "targetFiles": [
-        "assets/css/sticky-catalog-subbar.css",
-        "assets/css/trophy-card.css"
+        "features/sticky-catalog-subbar_pratikadamas/feature.css",
+        "features/trophy-card_Babin123456/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2641,8 +2621,8 @@
       "issue": 4758,
       "family": "issue",
       "targetFiles": [
-        "assets/css/tube-amp-waveshaper.css",
-        "assets/css/verlet-softbody-gas.css"
+        "features/tube-amp-waveshaper_pratikadamas/feature.css",
+        "features/verlet-softbody-gas_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2653,8 +2633,8 @@
       "issue": 4759,
       "family": "issue",
       "targetFiles": [
-        "assets/css/apollonian-gasket-studio.css",
-        "assets/css/bentley-ottmann-sweep.css"
+        "features/apollonian-gasket-studio_pratikadamas/feature.css",
+        "features/bentley-ottmann-sweep_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2665,8 +2645,8 @@
       "issue": 4760,
       "family": "issue",
       "targetFiles": [
-        "assets/css/badge-color-studio.css",
-        "assets/css/controls-tooltip-pill.css"
+        "features/badge-color-studio_pratikadamas/feature.css",
+        "features/controls-tooltip-pill_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2689,8 +2669,8 @@
       "issue": 4762,
       "family": "issue",
       "targetFiles": [
-        "assets/css/delaunay-bowyer-watson.css",
-        "assets/css/kdtree-knn-lab.css"
+        "features/delaunay-bowyer-watson_pratikadamas/feature.css",
+        "features/kdtree-knn-lab_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2701,8 +2681,8 @@
       "issue": 4763,
       "family": "issue",
       "targetFiles": [
-        "assets/css/difficulty-filter.css",
-        "assets/css/input-mode-facet.css"
+        "features/difficulty-filter_pratikadamas/feature.css",
+        "features/input-mode-facet_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2713,8 +2693,8 @@
       "issue": 4764,
       "family": "issue",
       "targetFiles": [
-        "assets/css/dtmf-goertzel-lab.css",
-        "assets/css/phase-vocoder-lab.css"
+        "features/dtmf-goertzel-lab_pratikadamas/feature.css",
+        "features/phase-vocoder-lab_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2726,7 +2706,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/empty-search-state.css",
-        "assets/css/footer-trivia-ticker.css"
+        "features/footer-trivia-ticker_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2738,7 +2718,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/game-screenshot.css",
-        "assets/css/playtime-tracker.css"
+        "features/playtime-tracker_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2749,8 +2729,8 @@
       "issue": 4767,
       "family": "issue",
       "targetFiles": [
-        "assets/css/hardware-arcade-bridge.css",
-        "assets/css/modal-session-timer.css"
+        "features/hardware-arcade-bridge_pratikadamas/feature.css",
+        "features/modal-session-timer_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2761,8 +2741,8 @@
       "issue": 4768,
       "family": "issue",
       "targetFiles": [
-        "assets/css/hero-spotlight-carousel.css",
-        "assets/css/leaderboard-jump-me.css"
+        "features/hero-spotlight-carousel_pratikadamas/feature.css",
+        "features/leaderboard-jump-me_Babin123456/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2773,8 +2753,8 @@
       "issue": 4769,
       "family": "issue",
       "targetFiles": [
-        "assets/css/jazz-voicing-rhodes.css",
-        "assets/css/otomata-grid-synth.css"
+        "features/jazz-voicing-rhodes_pratikadamas/feature.css",
+        "features/otomata-grid-synth_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2785,8 +2765,8 @@
       "issue": 4770,
       "family": "issue",
       "targetFiles": [
-        "assets/css/json-structural-diff.css",
-        "assets/css/playlist-share-engine.css"
+        "features/json-structural-diff_pratikadamas/feature.css",
+        "features/playlist-share-engine_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2797,8 +2777,8 @@
       "issue": 4771,
       "family": "issue",
       "targetFiles": [
-        "assets/css/a11y-focus-ring.css",
-        "assets/css/a11y-sound-captions.css"
+        "features/a11y-focus-ring_Babin123456/feature.css",
+        "features/a11y-sound-captions_chanchall26/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2809,8 +2789,8 @@
       "issue": 4772,
       "family": "issue",
       "targetFiles": [
-        "assets/css/arcade-ticket-dispenser.css",
-        "assets/css/arcade-token-dispenser.css"
+        "features/arcade-ticket-dispenser_divyanshAgarwal123/feature.css",
+        "features/arcade-token-dispenser_divyanshAgarwal123/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2821,8 +2801,8 @@
       "issue": 4773,
       "family": "issue",
       "targetFiles": [
-        "assets/css/arcade-wallpaper-generator.css",
-        "assets/css/dev-asset-auditor.css"
+        "features/arcade-wallpaper-generator_divyanshAgarwal123/feature.css",
+        "features/dev-asset-auditor_divyanshAgarwal123/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2833,8 +2813,8 @@
       "issue": 4774,
       "family": "issue",
       "targetFiles": [
-        "assets/css/badge-color-studio.css",
-        "assets/css/catalog-new-batch-pill.css"
+        "features/badge-color-studio_pratikadamas/feature.css",
+        "features/catalog-new-batch-pill_chanchall26/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2845,8 +2825,8 @@
       "issue": 4775,
       "family": "issue",
       "targetFiles": [
-        "assets/css/chaotic-billiard-poincare.css",
-        "assets/css/halbach-field-solver.css"
+        "features/chaotic-billiard-poincare_pratikadamas/feature.css",
+        "features/halbach-field-solver_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2857,8 +2837,8 @@
       "issue": 4776,
       "family": "issue",
       "targetFiles": [
-        "assets/css/clothoid-track-builder.css",
-        "assets/css/gravitational-lensing-canvas.css"
+        "features/clothoid-track-builder_pratikadamas/feature.css",
+        "features/gravitational-lensing-canvas_divyanshAgarwal123/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2869,8 +2849,8 @@
       "issue": 4777,
       "family": "issue",
       "targetFiles": [
-        "assets/css/controls-tooltip-pill.css",
-        "assets/css/pause-banner-veil.css"
+        "features/controls-tooltip-pill_pratikadamas/feature.css",
+        "features/pause-banner-veil_Babin123456/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2893,8 +2873,8 @@
       "issue": 4779,
       "family": "issue",
       "targetFiles": [
-        "assets/css/crt-page-transitions.css",
-        "assets/css/photosensitive-flash-cap.css"
+        "features/crt-page-transitions_pratikadamas/feature.css",
+        "features/photosensitive-flash-cap_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2905,8 +2885,8 @@
       "issue": 4780,
       "family": "issue",
       "targetFiles": [
-        "assets/css/difficulty-filter.css",
-        "assets/css/input-mode-facet.css"
+        "features/difficulty-filter_pratikadamas/feature.css",
+        "features/input-mode-facet_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2918,7 +2898,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/empty-search-state.css",
-        "assets/css/footer-trivia-ticker.css"
+        "features/footer-trivia-ticker_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2930,7 +2910,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/game-screenshot.css",
-        "assets/css/modal-session-timer.css"
+        "features/modal-session-timer_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2941,8 +2921,8 @@
       "issue": 4783,
       "family": "issue",
       "targetFiles": [
-        "assets/css/genre-coverage-meter.css",
-        "assets/css/hero-spotlight-carousel.css"
+        "features/genre-coverage-meter_pratikadamas/feature.css",
+        "features/hero-spotlight-carousel_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2953,8 +2933,8 @@
       "issue": 4784,
       "family": "issue",
       "targetFiles": [
-        "assets/css/hardware-arcade-bridge.css",
-        "assets/css/multi-tag-filter.css"
+        "features/hardware-arcade-bridge_pratikadamas/feature.css",
+        "features/multi-tag-filter_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2965,8 +2945,8 @@
       "issue": 4785,
       "family": "issue",
       "targetFiles": [
-        "assets/css/kd-tree-2d-debugger.css",
-        "assets/css/kdtree-knn-lab.css"
+        "features/kd-tree-2d-debugger_Babin123456/feature.css",
+        "features/kdtree-knn-lab_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2977,8 +2957,8 @@
       "issue": 4786,
       "family": "issue",
       "targetFiles": [
-        "assets/css/leaderboard-jump-me.css",
-        "assets/css/leaderboard-top-pills.css"
+        "features/leaderboard-jump-me_Babin123456/feature.css",
+        "features/leaderboard-top-pills_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -2989,8 +2969,8 @@
       "issue": 4787,
       "family": "issue",
       "targetFiles": [
-        "assets/css/left-handed-touch-flip.css",
-        "assets/css/pe-coff-inspector.css"
+        "features/left-handed-touch-flip_pratikadamas/feature.css",
+        "features/pe-coff-inspector_Babin123456/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -3001,8 +2981,8 @@
       "issue": 4788,
       "family": "issue",
       "targetFiles": [
-        "assets/css/morse-code-audio-keyer.css",
-        "assets/css/playlist-share-engine.css"
+        "features/morse-code-audio-keyer_divyanshAgarwal123/feature.css",
+        "features/playlist-share-engine_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -3025,8 +3005,8 @@
       "issue": 4790,
       "family": "issue",
       "targetFiles": [
-        "assets/css/apollonian-gasket-studio.css",
-        "assets/css/bentley-ottmann-sweep.css"
+        "features/apollonian-gasket-studio_pratikadamas/feature.css",
+        "features/bentley-ottmann-sweep_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -3037,7 +3017,7 @@
       "issue": 4791,
       "family": "issue",
       "targetFiles": [
-        "assets/css/badge-color-studio.css",
+        "features/badge-color-studio_pratikadamas/feature.css",
         "assets/css/game-screenshot.css"
       ],
       "requireIssueMarker": false,
@@ -3061,8 +3041,8 @@
       "issue": 4948,
       "family": "issue",
       "targetFiles": [
-        "assets/css/delaunay-bowyer-watson.css",
-        "assets/css/kdtree-knn-lab.css"
+        "features/delaunay-bowyer-watson_pratikadamas/feature.css",
+        "features/kdtree-knn-lab_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -3577,7 +3557,7 @@
       "issue": 4515,
       "family": "pr_named",
       "targetFiles": [
-        "assets/css/search-autocomplete.css"
+        "features/search-autocomplete_pratikadamas/feature.css"
       ],
       "requireIssueMarker": false,
       "checkNoCdn": false,
@@ -3654,7 +3634,7 @@
         "assets/css/a11y-engine.css",
         "assets/css/mobile-dock.css",
         "assets/css/style.css",
-        "assets/css/trophy-card.css",
+        "features/trophy-card_Babin123456/feature.css",
         "scripts/tests/test-zindex-css-scale.js"
       ],
       "requireIssueMarker": false,

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const badge = require('../../assets/js/last-visit-new-badge.js');
+const badge = require('../../features/last-visit-new-badge_arnavgoel17/feature.js');
 
 function createStorage(initial = {}) {
   const data = { ...initial };

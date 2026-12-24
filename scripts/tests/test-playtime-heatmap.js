@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
-const activity = require('../../assets/js/playtime-heatmap.js');
+const activity = require('../../features/playtime-heatmap_divyanshAgarwal123/feature.js');
 const now = new Date(2026, 10, 18, 12);
 function store(raw) {
   const data = new Map(raw === undefined ? [] : [[activity.key, raw]]);
@@ -31,7 +31,7 @@ test('builds exactly 52 weeks of unique local dates with future days marked', ()
   assert.equal(cells[0].date.getHours(), 12);
 });
 test('local-day calendar math survives year, leap-year and DST boundaries', () => {
-  const script = `const a=require(${JSON.stringify(require.resolve('../../assets/js/playtime-heatmap.js'))});
+  const script = `const a=require(${JSON.stringify(require.resolve('../../features/playtime-heatmap_divyanshAgarwal123/feature.js'))});
     for(const date of [new Date(2026,0,1,12),new Date(2024,2,10,12),new Date(2026,9,4,12)]){
       const c=a.calendar(date);if(c.length!==364||new Set(c.map(x=>x.key)).size!==364)process.exit(1);
       for(let i=1;i<c.length;i++){const d=c[i-1].date;const next=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12);if(a.dayKey(next)!==c[i].key)process.exit(2);}

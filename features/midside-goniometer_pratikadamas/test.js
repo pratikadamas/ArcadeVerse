@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var ms = require('../assets/js/midside-goniometer.js');
+var ms = require('./feature.js');
 
 test('M/S encode/decode exact invertibility: decode(encode(L, R)) == (L, R)', function () {
   var pairs = [
@@ -62,8 +62,8 @@ test('Stereo width scaling and solo Mid/Side invariants', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'midside-goniometer.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'midside-goniometer.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-midside-goniometer.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

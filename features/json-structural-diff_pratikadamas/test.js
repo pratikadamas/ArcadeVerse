@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const jsd = require('../assets/js/json-structural-diff.js');
+const jsd = require('./feature.js');
 
 test('Key-reordering invariance: identical objects with reordered keys produce 0 diffs', () => {
   const left = { a: 1, b: 2, nested: { x: true, y: [1, 2, 3] } };
@@ -98,8 +98,8 @@ test('Ensures zero Unicode emojis across all json-structural-diff files', () => 
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/json-structural-diff.js',
-    'assets/css/json-structural-diff.css',
+    'features/json-structural-diff_pratikadamas/feature.js',
+    'features/json-structural-diff_pratikadamas/feature.css',
     'scripts/test-json-structural-diff.js'
   ];
 

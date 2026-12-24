@@ -20,7 +20,7 @@ function createMockStorage() {
 
 global.localStorage = createMockStorage();
 
-const volumeHotkeys = require('../assets/js/volume-hotkeys.js');
+const volumeHotkeys = require('./feature.js');
 
 test('ArcadeVolumeHotkeys exports required API methods and constants', () => {
   assert.equal(volumeHotkeys.VOLUME_KEY, 'arcadeverse_master_volume');
@@ -87,8 +87,8 @@ test('Ensures zero Unicode emojis across all volume-hotkeys files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/volume-hotkeys.js',
-    'assets/css/volume-hotkeys.css',
+    'features/volume-hotkeys_pratikadamas/feature.js',
+    'features/volume-hotkeys_pratikadamas/feature.css',
     'scripts/test-volume-hotkeys.js'
   ];
 

@@ -7256,9 +7256,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Universal Virtual Touch Controller Loader (#517)
   if (typeof window !== 'undefined' && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches))) {
-    if (!document.querySelector('script[src*="virtual-controller.js"]')) {
+    if (!document.querySelector('script[src*="virtual-controller"]')) {
       const vcScript = document.createElement('script');
-      vcScript.src = 'assets/js/virtual-controller.js';
+      vcScript.src = 'features/virtual-controller_Babin123456/feature.js';
       document.body.appendChild(vcScript);
     }
   }
@@ -7336,9 +7336,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Universal Virtual Touch Controller Loader (#517)
   if (typeof window !== 'undefined' && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches))) {
-    if (!document.querySelector('script[src*="virtual-controller.js"]')) {
+    if (!document.querySelector('script[src*="virtual-controller"]')) {
       const vcScript = document.createElement('script');
-      vcScript.src = 'assets/js/virtual-controller.js';
+      vcScript.src = 'features/virtual-controller_Babin123456/feature.js';
       document.body.appendChild(vcScript);
     }
   }
@@ -7435,9 +7435,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Universal Virtual Touch Controller Loader (#517)
   if (typeof window !== 'undefined' && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches))) {
-    if (!document.querySelector('script[src*="virtual-controller.js"]')) {
+    if (!document.querySelector('script[src*="virtual-controller"]')) {
       const vcScript = document.createElement('script');
-      vcScript.src = 'assets/js/virtual-controller.js';
+      vcScript.src = 'features/virtual-controller_Babin123456/feature.js';
       document.body.appendChild(vcScript);
     }
   }

@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const diffFilter = require('../../assets/js/difficulty-filter.js');
+const diffFilter = require('../../features/difficulty-filter_pratikadamas/feature.js');
 
 const SAMPLE_GAMES = [
   { id: 'g1', title: 'Zen Clicker', category: 'Puzzle', difficulty: 'Easy', tags: ['casual'] },
@@ -72,7 +72,7 @@ test('setActiveDifficulty updates active tier state cleanly', () => {
 });
 
 test('CSS stylesheet defines distinct color accents for all four difficulty tiers', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../../assets/css/difficulty-filter.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../../features/difficulty-filter_pratikadamas/feature.css'), 'utf8');
   assert.ok(css.includes('[data-difficulty="casual"]'));
   assert.ok(css.includes('[data-difficulty="normal"]'));
   assert.ok(css.includes('[data-difficulty="hard"]'));
@@ -83,8 +83,8 @@ test('Ensures zero Unicode emojis across all difficulty-filter files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/difficulty-filter.js',
-    'assets/css/difficulty-filter.css',
+    'features/difficulty-filter_pratikadamas/feature.js',
+    'features/difficulty-filter_pratikadamas/feature.css',
     'scripts/tests/test-difficulty-filter.js'
   ];
 

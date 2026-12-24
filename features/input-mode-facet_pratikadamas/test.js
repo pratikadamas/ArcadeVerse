@@ -30,7 +30,7 @@ test('deterministic multi-facet intersection filtering (AND across control + sea
 test('zero Unicode emojis in JS and CSS files', () => {
   const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
   const jsSrc = fs.readFileSync(path.join(__dirname, '../assets/js/input-mode-facet.js'), 'utf8');
-  const cssSrc = fs.readFileSync(path.join(__dirname, '../assets/css/input-mode-facet.css'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(__dirname, './feature.css'), 'utf8');
   assert.equal(emojiRe.test(jsSrc), false, 'JS file must not contain Unicode emojis');
   assert.equal(emojiRe.test(cssSrc), false, 'CSS file must not contain Unicode emojis');
 });

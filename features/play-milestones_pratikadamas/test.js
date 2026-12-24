@@ -21,7 +21,7 @@ function createMockStorage() {
 
 global.localStorage = createMockStorage();
 
-const milestones = require('../assets/js/play-milestones.js');
+const milestones = require('./feature.js');
 
 test('ArcadePlayMilestones exports all required API methods and constants', () => {
   assert.equal(milestones.STORAGE_PREFIX, 'arcadeverse_game_plays_');
@@ -115,7 +115,7 @@ test('injectBadgeIntoCard applies milestone class to card element cleanly', () =
 });
 
 test('CSS stylesheet defines all four tiers and unlock shimmer animation', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../assets/css/play-milestones.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, './feature.css'), 'utf8');
   assert.ok(css.includes('.play-milestone-badge.tier-rookie'));
   assert.ok(css.includes('.play-milestone-badge.tier-veteran'));
   assert.ok(css.includes('.play-milestone-badge.tier-master'));
@@ -128,8 +128,8 @@ test('Ensures zero Unicode emojis across all play-milestones files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/play-milestones.js',
-    'assets/css/play-milestones.css',
+    'features/play-milestones_pratikadamas/feature.js',
+    'features/play-milestones_pratikadamas/feature.css',
     'scripts/test-play-milestones.js'
   ];
 

@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const auditor = require('../assets/js/dev-asset-auditor.js');
+const auditor = require('./feature.js');
 const root = 'https://arcade.example/ArcadeVerse/';
 const game = root + 'games/example/index.html';
 
@@ -39,7 +39,7 @@ test('discovers CSS imports and URL assets without executing inline data or frag
   ]);
 });
 test('normal mode installs no observers, event listeners, globals or UI', () => {
-  const source = fs.readFileSync(require.resolve('../assets/js/dev-asset-auditor.js'), 'utf8');
+  const source = fs.readFileSync(require.resolve('./feature.js'), 'utf8');
   for (const search of ['', '?debug=other', '?debug=ASSETS']) {
     let installed = 0;
     const window = { location: { href: root + 'index.html' + search }, addEventListener() { installed++; } };

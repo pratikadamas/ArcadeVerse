@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const psl = require('../../assets/js/poisson-stipple-lab.js');
+const psl = require('../../features/poisson-stipple-lab_pratikadamas/feature.js');
 
 test('bridsonPoissonSample enforces strict minimum Euclidean separation dist(p_i, p_j) >= r - 1e-6', () => {
   const r = 18;
@@ -59,8 +59,8 @@ test('Ensures zero Unicode emojis across all poisson-stipple-lab files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/poisson-stipple-lab.js',
-    'assets/css/poisson-stipple-lab.css',
+    'features/poisson-stipple-lab_pratikadamas/feature.js',
+    'features/poisson-stipple-lab_pratikadamas/feature.css',
     'scripts/tests/test-poisson-stipple-lab.js'
   ];
 

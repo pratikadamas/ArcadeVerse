@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const announcer = require('../../assets/js/a11y-live-announcer.js');
+const announcer = require('../../features/a11y-live-announcer_pratikadamas/feature.js');
 
 function createMockDocument() {
   const attrs = {};
@@ -98,8 +98,8 @@ test('Ensures zero Unicode emojis across all a11y-live-announcer files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/a11y-live-announcer.js',
-    'assets/css/a11y-live-announcer.css',
+    'features/a11y-live-announcer_pratikadamas/feature.js',
+    'features/a11y-live-announcer_pratikadamas/feature.css',
     'scripts/tests/test-a11y-live-announcer.js'
   ];
 

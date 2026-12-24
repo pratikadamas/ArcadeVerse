@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var phc = require('../assets/js/pendulum-harmonic-chimes.js');
+var phc = require('./feature.js');
 
 test('RK4 energy conservation on undamped swings (< 0.1% drift over 1,000 steps)', function () {
   var pendulums = phc.createPendulumArray({
@@ -89,8 +89,8 @@ test('Inter-pendulum spring coupling transfers energy between neighbors', functi
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'pendulum-harmonic-chimes.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'pendulum-harmonic-chimes.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-pendulum-harmonic-chimes.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

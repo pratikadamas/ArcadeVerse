@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var hsc = require('../../assets/js/hero-spotlight-carousel.js');
+var hsc = require('../../features/hero-spotlight-carousel_pratikadamas/feature.js');
 
 var SAMPLE_GAMES = [
   { id: 'g1', title: 'Alpha', category: 'Puzzle', featured: true },
@@ -82,8 +82,8 @@ test('Single-item fallback stays safely at index 0 and launches current game', f
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'hero-spotlight-carousel.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'hero-spotlight-carousel.css'),
+    path.join(__dirname, '../..', 'features', 'hero-spotlight-carousel_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'hero-spotlight-carousel_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-hero-spotlight-carousel.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

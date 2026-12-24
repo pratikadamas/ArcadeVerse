@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const hardwareBridge = require('../../assets/js/hardware-arcade-bridge.js');
+const hardwareBridge = require('../../features/hardware-arcade-bridge_pratikadamas/feature.js');
 
 test('ArcadeHardwareBridge exports all required API methods and constants', () => {
   assert.ok(Array.isArray(hardwareBridge.SUPPORTED_BAUD_RATES));
@@ -125,8 +125,8 @@ test('Ensures zero Unicode emojis across all hardware bridge files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/hardware-arcade-bridge.js',
-    'assets/css/hardware-arcade-bridge.css',
+    'features/hardware-arcade-bridge_pratikadamas/feature.js',
+    'features/hardware-arcade-bridge_pratikadamas/feature.css',
     'scripts/tests/test-hardware-arcade-bridge.js'
   ];
 

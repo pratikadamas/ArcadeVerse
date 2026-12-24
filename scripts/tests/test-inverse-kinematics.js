@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const { createIKChain: chain, createIKPreset } = require('../../assets/js/inverse-kinematics-physics.js');
+const { createIKChain: chain, createIKPreset } = require('../../features/inverse-kinematics-physics_divyanshAgarwal123/feature.js');
 const near = (a,b,e=1e-7) => assert(Math.abs(a-b)<e,`${a} != ${b}`);
 const wrap = n => Math.atan2(Math.sin(n),Math.cos(n));
 function verify(c,length,root={x:0,y:0},baseAngle=0) {
@@ -37,5 +37,5 @@ test('all generators produce independent, bounded chains and valid poses',()=>{
  assert.throws(()=>createIKPreset('unknown'));const a=createIKPreset('arm'),b=createIKPreset('arm');a[0].setRoot({x:0,y:0});assert.notDeepEqual(a[0].getPoints(),b[0].getPoints());
 });
 test('browser attachment preserves the SDK object, unrelated physics helpers and CommonJS import purity',()=>{
- const sdk={ready:true,physics:{gravity:9.8}},window={document:{querySelector(){return null}},ArcadeVerse:sdk};vm.runInNewContext(fs.readFileSync(require.resolve('../../assets/js/inverse-kinematics-physics.js'),'utf8'),{window});assert.equal(window.ArcadeVerse,sdk);assert.equal(sdk.physics.gravity,9.8);assert.equal(typeof sdk.physics.createIKChain,'function');assert.equal(global.ArcadeVerse,undefined);
+ const sdk={ready:true,physics:{gravity:9.8}},window={document:{querySelector(){return null}},ArcadeVerse:sdk};vm.runInNewContext(fs.readFileSync(require.resolve('../../features/inverse-kinematics-physics_divyanshAgarwal123/feature.js'),'utf8'),{window});assert.equal(window.ArcadeVerse,sdk);assert.equal(sdk.physics.gravity,9.8);assert.equal(typeof sdk.physics.createIKChain,'function');assert.equal(global.ArcadeVerse,undefined);
 });

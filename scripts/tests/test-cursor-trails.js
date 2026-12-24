@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { CursorTrailEngine, TRAIL_STYLES } = require('../../assets/js/cursor-trails.js');
+const { CursorTrailEngine, TRAIL_STYLES } = require('../../features/cursor-trails_SumitTiwari/feature.js');
 
 test('CursorTrailEngine exports all required trail styles', () => {
   assert.ok(TRAIL_STYLES);
@@ -130,7 +130,7 @@ test('Lifecycle and accessibility guardrails: halts on prefers-reduced-motion an
 test('Zero Unicode emojis in cursor-trails.js and test-cursor-trails.js', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
-  const scriptContent = fs.readFileSync(path.resolve(__dirname, '../../assets/js/cursor-trails.js'), 'utf8');
+  const scriptContent = fs.readFileSync(path.resolve(__dirname, '../../features/cursor-trails_SumitTiwari/feature.js'), 'utf8');
   assert.strictEqual(emojiRegex.test(scriptContent), false, 'Found forbidden Unicode emoji in cursor-trails.js');
 
   const testContent = fs.readFileSync(path.resolve(__dirname, 'test-cursor-trails.js'), 'utf8');

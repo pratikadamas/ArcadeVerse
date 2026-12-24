@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var arb = require('../../assets/js/audio-resume-banner.js');
+var arb = require('../../features/audio-resume-banner_pratikadamas/feature.js');
 
 test('Suspended-state detection respects audioEnabled flag', function () {
   var listeners = {};
@@ -72,8 +72,8 @@ test('Cleanly handles environments without AudioContext support', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'audio-resume-banner.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'audio-resume-banner.css'),
+    path.join(__dirname, '../..', 'features', 'audio-resume-banner_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'audio-resume-banner_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-audio-resume-banner.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

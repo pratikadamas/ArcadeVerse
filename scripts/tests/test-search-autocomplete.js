@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const ac = require('../../assets/js/search-autocomplete.js');
+const ac = require('../../features/search-autocomplete_pratikadamas/feature.js');
 
 const SAMPLE_REGISTRY = [
   { id: 'cyber-snake_babin', title: 'Cyber Snake', category: 'Arcade', tags: ['retro', 'snake'] },
@@ -78,8 +78,8 @@ test('Ensures zero Unicode emojis across all search-autocomplete files', () => {
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/search-autocomplete.js',
-    'assets/css/search-autocomplete.css',
+    'features/search-autocomplete_pratikadamas/feature.js',
+    'features/search-autocomplete_pratikadamas/feature.css',
     'scripts/tests/test-search-autocomplete.js'
   ];
 

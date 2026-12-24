@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const floor = require('../../assets/js/isometric-arcade-room.js');
+const floor = require('../../features/isometric-arcade-room_divyanshAgarwal123/feature.js');
 test('assigns categories and tags to deterministic aisles with a general action fallback', () => {
   for (const [game, index] of [[{category:'Shooter'},0],[{category:'Puzzle / Physics'},3],[{category:'Word'},1],[{category:'Classic Arcade'},2],[{category:'Action',tags:['gravity']},3],[{category:'Unknown'},0]]) assert.equal(floor.aisleFor(game), index);
 });

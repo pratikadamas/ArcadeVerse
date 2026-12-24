@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var ftt = require('../assets/js/footer-trivia-ticker.js');
+var ftt = require('./feature.js');
 
 test('Non-empty trivia dataset contains at least 25 verified arcade facts', function () {
   assert.ok(Array.isArray(ftt.ARCADE_TRIVIA));
@@ -48,8 +48,8 @@ test('Auto-rotation respects reducedMotion and hidden visibilityState', function
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '..', 'assets', 'js', 'footer-trivia-ticker.js'),
-    path.join(__dirname, '..', 'assets', 'css', 'footer-trivia-ticker.css'),
+    path.join(__dirname, 'feature.js'),
+    path.join(__dirname, 'feature.css'),
     path.join(__dirname, 'test-footer-trivia-ticker.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

@@ -63,7 +63,7 @@ test('clean storage recovery guards when localStorage throws', () => {
 test('zero Unicode emojis in JS and CSS files', () => {
   const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
   const jsSrc = fs.readFileSync(path.join(__dirname, '../assets/js/left-handed-touch-flip.js'), 'utf8');
-  const cssSrc = fs.readFileSync(path.join(__dirname, '../assets/css/left-handed-touch-flip.css'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(__dirname, './feature.css'), 'utf8');
   assert.equal(emojiRe.test(jsSrc), false, 'JS file must not contain Unicode emojis');
   assert.equal(emojiRe.test(cssSrc), false, 'CSS file must not contain Unicode emojis');
 });

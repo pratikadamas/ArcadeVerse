@@ -5,7 +5,7 @@ var assert = require('node:assert/strict');
 var fs = require('node:fs');
 var path = require('node:path');
 
-var scmp = require('../../assets/js/sidechain-compressor-lab.js');
+var scmp = require('../../features/sidechain-compressor-lab_pratikadamas/feature.js');
 
 test('Static gain-reduction math: threshold -12dB, ratio 4:1, input 0dB -> -9dB GR', function () {
   var gr = scmp.computeGainReductionDb(0, -12, 4, 0);
@@ -59,8 +59,8 @@ test('Exponential attack and release time-constant convergence', function () {
 
 test('Zero Unicode emojis in feature files', function () {
   var files = [
-    path.join(__dirname, '../..', 'assets', 'js', 'sidechain-compressor-lab.js'),
-    path.join(__dirname, '../..', 'assets', 'css', 'sidechain-compressor-lab.css'),
+    path.join(__dirname, '../..', 'features', 'sidechain-compressor-lab_pratikadamas', 'feature.js'),
+    path.join(__dirname, '../..', 'features', 'sidechain-compressor-lab_pratikadamas', 'feature.css'),
     path.join(__dirname, 'test-sidechain-compressor-lab.js')
   ];
   var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

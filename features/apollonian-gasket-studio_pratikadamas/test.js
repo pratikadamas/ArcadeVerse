@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const ags = require('../assets/js/apollonian-gasket-studio.js');
+const ags = require('./feature.js');
 const { Complex, Circle } = ags;
 
 test('Complex algebraic library computes arithmetic and sqrt accurately', () => {
@@ -71,8 +71,8 @@ test('Ensures zero Unicode emojis across all apollonian-gasket-studio files', ()
   const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/u;
 
   const filesToCheck = [
-    'assets/js/apollonian-gasket-studio.js',
-    'assets/css/apollonian-gasket-studio.css',
+    'features/apollonian-gasket-studio_pratikadamas/feature.js',
+    'features/apollonian-gasket-studio_pratikadamas/feature.css',
     'scripts/test-apollonian-gasket-studio.js'
   ];
 
