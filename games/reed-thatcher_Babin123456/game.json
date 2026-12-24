@@ -3,9 +3,15 @@
   "category": "Strategy",
   "lucideIcon": "home",
   "description": "Lay overlapping Fenland reed courses, pin hazel sway-rods, and dress eaves pitch to shed driving rain with zero interior leaks.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["strategy", "thatching", "roofing", "hydraulics", "craft"],
+  "tags": [
+    "strategy",
+    "thatching",
+    "roofing",
+    "hydraulics",
+    "craft"
+  ],
   "featured": false
 }

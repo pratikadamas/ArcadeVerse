@@ -3,9 +3,15 @@
   "category": "Puzzle",
   "lucideIcon": "layers",
   "description": "Fit diamond-quarry glass panes into stone window mullion tracery rebates with thermal expansion allowance and clean sloped linseed putty beading.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "glazing", "tracery", "masonry", "craft"],
+  "tags": [
+    "puzzle",
+    "glazing",
+    "tracery",
+    "masonry",
+    "craft"
+  ],
   "featured": false
 }

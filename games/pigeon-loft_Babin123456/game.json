@@ -3,9 +3,15 @@
   "category": "Strategy",
   "lucideIcon": "send",
   "description": "Space homing-pigeon flock releases across ridge crosswinds while timing departures around predator thermal zones and gust fronts.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["strategy", "crosswind", "flocking", "timing", "navigation"],
+  "tags": [
+    "strategy",
+    "crosswind",
+    "flocking",
+    "timing",
+    "navigation"
+  ],
   "featured": false
 }

@@ -3,9 +3,15 @@
   "category": "strategy",
   "lucideIcon": "shell",
   "description": "Balance zooxanthellae symbiosis, parrotfish grazing, and cooling tide-channel cuts to protect your reef lagoon from bleaching heatwaves.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["strategy", "reef", "ecology", "simulation", "ocean"],
+  "tags": [
+    "strategy",
+    "reef",
+    "ecology",
+    "simulation",
+    "ocean"
+  ],
   "featured": false
 }

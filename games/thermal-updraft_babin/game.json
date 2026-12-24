@@ -4,7 +4,7 @@
   "description": "Glider soaring and ridge-lift atmospheric endurance flight simulator.",
   "category": "simulation",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "W / S or Up / Down": "Pitch elevator (Dive / Climb)",
     "A / D or Left / Right": "Airbrake spoilers / Speed trim",

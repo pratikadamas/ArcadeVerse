@@ -4,7 +4,7 @@
   "category": "simulation",
   "description": "Operate a ship-to-shore container crane trolley, damp cable sway, and engage twistlocks to stack containers on the bay.",
   "controls": "A/D or Left/Right for Trolley; W/S or Up/Down for Hoist; Space to Toggle Twistlock; R to Reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

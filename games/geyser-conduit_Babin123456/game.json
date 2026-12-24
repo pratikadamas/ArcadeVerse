@@ -3,9 +3,15 @@
   "category": "puzzle",
   "lucideIcon": "flame",
   "description": "Tune rhyolite vent constriction, groundwater recharge valves, and sinter clearing to achieve rhythmic Old Faithful geyser eruptions.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "geothermal", "geyser", "hydrology", "physics"],
+  "tags": [
+    "puzzle",
+    "geothermal",
+    "geyser",
+    "hydrology",
+    "physics"
+  ],
   "featured": false
 }

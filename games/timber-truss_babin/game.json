@@ -4,7 +4,7 @@
   "description": "Load-bearing bridge stress and buckling physics builder.",
   "category": "simulation",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "Click & Drag": "Draw pin-jointed truss beams",
     "1 - 3": "Select Road Deck, Timber Strut, or Steel Cable",

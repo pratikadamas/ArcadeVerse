@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "flame",
   "description": "Feather a charcoal tailor goose iron's damper draft to hold exact pressing temperatures across wool, silk, and linen bolts without scorching.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "tailoring", "temperature", "craft", "iron"],
+  "tags": [
+    "simulation",
+    "tailoring",
+    "temperature",
+    "craft",
+    "iron"
+  ],
   "featured": false
 }

@@ -4,7 +4,7 @@
   "category": "simulation",
   "description": "Control annealing lehr kiln zones and cooling soak ramps to relieve internal glass stress without thermal shock.",
   "controls": "Adjust Lehr Zone Temp & Belt Speed sliders; click Anneal Batch; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

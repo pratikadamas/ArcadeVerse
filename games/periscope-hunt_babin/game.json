@@ -4,6 +4,6 @@
   "description": "Naval tactical submarine simulator. Triangulate target range and heading from passive hydrophone bearing-time plots and fire lead-compensated torpedoes.",
   "category": "Strategy",
   "controls": "A/D: Rotate Periscope | W/S: Sub Depth | Space: Fire Torpedo | P: Active Ping | H: How to Play",
-  "author": "Babin",
+  "author": "Babin Bid",
   "github": "Babin123456"
 }

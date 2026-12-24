@@ -3,9 +3,15 @@
   "category": "Strategy",
   "lucideIcon": "hammer",
   "description": "Drive timber viaduct piles through alluvial silt to bedrock refusal without brooming pile heads across 10 marshland crossings.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["strategy", "railway", "viaduct", "engineering", "foundation"],
+  "tags": [
+    "strategy",
+    "railway",
+    "viaduct",
+    "engineering",
+    "foundation"
+  ],
   "featured": false
 }

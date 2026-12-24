@@ -3,9 +3,15 @@
   "category": "Arcade",
   "lucideIcon": "waves",
   "description": "Control a wand-stabilized hydrofoil's angle of attack to maintain stable flight height above choppy swells through slalom buoys.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["arcade", "hydrofoil", "sailing", "buoys", "flight"],
+  "tags": [
+    "arcade",
+    "hydrofoil",
+    "sailing",
+    "buoys",
+    "flight"
+  ],
   "featured": false
 }

@@ -3,9 +3,15 @@
   "category": "rhythm",
   "lucideIcon": "audio-waveform",
   "description": "Strike and tune acoustic tuning forks to eliminate beat-frequency interference against reference concert pitches.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["rhythm", "audio", "tuning", "acoustics", "music"],
+  "tags": [
+    "rhythm",
+    "audio",
+    "tuning",
+    "acoustics",
+    "music"
+  ],
   "featured": false
 }

@@ -3,7 +3,7 @@
   "title": "Compass Rose",
   "description": "Dead-reckoning leeway-drift and reef-bearing triangulation navigation puzzle. Compensate for cross-currents, magnetic variation, and sail into harbor.",
   "category": "Puzzle",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Set compass heading and speed, then sail dead-reckoning leg to the harbor buoy.",

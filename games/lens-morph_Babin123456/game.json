@@ -3,9 +3,14 @@
   "category": "puzzle",
   "lucideIcon": "glasses",
   "description": "Optical refraction puzzle using deformable liquid-glass droplets to bend colored laser beams.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "optics", "refraction", "laser"],
+  "tags": [
+    "puzzle",
+    "optics",
+    "refraction",
+    "laser"
+  ],
   "featured": false
 }

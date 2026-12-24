@@ -3,9 +3,15 @@
   "category": "Arcade",
   "lucideIcon": "sparkles",
   "description": "Pluck crimson crocus stigmas during the cool dawn window before midday petal wilt degrades essential safranal grade.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["arcade", "harvest", "saffron", "timing", "botany"],
+  "tags": [
+    "arcade",
+    "harvest",
+    "saffron",
+    "timing",
+    "botany"
+  ],
   "featured": false
 }

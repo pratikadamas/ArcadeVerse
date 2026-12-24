@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "zap",
   "description": "Tune a xenon strobe tachometer's flash frequency to freeze-frame spinning machine shafts and identify true RPM without harmonic aliasing.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "strobe", "tachometer", "aliasing", "rpm"],
+  "tags": [
+    "simulation",
+    "strobe",
+    "tachometer",
+    "aliasing",
+    "rpm"
+  ],
   "featured": false
 }

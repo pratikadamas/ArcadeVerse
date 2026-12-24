@@ -3,9 +3,15 @@
   "category": "Puzzle",
   "lucideIcon": "anchor",
   "description": "Reinforce canvas sailcloth tabling seams by aligning panel overlap pitch and driving waxed-twine palm-thimble stitches cleanly.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "maritime", "sailmaking", "stitching", "craft"],
+  "tags": [
+    "puzzle",
+    "maritime",
+    "sailmaking",
+    "stitching",
+    "craft"
+  ],
   "featured": false
 }

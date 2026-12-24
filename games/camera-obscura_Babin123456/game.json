@@ -3,9 +3,15 @@
   "category": "puzzle",
   "lucideIcon": "aperture",
   "description": "Adjust pinhole aperture diameter and screen focal distance to project crisp inverted silhouettes onto the darkroom wall.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "optics", "pinhole", "physics", "light"],
+  "tags": [
+    "puzzle",
+    "optics",
+    "pinhole",
+    "physics",
+    "light"
+  ],
   "featured": false
 }

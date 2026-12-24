@@ -4,7 +4,7 @@
   "description": "Subterranean drill rig, heat-sink and mineral ore extraction strategy.",
   "category": "arcade",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "WASD / Arrow Keys": "Steer drill rig & mine adjacent rock",
     "C": "Inject liquid coolant",

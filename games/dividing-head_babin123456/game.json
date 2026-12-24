@@ -4,7 +4,7 @@
   "category": "puzzle",
   "description": "Select hole circles, set 40:1 worm-gear crank turns and sector-arm holes, and mill evenly spaced spur-gear teeth.",
   "controls": "Set Crank Turns & Hole Circle/Holes; click Index & Mill Tooth; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

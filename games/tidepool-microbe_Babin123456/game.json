@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "droplets",
   "description": "Balance an intertidal rocky tidepool through diurnal flood and ebb cycles: regulate salinity, UV warming, and phytoplankton nutrients to sustain copepods.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "ecology", "tidepool", "plankton", "marine"],
+  "tags": [
+    "simulation",
+    "ecology",
+    "tidepool",
+    "plankton",
+    "marine"
+  ],
   "featured": false
 }

@@ -3,9 +3,14 @@
   "category": "rhythm",
   "lucideIcon": "droplets",
   "description": "Tactile fluid-pouring rhythm puzzle timing viscous paint streams into color-matched vessels.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["rhythm", "fluid", "pouring", "puzzle"],
+  "tags": [
+    "rhythm",
+    "fluid",
+    "pouring",
+    "puzzle"
+  ],
   "featured": false
 }

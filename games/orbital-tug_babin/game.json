@@ -6,6 +6,6 @@
   "thumbnail": "assets/images/games/placeholder.png",
   "description": "Zero-G Newtonian salvage physics simulation with Verlet elastic tow cable and space hazards.",
   "controls": "W/Up: Main Thruster, A/D or Left/Right: Rotational RCS, S/Down: Retro Brake, Space: Grapple Tether",
-  "author": "Babin",
+  "author": "Babin Bid",
   "github": "Babin123456"
 }

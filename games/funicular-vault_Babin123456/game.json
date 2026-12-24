@@ -3,9 +3,15 @@
   "category": "Puzzle",
   "lucideIcon": "landmark",
   "description": "Shape an inverted hanging-chain catenary equilibrium curve to design self-supporting compression brick domes across 10 vault spans.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "architecture", "catenary", "dome", "statics"],
+  "tags": [
+    "puzzle",
+    "architecture",
+    "catenary",
+    "dome",
+    "statics"
+  ],
   "featured": false
 }

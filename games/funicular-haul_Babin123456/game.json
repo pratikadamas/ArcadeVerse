@@ -3,9 +3,15 @@
   "category": "Strategy",
   "lucideIcon": "train",
   "description": "Dispatch counterbalanced twin funicular cars on a steep Abt passing-loop incline by balancing upper-car water-ballast tanks and band brakes.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["strategy", "funicular", "railway", "ballast", "physics"],
+  "tags": [
+    "strategy",
+    "funicular",
+    "railway",
+    "ballast",
+    "physics"
+  ],
   "featured": false
 }

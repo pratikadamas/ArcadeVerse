@@ -3,9 +3,15 @@
   "category": "Rhythm",
   "lucideIcon": "music",
   "description": "Position movable ji bridges along 13 silk koto strings and execute timed left-hand pitch bends to nail pentatonic Hirajoshi phrases.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["rhythm", "koto", "music", "pentatonic", "audio"],
+  "tags": [
+    "rhythm",
+    "koto",
+    "music",
+    "pentatonic",
+    "audio"
+  ],
   "featured": false
 }

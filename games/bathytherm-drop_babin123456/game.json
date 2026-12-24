@@ -4,7 +4,7 @@
   "category": "simulation",
   "description": "Drop expendable bathythermograph probes to map ocean thermoclines, locate acoustic shadow zones, and pinpoint submerged targets.",
   "controls": "Click Drop Probe / Ping Sonar; adjust depth & frequency sliders; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

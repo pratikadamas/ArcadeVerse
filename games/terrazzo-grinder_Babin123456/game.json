@@ -3,9 +3,15 @@
   "category": "Arcade",
   "lucideIcon": "disc",
   "description": "Pilot a planetary diamond-segment terrazzo floor polisher through grit progressions while managing water slurry and dust control.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["arcade", "terrazzo", "polishing", "grinding", "craft"],
+  "tags": [
+    "arcade",
+    "terrazzo",
+    "polishing",
+    "grinding",
+    "craft"
+  ],
   "featured": false
 }

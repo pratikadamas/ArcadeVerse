@@ -3,10 +3,16 @@
   "title": "Quartz Tuner",
   "description": "Piezoelectric crystal-lapping and radio-frequency trimming puzzle. Polish quartz wafers to micron thickness to hit exact MHz carrier frequencies.",
   "category": "Puzzle",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Select abrasive slurry grit and lap the quartz wafer until resonant frequency matches target MHz.",
-  "tags": ["puzzle", "electronics", "quartz", "radio", "frequency"]
+  "tags": [
+    "puzzle",
+    "electronics",
+    "quartz",
+    "radio",
+    "frequency"
+  ]
 }

@@ -3,9 +3,15 @@
   "category": "Rhythm",
   "lucideIcon": "compass",
   "description": "Pump a treadle rose-engine guilloche lathe in steady rhythm to engrave crisp rosette lobes without burin chatter.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["rhythm", "guilloche", "lathe", "engraving", "craft"],
+  "tags": [
+    "rhythm",
+    "guilloche",
+    "lathe",
+    "engraving",
+    "craft"
+  ],
   "featured": false
 }
