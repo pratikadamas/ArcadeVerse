@@ -1,0 +1,9 @@
+{
+  "title": "A11y Focus Ring",
+  "category": "A11y",
+  "description": "Standalone A11y Focus Ring platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

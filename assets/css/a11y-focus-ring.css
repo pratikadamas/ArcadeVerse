@@ -66,3 +66,21 @@
     transition: none !important;
   }
 }
+
+/* Issue #4771: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] :root {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] :root:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] :root:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] :root { color: #000000; border-color: #0f172a; }
+}

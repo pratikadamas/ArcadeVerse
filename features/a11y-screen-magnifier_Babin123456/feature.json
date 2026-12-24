@@ -1,0 +1,9 @@
+{
+  "title": "A11y Screen Magnifier",
+  "category": "A11y",
+  "description": "Platform feature A11y Screen Magnifier migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

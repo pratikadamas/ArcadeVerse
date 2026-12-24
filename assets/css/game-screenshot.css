@@ -94,3 +94,213 @@
   background: #00f0ff;
   color: #000000;
 }
+
+
+/* Issue #4343: Reduced Motion Safety Guards */
+@media (prefers-reduced-motion: reduce) {
+  .screenshot-btn, .screenshot-btn::before, .screenshot-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-btn:hover, .screenshot-btn:hover::before, .screenshot-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-flash-overlay, .screenshot-flash-overlay::before, .screenshot-flash-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-flash-overlay.flashing, .screenshot-flash-overlay.flashing::before, .screenshot-flash-overlay.flashing::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-toast, .screenshot-toast::before, .screenshot-toast::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-preview-img, .screenshot-preview-img::before, .screenshot-preview-img::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-toast-actions, .screenshot-toast-actions::before, .screenshot-toast-actions::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-action-btn, .screenshot-action-btn::before, .screenshot-action-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Issue #4766: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .screenshot-btn, .screenshot-btn::before, .screenshot-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-btn:hover, .screenshot-btn:hover::before, .screenshot-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-flash-overlay, .screenshot-flash-overlay::before, .screenshot-flash-overlay::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-flash-overlay.flashing, .screenshot-flash-overlay.flashing::before, .screenshot-flash-overlay.flashing::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-toast, .screenshot-toast::before, .screenshot-toast::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-preview-img, .screenshot-preview-img::before, .screenshot-preview-img::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-toast-actions, .screenshot-toast-actions::before, .screenshot-toast-actions::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .screenshot-action-btn, .screenshot-action-btn::before, .screenshot-action-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .screenshot-btn,
+html.a11y-reduced-motion .screenshot-btn:hover,
+html.a11y-reduced-motion .screenshot-flash-overlay,
+html.a11y-reduced-motion .screenshot-flash-overlay.flashing,
+html.a11y-reduced-motion .screenshot-toast,
+html.a11y-reduced-motion .screenshot-preview-img {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Issue #4782: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .screenshot-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .screenshot-btn:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-btn:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-btn:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .screenshot-flash-overlay {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-flash-overlay:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-flash-overlay:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .screenshot-flash-overlay.flashing {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-flash-overlay.flashing:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-flash-overlay.flashing:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .screenshot-toast {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-toast:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-toast:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .screenshot-preview-img {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-preview-img:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-preview-img:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .screenshot-toast-actions {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-toast-actions:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-toast-actions:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .screenshot-action-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .screenshot-action-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .screenshot-action-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .screenshot-btn { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .screenshot-btn:hover { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .screenshot-flash-overlay { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .screenshot-flash-overlay.flashing { color: #000000; border-color: #0f172a; }
+}

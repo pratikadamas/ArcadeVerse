@@ -1,0 +1,9 @@
+{
+  "title": "Otomata Grid Synth",
+  "category": "Audio",
+  "description": "Standalone Otomata Grid Synth platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
