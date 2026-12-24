@@ -1,0 +1,38 @@
+.vgw-root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 18px 24px;
+  max-width: 520px;
+}
+
+[data-theme="light"] .vgw-root {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.vgw-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  user-select: none;
+}
+
+.vgw-glyph {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vgw-glyph {
+    transform: none !important;
+    will-change: auto;
+  }
+}
