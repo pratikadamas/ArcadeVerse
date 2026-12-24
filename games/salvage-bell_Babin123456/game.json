@@ -3,9 +3,15 @@
   "category": "strategy",
   "lucideIcon": "anchor",
   "description": "Regulate compressed air umbilical trim inside an open-bottom diving bell to counter Boyle-Law water rise and hoist sunken wreck salvage.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["strategy", "diving", "salvage", "boyle-law", "ocean"],
+  "tags": [
+    "strategy",
+    "diving",
+    "salvage",
+    "boyle-law",
+    "ocean"
+  ],
   "featured": false
 }

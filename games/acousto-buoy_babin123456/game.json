@@ -3,10 +3,16 @@
   "title": "Acousto Buoy",
   "description": "Sonar hydrophone array triangulation and whale-pod corridor arcade. Deploy drifting sonar buoys to locate tagged vessels and steer ships clear of migrating whales.",
   "category": "Strategy",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Click to deploy hydrophone buoys and triangulate the acoustic vessel.",
-  "tags": ["strategy", "sonar", "triangulation", "maritime", "acoustics"]
+  "tags": [
+    "strategy",
+    "sonar",
+    "triangulation",
+    "maritime",
+    "acoustics"
+  ]
 }

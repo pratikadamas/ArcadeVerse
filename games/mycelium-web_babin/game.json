@@ -4,7 +4,7 @@
   "description": "Nutrient-network bio-expansion and fungal territory colonization strategy.",
   "category": "strategy",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "Click on Node": "Grow hypha branch to adjacent moisture node",
     "Right-Click": "Prune or reinforce fungal filament",

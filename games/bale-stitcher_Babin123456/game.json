@@ -3,9 +3,15 @@
   "category": "Arcade",
   "lucideIcon": "package",
   "description": "Synchronize a mechanical hay-press knotter billhook with twine tension and plunger stroke timing to tie tight, unbroken bales.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["arcade", "timing", "agriculture", "mechanical", "knotter"],
+  "tags": [
+    "arcade",
+    "timing",
+    "agriculture",
+    "mechanical",
+    "knotter"
+  ],
   "featured": false
 }

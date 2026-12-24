@@ -3,7 +3,7 @@
   "title": "Geodesic Dome",
   "description": "Triangulated strut-length hub assembly and wind-load simulation puzzle. Assemble icosahedral dome struts, tension hubs, and survive gale-force wind gusts.",
   "category": "Puzzle",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Select strut grade, click nodes to link triangles, and run wind-load test.",

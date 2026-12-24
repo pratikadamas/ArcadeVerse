@@ -3,9 +3,14 @@
   "category": "action",
   "lucideIcon": "zap",
   "description": "Arcade dash game turning chromatic RGB split glitches into a polarity-switching traversal mechanic.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["action", "dash", "chromatic", "arcade"],
+  "tags": [
+    "action",
+    "dash",
+    "chromatic",
+    "arcade"
+  ],
   "featured": false
 }

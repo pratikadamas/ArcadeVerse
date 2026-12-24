@@ -4,7 +4,7 @@
   "description": "Acoustic pin-tumbler and stethoscope lockpicking challenge.",
   "category": "puzzle",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "A / D or Left / Right": "Move pick between pin chambers",
     "W / S or Up / Down": "Lift pick / apply tension",

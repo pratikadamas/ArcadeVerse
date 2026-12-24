@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "activity",
   "description": "Calibrate a mechanical smoked-paper pendulum seismograph's magnetic damping and drum speed to isolate P-wave and S-wave arrival lag.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "seismology", "geophysics", "waves", "pendulum"],
+  "tags": [
+    "simulation",
+    "seismology",
+    "geophysics",
+    "waves",
+    "pendulum"
+  ],
   "featured": false
 }

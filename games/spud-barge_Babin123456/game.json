@@ -3,9 +3,15 @@
   "category": "Strategy",
   "lucideIcon": "anchor",
   "description": "Walk a twin-anchor dredging barge up shallow mud channels by alternating port and starboard steel spud pins with swing winches.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["strategy", "dredging", "barge", "maritime", "winch"],
+  "tags": [
+    "strategy",
+    "dredging",
+    "barge",
+    "maritime",
+    "winch"
+  ],
   "featured": false
 }

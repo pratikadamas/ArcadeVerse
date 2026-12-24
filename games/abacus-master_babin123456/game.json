@@ -3,7 +3,7 @@
   "title": "Abacus Master",
   "description": "Soroban bead-arithmetic speed and mental-carry challenge. Flick 7-column heaven-and-earth beads against timed arithmetic waves or practice in Zen mode.",
   "category": "Puzzle",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Click or tap heaven (5) and earth (1) beads to set column values; use Zen or Timed mode.",

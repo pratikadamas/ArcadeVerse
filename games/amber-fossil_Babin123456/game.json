@@ -3,9 +3,15 @@
   "category": "puzzle",
   "lucideIcon": "sparkles",
   "description": "Scan Cretaceous amber nodules with UV fluorescence to spot hidden fracture planes, then micro-carve around delicate inclusions.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "paleontology", "amber", "uv", "excavation"],
+  "tags": [
+    "puzzle",
+    "paleontology",
+    "amber",
+    "uv",
+    "excavation"
+  ],
   "featured": false
 }

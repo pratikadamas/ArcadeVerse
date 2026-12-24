@@ -4,7 +4,7 @@
   "category": "simulation",
   "description": "Balance crowned roller nip pressure, moisture showers, and web tension across high-speed paper grades without snapping the sheet.",
   "controls": "Adjust Nip Pressure, Crown Camber, and Web Tension sliders; click Run Grade Check; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

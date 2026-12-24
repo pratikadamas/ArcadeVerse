@@ -4,7 +4,7 @@
   "category": "rhythm",
   "description": "Shift 7 concert harp pedals between Flat, Natural, and Sharp notches and pluck strings with Web Audio synthesis.",
   "controls": "Click Pedal buttons to cycle Flat/Natural/Sharp; press keys A-G or click strings to pluck; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

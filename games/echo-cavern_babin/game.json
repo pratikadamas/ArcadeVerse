@@ -4,7 +4,7 @@
   "description": "Blind echolocation stealth and acoustic pulse maze navigator.",
   "category": "stealth",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "WASD / Arrow Keys": "Quiet soft-step movement",
     "Space": "Emit loud echolocation sonar ping",

@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "gauge",
   "description": "Calibrate an aneroid barometer capsule's hysteresis lag against Kollsman window pressure drift to keep mountain ridge altitude readings accurate.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "aviation", "barometer", "altimeter", "calibration"],
+  "tags": [
+    "simulation",
+    "aviation",
+    "barometer",
+    "altimeter",
+    "calibration"
+  ],
   "featured": false
 }

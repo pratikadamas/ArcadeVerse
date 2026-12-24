@@ -3,9 +3,15 @@
   "category": "Rhythm",
   "lucideIcon": "volume-2",
   "description": "Phase compressed-air slotted pistons to generate authentic dual-tone lighthouse diaphone foghorn blasts on maritime cadence beats.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["rhythm", "lighthouse", "diaphone", "acoustics", "audio"],
+  "tags": [
+    "rhythm",
+    "lighthouse",
+    "diaphone",
+    "acoustics",
+    "audio"
+  ],
   "featured": false
 }

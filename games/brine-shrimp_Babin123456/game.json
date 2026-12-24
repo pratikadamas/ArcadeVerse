@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "droplets",
   "description": "Balance ppt salinity, dissolved oxygen, and micro-algae blooms across stratified playa lagoons to sustain Artemia hatches.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "ecology", "salinity", "lagoon", "biology"],
+  "tags": [
+    "simulation",
+    "ecology",
+    "salinity",
+    "lagoon",
+    "biology"
+  ],
   "featured": false
 }

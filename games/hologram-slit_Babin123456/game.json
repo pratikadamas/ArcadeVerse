@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "sun",
   "description": "Align a split-beam optical table spatial filter pinhole and balance reference-to-object path lengths on a vibration-isolated holography bench.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "optics", "laser", "holography", "interferometry"],
+  "tags": [
+    "simulation",
+    "optics",
+    "laser",
+    "holography",
+    "interferometry"
+  ],
   "featured": false
 }

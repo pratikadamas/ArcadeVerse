@@ -4,6 +4,6 @@
   "description": "Acoustic dog-whistle flocking and predator-exclusion herding game. Steer 80+ autonomous boid agents through canyon gates using directional whistle ripples.",
   "category": "Simulation",
   "controls": "Left-Click/Hold: Repel Whistle | Right-Click/Hold: Attract Whistle | R: Reset | H: How to Play",
-  "author": "Babin",
+  "author": "Babin Bid",
   "github": "Babin123456"
 }

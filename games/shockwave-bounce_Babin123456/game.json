@@ -3,9 +3,15 @@
   "category": "arcade",
   "lucideIcon": "radio",
   "description": "Emit timed radial shockwave rings to steer and accelerate ricocheting orbs into harmonic bells across 10 geometric arenas.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["arcade", "physics", "ricochet", "shockwave", "combo"],
+  "tags": [
+    "arcade",
+    "physics",
+    "ricochet",
+    "shockwave",
+    "combo"
+  ],
   "featured": false
 }

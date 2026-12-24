@@ -4,7 +4,7 @@
   "category": "simulation",
   "description": "Balance screw auger RPM, aeration fan airflow, and silo chute gates to dry grain below 14% moisture without jamming.",
   "controls": "Adjust Auger RPM & Aeration Fan sliders; click Open Chute Gate; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

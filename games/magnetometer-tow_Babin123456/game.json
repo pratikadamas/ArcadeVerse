@@ -3,9 +3,15 @@
   "category": "Arcade",
   "lucideIcon": "compass",
   "description": "Fly a towed hydrofoil magnetometer depth-fish at constant altitude over jagged volcanic seafloor ridges without snagging.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["arcade", "oceanography", "magnetometer", "seafloor", "towfish"],
+  "tags": [
+    "arcade",
+    "oceanography",
+    "magnetometer",
+    "seafloor",
+    "towfish"
+  ],
   "featured": false
 }

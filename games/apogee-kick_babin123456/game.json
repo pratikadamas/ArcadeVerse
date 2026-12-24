@@ -4,7 +4,7 @@
   "category": "simulation",
   "description": "Time spin-stabilized solid-motor apogee kick burns to circularize geostationary transfer orbits within fuel and inclination tolerances.",
   "controls": "Space / Click Burn to ignite kick motor; A/D or Arrow keys to adjust spin & pitch; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

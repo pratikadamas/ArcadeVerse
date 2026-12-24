@@ -4,7 +4,7 @@
   "description": "Minimalist vector-CRT radar defense and ballistic flak lead-prediction simulator.",
   "category": "arcade",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "A / D or Left / Right": "Dial azimuth angle",
     "W / S or Up / Down": "Adjust fuse elevation / altitude",

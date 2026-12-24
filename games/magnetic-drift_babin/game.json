@@ -4,7 +4,7 @@
   "description": "Polarity-switching orbital slingshot racer across charged electromagnetic pylons.",
   "category": "racing",
   "version": "1.0.0",
-  "author": "Babin",
+  "author": "Babin Bid",
   "controls": {
     "Space / Tap": "Toggle Polarity (North / South)",
     "W / Up": "Thrust Engine",

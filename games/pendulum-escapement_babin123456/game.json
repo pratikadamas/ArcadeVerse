@@ -3,7 +3,7 @@
   "title": "Pendulum Escapement",
   "description": "Grandfather clock weight-drive and chime-train horology puzzle. Regulate anchor escapement beat, bob length, and chime rack release.",
   "category": "Puzzle",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "version": "1.0.0",
   "entry": "index.html",
   "controls": "Adjust pendulum bob length, wind drive weights, and toggle chime-train governor.",

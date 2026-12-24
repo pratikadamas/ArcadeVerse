@@ -3,9 +3,14 @@
   "category": "Puzzle",
   "lucideIcon": "layers",
   "description": "Mortarless fieldstone masonry puzzle modeling running-joint stagger, through-stones, and hearting wedges.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "physics", "masonry", "engineering"],
+  "tags": [
+    "puzzle",
+    "physics",
+    "masonry",
+    "engineering"
+  ],
   "featured": false
 }

@@ -6,6 +6,6 @@
   "thumbnail": "assets/images/games/placeholder.png",
   "description": "Turn-based dual-guardian symmetrical grid movement puzzle with mirrored reflection, gates, and desync mechanics.",
   "controls": "Arrow keys / WASD: Move Dual Guardians, Z: Undo Move, R: Reset Room",
-  "author": "Babin",
+  "author": "Babin Bid",
   "github": "Babin123456"
 }

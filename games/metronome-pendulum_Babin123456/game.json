@@ -3,9 +3,15 @@
   "category": "Rhythm",
   "lucideIcon": "clock",
   "description": "Tune twin brass clock pendulums on a shared wooden beam to lock Huygens sympathetic polyrhythms (3:2, 4:3, 5:4) with Web Audio escapement ticks.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["rhythm", "polyrhythm", "pendulum", "huygens", "music"],
+  "tags": [
+    "rhythm",
+    "polyrhythm",
+    "pendulum",
+    "huygens",
+    "music"
+  ],
   "featured": false
 }

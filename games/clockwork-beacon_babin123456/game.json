@@ -4,7 +4,7 @@
   "category": "simulation",
   "description": "Wind the lighthouse weight drive, regulate mercury-float governor RPM, and match coastal flash-code periods for passing ships.",
   "controls": "Click Wind Weight Drive; adjust Governor Brake slider; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }

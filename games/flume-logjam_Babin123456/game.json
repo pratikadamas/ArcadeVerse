@@ -3,9 +3,15 @@
   "category": "Puzzle",
   "lucideIcon": "layers",
   "description": "Use a logger's cant-hook to extract key logs in the right sequence and clear V-trough timber sluice bottlenecks before water backs up.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["puzzle", "timber", "flume", "logjam", "sequencing"],
+  "tags": [
+    "puzzle",
+    "timber",
+    "flume",
+    "logjam",
+    "sequencing"
+  ],
   "featured": false
 }

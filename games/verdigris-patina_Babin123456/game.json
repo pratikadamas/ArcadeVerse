@@ -3,9 +3,15 @@
   "category": "Simulation",
   "lucideIcon": "sparkles",
   "description": "Control acetic-vapor misting and humidity cycles on architectural copper domes to oxidize cuprite into even brochantite verdigris.",
-  "author": "Babin123456",
-  "github": "https://github.com/Babin123456",
+  "author": "Babin Bid",
+  "github": "Babin123456",
   "role": "Contributor",
-  "tags": ["simulation", "chemistry", "copper", "patina", "architecture"],
+  "tags": [
+    "simulation",
+    "chemistry",
+    "copper",
+    "patina",
+    "architecture"
+  ],
   "featured": false
 }

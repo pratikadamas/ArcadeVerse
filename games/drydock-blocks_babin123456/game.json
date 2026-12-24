@@ -4,7 +4,7 @@
   "category": "puzzle",
   "description": "Place keel and bilge crib blocks, pump out the drydock caisson, and keep hull list and trim within safe structural limits.",
   "controls": "Click crib slots to toggle/adjust block height; click Pump Drydock; R to reset.",
-  "author": "Babin123456",
+  "author": "Babin Bid",
   "github": "Babin123456",
   "version": "1.0.0"
 }
