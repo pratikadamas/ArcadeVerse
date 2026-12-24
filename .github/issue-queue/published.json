@@ -11584,5 +11584,65 @@
     "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/sdf-raymarch-stepper.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5191",
     "published_at": "2026-12-24T04:37:45.969Z"
+  },
+  {
+    "number": 5192,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/delaunay-bowyer-watson.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5192",
+    "published_at": "2026-12-24T04:39:00.022Z"
+  },
+  {
+    "number": 5193,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/pendulum-harmonic-chimes.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5193",
+    "published_at": "2026-12-24T04:39:05.612Z"
+  },
+  {
+    "number": 5194,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/a11y-audio-beacon.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5194",
+    "published_at": "2026-12-24T04:39:11.224Z"
+  },
+  {
+    "number": 5195,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/kdtree-knn-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5195",
+    "published_at": "2026-12-24T04:39:16.840Z"
+  },
+  {
+    "number": 5196,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/spur-gear-kinematics.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5196",
+    "published_at": "2026-12-24T04:39:22.428Z"
+  },
+  {
+    "number": 5197,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/apollonian-gasket-studio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5197",
+    "published_at": "2026-12-24T04:39:27.974Z"
+  },
+  {
+    "number": 5198,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/otomata-grid-synth.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5198",
+    "published_at": "2026-12-24T04:39:33.411Z"
+  },
+  {
+    "number": 5199,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/poisson-stipple-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5199",
+    "published_at": "2026-12-24T04:39:38.896Z"
+  },
+  {
+    "number": 5200,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/phase-vocoder-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5200",
+    "published_at": "2026-12-24T04:39:44.371Z"
+  },
+  {
+    "number": 5201,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/midside-goniometer.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5201",
+    "published_at": "2026-12-24T04:39:49.879Z"
   }
 ]
