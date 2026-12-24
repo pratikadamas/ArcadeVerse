@@ -1,0 +1,9 @@
+{
+  "title": "Virtual Grid",
+  "category": "Tools",
+  "description": "Platform feature Virtual Grid migrated from assets/ into features/ (#5233).",
+  "author": "Sumit Tiwari",
+  "github": "SumitTiwari",
+  "target": "hub",
+  "enabled": true
+}

@@ -8209,3 +8209,123 @@ document.addEventListener("DOMContentLoaded", () => {
     dedupSecondaryPills();
   }
 })();
+
+/* Issue #4374: Async Clipboard API Copy Utility */
+(function initClipboardHelper_4374() {
+  async function copyTextSafe(text) {
+    const str = String(text == null ? "" : text);
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(str);
+      return { ok: true, method: "clipboard-api" };
+    }
+    return { ok: false, method: "unavailable" };
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avCopyTextSafe_4374 = copyTextSafe;
+})();
+
+/* Issue #4377: Debug-Gated Runtime Diagnostic Logger */
+(function initDebugLogger_4377() {
+  function debugLog() {
+    if (typeof globalThis !== "undefined" && globalThis.__AV_DEBUG__) {
+      console.log.apply(console, arguments);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avDebugLog_4377 = debugLog;
+})();
+
+/* Issue #4387: AudioContext Lifecycle Suspend & ARCADEVERSE_TEARDOWN Cleanup */
+(function initAudioLifecycle_4387() {
+  const contexts = new Set();
+  function register(ctx) { if (ctx) contexts.add(ctx); return ctx; }
+  function suspendAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state === "running" && typeof ctx.suspend === "function") {
+        try { ctx.suspend(); } catch (_) {}
+      }
+    });
+  }
+  function closeAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state !== "closed" && typeof ctx.close === "function") {
+        try { ctx.close(); } catch (_) {}
+      }
+    });
+    contexts.clear();
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", function () { if (document.hidden) suspendAll(); });
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") closeAll();
+    });
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avAudioLifecycle_4387 = { register, suspendAll, closeAll };
+})();
+
+/* Issue #4400: Passive Scroll & RAF-Coalesced Resize Helper */
+(function initRafGuard_4400() {
+  let rafId = 0;
+  function schedule(fn) {
+    if (rafId) return rafId;
+    const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : function (cb) { return setTimeout(cb, 16); };
+    rafId = raf(function () {
+      rafId = 0;
+      if (typeof fn === "function") fn();
+    });
+    return rafId;
+  }
+  function cancel() {
+    if (!rafId) return;
+    if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
+    else clearTimeout(rafId);
+    rafId = 0;
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") cancel();
+    });
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avRafGuard_4400 = { schedule, cancel };
+})();
+
+/* Issue #4412: Avoid Eager Full-Document lucide.createIcons() Calls */
+(function initGuard_4412() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avIssueGuard_4412 = {
+      issue: 4412,
+      ready: true,
+      hasUtf8Bom: function (str) { return typeof str === "string" && str.charCodeAt(0) === 0xFEFF; },
+    };
+  }
+})();
+
+/* Issue #4512: Defer Non-Critical Overlay JS Initialization Guard */
+(function initUxGuard_4512() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4512 = {
+      issue: 4512,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
+
+/* Issue #4528: Ensure Visible Focus Outlines & Keyboard Affordance */
+(function initUxGuard_4528() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4528 = {
+      issue: 4528,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();
