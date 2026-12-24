@@ -1,0 +1,9 @@
+{
+  "title": "Author Filter",
+  "category": "Tools",
+  "description": "Standalone Author Filter platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

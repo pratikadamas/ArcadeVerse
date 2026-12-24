@@ -1,0 +1,9 @@
+{
+  "title": "Ambisonics 2d Panner",
+  "category": "Audio",
+  "description": "Platform feature Ambisonics 2d Panner migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

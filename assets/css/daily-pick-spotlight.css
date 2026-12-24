@@ -1,0 +1,40 @@
+.dps-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  border: 1px solid #f59e0b;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.dps-badge:hover,
+.dps-badge:focus-visible {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+.dps-icon {
+  display: inline-flex;
+  color: #fbbf24;
+}
+
+.dps-tag {
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.dps-title {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.dps-date {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}

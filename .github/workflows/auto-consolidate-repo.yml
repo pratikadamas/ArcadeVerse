@@ -1,0 +1,59 @@
+name: Auto-Consolidate Repo & Tests
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'scripts/**'
+      - 'assets/**'
+      - 'features/**'
+      - '.github/workflows/auto-consolidate-repo.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: auto-consolidate-repo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  consolidate:
+    name: Consolidate Issue Tests & Update Structure Manifest
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]')
+    steps:
+      - name: Checkout Trusted Main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Consolidation & Regression Verification
+        run: |
+          node scripts/consolidate-repo.js
+          node --test scripts/tests/test-issue-regressions.js
+          node scripts/validate-features.js
+
+      - name: Commit & Push Consolidated Manifest as github-actions[bot]
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A scripts/
+          if git diff --staged --quiet; then
+            echo "No consolidation changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(structure): auto-consolidate tests and structure report [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying in 2s..."
+            sleep 2
+          done
+          echo "::error::Failed to push consolidated repo state after 5 attempts."
+          exit 1
