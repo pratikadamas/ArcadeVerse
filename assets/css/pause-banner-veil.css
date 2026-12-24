@@ -167,3 +167,115 @@
     border-color: #cbd5e1;
   }
 }
+
+/* Issue #4777: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .av-pause-veil {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-veil:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-veil:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-pause-card {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-card:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-card:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-pause-title {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-title:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-title:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-pause-hints {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-hints:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-hints:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-pause-hints li {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-hints li:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-hints li:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-pause-kbd {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-kbd:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-kbd:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-pause-resume-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-resume-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-resume-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-pause-resume-btn:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .av-pause-resume-btn:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .av-pause-resume-btn:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .av-pause-veil { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .av-pause-card { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .av-pause-title { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .av-pause-hints { color: #000000; border-color: #0f172a; }
+}
