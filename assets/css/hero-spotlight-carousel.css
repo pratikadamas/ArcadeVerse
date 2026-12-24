@@ -129,3 +129,56 @@
     font-size: 1.2rem;
   }
 }
+
+/* Issue #4768: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .hsc-banner, .hsc-banner::before, .hsc-banner::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hsc-meta-row, .hsc-meta-row::before, .hsc-meta-row::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hsc-badge, .hsc-badge::before, .hsc-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hsc-title, .hsc-title::before, .hsc-title::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hsc-synopsis, .hsc-synopsis::before, .hsc-synopsis::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hsc-actions, .hsc-actions::before, .hsc-actions::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hsc-cta-btn, .hsc-cta-btn::before, .hsc-cta-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hsc-cta-btn:hover, .hsc-cta-btn:hover::before, .hsc-cta-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .hsc-banner,
+html.a11y-reduced-motion .hsc-meta-row,
+html.a11y-reduced-motion .hsc-badge,
+html.a11y-reduced-motion .hsc-title,
+html.a11y-reduced-motion .hsc-synopsis,
+html.a11y-reduced-motion .hsc-actions {
+  animation: none !important;
+  transition: none !important;
+}

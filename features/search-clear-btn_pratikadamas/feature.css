@@ -1,0 +1,45 @@
+/* ArcadeVerse - Catalog Search Query Clear Button Styles (Issue #1629) */
+
+#search-box-wrapper {
+  position: relative;
+}
+
+#search-clear-btn.search-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+#search-clear-btn.search-clear-btn[hidden] {
+  display: none;
+}
+
+#search-clear-btn.search-clear-btn.is-visible {
+  display: inline-flex;
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+#search-clear-btn.search-clear-btn:hover {
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+}
+
+#search-clear-btn.search-clear-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}

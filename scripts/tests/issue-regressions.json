@@ -1,0 +1,3055 @@
+{
+  "version": 1,
+  "count": 219,
+  "entries": [
+    {
+      "id": "test-a11y-hub-polish-4513.js",
+      "issue": 4513,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/a11y-engine.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".a11y-drawer {",
+        "padding: 1.1rem;",
+        "gap: 0.75rem;",
+        ".a11y-drawer .a11y-toggle-row,",
+        ".a11y-drawer .a11y-option {",
+        "padding: 0.65rem 0.85rem;"
+      ]
+    },
+    {
+      "id": "test-advanced-filter-drawer-4491.js",
+      "issue": 4491,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css",
+        "assets/js/app.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".av-filter-drawer-toggle {",
+        "display: inline-flex;",
+        "align-items: center;",
+        "gap: 0.4rem;",
+        "padding: 0.45rem 0.85rem;",
+        "border-radius: 999px;"
+      ]
+    },
+    {
+      "id": "test-backup-modal-a11y-4430.js",
+      "issue": 4430,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css",
+        "assets/js/app.js",
+        "scripts/tests/test-backup-modal-a11y.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "[data-theme=\"light\"] #backup-restore-modal,",
+        "html.light-mode #backup-restore-modal {",
+        "--modal-bg: #ffffff;",
+        "--modal-text: #0f172a;",
+        "--modal-border: #cbd5e1;",
+        "color: #0f172a;"
+      ]
+    },
+    {
+      "id": "test-bellfoundry-teardown-4433.js",
+      "issue": 4433,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/bellfoundry-mold_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let resizeTimer = null;",
+        "window.addEventListener(\"message\", function (e) {",
+        "if (!e || !e.data) return;",
+        "if (e.data.type === \"ARCADEVERSE_TEARDOWN\") {"
+      ]
+    },
+    {
+      "id": "test-card-flip-milestone-clip-4429.js",
+      "issue": 4429,
+      "family": "pr_named",
+      "targetFiles": [
+        "scripts/tests/test-backup-modal-a11y.js",
+        "scripts/tests/test-docs-back-to-top-theme.js",
+        "scripts/tests/test-pwa-network-guards.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "const fs = require(\"node:fs\");",
+        "const path = require(\"node:path\");",
+        "const root = path.resolve(__dirname, \"../..\");",
+        "const read = (p) => fs.readFileSync(path.join(root, p), \"utf8\");",
+        "const js = read(\"assets/js/app.js\");",
+        "assert.ok(js.includes(\"Escape\"), \"Expected Escape key handler\");"
+      ]
+    },
+    {
+      "id": "test-card-typography-polish-4496.js",
+      "issue": 4496,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".game-card {",
+        "display: flex;",
+        "flex-direction: column;",
+        "height: 100%;",
+        "transition: border-color 180ms ease, transform 180ms ease;",
+        ".game-card:hover {"
+      ]
+    },
+    {
+      "id": "test-category-svg-backdrops-4495.js",
+      "issue": 4495,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".game-card .game-thumb {",
+        "background-image:",
+        ".game-card[data-category=\"Puzzle\"] .game-thumb,",
+        ".game-card[data-category=\"puzzle\"] .game-thumb {",
+        "background-image:",
+        "linear-gradient(rgba(167, 139, 250, 0.08) 1px, transparent 1px),"
+      ]
+    },
+    {
+      "id": "test-compact-offline-vault-4494.js",
+      "issue": 4494,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/pwa-cache-prewarmer.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "#offline-game-vault.offline-game-vault {",
+        "display: flex;",
+        "flex-wrap: wrap;",
+        "align-items: center;",
+        "justify-content: space-between;",
+        "gap: 0.6rem;"
+      ]
+    },
+    {
+      "id": "test-css-4303.js",
+      "issue": 4303,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/daily-challenge.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4304.js",
+      "issue": 4304,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/audio-resume-banner.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4305.js",
+      "issue": 4305,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/arcade-marathon-mode.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4306.js",
+      "issue": 4306,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/alpha-jump-ribbon.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4307.js",
+      "issue": 4307,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/alpha-range-chips.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4308.js",
+      "issue": 4308,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/card-hover-sound.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4309.js",
+      "issue": 4309,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/card-preview-popover.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4310.js",
+      "issue": 4310,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/card-thumb-fallback-banner.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4311.js",
+      "issue": 4311,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/catalog-duration-sort.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4312.js",
+      "issue": 4312,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/catalog-play-frequency-sort.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4313.js",
+      "issue": 4313,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/catalog-quick-pin-slots.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4314.js",
+      "issue": 4314,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/catalog-release-era-chips.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "light"
+    },
+    {
+      "id": "test-css-4315.js",
+      "issue": 4315,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/alphabetical-index.css",
+        "assets/standalone/css/contributor-compare.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "prefix"
+    },
+    {
+      "id": "test-css-4316.js",
+      "issue": 4316,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/empty-favorites-starter.css",
+        "assets/standalone/css/exit-confirmation.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "prefix"
+    },
+    {
+      "id": "test-css-4317.js",
+      "issue": 4317,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/bentley-ottmann-sweep.css",
+        "assets/css/delaunay-bowyer-watson.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "prefix"
+    },
+    {
+      "id": "test-css-4318.js",
+      "issue": 4318,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/boids-flocking.css",
+        "assets/standalone/css/cellular-automata.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "prefix"
+    },
+    {
+      "id": "test-css-4319.js",
+      "issue": 4319,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/cloth-physics.css",
+        "assets/css/audio-resume-banner.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "prefix"
+    },
+    {
+      "id": "test-css-4320.js",
+      "issue": 4320,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/a11y-flat-borders.css",
+        "assets/standalone/css/barnes-hut-galaxy.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "prefix"
+    },
+    {
+      "id": "test-css-4321.js",
+      "issue": 4321,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/catalog-view-toggle.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "important"
+    },
+    {
+      "id": "test-css-4322.js",
+      "issue": 4322,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/modal-fullscreen.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "important"
+    },
+    {
+      "id": "test-css-4323.js",
+      "issue": 4323,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/mobile-responsive.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "important"
+    },
+    {
+      "id": "test-css-4324.js",
+      "issue": 4324,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/sound-engine.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "important"
+    },
+    {
+      "id": "test-css-4325.js",
+      "issue": 4325,
+      "family": "css",
+      "targetFiles": [
+        "assets/css/theme-amber-terminal.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "important"
+    },
+    {
+      "id": "test-css-4326.js",
+      "issue": 4326,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/theme-apple-ii.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "important"
+    },
+    {
+      "id": "test-css-4333.js",
+      "issue": 4333,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/author-filter.css",
+        "assets/standalone/css/catalog-sort.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-css-4334.js",
+      "issue": 4334,
+      "family": "css",
+      "targetFiles": [
+        "assets/standalone/css/favorite-animation.css",
+        "assets/css/leaderboard-jump-me.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-daily-challenge-compact-4499.js",
+      "issue": 4499,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/daily-challenge.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "#daily-challenge-mount {",
+        "max-width: 1280px;",
+        "margin: 0.75rem auto;",
+        "padding: 0.65rem 1rem;",
+        "border-radius: 12px;",
+        "border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.22));"
+      ]
+    },
+    {
+      "id": "test-dedup-tag-pills-4492.js",
+      "issue": 4492,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/js/app.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "function dedupSecondaryPills() {",
+        "const bar = document.getElementById(\"tag-filter-bar\");",
+        "if (!bar) return;",
+        "bar.querySelectorAll(\"button, .tag-pill\").forEach(function (el) {"
+      ]
+    },
+    {
+      "id": "test-docs-back-to-top-theme-4431.js",
+      "issue": 4431,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/js/navbar.js",
+        "docs.html",
+        "scripts/tests/test-docs-back-to-top-theme.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "const btn = document.getElementById(\"back-to-top-btn\");",
+        "const pane = document.querySelector(\".docs-content\");",
+        "if (!btn || !pane) return;",
+        "function syncVisibility() {"
+      ]
+    },
+    {
+      "id": "test-harp-regulating-teardown-4434.js",
+      "issue": 4434,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/harp-regulating_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let resizeTimer = null;",
+        "window.addEventListener(\"message\", function (e) {",
+        "if (!e || !e.data) return;",
+        "if (e.data.type === \"ARCADEVERSE_TEARDOWN\") {"
+      ]
+    },
+    {
+      "id": "test-hero-cta-hierarchy-4489.js",
+      "issue": 4489,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".hero-cta-group {",
+        "display: flex;",
+        "flex-wrap: wrap;",
+        "justify-content: center;",
+        "align-items: center;",
+        "gap: 0.75rem;"
+      ]
+    },
+    {
+      "id": "test-hero-stat-sync-4490.js",
+      "issue": 4490,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/js/app.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "function syncHeroStats() {",
+        "if (games !== null) {",
+        "const label = (item.textContent || \"\").toLowerCase();",
+        "const num = item.querySelector(\".stat-value, .stat-num, strong, h3\");"
+      ]
+    },
+    {
+      "id": "test-hidpi-4537.js",
+      "issue": 4537,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/acoustic-fork_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4538.js",
+      "issue": 4538,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/acousto-buoy_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4539.js",
+      "issue": 4539,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/airlock-valve_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4540.js",
+      "issue": 4540,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/altimeter-aneroid_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4541.js",
+      "issue": 4541,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/altimeter-baric_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4542.js",
+      "issue": 4542,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/anchor-drop_chanchall26/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4543.js",
+      "issue": 4543,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/anemometer-watch_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4544.js",
+      "issue": 4544,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/annealing-lehr_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4545.js",
+      "issue": 4545,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/apogee-kick_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4592.js",
+      "issue": 4592,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/aqueduct-siphon_babin/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4593.js",
+      "issue": 4593,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/arch-keystone_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4594.js",
+      "issue": 4594,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/archimedes-screw_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4595.js",
+      "issue": 4595,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/ashlar-vault_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4596.js",
+      "issue": 4596,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/asteroid-miner_babin/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4597.js",
+      "issue": 4597,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/astro-defense-turret_babin/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4598.js",
+      "issue": 4598,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/astro-infinite-jumper_pragna7/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4599.js",
+      "issue": 4599,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/astrolabe-navigator_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4600.js",
+      "issue": 4600,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/autogyro-mail_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4601.js",
+      "issue": 4601,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/bale-press_chanchall26/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4602.js",
+      "issue": 4602,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/bale-stitcher_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4603.js",
+      "issue": 4603,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/ballast-trim_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4604.js",
+      "issue": 4604,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/balloon-burn_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4605.js",
+      "issue": 4605,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/barograph-drum_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4606.js",
+      "issue": 4606,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/basalt-columns_Babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-hidpi-4607.js",
+      "issue": 4607,
+      "family": "hidpi",
+      "targetFiles": [
+        "games/bascule-ferry_babin123456/game.js"
+      ]
+    },
+    {
+      "id": "test-issue-4335.js",
+      "issue": 4335,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/gist-cloud-sync.css",
+        "assets/standalone/css/theater-dimmer.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-issue-4336.js",
+      "issue": 4336,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/css/speaker-waves.css",
+        "assets/standalone/css/volume-slider.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-issue-4337.js",
+      "issue": 4337,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/theme-vector-green.css",
+        "assets/css/ascii-art-converter.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-issue-4338.js",
+      "issue": 4338,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/cpu-6502-emulator.css",
+        "assets/css/mos6502-sandbox.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-issue-4339.js",
+      "issue": 4339,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/css/boids-flocking.css",
+        "assets/standalone/css/cellular-automata.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-issue-4340.js",
+      "issue": 4340,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/css/cloth-physics.css",
+        "assets/standalone/css/fluid-smoke-canvas.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "focus"
+    },
+    {
+      "id": "test-issue-4341.js",
+      "issue": 4341,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/mobile-dock.css",
+        "assets/standalone/css/network-status-badge.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "motion"
+    },
+    {
+      "id": "test-issue-4342.js",
+      "issue": 4342,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/daily-challenge.css",
+        "assets/standalone/css/spotlight-ribbon.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "motion"
+    },
+    {
+      "id": "test-issue-4343.js",
+      "issue": 4343,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/game-ratings.css",
+        "assets/css/game-screenshot.css",
+        "assets/css/trophy-card.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "motion"
+    },
+    {
+      "id": "test-issue-4344.js",
+      "issue": 4344,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/css/card-thumb-fallback-banner.css",
+        "assets/standalone/css/thumbnail-loader.css",
+        "assets/css/empty-search-state.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "motion"
+    },
+    {
+      "id": "test-issue-4345.js",
+      "issue": 4345,
+      "family": "special",
+      "targetFiles": [
+        "assets/css/leaderboard.css",
+        "assets/css/leaderboard-jump-me.css",
+        "assets/css/undo-toast-guard.css"
+      ],
+      "perFileMustInclude": [
+        "prefers-reduced-motion: reduce",
+        "a11y-reduced-motion",
+        "animation: none !important;",
+        "transition-duration: 0.01ms !important;"
+      ]
+    },
+    {
+      "id": "test-issue-4346.js",
+      "issue": 4346,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/theme-amber-terminal.css",
+        "assets/standalone/css/theme-amiga-wb.css",
+        "assets/standalone/css/theme-c64.css",
+        "assets/standalone/css/theme-ibm-cga.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "motion"
+    },
+    {
+      "id": "test-issue-4347.js",
+      "issue": 4347,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/a11y-reading-ruler.js",
+        "assets/standalone/js/modal-fps-badge.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "raf"
+    },
+    {
+      "id": "test-issue-4348.js",
+      "issue": 4348,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/arcade-gamepad.js",
+        "assets/standalone/js/hold-to-reset-guard.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "raf"
+    },
+    {
+      "id": "test-issue-4349.js",
+      "issue": 4349,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/arcade-adaptive-resolution.js",
+        "assets/standalone/js/frametime-profiler.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "raf"
+    },
+    {
+      "id": "test-issue-4350.js",
+      "issue": 4350,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/led-marquee-signage.js",
+        "assets/js/morse-code-audio-keyer.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "raf"
+    },
+    {
+      "id": "test-issue-4351.js",
+      "issue": 4351,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/ambisonics-2d-panner.js",
+        "assets/standalone/js/fluid-smoke-canvas.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "raf"
+    },
+    {
+      "id": "test-issue-4352.js",
+      "issue": 4352,
+      "family": "special",
+      "targetFiles": [
+        "index.html"
+      ],
+      "mustInclude": [
+        "id=\"game-search-input\"",
+        "<label for=\"game-search-input\" class=\"sr-only\">",
+        "aria-label=\"Search games, contributors, and tags\"",
+        "autocomplete=\"off\"",
+        "id=\"search-clear-btn\""
+      ]
+    },
+    {
+      "id": "test-issue-4353.js",
+      "issue": 4353,
+      "family": "issue",
+      "targetFiles": [
+        "code-of-conduct.html",
+        "contributing.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_coc"
+    },
+    {
+      "id": "test-issue-4354.js",
+      "issue": 4354,
+      "family": "issue",
+      "targetFiles": [
+        "faqs.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_faqs"
+    },
+    {
+      "id": "test-issue-4355.js",
+      "issue": 4355,
+      "family": "issue",
+      "targetFiles": [
+        "leaderboard.html",
+        "assets/js/leaderboard.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_lb"
+    },
+    {
+      "id": "test-issue-4356.js",
+      "issue": 4356,
+      "family": "issue",
+      "targetFiles": [
+        "docs.html",
+        "privacy.html",
+        "terms.html",
+        "404.html",
+        "faqs.html",
+        "contributing.html",
+        "code-of-conduct.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_nav"
+    },
+    {
+      "id": "test-issue-4357.js",
+      "issue": 4357,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/shortcut-legend.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "raf"
+    },
+    {
+      "id": "test-issue-4358.js",
+      "issue": 4358,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/author-spotlight-pill.js",
+        "assets/standalone/js/contributor-profile-drawer.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4359.js",
+      "issue": 4359,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/empty-favorites-starter.js",
+        "assets/standalone/js/filter-presets.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": true,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4360.js",
+      "issue": 4360,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/filter-summary-banner.js",
+        "assets/standalone/js/alpha-range-chips.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4361.js",
+      "issue": 4361,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/arcade-tour-guide.js",
+        "assets/js/daily-challenge.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4362.js",
+      "issue": 4362,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/achievement-engine.js",
+        "assets/standalone/js/bug-report-widget.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4363.js",
+      "issue": 4363,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/arcade-marathon-mode.js",
+        "assets/js/arcade-punchcard.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4364.js",
+      "issue": 4364,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/category-jump-drawer.js",
+        "assets/standalone/js/category-breakdown-bar.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4365.js",
+      "issue": 4365,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/modal-controls-strip.js",
+        "assets/standalone/js/network-status-badge.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4366.js",
+      "issue": 4366,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/shortcut-legend.js",
+        "assets/standalone/js/leaderboard-jump-me.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4367.js",
+      "issue": 4367,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/bsp-dungeon-fov.js",
+        "assets/standalone/js/chip8-emulator.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "xss"
+    },
+    {
+      "id": "test-issue-4369.js",
+      "issue": 4369,
+      "family": "issue",
+      "targetFiles": [
+        "code-of-conduct.html",
+        "contributing.html",
+        "leaderboard.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "sec_links"
+    },
+    {
+      "id": "test-issue-4370.js",
+      "issue": 4370,
+      "family": "issue",
+      "targetFiles": [
+        "leaderboard.html",
+        "assets/standalone/js/shortcut-legend.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "sec_csp"
+    },
+    {
+      "id": "test-issue-4371.js",
+      "issue": 4371,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/gist-cloud-sync.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "fetch"
+    },
+    {
+      "id": "test-issue-4372.js",
+      "issue": 4372,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/leaderboard.js",
+        "assets/js/trophy-card.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "fetch"
+    },
+    {
+      "id": "test-issue-4373.js",
+      "issue": 4373,
+      "family": "issue",
+      "targetFiles": [
+        "contributing.html",
+        "assets/js/arcade-punchcard.js",
+        "assets/standalone/js/challenge-deep-link.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "sec_emoji"
+    },
+    {
+      "id": "test-issue-4374.js",
+      "issue": 4374,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/app.js",
+        "assets/js/leaderboard.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "clipboard"
+    },
+    {
+      "id": "test-issue-4375.js",
+      "issue": 4375,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/copy-game-link.js",
+        "assets/js/embed-game.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "clipboard"
+    },
+    {
+      "id": "test-issue-4376.js",
+      "issue": 4376,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/ascii-art-converter.js",
+        "assets/standalone/js/theme-css-export.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "clipboard"
+    },
+    {
+      "id": "test-issue-4377.js",
+      "issue": 4377,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/app.js",
+        "assets/js/arcadeverse-sdk.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "console"
+    },
+    {
+      "id": "test-issue-4378.js",
+      "issue": 4378,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/bsp-dungeon-fov.js",
+        "sw.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "console"
+    },
+    {
+      "id": "test-issue-4379.js",
+      "issue": 4379,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/arcade-audio.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4380.js",
+      "issue": 4380,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/card-flip-manual.js",
+        "assets/js/card-hover-sound.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4381.js",
+      "issue": 4381,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/roulette-picker.js",
+        "assets/js/slot-reel.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4382.js",
+      "issue": 4382,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/audio-flanger-comb.js",
+        "assets/standalone/js/stereo-haas-widener.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4383.js",
+      "issue": 4383,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/binaural-brainwave.js",
+        "assets/standalone/js/chiptune-lfo.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4384.js",
+      "issue": 4384,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/bode-graphic-eq.js",
+        "assets/standalone/js/lufs-loudness-meter.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4385.js",
+      "issue": 4385,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/euclidean-rhythm.js",
+        "assets/standalone/js/markov-melody-composer.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4386.js",
+      "issue": 4386,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/ui-sound-packs.js",
+        "assets/js/sound-engine.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4387.js",
+      "issue": 4387,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/app.js",
+        "assets/js/arcadeverse-sdk.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "audio"
+    },
+    {
+      "id": "test-issue-4388.js",
+      "issue": 4388,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/mobile-dock.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4389.js",
+      "issue": 4389,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/navbar-priority-overflow.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4390.js",
+      "issue": 4390,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/a11y-reading-ruler.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4391.js",
+      "issue": 4391,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/mobile-filter-collapse.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4392.js",
+      "issue": 4392,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/visualviewport-safe-modal.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4393.js",
+      "issue": 4393,
+      "family": "issue",
+      "targetFiles": [
+        "assets/standalone/js/category-scroll.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4394.js",
+      "issue": 4394,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/json-structural-diff.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4395.js",
+      "issue": 4395,
+      "family": "issue",
+      "targetFiles": [
+        "contributing.html",
+        "code-of-conduct.html",
+        "sw.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "pwa"
+    },
+    {
+      "id": "test-issue-4396.js",
+      "issue": 4396,
+      "family": "issue",
+      "targetFiles": [
+        "sw.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "pwa"
+    },
+    {
+      "id": "test-issue-4397.js",
+      "issue": 4397,
+      "family": "issue",
+      "targetFiles": [
+        "sw.js",
+        "404.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "pwa"
+    },
+    {
+      "id": "test-issue-4398.js",
+      "issue": 4398,
+      "family": "issue",
+      "targetFiles": [
+        "sw.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "pwa"
+    },
+    {
+      "id": "test-issue-4399.js",
+      "issue": 4399,
+      "family": "issue",
+      "targetFiles": [
+        "sw.js",
+        "embed.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "pwa"
+    },
+    {
+      "id": "test-issue-4400.js",
+      "issue": 4400,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/app.js",
+        "assets/js/pwa-cache-prewarmer.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "perf"
+    },
+    {
+      "id": "test-issue-4401.js",
+      "issue": 4401,
+      "family": "issue",
+      "targetFiles": [
+        "index.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_perf"
+    },
+    {
+      "id": "test-issue-4402.js",
+      "issue": 4402,
+      "family": "special",
+      "targetFiles": [
+        "index.html"
+      ],
+      "mustInclude": [
+        "getMonth() === 9",
+        "assets/css/halloween.css?v=20261103",
+        "localStorage.getItem(\"arcadeverse_seasonal\")"
+      ],
+      "mustNotMatchRegex": [
+        "<link[^>]+href=\"assets\\/css\\/halloween\\.css[^\"]*\""
+      ]
+    },
+    {
+      "id": "test-issue-4403.js",
+      "issue": 4403,
+      "family": "special",
+      "targetFiles": [
+        "embed.html"
+      ],
+      "mustInclude": [
+        "document.createElement('base')",
+        "document.createElement('link')",
+        "assets/css/embed-game.css",
+        "assets/js/games-registry.js",
+        "assets/js/embed-game.js",
+        "s.async = false",
+        "rel=\"noopener noreferrer\""
+      ],
+      "noDocumentWrite": true
+    },
+    {
+      "id": "test-issue-4404.js",
+      "issue": 4404,
+      "family": "issue",
+      "targetFiles": [
+        "docs.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_perf"
+    },
+    {
+      "id": "test-issue-4405.js",
+      "issue": 4405,
+      "family": "special",
+      "targetFiles": [
+        "leaderboard.html"
+      ],
+      "mustInclude": [
+        "media=\"print\" onload=\"this.media='all'\"",
+        "<noscript><link href=\"https://fonts.googleapis.com/"
+      ],
+      "uniqueHeadStylesheets": true,
+      "exactRegexCounts": [
+        {
+          "pattern": "href=\"assets\\/css\\/card-quickpeek\\.css\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "test-issue-4406.js",
+      "issue": 4406,
+      "family": "issue",
+      "targetFiles": [
+        "docs.html",
+        "faqs.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_perf"
+    },
+    {
+      "id": "test-issue-4407.js",
+      "issue": 4407,
+      "family": "issue",
+      "targetFiles": [
+        "contributing.html",
+        "code-of-conduct.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_perf"
+    },
+    {
+      "id": "test-issue-4408.js",
+      "issue": 4408,
+      "family": "issue",
+      "targetFiles": [
+        "privacy.html",
+        "terms.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_perf"
+    },
+    {
+      "id": "test-issue-4409.js",
+      "issue": 4409,
+      "family": "issue",
+      "targetFiles": [
+        "404.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_perf"
+    },
+    {
+      "id": "test-issue-4410.js",
+      "issue": 4410,
+      "family": "issue",
+      "targetFiles": [
+        "index.html",
+        "leaderboard.html",
+        "docs.html",
+        "faqs.html",
+        "contributing.html",
+        "code-of-conduct.html",
+        "privacy.html",
+        "terms.html",
+        "404.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html_perf"
+    },
+    {
+      "id": "test-issue-4411.js",
+      "issue": 4411,
+      "family": "special",
+      "targetFiles": [
+        "404.html",
+        "code-of-conduct.html",
+        "contributing.html",
+        "docs.html",
+        "faqs.html",
+        "index.html",
+        "leaderboard.html",
+        "privacy.html",
+        "terms.html"
+      ],
+      "perFileMustInclude": [
+        "<script src=\"https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js\" defer></script>"
+      ],
+      "mustNotInclude": [
+        "unpkg.com/lucide@latest"
+      ]
+    },
+    {
+      "id": "test-issue-4412.js",
+      "issue": 4412,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/virtual-grid.js",
+        "assets/js/app.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "js"
+    },
+    {
+      "id": "test-issue-4413.js",
+      "issue": 4413,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4414.js",
+      "issue": 4414,
+      "family": "issue",
+      "targetFiles": [
+        "index.html",
+        "leaderboard.html",
+        "docs.html",
+        "faqs.html",
+        "contributing.html",
+        "404.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html"
+    },
+    {
+      "id": "test-issue-4415.js",
+      "issue": 4415,
+      "family": "issue",
+      "targetFiles": [
+        "index.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html"
+    },
+    {
+      "id": "test-issue-4416.js",
+      "issue": 4416,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4417.js",
+      "issue": 4417,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4418.js",
+      "issue": 4418,
+      "family": "issue",
+      "targetFiles": [
+        "index.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html"
+    },
+    {
+      "id": "test-issue-4419.js",
+      "issue": 4419,
+      "family": "issue",
+      "targetFiles": [
+        "sw.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "js"
+    },
+    {
+      "id": "test-issue-4420.js",
+      "issue": 4420,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4421.js",
+      "issue": 4421,
+      "family": "issue",
+      "targetFiles": [
+        "sw.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "js"
+    },
+    {
+      "id": "test-issue-4422.js",
+      "issue": 4422,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4423.js",
+      "issue": 4423,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4424.js",
+      "issue": 4424,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4425.js",
+      "issue": 4425,
+      "family": "issue",
+      "targetFiles": [
+        "docs.html",
+        "leaderboard.html",
+        "faqs.html",
+        "contributing.html",
+        "code-of-conduct.html",
+        "index.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "html"
+    },
+    {
+      "id": "test-issue-4426.js",
+      "issue": 4426,
+      "family": "issue",
+      "targetFiles": [],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "allowEmptyTargets": true,
+      "issueType": "testonly"
+    },
+    {
+      "id": "test-issue-4427.js",
+      "issue": 4427,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/storage-manager.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "js"
+    },
+    {
+      "id": "test-issue-4500.js",
+      "issue": 4500,
+      "family": "special",
+      "targetFiles": [
+        "assets/css/modal-fullscreen.css",
+        "assets/css/theater-mode.css"
+      ],
+      "mustInclude": [
+        ".game-modal-header",
+        "flex-wrap: nowrap",
+        "text-overflow: ellipsis",
+        "overflow-x: auto",
+        "width: 92vw",
+        "[data-theme=\"light\"] .theater-mode-btn.theater-active"
+      ],
+      "mustNotInclude": [
+        "av-ux-4500-panel"
+      ]
+    },
+    {
+      "id": "test-issue-4501.js",
+      "issue": 4501,
+      "family": "special",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "mustInclude": [
+        ".game-card-skeleton",
+        "@keyframes av-skeleton-shimmer",
+        "prefers-reduced-motion: reduce",
+        "[data-theme=\"light\"] .game-card-skeleton"
+      ],
+      "mustNotInclude": [
+        "av-ux-4501-panel"
+      ]
+    },
+    {
+      "id": "test-issue-4502.js",
+      "issue": 4502,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/style.css",
+        "assets/css/pages.css",
+        "assets/css/card-flip-manual.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "ui_css"
+    },
+    {
+      "id": "test-issue-4503.js",
+      "issue": 4503,
+      "family": "special",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "mustInclude": [
+        ".tools-showcase-section .tools-grid",
+        ".tools-showcase-section .tool-card:focus-visible",
+        "[data-theme=\"light\"] .tools-showcase-section .tool-card"
+      ],
+      "mustNotInclude": [
+        "av-ux-4503-panel"
+      ]
+    },
+    {
+      "id": "test-issue-4504.js",
+      "issue": 4504,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/style.css",
+        "assets/css/gravitational-lensing-canvas.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "ui_css"
+    },
+    {
+      "id": "test-issue-4505.js",
+      "issue": 4505,
+      "family": "special",
+      "targetFiles": [
+        "assets/css/pages.css"
+      ],
+      "mustInclude": [
+        ".podium-container",
+        ".podium-1",
+        ".podium-gh-btn:focus-visible",
+        "[data-theme=\"light\"] .podium-card"
+      ],
+      "mustNotInclude": [
+        "av-ux-4505-panel"
+      ]
+    },
+    {
+      "id": "test-issue-4506.js",
+      "issue": 4506,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/pages.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "ui_css"
+    },
+    {
+      "id": "test-issue-4508.js",
+      "issue": 4508,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/pages.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false,
+      "issueType": "ui_css"
+    },
+    {
+      "id": "test-issue-4509.js",
+      "issue": 4509,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/embed-game.css",
+        "assets/css/pages.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4510.js",
+      "issue": 4510,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/gravitational-lensing-canvas.css",
+        "assets/js/gravitational-lensing-canvas.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4511.js",
+      "issue": 4511,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4512.js",
+      "issue": 4512,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/app.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4516.js",
+      "issue": 4516,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/roulette-picker.css",
+        "assets/js/roulette-picker.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4517.js",
+      "issue": 4517,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/card-preview-popover.css",
+        "assets/js/card-preview-popover.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4518.js",
+      "issue": 4518,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/card-quickpeek.css",
+        "assets/js/card-quickpeek.js",
+        "assets/css/keyboard-shortcuts.css",
+        "assets/js/keyboard-shortcuts.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4519.js",
+      "issue": 4519,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/recently-played.css",
+        "assets/js/recently-played.js",
+        "assets/css/play-milestones.css",
+        "assets/js/play-milestones.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4520.js",
+      "issue": 4520,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/catalog-view-toggle.css",
+        "assets/js/catalog-view-toggle.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4521.js",
+      "issue": 4521,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/playlist-share-engine.css",
+        "assets/js/playlist-share-engine.js",
+        "assets/js/playlist-manager.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4522.js",
+      "issue": 4522,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/gist-cloud-sync.css",
+        "assets/css/hardware-arcade-bridge.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4523.js",
+      "issue": 4523,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/virtual-grid.js",
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4524.js",
+      "issue": 4524,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/halloween.css",
+        "assets/js/halloween.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4525.js",
+      "issue": 4525,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/otomata-grid-synth.css",
+        "assets/css/sidechain-compressor-lab.css",
+        "assets/css/phase-vocoder-lab.css",
+        "assets/css/jazz-voicing-rhodes.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4526.js",
+      "issue": 4526,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/apollonian-gasket-studio.css",
+        "assets/css/delaunay-bowyer-watson.css",
+        "assets/css/bentley-ottmann-sweep.css",
+        "assets/css/kdtree-knn-lab.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4527.js",
+      "issue": 4527,
+      "family": "special",
+      "targetFiles": [
+        "assets/labs/lensing.html",
+        "assets/labs/morse.html",
+        "assets/labs/pe-coff-inspector.html"
+      ],
+      "perFileMustInclude": [
+        "href=\"../../index.html\"",
+        "Back to ArcadeVerse",
+        "localStorage.getItem(\"arcadeverse_theme\")",
+        "setAttribute(\"data-theme\", theme)",
+        "[data-theme=\"light\"] .av-lab-topbar"
+      ],
+      "mustNotMatchRegex": [
+        "cdn\\.jsdelivr\\.net|unpkg\\.com|cdnjs\\.cloudflare\\.com"
+      ]
+    },
+    {
+      "id": "test-issue-4528.js",
+      "issue": 4528,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/app.js",
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4529.js",
+      "issue": 4529,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/pause-banner-veil.css",
+        "assets/js/pause-banner-veil.js",
+        "assets/css/a11y-sound-captions.css",
+        "assets/js/a11y-sound-captions.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4530.js",
+      "issue": 4530,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/game-ratings.css",
+        "assets/js/game-ratings.js",
+        "assets/css/trophy-card.css",
+        "assets/js/trophy-card.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4531.js",
+      "issue": 4531,
+      "family": "issue",
+      "targetFiles": [
+        "sw.js",
+        "assets/js/network-detector.js",
+        "assets/css/network-detector.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4532.js",
+      "issue": 4532,
+      "family": "issue",
+      "targetFiles": [
+        "index.html",
+        "leaderboard.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4533.js",
+      "issue": 4533,
+      "family": "issue",
+      "targetFiles": [
+        "assets/js/crt-page-transitions.js",
+        "assets/css/crt-page-transitions.css"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4534.js",
+      "issue": 4534,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/style.css",
+        "assets/js/navbar.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4535.js",
+      "issue": 4535,
+      "family": "issue",
+      "targetFiles": [
+        "assets/css/style.css",
+        "assets/css/search-clear-btn.css",
+        "assets/js/search-clear-btn.js"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-issue-4536.js",
+      "issue": 4536,
+      "family": "issue",
+      "targetFiles": [
+        "index.html"
+      ],
+      "requireIssueMarker": true,
+      "checkNoCdn": false,
+      "checkNoDebugger": false
+    },
+    {
+      "id": "test-marquee-compact-toggle-4486.js",
+      "issue": 4486,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/marquee-header.css",
+        "assets/js/marquee-header.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "#arcade-cabinet-marquee.is-compact {",
+        "padding-top: 0.35rem;",
+        "padding-bottom: 0.35rem;",
+        "#arcade-cabinet-marquee.is-compact .marquee-details,",
+        "#arcade-cabinet-marquee.is-compact .waveform-container {",
+        "display: none;"
+      ]
+    },
+    {
+      "id": "test-marquee-waveform-gap-4487.js",
+      "issue": 4487,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/marquee-header.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "#arcade-cabinet-marquee .waveform-meta {",
+        "display: flex;",
+        "justify-content: space-between;",
+        "align-items: center;",
+        "gap: 0.75rem;",
+        "width: 100%;"
+      ]
+    },
+    {
+      "id": "test-mobile-dock-safe-area-4498.js",
+      "issue": 4498,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/mobile-dock.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "@media (max-width: 768px) {",
+        "padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));",
+        "#back-to-top-btn,",
+        ".back-to-top-btn {",
+        "bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));",
+        "z-index: calc(var(--z-dock, 1020) + 5);"
+      ]
+    },
+    {
+      "id": "test-mobile-overflow-390px-4488.js",
+      "issue": 4488,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "@media (max-width: 480px) {",
+        "html, body {",
+        "max-width: 100%;",
+        "overflow-x: hidden;",
+        "#arcade-cabinet-marquee,",
+        ".hero-section,"
+      ]
+    },
+    {
+      "id": "test-navbar-tools-compact-4497.js",
+      "issue": 4497,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".nav-actions {",
+        "display: flex;",
+        "align-items: center;",
+        "gap: 0.45rem;",
+        "flex-wrap: nowrap;",
+        "@media (max-width: 960px) {"
+      ]
+    },
+    {
+      "id": "test-pwa-network-guards-4432.js",
+      "issue": 4432,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/js/network-detector.js",
+        "assets/js/pwa-cache-prewarmer.js",
+        "scripts/tests/test-pwa-network-guards.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "if (!document.body) {",
+        "if (!document.querySelector('link[href*=\"pwa-cache-prewarmer.css\"]')) {",
+        "const stylesheet = document.createElement('link');",
+        "stylesheet.rel = 'stylesheet';",
+        "document.head.appendChild(stylesheet);",
+        "const test = require(\"node:test\");"
+      ]
+    },
+    {
+      "id": "test-resize-batch-01-4435.js",
+      "issue": 4435,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/bamboo-tippler_Babin123456/game.js",
+        "games/bell-buoy_Babin123456/game.js",
+        "games/bell-telegraph_Babin123456/game.js",
+        "games/bellows-hearth_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-02-4436.js",
+      "issue": 4436,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/bellringer-peal_Babin123456/game.js",
+        "games/bilge-sweeper_Babin123456/game.js",
+        "games/binnacle-spheres_Babin123456/game.js",
+        "games/bronze-founding_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-03-4437.js",
+      "issue": 4437,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/capstan-anchor_Babin123456/game.js",
+        "games/coffer-caisson_Babin123456/game.js",
+        "games/copper-etcher_Babin123456/game.js",
+        "games/dike-brush_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-04-4438.js",
+      "issue": 4438,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/drawbridge-winch_Babin123456/game.js",
+        "games/dredge-ladder_Babin123456/game.js",
+        "games/eyewire-edger_Babin123456/game.js",
+        "games/flax-scutcher_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-05-4439.js",
+      "issue": 4439,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/fluke-scope_Babin123456/game.js",
+        "games/freereed-suction_Babin123456/game.js",
+        "games/fretsaw-conical_Babin123456/game.js",
+        "games/gantry-trimmer_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-06-4440.js",
+      "issue": 4440,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/glass-annealing_Babin123456/game.js",
+        "games/grain-diverter_Babin123456/game.js",
+        "games/gyro-vacuum_Babin123456/game.js",
+        "games/harmonic-snake_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-07-4441.js",
+      "issue": 4441,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/heliostat-mirror_Babin123456/game.js",
+        "games/hourglass-sift_Babin123456/game.js",
+        "games/keel-cribbing_Babin123456/game.js",
+        "games/kickwheel-center_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-08-4442.js",
+      "issue": 4442,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/lebus-spooler_Babin123456/game.js",
+        "games/lock-tender_Babin123456/game.js",
+        "games/loom-reed_Babin123456/game.js",
+        "games/madder-vat_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-09-4443.js",
+      "issue": 4443,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/maple-evaporator_Babin123456/game.js",
+        "games/mimeograph-roll_Babin123456/game.js",
+        "games/peat-slane_Babin123456/game.js",
+        "games/picket-fence_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-10-4444.js",
+      "issue": 4444,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/pillar-drilling_Babin123456/game.js",
+        "games/pinion-depthing_Babin123456/game.js",
+        "games/pinning-barrel_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-11-4445.js",
+      "issue": 4445,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/plow-furrow_Babin123456/game.js",
+        "games/plumb-transit_Babin123456/game.js",
+        "games/press-proof_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-12-4446.js",
+      "issue": 4446,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/pulleys-reeving_Babin123456/game.js",
+        "games/quarry-derrick_Babin123456/game.js",
+        "games/reed-organ_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-13-4447.js",
+      "issue": 4447,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/river-ferries_Babin123456/game.js",
+        "games/sakia-wheel_Babin123456/game.js",
+        "games/salt-bittern_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-14-4448.js",
+      "issue": 4448,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/salt-pans_Babin123456/game.js",
+        "games/scow-barge_Babin123456/game.js",
+        "games/scythe-peening_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-15-4449.js",
+      "issue": 4449,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/sextant-shot_Babin123456/game.js",
+        "games/slate-riven_Babin123456/game.js",
+        "games/sluice-placer_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-16-4450.js",
+      "issue": 4450,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/spillway-jump_Babin123456/game.js",
+        "games/stone-voussoir_Babin123456/game.js",
+        "games/tallow-dipping_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-17-4451.js",
+      "issue": 4451,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/tide-mill_Babin123456/game.js",
+        "games/timber-flume_Babin123456/game.js",
+        "games/torch-brazing_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-resize-batch-18-4452.js",
+      "issue": 4452,
+      "family": "pr_named",
+      "targetFiles": [
+        "games/tower-jacking_Babin123456/game.js",
+        "games/trim-rudder_Babin123456/game.js",
+        "games/windlass-brake_Babin123456/game.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "(function () {",
+        "\"use strict\";",
+        "let avResizeRaf = 0;",
+        "let avResizeTimer = null;",
+        "function handleAvResize() {",
+        "clearTimeout(avResizeTimer);"
+      ]
+    },
+    {
+      "id": "test-search-autocomplete-polish-4515.js",
+      "issue": 4515,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/search-autocomplete.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".search-autocomplete-dropdown,",
+        ".autocomplete-dropdown {",
+        "box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);",
+        "max-height: min(60vh, 360px);",
+        "overflow-y: auto;",
+        "border-radius: 10px;"
+      ]
+    },
+    {
+      "id": "test-theme-studio-polish-4514.js",
+      "issue": 4514,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/theme-studio.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".theme-studio-grid,",
+        ".theme-studio-body {",
+        "display: grid;",
+        "grid-template-columns: repeat(2, minmax(0, 1fr));",
+        "gap: 1rem;",
+        "@media (max-width: 768px) {"
+      ]
+    },
+    {
+      "id": "test-toolbar-inline-align-4493.js",
+      "issue": 4493,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".games-toolbar-controls,",
+        ".category-pills,",
+        ".faceted-filter-bar {",
+        "display: flex;",
+        "flex-wrap: wrap;",
+        "align-items: center;"
+      ]
+    },
+    {
+      "id": "test-typography-system-stack-4485.js",
+      "issue": 4485,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/style.css"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        ".stat-value,",
+        ".quick-stats .stat-num,",
+        ".results-count {",
+        "font-variant-numeric: tabular-nums;"
+      ]
+    },
+    {
+      "id": "test-zindex-css-scale-4428.js",
+      "issue": 4428,
+      "family": "pr_named",
+      "targetFiles": [
+        "assets/css/a11y-engine.css",
+        "assets/css/mobile-dock.css",
+        "assets/css/style.css",
+        "assets/css/trophy-card.css",
+        "scripts/tests/test-zindex-css-scale.js"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true,
+      "expectedSnippets": [
+        "z-index: calc(var(--z-drawer, 1080) - 10);",
+        "z-index: var(--z-drawer, 1080);",
+        "z-index: var(--z-dock, 1020);",
+        "--z-navbar: 1000;",
+        "--z-dock: 1020;",
+        "--z-drawer: 1080;"
+      ]
+    }
+  ]
+}

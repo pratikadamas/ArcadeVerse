@@ -1,0 +1,243 @@
+/* ArcadeVerse - 2D SDF Raymarching Sphere-Trace Stepper & CSG Lab Styles (Issue #1809) */
+
+.sdf-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  background: rgba(15, 23, 42, 0.72);
+  color: #22d3ee;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.sdf-nav-btn:hover {
+  transform: translateY(-1px);
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.16);
+}
+
+.sdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.sdf-modal.is-open {
+  display: flex;
+}
+
+.sdf-dialog {
+  width: min(1120px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.sdf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.sdf-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.sdf-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.sdf-close-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sdf-close-btn:hover {
+  border-color: #f43f5e;
+  color: #fecdd3;
+}
+
+.sdf-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  padding: 16px;
+  overflow: auto;
+}
+
+.sdf-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sdf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sdf-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.sdf-btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sdf-btn {
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sdf-btn:hover {
+  background: #334155;
+  border-color: #22d3ee;
+}
+
+.sdf-prim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 155px;
+  overflow-y: auto;
+}
+
+.sdf-prim-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.sdf-prim-name {
+  flex: 1;
+  font-size: 0.76rem;
+  color: #f1f5f9;
+}
+
+.sdf-prim-base {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.sdf-prim-op,
+.sdf-select {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.74rem;
+}
+
+.sdf-select {
+  padding: 7px 10px;
+  font-size: 0.8rem;
+}
+
+.sdf-prim-del {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.sdf-telemetry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.sdf-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sdf-stat span {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.sdf-stat strong {
+  font-size: 0.8rem;
+  color: #22d3ee;
+}
+
+.sdf-stage-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #020617;
+  overflow: hidden;
+}
+
+#sdf-canvas {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+}
+
+@media (max-width: 900px) {
+  .sdf-body {
+    grid-template-columns: 1fr;
+  }
+}

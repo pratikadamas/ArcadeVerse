@@ -29,6 +29,7 @@
   justify-content: center;
   padding: 20px;
   background: rgba(2, 6, 23, 0.85);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -210,4 +211,147 @@
 .jvr-key.is-active {
   background: #f59e0b;
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================================
+ * Issue #4525: Polish Audio Labs Light/Dark Surface Parity
+ * ========================================================================= */
+:root {
+  --av-ux-4525-surface: #0f172a;
+  --av-ux-4525-surface-light: #ffffff;
+  --av-ux-4525-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4525-accent: #38bdf8;
+  --av-ux-4525-radius: 0.75rem;
+}
+.av-ux-4525-panel {
+  border-radius: var(--av-ux-4525-radius);
+  border: 1px solid var(--av-ux-4525-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4525-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4525-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4525-panel {
+  background-color: var(--av-ux-4525-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4525-panel {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Issue #4749: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .jvr-nav-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .jvr-nav-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .jvr-nav-btn:hover {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .jvr-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .jvr-modal {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .jvr-modal {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .jvr-modal.is-open {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .jvr-modal.is-open {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .jvr-dialog {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .jvr-dialog {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .jvr-header {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .jvr-header {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+}
+
+/* Issue #4769: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .jvr-nav-btn, .jvr-nav-btn::before, .jvr-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-nav-btn:hover, .jvr-nav-btn:hover::before, .jvr-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-modal, .jvr-modal::before, .jvr-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-modal.is-open, .jvr-modal.is-open::before, .jvr-modal.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-dialog, .jvr-dialog::before, .jvr-dialog::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-header, .jvr-header::before, .jvr-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-header h2, .jvr-header h2::before, .jvr-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-subtitle, .jvr-subtitle::before, .jvr-subtitle::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .jvr-nav-btn,
+html.a11y-reduced-motion .jvr-nav-btn:hover,
+html.a11y-reduced-motion .jvr-modal,
+html.a11y-reduced-motion .jvr-modal.is-open,
+html.a11y-reduced-motion .jvr-dialog,
+html.a11y-reduced-motion .jvr-header {
+  animation: none !important;
+  transition: none !important;
 }
