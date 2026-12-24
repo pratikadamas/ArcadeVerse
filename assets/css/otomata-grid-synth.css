@@ -266,3 +266,56 @@
     border-color: #cbd5e1;
   }
 }
+
+/* Issue #4769: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .otm-nav-btn, .otm-nav-btn::before, .otm-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .otm-nav-btn:hover, .otm-nav-btn:hover::before, .otm-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .otm-modal, .otm-modal::before, .otm-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .otm-modal.is-open, .otm-modal.is-open::before, .otm-modal.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .otm-dialog, .otm-dialog::before, .otm-dialog::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .otm-header, .otm-header::before, .otm-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .otm-header h2, .otm-header h2::before, .otm-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .otm-subtitle, .otm-subtitle::before, .otm-subtitle::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .otm-nav-btn,
+html.a11y-reduced-motion .otm-nav-btn:hover,
+html.a11y-reduced-motion .otm-modal,
+html.a11y-reduced-motion .otm-modal.is-open,
+html.a11y-reduced-motion .otm-dialog,
+html.a11y-reduced-motion .otm-header {
+  animation: none !important;
+  transition: none !important;
+}

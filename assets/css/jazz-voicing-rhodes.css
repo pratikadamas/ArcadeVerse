@@ -302,3 +302,56 @@
     border-color: #cbd5e1;
   }
 }
+
+/* Issue #4769: prefers-reduced-motion Media Guards */
+@media (prefers-reduced-motion: reduce) {
+  .jvr-nav-btn, .jvr-nav-btn::before, .jvr-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-nav-btn:hover, .jvr-nav-btn:hover::before, .jvr-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-modal, .jvr-modal::before, .jvr-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-modal.is-open, .jvr-modal.is-open::before, .jvr-modal.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-dialog, .jvr-dialog::before, .jvr-dialog::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-header, .jvr-header::before, .jvr-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-header h2, .jvr-header h2::before, .jvr-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .jvr-subtitle, .jvr-subtitle::before, .jvr-subtitle::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .jvr-nav-btn,
+html.a11y-reduced-motion .jvr-nav-btn:hover,
+html.a11y-reduced-motion .jvr-modal,
+html.a11y-reduced-motion .jvr-modal.is-open,
+html.a11y-reduced-motion .jvr-dialog,
+html.a11y-reduced-motion .jvr-header {
+  animation: none !important;
+  transition: none !important;
+}
