@@ -1,0 +1,9 @@
+{
+  "title": "Playlist Manager",
+  "category": "Tools",
+  "description": "Platform feature Playlist Manager migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

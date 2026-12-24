@@ -1,0 +1,9 @@
+{
+  "title": "Ui Sound Packs",
+  "category": "Audio",
+  "description": "Platform feature Ui Sound Packs migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

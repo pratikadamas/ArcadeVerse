@@ -1,0 +1,9 @@
+{
+  "title": "Stereo Haas Widener",
+  "category": "Audio",
+  "description": "Platform feature Stereo Haas Widener migrated from assets/ into features/ (#5233).",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}
