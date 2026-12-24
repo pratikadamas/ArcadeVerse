@@ -1,0 +1,213 @@
+/* ArcadeVerse - Jazz Voicing & Rhodes Electric Piano Lab Styles (Issue #1802) */
+
+.jvr-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 119, 6, 0.42);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f59e0b;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.jvr-nav-btn:hover {
+  transform: translateY(-1px);
+  border-color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.jvr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.jvr-modal.is-open {
+  display: flex;
+}
+
+.jvr-dialog {
+  width: min(960px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 2px solid #78350f;
+  background: linear-gradient(180deg, #291c14 0%, #17120e 100%);
+  color: #fef3c7;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.jvr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+  background: rgba(28, 19, 13, 0.96);
+}
+
+.jvr-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.jvr-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #d6b89c;
+}
+
+.jvr-close-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  background: #291c14;
+  color: #fde68a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jvr-close-btn:hover {
+  border-color: #f43f5e;
+  color: #fecdd3;
+}
+
+.jvr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  overflow: auto;
+}
+
+.jvr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.jvr-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 112px;
+}
+
+.jvr-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+
+.jvr-select {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: #1c140f;
+  color: #fef3c7;
+  font-size: 0.8rem;
+}
+
+.jvr-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: #291c14;
+  color: #fef3c7;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jvr-btn:hover {
+  background: #3f2a1d;
+  border-color: #fbbf24;
+}
+
+.jvr-btn-accent {
+  background: rgba(217, 119, 6, 0.35);
+  border-color: #f59e0b;
+}
+
+.jvr-notes-bar {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.jvr-notes-bar strong {
+  color: #fbbf24;
+  font-family: monospace;
+}
+
+.jvr-staff-wrap {
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  background: #020617;
+  overflow: hidden;
+}
+
+#jvr-staff-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.jvr-keyboard {
+  display: flex;
+  position: relative;
+  height: 112px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #140d09;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  overflow-x: auto;
+}
+
+.jvr-key {
+  border: 1px solid #1c1917;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.jvr-key-white {
+  flex: 1 0 26px;
+  height: 100%;
+  background: #f8fafc;
+  border-radius: 0 0 5px 5px;
+}
+
+.jvr-key-black {
+  flex: 0 0 18px;
+  height: 62%;
+  margin: 0 -9px;
+  z-index: 2;
+  background: #18181b;
+  border-radius: 0 0 4px 4px;
+}
+
+.jvr-key.is-active {
+  background: #f59e0b;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.35);
+}

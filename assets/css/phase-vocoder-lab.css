@@ -29,6 +29,7 @@
   justify-content: center;
   padding: 20px;
   background: rgba(2, 6, 23, 0.85);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -178,4 +179,147 @@
   .pv-body {
     grid-template-columns: 1fr;
   }
+}
+
+/* =========================================================================
+ * Issue #4525: Polish Audio Labs Light/Dark Surface Parity
+ * ========================================================================= */
+:root {
+  --av-ux-4525-surface: #0f172a;
+  --av-ux-4525-surface-light: #ffffff;
+  --av-ux-4525-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4525-accent: #38bdf8;
+  --av-ux-4525-radius: 0.75rem;
+}
+.av-ux-4525-panel {
+  border-radius: var(--av-ux-4525-radius);
+  border: 1px solid var(--av-ux-4525-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4525-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4525-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4525-panel {
+  background-color: var(--av-ux-4525-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4525-panel {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Issue #4752: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pv-nav-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-nav-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-nav-btn:hover {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-modal {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-modal {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-modal.is-open {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-modal.is-open {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-dialog {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-dialog {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .pv-header {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .pv-header {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+}
+
+/* Issue #4764: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .pv-nav-btn, .pv-nav-btn::before, .pv-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pv-nav-btn:hover, .pv-nav-btn:hover::before, .pv-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pv-modal, .pv-modal::before, .pv-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pv-modal.is-open, .pv-modal.is-open::before, .pv-modal.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pv-dialog, .pv-dialog::before, .pv-dialog::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pv-header, .pv-header::before, .pv-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pv-header h2, .pv-header h2::before, .pv-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pv-subtitle, .pv-subtitle::before, .pv-subtitle::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .pv-nav-btn,
+html.a11y-reduced-motion .pv-nav-btn:hover,
+html.a11y-reduced-motion .pv-modal,
+html.a11y-reduced-motion .pv-modal.is-open,
+html.a11y-reduced-motion .pv-dialog,
+html.a11y-reduced-motion .pv-header {
+  animation: none !important;
+  transition: none !important;
 }

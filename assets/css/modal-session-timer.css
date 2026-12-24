@@ -46,6 +46,37 @@
   display: inline;
 }
 
+/* Issue #4767: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .modal-session-timer-pill, .modal-session-timer-pill::before, .modal-session-timer-pill::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .modal-session-timer-dot, .modal-session-timer-dot::before, .modal-session-timer-dot::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .modal-session-timer-pill.is-paused, .modal-session-timer-pill.is-paused::before, .modal-session-timer-pill.is-paused::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .modal-session-timer-state, .modal-session-timer-state::before, .modal-session-timer-state::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .modal-session-timer-pill,
+html.a11y-reduced-motion .modal-session-timer-dot,
+html.a11y-reduced-motion .modal-session-timer-pill.is-paused,
+html.a11y-reduced-motion .modal-session-timer-state {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* Issue #4782: [data-theme="light"] WCAG AA Contrast Overrides */
 [data-theme="light"] .modal-session-timer-pill {
   background-color: #ffffff;
