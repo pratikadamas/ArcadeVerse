@@ -1,0 +1,548 @@
+/**
+ * ArcadeVerse Daily Challenge & Mystery Quest Engine
+ * Stylesheet for the 24H Mission Card and Streak Tracker
+ */
+
+.daily-challenge-section {
+  max-width: 1200px;
+  margin: 2rem auto 2.5rem;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.daily-quest-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(22, 27, 40, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: var(--radius-lg, 18px);
+  padding: 1.75rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.15);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.daily-quest-card:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.25);
+}
+
+.daily-quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.75rem;
+}
+
+.daily-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-code, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #60a5fa;
+  text-transform: uppercase;
+}
+
+.daily-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #3b82f6;
+  animation: dailyPulse 2s infinite ease-in-out;
+}
+
+@keyframes dailyPulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+    box-shadow: 0 0 14px #60a5fa;
+  }
+}
+
+.daily-streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #f59e0b;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-code, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.streak-flame-icon {
+  color: #f59e0b;
+}
+
+.daily-quest-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.daily-quest-info {
+  flex: 1;
+}
+
+.daily-quest-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accent-text {
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+.daily-quest-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-secondary, #94a3b8);
+  margin: 0;
+}
+
+.daily-quest-desc strong {
+  color: #f8fafc;
+}
+
+.daily-quest-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.daily-countdown-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.countdown-label {
+  font-family: var(--font-code, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted, #64748b);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.countdown-clock {
+  font-family: var(--font-code, monospace);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.08em;
+}
+
+.btn-daily-launch {
+  padding: 0.8rem 1.6rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md, 12px);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.btn-daily-launch:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+}
+
+.btn-daily-launch:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 868px) {
+  .daily-quest-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .daily-quest-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .daily-countdown-wrap {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .daily-challenge-section {
+    padding: 0 0.75rem;
+    margin: 1.25rem auto 1.75rem;
+  }
+
+  .daily-quest-card {
+    padding: 1.15rem 1rem;
+  }
+
+  .daily-quest-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .daily-quest-title {
+    font-size: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .daily-quest-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .btn-daily-launch {
+    white-space: normal;
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+  }
+}
+
+[data-theme="light"] .daily-quest-card {
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .daily-quest-header {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .daily-badge {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .daily-streak-badge {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+[data-theme="light"] .daily-quest-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .daily-quest-title .accent-text {
+  color: #0284c7;
+  text-shadow: none;
+}
+
+[data-theme="light"] .daily-quest-desc {
+  color: #1e293b;
+}
+
+[data-theme="light"] .daily-quest-desc strong {
+  color: #0f172a;
+}
+
+[data-theme="light"] .countdown-label {
+  color: #475569;
+}
+
+[data-theme="light"] .countdown-clock {
+  color: #0f172a;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* Compact Daily Arcade Mission Strip (#4499) */
+#daily-challenge-mount {
+  max-width: 1280px;
+  margin: 0.75rem auto;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.22));
+}
+@media (max-width: 640px) {
+  #daily-challenge-mount {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+/* =========================================================================
+ * Issue #4303: Light-Theme WCAG AA Contrast Overrides
+ * ========================================================================= */
+[data-theme="light"] {
+  --av-lt-4303-surface: #ffffff;
+  --av-lt-4303-surface-alt: #f8fafc;
+  --av-lt-4303-surface-elevated: #f1f5f9;
+  --av-lt-4303-border: #cbd5e1;
+  --av-lt-4303-border-strong: #94a3b8;
+  --av-lt-4303-text: #0f172a;
+  --av-lt-4303-text-muted: #475569;
+  --av-lt-4303-accent: #1d4ed8;
+  --av-lt-4303-accent-hover: #1e40af;
+  --av-lt-4303-accent-soft: #eff6ff;
+  --av-lt-4303-focus-ring: rgba(29, 78, 216, 0.35);
+  --av-lt-4303-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .daily-challenge-section {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-challenge-section:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-challenge-section:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-card {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-card:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-card:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-card:hover {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-card:hover:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-card:hover:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-header {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-header:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-header:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-badge {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-badge:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-badge:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-pulse-dot {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-pulse-dot:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-pulse-dot:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-streak-badge {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-streak-badge:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-streak-badge:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .streak-flame-icon {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .streak-flame-icon:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .streak-flame-icon:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-content {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-content:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-content:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-info {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-info:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-info:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .daily-quest-title {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .daily-quest-title:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .daily-quest-title:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+[data-theme="light"] .accent-text {
+  background-color: var(--av-lt-4303-surface);
+  color: var(--av-lt-4303-text);
+  border-color: var(--av-lt-4303-border);
+}
+[data-theme="light"] .accent-text:hover {
+  background-color: var(--av-lt-4303-surface-alt);
+  border-color: var(--av-lt-4303-border-strong);
+}
+[data-theme="light"] .accent-text:focus-visible {
+  outline: 2px solid var(--av-lt-4303-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--av-lt-4303-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="light"] .daily-challenge-section {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-quest-card {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-quest-card:hover {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-quest-header {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-badge {
+    transition: none;
+    animation: none;
+  }
+  [data-theme="light"] .daily-pulse-dot {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="light"] .daily-challenge-section {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-quest-card {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-quest-card:hover {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-quest-header {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-badge {
+    color: #000000;
+    border-color: #0f172a;
+  }
+  [data-theme="light"] .daily-pulse-dot {
+    color: #000000;
+    border-color: #0f172a;
+  }
+}

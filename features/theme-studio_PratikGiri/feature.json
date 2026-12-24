@@ -1,0 +1,9 @@
+{
+  "title": "Theme Studio",
+  "category": "UI",
+  "description": "Platform feature Theme Studio migrated from assets/ into features/ (#5233).",
+  "author": "Pratik Giri",
+  "github": "PratikGiri",
+  "target": "hub",
+  "enabled": true
+}

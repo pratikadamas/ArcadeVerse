@@ -1,0 +1,9 @@
+{
+  "title": "Theme Customizer",
+  "category": "UI",
+  "description": "Platform feature Theme Customizer migrated from assets/ into features/ (#5233).",
+  "author": "Sumit Tiwari",
+  "github": "SumitTiwari",
+  "target": "hub",
+  "enabled": true
+}
