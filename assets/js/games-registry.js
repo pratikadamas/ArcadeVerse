@@ -11778,6 +11778,28 @@ const FEATURES_REGISTRY = [
     "path": "features/a11y-font-switcher_khushishah0307"
   },
   {
+    "id": "a11y-forced-colors-sync_pratikadamas",
+    "title": "A11y Forced Colors Sync",
+    "category": "A11y",
+    "description": "Adds Windows high-contrast forced-colors card and SVG adap….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/a11y-forced-colors-sync_pratikadamas"
+  },
+  {
+    "id": "a11y-freeze-ambient_pratikadamas",
+    "title": "A11y Freeze Ambient",
+    "category": "A11y",
+    "description": "Adds global ambient motion freeze toggle.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/a11y-freeze-ambient_pratikadamas"
+  },
+  {
     "id": "a11y-grid-roving-tabindex_Babin123456",
     "title": "A11y Grid Roving Tabindex",
     "category": "A11y",
@@ -11809,6 +11831,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/a11y-live-announcer_pratikadamas"
+  },
+  {
+    "id": "a11y-reading-measure_pratikadamas",
+    "title": "A11y Reading Measure",
+    "category": "A11y",
+    "description": "Adds 65ch reading measure limiter toggle.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/a11y-reading-measure_pratikadamas"
   },
   {
     "id": "a11y-reading-ruler_chanchall26",
@@ -12075,6 +12108,17 @@ const FEATURES_REGISTRY = [
     "path": "features/author-filter_Babin123456"
   },
   {
+    "id": "author-portfolio-filter_pratikadamas",
+    "title": "Author Portfolio Filter",
+    "category": "UI",
+    "description": "Adds contributor portfolio summary popover and author f….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/author-portfolio-filter_pratikadamas"
+  },
+  {
     "id": "author-spotlight-pill_Babin123456",
     "title": "Author Spotlight Pill",
     "category": "UI",
@@ -12106,6 +12150,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/badge-color-studio_pratikadamas"
+  },
+  {
+    "id": "bark-zwicker-masking_pratikadamas",
+    "title": "Bark Zwicker Masking",
+    "category": "Audio",
+    "description": "Adds pure-JS Bark-scale Zwicker masking analyzer.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/bark-zwicker-masking_pratikadamas"
   },
   {
     "id": "bentley-ottmann-sweep_pratikadamas",
@@ -12141,6 +12196,17 @@ const FEATURES_REGISTRY = [
     "path": "features/bode-graphic-eq_Babin123456"
   },
   {
+    "id": "bresenham-supercover_pratikadamas",
+    "title": "Bresenham Supercover",
+    "category": "UI",
+    "description": "Adds pure-JS Bresenham vs. Supercover grid traversal (….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/bresenham-supercover_pratikadamas"
+  },
+  {
     "id": "bsp-dungeon-fov_Babin123456",
     "title": "Bsp Dungeon Fov",
     "category": "Algorithms",
@@ -12161,6 +12227,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/bug-report-widget_Babin123456"
+  },
+  {
+    "id": "capacity-scaling-flow_pratikadamas",
+    "title": "Capacity Scaling Flow",
+    "category": "Algorithms",
+    "description": "Adds Ford-Fulkerson capacity-scaling max-flow visual….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/capacity-scaling-flow_pratikadamas"
   },
   {
     "id": "card-badge-flip-fix_Babin123456",
@@ -12251,6 +12328,17 @@ const FEATURES_REGISTRY = [
     "path": "features/catalog-new-batch-pill_chanchall26"
   },
   {
+    "id": "catalog-tag-affinity_pratikadamas",
+    "title": "Catalog Tag Affinity",
+    "category": "UI",
+    "description": "Adds multi-tag Jaccard related games recommender carous….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/catalog-tag-affinity_pratikadamas"
+  },
+  {
     "id": "catalog-view-toggle_pratikadamas",
     "title": "Catalog View Toggle",
     "category": "Tools",
@@ -12295,6 +12383,17 @@ const FEATURES_REGISTRY = [
     "path": "features/category-scroll_Babin123456"
   },
   {
+    "id": "chandy-lamport-snapshot_pratikadamas",
+    "title": "Chandy Lamport Snapshot",
+    "category": "Algorithms",
+    "description": "Adds Chandy-Lamport distributed global snapshot simu….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/chandy-lamport-snapshot_pratikadamas"
+  },
+  {
     "id": "chaotic-billiard-poincare_pratikadamas",
     "title": "Chaotic Billiard Poincare",
     "category": "Physics",
@@ -12304,6 +12403,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/chaotic-billiard-poincare_pratikadamas"
+  },
+  {
+    "id": "chapman-viscosity-lab_pratikadamas",
+    "title": "Chapman Viscosity Lab",
+    "category": "Physics",
+    "description": "Adds Chapman-Enskog hard-sphere mean-free-path and gas ….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/chapman-viscosity-lab_pratikadamas"
   },
   {
     "id": "chip8-emulator_Babin123456",
@@ -12416,6 +12526,17 @@ const FEATURES_REGISTRY = [
     "path": "features/daily-challenge_Babin123456"
   },
   {
+    "id": "daily-pick-spotlight_pratikadamas",
+    "title": "Daily Pick Spotlight",
+    "category": "UI",
+    "description": "Adds deterministic UTC date-seeded daily spotlight game badg….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/daily-pick-spotlight_pratikadamas"
+  },
+  {
     "id": "delaunay-bowyer-watson_pratikadamas",
     "title": "Delaunay Bowyer Watson",
     "category": "Algorithms",
@@ -12447,6 +12568,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/difficulty-filter_pratikadamas"
+  },
+  {
+    "id": "discovery-unplayed-spin_pratikadamas",
+    "title": "Discovery Unplayed Spin",
+    "category": "UI",
+    "description": "Adds smart discovery spin button prioritizing unplayed ….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/discovery-unplayed-spin_pratikadamas"
   },
   {
     "id": "docs-viewport-theme-fix_Babin123456",
@@ -12502,6 +12634,28 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/euclidean-rhythm_Babin123456"
+  },
+  {
+    "id": "expr-shunting-yard_pratikadamas",
+    "title": "Expr Shunting Yard",
+    "category": "Tools",
+    "description": "Adds pure-JS Shunting-Yard safe mathematical expression e….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/expr-shunting-yard_pratikadamas"
+  },
+  {
+    "id": "fifo-preflow-relabel_pratikadamas",
+    "title": "Fifo Preflow Relabel",
+    "category": "Algorithms",
+    "description": "Adds Push-Relabel FIFO active-queue and gap-heuristi….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/fifo-preflow-relabel_pratikadamas"
   },
   {
     "id": "filter-presets_Babin123456",
@@ -12625,6 +12779,17 @@ const FEATURES_REGISTRY = [
     "path": "features/gist-cloud-sync_PratikGiri"
   },
   {
+    "id": "glob-gitignore-matcher_pratikadamas",
+    "title": "Glob Gitignore Matcher",
+    "category": "Tools",
+    "description": "Adds pure-JS glob & gitignore pattern matcher.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/glob-gitignore-matcher_pratikadamas"
+  },
+  {
     "id": "gravitational-lensing-canvas_divyanshAgarwal123",
     "title": "Gravitational Lensing Canvas",
     "category": "Physics",
@@ -12634,6 +12799,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/gravitational-lensing-canvas_divyanshAgarwal123"
+  },
+  {
+    "id": "griffin-lim-phase_pratikadamas",
+    "title": "Griffin Lim Phase",
+    "category": "Audio",
+    "description": "Adds Griffin-Lim iterative spectrogram phase-reconstructi….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/griffin-lim-phase_pratikadamas"
   },
   {
     "id": "halbach-field-solver_pratikadamas",
@@ -12700,6 +12876,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/input-mode-facet_pratikadamas"
+  },
+  {
+    "id": "internal-wave-buoyancy_pratikadamas",
+    "title": "Internal Wave Buoyancy",
+    "category": "Physics",
+    "description": "Adds Brunt-Vaisala stratified buoyancy and internal wav….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/internal-wave-buoyancy_pratikadamas"
   },
   {
     "id": "inverse-kinematics-physics_divyanshAgarwal123",
@@ -12801,6 +12988,28 @@ const FEATURES_REGISTRY = [
     "path": "features/keyboard-shortcuts_Babin123456"
   },
   {
+    "id": "klatt-formant-synth_pratikadamas",
+    "title": "Klatt Formant Synth",
+    "category": "Audio",
+    "description": "Adds pure-JS Klatt formant vowel synthesizer.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/klatt-formant-synth_pratikadamas"
+  },
+  {
+    "id": "lane-emden-star_pratikadamas",
+    "title": "Lane Emden Star",
+    "category": "Physics",
+    "description": "Adds Lane-Emden polytropic stellar hydrostatic equilibr….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/lane-emden-star_pratikadamas"
+  },
+  {
     "id": "last-visit-new-badge_arnavgoel17",
     "title": "Last Visit New Badge",
     "category": "UI",
@@ -12865,6 +13074,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/left-handed-touch-flip_pratikadamas"
+  },
+  {
+    "id": "lorentz-dispersion-lab_pratikadamas",
+    "title": "Lorentz Dispersion Lab",
+    "category": "Physics",
+    "description": "Adds Lorentz oscillator dielectric dispersion and Krame….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/lorentz-dispersion-lab_pratikadamas"
   },
   {
     "id": "lufs-loudness-meter_Babin123456",
@@ -13043,6 +13263,17 @@ const FEATURES_REGISTRY = [
     "path": "features/navbar-priority-overflow_Babin123456"
   },
   {
+    "id": "needleman-wunsch-align_pratikadamas",
+    "title": "Needleman Wunsch Align",
+    "category": "Algorithms",
+    "description": "Adds Needleman-Wunsch and Smith-Waterman affine-gap ….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/needleman-wunsch-align_pratikadamas"
+  },
+  {
     "id": "network-detector_Babin123456",
     "title": "Network Detector",
     "category": "Tools",
@@ -13063,6 +13294,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/network-status-badge_Babin123456"
+  },
+  {
+    "id": "oklab-gamut-mapper_pratikadamas",
+    "title": "Oklab Gamut Mapper",
+    "category": "UI",
+    "description": "Adds pure-JS Oklab/Oklch gamut clipper & interpolator ….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/oklab-gamut-mapper_pratikadamas"
   },
   {
     "id": "otomata-grid-synth_pratikadamas",
@@ -13263,6 +13505,17 @@ const FEATURES_REGISTRY = [
     "path": "features/report-bug-helper_Babin123456"
   },
   {
+    "id": "rfc7396-merge-patch_pratikadamas",
+    "title": "RFC 7396 Merge Patch",
+    "category": "Tools",
+    "description": "Adds pure-JS RFC 7396 JSON Merge Patch and diff generator….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/rfc7396-merge-patch_pratikadamas"
+  },
+  {
     "id": "roulette-picker_pratikadamas",
     "title": "Roulette Picker",
     "category": "Tools",
@@ -13349,6 +13602,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/shortcut-legend_Babin123456"
+  },
+  {
+    "id": "shuffle-deck-queue_pratikadamas",
+    "title": "Shuffle Deck Queue",
+    "category": "UI",
+    "description": "Adds non-repeating shuffle-deck queue for filtered games (#3….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/shuffle-deck-queue_pratikadamas"
   },
   {
     "id": "sidechain-compressor-lab_pratikadamas",
@@ -13461,6 +13725,17 @@ const FEATURES_REGISTRY = [
     "path": "features/storage-manager_Babin123456"
   },
   {
+    "id": "superformula-gielis_pratikadamas",
+    "title": "Superformula Gielis",
+    "category": "UI",
+    "description": "Adds pure-JS Gielis 2D Superformula evaluator.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/superformula-gielis_pratikadamas"
+  },
+  {
     "id": "theater-mode_KhushiShah",
     "title": "Theater Mode",
     "category": "Tools",
@@ -13571,6 +13846,17 @@ const FEATURES_REGISTRY = [
     "path": "features/unplayed-filter_pratikadamas"
   },
   {
+    "id": "uri-template-rfc6570_pratikadamas",
+    "title": "Uri Template RFC 6570",
+    "category": "Tools",
+    "description": "Adds pure-JS RFC 6570 URI template Level 1-4 expander (#4….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/uri-template-rfc6570_pratikadamas"
+  },
+  {
     "id": "verlet-softbody-gas_pratikadamas",
     "title": "Verlet Softbody Gas",
     "category": "Physics",
@@ -13580,6 +13866,61 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/verlet-softbody-gas_pratikadamas"
+  },
+  {
+    "id": "vfx-eulerian-smoke_pratikadamas",
+    "title": "VFX Eulerian Smoke",
+    "category": "UI",
+    "description": "Adds 2D semi-Lagrangian Eulerian buoyancy smoke plume canva….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/vfx-eulerian-smoke_pratikadamas"
+  },
+  {
+    "id": "vfx-fermat-spiral_pratikadamas",
+    "title": "VFX Fermat Spiral",
+    "category": "UI",
+    "description": "Adds Fermat spiral sunflower seed-dot bloom engine.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/vfx-fermat-spiral_pratikadamas"
+  },
+  {
+    "id": "vfx-karman-vortex_pratikadamas",
+    "title": "VFX Karman Vortex",
+    "category": "UI",
+    "description": "Adds Karman vortex street cylinder-wake ink-ribbon canvas (….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/vfx-karman-vortex_pratikadamas"
+  },
+  {
+    "id": "vfx-lenia-cellular_pratikadamas",
+    "title": "VFX Lenia Cellular",
+    "category": "UI",
+    "description": "Adds Lenia smooth continuous cellular-automaton bio-orb vis….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/vfx-lenia-cellular_pratikadamas"
+  },
+  {
+    "id": "vfx-radial-dot-wave_pratikadamas",
+    "title": "VFX Radial Dot Wave",
+    "category": "UI",
+    "description": "Adds radial quantized dot-matrix wave interference backdrop….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/vfx-radial-dot-wave_pratikadamas"
   },
   {
     "id": "virtual-controller_Babin123456",
@@ -13626,6 +13967,17 @@ const FEATURES_REGISTRY = [
     "path": "features/volume-hotkeys_pratikadamas"
   },
   {
+    "id": "wachspress-coords_pratikadamas",
+    "title": "Wachspress Coords",
+    "category": "UI",
+    "description": "Adds pure-JS Wachspress & Mean-Value polygon coordinat….",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/wachspress-coords_pratikadamas"
+  },
+  {
     "id": "welzl-min-disc_pratikadamas",
     "title": "Welzl Min Disc",
     "category": "Tools",
@@ -13635,6 +13987,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/welzl-min-disc_pratikadamas"
+  },
+  {
+    "id": "wigner-ville-tfr_pratikadamas",
+    "title": "Wigner Ville TFR",
+    "category": "Audio",
+    "description": "Adds pure-JS Wigner-Ville & PWVD chirp analyzer.",
+    "author": "Pratik Giri",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/wigner-ville-tfr_pratikadamas"
   },
   {
     "id": "zindex-layer-guard_Babin123456",
@@ -13655,7 +14018,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1607,
+    "commits": 1608,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 6,
@@ -14207,7 +14570,7 @@ const CONTRIBUTORS_REGISTRY = [
     "commits": 393,
     "gamesCount": 30,
     "mechanicsBonus": 0,
-    "platformPRs": 68,
+    "platformPRs": 101,
     "qualityPRs": 0,
     "bonusPts": 0,
     "contributions": [
