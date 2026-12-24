@@ -1,0 +1,84 @@
+.scd-drawer {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+  max-width: 520px;
+}
+
+[data-theme="light"] .scd-drawer {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.scd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.scd-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.scd-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+[data-theme="light"] .scd-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.scd-status {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-bottom: 10px;
+}
+
+.scd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e293b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+[data-theme="light"] .scd-row {
+  background: #e2e8f0;
+}
+
+.scd-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.scd-count {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scd-btn {
+    transition: none;
+  }
+}
