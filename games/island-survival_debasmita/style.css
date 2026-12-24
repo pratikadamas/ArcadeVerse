@@ -1023,3 +1023,27 @@ html, body {
   }
 }
 
+
+
+/* WCAG 1.4.4 Zoom-Safe Fluid Layout & Reflow (#4738: island-survival) */
+html,
+body {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  h1, h2 { font-size: clamp(1rem, 4vw, 1.5rem); }
+  button { min-width: 44px; min-height: 44px; }
+}

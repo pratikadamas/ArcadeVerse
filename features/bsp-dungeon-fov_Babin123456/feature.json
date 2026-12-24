@@ -1,0 +1,9 @@
+{
+  "title": "Bsp Dungeon Fov",
+  "category": "Algorithms",
+  "description": "Platform feature Bsp Dungeon Fov migrated from assets/ into features/ (#5233).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true
+}

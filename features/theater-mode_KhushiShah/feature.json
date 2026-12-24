@@ -1,0 +1,9 @@
+{
+  "title": "Theater Mode",
+  "category": "Tools",
+  "description": "Standalone Theater Mode platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Khushi Shah",
+  "github": "KhushiShah",
+  "target": "hub",
+  "enabled": true
+}

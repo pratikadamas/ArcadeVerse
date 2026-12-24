@@ -465,6 +465,38 @@
   overflow-x: auto;
 }
 
+/* =========================================================================
+ * Issue #4522: Polish Backup, Gist Cloud Sync & Hardware Bridge UI
+ * ========================================================================= */
+:root {
+  --av-ux-4522-surface: #0f172a;
+  --av-ux-4522-surface-light: #ffffff;
+  --av-ux-4522-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4522-accent: #38bdf8;
+  --av-ux-4522-radius: 0.75rem;
+}
+.av-ux-4522-panel {
+  border-radius: var(--av-ux-4522-radius);
+  border: 1px solid var(--av-ux-4522-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4522-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4522-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4522-panel {
+  background-color: var(--av-ux-4522-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4522-panel {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* Issue #4748: Safari -webkit-backdrop-filter & @supports Fallback */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .hardware-bridge-nav-btn {
