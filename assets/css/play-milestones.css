@@ -17,6 +17,7 @@
   color: #f8fafc;
   background: rgba(15, 23, 42, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   pointer-events: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -137,6 +138,7 @@
   background: rgba(15, 23, 42, 0.96);
   color: #f8fafc;
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   transform: translateY(16px);
   opacity: 0;
@@ -227,5 +229,63 @@
   .av-ux-4519-panel {
     animation: none;
     transition: none;
+  }
+}
+
+/* Issue #4747: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .play-milestone-badge {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .play-milestone-badge {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .play-milestone-badge svg {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .play-milestone-badge svg {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .play-milestone-badge.tier-rookie {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .play-milestone-badge.tier-rookie {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .game-card.milestone-rookie {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .game-card.milestone-rookie {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .play-milestone-badge.tier-veteran {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .play-milestone-badge.tier-veteran {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .game-card.milestone-veteran {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .game-card.milestone-veteran {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
   }
 }
