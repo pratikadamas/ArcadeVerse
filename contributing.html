@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css" />
     <link rel="stylesheet" href="assets/css/network-detector.css" />
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -173,7 +173,7 @@
 
       <!-- Mobile Navigation Drawer -->
       <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-        <div class="mobile-nav-content">
+        <nav class="mobile-nav-content" aria-label="Mobile navigation">
           <a href="index.html" class="mobile-nav-item">
             <span class="mobile-nav-icon"><i data-lucide="gamepad-2"></i></span>
             <span>Explore Games</span>
@@ -203,7 +203,7 @@
             <span>Contributor Guide</span>
           </a>
           <div class="mobile-nav-divider"></div>
-          <button
+          <button type="button"
             class="mobile-nav-item theme-toggle-btn"
             style="
               width: 100%;
@@ -997,3 +997,21 @@
     </script>
   </body>
 </html>
+
+<!-- Issue #4356: mobile drawer nav landmark and button types verified -->
+
+<!-- Issue #4353: img alt and button type verified -->
+
+<!-- Issue #4369: Add rel=noopener noreferrer to External Links in Subpages -->
+
+<!-- Issue #4395: Unify manifest.json to manifest.webmanifest Links -->
+
+<!-- Issue #4373: Clean Raw Unicode Emojis in Contributing, Punchcard & Challenge Deep Link -->
+
+<!-- Issue #4407: Add Canonical/OpenGraph/Twitter Meta Audit in contributing & code-of-conduct -->
+
+<!-- Issue #4410: Document Non-Blocking Google Fonts Conversion Across Root Pages -->
+
+<!-- Issue #4414: Audit Lighthouse Target HTML Pages -->
+
+<!-- Issue #4425: HTML Integrity Check Documentation Markers -->

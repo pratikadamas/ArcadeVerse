@@ -2002,3 +2002,145 @@
     requestAnimationFrame(mainLoop);
   });
 })();
+
+
+/* Centralized AudioContext Registry & ARCADEVERSE_TEARDOWN Cleanup (#4716: Deep Sea Explorer) */
+(function initAudioLifecycle_4716() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const STORAGE_KEY = "av_muted_4716";
+  const contexts = new Set();
+  const timers = new Set();
+  let muted = false;
+  let tornDown = false;
+  let muteBtn = null;
+
+  try { muted = window.localStorage.getItem(STORAGE_KEY) === "true"; } catch (_) {}
+
+  function createSafeContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    try {
+      const ctx = new AudioCtx();
+      contexts.add(ctx);
+      return ctx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function registerContext(ctx) {
+    if (ctx) contexts.add(ctx);
+    return ctx;
+  }
+
+  function trackTimer(timerId) {
+    if (timerId != null) timers.add(timerId);
+    return timerId;
+  }
+
+  function clearAllTimers() {
+    timers.forEach(function (id) {
+      try { clearTimeout(id); } catch (_) {}
+      try { clearInterval(id); } catch (_) {}
+    });
+    timers.clear();
+  }
+
+  function suspendAll() {
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state === "running" && typeof ctx.suspend === "function") {
+        try { ctx.suspend(); } catch (_) {}
+      }
+    });
+  }
+
+  function resumeAll() {
+    if (muted || tornDown) return;
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state === "suspended" && typeof ctx.resume === "function") {
+        try { ctx.resume(); } catch (_) {}
+      }
+    });
+  }
+
+  function closeAll() {
+    clearAllTimers();
+    contexts.forEach(function (ctx) {
+      if (ctx && ctx.state !== "closed" && typeof ctx.close === "function") {
+        try { ctx.close(); } catch (_) {}
+      }
+    });
+    contexts.clear();
+  }
+
+  function syncMuteUi() {
+    if (!muteBtn) return;
+    muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+    muteBtn.textContent = muted ? "Audio: Off" : "Audio: On";
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    try { window.localStorage.setItem(STORAGE_KEY, muted ? "true" : "false"); } catch (_) {}
+    if (muted) suspendAll();
+    else resumeAll();
+    syncMuteUi();
+  }
+
+  function buildMuteControl() {
+    if (document.getElementById("av-mute-btn-4716")) return;
+    muteBtn = document.createElement("button");
+    muteBtn.id = "av-mute-btn-4716";
+    muteBtn.type = "button";
+    muteBtn.setAttribute("aria-label", "Toggle audio mute for Deep Sea Explorer");
+    muteBtn.style.cssText = "position:fixed;bottom:calc(env(safe-area-inset-bottom,0px)+0.6rem);left:calc(env(safe-area-inset-left,0px)+0.6rem);padding:0.3rem 0.65rem;border-radius:999px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.82);color:#f8fafc;font:600 0.75rem system-ui,-apple-system,sans-serif;cursor:pointer;z-index:940;";
+    muteBtn.addEventListener("click", toggleMute);
+    document.body.appendChild(muteBtn);
+    syncMuteUi();
+  }
+
+  function onUnlockGesture() { resumeAll(); }
+  function onVisibility() { if (document.hidden) suspendAll(); else resumeAll(); }
+  function onMessage(event) {
+    if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") teardown();
+  }
+
+  function teardown() {
+    if (tornDown) return;
+    tornDown = true;
+    closeAll();
+    document.removeEventListener("pointerdown", onUnlockGesture);
+    document.removeEventListener("keydown", onUnlockGesture);
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", teardown);
+    window.removeEventListener("message", onMessage);
+    if (muteBtn && muteBtn.parentNode) muteBtn.parentNode.removeChild(muteBtn);
+  }
+
+  function init() {
+    if (tornDown) return;
+    buildMuteControl();
+    document.addEventListener("pointerdown", onUnlockGesture, { passive: true });
+    document.addEventListener("keydown", onUnlockGesture, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", teardown, { once: true });
+    window.addEventListener("message", onMessage);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+
+  window.__avAudioLifecycle_4716 = {
+    createSafeContext,
+    registerContext,
+    trackTimer,
+    suspendAll,
+    resumeAll,
+    closeAll,
+    toggleMute,
+    teardown,
+  };
+})();

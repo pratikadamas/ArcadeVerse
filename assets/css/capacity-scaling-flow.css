@@ -1,0 +1,35 @@
+.csf-panel {
+  padding: 16px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.csf-panel h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.csf-summary {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.csf-summary strong {
+  color: #38bdf8;
+}
+
+.csf-phases {
+  margin: 0;
+  padding: 10px;
+  background: #090e1a;
+  color: #93c5fd;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}

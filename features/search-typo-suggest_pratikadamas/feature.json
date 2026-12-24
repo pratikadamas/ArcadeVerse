@@ -1,0 +1,9 @@
+{
+  "title": "Search Typo Suggest",
+  "category": "Tools",
+  "description": "Standalone Search Typo Suggest platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
