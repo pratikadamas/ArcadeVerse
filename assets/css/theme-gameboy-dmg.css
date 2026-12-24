@@ -210,6 +210,7 @@ html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
 [data-theme="gameboy-dmg"] .modal,
 [data-theme="gameboy-dmg"] .game-modal-overlay {
   background: rgba(15, 56, 15, 0.75) !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
@@ -267,5 +268,36 @@ html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
   html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Issue #4757: Safari -webkit-backdrop-filter & @supports Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dmg-ghosting-toggle-container {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .dmg-ghosting-toggle-container {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .dmg-ghosting-toggle-btn {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .dmg-ghosting-toggle-btn {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .dmg-ghosting-toggle-btn.active {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  [data-theme="light"] .dmg-ghosting-toggle-btn.active {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-color: #cbd5e1;
   }
 }

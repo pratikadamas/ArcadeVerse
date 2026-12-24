@@ -1,0 +1,9 @@
+{
+  "title": "Copy Game Link",
+  "category": "Tools",
+  "description": "Platform feature Copy Game Link migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}

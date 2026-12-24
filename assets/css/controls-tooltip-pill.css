@@ -26,3 +26,28 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* Issue #4760: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .ctp-host, .ctp-host::before, .ctp-host::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ctp-pill, .ctp-pill::before, .ctp-pill::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ctp-pill.is-visible, .ctp-pill.is-visible::before, .ctp-pill.is-visible::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .ctp-host,
+html.a11y-reduced-motion .ctp-pill,
+html.a11y-reduced-motion .ctp-pill.is-visible {
+  animation: none !important;
+  transition: none !important;
+}
