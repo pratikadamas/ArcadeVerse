@@ -1,0 +1,88 @@
+name: Auto-Label PR Level
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: auto-label-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  auto-label:
+    name: Assign nsoc26 & Level Label
+    runs-on: ubuntu-latest
+    steps:
+      - name: Classify PR Size & Game Creation and Set Labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prNumber = context.payload.pull_request.number;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            let { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber,
+            });
+
+            if ((pr.additions || 0) === 0 && (pr.deletions || 0) === 0 && (pr.changed_files || 0) > 0) {
+              await new Promise((resolve) => setTimeout(resolve, 3000));
+              ({ data: pr } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: prNumber,
+              }));
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+
+            const isGameCreation = files.some(
+              (f) =>
+                f.status === 'added' &&
+                /^games\/[^/]+\/(?:game\.json|index\.html)$/.test(f.filename)
+            );
+
+            let totalLines = (pr.additions || 0) + (pr.deletions || 0);
+            if (totalLines === 0 && files.length > 0) {
+              totalLines = files.reduce((sum, f) => sum + (f.changes || 0), 0);
+            }
+
+            const targetLevel = isGameCreation || totalLines >= 100 ? 'level3' : 'level2';
+
+            const LEVEL_LABELS = new Set(['level1', 'level2', 'level3']);
+            const currentLabels = (pr.labels || []).map((l) => l.name);
+            const preserved = currentLabels.filter((name) => !LEVEL_LABELS.has(name));
+            const desired = [...new Set([...preserved, 'nsoc26', targetLevel])];
+
+            const unchanged =
+              desired.length === currentLabels.length &&
+              desired.every((name) => currentLabels.includes(name));
+
+            console.log(
+              `PR #${prNumber}: totalLines=${totalLines}, isGameCreation=${isGameCreation}, targetLevel=${targetLevel}, current=[${currentLabels.join(', ')}], desired=[${desired.join(', ')}]`
+            );
+
+            if (unchanged) {
+              console.log(`PR #${prNumber} labels already up to date.`);
+              return;
+            }
+
+            await github.rest.issues.setLabels({
+              owner,
+              repo,
+              issue_number: prNumber,
+              labels: desired,
+            });
+
+            console.log(`Updated labels on PR #${prNumber} -> [${desired.join(', ')}]`);
