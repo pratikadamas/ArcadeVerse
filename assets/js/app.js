@@ -7031,7 +7031,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       // Guard: Do not intercept when active inside an iframe game
-      if (gameModal && gameModal.classList.contains("active")) {
+      const activeGameModal = document.getElementById("game-modal");
+      if (activeGameModal && activeGameModal.classList.contains("active")) {
         return;
       }
 
