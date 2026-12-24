@@ -3,11 +3,11 @@
   "counts": {
     "games": 612,
     "features": 176,
-    "scriptsRootFiles": 13,
+    "scriptsRootFiles": 29,
     "scriptsTestFiles": 98,
     "consolidatedIssueChecks": 219,
-    "assetsActiveJs": 110,
-    "assetsActiveCss": 107,
+    "assetsActiveJs": 126,
+    "assetsActiveCss": 123,
     "assetsStandaloneJs": 69,
     "assetsStandaloneCss": 39
   }
