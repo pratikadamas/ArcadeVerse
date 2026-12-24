@@ -11824,5 +11824,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/escapement-watch_babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5231",
     "published_at": "2026-12-24T06:53:09.182Z"
+  },
+  {
+    "number": 5240,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/expansion-joint_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5240",
+    "published_at": "2026-12-24T14:39:44.181Z"
+  },
+  {
+    "number": 5241,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ferryman-cross_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5241",
+    "published_at": "2026-12-24T14:39:49.686Z"
+  },
+  {
+    "number": 5242,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/flashlight-crypt_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5242",
+    "published_at": "2026-12-24T14:39:55.264Z"
+  },
+  {
+    "number": 5243,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/foucault-ring_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5243",
+    "published_at": "2026-12-24T14:40:00.818Z"
+  },
+  {
+    "number": 5244,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/funicular-haul_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5244",
+    "published_at": "2026-12-24T14:40:06.335Z"
+  },
+  {
+    "number": 5245,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/furnace-bessemer_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5245",
+    "published_at": "2026-12-24T14:40:11.892Z"
+  },
+  {
+    "number": 5246,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gantry-crane_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5246",
+    "published_at": "2026-12-24T14:40:17.448Z"
+  },
+  {
+    "number": 5247,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gearbox-shift_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5247",
+    "published_at": "2026-12-24T14:40:22.956Z"
+  },
+  {
+    "number": 5248,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/geodesic-dome_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5248",
+    "published_at": "2026-12-24T14:40:28.537Z"
+  },
+  {
+    "number": 5249,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/geyser-conduit_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5249",
+    "published_at": "2026-12-24T14:40:34.072Z"
   }
 ]
