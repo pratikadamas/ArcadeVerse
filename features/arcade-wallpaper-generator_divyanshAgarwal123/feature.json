@@ -1,0 +1,9 @@
+{
+  "title": "Arcade Wallpaper Generator",
+  "category": "UI",
+  "description": "Standalone Arcade Wallpaper Generator platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Divyansh agarwal",
+  "github": "divyanshAgarwal123",
+  "target": "hub",
+  "enabled": true
+}

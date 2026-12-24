@@ -1,0 +1,9 @@
+{
+  "title": "A11y Sound Captions",
+  "category": "A11y",
+  "description": "Standalone A11y Sound Captions platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "target": "hub",
+  "enabled": true
+}

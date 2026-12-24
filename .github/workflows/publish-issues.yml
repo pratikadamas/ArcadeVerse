@@ -54,6 +54,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .github/issue-queue/pending.json .github/issue-queue/published.json
-          git diff --staged --quiet || git commit -m "chore(issues): update automated issue queue [skip ci]"
-          git pull --rebase --autostash origin main || true
-          git push origin main
+          if git diff --staged --quiet; then
+            echo "No issue queue changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(issues): update automated issue queue [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying in 2s..."
+            sleep 2
+          done
+          echo "::error::Failed to push updated issue queue after 5 attempts."
+          exit 1

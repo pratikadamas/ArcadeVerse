@@ -38,3 +38,63 @@
   outline: 2px solid #22d3ee;
   outline-offset: 2px;
 }
+
+/* Issue #4786: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] .lb-top-pills-group {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lb-top-pills-group:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lb-top-pills-group:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lb-top-pill {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lb-top-pill:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lb-top-pill:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lb-top-pill:hover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lb-top-pill:hover:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lb-top-pill:hover:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+[data-theme="light"] .lb-top-pill.is-active {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .lb-top-pill.is-active:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] .lb-top-pill.is-active:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] .lb-top-pills-group { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lb-top-pill { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lb-top-pill:hover { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .lb-top-pill.is-active { color: #000000; border-color: #0f172a; }
+}
