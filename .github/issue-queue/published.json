@@ -11524,5 +11524,65 @@
     "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-zindex-layer-guard.js) for zindex-layer-guard.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5010",
     "published_at": "2026-12-23T17:23:21.821Z"
+  },
+  {
+    "number": 5182,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-frametime-profiler.js) for frametime-profiler.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5182",
+    "published_at": "2026-12-24T04:36:55.991Z"
+  },
+  {
+    "number": 5183,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-game-comparison.js) for game-comparison.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5183",
+    "published_at": "2026-12-24T04:37:01.538Z"
+  },
+  {
+    "number": 5184,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-led-marquee-signage.js) for led-marquee-signage.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5184",
+    "published_at": "2026-12-24T04:37:07.046Z"
+  },
+  {
+    "number": 5185,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-theater-mode.js) for theater-mode.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5185",
+    "published_at": "2026-12-24T04:37:12.608Z"
+  },
+  {
+    "number": 5186,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-a11y-screen-magnifier.js) for a11y-screen-magnifier.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5186",
+    "published_at": "2026-12-24T04:37:18.182Z"
+  },
+  {
+    "number": 5187,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-morse-code-audio-keyer.js) for morse-code-audio-keyer.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5187",
+    "published_at": "2026-12-24T04:37:23.803Z"
+  },
+  {
+    "number": 5188,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-theme-css-export.js) for theme-css-export.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5188",
+    "published_at": "2026-12-24T04:37:29.324Z"
+  },
+  {
+    "number": 5189,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/bentley-ottmann-sweep.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5189",
+    "published_at": "2026-12-24T04:37:34.926Z"
+  },
+  {
+    "number": 5190,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/seam-carving-dp.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5190",
+    "published_at": "2026-12-24T04:37:40.428Z"
+  },
+  {
+    "number": 5191,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/sdf-raymarch-stepper.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5191",
+    "published_at": "2026-12-24T04:37:45.969Z"
   }
 ]
