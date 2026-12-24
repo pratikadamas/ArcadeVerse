@@ -1,0 +1,9 @@
+{
+  "title": "Hardware Arcade Bridge",
+  "category": "Tools",
+  "description": "Standalone Hardware Arcade Bridge platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Hi' I am Pratik Giri",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true
+}
