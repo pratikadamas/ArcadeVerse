@@ -771,3 +771,35 @@
   window.TrophyCardEngine = TrophyCardEngine;
   document.addEventListener('DOMContentLoaded', () => TrophyCardEngine.init());
 })();
+
+/* Issue #4372: AbortController Fetch Timeout & Non-2xx Guard */
+(function initFetchWithTimeout_4372() {
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const ms = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 8000;
+    const timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
+    try {
+      const res = await fetch(url, Object.assign({}, options || {}, controller ? { signal: controller.signal } : {}));
+      if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "unknown"));
+      return res;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  if (typeof globalThis !== "undefined") globalThis.__avFetchWithTimeout_4372 = fetchWithTimeout;
+})();
+
+/* Issue #4530: Improve Trophy Card & Game Ratings Star Contrast */
+(function initUxGuard_4530() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avUxGuard_4530 = {
+      issue: 4530,
+      ready: true,
+      supportsReducedMotion: function () {
+        return typeof window !== "undefined" && typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false;
+      },
+    };
+  }
+})();

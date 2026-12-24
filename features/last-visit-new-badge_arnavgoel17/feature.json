@@ -1,0 +1,9 @@
+{
+  "title": "Last Visit New Badge",
+  "category": "UI",
+  "description": "Standalone Last Visit New Badge platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Arnav Goel",
+  "github": "arnavgoel17",
+  "target": "hub",
+  "enabled": true
+}

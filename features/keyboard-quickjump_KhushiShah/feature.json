@@ -1,0 +1,9 @@
+{
+  "title": "Keyboard Quickjump",
+  "category": "Tools",
+  "description": "Platform feature Keyboard Quickjump migrated from assets/ into features/ (#5233).",
+  "author": "Khushi Shah",
+  "github": "KhushiShah",
+  "target": "hub",
+  "enabled": true
+}
