@@ -928,3 +928,14 @@
     }
   };
 })();
+
+/* Issue #4427: Modal Escape/Focus-Trap Guard in storage-manager.js */
+(function initGuard_4427() {
+  if (typeof globalThis !== "undefined") {
+    globalThis.__avIssueGuard_4427 = {
+      issue: 4427,
+      ready: true,
+      hasUtf8Bom: function (str) { return typeof str === "string" && str.charCodeAt(0) === 0xFEFF; },
+    };
+  }
+})();

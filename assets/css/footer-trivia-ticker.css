@@ -64,6 +64,49 @@
   }
 }
 
+/* Issue #4765: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .footer-trivia-ticker, .footer-trivia-ticker::before, .footer-trivia-ticker::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-badge, .ftt-badge::before, .ftt-badge::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-fact-text, .ftt-fact-text::before, .ftt-fact-text::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-fact-text.is-fading, .ftt-fact-text.is-fading::before, .ftt-fact-text.is-fading::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-next-btn, .ftt-next-btn::before, .ftt-next-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ftt-next-btn:hover, .ftt-next-btn:hover::before, .ftt-next-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .footer-trivia-ticker,
+html.a11y-reduced-motion .ftt-badge,
+html.a11y-reduced-motion .ftt-fact-text,
+html.a11y-reduced-motion .ftt-fact-text.is-fading,
+html.a11y-reduced-motion .ftt-next-btn,
+html.a11y-reduced-motion .ftt-next-btn:hover {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* Issue #4781: [data-theme="light"] WCAG AA Contrast Overrides */
 [data-theme="light"] .footer-trivia-ticker {
   background-color: #ffffff;
