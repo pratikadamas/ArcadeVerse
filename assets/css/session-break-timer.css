@@ -1,0 +1,70 @@
+.sbt-root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+  max-width: 320px;
+}
+
+[data-theme="light"] .sbt-root {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.sbt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.sbt-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sbt-clock {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sbt-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sbt-btn {
+  flex: 1;
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+[data-theme="light"] .sbt-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.sbt-toast {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid #10b981;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbt-btn {
+    transition: none;
+  }
+}
