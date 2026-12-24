@@ -12004,5 +12004,65 @@
     "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-grapple_hrshjswniii",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5270",
     "published_at": "2026-12-24T14:45:34.972Z"
+  },
+  {
+    "number": 5271,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-gravity-hopper_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5271",
+    "published_at": "2026-12-24T14:58:46.546Z"
+  },
+  {
+    "number": 5272,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-helix-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5272",
+    "published_at": "2026-12-24T14:58:52.074Z"
+  },
+  {
+    "number": 5273,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-logic-gates_hrshjswniii",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5273",
+    "published_at": "2026-12-24T14:58:57.631Z"
+  },
+  {
+    "number": 5274,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-neon-pong_debasmita",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5274",
+    "published_at": "2026-12-24T14:59:03.170Z"
+  },
+  {
+    "number": 5275,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-orbit-defense_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5275",
+    "published_at": "2026-12-24T14:59:08.698Z"
+  },
+  {
+    "number": 5276,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-pachinko_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5276",
+    "published_at": "2026-12-24T14:59:14.225Z"
+  },
+  {
+    "number": 5277,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-pulse-rhythm_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5277",
+    "published_at": "2026-12-24T14:59:19.786Z"
+  },
+  {
+    "number": 5278,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-ramen-dash_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5278",
+    "published_at": "2026-12-24T14:59:25.352Z"
+  },
+  {
+    "number": 5279,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-shield-rebound_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5279",
+    "published_at": "2026-12-24T14:59:30.916Z"
+  },
+  {
+    "number": 5280,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-snake_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5280",
+    "published_at": "2026-12-24T14:59:36.532Z"
   }
 ]
