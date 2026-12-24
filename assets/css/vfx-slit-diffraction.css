@@ -1,0 +1,50 @@
+.vsd-root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+  max-width: 500px;
+}
+
+[data-theme="light"] .vsd-root {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.vsd-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.vsd-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.vsd-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.vsd-canvas {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+[data-theme="light"] .vsd-canvas {
+  background: #0f172a;
+  border-color: #94a3b8;
+}
