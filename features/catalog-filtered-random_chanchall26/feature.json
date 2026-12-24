@@ -1,0 +1,9 @@
+{
+  "title": "Catalog Filtered Random",
+  "category": "Tools",
+  "description": "Standalone Catalog Filtered Random platform feature migrated from assets/ into features/ (#5233).",
+  "author": "Chanchal Gupta",
+  "github": "chanchall26",
+  "target": "hub",
+  "enabled": true
+}
