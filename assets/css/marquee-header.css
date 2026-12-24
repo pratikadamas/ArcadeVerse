@@ -529,3 +529,77 @@
   width: 100%;
   box-sizing: border-box;
 }
+
+/* Issue #4789: High-Contrast :focus-visible & forced-colors Outlines */
+.arcade-marquee-wrapper:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-marquee-wrapper:focus-visible {
+  outline-color: #1d4ed8;
+}
+.arcade-marquee-frame:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-marquee-frame:focus-visible {
+  outline-color: #1d4ed8;
+}
+.arcade-marquee-rivets:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-marquee-rivets:focus-visible {
+  outline-color: #1d4ed8;
+}
+.arcade-rivet:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-rivet:focus-visible {
+  outline-color: #1d4ed8;
+}
+.arcade-rivet-tl:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-rivet-tl:focus-visible {
+  outline-color: #1d4ed8;
+}
+.arcade-rivet-tr:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-rivet-tr:focus-visible {
+  outline-color: #1d4ed8;
+}
+.arcade-rivet-bl:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-rivet-bl:focus-visible {
+  outline-color: #1d4ed8;
+}
+.arcade-rivet-br:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .arcade-rivet-br:focus-visible {
+  outline-color: #1d4ed8;
+}
+@media (forced-colors: active) {
+  .arcade-marquee-wrapper:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .arcade-marquee-frame:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .arcade-marquee-rivets:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .arcade-rivet:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .arcade-rivet-tl:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .arcade-rivet-tr:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}

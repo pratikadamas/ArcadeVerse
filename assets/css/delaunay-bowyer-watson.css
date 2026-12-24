@@ -280,6 +280,91 @@
 }
 
 /* =========================================================================
+ * Issue #4526: Polish Geometry & Algorithm Visualizers
+ * ========================================================================= */
+:root {
+  --av-ux-4526-surface: #0f172a;
+  --av-ux-4526-surface-light: #ffffff;
+  --av-ux-4526-border: rgba(148, 163, 184, 0.28);
+  --av-ux-4526-accent: #38bdf8;
+  --av-ux-4526-radius: 0.75rem;
+}
+.av-ux-4526-panel {
+  border-radius: var(--av-ux-4526-radius);
+  border: 1px solid var(--av-ux-4526-border);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.av-ux-4526-panel:focus-visible {
+  outline: 2px solid var(--av-ux-4526-accent);
+  outline-offset: 2px;
+}
+[data-theme="light"] .av-ux-4526-panel {
+  background-color: var(--av-ux-4526-surface-light);
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-ux-4526-panel {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Issue #4762: prefers-reduced-motion Media Guards & Static Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .bw-nav-btn, .bw-nav-btn::before, .bw-nav-btn::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-nav-btn:hover, .bw-nav-btn:hover::before, .bw-nav-btn:hover::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-modal, .bw-modal::before, .bw-modal::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-modal.is-open, .bw-modal.is-open::before, .bw-modal.is-open::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-dialog, .bw-dialog::before, .bw-dialog::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-header, .bw-header::before, .bw-header::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-header h2, .bw-header h2::before, .bw-header h2::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bw-subtitle, .bw-subtitle::before, .bw-subtitle::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.a11y-reduced-motion .bw-nav-btn,
+html.a11y-reduced-motion .bw-nav-btn:hover,
+html.a11y-reduced-motion .bw-modal,
+html.a11y-reduced-motion .bw-modal.is-open,
+html.a11y-reduced-motion .bw-dialog,
+html.a11y-reduced-motion .bw-header {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* =========================================================================
  * Issue #4948: Keyboard :focus-visible Outlines & Theme Focus Contrast
  * WCAG 2.4.7 (Focus Visible) & WCAG 1.4.11 (Non-text Contrast >= 3:1)
  * ========================================================================= */

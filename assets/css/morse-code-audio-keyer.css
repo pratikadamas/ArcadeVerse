@@ -11,3 +11,21 @@ input { min-height: 44px; width: min(100%, 360px); vertical-align: middle; } out
 #key[aria-pressed="true"] { background: #795816; border-style: inset; }
 canvas { width: 100%; height: 140px; background: #0b151d; border: 1px solid #627580; margin-top: 18px; }
 @media (max-width: 500px) { section { padding: 14px; } main { padding: 20px 12px; } button { width: 100%; } }
+
+/* Issue #4788: [data-theme="light"] WCAG AA Contrast Overrides */
+[data-theme="light"] #key {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] #key:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+[data-theme="light"] #key:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  [data-theme="light"] #key { color: #000000; border-color: #0f172a; }
+}
