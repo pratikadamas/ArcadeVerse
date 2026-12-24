@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "counts": {
+    "games": 612,
+    "features": 0,
+    "scriptsRootFiles": 11,
+    "scriptsTestFiles": 98,
+    "consolidatedIssueChecks": 219,
+    "assetsActiveJs": 109,
+    "assetsActiveCss": 106,
+    "assetsStandaloneJs": 69,
+    "assetsStandaloneCss": 39
+  }
+}

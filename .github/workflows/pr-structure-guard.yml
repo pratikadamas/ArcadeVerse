@@ -1,0 +1,128 @@
+name: PR Structure & Anti-Bloat Guard
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: pr-structure-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  structure-guard:
+    name: Enforce Clean Repo Structure & Stop Redundant Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect PR Files Without Fork Checkout
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prNumber = context.payload.pull_request.number;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const MARKER = '<!-- arcadeverse-structure-guard -->';
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+
+            const violations = [];
+            const added = files.filter((f) => f.status === 'added');
+
+            // 1. Block per-issue / numbered boilerplate test scripts
+            const numberedTestRe = /^scripts\/(?:tests\/)?(?:test-issue-\d+|test-css-\d+|test-hidpi-\d+|test-[a-z0-9-]+-\d+)\.(?:js|mjs)$/;
+            const badIssueTests = added.filter((f) => numberedTestRe.test(f.filename));
+            if (badIssueTests.length > 0) {
+              violations.push(
+                `Per-issue / numbered boilerplate test files are disallowed (${badIssueTests.map((f) => '`' + f.filename + '`').join(', ')}). Consolidate regression specs inside \`scripts/tests/issue-regressions.json\` instead of creating standalone test JS files.`
+              );
+            }
+
+            // 2. Block placing new test-* files directly inside scripts/ root
+            const flatRootTests = added.filter((f) => /^scripts\/test-[^/]+$/.test(f.filename));
+            if (flatRootTests.length > 0) {
+              violations.push(
+                `New unit test files must live under \`scripts/tests/\`, not \`scripts/\` root: ${flatRootTests.map((f) => '`' + f.filename + '`').join(', ')}.`
+              );
+            }
+
+            // 3. Disallow dumping new standalone feature pairs/trios directly into assets/js + assets/css outside features/
+            const addedAssetJs = added.filter((f) => /^assets\/js\/[^/]+\.js$/.test(f.filename));
+            const addedAssetCss = added.filter((f) => /^assets\/css\/[^/]+\.css$/.test(f.filename));
+            const assetBaseMatch = addedAssetJs.some((jf) => {
+              const base = jf.filename.replace(/^assets\/js\//, '').replace(/\.js$/, '');
+              return addedAssetCss.some((cf) => cf.filename === `assets/css/${base}.css`);
+            });
+            if (assetBaseMatch) {
+              violations.push(
+                'Standalone feature CSS+JS pairs must be created inside `features/<feature-slug>_<github-username>/` per `FEATURES.md`, not flat inside `assets/js/` and `assets/css/`.'
+              );
+            }
+
+            // 4. Cap redundant non-game / non-feature file proliferation per PR
+            const nonIsolatedAdded = added.filter(
+              (f) => !/^games\/[^/]+\//.test(f.filename) && !/^features\/[^/]+\//.test(f.filename)
+            );
+            if (nonIsolatedAdded.length > 3) {
+              violations.push(
+                `Too many new files created outside \`games/\` or \`features/\` in a single PR (${nonIsolatedAdded.length} > 3): ${nonIsolatedAdded.slice(0, 6).map((f) => '`' + f.filename + '`').join(', ')}.`
+              );
+            }
+
+            // Manage idempotent guidance comment (never spam duplicate comments)
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+            });
+            const existing = comments.find(
+              (c) => c.user && c.user.login === 'github-actions[bot]' && c.body && c.body.includes(MARKER)
+            );
+
+            if (violations.length > 0) {
+              const body = [
+                MARKER,
+                '### Repository Structure & Anti-Bloat Check',
+                '',
+                'This PR adds files that increase directory bloat or duplicate existing scaffolding:',
+                ...violations.map((v) => `- ${v}`),
+                '',
+                'Please follow `ARCHITECTURE.md` (games in `games/<id>/`) and `FEATURES.md` (standalone features in `features/<slug>_<github>/`), and place behavioral unit tests in `scripts/tests/`.',
+              ].join('\n');
+
+              if (existing) {
+                await github.rest.issues.updateComment({
+                  owner,
+                  repo,
+                  comment_id: existing.id,
+                  body,
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: prNumber,
+                  body,
+                });
+              }
+              core.setFailed(`PR #${prNumber} failed structure & anti-bloat check (${violations.length} violation(s)).`);
+              return;
+            }
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body: `${MARKER}\n### Repository Structure Check Passed\n\nAll modified/added files adhere to the ArcadeVerse clean folder structure.`,
+              });
+            }
+
+            console.log(`PR #${prNumber} passed structure guard (${added.length} added file(s)).`);
