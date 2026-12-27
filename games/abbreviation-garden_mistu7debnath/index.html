@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Abbreviation Garden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="garden-app">
+    <!-- TOP HEADER / HUD -->
+    <header class="garden-header">
+      <div class="brand-wrap">
+        <svg class="brand-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 20h10"></path>
+          <path d="M10 20c5.5-2.5.8-6.4 3-10"></path>
+          <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path>
+          <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path>
+        </svg>
+        <div>
+          <h1 class="game-title">ABBREVIATION GARDEN</h1>
+          <p id="hud-level-desc" class="game-subtitle">Level 1: Seedling Tray</p>
+        </div>
+      </div>
+
+      <div class="hud-stats" aria-label="Game Progress">
+        <div class="hud-pill">
+          <span class="pill-lbl">LEVEL</span>
+          <strong id="hud-level">1/6</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="pill-lbl">BLOOMED</span>
+          <strong id="hud-bloomed">0/3</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="pill-lbl">ASSIGNED</span>
+          <strong id="hud-assigned">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="pill-lbl">REMAINING</span>
+          <strong id="hud-remaining">0</strong>
+        </div>
+        <div class="hud-pill score-pill">
+          <span class="pill-lbl">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-hint" class="action-chip hint-chip" type="button" title="Use Hint (-15 pts)">HINT</button>
+        <button id="btn-reset" class="action-chip" type="button" title="Reset Level">RESET</button>
+        <button id="btn-how" class="action-chip" type="button" title="How to Play">GUIDE</button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="icon-vol-on" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="icon-vol-off" class="btn-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (Esc)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN GARDEN WORKSPACE -->
+    <main class="garden-stage">
+      <!-- Feedback Banner -->
+      <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite">
+        Select a seed letter below, then click a garden pot (or press Enter) to plant it.
+      </div>
+
+      <!-- Garden Beds / Pots Grid -->
+      <section class="pots-section" aria-label="Garden Pots and Plant Labels">
+        <div class="section-hdr">
+          <span>GARDEN POTS (EACH POT HAS ITS OWN LETTER CAPACITY)</span>
+          <span class="kbd-hint">Up/Down: Switch Pot | Backspace: Remove Letter</span>
+        </div>
+        <div id="pots-grid" class="pots-grid"></div>
+      </section>
+
+      <!-- Shared Seed Letter Tray -->
+      <section class="seed-tray-section" aria-label="Shared Seed Letter Tiles">
+        <div class="section-hdr">
+          <span>SHARED SEED LETTER TRAY (CLICK OR PRESS 1-9 / ARROWS + ENTER)</span>
+          <span id="selected-tile-badge" class="selected-badge">NO LETTER SELECTED</span>
+        </div>
+        <div id="seed-tray" class="seed-tray"></div>
+      </section>
+    </main>
+
+    <!-- HOW TO PLAY MODAL (SHOWN ON START) -->
+    <div id="modal-how" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card wide-card">
+        <div class="modal-hdr">
+          <h2 id="how-title">WELCOME TO ABBREVIATION GARDEN</h2>
+          <button id="btn-close-how" class="icon-btn" type="button" aria-label="Close">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-bdy">
+          <p class="intro-copy">Cultivate your plant nursery by abbreviating each botanical label to match its terracotta pot's exact capacity using shared seed letters.</p>
+          <div class="guide-grid">
+            <div class="guide-box">
+              <h3>1. Form Abbreviations</h3>
+              <p>Pick letters from the plant's full label in their original left-to-right order (e.g. <strong>Basil Herb</strong> -> <strong>BH</strong> or <strong>BSL</strong>).</p>
+            </div>
+            <div class="guide-box">
+              <h3>2. Match Pot Capacities</h3>
+              <p>Each pot accepts a specific number of letters (<strong>2</strong>, <strong>3</strong>, or <strong>4</strong> slots). A pot blooms only when filled to its exact capacity with a valid abbreviation.</p>
+            </div>
+            <div class="guide-box">
+              <h3>3. Shared Seed Letters</h3>
+              <p>Letters in the Seed Tray are shared across all pots in the bed. Plan carefully—clicking a placed letter returns it to the tray!</p>
+            </div>
+            <div class="guide-box">
+              <h3>4. Mouse &amp; Keyboard</h3>
+              <p><strong>Mouse:</strong> Click a letter, then click a pot (or click a placed letter to remove it).<br>
+              <strong>Keyboard:</strong> <strong>Left/Right</strong> or <strong>1-9</strong> pick letters, <strong>Up/Down</strong> switch pots, <strong>Enter/Space</strong> places, <strong>Backspace</strong> removes, <strong>Esc</strong> pauses.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-ftr">
+          <button id="btn-start-garden" class="btn btn-primary" type="button">START GARDENING</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="modal-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card compact-card">
+        <h2 id="pause-title" class="modal-heading">GARDEN PAUSED</h2>
+        <p class="intro-copy">Take a quiet moment among the ferns.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">RESTART LEVEL</button>
+          <button id="btn-how-pause" class="btn btn-outline" type="button">HOW TO PLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE / VICTORY MODAL -->
+    <div id="modal-complete" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="comp-title">
+      <div class="modal-card compact-card">
+        <div id="comp-tag" class="garden-tag">GARDEN BED BLOOMED</div>
+        <h2 id="comp-title" class="modal-heading">LEVEL COMPLETE!</h2>
+        <p id="comp-sub" class="intro-copy">Every pot is labeled and blooming beautifully.</p>
+        <div class="comp-stats">
+          <div class="comp-stat"><span>LEVEL BONUS</span><strong id="comp-bonus">+100</strong></div>
+          <div class="comp-stat"><span>TOTAL SCORE</span><strong id="comp-score">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL</button>
+          <button id="btn-replay-all" class="btn btn-outline hidden" type="button">PLAY AGAIN FROM LEVEL 1</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
