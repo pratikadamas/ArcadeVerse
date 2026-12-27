@@ -13862,6 +13862,20 @@ const FEATURES_REGISTRY = [
     "path": "features/clothoid-track-builder_pratikadamas"
   },
   {
+    "id": "keybind-hint-pill_pratikadamas",
+    "title": "Context-Sensitive Interactive Keybind Hint Pill Bar",
+    "category": "UX",
+    "description": "Platform-aware <kbd> shortcut legend pill bar tailored to active modal contexts with touch-device filtering and accessible ARIA announcements.",
+    "author": "Pratik",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/keybind-hint-pill_pratikadamas",
+    "autoload": true,
+    "hasCss": true,
+    "hasJs": true
+  },
+  {
     "id": "contributor-analytics-engine_Babin123456",
     "title": "Contributor Analytics Engine",
     "category": "Tools",
@@ -14432,6 +14446,20 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/keyboard-shortcuts_Babin123456"
+  },
+  {
+    "id": "modal-carousel-switcher_pratikadamas",
+    "title": "Keyboard-First Game Modal Quick-Switcher",
+    "category": "UX",
+    "description": "Prev/Next filtered game carousel quick-switcher for the game modal with keyboard navigation, ARIA announcements, and wrap-around support.",
+    "author": "Pratik",
+    "github": "pratikadamas",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/modal-carousel-switcher_pratikadamas",
+    "autoload": true,
+    "hasCss": true,
+    "hasJs": true
   },
   {
     "id": "klatt-formant-synth_pratikadamas",
@@ -15541,7 +15569,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1766,
+    "commits": 1769,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
@@ -16142,10 +16170,10 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 408,
+    "commits": 410,
     "gamesCount": 30,
     "mechanicsBonus": 0,
-    "platformPRs": 101,
+    "platformPRs": 103,
     "qualityPRs": 0,
     "bonusPts": 0,
     "contributions": [
@@ -16513,7 +16541,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "bhavyasingh-sa",
     "avatarInitial": "B",
     "role": "Contributor (NSOC '26)",
-    "commits": 2,
+    "commits": 3,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
