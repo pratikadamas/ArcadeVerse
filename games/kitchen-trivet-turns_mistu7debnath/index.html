@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kitchen Trivet Turns</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="kitchen-app">
+    <!-- TOP HEADER -->
+    <header class="kitchen-header">
+      <div class="brand-group">
+        <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12h20"></path>
+          <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+          <path d="m4 8 16-4"></path>
+          <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"></path>
+        </svg>
+        <div>
+          <h1 class="kitchen-title">KITCHEN TRIVET TURNS</h1>
+          <p class="kitchen-sub">Coordinate 4 Offset Cooking Stations &amp; Flip on Alignment</p>
+        </div>
+      </div>
+
+      <div class="hud-stats" aria-label="Game Statistics">
+        <div class="hud-pill">
+          <span class="pill-lbl">ROUND</span>
+          <strong id="hud-round">1 / 5</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="pill-lbl">FLIPS</span>
+          <strong id="hud-flips">0 / 8</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="pill-lbl">STREAK</span>
+          <strong id="hud-streak">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="pill-lbl">ACCURACY</span>
+          <strong id="hud-accuracy">100%</strong>
+        </div>
+        <div class="hud-pill copper-pill">
+          <span class="pill-lbl">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTROL & SPEED BAR -->
+    <section class="control-strip" aria-label="Speed and Game Controls">
+      <div class="round-info">
+        <span id="round-name-badge" class="round-badge">Round 1: Morning Simmer</span>
+        <span id="timing-summary" class="timing-summary">Cycle: 2.60s | Window: 16%</span>
+      </div>
+
+      <div class="strip-buttons">
+        <button id="btn-practice" class="ctrl-btn practice-btn" type="button" aria-pressed="false" title="Toggle Practice Speed (P)">
+          PRACTICE SPEED: OFF [P]
+        </button>
+        <button id="btn-how" class="ctrl-btn" type="button" title="How to Play (H)">HOW TO PLAY [H]</button>
+        <button id="btn-pause" class="ctrl-btn" type="button" title="Pause / Resume (Space)">PAUSE [SPACE]</button>
+        <button id="btn-restart" class="ctrl-btn" type="button" title="Restart Game (R)">RESTART [R]</button>
+      </div>
+    </section>
+
+    <!-- FOUR INDEPENDENT TRIVET TRACKS -->
+    <main class="tracks-board" aria-label="Four Kitchen Trivet Tracks">
+      <div id="tracks-container" class="tracks-container"></div>
+
+      <!-- Feedback Banner -->
+      <div id="feedback-bar" class="feedback-bar" role="status" aria-live="polite">
+        Press keys 1, 2, 3, or 4 (or tap Flip) when each trivet's cursor enters the gold target zone.
+      </div>
+    </main>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="modal-how" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card wide-card">
+        <div class="modal-hdr">
+          <h2 id="how-title">KITCHEN GUIDE: HOW TO PLAY</h2>
+          <button id="btn-close-how" class="close-btn" type="button" aria-label="Close Guide">X</button>
+        </div>
+        <div class="modal-bdy">
+          <div class="guide-grid">
+            <div class="guide-box">
+              <h3>1. Four Offset Tracks</h3>
+              <p>Each cooking station holds a heat-safe kitchen trivet with its own timing offset. Watch the rotating trivet and horizontal timing cursor approach the gold target zone.</p>
+            </div>
+            <div class="guide-box">
+              <h3>2. Flip on Alignment</h3>
+              <p>When a track enters <strong>READY TO FLIP</strong> inside the target zone, press <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, or <strong>4</strong> (or tap the Flip button) to turn the trivet cleanly.</p>
+            </div>
+            <div class="guide-box">
+              <h3>3. Practice Speed Mode</h3>
+              <p>Toggle <strong>Practice Speed (P)</strong> anytime to slow down the timing cycle <em>and</em> proportionally widen the valid input window (from 16% to 28% of the cycle) while keeping scoring consistent.</p>
+            </div>
+            <div class="guide-box">
+              <h3>4. Scoring &amp; Shortcuts</h3>
+              <p>Earn points + streak bonuses for center-aligned flips; early/missed flips break your streak.<br>
+              <strong>Keys:</strong> <strong>1-4</strong> Flip Tracks | <strong>P</strong> Practice Speed | <strong>Space</strong> Pause | <strong>R</strong> Restart | <strong>H</strong> Guide.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-ftr">
+          <button id="btn-start-how" class="primary-btn full-btn" type="button">BACK TO KITCHEN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="modal-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card compact-card">
+        <h2 id="pause-title" class="modal-heading">KITCHEN PAUSED</h2>
+        <p class="modal-copy">All four trivet timers are safely held.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn full-btn" type="button">RESUME [SPACE]</button>
+          <button id="btn-restart-pause" class="secondary-btn full-btn" type="button">RESTART GAME [R]</button>
+          <button id="btn-how-pause" class="secondary-btn full-btn" type="button">HOW TO PLAY [H]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUND / FINAL COMPLETION MODAL -->
+    <div id="modal-complete" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="comp-title">
+      <div class="modal-card compact-card">
+        <div id="comp-tag" class="round-badge">SERVICE COMPLETE</div>
+        <h2 id="comp-title" class="modal-heading">ROUND CLEARED!</h2>
+        <p id="comp-sub" class="modal-copy">All stations cooled and trivets aligned.</p>
+        <div class="comp-grid">
+          <div class="comp-stat"><span>SCORE</span><strong id="comp-score">0</strong></div>
+          <div class="comp-stat"><span>ACCURACY</span><strong id="comp-acc">100%</strong></div>
+          <div class="comp-stat"><span>SUCCESSFUL</span><strong id="comp-hits">0</strong></div>
+          <div class="comp-stat"><span>MISSED</span><strong id="comp-misses">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-round" class="primary-btn full-btn" type="button">NEXT ROUND</button>
+          <button id="btn-play-again" class="secondary-btn full-btn hidden" type="button">PLAY AGAIN [R]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+

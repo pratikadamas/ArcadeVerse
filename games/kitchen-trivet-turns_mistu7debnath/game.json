@@ -1,0 +1,21 @@
+{
+  "title": "Kitchen Trivet Turns",
+  "category": "Puzzle",
+  "lucideIcon": "cooking-pot",
+  "description": "Flip four visual kitchen trivets at offset timing intervals in this coordination-based puzzle game. Master each station, match the timing presets, and progress through increasingly challenging rounds.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "Timing",
+    "Kitchen",
+    "Coordination",
+    "NSOC26"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-27"
+}
+
