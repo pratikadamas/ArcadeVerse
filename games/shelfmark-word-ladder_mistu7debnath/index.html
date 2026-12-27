@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Shelfmark Word Ladder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="archive-app">
+    <!-- TOP HEADER -->
+    <header class="archive-header">
+      <div class="brand-area">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <div>
+          <h1 class="archive-title">SHELFMARK WORD LADDER</h1>
+          <p class="archive-subtitle">Library Archive &amp; Shelf Classification</p>
+        </div>
+      </div>
+
+      <div class="hud-metrics" aria-label="Archive Metrics">
+        <div class="metric-card">
+          <span class="metric-lbl">ARCHIVE</span>
+          <strong id="hud-level">1 / 12</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-lbl">MOVES</span>
+          <strong id="hud-moves">0 / 4</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-lbl">CLEARED</span>
+          <strong id="hud-cleared">0 / 12</strong>
+        </div>
+        <div class="metric-card brass-card">
+          <span class="metric-lbl">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="icon-vol-on" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="icon-vol-off" class="btn-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="archive-main">
+      <!-- Left: Shelf Transformation Desk -->
+      <section class="desk-panel" aria-label="Shelf Code Transformation Board">
+        <div class="catalog-cards-row">
+          <div class="catalog-card">
+            <span class="cat-lbl">STARTING CODE</span>
+            <strong id="start-code" class="cat-code">COLD</strong>
+          </div>
+          <div class="catalog-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+          <div class="catalog-card active-code-card">
+            <span class="cat-lbl">CURRENT SHELF CODE</span>
+            <strong id="current-code" class="cat-code">COLD</strong>
+          </div>
+          <div class="catalog-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+          <div class="catalog-card target-card">
+            <span class="cat-lbl">TARGET CODE</span>
+            <strong id="target-code" class="cat-code">WARM</strong>
+          </div>
+        </div>
+
+        <!-- Book-Spine Shelf Tiles -->
+        <div class="shelf-unit">
+          <div class="shelf-header">
+            <span id="puzzle-title" class="shelf-label">Puzzle 1: Winter to Summer</span>
+            <span id="coord-indicator" class="coord-badge">Selected: Row 1, Col 1</span>
+          </div>
+          <div id="shelf-tiles" class="shelf-tiles" role="group" aria-label="Current Shelf Code Positions"></div>
+          <div class="shelf-plank" aria-hidden="true"></div>
+        </div>
+
+        <!-- Proposed Word & Submit Bar -->
+        <div class="proposal-bar">
+          <div class="proposal-preview">
+            <span class="prop-lbl">PROPOSED TRANSITION:</span>
+            <strong id="proposed-word" class="prop-word">COLD</strong>
+          </div>
+          <div class="proposal-actions">
+            <button id="btn-clear-letter" class="btn-walnut" type="button" title="Reset proposed letter (Backspace)">CLEAR</button>
+            <button id="btn-submit-move" class="btn-brass" type="button" title="Submit Move (Enter)">SUBMIT MOVE</button>
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+          Select a shelf position, choose a replacement letter (A-Z), and submit your move.
+        </div>
+
+        <!-- Alphabet Catalog Grid -->
+        <div class="alphabet-section" aria-label="Replacement Letter Selector">
+          <div class="alpha-hdr">
+            <span>CATALOG LETTER SELECTOR (CLICK OR TYPE A-Z)</span>
+            <span class="alpha-hint">Arrows: Move Position | Enter: Submit</span>
+          </div>
+          <div id="alphabet-grid" class="alphabet-grid"></div>
+        </div>
+      </section>
+
+      <!-- Right: Transformation Ladder & Progress -->
+      <aside class="ledger-panel" aria-label="Transformation History Ledger">
+        <div class="ledger-section">
+          <div class="ledger-hdr">
+            <span>TRANSFORMATION LADDER</span>
+            <span id="hints-badge" class="hints-badge">Hints Used: 0</span>
+          </div>
+          <ol id="history-list" class="history-list"></ol>
+        </div>
+
+        <div class="ledger-section">
+          <div class="ledger-hdr">
+            <span>ARCHIVE INDEX (12 PUZZLES)</span>
+          </div>
+          <div id="puzzle-nav-grid" class="puzzle-nav-grid"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BOTTOM CONTROLS -->
+    <footer class="bottom-bar">
+      <button id="btn-how" class="footer-btn" type="button">HOW TO PLAY</button>
+      <button id="btn-hint" class="footer-btn" type="button" title="Keyboard: H">HINT (-15 PTS)</button>
+      <button id="btn-restart" class="footer-btn" type="button" title="Keyboard: R">RESTART</button>
+      <button id="btn-pause" class="footer-btn" type="button" title="Keyboard: P">PAUSE</button>
+      <button id="btn-next" class="footer-btn next-btn hidden" type="button">NEXT PUZZLE</button>
+    </footer>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="modal-how" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card wide-modal">
+        <div class="modal-hdr">
+          <h2 id="how-title">ARCHIVE GUIDE: HOW TO PLAY</h2>
+          <button id="btn-close-how" class="icon-btn" type="button" aria-label="Close Guide">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-bdy">
+          <ol class="rules-list">
+            <li><strong>Objective:</strong> Transform the <em>Starting Shelf Code</em> into the <em>Target Shelf Code</em> (for example, <strong>COLD &rarr; CORD &rarr; CARD &rarr; WARD &rarr; WARM</strong>).</li>
+            <li><strong>One Letter Per Move:</strong> Change exactly one shelf position per move. Changing zero or multiple letters is rejected.</li>
+            <li><strong>Local Dictionary Validation:</strong> Every intermediate word must exist in the archive's local dictionary.</li>
+            <li><strong>No Penalty for Invalid Words:</strong> Invalid words or multi-letter changes never consume a move or deduct points.</li>
+            <li><strong>No Revisits:</strong> Previously visited words in the current ladder cannot be reused.</li>
+            <li><strong>Hints &amp; Scoring:</strong> Earn points for valid moves and efficiency bonuses; using a hint deducts 15 points.</li>
+          </ol>
+          <div class="controls-box">
+            <h3>KEYBOARD &amp; MOUSE CONTROLS</h3>
+            <p><strong>Mouse:</strong> Click a book-spine tile, click a replacement letter (A-Z), then click <em>Submit Move</em>.</p>
+            <p><strong>Keyboard:</strong> <strong>Left/Right Arrows</strong> move between shelf positions; <strong>A-Z</strong> sets replacement letter; <strong>Enter</strong> submits; <strong>Backspace/Delete</strong> clears; <strong>H</strong> gives a hint; <strong>R</strong> restarts; <strong>P/Esc</strong> pauses or closes modals.</p>
+          </div>
+        </div>
+        <div class="modal-ftr">
+          <button id="btn-start-how" class="btn-brass full-btn" type="button">RETURN TO ARCHIVE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="modal-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card compact-modal">
+        <h2 id="pause-title" class="modal-heading">ARCHIVE PAUSED</h2>
+        <p class="modal-copy">Cataloging is temporarily on hold.</p>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn-brass full-btn" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="btn-walnut full-btn" type="button">RESTART PUZZLE</button>
+          <button id="btn-how-pause" class="btn-walnut full-btn" type="button">HOW TO PLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUZZLE COMPLETE MODAL -->
+    <div id="modal-complete" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="comp-title">
+      <div class="modal-card compact-modal">
+        <div id="comp-tag" class="archive-tag">SHELF CODE CATALOGED</div>
+        <h2 id="comp-title" class="modal-heading">PUZZLE COMPLETE!</h2>
+        <p id="comp-sub" class="modal-copy">You reached the target shelfmark cleanly.</p>
+        <div class="comp-grid">
+          <div class="comp-stat"><span>MOVES TAKEN</span><strong id="comp-moves">4</strong></div>
+          <div class="comp-stat"><span>OPTIMAL</span><strong id="comp-optimal">4</strong></div>
+          <div class="comp-stat"><span>PUZZLE BONUS</span><strong id="comp-bonus">+120</strong></div>
+          <div class="comp-stat"><span>TOTAL SCORE</span><strong id="comp-score">0</strong></div>
+        </div>
+        <div class="modal-stack">
+          <button id="btn-next-modal" class="btn-brass full-btn" type="button">NEXT PUZZLE</button>
+          <button id="btn-close-complete" class="btn-walnut full-btn" type="button">VIEW LADDER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
