@@ -782,9 +782,47 @@
     }
   }
 
+  var lifecycleState = 'IDLE';
+  var lifecycleController = null;
+
+  function init() {
+    if (lifecycleState === 'INITIALIZED') {
+      return { state: lifecycleState, alreadyInitialized: true };
+    }
+    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      lifecycleController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var opts = lifecycleController && lifecycleController.signal
+        ? { signal: lifecycleController.signal }
+        : false;
+      document.addEventListener('DOMContentLoaded', checkBootHash, opts);
+      window.addEventListener('hashchange', checkBootHash, opts);
+    }
+    lifecycleState = 'INITIALIZED';
+    return { state: lifecycleState, alreadyInitialized: false };
+  }
+
+  function destroy() {
+    if (lifecycleState !== 'INITIALIZED') {
+      return { state: lifecycleState };
+    }
+    if (lifecycleController) {
+      lifecycleController.abort();
+      lifecycleController = null;
+    } else if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      document.removeEventListener('DOMContentLoaded', checkBootHash);
+      window.removeEventListener('hashchange', checkBootHash);
+    }
+    if (typeof closeShareModal === 'function') {
+      try {
+        closeShareModal();
+      } catch (_) {}
+    }
+    lifecycleState = 'DESTROYED';
+    return { state: lifecycleState };
+  }
+
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-    document.addEventListener('DOMContentLoaded', checkBootHash);
-    window.addEventListener('hashchange', checkBootHash);
+    init();
   }
 
   return {
@@ -798,7 +836,10 @@
     downloadQrCard: downloadQrCard,
     openShareModal: openShareModal,
     closeShareModal: closeShareModal,
-    checkBootHash: checkBootHash
+    checkBootHash: checkBootHash,
+    init: init,
+    destroy: destroy,
+    getLifecycleState: function () { return lifecycleState; }
   };
 });
 
