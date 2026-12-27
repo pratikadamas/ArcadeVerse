@@ -17020,5 +17020,65 @@
     "title": "[Platform]: Truncate a long query in the results summary accessibly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6917",
     "published_at": "2026-12-27T08:39:04.612Z"
+  },
+  {
+    "number": 6919,
+    "title": "[Platform]: Keep the focused game mounted during one-row scrolling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6919",
+    "published_at": "2026-12-27T08:50:42.629Z"
+  },
+  {
+    "number": 6920,
+    "title": "[Platform]: Measure the last partial row at a column breakpoint",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6920",
+    "published_at": "2026-12-27T08:50:48.048Z"
+  },
+  {
+    "number": 6921,
+    "title": "[Platform]: Preserve a visible reference card when switching grid density",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6921",
+    "published_at": "2026-12-27T08:50:53.533Z"
+  },
+  {
+    "number": 6922,
+    "title": "[Platform]: Avoid remounting unchanged cards when only sibling order changes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6922",
+    "published_at": "2026-12-27T08:50:59.006Z"
+  },
+  {
+    "number": 6923,
+    "title": "[Platform]: Handle a catalog search that shrinks the scrollable window",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6923",
+    "published_at": "2026-12-27T08:51:04.483Z"
+  },
+  {
+    "number": 6924,
+    "title": "[Platform]: Keep image load shifts from obscuring an active virtual row",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6924",
+    "published_at": "2026-12-27T08:51:10.010Z"
+  },
+  {
+    "number": 6925,
+    "title": "[Platform]: Expose virtual catalog position information for keyboard users",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6925",
+    "published_at": "2026-12-27T08:51:15.431Z"
+  },
+  {
+    "number": 6926,
+    "title": "[Platform]: Keep virtual cards in readable order after reversed sorting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6926",
+    "published_at": "2026-12-27T08:51:20.837Z"
+  },
+  {
+    "number": 6927,
+    "title": "[Platform]: Close overlays whose owning cards unmount",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6927",
+    "published_at": "2026-12-27T08:51:26.276Z"
+  },
+  {
+    "number": 6928,
+    "title": "[Platform]: Deduplicate adjacent repaint work during rapid range shifts",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6928",
+    "published_at": "2026-12-27T08:51:31.771Z"
   }
 ]
