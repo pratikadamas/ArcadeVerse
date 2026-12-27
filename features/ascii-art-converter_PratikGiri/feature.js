@@ -1106,13 +1106,46 @@
     URL.revokeObjectURL(url);
   }
 
+  let lifecycleState = 'IDLE';
+  let lifecycleController = null;
+
+  function init() {
+    if (lifecycleState === 'INITIALIZED') {
+      return { state: lifecycleState, alreadyInitialized: true };
+    }
+    if (typeof document !== 'undefined') {
+      lifecycleController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const opts = lifecycleController && lifecycleController.signal
+        ? { signal: lifecycleController.signal }
+        : false;
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUI, opts);
+      } else {
+        initUI();
+      }
+    }
+    lifecycleState = 'INITIALIZED';
+    return { state: lifecycleState, alreadyInitialized: false };
+  }
+
+  function destroy() {
+    if (lifecycleState !== 'INITIALIZED') {
+      return { state: lifecycleState };
+    }
+    if (lifecycleController) {
+      lifecycleController.abort();
+      lifecycleController = null;
+    } else if (typeof document !== 'undefined') {
+      document.removeEventListener('DOMContentLoaded', initUI);
+    }
+    try { closeModal(); } catch (_) {}
+    lifecycleState = 'DESTROYED';
+    return { state: lifecycleState };
+  }
+
   // Automatic DOM initialization in browser
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initUI);
-    } else {
-      initUI();
-    }
+    init();
   }
 
   // Public API Export
@@ -1132,7 +1165,10 @@
     generateDemoCanvas,
     openModal,
     closeModal,
-    initUI
+    initUI,
+    init,
+    destroy,
+    getLifecycleState: () => lifecycleState
   };
 });
 
