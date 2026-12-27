@@ -16960,5 +16960,65 @@
     "title": "[Platform]: Preserve search cursor through filter refresh",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6907",
     "published_at": "2026-12-27T08:37:04.303Z"
+  },
+  {
+    "number": 6908,
+    "title": "[Platform]: Separate title matches from secondary match reasons",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6908",
+    "published_at": "2026-12-27T08:38:13.998Z"
+  },
+  {
+    "number": 6909,
+    "title": "[Platform]: Handle punctuation-only catalog input",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6909",
+    "published_at": "2026-12-27T08:38:19.580Z"
+  },
+  {
+    "number": 6910,
+    "title": "[Platform]: Keep search highlighting aligned across combining accents",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6910",
+    "published_at": "2026-12-27T08:38:25.200Z"
+  },
+  {
+    "number": 6911,
+    "title": "[Platform]: Defer catalog search during IME composition",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6911",
+    "published_at": "2026-12-27T08:38:30.830Z"
+  },
+  {
+    "number": 6912,
+    "title": "[Platform]: Expose exact tag hits in noisy title queries",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6912",
+    "published_at": "2026-12-27T08:38:36.525Z"
+  },
+  {
+    "number": 6913,
+    "title": "[Platform]: Guard suggestions against an older query refresh",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6913",
+    "published_at": "2026-12-27T08:38:42.125Z"
+  },
+  {
+    "number": 6914,
+    "title": "[Platform]: Search displayed contributor aliases consistently",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6914",
+    "published_at": "2026-12-27T08:38:47.725Z"
+  },
+  {
+    "number": 6915,
+    "title": "[Platform]: Restore focus after dismissing suggestions with Escape",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6915",
+    "published_at": "2026-12-27T08:38:53.376Z"
+  },
+  {
+    "number": 6916,
+    "title": "[Platform]: Show whether a space-separated query matched all terms",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6916",
+    "published_at": "2026-12-27T08:38:58.981Z"
+  },
+  {
+    "number": 6917,
+    "title": "[Platform]: Truncate a long query in the results summary accessibly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6917",
+    "published_at": "2026-12-27T08:39:04.612Z"
   }
 ]
