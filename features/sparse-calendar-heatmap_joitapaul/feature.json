@@ -1,0 +1,9 @@
+{
+  "title": "Sparse Calendar Heatmap",
+  "category": "UI",
+  "description": "A keyboard-accessible yearly activity heatmap that distinguishes recorded zeroes from missing dates.",
+  "author": "joitapaul",
+  "github": "joitapaul",
+  "target": "hub",
+  "enabled": true
+}

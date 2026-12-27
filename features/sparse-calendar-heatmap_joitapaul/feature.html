@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sparse Calendar Heatmap Demo</title>
+  <link rel="stylesheet" href="feature.css">
+</head>
+<body class="sparse-calendar-demo">
+  <main>
+    <h1>Sparse Calendar Heatmap</h1>
+    <p>Recorded zeroes and dates with no data use different marks and focus descriptions.</p>
+    <div class="sparse-calendar-demo__actions" aria-label="Example controls">
+      <button type="button" id="record-zero">Record zero on January 3</button>
+      <button type="button" id="reset-example">Reset example</button>
+    </div>
+    <section id="heatmap" aria-label="Calendar heatmap example"></section>
+  </main>
+  <script src="feature.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var heatmap = document.getElementById('heatmap');
+      var initialEntries = [
+        { date: '2026-01-01', count: 0 },
+        { date: '2026-01-04', count: 7 }
+      ];
+      var entries = initialEntries.slice();
+      var instance = window.ArcadeSparseCalendarHeatmap.init(heatmap, {
+        year: 2026,
+        entries: entries
+      });
+
+      document.getElementById('record-zero').addEventListener('click', function () {
+        if (!entries.some(function (entry) { return entry.date === '2026-01-03'; })) {
+          entries = entries.concat({ date: '2026-01-03', count: 0 });
+          instance.update(entries);
+        }
+      });
+      document.getElementById('reset-example').addEventListener('click', function () {
+        entries = initialEntries.slice();
+        instance.update(entries);
+      });
+    }());
+  </script>
+</body>
+</html>
