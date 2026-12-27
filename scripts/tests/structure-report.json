@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "counts": {
     "games": 682,
-    "features": 225,
+    "features": 228,
     "scriptsRootFiles": 27,
     "scriptsTestFiles": 513,
     "consolidatedIssueChecks": 277,
