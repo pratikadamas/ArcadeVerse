@@ -1,0 +1,10 @@
+{
+  "title": "Keyboard-First Game Modal Quick-Switcher",
+  "category": "UX",
+  "description": "Prev/Next filtered game carousel quick-switcher for the game modal with keyboard navigation, ARIA announcements, and wrap-around support.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}
