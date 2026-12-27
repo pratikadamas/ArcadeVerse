@@ -1137,3 +1137,119 @@
     };
   }
 })();
+
+/* Issue #4979: Idempotent Init State Machine, Listener/Timer Registry & Teardown */
+(function initNavbarLifecycle_4979(root) {
+  "use strict";
+
+  function createNavbarLifecycle() {
+    var state = "IDLE";
+    var controller = null;
+    var listeners = [];
+    var timers = [];
+    var observers = [];
+
+    function trackListener(target, type, handler, options) {
+      if (!target || typeof target.addEventListener !== "function") return;
+      var opts = options && typeof options === "object" ? Object.assign({}, options) : {};
+      if (controller && controller.signal) {
+        opts.signal = controller.signal;
+      }
+      target.addEventListener(type, handler, opts);
+      listeners.push({ target: target, type: type, handler: handler, options: opts });
+    }
+
+    function trackTimer(id, kind) {
+      timers.push({ id: id, kind: kind || "timeout" });
+      return id;
+    }
+
+    function trackObserver(obs) {
+      if (obs && typeof obs.disconnect === "function") {
+        observers.push(obs);
+      }
+      return obs;
+    }
+
+    function init(setupFn) {
+      if (state === "INITIALIZED") {
+        return { state: state, alreadyInitialized: true };
+      }
+      controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      state = "INITIALIZED";
+      if (typeof setupFn === "function") {
+        setupFn({
+          trackListener: trackListener,
+          trackTimer: trackTimer,
+          trackObserver: trackObserver,
+          signal: controller ? controller.signal : undefined
+        });
+      }
+      return { state: state, alreadyInitialized: false };
+    }
+
+    function destroy() {
+      if (state !== "INITIALIZED") {
+        return { state: state, cleaned: 0 };
+      }
+      var cleaned = listeners.length + timers.length + observers.length;
+      if (controller) {
+        controller.abort();
+        controller = null;
+      }
+      for (var i = 0; i < listeners.length; i++) {
+        var l = listeners[i];
+        if (l.target && typeof l.target.removeEventListener === "function") {
+          try {
+            l.target.removeEventListener(l.type, l.handler, l.options);
+          } catch (_) {}
+        }
+      }
+      listeners = [];
+
+      for (var j = 0; j < timers.length; j++) {
+        var t = timers[j];
+        if (t.kind === "interval") clearInterval(t.id);
+        else if (t.kind === "raf" && typeof cancelAnimationFrame === "function") cancelAnimationFrame(t.id);
+        else clearTimeout(t.id);
+      }
+      timers = [];
+
+      for (var k = 0; k < observers.length; k++) {
+        try {
+          observers[k].disconnect();
+        } catch (_) {}
+      }
+      observers = [];
+
+      state = "DESTROYED";
+      return { state: state, cleaned: cleaned };
+    }
+
+    function getCounts() {
+      return {
+        state: state,
+        listeners: listeners.length,
+        timers: timers.length,
+        observers: observers.length
+      };
+    }
+
+    return {
+      init: init,
+      destroy: destroy,
+      trackListener: trackListener,
+      trackTimer: trackTimer,
+      trackObserver: trackObserver,
+      getCounts: getCounts
+    };
+  }
+
+  var api = { createNavbarLifecycle: createNavbarLifecycle };
+  if (typeof module === "object" && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    root.ArcadeNavbarLifecycle = api;
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);
