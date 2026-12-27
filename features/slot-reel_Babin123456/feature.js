@@ -502,16 +502,25 @@
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', hookRandomGameButton);
-  } else {
-    hookRandomGameButton();
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hookRandomGameButton);
+    } else {
+      hookRandomGameButton();
+    }
   }
 
-  // Global Export
-  window.ArcadeSlotReel = {
+  var api = {
     spin: launchSlotPicker
   };
+
+  // Global & UMD Export
+  if (typeof window !== 'undefined') {
+    window.ArcadeSlotReel = api;
+  }
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
 })();
 
 /* Issue #4381: AudioContext Lifecycle Suspend & ARCADEVERSE_TEARDOWN Cleanup */
