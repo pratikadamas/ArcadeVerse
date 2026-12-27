@@ -1,0 +1,10 @@
+{
+  "title": "Accessible Modal Inert-Background & Nested Escape-Stack Coordinator",
+  "category": "A11y",
+  "description": "Manages a deterministic LIFO stack of open dialogs/drawers, applies aria-hidden/inert to background roots, pops topmost on Escape, and restores focus.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}
