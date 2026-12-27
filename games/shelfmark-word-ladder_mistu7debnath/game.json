@@ -1,0 +1,22 @@
+{
+  "title": "Shelfmark Word Ladder",
+  "category": "Puzzle",
+  "lucideIcon": "book-open",
+  "description": "Transform library shelf codes one letter at a time using valid dictionary words in this library-themed word ladder puzzle.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "Word",
+    "Dictionary",
+    "Logic",
+    "Library",
+    "NSOC26"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-27"
+}
+
