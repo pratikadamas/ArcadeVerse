@@ -16900,5 +16900,65 @@
     "title": "[Interactive Lab]: Date-Only Storage Classroom",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6895",
     "published_at": "2026-12-27T08:12:49.420Z"
+  },
+  {
+    "number": 6898,
+    "title": "[Platform]: Explain retired categories in restored catalog links",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6898",
+    "published_at": "2026-12-27T08:36:14.498Z"
+  },
+  {
+    "number": 6899,
+    "title": "[Platform]: Keep genre pills distinct during zero-match searches",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6899",
+    "published_at": "2026-12-27T08:36:19.984Z"
+  },
+  {
+    "number": 6900,
+    "title": "[Platform]: Expose the filter state that crosses a game launch",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6900",
+    "published_at": "2026-12-27T08:36:25.450Z"
+  },
+  {
+    "number": 6901,
+    "title": "[Platform]: Explain an excluded favorite from the search results",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6901",
+    "published_at": "2026-12-27T08:36:30.960Z"
+  },
+  {
+    "number": 6902,
+    "title": "[Platform]: Separate unavailable tags from selected tags",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6902",
+    "published_at": "2026-12-27T08:36:36.455Z"
+  },
+  {
+    "number": 6903,
+    "title": "[Platform]: Report sort precedence with selected refinements",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6903",
+    "published_at": "2026-12-27T08:36:42.140Z"
+  },
+  {
+    "number": 6904,
+    "title": "[Platform]: Distinguish lifetime plays from the displayed catalog count",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6904",
+    "published_at": "2026-12-27T08:36:47.646Z"
+  },
+  {
+    "number": 6905,
+    "title": "[Platform]: Provide a one-step path from empty query to full catalog",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6905",
+    "published_at": "2026-12-27T08:36:53.209Z"
+  },
+  {
+    "number": 6906,
+    "title": "[Platform]: Make empty category counts understandable before selection",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6906",
+    "published_at": "2026-12-27T08:36:58.695Z"
+  },
+  {
+    "number": 6907,
+    "title": "[Platform]: Preserve search cursor through filter refresh",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6907",
+    "published_at": "2026-12-27T08:37:04.303Z"
   }
 ]
