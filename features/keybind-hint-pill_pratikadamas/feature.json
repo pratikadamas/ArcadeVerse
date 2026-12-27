@@ -1,0 +1,10 @@
+{
+  "title": "Context-Sensitive Interactive Keybind Hint Pill Bar",
+  "category": "UX",
+  "description": "Platform-aware <kbd> shortcut legend pill bar tailored to active modal contexts with touch-device filtering and accessible ARIA announcements.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}

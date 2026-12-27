@@ -1,0 +1,77 @@
+.khp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+[data-theme="light"] .khp-bar {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.khp-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.khp-kbd {
+  display: inline-block;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+[data-theme="light"] .khp-kbd {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.khp-sep {
+  opacity: 0.65;
+  font-size: 11px;
+}
+
+.khp-action {
+  margin-left: 2px;
+  opacity: 0.85;
+}
+
+.khp-empty {
+  opacity: 0.75;
+}
+
+@media (forced-colors: active) {
+  .khp-bar,
+  .khp-kbd {
+    border: 1px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .khp-bar,
+  .khp-kbd {
+    transition: none;
+  }
+}
+
+html.a11y-reduced-motion .khp-bar,
+body.arcade-reduced-motion .khp-bar {
+  transition: none;
+}
