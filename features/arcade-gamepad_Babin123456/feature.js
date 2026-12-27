@@ -761,48 +761,61 @@
     }
   }
 
-  // Global helper export for in-game impacts, explosions, and damage (#515)
-  window.triggerGamepadRumble = function (durationMs, strongMagnitude, weakMagnitude) {
-    if (window.ArcadeGamepad && typeof window.ArcadeGamepad.triggerGamepadRumble === 'function') {
+  function triggerGamepadRumble(durationMs, strongMagnitude, weakMagnitude) {
+    if (typeof window !== 'undefined' && window.ArcadeGamepad && typeof window.ArcadeGamepad.triggerGamepadRumble === 'function') {
       window.ArcadeGamepad.triggerGamepadRumble(durationMs, strongMagnitude, weakMagnitude);
     }
-  };
+  }
 
-  // Listen for ARCADEVERSE_GAMEPAD_RUMBLE messages forwarded from sandboxed game frames
-  // Validates message origin/source consistently with active game iframe
-  window.addEventListener('message', (e) => {
-    if (!e || !e.data || typeof e.data !== 'object') return;
-    const type = e.data.type || '';
-    if (type !== 'ARCADEVERSE_GAMEPAD_RUMBLE' && type !== 'ARCADEVERSE_HAPTIC') return;
+  if (typeof window !== 'undefined') {
+    // Global helper export for in-game impacts, explosions, and damage (#515)
+    window.triggerGamepadRumble = triggerGamepadRumble;
 
-    // Validate origin against active game iframe
-    const gameIframe = document.getElementById('game-iframe');
-    if (gameIframe && gameIframe.contentWindow && e.source !== gameIframe.contentWindow) {
-      return;
-    }
+    // Listen for ARCADEVERSE_GAMEPAD_RUMBLE messages forwarded from sandboxed game frames
+    // Validates message origin/source consistently with active game iframe
+    window.addEventListener('message', (e) => {
+      if (!e || !e.data || typeof e.data !== 'object') return;
+      const type = e.data.type || '';
+      if (type !== 'ARCADEVERSE_GAMEPAD_RUMBLE' && type !== 'ARCADEVERSE_HAPTIC') return;
 
-    let dur = 150;
-    if (typeof e.data.duration === 'number') {
-      dur = e.data.duration;
-    } else if (typeof e.data.pattern === 'number') {
-      dur = e.data.pattern;
-    } else if (Array.isArray(e.data.pattern)) {
-      // Sum pattern pulses (e.g. [50, 40, 80] -> 170ms)
-      dur = e.data.pattern.reduce((acc, val) => acc + (Number(val) || 0), 0);
-    }
+      // Validate origin against active game iframe
+      const gameIframe = typeof document !== 'undefined' ? document.getElementById('game-iframe') : null;
+      if (gameIframe && gameIframe.contentWindow && e.source !== gameIframe.contentWindow) {
+        return;
+      }
 
-    const strong = typeof e.data.strong === 'number' ? e.data.strong : 0.6;
-    const weak = typeof e.data.weak === 'number' ? e.data.weak : 0.4;
-    window.triggerGamepadRumble(dur, strong, weak);
-  });
+      let dur = 150;
+      if (typeof e.data.duration === 'number') {
+        dur = e.data.duration;
+      } else if (typeof e.data.pattern === 'number') {
+        dur = e.data.pattern;
+      } else if (Array.isArray(e.data.pattern)) {
+        // Sum pattern pulses (e.g. [50, 40, 80] -> 170ms)
+        dur = e.data.pattern.reduce((acc, val) => acc + (Number(val) || 0), 0);
+      }
+
+      const strong = typeof e.data.strong === 'number' ? e.data.strong : 0.6;
+      const weak = typeof e.data.weak === 'number' ? e.data.weak : 0.4;
+      window.triggerGamepadRumble(dur, strong, weak);
+    });
+  }
 
   // Initialize on DOM load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        window.ArcadeGamepad = new ArcadeGamepadManager();
+      });
+    } else {
       window.ArcadeGamepad = new ArcadeGamepadManager();
-    });
-  } else {
-    window.ArcadeGamepad = new ArcadeGamepadManager();
+    }
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {
+      ArcadeGamepadManager: ArcadeGamepadManager,
+      triggerGamepadRumble: triggerGamepadRumble
+    };
   }
 })();
 
