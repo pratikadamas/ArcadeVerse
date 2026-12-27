@@ -10426,6 +10426,29 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "shelfmark-word-ladder_mistu7debnath",
+    "title": "Shelfmark Word Ladder",
+    "category": "Puzzle",
+    "lucideIcon": "book-open",
+    "description": "Transform library shelf codes one letter at a time using valid dictionary words in this library-themed word ladder puzzle.",
+    "author": "Manisha Debnath",
+    "github": "mistu7debnath",
+    "role": "Arcade Developer",
+    "path": "games/shelfmark-word-ladder_mistu7debnath/index.html",
+    "tags": [
+      "Puzzle",
+      "Word",
+      "Dictionary",
+      "Logic",
+      "Library",
+      "NSOC26"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-27"
+  },
+  {
     "id": "shellac-polish_Babin123456",
     "title": "Shellac Polish",
     "category": "Arcade",
@@ -15203,6 +15226,17 @@ const FEATURES_REGISTRY = [
     "path": "features/sound-engine_Babin123456"
   },
   {
+    "id": "sparse-calendar-heatmap_joitapaul",
+    "title": "Sparse Calendar Heatmap",
+    "category": "UI",
+    "description": "A keyboard-accessible yearly activity heatmap that distinguishes recorded zeroes from missing dates.",
+    "author": "joitapaul",
+    "github": "joitapaul",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/sparse-calendar-heatmap_joitapaul"
+  },
+  {
     "id": "split-depth-3d_divyanshAgarwal123",
     "title": "Split Depth 3d",
     "category": "Tools",
@@ -15606,7 +15640,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1771,
+    "commits": 1773,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
@@ -16297,10 +16331,10 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "joitapaul",
     "avatarInitial": "J",
     "role": "Active Contributor (NSOC '26)",
-    "commits": 30,
+    "commits": 31,
     "gamesCount": 19,
     "mechanicsBonus": 0,
-    "platformPRs": 0,
+    "platformPRs": 1,
     "qualityPRs": 1,
     "bonusPts": 0,
     "contributions": [
@@ -16330,8 +16364,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "mistu7debnath",
     "avatarInitial": "M",
     "role": "Contributor (NSOC '26)",
-    "commits": 31,
-    "gamesCount": 17,
+    "commits": 32,
+    "gamesCount": 18,
     "mechanicsBonus": 1,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -16352,6 +16386,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Grid Defense: Core Protocol",
       "Potion Maker",
       "Robo Factory",
+      "Shelfmark Word Ladder",
       "Street Food Tycoon",
       "Time Warp: Chrono Shift"
     ]
