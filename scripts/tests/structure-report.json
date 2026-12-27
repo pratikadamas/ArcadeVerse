@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "counts": {
-    "games": 682,
-    "features": 228,
+    "games": 683,
+    "features": 229,
     "scriptsRootFiles": 27,
     "scriptsTestFiles": 513,
     "consolidatedIssueChecks": 277,
