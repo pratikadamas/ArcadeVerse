@@ -1,0 +1,597 @@
+/* ===================================================================
+   ABBREVIATION GARDEN - Soft Botanical & Plant Nursery Theme
+   Pure Vanilla CSS3, Zero External Fonts/CDNs, Zero Emojis
+   =================================================================== */
+
+:root {
+  --ag-cream: #f7f9f2;
+  --ag-surface: #ffffff;
+  --ag-sage-light: #e7f0e2;
+  --ag-sage: #b7d3ae;
+  --ag-forest: #1f4d36;
+  --ag-forest-dark: #143625;
+  --ag-terracotta: #c86b43;
+  --ag-terracotta-dark: #9c4b2a;
+  --ag-soil: #5c4033;
+  --ag-gold: #d97706;
+  --ag-rose: #e11d48;
+  --ag-emerald: #16a34a;
+  --ag-text: #1c2e24;
+  --ag-muted: #526a5c;
+  --ag-border: rgba(31, 77, 54, 0.16);
+  --ag-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ag-cream);
+  font-family: var(--ag-font);
+  color: var(--ag-text);
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#garden-app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f3f8ee 0%, #e8f1e1 100%);
+}
+
+/* ===================================================================
+   HEADER
+   =================================================================== */
+
+.garden-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--ag-surface);
+  border-bottom: 2px solid var(--ag-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-leaf {
+  width: 26px;
+  height: 26px;
+  stroke: var(--ag-emerald);
+  flex-shrink: 0;
+}
+
+.game-title {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--ag-forest);
+}
+
+.game-subtitle {
+  font-size: 0.72rem;
+  color: var(--ag-muted);
+  font-weight: 600;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ag-sage-light);
+  border: 1px solid var(--ag-border);
+  font-size: 0.78rem;
+}
+
+.pill-lbl {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--ag-muted);
+  letter-spacing: 0.05em;
+}
+
+.score-pill {
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.score-pill strong {
+  color: #b45309;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--ag-surface);
+  border: 1.5px solid var(--ag-border);
+  color: var(--ag-forest);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.action-chip:hover, .icon-btn:hover {
+  border-color: var(--ag-forest);
+  background: var(--ag-sage-light);
+}
+
+.hint-chip {
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #92400e;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ag-surface);
+  border: 1.5px solid var(--ag-border);
+  color: var(--ag-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===================================================================
+   MAIN GARDEN WORKSPACE
+   =================================================================== */
+
+.garden-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  overflow-y: auto;
+}
+
+.feedback-banner {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--ag-surface);
+  border: 1.5px solid var(--ag-border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ag-forest);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.feedback-banner.error {
+  background: #fff1f2;
+  border-color: #fda4af;
+  color: #be123c;
+}
+
+.feedback-banner.success {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.pots-section, .seed-tray-section {
+  background: var(--ag-surface);
+  border: 1.5px solid var(--ag-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 16px rgba(31, 77, 54, 0.06);
+}
+
+.pots-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+}
+
+.section-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ag-muted);
+  margin-bottom: 10px;
+}
+
+.kbd-hint {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.selected-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ag-sage-light);
+  color: var(--ag-forest);
+}
+
+/* Pots Grid */
+.pots-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+  align-content: center;
+}
+
+.pot-card {
+  position: relative;
+  background: linear-gradient(180deg, #fafcf7 0%, #f0f6ea 100%);
+  border: 2px solid var(--ag-border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pot-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ag-sage);
+}
+
+.pot-card.active-pot {
+  border-color: var(--ag-forest);
+  box-shadow: 0 0 0 3px rgba(31, 77, 54, 0.16);
+}
+
+.pot-card.bloomed {
+  background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+  border-color: var(--ag-emerald);
+}
+
+.pot-card.invalid-pot {
+  border-color: var(--ag-rose);
+  background: #fff1f2;
+  animation: potShake 0.3s ease;
+}
+
+@keyframes potShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.pot-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cap-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffedd5;
+  color: var(--ag-terracotta-dark);
+  border: 1px solid rgba(200, 107, 67, 0.3);
+}
+
+.pot-status-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--ag-muted);
+}
+
+.pot-card.bloomed .pot-status-tag {
+  color: var(--ag-emerald);
+}
+
+.pot-card.invalid-pot .pot-status-tag {
+  color: var(--ag-rose);
+}
+
+.pot-plant-svg {
+  width: 44px;
+  height: 36px;
+}
+
+.pot-label {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ag-forest-dark);
+  text-align: center;
+}
+
+/* Terracotta Pot Visual with Capacity Slots */
+.terracotta-rim {
+  width: 100%;
+  background: linear-gradient(180deg, #d97c54 0%, #c86b43 100%);
+  border-radius: 10px 10px 16px 16px;
+  padding: 8px;
+  border-bottom: 4px solid var(--ag-terracotta-dark);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.letter-slot {
+  width: 34px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px dashed rgba(92, 64, 51, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--ag-forest-dark);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.letter-slot.filled {
+  border-style: solid;
+  border-color: var(--ag-forest);
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.letter-slot.filled:hover {
+  background: #fee2e2;
+  border-color: var(--ag-rose);
+}
+
+.pot-clear-btn {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--ag-border);
+  color: var(--ag-muted);
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pot-clear-btn:hover {
+  border-color: var(--ag-rose);
+  color: var(--ag-rose);
+}
+
+/* Seed Tray */
+.seed-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.seed-tile {
+  position: relative;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7eb 100%);
+  border: 2px solid var(--ag-sage);
+  color: var(--ag-forest-dark);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.seed-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--ag-forest);
+}
+
+.seed-tile.selected {
+  background: var(--ag-forest);
+  border-color: var(--ag-forest-dark);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(31, 77, 54, 0.3);
+}
+
+.seed-tile:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.seed-idx {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+/* Focus Accessibility */
+button:focus-visible, .pot-card:focus-visible {
+  outline: 3px solid var(--ag-gold);
+  outline-offset: 2px;
+}
+
+/* ===================================================================
+   MODALS
+   =================================================================== */
+
+.overlay-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 54, 37, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+}
+
+.modal-card {
+  width: 100%;
+  background: var(--ag-surface);
+  border: 2px solid var(--ag-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(20, 54, 37, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.wide-card { max-width: 620px; }
+.compact-card { max-width: 400px; padding: 26px 24px; text-align: center; }
+
+.modal-hdr {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ag-border);
+}
+
+.modal-hdr h2 { font-size: 1.08rem; color: var(--ag-forest); }
+.modal-bdy { padding: 16px 20px; overflow-y: auto; }
+.modal-ftr { padding: 14px 20px; border-top: 1px solid var(--ag-border); }
+
+.intro-copy {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ag-muted);
+  margin-bottom: 14px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.guide-box {
+  background: var(--ag-cream);
+  border: 1px solid var(--ag-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.guide-box h3 { font-size: 0.85rem; color: var(--ag-forest); margin-bottom: 4px; }
+.guide-box p { font-size: 0.76rem; line-height: 1.4; color: var(--ag-muted); }
+
+.garden-tag {
+  display: inline-block;
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: var(--ag-emerald);
+  font-size: 0.68rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.modal-heading {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--ag-forest);
+  margin-bottom: 6px;
+}
+
+.comp-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.comp-stat {
+  background: var(--ag-cream);
+  border: 1px solid var(--ag-border);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.comp-stat span { font-size: 0.64rem; font-weight: 800; color: var(--ag-muted); }
+.comp-stat strong { font-size: 1.2rem; color: var(--ag-emerald); }
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--ag-forest); color: #ffffff; }
+.btn-primary:hover { background: var(--ag-forest-dark); }
+.btn-secondary { background: var(--ag-sage-light); color: var(--ag-forest); border-color: var(--ag-border); }
+.btn-outline { background: transparent; color: var(--ag-muted); border-color: var(--ag-border); }
+
+@media (max-width: 720px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .kbd-hint { display: none; }
+  .pots-grid { grid-template-columns: 1fr; }
+}
+

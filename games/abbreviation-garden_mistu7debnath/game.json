@@ -1,0 +1,22 @@
+{
+  "title": "Abbreviation Garden",
+  "category": "Puzzle",
+  "lucideIcon": "sprout",
+  "description": "Cultivate a botanical nursery by forming valid plant label abbreviations with shared seed letters while matching terracotta pots of different capacities.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "Word",
+    "Logic",
+    "Garden",
+    "Casual",
+    "NSOC26"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-27"
+}
+
