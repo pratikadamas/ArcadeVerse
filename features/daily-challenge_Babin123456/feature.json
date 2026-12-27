@@ -1,9 +1,0 @@
-{
-  "title": "Daily Challenge",
-  "category": "Tools",
-  "description": "Platform feature Daily Challenge migrated from assets/ into features/ (#5233).",
-  "author": "Babin123456",
-  "github": "Babin123456",
-  "target": "hub",
-  "enabled": true
-}

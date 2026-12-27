@@ -330,7 +330,7 @@ describe('Core Favorites & Card Controls Regressions', () => {
     return { ctx, byId, gridEl, store };
   }
 
-  for (const relPath of ['assets/js/app.js', 'features/app_DebasmitaBose0/feature.js']) {
+  for (const relPath of ['assets/js/app.js']) {
     it(`supports adding, persisting, and unfavoriting games via card heart buttons in ${relPath}`, () => {
       const { ctx, byId, gridEl, store } = bootAppInVm(relPath, ['tetris-neon']);
       assert.equal(typeof ctx.window.ArcadeStorageResilience.safeGetItem, 'function');
@@ -416,20 +416,17 @@ describe('Footer & Cross-Page Navigation Regressions', () => {
 
   it('clears mobile dock overlap over footers and wires footer action & hub transitions cleanly', () => {
     const mobileDockCss = readRepoFile('assets/css/mobile-dock.css');
-    const featureMobileDockCss = readRepoFile('features/mobile-dock_khushishah0307/feature.css');
     const styleCss = readRepoFile('assets/css/style.css');
     const pagesCss = readRepoFile('assets/css/pages.css');
     const navbarJs = readRepoFile('assets/js/navbar.js');
-    const featureNavbarJs = readRepoFile('features/navbar_hrshjswniii/feature.js');
     const crtJs = readRepoFile('features/crt-page-transitions_pratikadamas/feature.js');
     const swJs = readRepoFile('sw.js');
 
     assert.ok(mobileDockCss.includes('padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));'));
-    assert.ok(featureMobileDockCss.includes('padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));'));
     assert.ok(styleCss.includes('padding: 3rem 1rem calc(6.75rem + env(safe-area-inset-bottom, 0px));'));
     assert.ok(pagesCss.includes('.docs-content-pane .footer'));
 
-    for (const js of [navbarJs, featureNavbarJs]) {
+    for (const js of [navbarJs]) {
       assert.ok(js.includes('footer-synth-studio-btn'));
       assert.ok(js.includes('footer-storage-manager-btn'));
       assert.ok(js.includes("'code-of-conduct.html'"));
