@@ -1,0 +1,14 @@
+{
+  "name": "Reversible Unit Step Ladder",
+  "slug": "reversible-unit-step-ladder",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Reversible Unit Step Ladder.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
