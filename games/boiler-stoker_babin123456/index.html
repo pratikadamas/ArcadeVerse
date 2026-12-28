@@ -26,13 +26,23 @@
         <div class="stat"><span class="label">Pressure</span><span id="hud-psi" class="value">140 PSI</span></div>
         <div class="stat"><span class="label">Water Glass</span><span id="hud-water" class="value">65%</span></div>
         <div class="stat"><span class="label">Distance</span><span id="hud-dist" class="value">0 / 800 m</span></div>
-        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <div class="stat"><span class="label">Score</span><span id="hud-score" class="value">0</span></div>
+        <div class="stat"><span class="label">Best</span><span id="hud-best" class="value">0</span></div>
+        <button id="btn-pause" class="btn secondary" type="button" aria-pressed="false" aria-keyshortcuts="P Escape">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span class="btn-label">Pause</span>
+        </button>
+        <button id="btn-mute" class="btn secondary" type="button" aria-pressed="false" aria-keyshortcuts="M">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="mute-slash" d="m22 9-6 6M16 9l6 6"/></svg>
+          <span class="btn-label">Sound On</span>
+        </button>
+        <button id="btn-help" class="btn secondary" type="button" aria-keyshortcuts="H">How to Play</button>
       </div>
     </header>
 
     <main class="workspace">
       <section class="canvas-wrap">
-        <canvas id="loco-canvas" width="800" height="480"></canvas>
+        <canvas id="loco-canvas" width="800" height="480" role="img" aria-label="Steam locomotive climbing a mountain grade with firebox glow and chimney smoke"></canvas>
       </section>
 
       <aside class="controls-panel">
@@ -47,35 +57,63 @@
             <input id="ctrl-cutoff" type="range" min="0" max="100" step="1" value="55" />
           </label>
           <div class="btn-row">
-            <button id="btn-coal" class="btn primary" type="button">Shovel Coal</button>
-            <button id="btn-injector" class="btn accent" type="button">Toggle Injector</button>
+            <button id="btn-coal" class="btn primary" type="button" aria-keyshortcuts="C">Shovel Coal (C)</button>
+            <button id="btn-injector" class="btn accent" type="button" aria-pressed="false" aria-keyshortcuts="I">Toggle Injector</button>
           </div>
           <div class="btn-row">
-            <button id="btn-reset" class="btn secondary" type="button">Reset Run</button>
-            <button id="btn-next" class="btn secondary" type="button" disabled>Next Run</button>
+            <button id="btn-reset" class="btn secondary" type="button" aria-keyshortcuts="R">Restart Run (R)</button>
+            <button id="btn-next" class="btn secondary" type="button" aria-keyshortcuts="N" disabled>Next Run (N)</button>
           </div>
         </div>
 
         <div class="panel-card">
           <h2>Timetable Brief</h2>
-          <div id="status-banner" class="status-banner">Keep water glass between 25% and 90% and climb the grade!</div>
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite">Keep water glass between 25% and 90% and climb the grade!</div>
         </div>
       </aside>
     </main>
   </div>
 
-  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="session-overlay" class="modal" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-text">
+    <div class="modal-content overlay-card">
+      <h2 id="overlay-title">Boiler Stoker</h2>
+      <p id="overlay-text" class="overlay-text"></p>
+      <p id="overlay-stats" class="overlay-stats"></p>
+      <div class="overlay-actions">
+        <button id="overlay-primary" class="btn primary" type="button">Start Run</button>
+        <button id="overlay-restart" class="btn secondary" type="button" hidden>Restart Run</button>
+        <button id="overlay-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>How to Play — Boiler Stoker</h2>
-        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+        <h2 id="help-title">How to Play &mdash; Boiler Stoker</h2>
+        <button id="btn-close-help" class="btn secondary" type="button" aria-label="Close how to play">Close</button>
       </div>
       <div class="modal-body">
         <ul>
           <li><strong>Shovel Coal &amp; Damper:</strong> Keep firebox hot to build steam PSI, but don't smother the fire.</li>
-          <li><strong>Water Injector:</strong> Adds feedwater to protect the crown sheet (stay above 25%), at a slight PSI cost.</li>
+          <li><strong>Water Injector:</strong> Adds feedwater to protect the crown sheet (stay above 18%; the glass flashes red below 25%), at a slight PSI cost.</li>
           <li><strong>Regulator Cutoff:</strong> Controls tractive effort up mountain grades.</li>
+          <li><strong>Scoring:</strong> Each summit scores 100 plus 50 per run number plus the water glass percentage left. A dry boiler ends the run. Your best score, longest streak of summits and furthest run are saved on this device.</li>
         </ul>
+        <table class="legend">
+          <caption>Controls</caption>
+          <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer / Touch</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Shovel coal</th><td><kbd>C</kbd></td><td>Shovel Coal button</td></tr>
+            <tr><th scope="row">Injector</th><td><kbd>I</kbd></td><td>Toggle Injector button</td></tr>
+            <tr><th scope="row">Damper / cutoff</th><td>Arrow keys on a focused slider</td><td>Drag the sliders</td></tr>
+            <tr><th scope="row">Next run</th><td><kbd>N</kbd></td><td>Next Run button</td></tr>
+            <tr><th scope="row">Pause / resume</th><td><kbd>P</kbd> or <kbd>Esc</kbd></td><td>Pause button</td></tr>
+            <tr><th scope="row">Restart run</th><td><kbd>R</kbd></td><td>Restart Run button</td></tr>
+            <tr><th scope="row">Sound / rules</th><td><kbd>M</kbd> / <kbd>H</kbd></td><td>Sound and How to Play buttons</td></tr>
+          </tbody>
+        </table>
+        <p>The game pauses by itself when you switch tabs or the window loses focus. Steam, water, motion and sound all freeze while paused.</p>
       </div>
     </div>
   </div>
