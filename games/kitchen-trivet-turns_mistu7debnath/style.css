@@ -1,0 +1,514 @@
+/* ===================================================================
+   KITCHEN TRIVET TURNS - Warm Kitchen Countertop & Cast-Iron Aesthetic
+   Pure Vanilla CSS3, Zero External Fonts/CDNs, Zero Emojis
+   =================================================================== */
+
+:root {
+  --kt-cream: #faf6ee;
+  --kt-tile: #f2eadc;
+  --kt-surface: #ffffff;
+  --kt-charcoal: #242423;
+  --kt-copper: #c86d3b;
+  --kt-copper-dark: #9c4d23;
+  --kt-sage: #3a6b52;
+  --kt-sage-light: #e6f2eb;
+  --kt-gold: #eab308;
+  --kt-red: #dc2626;
+  --kt-border: rgba(36, 36, 35, 0.15);
+  --kt-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--kt-cream);
+  font-family: var(--kt-font);
+  color: var(--kt-charcoal);
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#kitchen-app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(36, 36, 35, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(36, 36, 35, 0.03) 1px, transparent 1px),
+    var(--kt-cream);
+  background-size: 28px 28px;
+}
+
+/* ===================================================================
+   HEADER & CONTROL STRIP
+   =================================================================== */
+
+.kitchen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--kt-charcoal);
+  color: var(--kt-cream);
+  border-bottom: 3px solid var(--kt-copper);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-svg {
+  width: 24px;
+  height: 24px;
+  stroke: #fbbf24;
+  flex-shrink: 0;
+}
+
+.kitchen-title {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #fef3c7;
+}
+
+.kitchen-sub {
+  font-size: 0.7rem;
+  color: #d6d3d1;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.78rem;
+}
+
+.pill-lbl {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #d6d3d1;
+  letter-spacing: 0.05em;
+}
+
+.copper-pill {
+  background: rgba(200, 109, 59, 0.25);
+  border-color: var(--kt-copper);
+  color: #fde68a;
+}
+
+.control-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--kt-surface);
+  border-bottom: 1.5px solid var(--kt-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.round-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.round-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--kt-sage-light);
+  color: var(--kt-sage);
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1px solid rgba(58, 107, 82, 0.3);
+}
+
+.timing-summary {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #57534e;
+}
+
+.strip-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--kt-tile);
+  border: 1.5px solid var(--kt-border);
+  color: var(--kt-charcoal);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--kt-copper);
+}
+
+.practice-btn.active {
+  background: var(--kt-sage);
+  border-color: var(--kt-sage);
+  color: #ffffff;
+}
+
+/* ===================================================================
+   FOUR TRIVET TRACKS BOARD
+   =================================================================== */
+
+.tracks-board {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  overflow-y: auto;
+}
+
+.tracks-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.track-row {
+  background: var(--kt-surface);
+  border: 2px solid var(--kt-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 185px 76px 1fr 112px;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 12px rgba(36, 36, 35, 0.06);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.track-row.state-ready {
+  border-color: var(--kt-gold);
+  background: #fefce8;
+}
+
+.track-row.state-flipped {
+  border-color: var(--kt-sage);
+  background: #f0fdf4;
+}
+
+.track-row.state-missed {
+  border-color: var(--kt-red);
+  background: #fef2f2;
+}
+
+.station-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.station-name {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--kt-charcoal);
+}
+
+.station-offset {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #78716c;
+}
+
+.station-state-pill {
+  align-self: flex-start;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--kt-tile);
+  color: #57534e;
+}
+
+.track-row.state-ready .station-state-pill {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.track-row.state-flipped .station-state-pill {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.track-row.state-missed .station-state-pill {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Trivet Visual Disc */
+.trivet-stage {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 500px;
+}
+
+.trivet-disc {
+  width: 60px;
+  height: 60px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.trivet-disc.flipping {
+  transform: rotateY(180deg) scale(1.08);
+}
+
+.trivet-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.18));
+}
+
+/* Timing Progress Bar & Target Zone */
+.timing-lane {
+  position: relative;
+  height: 30px;
+  background: var(--kt-tile);
+  border: 1.5px solid var(--kt-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.target-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(234, 179, 8, 0.32);
+  border-left: 2px solid var(--kt-gold);
+  border-right: 2px solid var(--kt-gold);
+  transition: left 0.2s ease, width 0.2s ease;
+}
+
+.target-center-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--kt-copper-dark);
+  transform: translateX(-50%);
+}
+
+.timing-cursor {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 10px;
+  border-radius: 999px;
+  background: var(--kt-charcoal);
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+}
+
+.track-row.state-ready .timing-cursor {
+  background: var(--kt-copper);
+}
+
+.flip-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--kt-copper), var(--kt-copper-dark));
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.flip-btn:hover { filter: brightness(1.08); }
+.flip-btn:active { transform: scale(0.95); }
+
+.feedback-bar {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--kt-surface);
+  border: 1.5px solid var(--kt-border);
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--kt-charcoal);
+  flex-shrink: 0;
+}
+
+.feedback-bar.good { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+.feedback-bar.bad { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+
+/* ===================================================================
+   MODALS
+   =================================================================== */
+
+.overlay-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 36, 35, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+}
+
+.modal-card {
+  width: 100%;
+  background: var(--kt-surface);
+  border: 2px solid var(--kt-border);
+  border-radius: 18px;
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wide-card { max-width: 600px; }
+.compact-card { max-width: 400px; padding: 24px; text-align: center; }
+
+.modal-hdr {
+  padding: 14px 18px;
+  background: var(--kt-charcoal);
+  color: #fef3c7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-hdr h2 { font-size: 1.05rem; }
+
+.close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-bdy { padding: 16px 20px; overflow-y: auto; }
+.modal-ftr { padding: 12px 18px; border-top: 1px solid var(--kt-border); }
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.guide-box {
+  background: var(--kt-cream);
+  border: 1px solid var(--kt-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.guide-box h3 { font-size: 0.84rem; color: var(--kt-copper-dark); margin-bottom: 4px; }
+.guide-box p { font-size: 0.76rem; line-height: 1.45; color: #44403c; }
+
+.modal-heading { font-size: 1.5rem; font-weight: 900; margin: 8px 0 6px; }
+.modal-copy { font-size: 0.84rem; color: #57534e; margin-bottom: 16px; }
+
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.comp-stat {
+  background: var(--kt-cream);
+  border: 1px solid var(--kt-border);
+  border-radius: 10px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+}
+
+.comp-stat span { font-size: 0.62rem; font-weight: 800; color: #78716c; }
+.comp-stat strong { font-size: 1.15rem; color: var(--kt-sage); }
+
+.modal-actions { display: flex; flex-direction: column; gap: 8px; }
+.full-btn { width: 100%; }
+
+.primary-btn, .secondary-btn {
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-btn { background: var(--kt-copper); color: #ffffff; }
+.secondary-btn { background: var(--kt-tile); color: var(--kt-charcoal); border-color: var(--kt-border); }
+
+button:focus-visible {
+  outline: 3px solid var(--kt-gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 780px) {
+  .track-row {
+    grid-template-columns: 1fr 64px;
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+  .timing-lane { grid-column: 1 / -1; }
+  .flip-btn { grid-column: 1 / -1; }
+  .guide-grid { grid-template-columns: 1fr; }
+}
+
