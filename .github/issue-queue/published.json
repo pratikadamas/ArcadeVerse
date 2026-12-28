@@ -18340,5 +18340,65 @@
     "title": "[Interactive Lab]: CSV Parser History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7238",
     "published_at": "2026-12-28T16:20:51.878Z"
+  },
+  {
+    "number": 7239,
+    "title": "[Platform]: Offline Vault - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7239",
+    "published_at": "2026-12-28T16:21:48.177Z"
+  },
+  {
+    "number": 7240,
+    "title": "[New Game]: Bakery Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7240",
+    "published_at": "2026-12-28T16:21:53.714Z"
+  },
+  {
+    "number": 7241,
+    "title": "[Interactive Lab]: CSV Parser Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7241",
+    "published_at": "2026-12-28T16:21:59.289Z"
+  },
+  {
+    "number": 7242,
+    "title": "[Platform]: Offline Vault - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7242",
+    "published_at": "2026-12-28T16:22:04.837Z"
+  },
+  {
+    "number": 7243,
+    "title": "[New Game]: Bakery Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7243",
+    "published_at": "2026-12-28T16:22:10.414Z"
+  },
+  {
+    "number": 7244,
+    "title": "[Interactive Lab]: CSV Parser Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7244",
+    "published_at": "2026-12-28T16:22:15.919Z"
+  },
+  {
+    "number": 7245,
+    "title": "[Platform]: Offline Vault - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7245",
+    "published_at": "2026-12-28T16:22:21.474Z"
+  },
+  {
+    "number": 7246,
+    "title": "[New Game]: Bakery Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7246",
+    "published_at": "2026-12-28T16:22:27.002Z"
+  },
+  {
+    "number": 7247,
+    "title": "[Interactive Lab]: CSV Parser Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7247",
+    "published_at": "2026-12-28T16:22:32.550Z"
+  },
+  {
+    "number": 7248,
+    "title": "[Platform]: Offline Vault - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7248",
+    "published_at": "2026-12-28T16:22:38.068Z"
   }
 ]
