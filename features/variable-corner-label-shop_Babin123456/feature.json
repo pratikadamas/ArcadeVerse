@@ -1,0 +1,14 @@
+{
+  "name": "Variable Corner Label Shop",
+  "slug": "variable-corner-label-shop",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Variable Corner Label Shop.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
