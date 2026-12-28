@@ -1,0 +1,14 @@
+{
+  "name": "Density-Adjusted Stamp Plot",
+  "slug": "density-adjusted-stamp-plot",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Density-Adjusted Stamp Plot.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
