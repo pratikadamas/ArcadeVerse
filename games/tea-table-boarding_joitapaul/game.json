@@ -1,0 +1,14 @@
+{
+  "title": "Tea Table Boarding",
+  "category": "Strategy",
+  "lucideIcon": "users",
+  "description": "Serve alternating paid guest rows one tea size per turn, keeping each queue in order as the evening service grows busier.",
+  "author": "Joita Paul",
+  "github": "joitapaul",
+  "role": "Arcade Developer",
+  "tags": ["Strategy", "Queue Management", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-27"
+}
