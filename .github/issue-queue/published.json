@@ -17320,5 +17320,65 @@
     "title": "[Platform]: Make iframe-ready handoff observable in the player status",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7049",
     "published_at": "2026-12-28T06:16:08.113Z"
+  },
+  {
+    "number": 7050,
+    "title": "[New Game]: Harbor Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7050",
+    "published_at": "2026-12-28T06:20:02.788Z"
+  },
+  {
+    "number": 7051,
+    "title": "[Interactive Lab]: Color Contrast Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7051",
+    "published_at": "2026-12-28T06:20:08.387Z"
+  },
+  {
+    "number": 7052,
+    "title": "[Platform]: Search Bar - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7052",
+    "published_at": "2026-12-28T06:20:13.939Z"
+  },
+  {
+    "number": 7053,
+    "title": "[New Game]: Harbor Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7053",
+    "published_at": "2026-12-28T06:20:19.543Z"
+  },
+  {
+    "number": 7054,
+    "title": "[Interactive Lab]: Color Contrast Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7054",
+    "published_at": "2026-12-28T06:20:25.165Z"
+  },
+  {
+    "number": 7055,
+    "title": "[Platform]: Search Bar - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7055",
+    "published_at": "2026-12-28T06:20:30.740Z"
+  },
+  {
+    "number": 7056,
+    "title": "[New Game]: Harbor Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7056",
+    "published_at": "2026-12-28T06:20:36.325Z"
+  },
+  {
+    "number": 7057,
+    "title": "[Interactive Lab]: Color Contrast Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7057",
+    "published_at": "2026-12-28T06:20:41.865Z"
+  },
+  {
+    "number": 7058,
+    "title": "[Platform]: Search Bar - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7058",
+    "published_at": "2026-12-28T06:20:47.405Z"
+  },
+  {
+    "number": 7059,
+    "title": "[New Game]: Harbor Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7059",
+    "published_at": "2026-12-28T06:20:52.929Z"
   }
 ]
