@@ -13219,17 +13219,6 @@ const FEATURES_REGISTRY = [
     "path": "features/a11y-char-key-guard_Babin123456"
   },
   {
-    "id": "a11y-engine_Babin123456",
-    "title": "A11y Engine",
-    "category": "A11y",
-    "description": "Platform feature A11y Engine migrated from assets/ into features/ (#5233).",
-    "author": "Babin123456",
-    "github": "Babin123456",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/a11y-engine_Babin123456"
-  },
-  {
     "id": "a11y-flat-borders_pratikadamas",
     "title": "A11y Flat Borders",
     "category": "A11y",
@@ -13453,17 +13442,6 @@ const FEATURES_REGISTRY = [
     "path": "features/apollonian-gasket-studio_pratikadamas"
   },
   {
-    "id": "app_DebasmitaBose0",
-    "title": "App",
-    "category": "Tools",
-    "description": "Platform feature App migrated from assets/ into features/ (#5233).",
-    "author": "Debasmita Bose",
-    "github": "DebasmitaBose0",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/app_DebasmitaBose0"
-  },
-  {
     "id": "arcade-adaptive-resolution_Babin123456",
     "title": "Arcade Adaptive Resolution",
     "category": "Tools",
@@ -13575,17 +13553,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/arcade-wallpaper-generator_divyanshAgarwal123"
-  },
-  {
-    "id": "arcadeverse-sdk_Babin123456",
-    "title": "Arcadeverse Sdk",
-    "category": "Tools",
-    "description": "Platform feature Arcadeverse Sdk migrated from assets/ into features/ (#5233).",
-    "author": "Babin123456",
-    "github": "Babin123456",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/arcadeverse-sdk_Babin123456"
   },
   {
     "id": "ascii-art-converter_PratikGiri",
@@ -13784,17 +13751,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/card-badge-flip-fix_Babin123456"
-  },
-  {
-    "id": "card-flip-manual_PratikGiri",
-    "title": "Card Flip Manual",
-    "category": "Tools",
-    "description": "Platform feature Card Flip Manual migrated from assets/ into features/ (#5233).",
-    "author": "Pratik Giri",
-    "github": "PratikGiri",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/card-flip-manual_PratikGiri"
   },
   {
     "id": "card-hover-sound_pratikadamas",
@@ -14097,17 +14053,6 @@ const FEATURES_REGISTRY = [
     "path": "features/cursor-trails_SumitTiwari"
   },
   {
-    "id": "daily-challenge_Babin123456",
-    "title": "Daily Challenge",
-    "category": "Tools",
-    "description": "Platform feature Daily Challenge migrated from assets/ into features/ (#5233).",
-    "author": "Babin123456",
-    "github": "Babin123456",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/daily-challenge_Babin123456"
-  },
-  {
     "id": "daily-pick-spotlight_pratikadamas",
     "title": "Daily Pick Spotlight",
     "category": "UI",
@@ -14183,17 +14128,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/dtmf-goertzel-lab_pratikadamas"
-  },
-  {
-    "id": "embed-game_chanchall26",
-    "title": "Embed Game",
-    "category": "Tools",
-    "description": "Platform feature Embed Game migrated from assets/ into features/ (#5233).",
-    "author": "Chanchal Gupta",
-    "github": "chanchall26",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/embed-game_chanchall26"
   },
   {
     "id": "empty-favorites-starter_Babin123456",
@@ -14326,17 +14260,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/game-sandbox-manager_Babin123456"
-  },
-  {
-    "id": "games-registry_DebasmitaBose0",
-    "title": "Games Registry",
-    "category": "Tools",
-    "description": "Platform feature Games Registry migrated from assets/ into features/ (#5233).",
-    "author": "Debasmita Bose",
-    "github": "DebasmitaBose0",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/games-registry_DebasmitaBose0"
   },
   {
     "id": "genre-coverage-meter_pratikadamas",
@@ -14639,17 +14562,6 @@ const FEATURES_REGISTRY = [
     "path": "features/last-visit-new-badge_arnavgoel17"
   },
   {
-    "id": "leaderboard_DebasmitaBose0",
-    "title": "Leaderboard",
-    "category": "Tools",
-    "description": "Platform feature Leaderboard migrated from assets/ into features/ (#5233).",
-    "author": "Debasmita Bose",
-    "github": "DebasmitaBose0",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/leaderboard_DebasmitaBose0"
-  },
-  {
     "id": "leaderboard-jump-me_Babin123456",
     "title": "Leaderboard Jump Me",
     "category": "Tools",
@@ -14738,17 +14650,6 @@ const FEATURES_REGISTRY = [
     "path": "features/markov-melody-composer_Babin123456"
   },
   {
-    "id": "marquee-header_SumitTiwari",
-    "title": "Marquee Header",
-    "category": "UI",
-    "description": "Platform feature Marquee Header migrated from assets/ into features/ (#5233).",
-    "author": "Sumit Tiwari",
-    "github": "SumitTiwari",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/marquee-header_SumitTiwari"
-  },
-  {
     "id": "master-bus-eq_Babin123456",
     "title": "Master Bus Equalizer",
     "category": "Audio",
@@ -14769,17 +14670,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/midside-goniometer_pratikadamas"
-  },
-  {
-    "id": "mobile-dock_khushishah0307",
-    "title": "Mobile Dock",
-    "category": "Tools",
-    "description": "Platform feature Mobile Dock migrated from assets/ into features/ (#5233).",
-    "author": "khushishah0307",
-    "github": "khushishah0307",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/mobile-dock_khushishah0307"
   },
   {
     "id": "mobile-filter-collapse_Babin123456",
@@ -14881,17 +14771,6 @@ const FEATURES_REGISTRY = [
     "path": "features/mute-banner-sync_pratikadamas"
   },
   {
-    "id": "navbar_hrshjswniii",
-    "title": "Navbar",
-    "category": "Tools",
-    "description": "Platform feature Navbar migrated from assets/ into features/ (#5233).",
-    "author": "hrshjswniii",
-    "github": "hrshjswniii",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/navbar_hrshjswniii"
-  },
-  {
     "id": "navbar-priority-overflow_Babin123456",
     "title": "Navbar Priority Overflow",
     "category": "Tools",
@@ -14912,17 +14791,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/needleman-wunsch-align_pratikadamas"
-  },
-  {
-    "id": "network-detector_Babin123456",
-    "title": "Network Detector",
-    "category": "Tools",
-    "description": "Platform feature Network Detector migrated from assets/ into features/ (#5233).",
-    "author": "Babin123456",
-    "github": "Babin123456",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/network-detector_Babin123456"
   },
   {
     "id": "network-status-badge_Babin123456",
@@ -15077,17 +14945,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/poisson-stipple-lab_pratikadamas"
-  },
-  {
-    "id": "pwa-cache-prewarmer_hrshjswniii",
-    "title": "Pwa Cache Prewarmer",
-    "category": "Tools",
-    "description": "Platform feature Pwa Cache Prewarmer migrated from assets/ into features/ (#5233).",
-    "author": "hrshjswniii",
-    "github": "hrshjswniii",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/pwa-cache-prewarmer_hrshjswniii"
   },
   {
     "id": "rating-histogram_Babin123456",
@@ -15299,17 +15156,6 @@ const FEATURES_REGISTRY = [
     "path": "features/snapshot-studio_Babin123456"
   },
   {
-    "id": "sound-engine_Babin123456",
-    "title": "Sound Engine",
-    "category": "Audio",
-    "description": "Platform feature Sound Engine migrated from assets/ into features/ (#5233).",
-    "author": "Babin123456",
-    "github": "Babin123456",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/sound-engine_Babin123456"
-  },
-  {
     "id": "sparse-calendar-heatmap_joitapaul",
     "title": "Sparse Calendar Heatmap",
     "category": "UI",
@@ -15376,17 +15222,6 @@ const FEATURES_REGISTRY = [
     "path": "features/storage-inspector-lab_divyanshAgarwal123"
   },
   {
-    "id": "storage-manager_Babin123456",
-    "title": "Storage Manager",
-    "category": "Tools",
-    "description": "Platform feature Storage Manager migrated from assets/ into features/ (#5233).",
-    "author": "Babin123456",
-    "github": "Babin123456",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/storage-manager_Babin123456"
-  },
-  {
     "id": "superformula-gielis_pratikadamas",
     "title": "Superformula Gielis",
     "category": "UI",
@@ -15429,28 +15264,6 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/theme-css-export_Babin123456"
-  },
-  {
-    "id": "theme-customizer_SumitTiwari",
-    "title": "Theme Customizer",
-    "category": "UI",
-    "description": "Platform feature Theme Customizer migrated from assets/ into features/ (#5233).",
-    "author": "Sumit Tiwari",
-    "github": "SumitTiwari",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/theme-customizer_SumitTiwari"
-  },
-  {
-    "id": "theme-studio_PratikGiri",
-    "title": "Theme Studio",
-    "category": "UI",
-    "description": "Platform feature Theme Studio migrated from assets/ into features/ (#5233).",
-    "author": "Pratik Giri",
-    "github": "PratikGiri",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/theme-studio_PratikGiri"
   },
   {
     "id": "thumb-zone-radial-dock_Babin123456",
@@ -15618,17 +15431,6 @@ const FEATURES_REGISTRY = [
     "path": "features/virtual-controller_Babin123456"
   },
   {
-    "id": "virtual-grid_SumitTiwari",
-    "title": "Virtual Grid",
-    "category": "Tools",
-    "description": "Platform feature Virtual Grid migrated from assets/ into features/ (#5233).",
-    "author": "Sumit Tiwari",
-    "github": "SumitTiwari",
-    "target": "hub",
-    "enabled": true,
-    "path": "features/virtual-grid_SumitTiwari"
-  },
-  {
     "id": "visualviewport-safe-modal_Babin123456",
     "title": "Visualviewport Safe Modal",
     "category": "UI",
@@ -15724,7 +15526,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1778,
+    "commits": 1782,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
@@ -16627,7 +16429,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "trunalpatil",
     "avatarInitial": "T",
     "role": "Contributor (NSOC '26)",
-    "commits": 16,
+    "commits": 19,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
@@ -16702,7 +16504,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "bhavyasingh-sa",
     "avatarInitial": "B",
     "role": "Contributor (NSOC '26)",
-    "commits": 3,
+    "commits": 4,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
