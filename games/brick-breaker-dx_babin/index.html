@@ -40,7 +40,13 @@
           <span class="pill-label">BEST</span>
           <span class="pill-val" id="best-val">0</span>
         </div>
-        <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Sound">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause (P or Escape)" title="Pause" aria-keyshortcuts="P Escape">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14"></rect>
+            <rect x="14" y="5" width="4" height="14"></rect>
+          </svg>
+        </button>
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle Sound (M)" title="Sound" aria-pressed="false" aria-keyshortcuts="M">
           <svg id="sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -51,7 +57,7 @@
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
         </button>
-        <button id="guide-btn" class="icon-btn" type="button" aria-label="Power-up Guide" title="How to play">
+        <button id="guide-btn" class="icon-btn" type="button" aria-label="How to play and controls (H)" title="How to play" aria-keyshortcuts="H">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -66,10 +72,10 @@
       <canvas id="game-canvas"></canvas>
 
       <!-- Start Screen -->
-      <div class="screen-overlay" id="start-overlay">
+      <div class="screen-overlay" id="start-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
         <div class="cyber-card">
           <div class="badge-tag">CYBER ARCADIA 2026</div>
-          <h1 class="neon-title">BRICK BREAKER DX</h1>
+          <h1 class="neon-title" id="start-title">BRICK BREAKER DX</h1>
           <p class="neon-sub">Cyber Shatter Matrix</p>
           <div class="brick-types-preview">
             <div class="b-prev neon"><span>Neon (1 Hit)</span></div>
@@ -77,48 +83,92 @@
             <div class="b-prev emp"><span>EMP Explosive</span></div>
             <div class="b-prev barrier"><span>Unbreakable</span></div>
           </div>
+          <div class="final-stats compact">
+            <div><span>BEST SCORE</span><h2 id="start-best">0</h2></div>
+            <div><span>BEST STAGE</span><h2 id="start-stage">0 / 3</h2></div>
+            <div><span>RUNS</span><h2 id="start-runs">0</h2></div>
+          </div>
           <button id="start-btn" class="cyber-btn" type="button">LAUNCH BALL</button>
+          <button id="start-guide-btn" class="cyber-btn ghost" type="button">HOW TO PLAY</button>
+        </div>
+      </div>
+
+      <!-- Pause Screen -->
+      <div class="screen-overlay hidden" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="cyber-card">
+          <div class="badge-tag">SYSTEM HALTED</div>
+          <h1 class="neon-title" id="pause-title">PAUSED</h1>
+          <p class="neon-sub">Clock, physics and audio are frozen.</p>
+          <div class="final-stats compact">
+            <div><span>SCORE</span><h2 id="pause-score">0</h2></div>
+            <div><span>STAGE</span><h2 id="pause-stage">1 / 3</h2></div>
+            <div><span>RUN TIME</span><h2 id="pause-time">0:00</h2></div>
+          </div>
+          <button id="resume-btn" class="cyber-btn" type="button">RESUME</button>
+          <button id="pause-restart-btn" class="cyber-btn ghost" type="button">RESTART</button>
+          <button id="pause-guide-btn" class="cyber-btn ghost" type="button">HOW TO PLAY</button>
         </div>
       </div>
 
       <!-- Game Over Screen -->
-      <div class="screen-overlay hidden" id="gameover-overlay">
+      <div class="screen-overlay hidden" id="gameover-overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
         <div class="cyber-card">
           <div class="badge-tag red">MATRIX COLLAPSED</div>
-          <h1 class="neon-title red">GAME OVER</h1>
+          <h1 class="neon-title red" id="gameover-title">GAME OVER</h1>
           <div class="final-stats">
             <div><span>FINAL SCORE</span><h2 id="final-score">0</h2></div>
             <div><span>STAGE REACHED</span><h2 id="final-stage">1</h2></div>
             <div><span>BRICKS SHATTERED</span><h2 id="final-bricks">0</h2></div>
+            <div><span>RUN TIME</span><h2 id="final-time">0:00</h2></div>
           </div>
           <button id="restart-btn" class="cyber-btn" type="button">REBOOT SYSTEM</button>
         </div>
       </div>
 
       <!-- Victory Screen -->
-      <div class="screen-overlay hidden" id="victory-overlay">
+      <div class="screen-overlay hidden" id="victory-overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title">
         <div class="cyber-card">
           <div class="badge-tag gold">ALL MATRICES SHATTERED</div>
-          <h1 class="neon-title gold">VICTORY</h1>
+          <h1 class="neon-title gold" id="victory-title">VICTORY</h1>
           <p class="neon-sub">All 3 cyber stages cleared with maximum score!</p>
           <div class="final-stats">
             <div><span>FINAL SCORE</span><h2 id="win-score">0</h2></div>
             <div><span>HIGH SCORE</span><h2 id="win-best">0</h2></div>
+            <div><span>RUN TIME</span><h2 id="win-time">0:00</h2></div>
           </div>
           <button id="replay-btn" class="cyber-btn" type="button">PLAY AGAIN</button>
         </div>
       </div>
 
       <!-- Guide & Rules Modal -->
-      <div class="screen-overlay hidden" id="guide-modal">
+      <div class="screen-overlay hidden" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
         <div class="cyber-card max-w">
           <div class="modal-top">
-            <h2>Power-Ups & Physics Guide</h2>
+            <h2 id="guide-title">How to Play &amp; Power-Ups</h2>
             <button id="close-guide-btn" class="icon-close" type="button" aria-label="Close">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </div>
           <div class="guide-scroll">
+            <table class="legend">
+              <caption>Controls legend</caption>
+              <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer</th><th scope="col">Touch</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Move paddle</th><td>Arrows or A / D</td><td>Move the mouse</td><td>Drag a finger</td></tr>
+                <tr><th scope="row">Launch ball / fire</th><td>Space</td><td>Click</td><td>Tap</td></tr>
+                <tr><th scope="row">Pause or resume</th><td>P or Escape</td><td>Pause button</td><td>Pause button</td></tr>
+                <tr><th scope="row">Restart</th><td>R</td><td>Restart in the pause menu</td><td>Restart in the pause menu</td></tr>
+                <tr><th scope="row">Sound on or off</th><td>M</td><td>Sound button</td><td>Sound button</td></tr>
+                <tr><th scope="row">Open this guide</th><td>H or ?</td><td>Guide button</td><td>Guide button</td></tr>
+              </tbody>
+            </table>
+            <div class="guide-item">
+              <span class="p-dot cyan"></span>
+              <div>
+                <strong>Scoring:</strong>
+                <p>Every shattered brick scores 100 points per hit point it had, and each brick caught in an EMP blast adds 80. Clear all breakable bricks to advance; you have 3 lives across 3 stages. The run pauses automatically when you switch tabs or the window loses focus, and your best score, best stage and sound setting are saved on this device.</p>
+              </div>
+            </div>
             <div class="guide-item">
               <span class="p-dot cyan"></span>
               <div>
