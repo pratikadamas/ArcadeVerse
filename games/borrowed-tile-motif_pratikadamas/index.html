@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borrowed Tile Motif</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" />
+          <rect x="13" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" />
+          <rect x="3" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" />
+          <rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div>
+          <h1>Borrowed Tile Motif</h1>
+          <p class="subtitle">Spot the changed quilt tile against the retained reference</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Quilt</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives">3</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Phase</span>
+          <strong id="hud-phase">Study</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="quilt-board" aria-label="Quilt motif grid">
+        <div class="board-header">
+          <span id="phase-prompt" class="phase-prompt">Study the quilt motif and its retained reference tile...</span>
+          <span id="timer-readout" class="timer-readout">3.5s</span>
+        </div>
+
+        <div id="quilt-grid" class="quilt-grid"></div>
+
+        <div class="board-footer">
+          <span id="ref-note" class="ref-note">REF = Retained Reference Tile (never changes)</span>
+          <span id="feedback-text" class="feedback-text" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Borrowed Tile Motif</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Each round shows a 4x4 quilt motif with one tile marked <strong>REF</strong> (the retained reference tile).</p>
+        <ul>
+          <li><strong>Study Phase:</strong> Memorize the quilt pattern before it updates.</li>
+          <li><strong>Spot the Change:</strong> In the updated motif, the <strong>REF</strong> tile stays identical, while one other tile changes its stitch pattern.</li>
+          <li><strong>Controls:</strong> Click the changed tile, or use <code>Arrow Keys</code> + <code>Enter</code> / <code>Space</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
