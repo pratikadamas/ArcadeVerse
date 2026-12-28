@@ -279,11 +279,19 @@
     }
   };
 
-  window.ArcadeKeyboardQuickjump = KeyboardQuickjump;
+  if (typeof window !== 'undefined') {
+    window.ArcadeKeyboardQuickjump = KeyboardQuickjump;
+  }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => KeyboardQuickjump.init());
-  } else {
-    KeyboardQuickjump.init();
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => KeyboardQuickjump.init());
+    } else {
+      KeyboardQuickjump.init();
+    }
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = KeyboardQuickjump;
   }
 })();
