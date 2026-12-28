@@ -1,0 +1,14 @@
+{
+  "name": "Safe Area Sign Composer",
+  "slug": "safe-area-sign-composer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Safe Area Sign Composer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
