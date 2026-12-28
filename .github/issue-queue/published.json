@@ -18220,5 +18220,65 @@
     "title": "[Platform]: Theme Switcher - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7218",
     "published_at": "2026-12-28T16:12:36.193Z"
+  },
+  {
+    "number": 7219,
+    "title": "[New Game]: Bakery Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7219",
+    "published_at": "2026-12-28T16:17:06.796Z"
+  },
+  {
+    "number": 7220,
+    "title": "[Interactive Lab]: CSV Parser Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7220",
+    "published_at": "2026-12-28T16:17:12.382Z"
+  },
+  {
+    "number": 7221,
+    "title": "[Platform]: Offline Vault - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7221",
+    "published_at": "2026-12-28T16:17:17.946Z"
+  },
+  {
+    "number": 7222,
+    "title": "[New Game]: Bakery Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7222",
+    "published_at": "2026-12-28T16:17:23.485Z"
+  },
+  {
+    "number": 7223,
+    "title": "[Interactive Lab]: CSV Parser Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7223",
+    "published_at": "2026-12-28T16:17:29.080Z"
+  },
+  {
+    "number": 7224,
+    "title": "[Platform]: Offline Vault - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7224",
+    "published_at": "2026-12-28T16:17:34.660Z"
+  },
+  {
+    "number": 7225,
+    "title": "[New Game]: Bakery Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7225",
+    "published_at": "2026-12-28T16:17:40.276Z"
+  },
+  {
+    "number": 7226,
+    "title": "[Interactive Lab]: CSV Parser Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7226",
+    "published_at": "2026-12-28T16:17:45.936Z"
+  },
+  {
+    "number": 7227,
+    "title": "[Platform]: Offline Vault - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7227",
+    "published_at": "2026-12-28T16:17:51.458Z"
+  },
+  {
+    "number": 7228,
+    "title": "[New Game]: Bakery Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7228",
+    "published_at": "2026-12-28T16:17:57.035Z"
   }
 ]
