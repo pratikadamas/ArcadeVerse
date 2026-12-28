@@ -5,13 +5,19 @@
  */
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const FEATURES_DIR = path.join(ROOT_DIR, 'features');
 const REQUIRED_FIELDS = ['title', 'category', 'description', 'author', 'github', 'target'];
 const ALLOWED_FILES = new Set(['feature.json', 'feature.js', 'feature.css', 'feature.html', 'test.js']);
+const ALLOWED_TARGETS = new Set(['hub', 'leaderboard', 'docs', 'faqs', 'contributing', 'embed', 'all']);
 const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 const CDN_RE = /https?:\/\/(?:cdn\.|unpkg\.com|fonts\.googleapis\.com|cdnjs\.)/i;
+
+function hasUtf8Bom(buf) {
+  return Buffer.isBuffer(buf) && buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
+}
 
 function validateFeatureFolder(folderPath) {
   const name = path.basename(folderPath);
@@ -36,7 +42,13 @@ function validateFeatureFolder(folderPath) {
 
   let meta;
   try {
-    meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+    const metaBuf = fs.readFileSync(metaPath);
+    let metaText = metaBuf.toString('utf8');
+    if (hasUtf8Bom(metaBuf)) {
+      errors.push(`UTF-8 BOM detected in ${name}/feature.json.`);
+      metaText = metaText.replace(/^\uFEFF/, '');
+    }
+    meta = JSON.parse(metaText);
   } catch (err) {
     errors.push(`Invalid JSON in ${name}/feature.json: ${err.message}`);
     return errors;
@@ -48,20 +60,46 @@ function validateFeatureFolder(folderPath) {
     }
   }
 
+  if (typeof meta.target === 'string' && meta.target.trim() && !ALLOWED_TARGETS.has(meta.target.trim())) {
+    errors.push(`Invalid target "${meta.target}" in ${name}/feature.json. Allowed: ${Array.from(ALLOWED_TARGETS).join(', ')}.`);
+  }
+
   for (const optBool of ['enabled', 'autoload']) {
     if (meta[optBool] !== undefined && typeof meta[optBool] !== 'boolean') {
       errors.push(`Optional field "${optBool}" must be a boolean in ${name}/feature.json.`);
     }
   }
 
+  if (meta.autoload === true) {
+    const hasJs = fs.existsSync(path.join(folderPath, 'feature.js'));
+    const hasCss = fs.existsSync(path.join(folderPath, 'feature.css'));
+    if (!hasJs && !hasCss) {
+      errors.push(`Autoload feature "${name}" must ship feature.js or feature.css.`);
+    }
+  }
+
   for (const file of entries) {
     if (file === 'feature.js' || file === 'feature.css' || file === 'feature.html' || file === 'test.js') {
-      const content = fs.readFileSync(path.join(folderPath, file), 'utf8');
+      const fullPath = path.join(folderPath, file);
+      const buf = fs.readFileSync(fullPath);
+      if (hasUtf8Bom(buf) && process.argv.includes('--strict')) {
+        errors.push(`UTF-8 BOM detected in ${name}/${file}.`);
+      } else if (hasUtf8Bom(buf)) {
+        console.warn(`  [WARN] Legacy UTF-8 BOM detected in ${name}/${file}.`);
+      }
+      const content = buf.toString('utf8');
       if (CDN_RE.test(content)) {
         errors.push(`External CDN URL detected in ${name}/${file}. Keep features offline-safe.`);
       }
       if (EMOJI_RE.test(content)) {
         errors.push(`Unicode emoji detected in ${name}/${file}. Use SVG/Lucide icons only.`);
+      }
+      if (file === 'feature.js' || file === 'test.js') {
+        try {
+          new vm.Script(content, { filename: `${name}/${file}` });
+        } catch (synErr) {
+          errors.push(`JavaScript syntax error in ${name}/${file}: ${synErr.message}`);
+        }
       }
     }
   }
@@ -76,7 +114,14 @@ function validateAllFeatures(baseDir = FEATURES_DIR) {
   }
   const entries = fs.readdirSync(baseDir, { withFileTypes: true }).filter(e => e.isDirectory());
   const allErrors = [];
+  const seenLower = new Map();
   for (const entry of entries) {
+    const lower = entry.name.toLowerCase();
+    if (seenLower.has(lower)) {
+      allErrors.push(`Case-insensitive duplicate feature folder "${entry.name}" collides with "${seenLower.get(lower)}".`);
+    } else {
+      seenLower.set(lower, entry.name);
+    }
     const errs = validateFeatureFolder(path.join(baseDir, entry.name));
     allErrors.push(...errs);
   }
@@ -90,7 +135,7 @@ function validateAllFeatures(baseDir = FEATURES_DIR) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { validateFeatureFolder, validateAllFeatures, REQUIRED_FIELDS, ALLOWED_FILES };
+  module.exports = { validateFeatureFolder, validateAllFeatures, REQUIRED_FIELDS, ALLOWED_FILES, ALLOWED_TARGETS };
 }
 
 if (require.main === module) {

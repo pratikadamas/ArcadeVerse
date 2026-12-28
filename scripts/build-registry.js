@@ -622,8 +622,63 @@ function buildRegistry() {
   const code = `const GAMES_REGISTRY = ${JSON.stringify(gamesRegistry, null, 2)};\n\nconst FEATURES_REGISTRY = ${JSON.stringify(featuresRegistry, null, 2)};\n\nconst CONTRIBUTORS_REGISTRY = ${JSON.stringify(cleanContributors, null, 2)};\n\nif (typeof window !== 'undefined') {\n  window.GAMES_REGISTRY = GAMES_REGISTRY;\n  window.FEATURES_REGISTRY = FEATURES_REGISTRY;\n  window.CONTRIBUTORS_REGISTRY = CONTRIBUTORS_REGISTRY;\n}\n`;
 
   const isCheckOnly = process.argv.includes('--check');
+  const isStrictFull = process.argv.includes('--strict-full');
   if (isCheckOnly) {
-    console.log(`[Check OK] Registry compilation verified for ${gamesRegistry.length} games and ${cleanContributors.length} contributors.`);
+    if (!fs.existsSync(REGISTRY_FILE)) {
+      console.error(`[Check FAIL] Registry file missing at ${path.relative(ROOT_DIR, REGISTRY_FILE)}.`);
+      process.exit(1);
+    }
+    const existingRaw = fs.readFileSync(REGISTRY_FILE, 'utf8');
+    if (isStrictFull) {
+      if (existingRaw !== code) {
+        console.error(`[Check FAIL] Full registry drift detected in ${path.relative(ROOT_DIR, REGISTRY_FILE)}.`);
+        process.exit(1);
+      }
+      console.log(`[Check OK] Byte-for-byte registry verified for ${gamesRegistry.length} games and ${cleanContributors.length} contributors.`);
+      return;
+    }
+    const gMatch = existingRaw.match(/const GAMES_REGISTRY = (\[.*?\]);/s);
+    const fMatch = existingRaw.match(/const FEATURES_REGISTRY = (\[.*?\]);/s);
+    if (!gMatch || !fMatch) {
+      console.error(`[Check FAIL] Could not parse GAMES_REGISTRY or FEATURES_REGISTRY in ${path.relative(ROOT_DIR, REGISTRY_FILE)}.`);
+      process.exit(1);
+    }
+    let diskGames, diskFeatures;
+    try {
+      diskGames = JSON.parse(gMatch[1]);
+      diskFeatures = JSON.parse(fMatch[1]);
+    } catch (err) {
+      console.error(`[Check FAIL] Malformed JSON in ${path.relative(ROOT_DIR, REGISTRY_FILE)}: ${err.message}`);
+      process.exit(1);
+    }
+    const diffIds = (expected, actual) => {
+      const eMap = new Map(expected.map(x => [x.id, JSON.stringify(x)]));
+      const aMap = new Map(actual.map(x => [x.id, JSON.stringify(x)]));
+      const added = [], removed = [], changed = [];
+      for (const [id, json] of eMap.entries()) {
+        if (!aMap.has(id)) added.push(id);
+        else if (aMap.get(id) !== json) changed.push(id);
+      }
+      for (const id of aMap.keys()) {
+        if (!eMap.has(id)) removed.push(id);
+      }
+      return { added, removed, changed };
+    };
+    const gDiff = diffIds(gamesRegistry, diskGames);
+    const fDiff = diffIds(featuresRegistry, diskFeatures);
+    const hasDrift = gDiff.added.length || gDiff.removed.length || gDiff.changed.length ||
+      fDiff.added.length || fDiff.removed.length || fDiff.changed.length;
+    if (hasDrift) {
+      console.error(`[Check FAIL] Registry drift detected in ${path.relative(ROOT_DIR, REGISTRY_FILE)}.`);
+      if (gDiff.added.length || gDiff.removed.length || gDiff.changed.length) {
+        console.error(`  Games   -> added: ${gDiff.added.length}, removed: ${gDiff.removed.length}, changed: ${gDiff.changed.length}`);
+      }
+      if (fDiff.added.length || fDiff.removed.length || fDiff.changed.length) {
+        console.error(`  Features-> added: ${fDiff.added.length}, removed: ${fDiff.removed.length}, changed: ${fDiff.changed.length}`);
+      }
+      process.exit(1);
+    }
+    console.log(`[Check OK] Registry matches disk for ${gamesRegistry.length} games and ${featuresRegistry.length} features.`);
     return;
   }
 
@@ -637,6 +692,9 @@ if (typeof module !== 'undefined' && module.exports) {
     KNOWN_PROFILES,
     EMAIL_MAP,
     resolveCanonicalUser,
+    normalizeCategory,
+    sanitizeMetadataString,
+    sanitizeIcon,
     buildRegistry
   };
 }
