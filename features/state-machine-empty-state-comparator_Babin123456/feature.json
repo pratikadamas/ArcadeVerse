@@ -1,0 +1,14 @@
+{
+  "name": "State Machine Empty State Comparator",
+  "slug": "state-machine-empty-state-comparator",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for State Machine Empty State Comparator.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
