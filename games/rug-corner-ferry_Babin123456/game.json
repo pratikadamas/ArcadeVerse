@@ -1,0 +1,19 @@
+{
+  "title": "Rug Corner Ferry",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Rotate movable corner rugs to carry a toy across painted zones on alternate turns.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
