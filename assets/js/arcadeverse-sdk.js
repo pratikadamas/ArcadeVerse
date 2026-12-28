@@ -614,38 +614,72 @@
     lastValidatedOrigin: null
   };
 
+  function isLocalDevOrigin(origin) {
+    return typeof origin === "string" && (
+      origin.indexOf("http://localhost:") === 0 ||
+      origin.indexOf("http://127.0.0.1:") === 0 ||
+      origin === "http://localhost" ||
+      origin === "http://127.0.0.1"
+    );
+  }
+
   /**
-   * Safe origin comparator for sandboxed iframes & cross-origin verification (#886)
-   * Validates exact match with window.location.origin, document.referrer, or explicit allowlisted origins
+   * Safe origin comparator for sandboxed iframes & cross-origin verification (#886, #6422)
+   * Validates exact match with window.location.origin, document.referrer, or dev localhost only in dev contexts.
    */
   function isTrustedParentOrigin(origin) {
+    var selfOrigin = "";
+    try {
+      selfOrigin = (window.location && window.location.origin) ? String(window.location.origin) : "";
+    } catch (_) {}
+    var isOpaqueHost = !selfOrigin || selfOrigin === "null";
+
     if (!origin || origin === "null") {
-      // Tolerate file: or local direct execution
-      return true;
+      // Tolerate opaque origins strictly for local file: execution
+      return isOpaqueHost;
     }
 
-    try {
-      if (window.location && window.location.origin && window.location.origin !== "null") {
-        if (origin === window.location.origin) return true;
-      }
-    } catch (_) {}
+    if (!isOpaqueHost && origin === selfOrigin) {
+      return true;
+    }
 
     try {
       if (document.referrer) {
         var ref = new URL(document.referrer);
-        if (ref.origin === origin) return true;
+        if (ref.origin && ref.origin !== "null" && ref.origin === origin) return true;
       }
     } catch (_) {}
 
-    // Allow known local development hosts
-    if (origin.indexOf("http://localhost:") === 0 ||
-        origin.indexOf("http://127.0.0.1:") === 0 ||
-        origin === "http://localhost" ||
-        origin === "http://127.0.0.1") {
+    // Allow local development hosts only when this frame itself runs locally/opaquely
+    if (isLocalDevOrigin(origin) && (isOpaqueHost || isLocalDevOrigin(selfOrigin))) {
       return true;
     }
 
     return false;
+  }
+
+  var authenticatedMessageSubscribers = [];
+  function onAuthenticatedParentMessage(handler) {
+    if (typeof handler !== "function") return function () {};
+    authenticatedMessageSubscribers.push(handler);
+    return function unsubscribe() {
+      var idx = authenticatedMessageSubscribers.indexOf(handler);
+      if (idx !== -1) authenticatedMessageSubscribers.splice(idx, 1);
+    };
+  }
+
+  function isAuthenticatedParentEvent(event) {
+    if (!event || !event.data || typeof event.data !== "object") return false;
+    if (!isTrustedParentOrigin(event.origin)) return false;
+    try {
+      if (typeof window !== "undefined" && window.parent && window.parent !== window) {
+        if (event.source !== window.parent) return false;
+      }
+    } catch (_) {}
+    if (handshakeComplete && event.data.sessionToken && event.data.sessionToken !== sessionToken) {
+      return false;
+    }
+    return true;
   }
 
   /**
@@ -798,11 +832,17 @@
   function handleParentMessage(event) {
     if (!event || !event.data || typeof event.data !== "object") return;
 
-    // Strict origin validation (reject spoofed messages from untrusted origins)
+    // Strict origin & source validation (reject spoofed messages from untrusted frames/origins)
     if (!isTrustedParentOrigin(event.origin)) {
       console.warn("[ArcadeVerse SDK Security] Rejected parent message from untrusted origin:", event.origin);
       return;
     }
+    try {
+      if (typeof window !== "undefined" && window.parent && window.parent !== window && event.source !== window.parent) {
+        console.warn("[ArcadeVerse SDK Security] Rejected parent message from unexpected event.source");
+        return;
+      }
+    } catch (_) {}
 
     var data = event.data;
 
@@ -840,6 +880,13 @@
     if (handshakeComplete && data.sessionToken && data.sessionToken !== sessionToken) {
       console.warn("[ArcadeVerse SDK Security] Rejected command with invalid session token mismatch");
       return;
+    }
+
+    // Notify internal authenticated SDK subscribers (spatial grid, input manager, HFSM, audio/DDA)
+    for (var subIdx = 0; subIdx < authenticatedMessageSubscribers.length; subIdx++) {
+      try {
+        authenticatedMessageSubscribers[subIdx](data, event);
+      } catch (_) {}
     }
 
     switch (data.type) {
@@ -5842,9 +5889,8 @@
         };
 
         if (typeof window !== "undefined") {
-          window.addEventListener("message", function (event) {
-            if (!event || !event.data) return;
-            if (event.data.type === "ARCADEVERSE_TEARDOWN") {
+          onAuthenticatedParentMessage(function (data) {
+            if (data && data.type === "ARCADEVERSE_TEARDOWN") {
               grid.clear();
             }
           });
@@ -6096,7 +6142,7 @@
       }
 
       function onTeardownMessage(event) {
-        if (!event || !event.data) return;
+        if (!isAuthenticatedParentEvent(event)) return;
         if (event.data.type === "ARCADEVERSE_TEARDOWN" || event.data.type === "ARCADEVERSE_PAUSE") {
           flush();
         }
@@ -6476,7 +6522,7 @@
 
       if (typeof window !== "undefined" && autoPause) {
         messageHandler = function (event) {
-          if (!event || !event.data) return;
+          if (!isAuthenticatedParentEvent(event)) return;
           if (event.data.type === "ARCADEVERSE_PAUSE") {
             fsm.halt();
           } else if (event.data.type === "ARCADEVERSE_RESUME") {
@@ -7495,29 +7541,31 @@
     }
   };
 
-  // Wire message handler for ARCADEVERSE_SET_VOLUME (#735) and ARCADEVERSE_DDA_CONFIG (#1112)
-  if (typeof window !== "undefined") {
-    window.addEventListener("message", function (event) {
-      if (!event.data) return;
-      if (event.data.type === "ARCADEVERSE_SET_VOLUME") {
-        var vol = Number(event.data.volume);
-        if (!isNaN(vol)) {
-          if (sdkInstance.audio && typeof sdkInstance.audio.setMasterVolume === "function") {
-            sdkInstance.audio.setMasterVolume(vol);
-          }
-          if (sdkInstance._volumeCallbacks) {
-            sdkInstance._volumeCallbacks.forEach(function (cb) {
-              try { cb(vol); } catch (_) {}
-            });
-          }
+  // Wire authenticated message handler for ARCADEVERSE_SET_VOLUME (#735) and ARCADEVERSE_DDA_CONFIG (#1112)
+  onAuthenticatedParentMessage(function (data) {
+    if (!data) return;
+    if (data.type === "ARCADEVERSE_SET_VOLUME") {
+      var vol = Number(data.volume);
+      if (!isNaN(vol)) {
+        if (sdkInstance.audio && typeof sdkInstance.audio.setMasterVolume === "function") {
+          sdkInstance.audio.setMasterVolume(vol);
         }
-      } else if (event.data.type === "ARCADEVERSE_DDA_CONFIG" && event.data.payload) {
-        if (sdkInstance.dda && typeof sdkInstance.dda._syncFromParent === "function") {
-          sdkInstance.dda._syncFromParent(event.data.payload);
+        if (sdkInstance._volumeCallbacks) {
+          sdkInstance._volumeCallbacks.forEach(function (cb) {
+            try { cb(vol); } catch (_) {}
+          });
         }
       }
-    });
-  }
+    } else if (data.type === "ARCADEVERSE_DDA_CONFIG" && data.payload) {
+      if (sdkInstance.dda && typeof sdkInstance.dda._syncFromParent === "function") {
+        sdkInstance.dda._syncFromParent(data.payload);
+      }
+    }
+  });
+
+  sdkInstance.isTrustedParentOrigin = isTrustedParentOrigin;
+  sdkInstance.isAuthenticatedParentEvent = isAuthenticatedParentEvent;
+  sdkInstance.handleParentMessage = handleParentMessage;
 
   if (typeof window !== "undefined") {
     try {
@@ -7566,7 +7614,12 @@
   }
   if (typeof window !== "undefined" && window.addEventListener) {
     window.addEventListener("message", function (event) {
-      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") closeAll();
+      if (!event || !event.data || event.data.type !== "ARCADEVERSE_TEARDOWN") return;
+      var sdk = window.ArcadeVerse;
+      if (sdk && typeof sdk.isAuthenticatedParentEvent === "function" && !sdk.isAuthenticatedParentEvent(event)) {
+        return;
+      }
+      closeAll();
     });
   }
   if (typeof globalThis !== "undefined") globalThis.__avAudioLifecycle_4387 = { register, suspendAll, closeAll };

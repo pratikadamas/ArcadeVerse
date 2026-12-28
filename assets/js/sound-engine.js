@@ -502,12 +502,15 @@
     },
 
     bindWindowMessages() {
-      // Allow embedded games to query current master volume on startup
+      // Allow embedded games to query current master volume on startup (origin + source verified, #6422)
       window.addEventListener('message', (e) => {
-        if (!e.data || typeof e.data !== 'object') return;
-        if (e.data.type === 'ARCADEVERSE_REQUEST_AUDIO_CONFIG') {
-          this.broadcastAudioConfig();
-        }
+        if (!e || !e.data || typeof e.data !== 'object') return;
+        if (e.data.type !== 'ARCADEVERSE_REQUEST_AUDIO_CONFIG') return;
+        const hostOrigin = (window.location && window.location.origin) ? String(window.location.origin) : '';
+        if (hostOrigin && hostOrigin !== 'null' && e.origin !== hostOrigin) return;
+        const gameIframe = document.getElementById('game-iframe');
+        if (!gameIframe || !gameIframe.contentWindow || e.source !== gameIframe.contentWindow) return;
+        this.broadcastAudioConfig();
       });
     },
 
