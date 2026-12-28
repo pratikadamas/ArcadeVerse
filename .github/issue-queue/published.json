@@ -18160,5 +18160,65 @@
     "title": "[Interactive Lab]: Audio Envelope History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7208",
     "published_at": "2026-12-28T16:03:09.097Z"
+  },
+  {
+    "number": 7209,
+    "title": "[Platform]: Theme Switcher - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7209",
+    "published_at": "2026-12-28T16:11:45.020Z"
+  },
+  {
+    "number": 7210,
+    "title": "[New Game]: Foundry Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7210",
+    "published_at": "2026-12-28T16:11:50.641Z"
+  },
+  {
+    "number": 7211,
+    "title": "[Interactive Lab]: Audio Envelope Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7211",
+    "published_at": "2026-12-28T16:11:56.293Z"
+  },
+  {
+    "number": 7212,
+    "title": "[Platform]: Theme Switcher - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7212",
+    "published_at": "2026-12-28T16:12:01.954Z"
+  },
+  {
+    "number": 7213,
+    "title": "[New Game]: Foundry Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7213",
+    "published_at": "2026-12-28T16:12:07.661Z"
+  },
+  {
+    "number": 7214,
+    "title": "[Interactive Lab]: Audio Envelope Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7214",
+    "published_at": "2026-12-28T16:12:13.375Z"
+  },
+  {
+    "number": 7215,
+    "title": "[Platform]: Theme Switcher - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7215",
+    "published_at": "2026-12-28T16:12:19.079Z"
+  },
+  {
+    "number": 7216,
+    "title": "[New Game]: Foundry Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7216",
+    "published_at": "2026-12-28T16:12:24.815Z"
+  },
+  {
+    "number": 7217,
+    "title": "[Interactive Lab]: Audio Envelope Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7217",
+    "published_at": "2026-12-28T16:12:30.513Z"
+  },
+  {
+    "number": 7218,
+    "title": "[Platform]: Theme Switcher - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7218",
+    "published_at": "2026-12-28T16:12:36.193Z"
   }
 ]
