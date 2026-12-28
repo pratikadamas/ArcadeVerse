@@ -1,0 +1,14 @@
+{
+  "title": "Shade Sail Partners",
+  "category": "Puzzle",
+  "lucideIcon": "sun",
+  "description": "Each partner anchors a different set of corners to deliver shade to a target shape.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "geometry", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}
