@@ -1,0 +1,9 @@
+{
+  "title": "Inert Panel Demonstrator",
+  "category": "A11y",
+  "description": "Toggle a panel's inert state and see which controls stay in the tab order and which keyboard and pointer events still arrive.",
+  "author": "bhavyasingh-sa",
+  "github": "bhavyasingh-sa",
+  "target": "hub",
+  "enabled": true
+}
