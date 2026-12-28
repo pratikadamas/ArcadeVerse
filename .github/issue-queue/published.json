@@ -17260,5 +17260,65 @@
     "title": "[Platform]: Explain orientation constraints before entering a game",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7039",
     "published_at": "2026-12-28T06:13:28.740Z"
+  },
+  {
+    "number": 7040,
+    "title": "[Platform]: Keep the fallback launch link stable during a retry",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7040",
+    "published_at": "2026-12-28T06:15:18.495Z"
+  },
+  {
+    "number": 7041,
+    "title": "[Platform]: Clarify which game state survives a reload",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7041",
+    "published_at": "2026-12-28T06:15:24.021Z"
+  },
+  {
+    "number": 7042,
+    "title": "[Platform]: Discard pending reopen intent after removing a game from the catalog",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7042",
+    "published_at": "2026-12-28T06:15:29.589Z"
+  },
+  {
+    "number": 7043,
+    "title": "[Platform]: Recover the player after a cached game's assets are evicted",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7043",
+    "published_at": "2026-12-28T06:15:35.128Z"
+  },
+  {
+    "number": 7044,
+    "title": "[Platform]: Avoid duplicate playtime credit across quickly replaced sessions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7044",
+    "published_at": "2026-12-28T06:15:40.634Z"
+  },
+  {
+    "number": 7045,
+    "title": "[Platform]: Preserve selection when the browser opens a standalone game",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7045",
+    "published_at": "2026-12-28T06:15:46.142Z"
+  },
+  {
+    "number": 7046,
+    "title": "[Platform]: Show when a shared game link points at an unpublished ID",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7046",
+    "published_at": "2026-12-28T06:15:51.671Z"
+  },
+  {
+    "number": 7047,
+    "title": "[Platform]: Recover a readable player layout after zooming mid-session",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7047",
+    "published_at": "2026-12-28T06:15:57.154Z"
+  },
+  {
+    "number": 7048,
+    "title": "[Platform]: Separate restart confirmation from closing the modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7048",
+    "published_at": "2026-12-28T06:16:02.602Z"
+  },
+  {
+    "number": 7049,
+    "title": "[Platform]: Make iframe-ready handoff observable in the player status",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7049",
+    "published_at": "2026-12-28T06:16:08.113Z"
   }
 ]
