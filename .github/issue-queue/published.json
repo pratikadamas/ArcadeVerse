@@ -17800,5 +17800,65 @@
     "title": "[Interactive Lab]: Grid Layout History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7129",
     "published_at": "2026-12-28T09:53:24.527Z"
+  },
+  {
+    "number": 7149,
+    "title": "[Platform]: Game Modal - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7149",
+    "published_at": "2026-12-28T15:30:44.259Z"
+  },
+  {
+    "number": 7150,
+    "title": "[New Game]: Clocktower Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7150",
+    "published_at": "2026-12-28T15:30:49.820Z"
+  },
+  {
+    "number": 7151,
+    "title": "[Interactive Lab]: Grid Layout Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7151",
+    "published_at": "2026-12-28T15:30:55.461Z"
+  },
+  {
+    "number": 7152,
+    "title": "[Platform]: Game Modal - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7152",
+    "published_at": "2026-12-28T15:31:01.132Z"
+  },
+  {
+    "number": 7153,
+    "title": "[New Game]: Clocktower Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7153",
+    "published_at": "2026-12-28T15:31:06.762Z"
+  },
+  {
+    "number": 7154,
+    "title": "[Interactive Lab]: Grid Layout Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7154",
+    "published_at": "2026-12-28T15:31:12.366Z"
+  },
+  {
+    "number": 7155,
+    "title": "[Platform]: Game Modal - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7155",
+    "published_at": "2026-12-28T15:31:17.905Z"
+  },
+  {
+    "number": 7156,
+    "title": "[New Game]: Clocktower Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7156",
+    "published_at": "2026-12-28T15:31:23.473Z"
+  },
+  {
+    "number": 7157,
+    "title": "[Interactive Lab]: Grid Layout Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7157",
+    "published_at": "2026-12-28T15:31:29.028Z"
+  },
+  {
+    "number": 7158,
+    "title": "[Platform]: Game Modal - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7158",
+    "published_at": "2026-12-28T15:31:34.567Z"
   }
 ]
