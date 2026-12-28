@@ -1,0 +1,14 @@
+{
+  "title": "Sidewalk Chalk Couriers",
+  "category": "puzzle",
+  "lucideIcon": "pen-tool",
+  "description": "Two chalk couriers draw separate sidewalk trails under independent chalk budgets, marking shared crossings so each partner can navigate safely and undo their own last mark independently.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "puzzle", "coop", "path-drawing", "strategy"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
