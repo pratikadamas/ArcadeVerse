@@ -18040,5 +18040,65 @@
     "title": "[Platform]: Leaderboard Table - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7188",
     "published_at": "2026-12-28T15:52:17.866Z"
+  },
+  {
+    "number": 7189,
+    "title": "[New Game]: Foundry Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7189",
+    "published_at": "2026-12-28T15:57:45.484Z"
+  },
+  {
+    "number": 7190,
+    "title": "[Interactive Lab]: Audio Envelope Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7190",
+    "published_at": "2026-12-28T15:57:51.012Z"
+  },
+  {
+    "number": 7191,
+    "title": "[Platform]: Theme Switcher - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7191",
+    "published_at": "2026-12-28T15:57:56.610Z"
+  },
+  {
+    "number": 7192,
+    "title": "[New Game]: Foundry Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7192",
+    "published_at": "2026-12-28T15:58:02.228Z"
+  },
+  {
+    "number": 7193,
+    "title": "[Interactive Lab]: Audio Envelope Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7193",
+    "published_at": "2026-12-28T15:58:07.850Z"
+  },
+  {
+    "number": 7194,
+    "title": "[Platform]: Theme Switcher - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7194",
+    "published_at": "2026-12-28T15:58:13.358Z"
+  },
+  {
+    "number": 7195,
+    "title": "[New Game]: Foundry Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7195",
+    "published_at": "2026-12-28T15:58:18.856Z"
+  },
+  {
+    "number": 7196,
+    "title": "[Interactive Lab]: Audio Envelope Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7196",
+    "published_at": "2026-12-28T15:58:24.394Z"
+  },
+  {
+    "number": 7197,
+    "title": "[Platform]: Theme Switcher - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7197",
+    "published_at": "2026-12-28T15:58:30.014Z"
+  },
+  {
+    "number": 7198,
+    "title": "[New Game]: Foundry Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7198",
+    "published_at": "2026-12-28T15:58:35.618Z"
   }
 ]
