@@ -18760,5 +18760,65 @@
     "title": "[Platform]: Footer Accordion - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7308",
     "published_at": "2026-12-28T17:13:53.308Z"
+  },
+  {
+    "number": 7309,
+    "title": "[New Game]: Botanist Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7309",
+    "published_at": "2026-12-28T17:22:25.892Z"
+  },
+  {
+    "number": 7310,
+    "title": "[Interactive Lab]: Binary Bitmask Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7310",
+    "published_at": "2026-12-28T17:22:31.458Z"
+  },
+  {
+    "number": 7311,
+    "title": "[Platform]: Favorites Shelf - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7311",
+    "published_at": "2026-12-28T17:22:36.936Z"
+  },
+  {
+    "number": 7312,
+    "title": "[New Game]: Botanist Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7312",
+    "published_at": "2026-12-28T17:22:42.429Z"
+  },
+  {
+    "number": 7313,
+    "title": "[Interactive Lab]: Binary Bitmask Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7313",
+    "published_at": "2026-12-28T17:22:47.926Z"
+  },
+  {
+    "number": 7314,
+    "title": "[Platform]: Favorites Shelf - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7314",
+    "published_at": "2026-12-28T17:22:53.405Z"
+  },
+  {
+    "number": 7315,
+    "title": "[New Game]: Botanist Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7315",
+    "published_at": "2026-12-28T17:22:58.932Z"
+  },
+  {
+    "number": 7316,
+    "title": "[Interactive Lab]: Binary Bitmask Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7316",
+    "published_at": "2026-12-28T17:23:04.481Z"
+  },
+  {
+    "number": 7317,
+    "title": "[Platform]: Favorites Shelf - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7317",
+    "published_at": "2026-12-28T17:23:09.966Z"
+  },
+  {
+    "number": 7318,
+    "title": "[New Game]: Botanist Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7318",
+    "published_at": "2026-12-28T17:23:15.525Z"
   }
 ]
