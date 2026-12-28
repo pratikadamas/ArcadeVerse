@@ -23,7 +23,16 @@
         <div class="stat"><span>Coil</span><strong id="stageDisplay">1 / 10</strong></div>
         <div class="stat"><span>Layers</span><strong id="layerDisplay">0 / 4</strong></div>
         <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
-        <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
+        <div class="stat"><span>Best</span><strong id="bestDisplay">0</strong></div>
+        <button id="pauseBtn" class="btn btn-ghost" type="button" aria-pressed="false" aria-keyshortcuts="P Escape">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span class="btn-label">Pause</span>
+        </button>
+        <button id="muteBtn" class="btn btn-ghost" type="button" aria-pressed="false" aria-keyshortcuts="M">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="mute-slash" d="m22 9-6 6M16 9l6 6"/></svg>
+          <span class="btn-label">Sound On</span>
+        </button>
+        <button id="helpBtn" class="btn btn-ghost" type="button" aria-keyshortcuts="H">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           How to Play
         </button>
@@ -31,7 +40,7 @@
     </header>
 
     <main class="stage-wrap">
-      <canvas id="coilCanvas" width="900" height="460" aria-label="High voltage bobbin coil winder"></canvas>
+      <canvas id="coilCanvas" width="900" height="460" role="img" aria-label="High voltage bobbin coil winder. Tap the canvas or press Space to reverse the wire guide."></canvas>
       <div class="controls-bar">
         <div class="control-group">
           <label for="pitchSlider">Traverse Pitch (<span id="pitchVal">50</span>%)</label>
@@ -39,7 +48,7 @@
         </div>
         <div class="btn-group">
           <button id="flipBtn" class="btn btn-primary" type="button">Reverse Traverse (Space)</button>
-          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button" aria-keyshortcuts="R">Restart (R)</button>
         </div>
       </div>
       <div id="statusBanner" class="status-banner" aria-live="polite">
@@ -48,18 +57,44 @@
     </main>
   </div>
 
+  <div id="sessionOverlay" class="modal" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" aria-describedby="overlayText">
+    <div class="modal-card overlay-card">
+      <h2 id="overlayTitle">Bobbin Traverser</h2>
+      <p id="overlayText" class="overlay-text"></p>
+      <p id="overlayStats" class="overlay-stats"></p>
+      <div class="overlay-actions">
+        <button id="overlayPrimary" class="btn btn-primary" type="button">Start Winding</button>
+        <button id="overlayRestart" class="btn btn-ghost" type="button" hidden>Restart</button>
+        <button id="overlayHelp" class="btn btn-ghost" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
   <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="helpTitle">How to Play — Bobbin Traverser</h2>
-        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
+        <h2 id="helpTitle">How to Play &mdash; Bobbin Traverser</h2>
+        <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close how to play">Close</button>
       </div>
       <div class="modal-body">
-        <p><strong>Objective:</strong> Wind 4 clean magnet-wire layers per coil across 10 escalating high-voltage bobbins.</p>
+        <p><strong>Objective:</strong> Wind 4 clean magnet-wire layers per coil across 10 escalating high-voltage bobbins. The run ends when the tenth coil is wound.</p>
         <ul>
-          <li><strong>Reverse Traverse:</strong> Press <code>Space</code> or click <strong>Reverse Traverse</strong> right as the wire guide reaches the left or right green flange edge.</li>
+          <li><strong>Reverse Traverse:</strong> Reverse the wire guide right as it reaches the left or right green flange. Reversing early costs 15 points; hitting the flange wall costs 15 points.</li>
           <li><strong>Traverse Pitch:</strong> Higher pitch speeds up winding across wider coils.</li>
+          <li><strong>Scoring:</strong> A clean reversal scores 90 plus 15 per coil number. Your best score, longest clean streak and best coil are saved on this device.</li>
         </ul>
+        <table class="legend">
+          <caption>Controls</caption>
+          <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer / Touch</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reverse guide</th><td><kbd>Space</kbd></td><td>Tap the canvas or Reverse button</td></tr>
+            <tr><th scope="row">Pause / resume</th><td><kbd>P</kbd> or <kbd>Esc</kbd></td><td>Pause button</td></tr>
+            <tr><th scope="row">Restart</th><td><kbd>R</kbd></td><td>Restart button</td></tr>
+            <tr><th scope="row">Sound</th><td><kbd>M</kbd></td><td>Sound button</td></tr>
+            <tr><th scope="row">Rules</th><td><kbd>H</kbd></td><td>How to Play button</td></tr>
+          </tbody>
+        </table>
+        <p>The game pauses by itself when you switch tabs or the window loses focus. Time, motion and sound all freeze while paused.</p>
       </div>
     </div>
   </div>
