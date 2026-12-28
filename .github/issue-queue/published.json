@@ -17200,5 +17200,65 @@
     "title": "[Platform]: Prevent a theme preview from changing homepage text behind the editor",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7029",
     "published_at": "2026-12-28T05:05:34.787Z"
+  },
+  {
+    "number": 7030,
+    "title": "[Platform]: Return focus after reopening a game from recently played",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7030",
+    "published_at": "2026-12-28T06:12:38.663Z"
+  },
+  {
+    "number": 7031,
+    "title": "[Platform]: Expose the game title when a second launch replaces a loading frame",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7031",
+    "published_at": "2026-12-28T06:12:44.239Z"
+  },
+  {
+    "number": 7032,
+    "title": "[Platform]: Keep controls visible under mobile landscape browser chrome",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7032",
+    "published_at": "2026-12-28T06:12:49.814Z"
+  },
+  {
+    "number": 7033,
+    "title": "[Platform]: Restore paused status after dismissing the controls guide",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7033",
+    "published_at": "2026-12-28T06:12:55.410Z"
+  },
+  {
+    "number": 7034,
+    "title": "[Platform]: Handle a canceled fullscreen transition consistently",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7034",
+    "published_at": "2026-12-28T06:13:00.955Z"
+  },
+  {
+    "number": 7035,
+    "title": "[Platform]: Expose when a preview loaded but the game did not",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7035",
+    "published_at": "2026-12-28T06:13:06.466Z"
+  },
+  {
+    "number": 7036,
+    "title": "[Platform]: Cancel old loading feedback during a rapid player close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7036",
+    "published_at": "2026-12-28T06:13:12.036Z"
+  },
+  {
+    "number": 7037,
+    "title": "[Platform]: Keep essential controls available when a game names itself with a long title",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7037",
+    "published_at": "2026-12-28T06:13:17.604Z"
+  },
+  {
+    "number": 7038,
+    "title": "[Platform]: Respect focus inside an iframe when closing the parent player",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7038",
+    "published_at": "2026-12-28T06:13:23.206Z"
+  },
+  {
+    "number": 7039,
+    "title": "[Platform]: Explain orientation constraints before entering a game",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7039",
+    "published_at": "2026-12-28T06:13:28.740Z"
   }
 ]
