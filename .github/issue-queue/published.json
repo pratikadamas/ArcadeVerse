@@ -18700,5 +18700,65 @@
     "title": "[Interactive Lab]: State Machine History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7298",
     "published_at": "2026-12-28T17:03:18.718Z"
+  },
+  {
+    "number": 7299,
+    "title": "[Platform]: Footer Accordion - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7299",
+    "published_at": "2026-12-28T17:13:03.218Z"
+  },
+  {
+    "number": 7300,
+    "title": "[New Game]: Tramway Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7300",
+    "published_at": "2026-12-28T17:13:08.782Z"
+  },
+  {
+    "number": 7301,
+    "title": "[Interactive Lab]: State Machine Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7301",
+    "published_at": "2026-12-28T17:13:14.309Z"
+  },
+  {
+    "number": 7302,
+    "title": "[Platform]: Footer Accordion - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7302",
+    "published_at": "2026-12-28T17:13:19.837Z"
+  },
+  {
+    "number": 7303,
+    "title": "[New Game]: Tramway Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7303",
+    "published_at": "2026-12-28T17:13:25.368Z"
+  },
+  {
+    "number": 7304,
+    "title": "[Interactive Lab]: State Machine Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7304",
+    "published_at": "2026-12-28T17:13:30.936Z"
+  },
+  {
+    "number": 7305,
+    "title": "[Platform]: Footer Accordion - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7305",
+    "published_at": "2026-12-28T17:13:36.509Z"
+  },
+  {
+    "number": 7306,
+    "title": "[New Game]: Tramway Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7306",
+    "published_at": "2026-12-28T17:13:42.131Z"
+  },
+  {
+    "number": 7307,
+    "title": "[Interactive Lab]: State Machine Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7307",
+    "published_at": "2026-12-28T17:13:47.771Z"
+  },
+  {
+    "number": 7308,
+    "title": "[Platform]: Footer Accordion - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7308",
+    "published_at": "2026-12-28T17:13:53.308Z"
   }
 ]
