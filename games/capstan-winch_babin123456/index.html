@@ -10,7 +10,7 @@
   <div class="capstan-shell">
     <header class="hud-bar">
       <div class="brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="8"/>
           <path d="M12 2v20M2 12h20"/>
         </svg>
@@ -22,8 +22,26 @@
       <div class="hud-stats">
         <span id="chain-label">Chain Out: 60 m</span>
         <span id="brake-label">Brake Heat: 10%</span>
-        <button id="help-btn" type="button" aria-label="How to Play">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <span id="score-label">Score: 0</span>
+        <span id="time-label">Time: 00:00</span>
+      </div>
+      <div class="hud-actions">
+        <button id="pause-btn" type="button" aria-pressed="false" aria-label="Pause (P)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14"/>
+            <rect x="14" y="5" width="4" height="14"/>
+          </svg>
+          Pause
+        </button>
+        <button id="sound-btn" type="button" aria-pressed="false" aria-label="Toggle sound (M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          </svg>
+          <span id="sound-text">Sound on</span>
+        </button>
+        <button id="help-btn" type="button" aria-label="How to Play (H)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
             <line x1="12" y1="17" x2="12.01" y2="17"/>
@@ -33,26 +51,86 @@
       </div>
     </header>
     <main class="stage">
-      <canvas id="capstan-canvas" width="760" height="340"></canvas>
+      <canvas id="capstan-canvas" width="760" height="340" role="img" aria-label="A capstan wheel with a band-brake heat gauge"></canvas>
       <div class="controls-bar">
         <button id="heave-btn" type="button">Heave Capstan</button>
         <button id="pawl-btn" type="button">Engage Pawl</button>
+        <button id="restart-btn" type="button">Restart</button>
       </div>
       <p id="feedback-msg" class="feedback">Click Heave Capstan rhythmically to weigh anchor and engage the pawl to hold chain.</p>
+      <p id="stats-line" class="stats-line"></p>
     </main>
   </div>
-  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <div id="overlay-start" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="start-title">
     <div class="modal-card">
+      <div class="modal-head"><h2 id="start-title">Capstan Winch</h2></div>
+      <p>Heave the capstan to haul the anchor chain aboard at each of 10 anchorages, and engage the pawl to cool the band brake before it runs hot.</p>
+      <p class="hint">Keys: <kbd>W</kbd> heave, <kbd>E</kbd> pawl, <kbd>P</kbd> pause, <kbd>H</kbd> help.</p>
+      <div class="modal-actions">
+        <button id="start-btn" type="button" class="primary" data-autofocus>Start Run</button>
+        <button id="start-help-btn" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-pause" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="pause-title">Paused</h2></div>
+      <p>The wheel, clock and sound are frozen. Resume continues exactly where you stopped.</p>
+      <div class="modal-actions">
+        <button id="resume-btn" type="button" class="primary" data-autofocus>Resume</button>
+        <button id="pause-restart-btn" type="button">Restart Run</button>
+        <button id="pause-help-btn" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card wide">
       <div class="modal-head">
-        <h2>How to Play — Capstan Winch</h2>
-        <button id="close-help" type="button" aria-label="Close">X</button>
+        <h2 id="help-title">How to Play: Capstan Winch</h2>
+        <button id="close-help" type="button" aria-label="Close How to Play" data-autofocus>Close</button>
       </div>
       <ul>
         <li>Click <strong>Heave Capstan</strong> to haul anchor chain aboard.</li>
         <li>Engage the <strong>Pawl</strong> when brake heat rises to prevent runaway pay-out across all 10 anchorages.</li>
       </ul>
+      <h3>Scoring</h3>
+      <ul>
+        <li>+10 for a heave while brake heat is 80% or lower, +2 for a heave above that.</li>
+        <li>+100 for each anchor weighed. A streak counts heaves in a row at or below 80% heat.</li>
+        <li>Weigh the anchor at all 10 anchorages to finish the run.</li>
+      </ul>
+      <h3>Controls legend</h3>
+      <div class="legend-wrap">
+        <table class="legend">
+          <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer</th><th scope="col">Touch</th></tr></thead>
+          <tbody id="legend-body"></tbody>
+        </table>
+      </div>
     </div>
   </div>
+
+  <div id="overlay-over" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="over-title">All Anchors Aweigh</h2></div>
+      <dl class="result-grid">
+        <dt>Score</dt><dd id="over-score">0</dd>
+        <dt>Time</dt><dd id="over-time">00:00</dd>
+        <dt>Anchorages cleared</dt><dd id="over-ports">0 / 10</dd>
+        <dt>Best score</dt><dd id="over-best">0</dd>
+      </dl>
+      <p id="over-note" class="hint"></p>
+      <div class="modal-actions">
+        <button id="again-btn" type="button" class="primary" data-autofocus>Play Again</button>
+        <button id="over-help-btn" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
   <script src="game.js"></script>
 </body>
 </html>
