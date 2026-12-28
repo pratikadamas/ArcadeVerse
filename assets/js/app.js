@@ -670,18 +670,26 @@ document.addEventListener("DOMContentLoaded", () => {
       return { bytesFreed, keysRemoved };
     }
 
-    function pruneStorageForQuota() {
+    function pruneStorageForQuota(attemptWrite) {
       let totalFreed = 0;
       let totalRemoved = 0;
+      let tiersEvicted = 0;
 
       for (let p = 0; p < EVICTION_PRIORITIES.length; p++) {
         const res = pruneTier(EVICTION_PRIORITIES[p]);
         totalFreed += res.bytesFreed;
         totalRemoved += res.keysRemoved;
-        if (totalRemoved > 0) break; // Try writing after each tier
+        if (res.keysRemoved > 0) tiersEvicted++;
+        if (typeof attemptWrite === "function") {
+          if (res.keysRemoved > 0 && attemptWrite()) {
+            return { totalFreed, totalRemoved, tiersEvicted, succeeded: true };
+          }
+        } else if (totalRemoved > 0) {
+          break;
+        }
       }
 
-      return { totalFreed, totalRemoved };
+      return { totalFreed, totalRemoved, tiersEvicted, succeeded: false };
     }
 
     function safeSetItem(key, value) {
@@ -690,19 +698,22 @@ document.addEventListener("DOMContentLoaded", () => {
         return true;
       } catch (err) {
         if (isQuotaError(err)) {
-          console.warn(`[ArcadeVerse Storage] QuotaExceededError writing "${key}". Initiating LRU prune...`);
-          const pruneResult = pruneStorageForQuota();
-
-          if (pruneResult.totalRemoved > 0) {
+          console.warn(`[ArcadeVerse Storage] QuotaExceededError writing "${key}". Initiating escalating tier eviction...`);
+          const pruneResult = pruneStorageForQuota(() => {
             try {
               localStorage.setItem(key, value);
-              showQuotaToast(
-                "Storage quota full: old session logs were automatically cleaned up to preserve your favorites."
-              );
               return true;
             } catch (retryErr) {
-              console.error("[ArcadeVerse Storage] Write failed even after eviction:", retryErr);
+              if (!isQuotaError(retryErr)) throw retryErr;
+              return false;
             }
+          });
+
+          if (pruneResult.succeeded) {
+            showQuotaToast(
+              `Storage quota full: cleared ${pruneResult.totalRemoved} old cache entries across ${pruneResult.tiersEvicted} tier(s) to preserve your data.`
+            );
+            return true;
           }
 
           showQuotaToast(
