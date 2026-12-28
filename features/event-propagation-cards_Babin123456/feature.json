@@ -1,0 +1,14 @@
+{
+  "name": "Event Propagation Cards",
+  "slug": "event-propagation-cards",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Event Propagation Cards.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
