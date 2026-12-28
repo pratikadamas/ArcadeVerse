@@ -18820,5 +18820,65 @@
     "title": "[New Game]: Botanist Sluice Schedule",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7318",
     "published_at": "2026-12-28T17:23:15.525Z"
+  },
+  {
+    "number": 7319,
+    "title": "[Interactive Lab]: Binary Bitmask Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7319",
+    "published_at": "2026-12-28T17:32:23.908Z"
+  },
+  {
+    "number": 7320,
+    "title": "[Platform]: Favorites Shelf - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7320",
+    "published_at": "2026-12-28T17:32:29.581Z"
+  },
+  {
+    "number": 7321,
+    "title": "[New Game]: Botanist Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7321",
+    "published_at": "2026-12-28T17:32:35.318Z"
+  },
+  {
+    "number": 7322,
+    "title": "[Interactive Lab]: Binary Bitmask Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7322",
+    "published_at": "2026-12-28T17:32:40.850Z"
+  },
+  {
+    "number": 7323,
+    "title": "[Platform]: Favorites Shelf - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7323",
+    "published_at": "2026-12-28T17:32:46.438Z"
+  },
+  {
+    "number": 7324,
+    "title": "[New Game]: Botanist Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7324",
+    "published_at": "2026-12-28T17:32:52.067Z"
+  },
+  {
+    "number": 7325,
+    "title": "[Interactive Lab]: Binary Bitmask Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7325",
+    "published_at": "2026-12-28T17:32:57.692Z"
+  },
+  {
+    "number": 7326,
+    "title": "[Platform]: Favorites Shelf - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7326",
+    "published_at": "2026-12-28T17:33:03.487Z"
+  },
+  {
+    "number": 7327,
+    "title": "[New Game]: Botanist Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7327",
+    "published_at": "2026-12-28T17:33:09.216Z"
+  },
+  {
+    "number": 7328,
+    "title": "[Interactive Lab]: Binary Bitmask History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7328",
+    "published_at": "2026-12-28T17:33:14.846Z"
   }
 ]
