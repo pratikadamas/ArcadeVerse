@@ -6,11 +6,11 @@
   <title>Buon Fresco</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="bf-app">
+<body data-state="START">
+  <div class="bf-app" id="bf-app">
     <header class="bf-header">
       <div class="bf-brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
           <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
         </svg>
@@ -19,42 +19,130 @@
       <div class="bf-hud">
         <span id="bf-panel">Panel 1 / 12</span>
         <span id="bf-score">Score: 0</span>
-        <span id="bf-moist">Moisture: 100%</span>
-        <button id="bf-help-btn" class="bf-btn-icon" title="How to Play">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </button>
+        <span id="bf-moist" class="bf-moist-ok">Moisture: 100%</span>
+        <span id="bf-time">Time: 0:00</span>
+        <div class="bf-hud-buttons">
+          <button id="bf-pause-btn" class="bf-btn-icon" type="button" title="Pause (P)" aria-label="Pause (P)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14"></rect>
+              <rect x="14" y="5" width="4" height="14"></rect>
+            </svg>
+          </button>
+          <button id="bf-mute-btn" class="bf-btn-icon" type="button" title="Mute (M)" aria-label="Mute (M)" aria-pressed="false">
+            <svg id="bf-icon-sound" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path d="M19 5a10 10 0 0 1 0 14"></path>
+            </svg>
+            <svg id="bf-icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
+            </svg>
+          </button>
+          <button id="bf-help-btn" class="bf-btn-icon" type="button" title="How to Play (H)" aria-label="How to Play (H)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main class="bf-main">
-      <section class="bf-mural-wrap">
-        <div class="bf-grid" id="bf-grid"></div>
+      <section class="bf-mural-wrap" id="bf-mural">
+        <div class="bf-grid" id="bf-grid" role="group" aria-label="Mural tiles"></div>
       </section>
       <section class="bf-controls">
         <div class="bf-panel">
           <div class="bf-panel-title">Mineral Pigments</div>
           <div class="bf-pigments" id="bf-pigments"></div>
-          <button id="bf-plaster-btn" class="bf-btn bf-btn-primary">Lay Fresh Intonaco</button>
-          <div class="bf-status" id="bf-status">Paint each tile to match its Sinopia border while Moisture &gt;= 30%.</div>
+          <button id="bf-plaster-btn" class="bf-btn bf-btn-primary" type="button">Lay Fresh Intonaco</button>
+          <div class="bf-status" id="bf-status" role="status" aria-live="polite">Paint each tile to match its Sinopia border while Moisture &gt;= 30%.</div>
+        </div>
+        <div class="bf-panel">
+          <div class="bf-panel-title">Sound</div>
+          <label class="bf-volume-row" for="bf-volume">
+            <span>Master volume</span>
+            <input id="bf-volume" type="range" min="0" max="100" step="5" value="70" aria-label="Master volume">
+          </label>
+          <button id="bf-restart-btn" class="bf-btn" type="button">Restart run (R)</button>
         </div>
       </section>
     </main>
   </div>
 
-  <div class="bf-modal" id="bf-help-modal" hidden>
+  <div class="bf-overlay" id="bf-start" role="dialog" aria-modal="true" aria-labelledby="bf-start-title">
     <div class="bf-modal-card">
+      <h2 id="bf-start-title">Buon Fresco</h2>
+      <p class="bf-lede">Paint twelve lunette panels before the plaster dries. Every panel you bond is worth 150 points plus the moisture you have left.</p>
+      <p class="bf-stats" id="bf-start-stats"></p>
+      <div class="bf-actions">
+        <button id="bf-start-btn" class="bf-btn bf-btn-primary" type="button" data-autofocus>Start painting</button>
+        <button id="bf-start-help-btn" class="bf-btn" type="button">How to play</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf-overlay" id="bf-pause" role="dialog" aria-modal="true" aria-labelledby="bf-pause-title" hidden>
+    <div class="bf-modal-card">
+      <h2 id="bf-pause-title">Paused</h2>
+      <p class="bf-lede" id="bf-pause-reason">The plaster is not drying while you are paused.</p>
+      <p class="bf-stats" id="bf-pause-stats"></p>
+      <div class="bf-actions">
+        <button id="bf-resume-btn" class="bf-btn bf-btn-primary" type="button" data-autofocus>Resume (P)</button>
+        <button id="bf-pause-help-btn" class="bf-btn" type="button">How to play</button>
+        <button id="bf-pause-restart-btn" class="bf-btn" type="button">Restart (R)</button>
+        <button id="bf-end-btn" class="bf-btn" type="button">End run</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf-overlay" id="bf-over" role="dialog" aria-modal="true" aria-labelledby="bf-over-title" hidden>
+    <div class="bf-modal-card">
+      <h2 id="bf-over-title">Mural complete</h2>
+      <p class="bf-lede" id="bf-over-summary"></p>
+      <p class="bf-stats" id="bf-over-stats"></p>
+      <div class="bf-actions">
+        <button id="bf-again-btn" class="bf-btn bf-btn-primary" type="button" data-autofocus>Paint again (R)</button>
+        <button id="bf-over-help-btn" class="bf-btn" type="button">How to play</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf-overlay bf-overlay-top" id="bf-help-modal" role="dialog" aria-modal="true" aria-labelledby="bf-help-title" hidden>
+    <div class="bf-modal-card bf-help-card">
       <div class="bf-modal-head">
-        <h2>How to Play - Buon Fresco</h2>
-        <button id="bf-close-help" class="bf-btn-icon">x</button>
+        <h2 id="bf-help-title">How to Play - Buon Fresco</h2>
+        <button id="bf-close-help" class="bf-btn-icon" type="button" aria-label="Close help (Escape)" data-autofocus>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
       </div>
       <div class="bf-modal-body">
         <p>1. Select a mineral-earth pigment from the palette.</p>
         <p>2. Click mural tiles to paint them to match their colored <strong>Sinopia</strong> target border.</p>
         <p>3. Keep <strong>Intonaco Moisture &gt;= 30%</strong> so calcium carbonate bonds the pigment cleanly. Click <strong>Lay Fresh Intonaco</strong> if it dries!</p>
+        <p>4. Bonding a panel scores 150 points plus the moisture left. Bond all 12 panels to complete the mural.</p>
+        <table class="bf-legend">
+          <caption>Controls legend</caption>
+          <thead>
+            <tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Mouse</th><th scope="col">Touch</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Choose pigment</th><td><kbd>1</kbd> to <kbd>4</kbd></td><td>Click a swatch</td><td>Tap a swatch</td></tr>
+            <tr><th scope="row">Paint a tile</th><td><kbd>Tab</kbd> then <kbd>Enter</kbd></td><td>Click the tile</td><td>Tap the tile</td></tr>
+            <tr><th scope="row">Pause or resume</th><td><kbd>P</kbd> or <kbd>Esc</kbd></td><td>Pause button</td><td>Pause button</td></tr>
+            <tr><th scope="row">Restart</th><td><kbd>R</kbd></td><td>Restart button</td><td>Restart button</td></tr>
+            <tr><th scope="row">Mute sound</th><td><kbd>M</kbd></td><td>Speaker button</td><td>Speaker button</td></tr>
+            <tr><th scope="row">Open this help</th><td><kbd>H</kbd></td><td>Help button</td><td>Help button</td></tr>
+          </tbody>
+        </table>
+        <p class="bf-note">The game pauses by itself when this tab or window loses focus. The plaster stops drying and sound is suspended until you resume.</p>
       </div>
     </div>
   </div>
