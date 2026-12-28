@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
+    <header class="topbar" data-chrome>
       <div class="brand">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="9"></circle>
@@ -20,16 +20,25 @@
         <div class="stat"><span>Voyage</span><strong id="voy-label">1 / 12</strong></div>
         <div class="stat"><span>Cabin Temp</span><strong id="temp-val">22 C</strong></div>
         <div class="stat"><span>Daily Drift</span><strong id="drift-val">+0.0 s/d</strong></div>
+        <div class="stat"><span>Bench Time</span><strong id="bench-val">00:00</strong></div>
       </div>
       <div class="actions">
-        <button id="btn-help" class="btn secondary">How to Play</button>
-        <button id="btn-reset" class="btn secondary">Reset</button>
+        <button id="btn-pause" class="btn secondary icon-btn" type="button" aria-pressed="false" aria-keyshortcuts="P Escape">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>
+          <span id="btn-pause-label">Pause</span>
+        </button>
+        <button id="btn-sound" class="btn secondary icon-btn" type="button" aria-pressed="false" aria-keyshortcuts="M">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span id="btn-sound-label">Sound on</span>
+        </button>
+        <button id="btn-help" class="btn secondary" type="button" aria-keyshortcuts="H">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button" aria-keyshortcuts="R">Reset</button>
       </div>
     </header>
 
-    <main class="workspace">
+    <main class="workspace" data-chrome>
       <section class="viewport-card">
-        <canvas id="clock-canvas" width="760" height="440"></canvas>
+        <canvas id="clock-canvas" width="760" height="440" tabindex="0" role="img" aria-label="Balance wheel of the chronometer swinging. Press H for controls, P to pause."></canvas>
       </section>
       <aside class="controls-card">
         <h2>Escapement Bench</h2>
@@ -48,22 +57,62 @@
     </main>
   </div>
 
-  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="modal-box">
       <div class="modal-head">
-        <h2>How to Play — Chronometer Cage</h2>
-        <button id="btn-close-help" class="btn secondary">Close</button>
+        <h2 id="help-title">How to Play &mdash; Chronometer Cage</h2>
+        <button id="btn-close-help" class="btn primary" type="button" data-autofocus>Start Calibration</button>
       </div>
       <div class="modal-body">
         <p>Calibrate a marine chronometer's bimetallic balance wheel and fusee chain torque to keep accurate longitude time.</p>
         <ul>
           <li><strong>Bimetallic Trim:</strong> Compensates for thermal expansion at high or low cabin temperatures.</li>
           <li><strong>Fusee Torque:</strong> Keeps mainspring force constant around 70-85%.</li>
-          <li><strong>Goal:</strong> Keep daily drift within +/- 0.8 s/day.</li>
+          <li><strong>Goal:</strong> Keep daily drift within +/- 0.8 s/day, then press Lock Calibration. Tighter drift scores up to 100 points per voyage; a first-try certification extends your streak.</li>
         </ul>
+        <h3>Controls</h3>
+        <ul class="legend-list">
+          <li data-codes="KeyP Escape"><kbd>P</kbd> / <kbd>Esc</kbd><span>Pause or resume</span></li>
+          <li data-codes="KeyH"><kbd>H</kbd><span>Open or close this legend</span></li>
+          <li data-codes="KeyM"><kbd>M</kbd><span>Mute sound</span></li>
+          <li data-codes="KeyR"><kbd>R</kbd><span>Instant restart from voyage 1</span></li>
+          <li data-codes="ArrowLeft ArrowRight ArrowUp ArrowDown"><kbd>Left</kbd> <kbd>Right</kbd><span>Nudge the focused slider</span></li>
+          <li><span class="wide">Touch and pointer: drag the sliders, tap Lock Calibration. The bench freezes when the tab or frame loses focus.</span></li>
+        </ul>
+        <p class="stats-line" id="help-stats"></p>
       </div>
     </div>
   </div>
+
+  <div id="pause-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="pause-title">Bench Paused</h2></div>
+      <div class="modal-body">
+        <p>The balance wheel, bench timer and ticking are on hold. Nothing advances until you resume.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn primary" type="button" data-autofocus>Resume</button>
+          <button id="btn-pause-restart" class="btn secondary" type="button">Restart</button>
+          <button id="btn-pause-help" class="btn secondary" type="button">How to Play</button>
+          <button id="btn-pause-sound" class="btn secondary" type="button">Sound: on</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="over-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="over-title">All Voyages Certified</h2></div>
+      <div class="modal-body">
+        <p>Every one of the twelve voyages holds the chronometer within +/- 0.8 s/day.</p>
+        <p class="stats-line" id="over-stats"></p>
+        <div class="modal-actions">
+          <button id="btn-again" class="btn primary" type="button" data-autofocus>Sail Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
   <script src="game.js"></script>
 </body>
 </html>
