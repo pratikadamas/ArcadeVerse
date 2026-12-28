@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="hud-container">
-    <div class="hud-header">
+    <div class="hud-header" data-chrome>
       <div class="hud-title-wrap">
         <h1>CHRONO HEIST</h1>
         <span class="hud-subtitle">Temporal Ghost-Clone Cooperative Infiltration</span>
@@ -24,16 +24,28 @@
         </div>
         <div class="stat-box">
           <span class="label">ACTIVE TIMELINE</span>
-          <span class="value" id="hud-timeline">LIVE</span>
+          <span class="value" id="hud-timeline">STANDBY</span>
         </div>
       </div>
       <div class="hud-controls">
-        <button id="btn-rewind" class="tactical-btn primary">Rewind & Record Clone</button>
-        <button id="btn-reset" class="tactical-btn">Reset Stage</button>
+        <button id="btn-rewind" class="tactical-btn primary" type="button">Rewind &amp; Record Clone</button>
+        <button id="btn-reset" class="tactical-btn" type="button">Reset Stage</button>
+        <button id="btn-pause" class="tactical-btn icon-btn" type="button" aria-pressed="false" aria-keyshortcuts="P Escape">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>
+          <span id="btn-pause-label">Pause</span>
+        </button>
+        <button id="btn-help" class="tactical-btn icon-btn" type="button" aria-keyshortcuts="H">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 6.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>
+          <span>Help</span>
+        </button>
+        <button id="btn-sound" class="tactical-btn icon-btn" type="button" aria-pressed="false" aria-keyshortcuts="M">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span id="btn-sound-label">Sound on</span>
+        </button>
       </div>
     </div>
 
-    <div class="timeline-slots-bar">
+    <div class="timeline-slots-bar" data-chrome>
       <div class="slot-badge" id="slot-0">Timeline A: Active</div>
       <div class="slot-badge empty" id="slot-1">Timeline B: Empty</div>
       <div class="slot-badge empty" id="slot-2">Timeline C: Empty</div>
@@ -43,31 +55,99 @@
     </div>
 
     <div class="canvas-viewport">
-      <canvas id="game-canvas" width="880" height="520"></canvas>
-      <div id="modal-overlay" class="modal-overlay hidden">
+      <canvas id="game-canvas" width="880" height="520" tabindex="0" role="img" aria-label="Chrono Heist playfield. Press H for the controls legend, P to pause."></canvas>
+
+      <div id="overlay-help" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-describedby="help-intro">
+        <div class="modal-card help-card">
+          <h2 id="help-title">HOW TO PLAY</h2>
+          <p id="help-intro">Record a ghost of your last loop, then cooperate with it. Ghosts hold pressure plates and act as stepping stones to reach the vault.</p>
+          <div class="legend-grid">
+            <section aria-labelledby="legend-kb">
+              <h3 id="legend-kb">Keyboard</h3>
+              <ul class="legend-list">
+                <li data-codes="KeyA KeyD ArrowLeft ArrowRight"><kbd>A</kbd> <kbd>D</kbd> / <kbd>Left</kbd> <kbd>Right</kbd><span>Run</span></li>
+                <li data-codes="KeyW ArrowUp Space"><kbd>W</kbd> / <kbd>Space</kbd> / <kbd>Up</kbd><span>Jump</span></li>
+                <li data-codes="KeyR"><kbd>R</kbd><span>Rewind and save ghost</span></li>
+                <li data-codes="KeyP Escape"><kbd>P</kbd> / <kbd>Esc</kbd><span>Pause or resume</span></li>
+                <li data-codes="KeyH"><kbd>H</kbd><span>This legend</span></li>
+                <li data-codes="KeyM"><kbd>M</kbd><span>Mute sound</span></li>
+                <li data-codes="KeyR"><kbd>Shift</kbd> + <kbd>R</kbd><span>Instant stage restart</span></li>
+              </ul>
+            </section>
+            <section aria-labelledby="legend-pt">
+              <h3 id="legend-pt">Pointer and touch</h3>
+              <ul class="legend-list plain">
+                <li><span>Header buttons rewind, reset, pause, open help and mute.</span></li>
+                <li><span>Stage pills jump to any stage.</span></li>
+                <li><span>Touch: hold the on-screen Left, Right and Jump pads; tap Rewind to save a ghost.</span></li>
+                <li><span>The game freezes automatically when the tab or frame loses focus.</span></li>
+              </ul>
+            </section>
+            <section aria-labelledby="legend-rules">
+              <h3 id="legend-rules">Scoring</h3>
+              <ul class="legend-list plain">
+                <li><span>Reach the cyan vault before the loop timer ends. The loop restarts and saves a ghost on its own.</span></li>
+                <li><span>Up to two ghosts are kept; a third replaces the oldest.</span></li>
+                <li><span>3 stars with at most one ghost, 2 stars with two ghosts.</span></li>
+              </ul>
+            </section>
+          </div>
+          <p class="stats-line" id="help-stats" aria-live="off"></p>
+          <div class="modal-actions">
+            <button id="btn-help-primary" class="tactical-btn primary" type="button" data-autofocus>Start Heist</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title" aria-describedby="pause-desc">
+        <div class="modal-card">
+          <h2 id="pause-title">TIMELINES FROZEN</h2>
+          <p id="pause-desc">The loop clock, ghosts and sound are on hold. Nothing moves until you resume.</p>
+          <div class="modal-actions wrap">
+            <button id="btn-resume" class="tactical-btn primary" type="button" data-autofocus>Resume</button>
+            <button id="btn-pause-restart" class="tactical-btn" type="button">Restart stage</button>
+            <button id="btn-pause-help" class="tactical-btn" type="button">How to play</button>
+            <button id="btn-pause-sound" class="tactical-btn" type="button">Sound: on</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
         <div class="modal-card">
           <h2 id="modal-title">VAULT UNLOCKED</h2>
           <p id="modal-desc">Quantum data core secured through flawless timeline synchronization.</p>
           <div class="stars-display">
             <span class="star-rating" id="modal-stars">3 Stars</span>
           </div>
+          <p class="stats-line" id="modal-stats" aria-live="off"></p>
           <div class="modal-actions">
-            <button id="btn-next" class="tactical-btn primary">Next Infiltration</button>
-            <button id="btn-retry" class="tactical-btn">Replay Stage</button>
+            <button id="btn-next" class="tactical-btn primary" type="button" data-autofocus>Next Infiltration</button>
+            <button id="btn-retry" class="tactical-btn" type="button">Replay Stage</button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="hud-footer">
+    <div class="touch-pad" id="touch-pad" data-chrome aria-label="Touch controls">
+      <button type="button" class="pad-btn" data-touch="left" aria-label="Run left">Left</button>
+      <button type="button" class="pad-btn" data-touch="right" aria-label="Run right">Right</button>
+      <button type="button" class="pad-btn" data-touch="jump" aria-label="Jump">Jump</button>
+      <button type="button" class="pad-btn alt" data-touch="rewind" aria-label="Rewind and record clone">Rewind</button>
+    </div>
+
+    <div class="hud-footer" data-chrome>
       <div class="controls-hint">
         <span>[A / D / Left / Right] Run</span> |
         <span>[W / Space / Up] Jump</span> |
-        <span>[R] Rewind to Spawn & Save Ghost Clone</span> |
+        <span>[R] Rewind to Spawn &amp; Save Ghost Clone</span> |
+        <span>[P / Esc] Pause</span> |
+        <span>[H] Help</span> |
         <span>Clones press switches and act as jump platforms!</span>
       </div>
       <div class="level-pills" id="level-pills"></div>
     </div>
+
+    <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
   </div>
 
   <script src="game.js"></script>
