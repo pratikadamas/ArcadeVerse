@@ -1,0 +1,14 @@
+{
+  "name": "Data Label Packing Bench",
+  "slug": "data-label-packing-bench",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Data Label Packing Bench.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
