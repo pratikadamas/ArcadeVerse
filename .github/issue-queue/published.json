@@ -17140,5 +17140,65 @@
     "title": "[Platform]: Distinguish jumps to main from jumps to the catalog",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7017",
     "published_at": "2026-12-28T04:55:41.698Z"
+  },
+  {
+    "number": 7020,
+    "title": "[Platform]: Verify theme switching against stale inline colors",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7020",
+    "published_at": "2026-12-28T05:04:45.154Z"
+  },
+  {
+    "number": 7021,
+    "title": "[Platform]: Measure hover and selected chip contrast separately",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7021",
+    "published_at": "2026-12-28T05:04:50.681Z"
+  },
+  {
+    "number": 7022,
+    "title": "[Platform]: Check contrast in the compact mobile dock",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7022",
+    "published_at": "2026-12-28T05:04:56.163Z"
+  },
+  {
+    "number": 7023,
+    "title": "[Platform]: Test footer labels over themed decorative gradients",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7023",
+    "published_at": "2026-12-28T05:05:01.693Z"
+  },
+  {
+    "number": 7024,
+    "title": "[Platform]: Keep Color Scheme preference aligned with system-native inputs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7024",
+    "published_at": "2026-12-28T05:05:07.295Z"
+  },
+  {
+    "number": 7025,
+    "title": "[Platform]: Provide readable disabled-theme preview chips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7025",
+    "published_at": "2026-12-28T05:05:12.828Z"
+  },
+  {
+    "number": 7026,
+    "title": "[Platform]: Audit placeholder styling after palette restoration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7026",
+    "published_at": "2026-12-28T05:05:18.292Z"
+  },
+  {
+    "number": 7027,
+    "title": "[Platform]: Clarify unsupported contrast colors in imported palettes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7027",
+    "published_at": "2026-12-28T05:05:23.739Z"
+  },
+  {
+    "number": 7028,
+    "title": "[Platform]: Check tooltips where badge color customization changes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7028",
+    "published_at": "2026-12-28T05:05:29.302Z"
+  },
+  {
+    "number": 7029,
+    "title": "[Platform]: Prevent a theme preview from changing homepage text behind the editor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7029",
+    "published_at": "2026-12-28T05:05:34.787Z"
   }
 ]
