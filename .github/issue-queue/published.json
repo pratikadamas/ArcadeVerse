@@ -18940,5 +18940,65 @@
     "title": "[Platform]: Favorites Shelf - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7338",
     "published_at": "2026-12-28T17:43:37.736Z"
+  },
+  {
+    "number": 7348,
+    "title": "[New Game]: Cartography Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7348",
+    "published_at": "2026-12-28T17:52:26.043Z"
+  },
+  {
+    "number": 7350,
+    "title": "[Interactive Lab]: Box Model Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7350",
+    "published_at": "2026-12-28T17:52:31.775Z"
+  },
+  {
+    "number": 7352,
+    "title": "[Platform]: Recently Played - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7352",
+    "published_at": "2026-12-28T17:52:37.413Z"
+  },
+  {
+    "number": 7353,
+    "title": "[New Game]: Cartography Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7353",
+    "published_at": "2026-12-28T17:52:43.073Z"
+  },
+  {
+    "number": 7354,
+    "title": "[Interactive Lab]: Box Model Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7354",
+    "published_at": "2026-12-28T17:52:48.832Z"
+  },
+  {
+    "number": 7356,
+    "title": "[Platform]: Recently Played - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7356",
+    "published_at": "2026-12-28T17:52:54.526Z"
+  },
+  {
+    "number": 7358,
+    "title": "[New Game]: Cartography Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7358",
+    "published_at": "2026-12-28T17:53:00.204Z"
+  },
+  {
+    "number": 7359,
+    "title": "[Interactive Lab]: Box Model Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7359",
+    "published_at": "2026-12-28T17:53:05.858Z"
+  },
+  {
+    "number": 7361,
+    "title": "[Platform]: Recently Played - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7361",
+    "published_at": "2026-12-28T17:53:11.689Z"
+  },
+  {
+    "number": 7362,
+    "title": "[New Game]: Cartography Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7362",
+    "published_at": "2026-12-28T17:53:17.396Z"
   }
 ]
