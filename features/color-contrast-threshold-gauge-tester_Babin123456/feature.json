@@ -1,0 +1,14 @@
+{
+  "name": "Color Contrast Threshold Gauge Tester",
+  "slug": "color-contrast-threshold-gauge-tester",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Color Contrast Threshold Gauge Tester.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
