@@ -17860,5 +17860,65 @@
     "title": "[Platform]: Game Modal - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7158",
     "published_at": "2026-12-28T15:31:34.567Z"
+  },
+  {
+    "number": 7159,
+    "title": "[New Game]: Observatory Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7159",
+    "published_at": "2026-12-28T15:33:51.939Z"
+  },
+  {
+    "number": 7160,
+    "title": "[Interactive Lab]: Keyboard Focus Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7160",
+    "published_at": "2026-12-28T15:33:57.661Z"
+  },
+  {
+    "number": 7161,
+    "title": "[Platform]: Leaderboard Table - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7161",
+    "published_at": "2026-12-28T15:34:03.176Z"
+  },
+  {
+    "number": 7162,
+    "title": "[New Game]: Observatory Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7162",
+    "published_at": "2026-12-28T15:34:08.712Z"
+  },
+  {
+    "number": 7163,
+    "title": "[Interactive Lab]: Keyboard Focus Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7163",
+    "published_at": "2026-12-28T15:34:14.165Z"
+  },
+  {
+    "number": 7164,
+    "title": "[Platform]: Leaderboard Table - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7164",
+    "published_at": "2026-12-28T15:34:19.747Z"
+  },
+  {
+    "number": 7165,
+    "title": "[New Game]: Observatory Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7165",
+    "published_at": "2026-12-28T15:34:25.194Z"
+  },
+  {
+    "number": 7166,
+    "title": "[Interactive Lab]: Keyboard Focus Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7166",
+    "published_at": "2026-12-28T15:34:30.634Z"
+  },
+  {
+    "number": 7167,
+    "title": "[Platform]: Leaderboard Table - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7167",
+    "published_at": "2026-12-28T15:34:36.131Z"
+  },
+  {
+    "number": 7168,
+    "title": "[New Game]: Observatory Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7168",
+    "published_at": "2026-12-28T15:34:41.635Z"
   }
 ]
