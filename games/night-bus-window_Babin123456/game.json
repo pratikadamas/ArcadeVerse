@@ -1,0 +1,19 @@
+{
+  "title": "Night Bus Window",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Choose a seat swap each turn to see passing sights from different windows.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
