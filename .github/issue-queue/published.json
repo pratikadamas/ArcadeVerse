@@ -17080,5 +17080,65 @@
     "title": "[Platform]: Deduplicate adjacent repaint work during rapid range shifts",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6928",
     "published_at": "2026-12-27T08:51:31.771Z"
+  },
+  {
+    "number": 7008,
+    "title": "[Platform]: Keep contributor resources clear of the expanded mobile header",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7008",
+    "published_at": "2026-12-28T04:54:50.947Z"
+  },
+  {
+    "number": 7009,
+    "title": "[Platform]: Restore Back navigation between homepage fragments",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7009",
+    "published_at": "2026-12-28T04:54:56.639Z"
+  },
+  {
+    "number": 7010,
+    "title": "[Platform]: Avoid a stale scroll-progress state after a viewport rotation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7010",
+    "published_at": "2026-12-28T04:55:02.306Z"
+  },
+  {
+    "number": 7011,
+    "title": "[Platform]: Offer skip-link focus after a retained fragment reload",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7011",
+    "published_at": "2026-12-28T04:55:07.892Z"
+  },
+  {
+    "number": 7012,
+    "title": "[Platform]: Keep inline links usable while a reveal animates on entry",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7012",
+    "published_at": "2026-12-28T04:55:13.544Z"
+  },
+  {
+    "number": 7013,
+    "title": "[Platform]: Clarify whether a quick theme option is currently applied",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7013",
+    "published_at": "2026-12-28T04:55:19.152Z"
+  },
+  {
+    "number": 7014,
+    "title": "[Platform]: Restore mobile drawer focus across breakpoint expansion",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7014",
+    "published_at": "2026-12-28T04:55:24.779Z"
+  },
+  {
+    "number": 7015,
+    "title": "[Platform]: Prevent page scroll when dismissing a menu via keyboard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7015",
+    "published_at": "2026-12-28T04:55:30.439Z"
+  },
+  {
+    "number": 7016,
+    "title": "[Platform]: Keep hero anchor controls usable when an extension adds a top bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7016",
+    "published_at": "2026-12-28T04:55:36.079Z"
+  },
+  {
+    "number": 7017,
+    "title": "[Platform]: Distinguish jumps to main from jumps to the catalog",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7017",
+    "published_at": "2026-12-28T04:55:41.698Z"
   }
 ]
