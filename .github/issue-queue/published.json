@@ -18640,5 +18640,65 @@
     "title": "[New Game]: Tramway Sluice Schedule",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7288",
     "published_at": "2026-12-28T16:53:12.967Z"
+  },
+  {
+    "number": 7289,
+    "title": "[Interactive Lab]: State Machine Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7289",
+    "published_at": "2026-12-28T17:02:28.890Z"
+  },
+  {
+    "number": 7290,
+    "title": "[Platform]: Footer Accordion - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7290",
+    "published_at": "2026-12-28T17:02:34.377Z"
+  },
+  {
+    "number": 7291,
+    "title": "[New Game]: Tramway Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7291",
+    "published_at": "2026-12-28T17:02:39.886Z"
+  },
+  {
+    "number": 7292,
+    "title": "[Interactive Lab]: State Machine Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7292",
+    "published_at": "2026-12-28T17:02:45.386Z"
+  },
+  {
+    "number": 7293,
+    "title": "[Platform]: Footer Accordion - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7293",
+    "published_at": "2026-12-28T17:02:50.911Z"
+  },
+  {
+    "number": 7294,
+    "title": "[New Game]: Tramway Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7294",
+    "published_at": "2026-12-28T17:02:56.421Z"
+  },
+  {
+    "number": 7295,
+    "title": "[Interactive Lab]: State Machine Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7295",
+    "published_at": "2026-12-28T17:03:01.976Z"
+  },
+  {
+    "number": 7296,
+    "title": "[Platform]: Footer Accordion - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7296",
+    "published_at": "2026-12-28T17:03:07.575Z"
+  },
+  {
+    "number": 7297,
+    "title": "[New Game]: Tramway Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7297",
+    "published_at": "2026-12-28T17:03:13.202Z"
+  },
+  {
+    "number": 7298,
+    "title": "[Interactive Lab]: State Machine History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7298",
+    "published_at": "2026-12-28T17:03:18.718Z"
   }
 ]
