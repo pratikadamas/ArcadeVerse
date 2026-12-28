@@ -17920,5 +17920,65 @@
     "title": "[New Game]: Observatory Sluice Schedule",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7168",
     "published_at": "2026-12-28T15:34:41.635Z"
+  },
+  {
+    "number": 7169,
+    "title": "[Interactive Lab]: Keyboard Focus Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7169",
+    "published_at": "2026-12-28T15:42:19.042Z"
+  },
+  {
+    "number": 7170,
+    "title": "[Platform]: Leaderboard Table - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7170",
+    "published_at": "2026-12-28T15:42:24.567Z"
+  },
+  {
+    "number": 7171,
+    "title": "[New Game]: Observatory Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7171",
+    "published_at": "2026-12-28T15:42:30.099Z"
+  },
+  {
+    "number": 7172,
+    "title": "[Interactive Lab]: Keyboard Focus Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7172",
+    "published_at": "2026-12-28T15:42:35.576Z"
+  },
+  {
+    "number": 7173,
+    "title": "[Platform]: Leaderboard Table - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7173",
+    "published_at": "2026-12-28T15:42:41.084Z"
+  },
+  {
+    "number": 7174,
+    "title": "[New Game]: Observatory Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7174",
+    "published_at": "2026-12-28T15:42:46.691Z"
+  },
+  {
+    "number": 7175,
+    "title": "[Interactive Lab]: Keyboard Focus Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7175",
+    "published_at": "2026-12-28T15:42:52.439Z"
+  },
+  {
+    "number": 7176,
+    "title": "[Platform]: Leaderboard Table - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7176",
+    "published_at": "2026-12-28T15:42:57.900Z"
+  },
+  {
+    "number": 7177,
+    "title": "[New Game]: Observatory Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7177",
+    "published_at": "2026-12-28T15:43:03.456Z"
+  },
+  {
+    "number": 7178,
+    "title": "[Interactive Lab]: Keyboard Focus History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7178",
+    "published_at": "2026-12-28T15:43:08.961Z"
   }
 ]
