@@ -18580,5 +18580,65 @@
     "title": "[Platform]: Navbar Links - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7278",
     "published_at": "2026-12-28T16:43:12.401Z"
+  },
+  {
+    "number": 7279,
+    "title": "[New Game]: Tramway Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7279",
+    "published_at": "2026-12-28T16:52:22.087Z"
+  },
+  {
+    "number": 7280,
+    "title": "[Interactive Lab]: State Machine Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7280",
+    "published_at": "2026-12-28T16:52:27.755Z"
+  },
+  {
+    "number": 7281,
+    "title": "[Platform]: Footer Accordion - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7281",
+    "published_at": "2026-12-28T16:52:33.461Z"
+  },
+  {
+    "number": 7282,
+    "title": "[New Game]: Tramway Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7282",
+    "published_at": "2026-12-28T16:52:39.094Z"
+  },
+  {
+    "number": 7283,
+    "title": "[Interactive Lab]: State Machine Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7283",
+    "published_at": "2026-12-28T16:52:44.828Z"
+  },
+  {
+    "number": 7284,
+    "title": "[Platform]: Footer Accordion - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7284",
+    "published_at": "2026-12-28T16:52:50.545Z"
+  },
+  {
+    "number": 7285,
+    "title": "[New Game]: Tramway Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7285",
+    "published_at": "2026-12-28T16:52:56.103Z"
+  },
+  {
+    "number": 7286,
+    "title": "[Interactive Lab]: State Machine Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7286",
+    "published_at": "2026-12-28T16:53:01.705Z"
+  },
+  {
+    "number": 7287,
+    "title": "[Platform]: Footer Accordion - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7287",
+    "published_at": "2026-12-28T16:53:07.343Z"
+  },
+  {
+    "number": 7288,
+    "title": "[New Game]: Tramway Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7288",
+    "published_at": "2026-12-28T16:53:12.967Z"
   }
 ]
