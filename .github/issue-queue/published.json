@@ -17500,5 +17500,65 @@
     "title": "[Platform]: Search Bar - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7079",
     "published_at": "2026-12-28T09:12:51.484Z"
+  },
+  {
+    "number": 7080,
+    "title": "[New Game]: Conservatory Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7080",
+    "published_at": "2026-12-28T09:17:52.062Z"
+  },
+  {
+    "number": 7081,
+    "title": "[Interactive Lab]: Timing Curve Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7081",
+    "published_at": "2026-12-28T09:17:57.575Z"
+  },
+  {
+    "number": 7082,
+    "title": "[Platform]: Filter Chips - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7082",
+    "published_at": "2026-12-28T09:18:03.116Z"
+  },
+  {
+    "number": 7083,
+    "title": "[New Game]: Conservatory Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7083",
+    "published_at": "2026-12-28T09:18:08.575Z"
+  },
+  {
+    "number": 7084,
+    "title": "[Interactive Lab]: Timing Curve Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7084",
+    "published_at": "2026-12-28T09:18:14.032Z"
+  },
+  {
+    "number": 7085,
+    "title": "[Platform]: Filter Chips - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7085",
+    "published_at": "2026-12-28T09:18:19.487Z"
+  },
+  {
+    "number": 7086,
+    "title": "[New Game]: Conservatory Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7086",
+    "published_at": "2026-12-28T09:18:24.999Z"
+  },
+  {
+    "number": 7087,
+    "title": "[Interactive Lab]: Timing Curve Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7087",
+    "published_at": "2026-12-28T09:18:30.446Z"
+  },
+  {
+    "number": 7088,
+    "title": "[Platform]: Filter Chips - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7088",
+    "published_at": "2026-12-28T09:18:35.931Z"
+  },
+  {
+    "number": 7089,
+    "title": "[New Game]: Conservatory Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7089",
+    "published_at": "2026-12-28T09:18:41.464Z"
   }
 ]
