@@ -22,7 +22,7 @@ const OVERRIDES_FILE = path.join(__dirname, 'contributor-overrides.json');
 function loadContributorOverrides(filePath = OVERRIDES_FILE) {
   if (!fs.existsSync(filePath)) {
     console.warn(`[Notice] Contributor overrides file not found at ${filePath}. Proceeding with defaults.`);
-    return { profiles: {}, emailMap: {} };
+    return { profiles: {}, emailMap: {}, coreModules: [] };
   }
 
   try {
@@ -91,14 +91,30 @@ function loadContributorOverrides(filePath = OVERRIDES_FILE) {
       emailMap[email.trim().toLowerCase()] = userKey.trim().toLowerCase();
     }
 
-    return { profiles, emailMap };
+    const coreModules = data.coreModules === undefined ? [] : data.coreModules;
+    if (!Array.isArray(coreModules)) {
+      throw new Error('coreModules must be an array.');
+    }
+    for (const entry of coreModules) {
+      for (const field of ['slug', 'title', 'author', 'github']) {
+        if (!entry || typeof entry[field] !== 'string' || !entry[field].trim()) {
+          throw new Error(`Every coreModules entry needs a ${field} string.`);
+        }
+      }
+    }
+
+    return { profiles, emailMap, coreModules };
   } catch (err) {
     console.error(`[Error] Failed loading/validating contributor overrides from ${filePath}:`, err.message);
     process.exit(1);
   }
 }
 
-const { profiles: KNOWN_PROFILES, emailMap: EMAIL_MAP } = loadContributorOverrides();
+const {
+  profiles: KNOWN_PROFILES,
+  emailMap: EMAIL_MAP,
+  coreModules: CORE_MODULES
+} = loadContributorOverrides();
 
 /**
  * Contributor Username & Email Deduplication Engine (#686)
@@ -244,6 +260,17 @@ const deduplicator = new ContributorDeduplicator(KNOWN_PROFILES, EMAIL_MAP);
 
 function resolveCanonicalUser(rawIdentifier) {
   return deduplicator.resolve(rawIdentifier);
+}
+
+// Core modules live in assets/, not features/, so their authors are credited
+// from the coreModules list: one platform feature each, as a folder would be.
+function addCoreModuleCredits(modules, featuresByUser, userKeys) {
+  for (const entry of modules) {
+    const canonical = resolveCanonicalUser(entry.github);
+    if (!canonical || canonical.includes('bot')) continue;
+    featuresByUser.set(canonical, (featuresByUser.get(canonical) || 0) + 1);
+    userKeys.add(canonical);
+  }
 }
 
 function getGitCommitCounts() {
@@ -558,6 +585,8 @@ function buildRegistry() {
     featuresRegistry.sort((a, b) => a.title.localeCompare(b.title));
   }
 
+  addCoreModuleCredits(CORE_MODULES, featuresByUser, unifiedUserKeys);
+
   const contributorsRegistry = [];
 
   for (const key of unifiedUserKeys) {
@@ -637,6 +666,7 @@ if (typeof module !== 'undefined' && module.exports) {
     KNOWN_PROFILES,
     EMAIL_MAP,
     resolveCanonicalUser,
+    addCoreModuleCredits,
     buildRegistry
   };
 }

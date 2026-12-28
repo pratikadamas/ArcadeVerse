@@ -1,9 +1,0 @@
-{
-  "title": "Mobile Dock",
-  "category": "Tools",
-  "description": "Platform feature Mobile Dock migrated from assets/ into features/ (#5233).",
-  "author": "khushishah0307",
-  "github": "khushishah0307",
-  "target": "hub",
-  "enabled": true
-}

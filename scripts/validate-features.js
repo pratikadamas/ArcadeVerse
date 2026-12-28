@@ -12,6 +12,10 @@ const REQUIRED_FIELDS = ['title', 'category', 'description', 'author', 'github',
 const ALLOWED_FILES = new Set(['feature.json', 'feature.js', 'feature.css', 'feature.html', 'test.js']);
 const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 const CDN_RE = /https?:\/\/(?:cdn\.|unpkg\.com|fonts\.googleapis\.com|cdnjs\.)/i;
+// The loader never loads these slugs, so a folder using one would be dead code.
+const CORE_SLUGS = new Set(
+  require('./contributor-overrides.json').coreModules.map((entry) => entry.slug)
+);
 
 function validateFeatureFolder(folderPath) {
   const name = path.basename(folderPath);
@@ -19,6 +23,11 @@ function validateFeatureFolder(folderPath) {
 
   if (!/^[a-z0-9-]+_[A-Za-z0-9-]+$/.test(name)) {
     errors.push(`Folder name "${name}" must match <feature-slug>_<github-username>.`);
+  }
+
+  const slug = name.split('_')[0];
+  if (CORE_SLUGS.has(slug)) {
+    errors.push(`"${slug}" is a core module. Edit assets/js/${slug}.js instead of adding features/${name}.`);
   }
 
   const entries = fs.readdirSync(folderPath);
