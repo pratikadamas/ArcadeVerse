@@ -17980,5 +17980,65 @@
     "title": "[Interactive Lab]: Keyboard Focus History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7178",
     "published_at": "2026-12-28T15:43:08.961Z"
+  },
+  {
+    "number": 7179,
+    "title": "[Platform]: Leaderboard Table - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7179",
+    "published_at": "2026-12-28T15:51:28.073Z"
+  },
+  {
+    "number": 7180,
+    "title": "[New Game]: Observatory Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7180",
+    "published_at": "2026-12-28T15:51:33.599Z"
+  },
+  {
+    "number": 7181,
+    "title": "[Interactive Lab]: Keyboard Focus Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7181",
+    "published_at": "2026-12-28T15:51:39.139Z"
+  },
+  {
+    "number": 7182,
+    "title": "[Platform]: Leaderboard Table - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7182",
+    "published_at": "2026-12-28T15:51:44.679Z"
+  },
+  {
+    "number": 7183,
+    "title": "[New Game]: Observatory Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7183",
+    "published_at": "2026-12-28T15:51:50.198Z"
+  },
+  {
+    "number": 7184,
+    "title": "[Interactive Lab]: Keyboard Focus Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7184",
+    "published_at": "2026-12-28T15:51:55.707Z"
+  },
+  {
+    "number": 7185,
+    "title": "[Platform]: Leaderboard Table - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7185",
+    "published_at": "2026-12-28T15:52:01.202Z"
+  },
+  {
+    "number": 7186,
+    "title": "[New Game]: Observatory Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7186",
+    "published_at": "2026-12-28T15:52:06.775Z"
+  },
+  {
+    "number": 7187,
+    "title": "[Interactive Lab]: Keyboard Focus Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7187",
+    "published_at": "2026-12-28T15:52:12.265Z"
+  },
+  {
+    "number": 7188,
+    "title": "[Platform]: Leaderboard Table - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7188",
+    "published_at": "2026-12-28T15:52:17.866Z"
   }
 ]
