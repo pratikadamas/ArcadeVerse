@@ -10,7 +10,7 @@
   <div class="cw-app">
     <header class="cw-header">
       <div class="cw-brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="5" r="3"></circle>
           <line x1="12" y1="22" x2="12" y2="8"></line>
           <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
@@ -20,8 +20,23 @@
       <div class="cw-hud">
         <span id="cw-berth">Berth 1 / 12</span>
         <span id="cw-score">Score: 0</span>
-        <button id="cw-help-btn" class="cw-btn-icon" title="How to Play">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <span id="cw-time">Time: 00:00</span>
+        <button id="cw-pause-btn" class="cw-btn-sm" type="button" aria-pressed="false" aria-label="Pause (P)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14"></rect>
+            <rect x="14" y="5" width="4" height="14"></rect>
+          </svg>
+          Pause
+        </button>
+        <button id="cw-sound-btn" class="cw-btn-sm" type="button" aria-pressed="false" aria-label="Toggle sound (M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          </svg>
+          <span id="cw-sound-text">Sound on</span>
+        </button>
+        <button id="cw-help-btn" class="cw-btn-icon" type="button" title="How to Play (H)" aria-label="How to Play (H)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
             <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -31,31 +46,89 @@
     </header>
 
     <main class="cw-main">
-      <canvas id="cw-canvas" width="420" height="300"></canvas>
+      <canvas id="cw-canvas" width="420" height="300" role="img" aria-label="A ship held against the quay by a capstan hawser"></canvas>
       <section class="cw-controls">
         <div class="cw-panel">
           <div class="cw-panel-title" id="cw-berth-name">Slipway 1 (Tide: 1.5 kn)</div>
           <div class="cw-stat">Capstan Wraps: <span id="cw-wraps-val">2</span> turns</div>
-          <input type="range" id="cw-wraps" min="1" max="5" step="1" value="2">
+          <input type="range" id="cw-wraps" min="1" max="5" step="1" value="2" aria-label="Capstan wraps">
           <div class="cw-stat">Hold Force: <span id="cw-hold-val">0</span> kN</div>
           <div class="cw-stat">Tidal Load: <span id="cw-load-val">0</span> kN (Max Hawser: 180 kN)</div>
-          <button id="cw-warp-btn" class="cw-btn cw-btn-primary">Warp &amp; Berth Ship</button>
+          <button id="cw-warp-btn" class="cw-btn cw-btn-primary" type="button">Warp &amp; Berth Ship</button>
+          <button id="cw-restart-btn" class="cw-btn" type="button">Restart</button>
           <div class="cw-status" id="cw-status">Add capstan wraps so Hold Force &gt;= Tidal Load without snapping.</div>
+          <div class="cw-status" id="cw-stats-line"></div>
         </div>
       </section>
     </main>
   </div>
 
-  <div class="cw-modal" id="cw-help-modal" hidden>
+  <div id="cw-sr-status" class="cw-sr-only" role="status" aria-live="polite"></div>
+
+  <div class="cw-modal" id="cw-overlay-start" role="dialog" aria-modal="true" aria-labelledby="cw-start-title" hidden>
     <div class="cw-modal-card">
+      <div class="cw-modal-head"><h2 id="cw-start-title">Capstan Warp</h2></div>
+      <div class="cw-modal-body">
+        <p>Choose enough capstan wraps that the hold force beats the tidal load, then warp the ship onto each of 12 berths.</p>
+        <p class="cw-hint">Keys: <kbd>Up</kbd> <kbd>Down</kbd> wraps, <kbd>W</kbd> warp, <kbd>P</kbd> pause, <kbd>H</kbd> help.</p>
+      </div>
+      <div class="cw-actions">
+        <button id="cw-start-btn" class="cw-btn cw-btn-primary" type="button" data-autofocus>Start Run</button>
+        <button id="cw-start-help-btn" class="cw-btn" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cw-modal" id="cw-overlay-pause" role="dialog" aria-modal="true" aria-labelledby="cw-pause-title" hidden>
+    <div class="cw-modal-card">
+      <div class="cw-modal-head"><h2 id="cw-pause-title">Paused</h2></div>
+      <div class="cw-modal-body">
+        <p>The tide, clock and sound are frozen. Resume continues exactly where you stopped.</p>
+      </div>
+      <div class="cw-actions">
+        <button id="cw-resume-btn" class="cw-btn cw-btn-primary" type="button" data-autofocus>Resume</button>
+        <button id="cw-pause-restart-btn" class="cw-btn" type="button">Restart Run</button>
+        <button id="cw-pause-help-btn" class="cw-btn" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cw-modal" id="cw-help-modal" role="dialog" aria-modal="true" aria-labelledby="cw-help-title" hidden>
+    <div class="cw-modal-card cw-wide">
       <div class="cw-modal-head">
-        <h2>How to Play - Capstan Warp</h2>
-        <button id="cw-close-help" class="cw-btn-icon">x</button>
+        <h2 id="cw-help-title">How to Play - Capstan Warp</h2>
+        <button id="cw-close-help" class="cw-btn" type="button" aria-label="Close How to Play" data-autofocus>Close</button>
       </div>
       <div class="cw-modal-body">
         <p>1. Each capstan rope turn multiplies holding friction exponentially via the <strong>Euler-Eytelwein</strong> equation.</p>
         <p>2. Adjust <strong>Capstan Wraps</strong> so Hold Force meets or exceeds the Tidal Load.</p>
         <p>3. Click <strong>Warp &amp; Berth Ship</strong> across 12 slipway &amp; storm-berth maneuvers!</p>
+        <h3>Scoring</h3>
+        <p>+150 for every berth secured. A streak counts berths in a row without a failed warp. Secure all 12 berths to finish the run.</p>
+        <h3>Controls legend</h3>
+        <div class="cw-legend-wrap">
+          <table class="cw-legend">
+            <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer</th><th scope="col">Touch</th></tr></thead>
+            <tbody id="cw-legend-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cw-modal" id="cw-overlay-over" role="dialog" aria-modal="true" aria-labelledby="cw-over-title" hidden>
+    <div class="cw-modal-card">
+      <div class="cw-modal-head"><h2 id="cw-over-title">All Berths Secured</h2></div>
+      <dl class="cw-result-grid">
+        <dt>Score</dt><dd id="cw-over-score">0</dd>
+        <dt>Time</dt><dd id="cw-over-time">00:00</dd>
+        <dt>Berths secured</dt><dd id="cw-over-berths">0 / 12</dd>
+        <dt>Best score</dt><dd id="cw-over-best">0</dd>
+      </dl>
+      <p id="cw-over-note" class="cw-hint"></p>
+      <div class="cw-actions">
+        <button id="cw-again-btn" class="cw-btn cw-btn-primary" type="button" data-autofocus>Play Again</button>
+        <button id="cw-over-help-btn" class="cw-btn" type="button">How to Play</button>
       </div>
     </div>
   </div>
