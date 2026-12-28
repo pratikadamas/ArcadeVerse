@@ -18520,5 +18520,65 @@
     "title": "[Interactive Lab]: Regex Token History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7268",
     "published_at": "2026-12-28T16:32:16.255Z"
+  },
+  {
+    "number": 7269,
+    "title": "[Platform]: Navbar Links - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7269",
+    "published_at": "2026-12-28T16:42:22.550Z"
+  },
+  {
+    "number": 7270,
+    "title": "[New Game]: Postroom Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7270",
+    "published_at": "2026-12-28T16:42:28.122Z"
+  },
+  {
+    "number": 7271,
+    "title": "[Interactive Lab]: Regex Token Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7271",
+    "published_at": "2026-12-28T16:42:33.562Z"
+  },
+  {
+    "number": 7272,
+    "title": "[Platform]: Navbar Links - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7272",
+    "published_at": "2026-12-28T16:42:39.035Z"
+  },
+  {
+    "number": 7273,
+    "title": "[New Game]: Postroom Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7273",
+    "published_at": "2026-12-28T16:42:44.578Z"
+  },
+  {
+    "number": 7274,
+    "title": "[Interactive Lab]: Regex Token Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7274",
+    "published_at": "2026-12-28T16:42:50.084Z"
+  },
+  {
+    "number": 7275,
+    "title": "[Platform]: Navbar Links - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7275",
+    "published_at": "2026-12-28T16:42:55.647Z"
+  },
+  {
+    "number": 7276,
+    "title": "[New Game]: Postroom Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7276",
+    "published_at": "2026-12-28T16:43:01.309Z"
+  },
+  {
+    "number": 7277,
+    "title": "[Interactive Lab]: Regex Token Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7277",
+    "published_at": "2026-12-28T16:43:06.846Z"
+  },
+  {
+    "number": 7278,
+    "title": "[Platform]: Navbar Links - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7278",
+    "published_at": "2026-12-28T16:43:12.401Z"
   }
 ]
