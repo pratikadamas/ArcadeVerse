@@ -359,65 +359,164 @@
     },
 
     /**
-     * Atomic Storage Transactions (#1624)
-     * Executes multi-key write callback in memory and commits atomically.
-     * Discards all staged changes and rolls back to original state on any failure.
+     * Atomic Storage Transactions (#1624, hardened for #6424)
+     * Uses a single Map of staged set/delete operations for accurate read-your-writes,
+     * delete-then-set / set-then-delete ordering, and key-scoped differential rollback
+     * without calling self.clear().
      * @param {Function} fn - Transaction callback: fn(tx)
      * @returns {boolean} true on success, false on rollback
      */
     transaction: function (fn) {
       if (typeof fn !== "function") return false;
-      var backup = this.getAll();
-      var stagedMutations = Object.create(null);
-      var stagedDeletions = [];
+      var ops = new Map();
       var self = this;
 
       var tx = {
-        setItem: function (k, v) { stagedMutations[k] = String(v); },
-        removeItem: function (k) { stagedDeletions.push(k); },
+        setItem: function (k, v) {
+          ops.set(String(k), { op: "set", value: String(v) });
+        },
+        removeItem: function (k) {
+          ops.set(String(k), { op: "delete" });
+        },
         getItem: function (k) {
-          if (stagedMutations[k] !== undefined) return stagedMutations[k];
-          return self.getItem(k);
+          var key = String(k);
+          if (ops.has(key)) {
+            var entry = ops.get(key);
+            return entry.op === "delete" ? null : entry.value;
+          }
+          return self.getItem(key);
         }
       };
 
+      var undoLog = [];
       try {
         fn(tx);
-        // Commit staged mutations atomically
-        for (var k in stagedMutations) {
-          var ok = self.setItem(k, stagedMutations[k]);
-          if (!ok) throw new Error("Write failed for key: " + k);
-        }
-        for (var i = 0; i < stagedDeletions.length; i++) {
-          self.removeItem(stagedDeletions[i]);
-        }
+        // Apply each unique key operation once while recording exact prior state
+        ops.forEach(function (entry, key) {
+          var prevVal = self.getItem(key);
+          var hadKey = prevVal !== null;
+          if (entry.op === "set") {
+            var ok = self.setItem(key, entry.value);
+            if (!ok) throw new Error("Write failed for key: " + key);
+          } else {
+            self.removeItem(key);
+          }
+          undoLog.push({ key: key, hadKey: hadKey, prevVal: prevVal });
+        });
         return true;
       } catch (err) {
-        console.warn("[ArcadeStorage] Transaction failed, rolling back to backup state:", err);
-        try {
-          self.clear();
-          for (var bk in backup) {
-            if (Object.prototype.hasOwnProperty.call(backup, bk)) {
-              self.setItem(bk, backup[bk]);
+        console.warn("[ArcadeStorage] Transaction failed, rolling back touched keys:", err);
+        for (var i = undoLog.length - 1; i >= 0; i--) {
+          var item = undoLog[i];
+          try {
+            if (item.hadKey) {
+              self.setItem(item.key, item.prevVal);
+            } else {
+              self.removeItem(item.key);
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
         return false;
       }
     },
 
     /**
-     * Internal HMAC-SHA256 checksum calculation
+     * Constant-time string comparison to avoid timing leaks on signature verification (#6424)
+     */
+    _constantTimeEqual: function (a, b) {
+      if (typeof a !== "string" || typeof b !== "string") return false;
+      if (a.length !== b.length) return false;
+      var diff = 0;
+      for (var i = 0; i < a.length; i++) {
+        diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      }
+      return diff === 0;
+    },
+
+    /**
+     * Synchronous legacy checksum (non-cryptographic; kept for v1 backward compatibility).
+     * For real cryptographic integrity use computeDigestAsync / computeHmacAsync (#6424).
      */
     computeChecksum: function (payloadString, salt) {
       var dataToHash = (salt || "av_vault_salt_2026_") + ":" + String(payloadString);
-      var hash = 0;
+      var h1 = 0x811c9dc5;
+      var h2 = 0x9e3779b1;
       for (var i = 0; i < dataToHash.length; i++) {
-        var char = dataToHash.charCodeAt(i);
-        hash = ((hash << 5) - hash) + char;
-        hash |= 0;
+        var ch = dataToHash.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch + i;
+        h2 = Math.imul(h2, 0x85ebca6b);
       }
-      return "hmac_" + Math.abs(hash).toString(16) + "_" + dataToHash.length;
+      return "legacy_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0") + "_" + dataToHash.length;
+    },
+
+    _getSubtleCrypto: function () {
+      try {
+        if (typeof globalThis !== "undefined" && globalThis.crypto && globalThis.crypto.subtle) {
+          return globalThis.crypto.subtle;
+        }
+      } catch (_) {}
+      return null;
+    },
+
+    _bytesToHex: function (buffer) {
+      var bytes = new Uint8Array(buffer);
+      var out = "";
+      for (var i = 0; i < bytes.length; i++) {
+        out += bytes[i].toString(16).padStart(2, "0");
+      }
+      return out;
+    },
+
+    /**
+     * Standards-based Web Crypto SHA-256 digest (#6424)
+     */
+    computeDigestAsync: function (payloadString) {
+      var subtle = this._getSubtleCrypto();
+      if (!subtle || typeof TextEncoder === "undefined") {
+        return Promise.reject(new Error("Web Crypto subtle.digest unavailable"));
+      }
+      var data = new TextEncoder().encode(String(payloadString));
+      var self = this;
+      return subtle.digest("SHA-256", data).then(function (buf) {
+        return self._bytesToHex(buf);
+      });
+    },
+
+    /**
+     * Standards-based Web Crypto HMAC-SHA256 signature (#6424)
+     */
+    computeHmacAsync: function (payloadString, secretKey) {
+      var subtle = this._getSubtleCrypto();
+      if (!subtle || typeof TextEncoder === "undefined") {
+        return Promise.reject(new Error("Web Crypto subtle.sign unavailable"));
+      }
+      if (typeof secretKey !== "string" || !secretKey) {
+        return Promise.reject(new Error("Non-empty secretKey is required for HMAC-SHA256"));
+      }
+      var enc = new TextEncoder();
+      var self = this;
+      return subtle.importKey(
+        "raw",
+        enc.encode(secretKey),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      ).then(function (cryptoKey) {
+        return subtle.sign("HMAC", cryptoKey, enc.encode(String(payloadString)));
+      }).then(function (sigBuf) {
+        return self._bytesToHex(sigBuf);
+      });
+    },
+
+    _canonicalizeStateString: function (rawData) {
+      var sorted = {};
+      var keys = Object.keys(rawData || {}).sort();
+      for (var i = 0; i < keys.length; i++) {
+        sorted[keys[i]] = rawData[keys[i]];
+      }
+      return JSON.stringify(sorted);
     },
 
     /**
@@ -482,12 +581,91 @@
     },
 
     /**
-     * Exports save state signed with cryptographic HMAC checksum
+     * Exports signed save state using Web Crypto SHA-256 or HMAC-SHA256 (#6424)
+     */
+    exportSignedStateAsync: function (options) {
+      options = options || {};
+      var rawData = this.getAll();
+      var dataString = this._canonicalizeStateString(rawData);
+      var isCompressed = false;
+
+      if (options.compress) {
+        dataString = this._compressPayload(dataString);
+        isCompressed = true;
+      }
+
+      var timestamp = Date.now();
+      var payloadToSign = detectedGameId + ":" + timestamp + ":" + dataString;
+      var hasSecret = typeof options.secretKey === "string" && options.secretKey.length > 0;
+      var algorithm = hasSecret ? "HMAC-SHA256" : "SHA-256";
+      var digestPromise = hasSecret
+        ? this.computeHmacAsync(payloadToSign, options.secretKey)
+        : this.computeDigestAsync(payloadToSign);
+
+      return digestPromise.then(function (sig) {
+        return {
+          schemaVersion: 2,
+          algorithm: algorithm,
+          gameId: detectedGameId,
+          exportedAt: new Date(timestamp).toISOString(),
+          timestamp: timestamp,
+          compressed: isCompressed,
+          payload: dataString,
+          signature: sig
+        };
+      });
+    },
+
+    /**
+     * Imports and verifies Web Crypto v2 signed save state (#6424)
+     */
+    importSignedStateAsync: function (snapshot, options) {
+      options = options || {};
+      if (!snapshot || typeof snapshot !== "object" || !snapshot.payload || !snapshot.signature) {
+        return Promise.resolve({ success: false, error: "INVALID_FORMAT", restored: 0 });
+      }
+      var self = this;
+      var gameId = snapshot.gameId || detectedGameId;
+      var payloadToVerify = gameId + ":" + snapshot.timestamp + ":" + snapshot.payload;
+      var algo = snapshot.algorithm || "SHA-256";
+      var verifyPromise;
+      if (algo === "HMAC-SHA256") {
+        if (typeof options.secretKey !== "string" || !options.secretKey) {
+          return Promise.resolve({ success: false, error: "MISSING_SECRET_KEY", restored: 0 });
+        }
+        verifyPromise = this.computeHmacAsync(payloadToVerify, options.secretKey);
+      } else if (algo === "SHA-256") {
+        verifyPromise = this.computeDigestAsync(payloadToVerify);
+      } else {
+        return Promise.resolve({ success: false, error: "UNSUPPORTED_ALGORITHM", restored: 0 });
+      }
+
+      return verifyPromise.then(function (expectedSig) {
+        if (!self._constantTimeEqual(snapshot.signature, expectedSig)) {
+          return { success: false, error: "INVALID_SIGNATURE", restored: 0 };
+        }
+        var jsonString = snapshot.payload;
+        if (snapshot.compressed) {
+          jsonString = self._decompressPayload(jsonString);
+        }
+        var data;
+        try {
+          data = JSON.parse(jsonString);
+        } catch (_) {
+          return { success: false, error: "PARSE_ERROR", restored: 0 };
+        }
+        var count = self.importGameState({ gameId: gameId, data: data });
+        return { success: true, restored: count, schemaVersion: snapshot.schemaVersion || 2, algorithm: algo };
+      });
+    },
+
+    /**
+     * Legacy synchronous export (schemaVersion 1; prefer exportSignedStateAsync)
      */
     exportSignedState: function (options) {
       options = options || {};
       var rawData = this.getAll();
-      var dataString = JSON.stringify(rawData);
+      var dataString = this._canonicalizeStateString(rawData);
       var isCompressed = false;
 
       if (options.compress) {
@@ -500,6 +678,8 @@
       var sig = this.computeChecksum(payloadToSign, options.salt);
 
       return {
+        schemaVersion: 1,
+        algorithm: "legacy-fnv64",
         gameId: detectedGameId,
         exportedAt: new Date(timestamp).toISOString(),
         timestamp: timestamp,
@@ -510,7 +690,7 @@
     },
 
     /**
-     * Imports signed save state with cryptographic tamper verification
+     * Legacy synchronous import with constant-time check
      */
     importSignedState: function (snapshot, options) {
       options = options || {};
@@ -522,7 +702,7 @@
       var payloadToVerify = gameId + ":" + snapshot.timestamp + ":" + snapshot.payload;
       var expectedSig = this.computeChecksum(payloadToVerify, options.salt);
 
-      if (snapshot.signature !== expectedSig) {
+      if (!this._constantTimeEqual(snapshot.signature, expectedSig)) {
         return { success: false, error: "INVALID_SIGNATURE", restored: 0 };
       }
 
@@ -539,7 +719,7 @@
       }
 
       var count = this.importGameState({ gameId: gameId, data: data });
-      return { success: true, restored: count };
+      return { success: true, restored: count, legacy: true };
     },
 
     /**
