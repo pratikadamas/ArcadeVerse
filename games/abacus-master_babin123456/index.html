@@ -24,10 +24,20 @@
       <div class="hud">
         <div class="stat"><span class="label">Wave</span><span id="hud-wave" class="value">1</span></div>
         <div class="stat"><span class="label">Score</span><span id="hud-score" class="value">0</span></div>
+        <div class="stat"><span class="label">Best</span><span id="hud-best" class="value">0</span></div>
         <div class="stat"><span class="label">Time</span><span id="hud-time" class="value">60s</span></div>
         <div class="stat"><span class="label">Soroban</span><span id="hud-val" class="value">0</span></div>
         <button id="btn-mode" class="btn secondary" type="button">Mode: Timed</button>
-        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-pause" class="btn secondary has-icon" type="button" aria-pressed="false" aria-keyshortcuts="P Escape">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <span>Pause</span>
+        </button>
+        <button id="btn-mute" class="btn secondary has-icon" type="button" aria-pressed="false" aria-label="Sound on. Press to mute" aria-keyshortcuts="M">
+          <svg class="btn-icon icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+          <svg class="btn-icon icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="m16 9 5 6M21 9l-5 6" /></svg>
+          <span>Sound</span>
+        </button>
+        <button id="btn-help" class="btn secondary" type="button" aria-keyshortcuts="H">How to Play</button>
       </div>
     </header>
 
@@ -37,10 +47,10 @@
           <span class="prompt-label">Target Expression:</span>
           <strong id="target-expr" class="target-expr">14 + 28 = ?</strong>
         </div>
-        <div id="carry-hint" class="carry-hint">Complement Hint: Flick beads toward the center reckoning bar.</div>
+        <div id="carry-hint" class="carry-hint" role="status" aria-live="polite">Complement Hint: Flick beads toward the center reckoning bar.</div>
       </section>
 
-      <section id="soroban-board" class="soroban-board" aria-label="7-column Japanese Soroban"></section>
+      <section id="soroban-board" class="soroban-board" role="group" aria-label="7-column Japanese Soroban"></section>
 
       <div class="actions-row">
         <button id="btn-clear" class="btn secondary" type="button">Clear Beads</button>
@@ -49,11 +59,52 @@
     </main>
   </div>
 
-  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-content">
+  <div id="start-overlay" class="modal" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal-content" tabindex="-1">
+      <h2 id="start-title">Abacus Master</h2>
+      <p class="modal-lead">Set each soroban column so the beads add up to the target expression. Solve waves before the timer runs out, or switch to Zen mode for untimed practice.</p>
+      <p id="start-stats" class="modal-stats"></p>
+      <p id="storage-note" class="modal-note" role="status" hidden></p>
+      <div class="btn-row">
+        <button id="btn-start" class="btn primary" type="button" data-autofocus>Start Game</button>
+        <button id="btn-start-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-overlay" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title" aria-hidden="true">
+    <div class="modal-content" tabindex="-1">
+      <h2 id="pause-title">Paused</h2>
+      <p class="modal-lead">The countdown, feedback cooldowns and sound are frozen. Resuming continues from the exact same second.</p>
+      <div class="field">
+        <label for="volume-range">Master volume <output id="volume-out" for="volume-range">100%</output></label>
+        <input id="volume-range" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <div class="btn-row">
+        <button id="btn-resume" class="btn primary" type="button" data-autofocus>Resume</button>
+        <button id="btn-pause-restart" class="btn secondary" type="button">Restart</button>
+        <button id="btn-pause-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="over-overlay" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="over-title" aria-hidden="true">
+    <div class="modal-content" tabindex="-1">
+      <h2 id="over-title">Time Up</h2>
+      <p id="over-summary" class="modal-lead"></p>
+      <div class="btn-row">
+        <button id="btn-over-restart" class="btn primary" type="button" data-autofocus>Play Again</button>
+        <button id="btn-over-zen" class="btn secondary" type="button">Continue in Zen</button>
+        <button id="btn-over-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-hidden="true">
+    <div class="modal-content" tabindex="-1">
       <div class="modal-header">
-        <h2>How to Play — Abacus Master</h2>
-        <button id="btn-close-help" class="btn secondary" type="button">Close</button>
+        <h2 id="help-title">How to Play — Abacus Master</h2>
+        <button id="btn-close-help" class="btn secondary" type="button" data-autofocus>Close</button>
       </div>
       <div class="modal-body">
         <ul>
@@ -61,7 +112,24 @@
           <li><strong>Earth Beads (Bottom):</strong> Each bead is worth <strong>1</strong> unit when slid up to the center bar.</li>
           <li><strong>7 Columns:</strong> From right to left: 1s, 10s, 100s, 1,000s, 10,000s, 100,000s, 1,000,000s.</li>
           <li><strong>Timed vs. Zen:</strong> Solve expressions before the timer expires, or switch to Zen mode for untimed practice.</li>
+          <li><strong>Scoring:</strong> An exact match scores 100 points times the current wave, starts the next wave and adds 8 seconds (up to a 90 second cap). A wrong answer tells you how far off the beads are and resets your streak.</li>
+          <li><strong>Saved stats:</strong> Best score, best wave, best streak, runs completed and your sound setting are stored in this browser.</li>
         </ul>
+        <table class="legend">
+          <caption>Controls legend (keys light up as you press them)</caption>
+          <thead><tr><th scope="col">Input</th><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Keyboard</th><td><kbd>Tab</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Move between beads and buttons</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>Flip the focused bead or press a button</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="p">P</kbd> <kbd data-key="Escape">Esc</kbd></td><td>Pause or resume (Esc also closes this guide)</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="r">R</kbd></td><td>Restart the run instantly</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="h">H</kbd></td><td>Open or close this guide</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="m">M</kbd></td><td>Mute or unmute sound</td></tr>
+            <tr><th scope="row">Mouse</th><td>Click</td><td>Flip a bead, then press Submit Answer</td></tr>
+            <tr><th scope="row">Touch</th><td>Tap</td><td>Flip a bead; use the top bar buttons to pause, mute or open help. No swipe gestures are needed.</td></tr>
+          </tbody>
+        </table>
+        <p class="modal-note">The game pauses by itself when this tab or frame loses focus.</p>
       </div>
     </div>
   </div>
