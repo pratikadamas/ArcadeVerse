@@ -18880,5 +18880,65 @@
     "title": "[Interactive Lab]: Binary Bitmask History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7328",
     "published_at": "2026-12-28T17:33:14.846Z"
+  },
+  {
+    "number": 7329,
+    "title": "[Platform]: Favorites Shelf - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7329",
+    "published_at": "2026-12-28T17:42:46.826Z"
+  },
+  {
+    "number": 7330,
+    "title": "[New Game]: Botanist Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7330",
+    "published_at": "2026-12-28T17:42:52.516Z"
+  },
+  {
+    "number": 7331,
+    "title": "[Interactive Lab]: Binary Bitmask Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7331",
+    "published_at": "2026-12-28T17:42:58.191Z"
+  },
+  {
+    "number": 7332,
+    "title": "[Platform]: Favorites Shelf - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7332",
+    "published_at": "2026-12-28T17:43:03.838Z"
+  },
+  {
+    "number": 7333,
+    "title": "[New Game]: Botanist Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7333",
+    "published_at": "2026-12-28T17:43:09.566Z"
+  },
+  {
+    "number": 7334,
+    "title": "[Interactive Lab]: Binary Bitmask Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7334",
+    "published_at": "2026-12-28T17:43:15.257Z"
+  },
+  {
+    "number": 7335,
+    "title": "[Platform]: Favorites Shelf - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7335",
+    "published_at": "2026-12-28T17:43:20.921Z"
+  },
+  {
+    "number": 7336,
+    "title": "[New Game]: Botanist Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7336",
+    "published_at": "2026-12-28T17:43:26.482Z"
+  },
+  {
+    "number": 7337,
+    "title": "[Interactive Lab]: Binary Bitmask Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7337",
+    "published_at": "2026-12-28T17:43:32.071Z"
+  },
+  {
+    "number": 7338,
+    "title": "[Platform]: Favorites Shelf - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7338",
+    "published_at": "2026-12-28T17:43:37.736Z"
   }
 ]
