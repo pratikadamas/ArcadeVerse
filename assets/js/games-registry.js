@@ -232,6 +232,28 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "alphabet-receipt-swap_mistu7debnath",
+    "title": "Alphabet Receipt Swap",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Decode two connected encrypted shopping receipts by discovering alphabet substitutions and recovering hidden quantities.",
+    "author": "Manisha Debnath",
+    "github": "mistu7debnath",
+    "role": "Arcade Developer",
+    "path": "games/alphabet-receipt-swap_mistu7debnath/index.html",
+    "tags": [
+      "puzzle",
+      "word",
+      "logic",
+      "receipt",
+      "NSOC26"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-27"
+  },
+  {
     "id": "altimeter-aneroid_Babin123456",
     "title": "Altimeter Aneroid",
     "category": "Simulation",
@@ -2287,6 +2309,26 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": false
+  },
+  {
+    "id": "clock-face-inversion-recall_joitapaul",
+    "title": "Clock Face Inversion Recall",
+    "category": "Puzzle",
+    "lucideIcon": "clock",
+    "description": "Memorize a sequence of clock hand positions, then replay each tick at its left-right mirrored position after the dial reverses.",
+    "author": "Joita Paul",
+    "github": "joitapaul",
+    "role": "Arcade Developer",
+    "path": "games/clock-face-inversion-recall_joitapaul/index.html",
+    "tags": [
+      "Puzzle",
+      "Memory",
+      "NSOC26"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-27"
   },
   {
     "id": "clockwork-archer_Babin123456",
@@ -6147,6 +6189,28 @@ const GAMES_REGISTRY = [
     "featured": true,
     "difficulty": "All Skill Levels",
     "releaseDate": "2026-11-08"
+  },
+  {
+    "id": "kitchen-trivet-turns_mistu7debnath",
+    "title": "Kitchen Trivet Turns",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Flip four visual kitchen trivets at offset timing intervals in this coordination-based puzzle game. Master each station, match the timing presets, and progress through increasingly challenging rounds.",
+    "author": "Manisha Debnath",
+    "github": "mistu7debnath",
+    "role": "Arcade Developer",
+    "path": "games/kitchen-trivet-turns_mistu7debnath/index.html",
+    "tags": [
+      "Puzzle",
+      "Timing",
+      "Kitchen",
+      "Coordination",
+      "NSOC26"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-27"
   },
   {
     "id": "kite-reel_babin123456",
@@ -11619,6 +11683,26 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tea-table-boarding_joitapaul",
+    "title": "Tea Table Boarding",
+    "category": "Strategy",
+    "lucideIcon": "users",
+    "description": "Serve alternating paid guest rows one tea size per turn, keeping each queue in order as the evening service grows busier.",
+    "author": "Joita Paul",
+    "github": "joitapaul",
+    "role": "Arcade Developer",
+    "path": "games/tea-table-boarding_joitapaul/index.html",
+    "tags": [
+      "Strategy",
+      "Queue Management",
+      "NSOC26"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-27"
+  },
+  {
     "id": "tectonic-shift",
     "title": "Tectonic Shift",
     "category": "Strategy",
@@ -15640,7 +15724,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1773,
+    "commits": 1778,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
@@ -16331,8 +16415,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "joitapaul",
     "avatarInitial": "J",
     "role": "Active Contributor (NSOC '26)",
-    "commits": 31,
-    "gamesCount": 19,
+    "commits": 33,
+    "gamesCount": 21,
     "mechanicsBonus": 0,
     "platformPRs": 1,
     "qualityPRs": 1,
@@ -16341,6 +16425,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Astro Courier",
       "Cipher Garden",
       "Circuit Breaker",
+      "Clock Face Inversion Recall",
       "Deep Signal: Subsea Rescue",
       "Fossil Frontiers: Dig Site Puzzle",
       "Gridlock Escape",
@@ -16356,6 +16441,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Prism Pulse: Laser Labyrinth",
       "Pumpkin Express: Haunted Rails",
       "Quantum Pinball: Reactor Run",
+      "Tea Table Boarding",
       "Tidal Tunnels"
     ]
   },
@@ -16364,14 +16450,15 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "mistu7debnath",
     "avatarInitial": "M",
     "role": "Contributor (NSOC '26)",
-    "commits": 32,
-    "gamesCount": 18,
+    "commits": 34,
+    "gamesCount": 20,
     "mechanicsBonus": 1,
     "platformPRs": 0,
     "qualityPRs": 0,
     "bonusPts": 0,
     "contributions": [
       "Abbreviation Garden",
+      "Alphabet Receipt Swap",
       "Bubble Pop: Bubble Burst Arena",
       "Cyber Runner: Neon Rush",
       "Deep Sea Explorer",
@@ -16380,6 +16467,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Flappy Cyber Jet",
       "Fruit Fury",
       "Kingdom Maker",
+      "Kitchen Trivet Turns",
       "Lost in the Mini Jungle",
       "Moonlight Lighthouse",
       "Neon Blaster",
