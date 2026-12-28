@@ -18100,5 +18100,65 @@
     "title": "[New Game]: Foundry Sluice Schedule",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7198",
     "published_at": "2026-12-28T15:58:35.618Z"
+  },
+  {
+    "number": 7199,
+    "title": "[Interactive Lab]: Audio Envelope Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7199",
+    "published_at": "2026-12-28T16:02:18.309Z"
+  },
+  {
+    "number": 7200,
+    "title": "[Platform]: Theme Switcher - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7200",
+    "published_at": "2026-12-28T16:02:24.157Z"
+  },
+  {
+    "number": 7201,
+    "title": "[New Game]: Foundry Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7201",
+    "published_at": "2026-12-28T16:02:29.679Z"
+  },
+  {
+    "number": 7202,
+    "title": "[Interactive Lab]: Audio Envelope Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7202",
+    "published_at": "2026-12-28T16:02:35.266Z"
+  },
+  {
+    "number": 7203,
+    "title": "[Platform]: Theme Switcher - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7203",
+    "published_at": "2026-12-28T16:02:40.863Z"
+  },
+  {
+    "number": 7204,
+    "title": "[New Game]: Foundry Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7204",
+    "published_at": "2026-12-28T16:02:46.439Z"
+  },
+  {
+    "number": 7205,
+    "title": "[Interactive Lab]: Audio Envelope Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7205",
+    "published_at": "2026-12-28T16:02:51.978Z"
+  },
+  {
+    "number": 7206,
+    "title": "[Platform]: Theme Switcher - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7206",
+    "published_at": "2026-12-28T16:02:57.596Z"
+  },
+  {
+    "number": 7207,
+    "title": "[New Game]: Foundry Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7207",
+    "published_at": "2026-12-28T16:03:03.185Z"
+  },
+  {
+    "number": 7208,
+    "title": "[Interactive Lab]: Audio Envelope History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7208",
+    "published_at": "2026-12-28T16:03:09.097Z"
   }
 ]
