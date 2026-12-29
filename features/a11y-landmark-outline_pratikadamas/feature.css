@@ -1,0 +1,96 @@
+.alo-panel {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+  max-width: 460px;
+}
+
+[data-theme="light"] .alo-panel {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.alo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.alo-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.alo-refresh,
+.alo-jump {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+[data-theme="light"] .alo-refresh,
+[data-theme="light"] .alo-jump {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.alo-diag {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-bottom: 10px;
+}
+
+.alo-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alo-sub {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.alo-h2 { margin-left: 10px; }
+.alo-h3 { margin-left: 20px; }
+.alo-h4 { margin-left: 30px; }
+
+.alo-none {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+@media (forced-colors: active) {
+  .alo-panel,
+  .alo-refresh,
+  .alo-jump {
+    border: 1px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alo-refresh,
+  .alo-jump {
+    transition: none;
+  }
+}
