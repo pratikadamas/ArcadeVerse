@@ -1,0 +1,14 @@
+{
+  "title": "Paper Drawer Symbols",
+  "category": "puzzle",
+  "lucideIcon": "archive",
+  "description": "Restore three short paper symbol lists after their desk drawers rotate independently. Empty drawers stay valid clues and never reveal stale symbols.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "puzzle", "memory", "logic", "deduction"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
