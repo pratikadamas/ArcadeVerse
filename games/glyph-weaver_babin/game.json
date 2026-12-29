@@ -2,7 +2,7 @@
   "id": "glyph-weaver_your-name",
   "name": "Glyph Weaver",
   "description": "Turn-based runic spell-grid and elemental conduit chain tactics.",
-  "category": "tactics",
+  "category": "Strategy",
   "version": "1.0.0",
   "author": "Babin Bid",
   "controls": {
