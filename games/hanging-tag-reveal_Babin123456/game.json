@@ -1,0 +1,14 @@
+{
+  "title": "Hanging Tag Reveal",
+  "category": "puzzle",
+  "lucideIcon": "tag",
+  "description": "Memorize labels dangling from hidden rail clips, then reconstruct each tag using only its paper texture and clip position — even when multiple tags share the same texture.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "puzzle", "memory", "texture", "matching"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
