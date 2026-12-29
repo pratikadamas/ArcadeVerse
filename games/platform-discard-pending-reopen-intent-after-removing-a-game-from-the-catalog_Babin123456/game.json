@@ -1,0 +1,19 @@
+{
+  "title": "[Platform]: Discard pending reopen intent after removing a game from the catalog",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Platform]: Discard pending reopen intent after removing a game from the catalog.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
