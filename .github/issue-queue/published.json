@@ -19000,5 +19000,65 @@
     "title": "[New Game]: Cartography Sluice Schedule",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7362",
     "published_at": "2026-12-28T17:53:17.396Z"
+  },
+  {
+    "number": 7802,
+    "title": "[Interactive Lab]: Box Model Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7802",
+    "published_at": "2026-12-29T01:16:16.009Z"
+  },
+  {
+    "number": 7803,
+    "title": "[Platform]: Recently Played - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7803",
+    "published_at": "2026-12-29T01:16:21.519Z"
+  },
+  {
+    "number": 7804,
+    "title": "[New Game]: Cartography Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7804",
+    "published_at": "2026-12-29T01:16:27.011Z"
+  },
+  {
+    "number": 7805,
+    "title": "[Interactive Lab]: Box Model Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7805",
+    "published_at": "2026-12-29T01:16:32.521Z"
+  },
+  {
+    "number": 7806,
+    "title": "[Platform]: Recently Played - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7806",
+    "published_at": "2026-12-29T01:16:38.028Z"
+  },
+  {
+    "number": 7807,
+    "title": "[New Game]: Cartography Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7807",
+    "published_at": "2026-12-29T01:16:43.494Z"
+  },
+  {
+    "number": 7808,
+    "title": "[Interactive Lab]: Box Model Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7808",
+    "published_at": "2026-12-29T01:16:49.017Z"
+  },
+  {
+    "number": 7809,
+    "title": "[Platform]: Recently Played - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7809",
+    "published_at": "2026-12-29T01:16:54.659Z"
+  },
+  {
+    "number": 7810,
+    "title": "[New Game]: Cartography Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7810",
+    "published_at": "2026-12-29T01:17:00.135Z"
+  },
+  {
+    "number": 7811,
+    "title": "[Interactive Lab]: Box Model History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7811",
+    "published_at": "2026-12-29T01:17:05.636Z"
   }
 ]
