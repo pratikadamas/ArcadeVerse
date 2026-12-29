@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Market Bellows Rhythm</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>BRASS LANE / SMITHY</header>
+      <h1>Market Bellows Rhythm</h1>
+      <output id="ledger"></output>
+      <section aria-label="Forge temperature">
+        <div id="dial"><div id="needle"></div></div>
+        <div id="temp"></div>
+      </section>
+      <div id="row" aria-label="Beat queue"></div>
+      <progress
+        max="1"
+        value="0"
+        aria-label="Time remaining on beat"
+      ></progress>
+      <h2 id="cue" aria-live="polite"></h2>
+      <div id="pumps">
+        <button id="a">A · Left</button><button id="d">D · Right</button>
+      </div>
+      <p id="result"></p>
+      <nav>
+        <button id="help">How to play (H)</button
+        ><button id="pause">Pause (P)</button
+        ><button id="restart">Restart (R)</button>
+      </nav>
+      <dialog>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <button id="go"></button>
+      </dialog>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: radial-gradient(ellipse at bottom, #652a20, #1b161e 74%);
+  color: #ffe9c9;
+  font: 16px system-ui;
+  margin: 0;
+  min-height: 100vh;
+}
+main {
+  max-width: 600px;
+  padding: 16px;
+  margin: auto;
+  text-align: center;
+}
+header {
+  color: #ffb980;
+  font: 700 12px monospace;
+  letter-spacing: 4px;
+}
+h1 {
+  font: 700 clamp(22px, 6vw, 36px) Georgia;
+  margin: 6px;
+}
+#ledger {
+  display: block;
+  font: 15px monospace;
+  color: #fddbac;
+}
+section {
+  margin: 24px auto;
+}
+#dial {
+  height: 35px;
+  border: 4px solid #b68453;
+  border-radius: 8px;
+  background: linear-gradient(
+    to right,
+    #574456 0 35%,
+    #52c0a5 35% 65%,
+    #dd4b22 65%
+  );
+  position: relative;
+}
+#needle {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 5px;
+  background: white;
+  box-shadow: 0 0 6px black;
+  transform: translateX(-50%);
+}
+#temp {
+  font-weight: bold;
+  margin-top: 8px;
+}
+#row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  min-height: 60px;
+}
+#row span {
+  border: 2px solid #8a6451;
+  border-radius: 8px;
+  min-width: 17%;
+  display: grid;
+  place-items: center;
+  font: bold 17px monospace;
+  color: #bfa999;
+}
+#row span:first-child {
+  background: #ffb16d;
+  color: #211721;
+  border-color: #ffe5a5;
+}
+progress {
+  width: 100%;
+  height: 15px;
+  accent-color: #ffb16d;
+  margin: 10px 0;
+}
+h2 {
+  margin: 6px;
+  font-size: 21px;
+}
+#pumps,
+nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+button {
+  background: #372830;
+  color: #ffe4c5;
+  border: 1px solid #a77558;
+  border-radius: 9px;
+  padding: 10px;
+  cursor: pointer;
+  font: bold 14px system-ui;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+#pumps button {
+  width: 45%;
+  padding: 34px 0;
+  font: bold 22px Georgia;
+  background: repeating-linear-gradient(#713829 0 10px, #562d29 10px 15px);
+  border: 5px solid #c58648;
+  border-radius: 38% 38% 12px 12px;
+  box-shadow: 0 6px #321c1e;
+}
+#pumps button[aria-pressed="true"] {
+  transform: translateY(5px);
+  border-color: #69e1c4;
+  box-shadow: none;
+}
+button:focus-visible {
+  outline: 3px solid #ffe373;
+  outline-offset: 2px;
+}
+button:hover {
+  filter: brightness(1.16);
+}
+#result {
+  min-height: 2.5em;
+}
+dialog {
+  color: #ffe4c5;
+  background: #302129;
+  border: 2px solid #dd955a;
+  border-radius: 10px;
+  max-width: min(94vw, 430px);
+  padding: 24px;
+}
+#text {
+  white-space: pre-line;
+  line-height: 1.5;
+}
+#go {
+  background: #ffb16d;
+  color: #201224;
+}
+dialog::backdrop {
+  background: #160f18e6;
+}
+@media (max-height: 590px) {
+  main {
+    padding: 5px;
+  }
+  section {
+    margin: 10px 0;
+  }
+  #pumps button {
+    padding: 18px 0;
+  }
+  #result {
+    margin: 4px;
+  }
+  header {
+    display: none;
+  }
+}
