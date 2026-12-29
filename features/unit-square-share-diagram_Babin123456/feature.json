@@ -1,0 +1,14 @@
+{
+  "name": "Unit Square Share Diagram",
+  "slug": "unit-square-share-diagram",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Unit Square Share Diagram.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
