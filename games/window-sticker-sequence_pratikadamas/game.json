@@ -1,0 +1,20 @@
+{
+  "title": "Window Sticker Sequence",
+  "category": "Puzzle",
+  "lucideIcon": "sparkles",
+  "description": "Remember the window sticker order, then place each sticker in sequence as their colors slowly shift.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "memory",
+    "puzzle",
+    "sequence",
+    "accessibility"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}
