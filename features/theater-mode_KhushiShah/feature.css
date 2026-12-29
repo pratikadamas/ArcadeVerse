@@ -60,16 +60,32 @@
   overflow: hidden;
 }
 
+button.theater-mode-btn.theater-active,
 .theater-mode-btn.theater-active {
-  color: #ffb000 !important;
-  border-color: rgba(255, 176, 0, 0.55) !important;
-  box-shadow: 0 0 14px rgba(255, 176, 0, 0.35) !important;
+  --av-accent-primary: #ffb000;
+  color: var(--av-accent-primary);
+  border-color: rgba(255, 176, 0, 0.55);
+  box-shadow: 0 0 14px rgba(255, 176, 0, 0.35);
+}
+
+.theater-mode-btn:focus-visible {
+  outline: 3px solid var(--av-focus-ring, #38bdf8);
+  outline-offset: 2px;
 }
 
 /* Reduced motion: disable transitions */
+@media (prefers-reduced-motion: reduce) {
+  #theater-overlay,
+  .theater-spotlight {
+    transition: none;
+  }
+}
+
 html.a11y-reduced-motion #theater-overlay,
-html.a11y-reduced-motion .theater-spotlight {
-  transition: none !important;
+html.a11y-reduced-motion .theater-spotlight,
+body.arcade-reduced-motion #theater-overlay,
+body.arcade-reduced-motion .theater-spotlight {
+  transition: none;
 }
 
 /* Light theme adaptation */
@@ -81,10 +97,19 @@ html.a11y-reduced-motion .theater-spotlight {
   );
 }
 
+[data-theme="light"] button.theater-mode-btn.theater-active,
 [data-theme="light"] .theater-mode-btn.theater-active {
-  color: #b45309 !important;
-  border-color: rgba(180, 83, 9, 0.55) !important;
-  box-shadow: 0 0 10px rgba(180, 83, 9, 0.25) !important;
+  --av-accent-primary: #b45309;
+  color: var(--av-accent-primary);
+  border-color: rgba(180, 83, 9, 0.55);
+  box-shadow: 0 0 10px rgba(180, 83, 9, 0.25);
+}
+
+@media (forced-colors: active) {
+  .theater-mode-btn:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* Mobile spotlight sizing to prevent horizontal overflow */
