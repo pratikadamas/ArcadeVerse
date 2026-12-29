@@ -1,0 +1,19 @@
+{
+  "title": "Cartography Chime Echo Match",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Reproduce multi-beat rhythmic chime patterns using keyboard keys with visual pulse feedback for mute play.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
