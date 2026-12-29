@@ -1,0 +1,25 @@
+.hts-tilt-target {
+  transform-style: preserve-3d;
+  transition: transform 0.16s ease-out;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .hts-tilt-target {
+    transform: none !important;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+html.a11y-reduced-motion .hts-tilt-target,
+body.arcade-reduced-motion .hts-tilt-target {
+  transform: none !important;
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  .hts-tilt-target {
+    forced-color-adjust: auto;
+  }
+}
