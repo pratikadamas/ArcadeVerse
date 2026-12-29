@@ -1,0 +1,14 @@
+{
+  "title": "Market Beacon Watch",
+  "description": "Watch the rotating lighthouse signals over the night market and replay the harbor schedule from memory.",
+  "category": "Puzzle",
+  "lucideIcon": "radio",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "stars": 0,
+  "featured": false,
+  "tags": ["NSOC26", "puzzle", "watch"],
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
