@@ -1,0 +1,14 @@
+{
+  "name": "State Machine Error Recovery Simulator",
+  "slug": "state-machine-error-recovery-simulator",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for State Machine Error Recovery Simulator.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
