@@ -1,0 +1,14 @@
+{
+  "name": "Print Crop Stretch Viewer",
+  "slug": "print-crop-stretch-viewer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Print Crop Stretch Viewer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
