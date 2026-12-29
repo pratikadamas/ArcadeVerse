@@ -19240,5 +19240,65 @@
     "title": "[Interactive Lab]: Date Range History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7841",
     "published_at": "2026-12-29T02:12:03.560Z"
+  },
+  {
+    "number": 7842,
+    "title": "[Platform]: Playlist Drawer - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7842",
+    "published_at": "2026-12-29T02:19:37.616Z"
+  },
+  {
+    "number": 7843,
+    "title": "[New Game]: Bookbindery Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7843",
+    "published_at": "2026-12-29T02:19:43.207Z"
+  },
+  {
+    "number": 7844,
+    "title": "[Interactive Lab]: Date Range Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7844",
+    "published_at": "2026-12-29T02:19:48.771Z"
+  },
+  {
+    "number": 7845,
+    "title": "[Platform]: Playlist Drawer - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7845",
+    "published_at": "2026-12-29T02:19:54.367Z"
+  },
+  {
+    "number": 7846,
+    "title": "[New Game]: Bookbindery Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7846",
+    "published_at": "2026-12-29T02:19:59.913Z"
+  },
+  {
+    "number": 7847,
+    "title": "[Interactive Lab]: Date Range Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7847",
+    "published_at": "2026-12-29T02:20:05.551Z"
+  },
+  {
+    "number": 7848,
+    "title": "[Platform]: Playlist Drawer - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7848",
+    "published_at": "2026-12-29T02:20:11.127Z"
+  },
+  {
+    "number": 7849,
+    "title": "[New Game]: Bookbindery Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7849",
+    "published_at": "2026-12-29T02:20:16.704Z"
+  },
+  {
+    "number": 7850,
+    "title": "[Interactive Lab]: Date Range Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7850",
+    "published_at": "2026-12-29T02:20:22.357Z"
+  },
+  {
+    "number": 7851,
+    "title": "[Platform]: Playlist Drawer - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7851",
+    "published_at": "2026-12-29T02:20:27.961Z"
   }
 ]
