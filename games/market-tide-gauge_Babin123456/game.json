@@ -1,0 +1,14 @@
+{
+  "title": "Market Tide Gauge",
+  "description": "Plan crossings over stepped tidal sills, clear blocked passages and moor bright channel buoys before the flood recedes.",
+  "category": "Puzzle",
+  "lucideIcon": "waves",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "stars": 0,
+  "featured": false,
+  "tags": ["NSOC26", "puzzle", "gauge"],
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

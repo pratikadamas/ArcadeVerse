@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Market Tide Gauge</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>PORT AUTHORITY / EAST QUAY</div>
+        <h1>Market Tide Gauge</h1>
+        <output id="pay"></output>
+      </header>
+      <section id="forecast" aria-label="Tide forecast"></section>
+      <svg
+        viewBox="0 0 640 300"
+        role="img"
+        aria-label="Buoy position and stepped sill heights"
+        id="sea"
+      ></svg>
+      <div id="pilot" aria-live="polite"></div>
+      <nav>
+        <button id="cast">Cross (C)</button
+        ><button id="lift">Clear sill (L)</button
+        ><button id="wait">Wait (W)</button>
+      </nav>
+      <footer>
+        <button id="manual">How to play (H)</button
+        ><button id="stop">Pause (P)</button
+        ><button id="reset">Restart (R)</button>
+      </footer>
+      <dialog>
+        <h2></h2>
+        <p></p>
+        <form method="dialog"><button id="resume">Continue</button></form>
+      </dialog>
+    </main>
+  </body>
+</html>

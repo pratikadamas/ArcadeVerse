@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #081d32;
+  color: #e7f8ff;
+  font: 16px/1.45 system-ui;
+}
+main {
+  margin: auto;
+  width: min(94%, 680px);
+  padding: 3vh 0;
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 16px;
+}
+header div {
+  grid-column: 1/-1;
+  letter-spacing: 3px;
+  font: bold 11px monospace;
+  color: #7bdee2;
+}
+h1 {
+  margin: 4px 0 0;
+  font: 600 clamp(20px, 5vw, 34px) Georgia;
+}
+output {
+  font: 14px monospace;
+  color: #ffcb79;
+  white-space: pre-line;
+  text-align: right;
+}
+#forecast {
+  display: flex;
+  gap: 3px;
+  align-items: end;
+  height: 94px;
+  border-bottom: 2px solid #5bbac0;
+}
+#forecast span {
+  background: #245977;
+  flex: 1;
+  text-align: center;
+  font: 14px monospace;
+  padding: 3px 0;
+  border-radius: 5px 5px 0 0;
+}
+#forecast .past {
+  opacity: 0.45;
+}
+#forecast .next {
+  color: #092b41;
+  background: #ffcf77;
+  font-weight: bold;
+}
+svg {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 14px;
+  background: #b5e2e4;
+}
+#pilot {
+  padding: 12px 0;
+  min-height: 5em;
+  text-align: center;
+  white-space: pre-line;
+}
+nav,
+footer {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+}
+button {
+  background: #b3f3e8;
+  color: #102c45;
+  border: 0;
+  border-radius: 6px;
+  font: bold 15px system-ui;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 7px 10px;
+}
+nav button {
+  flex: 1;
+}
+#cast {
+  background: #ffcf77;
+}
+footer {
+  margin-top: 12px;
+}
+footer button {
+  color: #bde9f6;
+  background: transparent;
+  border: 1px solid #39637c;
+  font-size: 13px;
+}
+button:hover {
+  filter: brightness(1.2);
+}
+button:focus-visible {
+  outline: 3px solid #f27954;
+  outline-offset: 2px;
+}
+dialog {
+  max-width: min(92%, 440px);
+  background: #11314a;
+  border: 1px solid #96dbd6;
+  border-radius: 12px;
+  padding: 22px;
+  color: inherit;
+}
+dialog p {
+  white-space: pre-line;
+}
+dialog::backdrop {
+  background: #061830db;
+}
+@media (max-height: 600px) {
+  main {
+    padding: 3px 0;
+    width: min(96%, 500px);
+  }
+  #forecast {
+    height: 56px;
+  }
+  #forecast span {
+    max-height: 100%;
+  }
+  header {
+    margin-bottom: 4px;
+  }
+  #pilot {
+    padding: 4px 0;
+    min-height: 3em;
+  }
+  footer {
+    margin-top: 5px;
+  }
+}
