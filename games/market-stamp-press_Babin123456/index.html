@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Market Stamp Press</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <article>
+      <header>
+        <small>Printmakers' Row</small>
+        <h1>Market Stamp Press</h1>
+        <div id="batch"></div>
+      </header>
+      <main>
+        <section aria-label="Ink block carousel">
+          <div id="rotor"></div>
+          <div class="controls">
+            <button id="ccw">Left</button><button id="strike">Stamp</button
+            ><button id="cw">Right</button>
+          </div>
+        </section>
+        <section>
+          <h2>Customer proof</h2>
+          <div id="order"></div>
+          <h2>Your impressions</h2>
+          <div id="paper"></div>
+          <p id="feedback" role="status"></p>
+          <button id="lift">Clear last (U)</button
+          ><button id="ship">Deliver (D)</button>
+        </section>
+      </main>
+      <footer>
+        <button id="guide">How to play (H)</button
+        ><button id="hold">Pause (P)</button
+        ><button id="reset">Restart (R)</button>
+      </footer>
+      <dialog>
+        <form method="dialog">
+          <h2 id="headline"></h2>
+          <p id="copy"></p>
+          <button id="proceed">Continue</button>
+        </form>
+      </dialog>
+    </article>
+  </body>
+</html>
