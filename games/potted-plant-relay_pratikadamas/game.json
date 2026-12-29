@@ -1,0 +1,14 @@
+{
+  "title": "Potted Plant Relay",
+  "category": "Arcade",
+  "lucideIcon": "sprout",
+  "description": "Players on two input zones trade pots through staggered opening slots.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "timing", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}
