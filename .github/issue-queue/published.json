@@ -19060,5 +19060,65 @@
     "title": "[Interactive Lab]: Box Model History Stack Explorer",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7811",
     "published_at": "2026-12-29T01:17:05.636Z"
+  },
+  {
+    "number": 7812,
+    "title": "[Platform]: Recently Played - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7812",
+    "published_at": "2026-12-29T01:32:22.645Z"
+  },
+  {
+    "number": 7813,
+    "title": "[New Game]: Cartography Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7813",
+    "published_at": "2026-12-29T01:32:28.282Z"
+  },
+  {
+    "number": 7814,
+    "title": "[Interactive Lab]: Box Model Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7814",
+    "published_at": "2026-12-29T01:32:33.927Z"
+  },
+  {
+    "number": 7815,
+    "title": "[Platform]: Recently Played - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7815",
+    "published_at": "2026-12-29T01:32:39.529Z"
+  },
+  {
+    "number": 7816,
+    "title": "[New Game]: Cartography Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7816",
+    "published_at": "2026-12-29T01:32:45.199Z"
+  },
+  {
+    "number": 7817,
+    "title": "[Interactive Lab]: Box Model Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7817",
+    "published_at": "2026-12-29T01:32:50.850Z"
+  },
+  {
+    "number": 7818,
+    "title": "[Platform]: Recently Played - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7818",
+    "published_at": "2026-12-29T01:32:56.647Z"
+  },
+  {
+    "number": 7819,
+    "title": "[New Game]: Cartography Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7819",
+    "published_at": "2026-12-29T01:33:02.541Z"
+  },
+  {
+    "number": 7820,
+    "title": "[Interactive Lab]: Box Model Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7820",
+    "published_at": "2026-12-29T01:33:08.289Z"
+  },
+  {
+    "number": 7821,
+    "title": "[Platform]: Recently Played - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7821",
+    "published_at": "2026-12-29T01:33:14.079Z"
   }
 ]
