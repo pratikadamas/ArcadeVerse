@@ -1,0 +1,14 @@
+{
+  "name": "Minimum Purchase Step Chart",
+  "slug": "minimum-purchase-step-chart",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Minimum Purchase Step Chart.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
