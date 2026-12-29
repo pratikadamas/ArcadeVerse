@@ -1,0 +1,14 @@
+{
+  "name": "Sequence Streak Matrix",
+  "slug": "sequence-streak-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Sequence Streak Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
