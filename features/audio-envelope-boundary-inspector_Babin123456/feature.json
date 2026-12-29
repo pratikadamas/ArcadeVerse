@@ -1,0 +1,14 @@
+{
+  "name": "Audio Envelope Boundary Inspector",
+  "slug": "audio-envelope-boundary-inspector",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Audio Envelope Boundary Inspector.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
