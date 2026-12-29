@@ -19480,5 +19480,65 @@
     "title": "[Platform]: Tag Autocomplete - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7881",
     "published_at": "2026-12-29T03:14:28.281Z"
+  },
+  {
+    "number": 7883,
+    "title": "[New Game]: Aqueduct Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7883",
+    "published_at": "2026-12-29T13:11:19.213Z"
+  },
+  {
+    "number": 7884,
+    "title": "[Interactive Lab]: ARIA Live Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7884",
+    "published_at": "2026-12-29T13:11:25.416Z"
+  },
+  {
+    "number": 7885,
+    "title": "[Platform]: Mobile Dock - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7885",
+    "published_at": "2026-12-29T13:11:31.584Z"
+  },
+  {
+    "number": 7886,
+    "title": "[New Game]: Aqueduct Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7886",
+    "published_at": "2026-12-29T13:11:37.732Z"
+  },
+  {
+    "number": 7887,
+    "title": "[Interactive Lab]: ARIA Live Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7887",
+    "published_at": "2026-12-29T13:11:43.918Z"
+  },
+  {
+    "number": 7888,
+    "title": "[Platform]: Mobile Dock - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7888",
+    "published_at": "2026-12-29T13:11:50.394Z"
+  },
+  {
+    "number": 7889,
+    "title": "[New Game]: Aqueduct Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7889",
+    "published_at": "2026-12-29T13:11:56.659Z"
+  },
+  {
+    "number": 7890,
+    "title": "[Interactive Lab]: ARIA Live Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7890",
+    "published_at": "2026-12-29T13:12:02.841Z"
+  },
+  {
+    "number": 7891,
+    "title": "[Platform]: Mobile Dock - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7891",
+    "published_at": "2026-12-29T13:12:09.208Z"
+  },
+  {
+    "number": 7892,
+    "title": "[New Game]: Aqueduct Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7892",
+    "published_at": "2026-12-29T13:12:16.255Z"
   }
 ]
