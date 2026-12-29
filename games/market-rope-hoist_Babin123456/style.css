@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #092e32;
+  color: #fff4d1;
+  font: 15px/1.4 system-ui;
+}
+main {
+  width: min(96vw, 640px);
+  margin: auto;
+  padding: 10px 0;
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+header div {
+  grid-column: 1/-1;
+  font: bold 11px monospace;
+  letter-spacing: 3px;
+  color: #7edac3;
+}
+h1 {
+  font: bold clamp(18px, 4vw, 30px) Georgia;
+  margin: 5px 0;
+}
+output {
+  font: bold 13px monospace;
+  text-align: right;
+  white-space: pre-line;
+}
+canvas {
+  width: 100%;
+  display: block;
+  border-radius: 12px 12px 0 0;
+}
+.manifest {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #14494a;
+  border-bottom: 2px solid #78b7a0;
+}
+section {
+  padding: 8px;
+  text-align: center;
+  white-space: pre-line;
+  font-size: clamp(12px, 3vw, 15px);
+}
+section + section {
+  border-left: 1px solid #73a89a;
+}
+#log {
+  min-height: 2.8em;
+  margin: 6px;
+  text-align: center;
+  color: #ffe09c;
+}
+.levers,
+footer {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+button {
+  font: 600 14px system-ui;
+  min-height: 42px;
+  border: none;
+  border-radius: 7px;
+  padding: 8px;
+  color: #143638;
+  background: #ffd884;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.levers button {
+  flex: 1 1 90px;
+  box-shadow: 0 3px #bd8543;
+}
+button:hover {
+  background: #ffefc7;
+}
+button:focus-visible {
+  outline: 3px solid #f88a68;
+  outline-offset: 2px;
+}
+footer {
+  margin-top: 12px;
+}
+footer button {
+  background: transparent;
+  color: #a4e9d8;
+  border: 1px solid #508583;
+  font-size: 12px;
+}
+footer button:hover {
+  background: #154b4e;
+}
+dialog {
+  color: #0c3535;
+  background: #fff3d2;
+  border: 0;
+  border-radius: 12px;
+  max-width: min(92%, 420px);
+  padding: 22px;
+}
+dialog button {
+  background: #16615e;
+  color: white;
+}
+dialog button:hover {
+  background: #13413e;
+}
+dialog::backdrop {
+  background: #052626db;
+}
+#notes {
+  white-space: pre-line;
+}
+h2 {
+  margin: 0;
+}
+@media (max-height: 650px) {
+  main {
+    width: min(98vw, max(330px, 80vh));
+  }
+  header div {
+    display: none;
+  }
+  button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  section {
+    padding: 4px;
+  }
+  #log {
+    font-size: 13px;
+  }
+}

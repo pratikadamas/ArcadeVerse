@@ -1,0 +1,14 @@
+{
+  "title": "Market Rope Hoist",
+  "description": "Manage two pulleys on the market wharf and damp swinging loads for five soft landings.",
+  "category": "Puzzle",
+  "lucideIcon": "box",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "stars": 0,
+  "featured": false,
+  "tags": ["NSOC26", "puzzle", "hoist"],
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

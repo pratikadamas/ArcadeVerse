@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Market Rope Hoist</title>
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>WHARF 04 / GOODS IN</div>
+        <h1>Market Rope Hoist</h1>
+        <output id="tally"></output>
+      </header>
+      <canvas
+        width="640"
+        height="390"
+        aria-label="Twin crate hoists and their receiving decks"
+      ></canvas>
+      <div class="manifest">
+        <section id="port"></section>
+        <section id="starboard"></section>
+      </div>
+      <p role="status" id="log"></p>
+      <div class="levers">
+        <button data-cmd="a">A · Left down</button
+        ><button data-cmd="s">S · Both down</button
+        ><button data-cmd="d">D · Right down</button
+        ><button data-cmd="w">W · Wait</button
+        ><button data-cmd="l">L · Land</button>
+      </div>
+      <footer>
+        <button data-cmd="h">How to play (H)</button
+        ><button data-cmd="p">Pause (P)</button
+        ><button data-cmd="r">Restart (R)</button>
+      </footer>
+      <dialog>
+        <h2></h2>
+        <p id="notes"></p>
+        <button id="accept"></button>
+      </dialog>
+    </main>
+  </body>
+</html>
