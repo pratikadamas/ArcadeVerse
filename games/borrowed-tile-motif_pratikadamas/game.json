@@ -1,0 +1,21 @@
+{
+  "title": "Borrowed Tile Motif",
+  "category": "Puzzle",
+  "lucideIcon": "grid",
+  "description": "Spot the single small change between successive quilt motifs while one retained reference tile stays fixed.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "memory",
+    "puzzle",
+    "observation",
+    "quilt"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}
+
