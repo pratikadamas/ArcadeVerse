@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step Reorder Table Drill</title>
+  <link rel="stylesheet" href="feature.css">
+</head>
+<body class="srt-demo">
+  <main>
+    <h1>Step Reorder Table Drill</h1>
+    <p>Move a step by keyboard and see where focus should stay and what should be announced.</p>
+    <div id="demo"></div>
+  </main>
+  <script src="feature.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      window.ArcadeStepReorderTableDrill.init(document.getElementById('demo'));
+    }());
+  </script>
+</body>
+</html>
