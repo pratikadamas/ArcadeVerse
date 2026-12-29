@@ -1,0 +1,14 @@
+{
+  "name": "Box Model Boundary Inspector",
+  "slug": "box-model-boundary-inspector",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Box Model Boundary Inspector.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
