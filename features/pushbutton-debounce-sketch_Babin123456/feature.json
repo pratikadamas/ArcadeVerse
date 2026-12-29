@@ -1,0 +1,14 @@
+{
+  "name": "Pushbutton Debounce Sketch",
+  "slug": "pushbutton-debounce-sketch",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Pushbutton Debounce Sketch.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
