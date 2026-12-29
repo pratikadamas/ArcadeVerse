@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Drawer Pair</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wdp-shell">
+    <header class="wdp-hud">
+      <div class="wdp-brand">
+        <svg class="wdp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>
+        <h1>Workshop Drawer Pair</h1>
+      </div>
+      <div class="wdp-stats">
+        <div class="wdp-stat"><span>Score</span><strong id="wdp-score">0</strong></div>
+        <div class="wdp-stat"><span>Level</span><strong id="wdp-level">1</strong></div>
+        <div class="wdp-stat"><span>Target</span><strong id="wdp-target">BOLT</strong></div>
+        <div class="wdp-stat"><span>Lives</span><strong id="wdp-lives">3</strong></div>
+      </div>
+      <div class="wdp-actions">
+        <button type="button" id="wdp-pause-btn" class="wdp-btn">Pause</button>
+        <button type="button" id="wdp-restart-btn" class="wdp-btn">Restart</button>
+        <button type="button" id="wdp-help-btn" class="wdp-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="wdp-stage-wrap">
+      <canvas id="wdp-canvas" width="760" height="420" aria-label="Workshop Drawer Pair rotary tray"></canvas>
+      <div class="wdp-touch-bar">
+        <div class="wdp-pad">
+          <span>P1 Rotate Tray (A / D)</span>
+          <div class="wdp-pad-btns">
+            <button type="button" class="wdp-btn" data-p="1" data-act="ccw">Rotate CCW</button>
+            <button type="button" class="wdp-btn" data-p="1" data-act="cw">Rotate CW</button>
+          </div>
+        </div>
+        <div class="wdp-pad">
+          <span>P2 Select Part (Left/Right + Enter)</span>
+          <div class="wdp-pad-btns">
+            <button type="button" class="wdp-btn" data-p="2" data-act="prev">Prev</button>
+            <button type="button" class="wdp-btn" data-p="2" data-act="next">Next</button>
+            <button type="button" class="wdp-btn wdp-btn-primary" data-p="2" data-act="pick">Pick</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="wdp-modal" class="wdp-modal" role="dialog" aria-modal="true" aria-labelledby="wdp-modal-title" hidden>
+      <div class="wdp-modal-card">
+        <h2 id="wdp-modal-title">How to Play</h2>
+        <p>One partner rotates the workshop parts tray while the second partner selects matching parts as they emerge into the inspection window.</p>
+        <ul>
+          <li><strong>Player 1 (Tray):</strong> Press <kbd>A</kbd> / <kbd>D</kbd> to rotate the tray counter-clockwise or clockwise.</li>
+          <li><strong>Player 2 (Selector):</strong> Press <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> to aim at a slot and <kbd>Enter</kbd> (or <kbd>Space</kbd>) to pick the matching part.</li>
+          <li><strong>Credit Rule:</strong> Selected matching parts stay permanently credited even if the tray reverses direction!</li>
+        </ul>
+        <button type="button" id="wdp-close-help" class="wdp-btn wdp-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
