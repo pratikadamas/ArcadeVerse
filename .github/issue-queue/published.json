@@ -19360,5 +19360,65 @@
     "title": "[New Game]: Lantern Sluice Schedule",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7861",
     "published_at": "2026-12-29T02:58:46.067Z"
+  },
+  {
+    "number": 7862,
+    "title": "[Interactive Lab]: URL Query Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7862",
+    "published_at": "2026-12-29T03:03:58.967Z"
+  },
+  {
+    "number": 7863,
+    "title": "[Platform]: Tag Autocomplete - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7863",
+    "published_at": "2026-12-29T03:04:04.415Z"
+  },
+  {
+    "number": 7864,
+    "title": "[New Game]: Lantern Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7864",
+    "published_at": "2026-12-29T03:04:09.886Z"
+  },
+  {
+    "number": 7865,
+    "title": "[Interactive Lab]: URL Query Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7865",
+    "published_at": "2026-12-29T03:04:15.369Z"
+  },
+  {
+    "number": 7866,
+    "title": "[Platform]: Tag Autocomplete - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7866",
+    "published_at": "2026-12-29T03:04:20.878Z"
+  },
+  {
+    "number": 7867,
+    "title": "[New Game]: Lantern Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7867",
+    "published_at": "2026-12-29T03:04:26.365Z"
+  },
+  {
+    "number": 7868,
+    "title": "[Interactive Lab]: URL Query Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7868",
+    "published_at": "2026-12-29T03:04:31.879Z"
+  },
+  {
+    "number": 7869,
+    "title": "[Platform]: Tag Autocomplete - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7869",
+    "published_at": "2026-12-29T03:04:37.358Z"
+  },
+  {
+    "number": 7870,
+    "title": "[New Game]: Lantern Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7870",
+    "published_at": "2026-12-29T03:04:42.909Z"
+  },
+  {
+    "number": 7871,
+    "title": "[Interactive Lab]: URL Query History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7871",
+    "published_at": "2026-12-29T03:04:48.433Z"
   }
 ]
