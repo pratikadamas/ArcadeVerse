@@ -19180,5 +19180,65 @@
     "title": "[New Game]: Bookbindery Sluice Schedule",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7831",
     "published_at": "2026-12-29T01:43:12.498Z"
+  },
+  {
+    "number": 7832,
+    "title": "[Interactive Lab]: Date Range Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7832",
+    "published_at": "2026-12-29T02:11:13.804Z"
+  },
+  {
+    "number": 7833,
+    "title": "[Platform]: Playlist Drawer - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7833",
+    "published_at": "2026-12-29T02:11:19.329Z"
+  },
+  {
+    "number": 7834,
+    "title": "[New Game]: Bookbindery Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7834",
+    "published_at": "2026-12-29T02:11:24.833Z"
+  },
+  {
+    "number": 7835,
+    "title": "[Interactive Lab]: Date Range Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7835",
+    "published_at": "2026-12-29T02:11:30.358Z"
+  },
+  {
+    "number": 7836,
+    "title": "[Platform]: Playlist Drawer - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7836",
+    "published_at": "2026-12-29T02:11:35.892Z"
+  },
+  {
+    "number": 7837,
+    "title": "[New Game]: Bookbindery Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7837",
+    "published_at": "2026-12-29T02:11:41.336Z"
+  },
+  {
+    "number": 7838,
+    "title": "[Interactive Lab]: Date Range Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7838",
+    "published_at": "2026-12-29T02:11:46.851Z"
+  },
+  {
+    "number": 7839,
+    "title": "[Platform]: Playlist Drawer - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7839",
+    "published_at": "2026-12-29T02:11:52.377Z"
+  },
+  {
+    "number": 7840,
+    "title": "[New Game]: Bookbindery Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7840",
+    "published_at": "2026-12-29T02:11:57.897Z"
+  },
+  {
+    "number": 7841,
+    "title": "[Interactive Lab]: Date Range History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7841",
+    "published_at": "2026-12-29T02:12:03.560Z"
   }
 ]
