@@ -1,0 +1,12 @@
+{
+  "id": "smooth-height-collapse_Babin123456",
+  "name": "Smooth Height Collapse Animator",
+  "description": "Smooth height auto-collapse and expand animator using scrollHeight locking",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}
