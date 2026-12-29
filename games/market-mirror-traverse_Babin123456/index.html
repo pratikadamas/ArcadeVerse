@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Market Mirror Traverse</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>Night bazaar / Lantern guild</span>
+        <h1>Market Mirror Traverse</h1>
+      </header>
+      <section class="ledger" aria-label="Round statistics">
+        <div>Stall <strong id="stage"></strong></div>
+        <div>Turns to dusk <strong id="left"></strong></div>
+        <div>Gold <strong id="score"></strong></div>
+      </section>
+      <div class="awning"></div>
+      <section id="market" aria-label="Mirror stalls">
+        <div id="tiles"></div>
+        <svg viewBox="0 0 600 500" aria-hidden="true">
+          <polyline id="light" />
+        </svg>
+      </section>
+      <p role="status" id="report"></p>
+      <nav>
+        <button id="undo">Undo (U)</button><button id="pause">Pause (P)</button
+        ><button id="restart">Restart (R)</button
+        ><button id="help">How to play (?)</button>
+      </nav>
+      <dialog>
+        <h2></h2>
+        <p id="detail"></p>
+        <form method="dialog"><button id="continue">Begin</button></form>
+      </dialog>
+    </main>
+  </body>
+</html>

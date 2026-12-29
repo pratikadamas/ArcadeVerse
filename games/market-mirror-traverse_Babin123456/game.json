@@ -1,0 +1,14 @@
+{
+  "title": "Market Mirror Traverse",
+  "category": "Puzzle",
+  "lucideIcon": "sun",
+  "description": "Turn hinged mirrors through five night bazaar stalls to guide a lantern beam to the star before dusk.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "puzzle", "optics"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
