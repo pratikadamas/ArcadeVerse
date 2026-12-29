@@ -19120,5 +19120,65 @@
     "title": "[Platform]: Recently Played - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7821",
     "published_at": "2026-12-29T01:33:14.079Z"
+  },
+  {
+    "number": 7822,
+    "title": "[New Game]: Bookbindery Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7822",
+    "published_at": "2026-12-29T01:42:22.200Z"
+  },
+  {
+    "number": 7823,
+    "title": "[Interactive Lab]: Date Range Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7823",
+    "published_at": "2026-12-29T01:42:27.861Z"
+  },
+  {
+    "number": 7824,
+    "title": "[Platform]: Playlist Drawer - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7824",
+    "published_at": "2026-12-29T01:42:33.419Z"
+  },
+  {
+    "number": 7825,
+    "title": "[New Game]: Bookbindery Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7825",
+    "published_at": "2026-12-29T01:42:39.043Z"
+  },
+  {
+    "number": 7826,
+    "title": "[Interactive Lab]: Date Range Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7826",
+    "published_at": "2026-12-29T01:42:44.614Z"
+  },
+  {
+    "number": 7827,
+    "title": "[Platform]: Playlist Drawer - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7827",
+    "published_at": "2026-12-29T01:42:50.213Z"
+  },
+  {
+    "number": 7828,
+    "title": "[New Game]: Bookbindery Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7828",
+    "published_at": "2026-12-29T01:42:55.804Z"
+  },
+  {
+    "number": 7829,
+    "title": "[Interactive Lab]: Date Range Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7829",
+    "published_at": "2026-12-29T01:43:01.417Z"
+  },
+  {
+    "number": 7830,
+    "title": "[Platform]: Playlist Drawer - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7830",
+    "published_at": "2026-12-29T01:43:06.955Z"
+  },
+  {
+    "number": 7831,
+    "title": "[New Game]: Bookbindery Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7831",
+    "published_at": "2026-12-29T01:43:12.498Z"
   }
 ]
