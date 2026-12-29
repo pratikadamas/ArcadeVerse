@@ -1,0 +1,14 @@
+{
+  "title": "Market Crate Shunt",
+  "description": "Route numbered freight carts through two limited sidings to dispatch each market train in ascending order.",
+  "category": "Puzzle",
+  "lucideIcon": "train",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "stars": 0,
+  "featured": false,
+  "tags": ["NSOC26", "puzzle", "shunt"],
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
