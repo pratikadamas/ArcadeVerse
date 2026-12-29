@@ -1,0 +1,19 @@
+{
+  "title": "Tramway Tile Seam Joiner",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Swap ceramic border tiles so every adjacent seam joins matching color channels across the board.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
