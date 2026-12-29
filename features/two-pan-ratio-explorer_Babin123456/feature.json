@@ -1,0 +1,14 @@
+{
+  "name": "Two-Pan Ratio Explorer",
+  "slug": "two-pan-ratio-explorer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Two-Pan Ratio Explorer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
