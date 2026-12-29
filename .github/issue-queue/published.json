@@ -19300,5 +19300,65 @@
     "title": "[Platform]: Playlist Drawer - Cover empty and error states clearly",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7851",
     "published_at": "2026-12-29T02:20:27.961Z"
+  },
+  {
+    "number": 7852,
+    "title": "[New Game]: Lantern Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7852",
+    "published_at": "2026-12-29T02:57:56.204Z"
+  },
+  {
+    "number": 7853,
+    "title": "[Interactive Lab]: URL Query Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7853",
+    "published_at": "2026-12-29T02:58:01.726Z"
+  },
+  {
+    "number": 7854,
+    "title": "[Platform]: Tag Autocomplete - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7854",
+    "published_at": "2026-12-29T02:58:07.195Z"
+  },
+  {
+    "number": 7855,
+    "title": "[New Game]: Lantern Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7855",
+    "published_at": "2026-12-29T02:58:12.679Z"
+  },
+  {
+    "number": 7856,
+    "title": "[Interactive Lab]: URL Query Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7856",
+    "published_at": "2026-12-29T02:58:18.263Z"
+  },
+  {
+    "number": 7857,
+    "title": "[Platform]: Tag Autocomplete - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7857",
+    "published_at": "2026-12-29T02:58:23.816Z"
+  },
+  {
+    "number": 7858,
+    "title": "[New Game]: Lantern Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7858",
+    "published_at": "2026-12-29T02:58:29.387Z"
+  },
+  {
+    "number": 7859,
+    "title": "[Interactive Lab]: URL Query Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7859",
+    "published_at": "2026-12-29T02:58:34.934Z"
+  },
+  {
+    "number": 7860,
+    "title": "[Platform]: Tag Autocomplete - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7860",
+    "published_at": "2026-12-29T02:58:40.512Z"
+  },
+  {
+    "number": 7861,
+    "title": "[New Game]: Lantern Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7861",
+    "published_at": "2026-12-29T02:58:46.067Z"
   }
 ]
