@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shade Sail Partners</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ssp-shell">
+    <header class="ssp-hud">
+      <div class="ssp-brand">
+        <svg class="ssp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+        </svg>
+        <h1>Shade Sail Partners</h1>
+      </div>
+      <div class="ssp-stats">
+        <div class="ssp-stat"><span>Score</span><strong id="ssp-score">0</strong></div>
+        <div class="ssp-stat"><span>Level</span><strong id="ssp-level">1</strong></div>
+        <div class="ssp-stat"><span>Shade</span><strong id="ssp-shade">0%</strong></div>
+      </div>
+      <div class="ssp-actions">
+        <button type="button" id="ssp-pause-btn" class="ssp-btn">Pause</button>
+        <button type="button" id="ssp-restart-btn" class="ssp-btn">Restart</button>
+        <button type="button" id="ssp-help-btn" class="ssp-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="ssp-stage-wrap">
+      <canvas id="ssp-canvas" width="760" height="420" aria-label="Shade Sail Partners courtyard"></canvas>
+      <div class="ssp-controls-bar">
+        <div class="ssp-partner">
+          <span class="ssp-p1-dot">P1 (WASD + Space)</span>
+          <button type="button" id="ssp-clear-p1" class="ssp-btn">Remove P1 Anchors</button>
+        </div>
+        <div class="ssp-partner">
+          <span class="ssp-p2-dot">P2 (Arrows + Enter)</span>
+          <button type="button" id="ssp-clear-p2" class="ssp-btn">Remove P2 Anchors</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="ssp-modal" class="ssp-modal" role="dialog" aria-modal="true" aria-labelledby="ssp-modal-title" hidden>
+      <div class="ssp-modal-card">
+        <h2 id="ssp-modal-title">How to Play</h2>
+        <p>Two partners each anchor 2 corners of a shade sail canopy to cover the sunlit target shape.</p>
+        <ul>
+          <li><strong>Player 1:</strong> Move cursor with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> and press <kbd>Space</kbd> to toggle a P1 anchor.</li>
+          <li><strong>Player 2:</strong> Move cursor with <kbd>Arrow</kbd> keys and press <kbd>Enter</kbd> to toggle a P2 anchor.</li>
+          <li><strong>Independent Undo:</strong> Either partner can remove their own invalid anchors without disturbing the other partner's edits.</li>
+        </ul>
+        <button type="button" id="ssp-close-help" class="ssp-btn ssp-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
