@@ -1,0 +1,158 @@
+body.fhm-demo {
+  margin: 0;
+  background: #0b1120;
+  color: #e2e8f0;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body.fhm-demo main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.fhm-button,
+.fhm-input {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: inherit;
+  font: inherit;
+}
+
+.fhm-button {
+  cursor: pointer;
+}
+
+.fhm-button:focus-visible,
+.fhm-input:focus-visible,
+.fhm-check:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.fhm-input[aria-invalid="true"] {
+  border-color: #f87171;
+  border-width: 2px;
+}
+
+.fhm-form,
+.fhm-inspector {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.fhm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.fhm-hint,
+.fhm-error {
+  margin: 0;
+}
+
+.fhm-error {
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.fhm-inspector h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.fhm-summary {
+  margin: 4px 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.fhm-group {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 8px 12px 12px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.fhm-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.fhm-check {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.fhm-option code,
+.fhm-readout dd {
+  overflow-wrap: anywhere;
+}
+
+.fhm-readout {
+  margin: 8px 0 0;
+}
+
+.fhm-readout dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.fhm-readout dd {
+  margin: 0 0 8px;
+}
+
+[data-theme="light"] body.fhm-demo {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+[data-theme="light"] .fhm-button,
+[data-theme="light"] .fhm-input {
+  background: #ffffff;
+  border-color: #64748b;
+}
+
+[data-theme="light"] .fhm-input[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+[data-theme="light"] .fhm-error {
+  color: #b91c1c;
+}
+
+[data-theme="light"] .fhm-button:focus-visible,
+[data-theme="light"] .fhm-input:focus-visible,
+[data-theme="light"] .fhm-check:focus-visible {
+  outline-color: #0369a1;
+}
+
+[data-theme="light"] .fhm-form,
+[data-theme="light"] .fhm-inspector,
+[data-theme="light"] .fhm-group {
+  border-color: #94a3b8;
+}
+
+@media (forced-colors: active) {
+  .fhm-input[aria-invalid="true"] {
+    border-style: dashed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fhm-root * {
+    transition: none;
+    animation: none;
+  }
+}

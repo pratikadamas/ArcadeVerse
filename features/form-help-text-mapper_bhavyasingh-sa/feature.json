@@ -1,0 +1,9 @@
+{
+  "title": "Form Help Text Mapper",
+  "category": "A11y",
+  "description": "Link example field IDs to description and error text and inspect the accessible name and description of each field.",
+  "author": "bhavyasingh-sa",
+  "github": "bhavyasingh-sa",
+  "target": "hub",
+  "enabled": true
+}
