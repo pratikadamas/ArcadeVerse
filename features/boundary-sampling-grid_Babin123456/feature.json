@@ -1,0 +1,14 @@
+{
+  "name": "Boundary Sampling Grid",
+  "slug": "boundary-sampling-grid",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Boundary Sampling Grid.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
