@@ -1,0 +1,10 @@
+{
+  "title": "Keyboard-Only High-Visibility Focus Ring Guard",
+  "category": "A11y",
+  "description": "Tracks keyboard vs. pointer input modality and enforces high-contrast focus-ring outline tokens across themes without mouse flicker.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}
