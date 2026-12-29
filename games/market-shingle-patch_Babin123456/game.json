@@ -1,0 +1,14 @@
+{
+  "title": "Market Shingle Patch",
+  "description": "Overlap clay shingles beneath the market ridge and route stormwater into marked gutters without leaving an open seam.",
+  "category": "Puzzle",
+  "lucideIcon": "cloud-rain",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "stars": 0,
+  "featured": false,
+  "tags": ["NSOC26", "puzzle", "patch"],
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

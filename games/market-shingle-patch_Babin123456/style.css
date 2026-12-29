@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: linear-gradient(#b5d4dc, #f2e2c1);
+  min-height: 100vh;
+  font: 16px system-ui;
+  color: #213945;
+}
+main {
+  width: min(95vw, 550px);
+  margin: auto;
+  text-align: center;
+  padding: 12px 0;
+}
+h1 {
+  font: 700 clamp(22px, 5vw, 35px) Georgia;
+  margin: 0;
+}
+#contract {
+  margin: 8px;
+  font: 600 14px monospace;
+}
+section {
+  background: #503534;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 6px #34272a;
+}
+#ridge,
+#gutter,
+#slope {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+#ridge span,
+#gutter span {
+  padding: 7px 0;
+  font: bold 13px monospace;
+  color: #fff0cd;
+  border: 1px solid #a47c65;
+  border-radius: 4px;
+}
+#ridge .wet,
+#gutter .wet {
+  background: #12647a;
+  color: white;
+}
+#slope {
+  padding: 4px 0 14px;
+  isolation: isolate;
+  row-gap: 0;
+}
+button {
+  min-height: 44px;
+  cursor: pointer;
+  border: none;
+  font: 600 14px system-ui;
+  background: #203e47;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 7px;
+}
+#slope button {
+  position: relative;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  height: clamp(45px, 10vh, 76px);
+  background: #4b3030;
+  border: 1px dashed #b88b73;
+  margin-bottom: -7px;
+}
+#slope .clay {
+  background: linear-gradient(
+    95deg,
+    #af482e,
+    #de8454 22%,
+    #ce6342 75%,
+    #883624
+  );
+  border: 2px solid #78351d;
+  box-shadow: 0 4px 4px #42191885;
+  border-radius: 5px 5px 20% 20%;
+}
+#slope button.path {
+  background: #257889;
+}
+#slope button.leak {
+  border: 3px dashed #ffd54c;
+}
+svg {
+  height: 85%;
+  width: 78%;
+  pointer-events: none;
+}
+button:focus-visible {
+  outline: 4px solid #ffe864;
+  outline-offset: -5px;
+}
+button:hover {
+  filter: brightness(1.13);
+}
+#diagnosis {
+  min-height: 3.5em;
+  padding: 12px 4px 4px;
+  font-size: 15px;
+}
+.rack,
+footer {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+}
+#test {
+  background: #12647a;
+}
+footer {
+  margin-top: 7px;
+}
+footer button {
+  background: transparent;
+  color: #213945;
+  border: 1px solid #506368;
+  padding: 6px 9px;
+}
+dialog {
+  background: #fff4d9;
+  color: #203e47;
+  border: 3px solid #3c5056;
+  border-radius: 9px;
+  padding: 22px;
+  max-width: min(94vw, 412px);
+}
+dialog p {
+  white-space: pre-line;
+  line-height: 1.48;
+}
+dialog::backdrop {
+  background: #152833c9;
+}
+@media (max-height: 590px) {
+  main {
+    padding: 2px;
+  }
+  #slope button {
+    height: 44px;
+  }
+  #contract {
+    margin: 3px;
+  }
+  #diagnosis {
+    font-size: 13px;
+  }
+  button {
+    font-size: 12px;
+  }
+}
