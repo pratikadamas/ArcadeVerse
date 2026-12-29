@@ -1,0 +1,14 @@
+{
+  "name": "Min-Max Normalization Tiles",
+  "slug": "min-max-normalization-tiles",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Min-Max Normalization Tiles.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
