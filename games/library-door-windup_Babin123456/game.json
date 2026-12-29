@@ -1,0 +1,19 @@
+{
+  "title": "Library Door Windup",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Wind a toy courier that can step only while its countdown remains positive.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
