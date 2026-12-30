@@ -1,0 +1,14 @@
+{
+  "name": "ARIA Live Preset Comparison Matrix",
+  "slug": "aria-live-preset-comparison-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for ARIA Live Preset Comparison Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

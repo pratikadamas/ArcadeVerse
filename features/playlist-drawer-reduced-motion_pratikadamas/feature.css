@@ -1,0 +1,19 @@
+.pdrm-drawer {
+  transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdrm-drawer,
+  .pdrm-drawer * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+html.a11y-reduced-motion .pdrm-drawer,
+html.a11y-reduced-motion .pdrm-drawer *,
+body.arcade-reduced-motion .pdrm-drawer,
+body.arcade-reduced-motion .pdrm-drawer * {
+  transition: none !important;
+  animation: none !important;
+}

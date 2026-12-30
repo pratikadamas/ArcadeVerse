@@ -1,0 +1,9 @@
+{
+  "title": "Playlist Drawer Forced-Colors Outlines",
+  "category": "Accessibility",
+  "description": "Keeps Playlist Drawer interactive borders, selected states, and focus rings clearly visible in Windows High Contrast (forced-colors: active).",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}

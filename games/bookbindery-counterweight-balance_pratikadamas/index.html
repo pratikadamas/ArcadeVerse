@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookbindery Counterweight Balance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="2" />
+          <line x1="4" y1="9" x2="20" y2="9" stroke="currentColor" stroke-width="2" />
+          <path d="M4 9 L2 15 H6 Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M20 9 L18 15 H22 Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <div>
+          <h1>Bookbindery Counterweight Balance</h1>
+          <p class="subtitle">Load brass weights to match target torque</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Round</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Target</span>
+          <strong id="hud-target">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Net Torque</span>
+          <strong id="hud-torque">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="canvas-frame">
+        <canvas id="balance-canvas" width="880" height="360" aria-label="Counterweight seesaw beam"></canvas>
+      </div>
+
+      <section class="controls-panel" aria-label="Brass weight controls">
+        <div class="controls-row">
+          <span id="status-text" class="status-text">Select a slot (-3 to +3) and place a brass weight</span>
+          <button id="btn-lock" type="button" class="btn btn-lock" disabled>Lock Balanced Press (Enter)</button>
+        </div>
+        <div id="slot-strip" class="slot-strip"></div>
+        <div id="weight-strip" class="weight-strip"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Bookbindery Counterweight Balance</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Balance the bookbindery press beam by placing brass weights onto slots <code>-3</code> through <code>+3</code>.</p>
+        <ul>
+          <li><strong>Torque Formula:</strong> Each weight contributes <code>weight x slotPosition</code>. Match the Target Net Torque!</li>
+          <li><strong>Live Tilt:</strong> Moving a weight off an already balanced beam immediately updates the opposing tray tilt without losing your score history.</li>
+          <li><strong>Controls:</strong> Click a slot or use <code>ArrowLeft</code>/<code>ArrowRight</code>, then click a brass weight (or press <code>1</code>-<code>5</code>, or <code>0</code> to clear). Press <code>Enter</code> when balanced.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

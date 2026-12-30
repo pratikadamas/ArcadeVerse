@@ -1,0 +1,19 @@
+{
+  "title": "Timberyard Float Sort",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Direct rafted logs through boom gates into matching sawmill bays.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

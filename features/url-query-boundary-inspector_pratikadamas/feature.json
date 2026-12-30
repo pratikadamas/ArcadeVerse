@@ -1,0 +1,9 @@
+{
+  "title": "URL Query Boundary Inspector",
+  "category": "Tools",
+  "description": "Visualize exact URL query parameter boundary values and highlight when inputs cross from valid or boundary to clamped or rejected.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
