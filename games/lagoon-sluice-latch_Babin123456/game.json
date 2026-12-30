@@ -1,0 +1,16 @@
+{
+  "id": "lagoon-sluice-latch_Babin123456",
+  "title": "Lagoon Sluice Latch",
+  "description": "Unlock stepped weir pins in sequence to drain floodwater without scouring banks. Set in the lagoon sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9248
+}
