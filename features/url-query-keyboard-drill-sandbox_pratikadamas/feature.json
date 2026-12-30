@@ -1,0 +1,10 @@
+{
+  "title": "URL Query Keyboard Drill Sandbox",
+  "category": "Interactive Lab",
+  "description": "Interactive keyboard-driven sandbox for practicing URL query parameter manipulation with live ARIA status announcements.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0"
+}
