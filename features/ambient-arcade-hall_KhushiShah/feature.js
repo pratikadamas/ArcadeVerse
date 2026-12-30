@@ -63,16 +63,11 @@
       if (this.initialized) return;
       this.initialized = true;
 
-      this.loadPreset();
+      this.preset = 'off';
       this.injectStyles();
       this.injectNavbarControls();
       this.attachGameListeners();
       this.syncNavbarUI();
-
-      // Only start audio if preset is not 'off' (respects off-by-default policy)
-      if (this.preset !== 'off') {
-        this.applyPreset(this.preset);
-      }
     },
 
     loadPreset() {

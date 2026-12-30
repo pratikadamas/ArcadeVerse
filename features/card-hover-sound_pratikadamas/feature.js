@@ -43,7 +43,7 @@
         }
       }
     } catch (_) {}
-    return true;
+    return false;
   }
 
   function saveHoverPref(val) {

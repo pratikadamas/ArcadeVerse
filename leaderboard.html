@@ -64,6 +64,36 @@
   <link rel="stylesheet" href="features/playtime-heatmap_divyanshAgarwal123/feature.css">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
+  <style id="av-leaderboard-overlap-fix">
+    .page-header,
+    .leaderboard-header,
+    .back-link-bar,
+    .back-btn,
+    a.back-btn {
+      position: relative;
+      z-index: 2;
+    }
+    html.av-top-bar-active body {
+      padding-top: 52px;
+    }
+    @media (max-width: 768px) {
+      .back-btn,
+      a.back-btn,
+      .page-back-btn {
+        margin-top: 12px !important;
+        min-height: 44px !important;
+        min-width: 44px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+      }
+      .leaderboard-hero,
+      .page-hero {
+        padding-top: calc(64px + env(safe-area-inset-top, 0px)) !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -744,8 +774,8 @@
   <script src="features/keyboard-shortcuts_Babin123456/feature.js"></script>
   <script src="assets/js/leaderboard.js"></script>
   <script src="features/playtime-heatmap_divyanshAgarwal123/feature.js"></script>
-  <script src="features/arcade-token-dispenser_divyanshAgarwal123/feature.js"></script>
-  <script src="features/arcade-ticket-dispenser_divyanshAgarwal123/feature.js"></script>
+  <!-- arcade-token-dispenser removed -->
+  <!-- arcade-ticket-dispenser removed -->
   <script src="assets/js/network-detector.js"></script>
   <script src="assets/js/theme-studio.js"></script>
   <script src="assets/js/theme-customizer.js"></script>

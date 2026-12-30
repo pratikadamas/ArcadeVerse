@@ -42,7 +42,39 @@
     <link rel="stylesheet" href="assets/css/network-detector.css" />
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
-  </head>
+    <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
+  <style id="av-coc-contrast-fix">
+    [data-theme="light"] .enforcement-levels .level-badge,
+    [data-theme="light"] .enforcement-card .badge,
+    [data-theme="light"] .severity-badge {
+      font-weight: 700 !important;
+    }
+    [data-theme="light"] .level-1,
+    [data-theme="light"] .severity-low {
+      color: #14532d !important;
+      background: #dcfce7 !important;
+      border-color: #166534 !important;
+    }
+    [data-theme="light"] .level-2,
+    [data-theme="light"] .severity-medium {
+      color: #713f12 !important;
+      background: #fef9c3 !important;
+      border-color: #854d0e !important;
+    }
+    [data-theme="light"] .level-3,
+    [data-theme="light"] .severity-high {
+      color: #7c2d12 !important;
+      background: #ffedd5 !important;
+      border-color: #9a3412 !important;
+    }
+    [data-theme="light"] .level-4,
+    [data-theme="light"] .severity-critical {
+      color: #7f1d1d !important;
+      background: #fee2e2 !important;
+      border-color: #991b1b !important;
+    }
+  </style>
+</head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="cyber-grid"></div>

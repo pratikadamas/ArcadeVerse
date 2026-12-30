@@ -3512,10 +3512,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     document.body.style.overflow = "";
     document.body.style.overscrollBehavior = "";
-    if (gameIframe) gameIframe.style.touchAction = "";
-    const modalBodyReset = document.querySelector(".game-modal-body") || modalFrameWrapper;
-    if (modalBodyReset) modalBodyReset.style.touchAction = "";
-    document.body.classList.remove("modal-launching-in-progress");
+    document.body.style.pointerEvents = "";
+    document.documentElement.style.overflow = "";
+    document.documentElement.style.overscrollBehavior = "";
+    document.body.classList.remove("modal-open", "modal-launching-in-progress");
+    document.documentElement.classList.remove("modal-open");
     isOpeningModal = false;
     modalWindow.classList.remove("fullscreen");
     if (gameModal) gameModal.classList.remove("fullscreen-mode");

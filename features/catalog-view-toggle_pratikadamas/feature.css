@@ -8,86 +8,132 @@
 }
 
 /* High-Density Compact Table List View */
-#games-grid.catalog-list-mode {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+#games-grid.catalog-list-mode,
+#games-grid.catalog-list-mode .virtual-grid-items,
+#games-grid.view-list,
+#games-grid.view-list .virtual-grid-items {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  gap: 0.75rem !important;
 }
 
-#games-grid.catalog-list-mode .game-card {
-  display: grid;
-  grid-template-columns: 48px minmax(180px, 2fr) 120px 100px auto;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 16px;
-  min-height: 60px;
-  border-radius: 10px;
-  transform: none;
+#games-grid.catalog-list-mode .virtual-grid-spacer,
+#games-grid.view-list .virtual-grid-spacer {
+  height: auto !important;
+  min-height: 0 !important;
 }
 
-#games-grid.catalog-list-mode .game-card-preview {
-  width: 48px;
-  height: 44px;
-  min-height: 44px;
-  border-radius: 8px;
+#games-grid.catalog-list-mode .virtual-grid-items,
+#games-grid.view-list .virtual-grid-items {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+}
+
+#games-grid.catalog-list-mode .game-card,
+#games-grid.view-list .game-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  gap: 14px !important;
+  padding: 12px 18px !important;
+  min-height: 60px !important;
+  height: auto !important;
+  border-radius: 10px !important;
+  transform: none !important;
+}
+
+#games-grid.catalog-list-mode .game-card-preview,
+#games-grid.view-list .game-card-preview {
+  width: 48px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  flex-shrink: 0 !important;
+  border-radius: 8px !important;
   margin: 0 !important;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 #games-grid.catalog-list-mode .card-micro-preview-canvas,
 #games-grid.catalog-list-mode .game-card-desc,
 #games-grid.catalog-list-mode .game-card-tags,
-#games-grid.catalog-list-mode .btn-card-manual-flip {
+#games-grid.catalog-list-mode .btn-card-manual-flip,
+#games-grid.view-list .card-micro-preview-canvas,
+#games-grid.view-list .game-card-desc,
+#games-grid.view-list .game-card-tags,
+#games-grid.view-list .btn-card-manual-flip {
   display: none !important;
 }
 
 #games-grid.catalog-list-mode .game-card-content,
-#games-grid.catalog-list-mode .game-card-body {
-  display: contents !important;
+#games-grid.catalog-list-mode .game-card-body,
+#games-grid.view-list .game-card-content,
+#games-grid.view-list .game-card-body {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 12px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
 }
 
-#games-grid.catalog-list-mode .game-card-title {
+#games-grid.catalog-list-mode .game-card-title,
+#games-grid.view-list .game-card-title {
   margin: 0 !important;
-  font-size: 0.94rem !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.96rem !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
-#games-grid.catalog-list-mode .game-category-tag {
+#games-grid.catalog-list-mode .game-category-tag,
+#games-grid.view-list .game-category-tag {
   position: static !important;
-  justify-self: start;
   font-size: 0.72rem !important;
   padding: 3px 9px !important;
+  flex-shrink: 0 !important;
 }
 
-#games-grid.catalog-list-mode .game-card-footer {
+#games-grid.catalog-list-mode .game-card-footer,
+#games-grid.view-list .game-card-footer {
   display: flex !important;
-  align-items: center;
-  gap: 10px;
+  align-items: center !important;
+  gap: 10px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
-  justify-self: end;
+  flex-shrink: 0 !important;
 }
 
-#games-grid.catalog-list-mode .btn-play-trigger {
+#games-grid.catalog-list-mode .btn-play-trigger,
+#games-grid.view-list .btn-play-trigger {
   padding: 6px 14px !important;
   font-size: 0.8rem !important;
-  white-space: nowrap;
+  white-space: nowrap !important;
 }
 
-@media (max-width: 720px) {
-  #games-grid.catalog-list-mode .game-card {
-    grid-template-columns: 40px 1fr auto;
-    gap: 10px;
+@media (max-width: 640px) {
+  #games-grid.catalog-list-mode .game-card,
+  #games-grid.view-list .game-card {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
     padding: 10px 12px !important;
   }
-  #games-grid.catalog-list-mode .game-category-tag {
-    display: none !important;
+  #games-grid.catalog-list-mode .game-card-footer,
+  #games-grid.view-list .game-card-footer {
+    width: 100% !important;
+    justify-content: flex-end !important;
   }
 }
 

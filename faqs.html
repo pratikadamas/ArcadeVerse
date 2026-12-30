@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="features/trophy-card_Babin123456/feature.css">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
+  <link rel="stylesheet" href="assets/css/theme-studio.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -142,8 +144,8 @@
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="faq-filter-pills" role="tablist" aria-label="Filter questions by category">
-        <button type="button" class="faq-pill active" aria-pressed="false" data-category="all">All Questions (22)</button>
+      <div class="faq-filter-pills" role="group" aria-label="Filter questions by category">
+        <button type="button" class="faq-pill active" aria-pressed="true" data-category="all">All Questions (22)</button>
         <button type="button" class="faq-pill" aria-pressed="false" data-category="general">General & Overview</button>
         <button type="button" class="faq-pill" aria-pressed="false" data-category="contributing">Contributing & Rules</button>
         <button type="button" class="faq-pill" aria-pressed="false" data-category="architecture">Architecture & Tools</button>
@@ -1057,6 +1059,8 @@
       }
     });
   </script>
+  <script src="assets/js/theme-customizer.js"></script>
+  <script src="assets/js/theme-studio.js"></script>
 </body>
 </html>
 

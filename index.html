@@ -69,7 +69,7 @@
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="features/playtime-tracker_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/search-autocomplete_pratikadamas/feature.css">
-  <link rel="stylesheet" href="features/catalog-view-toggle_pratikadamas/feature.css">
+  <!-- catalog-view-toggle removed -->
   <link rel="stylesheet" href="features/catalog-filtered-random_chanchall26/feature.css">
   <link rel="stylesheet" href="features/roulette-picker_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/modal-fullscreen_pratikadamas/feature.css">
@@ -128,7 +128,7 @@
   <link rel="stylesheet" href="features/gist-cloud-sync_PratikGiri/feature.css">
   <link rel="stylesheet" href="features/playlist-share-engine_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/hardware-arcade-bridge_pratikadamas/feature.css">
-  <link rel="stylesheet" href="assets/css/marquee-header.css">
+  <!-- marquee-header removed -->
   <script>
     (function () {
       try {
@@ -147,6 +147,184 @@
   </script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
+  <style id="av-hero-fullbleed">
+    :root {
+      --hero-scrim: linear-gradient(180deg, rgba(6, 10, 22, 0.58) 0%, rgba(6, 10, 22, 0.84) 72%, var(--bg, #070a10) 100%);
+      --hero-ink: #f8fafc;
+      --hero-surface: rgba(8, 13, 28, 0.78);
+    }
+    [data-theme="light"],
+    [data-theme="solarized-light"] {
+      --hero-scrim: linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.86) 76%, var(--bg, #f8fafc) 100%);
+      --hero-ink: #f8fafc;
+      --hero-surface: rgba(15, 23, 42, 0.86);
+    }
+    .hero-section {
+      position: relative !important;
+      isolation: isolate !important;
+      overflow: hidden !important;
+      min-height: clamp(460px, 72vh, 720px) !important;
+      width: 100vw !important;
+      max-width: none !important;
+      margin-left: calc(50% - 50vw) !important;
+      margin-right: calc(50% - 50vw) !important;
+      padding: 6rem 1.5rem 3.5rem !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 0 !important;
+      background: #060a16 !important;
+    }
+    .arcade-home .hero-section::before,
+    .hero-section::before {
+      content: none !important;
+      display: none !important;
+    }
+    .hero-bg {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 0 !important;
+      pointer-events: none !important;
+    }
+    .hero-bg img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center 42% !important;
+      display: block !important;
+      transform: none !important;
+    }
+    .hero-scrim {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
+      background: var(--hero-scrim) !important;
+    }
+    .hero-section > *:not(.hero-bg):not(.hero-scrim):not(.av-hero-ambient-canvas) {
+      position: relative !important;
+      z-index: 2 !important;
+    }
+    .hero-section .hero-content {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+    .hero-section h1,
+    .hero-section .hero-title,
+    .hero-section .hero-subtitle,
+    .hero-section p {
+      color: var(--hero-ink) !important;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+    }
+    .hero-section .hero-badge {
+      background: var(--hero-surface) !important;
+      color: var(--hero-ink) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-section .btn:not(.btn-primary),
+    .hero-section a.btn:not(.btn-primary) {
+      background: var(--hero-surface) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      color: var(--hero-ink) !important;
+    }
+    .hero-section .btn::before,
+    .hero-section .btn::after,
+    .hero-section a.btn::before,
+    .hero-section a.btn::after,
+    .hero-section button::before,
+    .hero-section button::after {
+      content: none !important;
+      display: none !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    @media (max-width: 640px) {
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(6, 10, 22, 0.76) 0%, rgba(6, 10, 22, 0.9) 76%, var(--bg, #070a10) 100%) !important;
+      }
+    }
+    .catalog-view-switcher,
+    #view-list-btn {
+      display: none !important;
+    }
+    .tag-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag-filter-pills .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .tag-filter-pills .tag-pill .tag-pill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .tag-filter-pills .tag-pill .tag-pill-icon svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+    /* Issue #12: light-theme contrast for manual & keycap legends */
+    [data-theme="light"] .card-manual-legend,
+    [data-theme="light"] .keycap,
+    [data-theme="light"] kbd,
+    [data-theme="solarized-light"] .card-manual-legend,
+    [data-theme="solarized-light"] .keycap,
+    [data-theme="solarized-light"] kbd {
+      color: #0f172a !important;
+      background: #e2e8f0 !important;
+      border-color: #64748b !important;
+    }
+    /* Issue #17: catalog toolbar alignment */
+    .games-toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    /* Issue #18: mobile bottom dock scroll clearance */
+    @media (max-width: 768px) {
+      html,
+      body {
+        scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      main,
+      .games-section {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .search-box,
+      #search-input,
+      .games-toolbar-controls {
+        scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -276,6 +454,10 @@
   <!-- Hero Section -->
   <main id="main-content" tabindex="-1">
     <section class="hero-section">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/img/hero-arcadeverse-banner.webp" alt="" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-badge">
           <span class="pulse-dot"></span> NSOC Winter Edition 2026 • Community Gaming Project
@@ -835,8 +1017,8 @@
   <script src="features/dev-asset-auditor_divyanshAgarwal123/feature.js"></script>
   <script src="features/storage-inspector-lab_divyanshAgarwal123/feature.js"></script>
   <script src="assets/js/storage-manager.js"></script>
-  <script src="features/arcade-token-dispenser_divyanshAgarwal123/feature.js"></script>
-  <script src="features/arcade-ticket-dispenser_divyanshAgarwal123/feature.js"></script>
+  <!-- arcade-token-dispenser removed -->
+  <!-- arcade-ticket-dispenser removed -->
   <script src="assets/js/virtual-grid.js"></script>
   <script src="features/difficulty-filter_pratikadamas/feature.js"></script>
   <script src="features/catalog-duration-sort_chanchall26/feature.js"></script>
@@ -850,7 +1032,7 @@
   <script src="assets/js/app.js"></script>
   <script src="features/playtime-tracker_pratikadamas/feature.js"></script>
   <script src="features/search-autocomplete_pratikadamas/feature.js"></script>
-  <script src="features/catalog-view-toggle_pratikadamas/feature.js"></script>
+  <!-- catalog-view-toggle removed -->
   <script src="features/roulette-picker_pratikadamas/feature.js"></script>
   <script src="features/modal-fullscreen_pratikadamas/feature.js"></script>
   <script src="features/apollonian-gasket-studio_pratikadamas/feature.js"></script>
@@ -910,7 +1092,7 @@
   <script src="assets/js/arcade-punchcard.js"></script>
   <script src="features/card-quickpeek_KhushiShah/feature.js"></script>
   <script src="features/theater-mode_KhushiShah/feature.js"></script>
-  <script src="assets/js/marquee-header.js"></script>
+  <!-- marquee-header.js removed -->
   <script src="features/arcade-particles_Babin123456/feature.js"></script>
   <script src="features/cursor-trails_SumitTiwari/feature.js"></script>
   <script>
