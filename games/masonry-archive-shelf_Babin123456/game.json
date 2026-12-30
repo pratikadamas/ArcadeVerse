@@ -1,0 +1,19 @@
+{
+  "title": "Masonry Archive Shelf",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Restore rotated index folders to their labeled bays using color and tab clues alone.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

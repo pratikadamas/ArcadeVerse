@@ -1,0 +1,14 @@
+{
+  "name": "ARIA Live Step Trace Workbench",
+  "slug": "aria-live-step-trace-workbench",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for ARIA Live Step Trace Workbench.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

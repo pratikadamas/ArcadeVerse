@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookbindery Sluice Schedule</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 C12 3 6 10 6 14.5 A6 6 0 0 0 18 14.5 C18 10 12 3 12 3 Z" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div>
+          <h1>Bookbindery Sluice Schedule</h1>
+          <p class="subtitle">Fill every soaking basin to its marked notch</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Schedule</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Aligned</span>
+          <strong id="hud-aligned">0/3</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="sluice-board" aria-label="Sluice basins">
+        <div class="board-header">
+          <span id="status-text" class="status-text">Toggle valves 1-3 to fill each basin to its notch</span>
+        </div>
+        <div id="basin-grid" class="basin-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Bookbindery Sluice Schedule</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Manage the three timed water sluice valves feeding the bookbindery soaking basins.</p>
+        <ul>
+          <li><strong>Target Notch:</strong> Open a valve to fill its basin toward the marked notch. Close it before it overflows!</li>
+          <li><strong>Overflow Bottleneck:</strong> If a basin overflows, its valve automatically pauses flow and highlights the bottleneck until drained.</li>
+          <li><strong>Controls:</strong> Click any valve/drain button or press keys <code>1</code>, <code>2</code>, <code>3</code> to toggle valves.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "title": "Bookbindery Latch Relay",
+  "category": "Puzzle",
+  "lucideIcon": "book-open",
+  "description": "Align hinged latch gates so each courier signal reaches its matching bookbindery bay before the shift timer runs out.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "routing",
+    "logic",
+    "timer"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
+
