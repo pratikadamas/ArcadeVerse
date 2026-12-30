@@ -1,0 +1,19 @@
+{
+  "title": "[Architecture/Games]: Batch HiDPI Viewport Matrix, Debounced AV_RESIZE, Lifecycle FSM & Teardown Suite for New Game Cohort (300+ LOC)",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Architecture/Games]: Batch HiDPI Viewport Matrix, Debounced AV_RESIZE, Lifecycle FSM & Teardown Suite for New Game Cohort (300+ LOC).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

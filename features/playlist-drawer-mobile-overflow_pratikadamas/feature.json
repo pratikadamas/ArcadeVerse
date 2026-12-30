@@ -1,0 +1,9 @@
+{
+  "title": "Playlist Drawer Mobile Overflow Guard",
+  "category": "UI",
+  "description": "Prevents horizontal overflow in the Playlist Drawer at 320px and 390px viewports by wrapping actions and truncating long labels cleanly.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}

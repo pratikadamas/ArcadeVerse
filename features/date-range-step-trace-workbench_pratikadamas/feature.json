@@ -1,0 +1,9 @@
+{
+  "title": "Date Range Step Trace Workbench",
+  "category": "Tools",
+  "description": "Step forward and backward through deterministic date-range transformation passes while keeping prior snapshots inspectable.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}

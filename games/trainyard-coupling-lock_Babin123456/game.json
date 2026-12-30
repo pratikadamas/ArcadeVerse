@@ -1,0 +1,19 @@
+{
+  "title": "Trainyard Coupling Lock",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Couple numbered freight cars on side spurs in strict manifest order.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
