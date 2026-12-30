@@ -1,0 +1,9 @@
+{
+  "title": "Tag Autocomplete Listener Teardown",
+  "category": "Platform",
+  "description": "Deduplicates Tag Autocomplete window and document event listeners across repeated init() and destroy() lifecycles.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}
