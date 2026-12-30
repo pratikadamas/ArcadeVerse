@@ -1,0 +1,9 @@
+{
+  "title": "Tag Autocomplete Cross-Tab Sync",
+  "category": "Platform",
+  "description": "Keeps Tag Autocomplete active state and saved tag selections in sync across open browser tabs via storage events.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}
