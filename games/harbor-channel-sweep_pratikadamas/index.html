@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Channel Sweep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hcs-shell">
+    <header class="hcs-hud">
+      <div class="hcs-brand">
+        <svg class="hcs-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Harbor Channel Sweep</h1>
+          <p class="hcs-sub">Drag wire-bar depth sweeps behind twin launches to locate submerged snags</p>
+        </div>
+      </div>
+      <div class="hcs-stats" role="status" aria-live="polite">
+        <div class="hcs-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="hcs-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="hcs-stat"><span>Sector</span><strong id="hud-level">1</strong></div>
+        <div class="hcs-stat"><span>Sweeps</span><strong id="hud-sweeps">10</strong></div>
+      </div>
+      <div class="hcs-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="hcs-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="hcs-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Harbor Channel Sweep simulation canvas"></canvas>
+      <div class="hcs-controls">
+        <button type="button" id="btn-sweep" class="hcs-primary">Sweep Selected Cell [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Click a grid cell or use Arrows + Space to sweep for submerged snags.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="hcs-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="hcs-modal">
+        <h2 id="start-title">Harbor Channel Sweep</h2>
+        <p>Submerged snag hazards are hidden in the channel. Sweep sectors with the twin launches' wire-bar to reveal distance hints and locate every snag before sweeps run out.</p>
+        <ul>
+          <li>Click any cell or use <strong>Arrow keys + Space</strong> to sweep.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="hcs-primary">Start Sweep</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="hcs-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="hcs-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Channel sweep paused.</p>
+        <button type="button" id="btn-resume" class="hcs-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="hcs-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="hcs-modal">
+        <h2 id="gameover-title">Sweep Exhausted</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="hcs-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

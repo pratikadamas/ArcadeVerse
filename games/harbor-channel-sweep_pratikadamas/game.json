@@ -1,0 +1,14 @@
+{
+  "title": "Harbor Channel Sweep",
+  "category": "Puzzle",
+  "lucideIcon": "compass",
+  "description": "Drag wire-bar depth sweeps behind twin launches to locate submerged snag hazards in harbor channels.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Logic", "Maritime", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
