@@ -1,0 +1,19 @@
+{
+  "title": "[Platform]: Keep the fallback launch link stable during a retry",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Platform]: Keep the fallback launch link stable during a retry.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

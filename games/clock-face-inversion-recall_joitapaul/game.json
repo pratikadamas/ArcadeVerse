@@ -1,0 +1,14 @@
+{
+  "title": "Clock Face Inversion Recall",
+  "category": "Puzzle",
+  "lucideIcon": "clock",
+  "description": "Memorize a sequence of clock hand positions, then replay each tick at its left-right mirrored position after the dial reverses.",
+  "author": "Joita Paul",
+  "github": "joitapaul",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Memory", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-27"
+}

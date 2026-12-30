@@ -1,0 +1,14 @@
+{
+  "name": "Keyboard Focus Preset Comparison Matrix",
+  "slug": "keyboard-focus-preset-comparison-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Keyboard Focus Preset Comparison Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

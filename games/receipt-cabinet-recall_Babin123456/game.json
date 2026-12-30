@@ -1,0 +1,19 @@
+{
+  "title": "Receipt Cabinet Recall",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Study a filing order, then restore it after the labels invert color.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

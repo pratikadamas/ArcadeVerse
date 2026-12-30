@@ -17080,5 +17080,2465 @@
     "title": "[Platform]: Deduplicate adjacent repaint work during rapid range shifts",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6928",
     "published_at": "2026-12-27T08:51:31.771Z"
+  },
+  {
+    "number": 7008,
+    "title": "[Platform]: Keep contributor resources clear of the expanded mobile header",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7008",
+    "published_at": "2026-12-28T04:54:50.947Z"
+  },
+  {
+    "number": 7009,
+    "title": "[Platform]: Restore Back navigation between homepage fragments",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7009",
+    "published_at": "2026-12-28T04:54:56.639Z"
+  },
+  {
+    "number": 7010,
+    "title": "[Platform]: Avoid a stale scroll-progress state after a viewport rotation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7010",
+    "published_at": "2026-12-28T04:55:02.306Z"
+  },
+  {
+    "number": 7011,
+    "title": "[Platform]: Offer skip-link focus after a retained fragment reload",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7011",
+    "published_at": "2026-12-28T04:55:07.892Z"
+  },
+  {
+    "number": 7012,
+    "title": "[Platform]: Keep inline links usable while a reveal animates on entry",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7012",
+    "published_at": "2026-12-28T04:55:13.544Z"
+  },
+  {
+    "number": 7013,
+    "title": "[Platform]: Clarify whether a quick theme option is currently applied",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7013",
+    "published_at": "2026-12-28T04:55:19.152Z"
+  },
+  {
+    "number": 7014,
+    "title": "[Platform]: Restore mobile drawer focus across breakpoint expansion",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7014",
+    "published_at": "2026-12-28T04:55:24.779Z"
+  },
+  {
+    "number": 7015,
+    "title": "[Platform]: Prevent page scroll when dismissing a menu via keyboard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7015",
+    "published_at": "2026-12-28T04:55:30.439Z"
+  },
+  {
+    "number": 7016,
+    "title": "[Platform]: Keep hero anchor controls usable when an extension adds a top bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7016",
+    "published_at": "2026-12-28T04:55:36.079Z"
+  },
+  {
+    "number": 7017,
+    "title": "[Platform]: Distinguish jumps to main from jumps to the catalog",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7017",
+    "published_at": "2026-12-28T04:55:41.698Z"
+  },
+  {
+    "number": 7020,
+    "title": "[Platform]: Verify theme switching against stale inline colors",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7020",
+    "published_at": "2026-12-28T05:04:45.154Z"
+  },
+  {
+    "number": 7021,
+    "title": "[Platform]: Measure hover and selected chip contrast separately",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7021",
+    "published_at": "2026-12-28T05:04:50.681Z"
+  },
+  {
+    "number": 7022,
+    "title": "[Platform]: Check contrast in the compact mobile dock",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7022",
+    "published_at": "2026-12-28T05:04:56.163Z"
+  },
+  {
+    "number": 7023,
+    "title": "[Platform]: Test footer labels over themed decorative gradients",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7023",
+    "published_at": "2026-12-28T05:05:01.693Z"
+  },
+  {
+    "number": 7024,
+    "title": "[Platform]: Keep Color Scheme preference aligned with system-native inputs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7024",
+    "published_at": "2026-12-28T05:05:07.295Z"
+  },
+  {
+    "number": 7025,
+    "title": "[Platform]: Provide readable disabled-theme preview chips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7025",
+    "published_at": "2026-12-28T05:05:12.828Z"
+  },
+  {
+    "number": 7026,
+    "title": "[Platform]: Audit placeholder styling after palette restoration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7026",
+    "published_at": "2026-12-28T05:05:18.292Z"
+  },
+  {
+    "number": 7027,
+    "title": "[Platform]: Clarify unsupported contrast colors in imported palettes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7027",
+    "published_at": "2026-12-28T05:05:23.739Z"
+  },
+  {
+    "number": 7028,
+    "title": "[Platform]: Check tooltips where badge color customization changes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7028",
+    "published_at": "2026-12-28T05:05:29.302Z"
+  },
+  {
+    "number": 7029,
+    "title": "[Platform]: Prevent a theme preview from changing homepage text behind the editor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7029",
+    "published_at": "2026-12-28T05:05:34.787Z"
+  },
+  {
+    "number": 7030,
+    "title": "[Platform]: Return focus after reopening a game from recently played",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7030",
+    "published_at": "2026-12-28T06:12:38.663Z"
+  },
+  {
+    "number": 7031,
+    "title": "[Platform]: Expose the game title when a second launch replaces a loading frame",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7031",
+    "published_at": "2026-12-28T06:12:44.239Z"
+  },
+  {
+    "number": 7032,
+    "title": "[Platform]: Keep controls visible under mobile landscape browser chrome",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7032",
+    "published_at": "2026-12-28T06:12:49.814Z"
+  },
+  {
+    "number": 7033,
+    "title": "[Platform]: Restore paused status after dismissing the controls guide",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7033",
+    "published_at": "2026-12-28T06:12:55.410Z"
+  },
+  {
+    "number": 7034,
+    "title": "[Platform]: Handle a canceled fullscreen transition consistently",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7034",
+    "published_at": "2026-12-28T06:13:00.955Z"
+  },
+  {
+    "number": 7035,
+    "title": "[Platform]: Expose when a preview loaded but the game did not",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7035",
+    "published_at": "2026-12-28T06:13:06.466Z"
+  },
+  {
+    "number": 7036,
+    "title": "[Platform]: Cancel old loading feedback during a rapid player close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7036",
+    "published_at": "2026-12-28T06:13:12.036Z"
+  },
+  {
+    "number": 7037,
+    "title": "[Platform]: Keep essential controls available when a game names itself with a long title",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7037",
+    "published_at": "2026-12-28T06:13:17.604Z"
+  },
+  {
+    "number": 7038,
+    "title": "[Platform]: Respect focus inside an iframe when closing the parent player",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7038",
+    "published_at": "2026-12-28T06:13:23.206Z"
+  },
+  {
+    "number": 7039,
+    "title": "[Platform]: Explain orientation constraints before entering a game",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7039",
+    "published_at": "2026-12-28T06:13:28.740Z"
+  },
+  {
+    "number": 7040,
+    "title": "[Platform]: Keep the fallback launch link stable during a retry",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7040",
+    "published_at": "2026-12-28T06:15:18.495Z"
+  },
+  {
+    "number": 7041,
+    "title": "[Platform]: Clarify which game state survives a reload",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7041",
+    "published_at": "2026-12-28T06:15:24.021Z"
+  },
+  {
+    "number": 7042,
+    "title": "[Platform]: Discard pending reopen intent after removing a game from the catalog",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7042",
+    "published_at": "2026-12-28T06:15:29.589Z"
+  },
+  {
+    "number": 7043,
+    "title": "[Platform]: Recover the player after a cached game's assets are evicted",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7043",
+    "published_at": "2026-12-28T06:15:35.128Z"
+  },
+  {
+    "number": 7044,
+    "title": "[Platform]: Avoid duplicate playtime credit across quickly replaced sessions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7044",
+    "published_at": "2026-12-28T06:15:40.634Z"
+  },
+  {
+    "number": 7045,
+    "title": "[Platform]: Preserve selection when the browser opens a standalone game",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7045",
+    "published_at": "2026-12-28T06:15:46.142Z"
+  },
+  {
+    "number": 7046,
+    "title": "[Platform]: Show when a shared game link points at an unpublished ID",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7046",
+    "published_at": "2026-12-28T06:15:51.671Z"
+  },
+  {
+    "number": 7047,
+    "title": "[Platform]: Recover a readable player layout after zooming mid-session",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7047",
+    "published_at": "2026-12-28T06:15:57.154Z"
+  },
+  {
+    "number": 7048,
+    "title": "[Platform]: Separate restart confirmation from closing the modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7048",
+    "published_at": "2026-12-28T06:16:02.602Z"
+  },
+  {
+    "number": 7049,
+    "title": "[Platform]: Make iframe-ready handoff observable in the player status",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7049",
+    "published_at": "2026-12-28T06:16:08.113Z"
+  },
+  {
+    "number": 7050,
+    "title": "[New Game]: Harbor Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7050",
+    "published_at": "2026-12-28T06:20:02.788Z"
+  },
+  {
+    "number": 7051,
+    "title": "[Interactive Lab]: Color Contrast Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7051",
+    "published_at": "2026-12-28T06:20:08.387Z"
+  },
+  {
+    "number": 7052,
+    "title": "[Platform]: Search Bar - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7052",
+    "published_at": "2026-12-28T06:20:13.939Z"
+  },
+  {
+    "number": 7053,
+    "title": "[New Game]: Harbor Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7053",
+    "published_at": "2026-12-28T06:20:19.543Z"
+  },
+  {
+    "number": 7054,
+    "title": "[Interactive Lab]: Color Contrast Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7054",
+    "published_at": "2026-12-28T06:20:25.165Z"
+  },
+  {
+    "number": 7055,
+    "title": "[Platform]: Search Bar - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7055",
+    "published_at": "2026-12-28T06:20:30.740Z"
+  },
+  {
+    "number": 7056,
+    "title": "[New Game]: Harbor Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7056",
+    "published_at": "2026-12-28T06:20:36.325Z"
+  },
+  {
+    "number": 7057,
+    "title": "[Interactive Lab]: Color Contrast Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7057",
+    "published_at": "2026-12-28T06:20:41.865Z"
+  },
+  {
+    "number": 7058,
+    "title": "[Platform]: Search Bar - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7058",
+    "published_at": "2026-12-28T06:20:47.405Z"
+  },
+  {
+    "number": 7059,
+    "title": "[New Game]: Harbor Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7059",
+    "published_at": "2026-12-28T06:20:52.929Z"
+  },
+  {
+    "number": 7060,
+    "title": "[Interactive Lab]: Color Contrast Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7060",
+    "published_at": "2026-12-28T09:03:36.375Z"
+  },
+  {
+    "number": 7061,
+    "title": "[Platform]: Search Bar - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7061",
+    "published_at": "2026-12-28T09:03:42.016Z"
+  },
+  {
+    "number": 7062,
+    "title": "[New Game]: Harbor Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7062",
+    "published_at": "2026-12-28T09:03:47.576Z"
+  },
+  {
+    "number": 7063,
+    "title": "[Interactive Lab]: Color Contrast Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7063",
+    "published_at": "2026-12-28T09:03:53.177Z"
+  },
+  {
+    "number": 7064,
+    "title": "[Platform]: Search Bar - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7064",
+    "published_at": "2026-12-28T09:03:58.754Z"
+  },
+  {
+    "number": 7065,
+    "title": "[New Game]: Harbor Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7065",
+    "published_at": "2026-12-28T09:04:04.425Z"
+  },
+  {
+    "number": 7066,
+    "title": "[Interactive Lab]: Color Contrast Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7066",
+    "published_at": "2026-12-28T09:04:09.938Z"
+  },
+  {
+    "number": 7067,
+    "title": "[Platform]: Search Bar - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7067",
+    "published_at": "2026-12-28T09:04:15.486Z"
+  },
+  {
+    "number": 7068,
+    "title": "[New Game]: Harbor Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7068",
+    "published_at": "2026-12-28T09:04:21.010Z"
+  },
+  {
+    "number": 7069,
+    "title": "[Interactive Lab]: Color Contrast History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7069",
+    "published_at": "2026-12-28T09:04:26.590Z"
+  },
+  {
+    "number": 7070,
+    "title": "[Platform]: Search Bar - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7070",
+    "published_at": "2026-12-28T09:12:01.749Z"
+  },
+  {
+    "number": 7071,
+    "title": "[New Game]: Harbor Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7071",
+    "published_at": "2026-12-28T09:12:07.272Z"
+  },
+  {
+    "number": 7072,
+    "title": "[Interactive Lab]: Color Contrast Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7072",
+    "published_at": "2026-12-28T09:12:12.781Z"
+  },
+  {
+    "number": 7073,
+    "title": "[Platform]: Search Bar - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7073",
+    "published_at": "2026-12-28T09:12:18.262Z"
+  },
+  {
+    "number": 7074,
+    "title": "[New Game]: Harbor Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7074",
+    "published_at": "2026-12-28T09:12:23.925Z"
+  },
+  {
+    "number": 7075,
+    "title": "[Interactive Lab]: Color Contrast Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7075",
+    "published_at": "2026-12-28T09:12:29.433Z"
+  },
+  {
+    "number": 7076,
+    "title": "[Platform]: Search Bar - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7076",
+    "published_at": "2026-12-28T09:12:34.943Z"
+  },
+  {
+    "number": 7077,
+    "title": "[New Game]: Harbor Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7077",
+    "published_at": "2026-12-28T09:12:40.465Z"
+  },
+  {
+    "number": 7078,
+    "title": "[Interactive Lab]: Color Contrast Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7078",
+    "published_at": "2026-12-28T09:12:45.984Z"
+  },
+  {
+    "number": 7079,
+    "title": "[Platform]: Search Bar - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7079",
+    "published_at": "2026-12-28T09:12:51.484Z"
+  },
+  {
+    "number": 7080,
+    "title": "[New Game]: Conservatory Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7080",
+    "published_at": "2026-12-28T09:17:52.062Z"
+  },
+  {
+    "number": 7081,
+    "title": "[Interactive Lab]: Timing Curve Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7081",
+    "published_at": "2026-12-28T09:17:57.575Z"
+  },
+  {
+    "number": 7082,
+    "title": "[Platform]: Filter Chips - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7082",
+    "published_at": "2026-12-28T09:18:03.116Z"
+  },
+  {
+    "number": 7083,
+    "title": "[New Game]: Conservatory Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7083",
+    "published_at": "2026-12-28T09:18:08.575Z"
+  },
+  {
+    "number": 7084,
+    "title": "[Interactive Lab]: Timing Curve Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7084",
+    "published_at": "2026-12-28T09:18:14.032Z"
+  },
+  {
+    "number": 7085,
+    "title": "[Platform]: Filter Chips - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7085",
+    "published_at": "2026-12-28T09:18:19.487Z"
+  },
+  {
+    "number": 7086,
+    "title": "[New Game]: Conservatory Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7086",
+    "published_at": "2026-12-28T09:18:24.999Z"
+  },
+  {
+    "number": 7087,
+    "title": "[Interactive Lab]: Timing Curve Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7087",
+    "published_at": "2026-12-28T09:18:30.446Z"
+  },
+  {
+    "number": 7088,
+    "title": "[Platform]: Filter Chips - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7088",
+    "published_at": "2026-12-28T09:18:35.931Z"
+  },
+  {
+    "number": 7089,
+    "title": "[New Game]: Conservatory Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7089",
+    "published_at": "2026-12-28T09:18:41.464Z"
+  },
+  {
+    "number": 7090,
+    "title": "[Interactive Lab]: Timing Curve Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7090",
+    "published_at": "2026-12-28T09:22:25.366Z"
+  },
+  {
+    "number": 7091,
+    "title": "[Platform]: Filter Chips - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7091",
+    "published_at": "2026-12-28T09:22:30.995Z"
+  },
+  {
+    "number": 7092,
+    "title": "[New Game]: Conservatory Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7092",
+    "published_at": "2026-12-28T09:22:36.609Z"
+  },
+  {
+    "number": 7093,
+    "title": "[Interactive Lab]: Timing Curve Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7093",
+    "published_at": "2026-12-28T09:22:42.217Z"
+  },
+  {
+    "number": 7094,
+    "title": "[Platform]: Filter Chips - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7094",
+    "published_at": "2026-12-28T09:22:47.883Z"
+  },
+  {
+    "number": 7095,
+    "title": "[New Game]: Conservatory Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7095",
+    "published_at": "2026-12-28T09:22:53.496Z"
+  },
+  {
+    "number": 7096,
+    "title": "[Interactive Lab]: Timing Curve Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7096",
+    "published_at": "2026-12-28T09:22:59.194Z"
+  },
+  {
+    "number": 7097,
+    "title": "[Platform]: Filter Chips - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7097",
+    "published_at": "2026-12-28T09:23:04.762Z"
+  },
+  {
+    "number": 7098,
+    "title": "[New Game]: Conservatory Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7098",
+    "published_at": "2026-12-28T09:23:10.384Z"
+  },
+  {
+    "number": 7099,
+    "title": "[Interactive Lab]: Timing Curve History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7099",
+    "published_at": "2026-12-28T09:23:16.001Z"
+  },
+  {
+    "number": 7100,
+    "title": "[Platform]: Filter Chips - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7100",
+    "published_at": "2026-12-28T09:32:27.093Z"
+  },
+  {
+    "number": 7101,
+    "title": "[New Game]: Conservatory Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7101",
+    "published_at": "2026-12-28T09:32:32.761Z"
+  },
+  {
+    "number": 7102,
+    "title": "[Interactive Lab]: Timing Curve Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7102",
+    "published_at": "2026-12-28T09:32:38.382Z"
+  },
+  {
+    "number": 7103,
+    "title": "[Platform]: Filter Chips - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7103",
+    "published_at": "2026-12-28T09:32:43.992Z"
+  },
+  {
+    "number": 7104,
+    "title": "[New Game]: Conservatory Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7104",
+    "published_at": "2026-12-28T09:32:49.637Z"
+  },
+  {
+    "number": 7105,
+    "title": "[Interactive Lab]: Timing Curve Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7105",
+    "published_at": "2026-12-28T09:32:55.286Z"
+  },
+  {
+    "number": 7106,
+    "title": "[Platform]: Filter Chips - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7106",
+    "published_at": "2026-12-28T09:33:00.885Z"
+  },
+  {
+    "number": 7107,
+    "title": "[New Game]: Conservatory Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7107",
+    "published_at": "2026-12-28T09:33:06.530Z"
+  },
+  {
+    "number": 7108,
+    "title": "[Interactive Lab]: Timing Curve Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7108",
+    "published_at": "2026-12-28T09:33:12.191Z"
+  },
+  {
+    "number": 7109,
+    "title": "[Platform]: Filter Chips - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7109",
+    "published_at": "2026-12-28T09:33:17.805Z"
+  },
+  {
+    "number": 7110,
+    "title": "[New Game]: Clocktower Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7110",
+    "published_at": "2026-12-28T09:42:23.931Z"
+  },
+  {
+    "number": 7111,
+    "title": "[Interactive Lab]: Grid Layout Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7111",
+    "published_at": "2026-12-28T09:42:29.407Z"
+  },
+  {
+    "number": 7112,
+    "title": "[Platform]: Game Modal - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7112",
+    "published_at": "2026-12-28T09:42:34.894Z"
+  },
+  {
+    "number": 7113,
+    "title": "[New Game]: Clocktower Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7113",
+    "published_at": "2026-12-28T09:42:40.467Z"
+  },
+  {
+    "number": 7114,
+    "title": "[Interactive Lab]: Grid Layout Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7114",
+    "published_at": "2026-12-28T09:42:45.990Z"
+  },
+  {
+    "number": 7115,
+    "title": "[Platform]: Game Modal - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7115",
+    "published_at": "2026-12-28T09:42:51.508Z"
+  },
+  {
+    "number": 7116,
+    "title": "[New Game]: Clocktower Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7116",
+    "published_at": "2026-12-28T09:42:56.994Z"
+  },
+  {
+    "number": 7117,
+    "title": "[Interactive Lab]: Grid Layout Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7117",
+    "published_at": "2026-12-28T09:43:02.593Z"
+  },
+  {
+    "number": 7118,
+    "title": "[Platform]: Game Modal - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7118",
+    "published_at": "2026-12-28T09:43:08.040Z"
+  },
+  {
+    "number": 7119,
+    "title": "[New Game]: Clocktower Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7119",
+    "published_at": "2026-12-28T09:43:13.617Z"
+  },
+  {
+    "number": 7120,
+    "title": "[Interactive Lab]: Grid Layout Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7120",
+    "published_at": "2026-12-28T09:52:33.399Z"
+  },
+  {
+    "number": 7121,
+    "title": "[Platform]: Game Modal - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7121",
+    "published_at": "2026-12-28T09:52:39.177Z"
+  },
+  {
+    "number": 7122,
+    "title": "[New Game]: Clocktower Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7122",
+    "published_at": "2026-12-28T09:52:44.960Z"
+  },
+  {
+    "number": 7123,
+    "title": "[Interactive Lab]: Grid Layout Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7123",
+    "published_at": "2026-12-28T09:52:50.631Z"
+  },
+  {
+    "number": 7124,
+    "title": "[Platform]: Game Modal - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7124",
+    "published_at": "2026-12-28T09:52:56.248Z"
+  },
+  {
+    "number": 7125,
+    "title": "[New Game]: Clocktower Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7125",
+    "published_at": "2026-12-28T09:53:01.885Z"
+  },
+  {
+    "number": 7126,
+    "title": "[Interactive Lab]: Grid Layout Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7126",
+    "published_at": "2026-12-28T09:53:07.554Z"
+  },
+  {
+    "number": 7127,
+    "title": "[Platform]: Game Modal - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7127",
+    "published_at": "2026-12-28T09:53:13.240Z"
+  },
+  {
+    "number": 7128,
+    "title": "[New Game]: Clocktower Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7128",
+    "published_at": "2026-12-28T09:53:18.896Z"
+  },
+  {
+    "number": 7129,
+    "title": "[Interactive Lab]: Grid Layout History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7129",
+    "published_at": "2026-12-28T09:53:24.527Z"
+  },
+  {
+    "number": 7149,
+    "title": "[Platform]: Game Modal - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7149",
+    "published_at": "2026-12-28T15:30:44.259Z"
+  },
+  {
+    "number": 7150,
+    "title": "[New Game]: Clocktower Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7150",
+    "published_at": "2026-12-28T15:30:49.820Z"
+  },
+  {
+    "number": 7151,
+    "title": "[Interactive Lab]: Grid Layout Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7151",
+    "published_at": "2026-12-28T15:30:55.461Z"
+  },
+  {
+    "number": 7152,
+    "title": "[Platform]: Game Modal - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7152",
+    "published_at": "2026-12-28T15:31:01.132Z"
+  },
+  {
+    "number": 7153,
+    "title": "[New Game]: Clocktower Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7153",
+    "published_at": "2026-12-28T15:31:06.762Z"
+  },
+  {
+    "number": 7154,
+    "title": "[Interactive Lab]: Grid Layout Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7154",
+    "published_at": "2026-12-28T15:31:12.366Z"
+  },
+  {
+    "number": 7155,
+    "title": "[Platform]: Game Modal - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7155",
+    "published_at": "2026-12-28T15:31:17.905Z"
+  },
+  {
+    "number": 7156,
+    "title": "[New Game]: Clocktower Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7156",
+    "published_at": "2026-12-28T15:31:23.473Z"
+  },
+  {
+    "number": 7157,
+    "title": "[Interactive Lab]: Grid Layout Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7157",
+    "published_at": "2026-12-28T15:31:29.028Z"
+  },
+  {
+    "number": 7158,
+    "title": "[Platform]: Game Modal - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7158",
+    "published_at": "2026-12-28T15:31:34.567Z"
+  },
+  {
+    "number": 7159,
+    "title": "[New Game]: Observatory Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7159",
+    "published_at": "2026-12-28T15:33:51.939Z"
+  },
+  {
+    "number": 7160,
+    "title": "[Interactive Lab]: Keyboard Focus Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7160",
+    "published_at": "2026-12-28T15:33:57.661Z"
+  },
+  {
+    "number": 7161,
+    "title": "[Platform]: Leaderboard Table - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7161",
+    "published_at": "2026-12-28T15:34:03.176Z"
+  },
+  {
+    "number": 7162,
+    "title": "[New Game]: Observatory Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7162",
+    "published_at": "2026-12-28T15:34:08.712Z"
+  },
+  {
+    "number": 7163,
+    "title": "[Interactive Lab]: Keyboard Focus Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7163",
+    "published_at": "2026-12-28T15:34:14.165Z"
+  },
+  {
+    "number": 7164,
+    "title": "[Platform]: Leaderboard Table - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7164",
+    "published_at": "2026-12-28T15:34:19.747Z"
+  },
+  {
+    "number": 7165,
+    "title": "[New Game]: Observatory Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7165",
+    "published_at": "2026-12-28T15:34:25.194Z"
+  },
+  {
+    "number": 7166,
+    "title": "[Interactive Lab]: Keyboard Focus Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7166",
+    "published_at": "2026-12-28T15:34:30.634Z"
+  },
+  {
+    "number": 7167,
+    "title": "[Platform]: Leaderboard Table - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7167",
+    "published_at": "2026-12-28T15:34:36.131Z"
+  },
+  {
+    "number": 7168,
+    "title": "[New Game]: Observatory Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7168",
+    "published_at": "2026-12-28T15:34:41.635Z"
+  },
+  {
+    "number": 7169,
+    "title": "[Interactive Lab]: Keyboard Focus Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7169",
+    "published_at": "2026-12-28T15:42:19.042Z"
+  },
+  {
+    "number": 7170,
+    "title": "[Platform]: Leaderboard Table - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7170",
+    "published_at": "2026-12-28T15:42:24.567Z"
+  },
+  {
+    "number": 7171,
+    "title": "[New Game]: Observatory Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7171",
+    "published_at": "2026-12-28T15:42:30.099Z"
+  },
+  {
+    "number": 7172,
+    "title": "[Interactive Lab]: Keyboard Focus Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7172",
+    "published_at": "2026-12-28T15:42:35.576Z"
+  },
+  {
+    "number": 7173,
+    "title": "[Platform]: Leaderboard Table - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7173",
+    "published_at": "2026-12-28T15:42:41.084Z"
+  },
+  {
+    "number": 7174,
+    "title": "[New Game]: Observatory Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7174",
+    "published_at": "2026-12-28T15:42:46.691Z"
+  },
+  {
+    "number": 7175,
+    "title": "[Interactive Lab]: Keyboard Focus Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7175",
+    "published_at": "2026-12-28T15:42:52.439Z"
+  },
+  {
+    "number": 7176,
+    "title": "[Platform]: Leaderboard Table - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7176",
+    "published_at": "2026-12-28T15:42:57.900Z"
+  },
+  {
+    "number": 7177,
+    "title": "[New Game]: Observatory Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7177",
+    "published_at": "2026-12-28T15:43:03.456Z"
+  },
+  {
+    "number": 7178,
+    "title": "[Interactive Lab]: Keyboard Focus History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7178",
+    "published_at": "2026-12-28T15:43:08.961Z"
+  },
+  {
+    "number": 7179,
+    "title": "[Platform]: Leaderboard Table - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7179",
+    "published_at": "2026-12-28T15:51:28.073Z"
+  },
+  {
+    "number": 7180,
+    "title": "[New Game]: Observatory Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7180",
+    "published_at": "2026-12-28T15:51:33.599Z"
+  },
+  {
+    "number": 7181,
+    "title": "[Interactive Lab]: Keyboard Focus Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7181",
+    "published_at": "2026-12-28T15:51:39.139Z"
+  },
+  {
+    "number": 7182,
+    "title": "[Platform]: Leaderboard Table - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7182",
+    "published_at": "2026-12-28T15:51:44.679Z"
+  },
+  {
+    "number": 7183,
+    "title": "[New Game]: Observatory Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7183",
+    "published_at": "2026-12-28T15:51:50.198Z"
+  },
+  {
+    "number": 7184,
+    "title": "[Interactive Lab]: Keyboard Focus Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7184",
+    "published_at": "2026-12-28T15:51:55.707Z"
+  },
+  {
+    "number": 7185,
+    "title": "[Platform]: Leaderboard Table - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7185",
+    "published_at": "2026-12-28T15:52:01.202Z"
+  },
+  {
+    "number": 7186,
+    "title": "[New Game]: Observatory Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7186",
+    "published_at": "2026-12-28T15:52:06.775Z"
+  },
+  {
+    "number": 7187,
+    "title": "[Interactive Lab]: Keyboard Focus Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7187",
+    "published_at": "2026-12-28T15:52:12.265Z"
+  },
+  {
+    "number": 7188,
+    "title": "[Platform]: Leaderboard Table - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7188",
+    "published_at": "2026-12-28T15:52:17.866Z"
+  },
+  {
+    "number": 7189,
+    "title": "[New Game]: Foundry Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7189",
+    "published_at": "2026-12-28T15:57:45.484Z"
+  },
+  {
+    "number": 7190,
+    "title": "[Interactive Lab]: Audio Envelope Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7190",
+    "published_at": "2026-12-28T15:57:51.012Z"
+  },
+  {
+    "number": 7191,
+    "title": "[Platform]: Theme Switcher - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7191",
+    "published_at": "2026-12-28T15:57:56.610Z"
+  },
+  {
+    "number": 7192,
+    "title": "[New Game]: Foundry Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7192",
+    "published_at": "2026-12-28T15:58:02.228Z"
+  },
+  {
+    "number": 7193,
+    "title": "[Interactive Lab]: Audio Envelope Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7193",
+    "published_at": "2026-12-28T15:58:07.850Z"
+  },
+  {
+    "number": 7194,
+    "title": "[Platform]: Theme Switcher - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7194",
+    "published_at": "2026-12-28T15:58:13.358Z"
+  },
+  {
+    "number": 7195,
+    "title": "[New Game]: Foundry Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7195",
+    "published_at": "2026-12-28T15:58:18.856Z"
+  },
+  {
+    "number": 7196,
+    "title": "[Interactive Lab]: Audio Envelope Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7196",
+    "published_at": "2026-12-28T15:58:24.394Z"
+  },
+  {
+    "number": 7197,
+    "title": "[Platform]: Theme Switcher - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7197",
+    "published_at": "2026-12-28T15:58:30.014Z"
+  },
+  {
+    "number": 7198,
+    "title": "[New Game]: Foundry Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7198",
+    "published_at": "2026-12-28T15:58:35.618Z"
+  },
+  {
+    "number": 7199,
+    "title": "[Interactive Lab]: Audio Envelope Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7199",
+    "published_at": "2026-12-28T16:02:18.309Z"
+  },
+  {
+    "number": 7200,
+    "title": "[Platform]: Theme Switcher - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7200",
+    "published_at": "2026-12-28T16:02:24.157Z"
+  },
+  {
+    "number": 7201,
+    "title": "[New Game]: Foundry Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7201",
+    "published_at": "2026-12-28T16:02:29.679Z"
+  },
+  {
+    "number": 7202,
+    "title": "[Interactive Lab]: Audio Envelope Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7202",
+    "published_at": "2026-12-28T16:02:35.266Z"
+  },
+  {
+    "number": 7203,
+    "title": "[Platform]: Theme Switcher - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7203",
+    "published_at": "2026-12-28T16:02:40.863Z"
+  },
+  {
+    "number": 7204,
+    "title": "[New Game]: Foundry Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7204",
+    "published_at": "2026-12-28T16:02:46.439Z"
+  },
+  {
+    "number": 7205,
+    "title": "[Interactive Lab]: Audio Envelope Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7205",
+    "published_at": "2026-12-28T16:02:51.978Z"
+  },
+  {
+    "number": 7206,
+    "title": "[Platform]: Theme Switcher - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7206",
+    "published_at": "2026-12-28T16:02:57.596Z"
+  },
+  {
+    "number": 7207,
+    "title": "[New Game]: Foundry Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7207",
+    "published_at": "2026-12-28T16:03:03.185Z"
+  },
+  {
+    "number": 7208,
+    "title": "[Interactive Lab]: Audio Envelope History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7208",
+    "published_at": "2026-12-28T16:03:09.097Z"
+  },
+  {
+    "number": 7209,
+    "title": "[Platform]: Theme Switcher - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7209",
+    "published_at": "2026-12-28T16:11:45.020Z"
+  },
+  {
+    "number": 7210,
+    "title": "[New Game]: Foundry Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7210",
+    "published_at": "2026-12-28T16:11:50.641Z"
+  },
+  {
+    "number": 7211,
+    "title": "[Interactive Lab]: Audio Envelope Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7211",
+    "published_at": "2026-12-28T16:11:56.293Z"
+  },
+  {
+    "number": 7212,
+    "title": "[Platform]: Theme Switcher - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7212",
+    "published_at": "2026-12-28T16:12:01.954Z"
+  },
+  {
+    "number": 7213,
+    "title": "[New Game]: Foundry Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7213",
+    "published_at": "2026-12-28T16:12:07.661Z"
+  },
+  {
+    "number": 7214,
+    "title": "[Interactive Lab]: Audio Envelope Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7214",
+    "published_at": "2026-12-28T16:12:13.375Z"
+  },
+  {
+    "number": 7215,
+    "title": "[Platform]: Theme Switcher - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7215",
+    "published_at": "2026-12-28T16:12:19.079Z"
+  },
+  {
+    "number": 7216,
+    "title": "[New Game]: Foundry Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7216",
+    "published_at": "2026-12-28T16:12:24.815Z"
+  },
+  {
+    "number": 7217,
+    "title": "[Interactive Lab]: Audio Envelope Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7217",
+    "published_at": "2026-12-28T16:12:30.513Z"
+  },
+  {
+    "number": 7218,
+    "title": "[Platform]: Theme Switcher - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7218",
+    "published_at": "2026-12-28T16:12:36.193Z"
+  },
+  {
+    "number": 7219,
+    "title": "[New Game]: Bakery Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7219",
+    "published_at": "2026-12-28T16:17:06.796Z"
+  },
+  {
+    "number": 7220,
+    "title": "[Interactive Lab]: CSV Parser Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7220",
+    "published_at": "2026-12-28T16:17:12.382Z"
+  },
+  {
+    "number": 7221,
+    "title": "[Platform]: Offline Vault - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7221",
+    "published_at": "2026-12-28T16:17:17.946Z"
+  },
+  {
+    "number": 7222,
+    "title": "[New Game]: Bakery Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7222",
+    "published_at": "2026-12-28T16:17:23.485Z"
+  },
+  {
+    "number": 7223,
+    "title": "[Interactive Lab]: CSV Parser Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7223",
+    "published_at": "2026-12-28T16:17:29.080Z"
+  },
+  {
+    "number": 7224,
+    "title": "[Platform]: Offline Vault - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7224",
+    "published_at": "2026-12-28T16:17:34.660Z"
+  },
+  {
+    "number": 7225,
+    "title": "[New Game]: Bakery Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7225",
+    "published_at": "2026-12-28T16:17:40.276Z"
+  },
+  {
+    "number": 7226,
+    "title": "[Interactive Lab]: CSV Parser Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7226",
+    "published_at": "2026-12-28T16:17:45.936Z"
+  },
+  {
+    "number": 7227,
+    "title": "[Platform]: Offline Vault - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7227",
+    "published_at": "2026-12-28T16:17:51.458Z"
+  },
+  {
+    "number": 7228,
+    "title": "[New Game]: Bakery Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7228",
+    "published_at": "2026-12-28T16:17:57.035Z"
+  },
+  {
+    "number": 7229,
+    "title": "[Interactive Lab]: CSV Parser Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7229",
+    "published_at": "2026-12-28T16:20:02.205Z"
+  },
+  {
+    "number": 7230,
+    "title": "[Platform]: Offline Vault - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7230",
+    "published_at": "2026-12-28T16:20:07.732Z"
+  },
+  {
+    "number": 7231,
+    "title": "[New Game]: Bakery Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7231",
+    "published_at": "2026-12-28T16:20:13.258Z"
+  },
+  {
+    "number": 7232,
+    "title": "[Interactive Lab]: CSV Parser Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7232",
+    "published_at": "2026-12-28T16:20:18.746Z"
+  },
+  {
+    "number": 7233,
+    "title": "[Platform]: Offline Vault - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7233",
+    "published_at": "2026-12-28T16:20:24.289Z"
+  },
+  {
+    "number": 7234,
+    "title": "[New Game]: Bakery Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7234",
+    "published_at": "2026-12-28T16:20:29.780Z"
+  },
+  {
+    "number": 7235,
+    "title": "[Interactive Lab]: CSV Parser Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7235",
+    "published_at": "2026-12-28T16:20:35.247Z"
+  },
+  {
+    "number": 7236,
+    "title": "[Platform]: Offline Vault - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7236",
+    "published_at": "2026-12-28T16:20:40.734Z"
+  },
+  {
+    "number": 7237,
+    "title": "[New Game]: Bakery Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7237",
+    "published_at": "2026-12-28T16:20:46.283Z"
+  },
+  {
+    "number": 7238,
+    "title": "[Interactive Lab]: CSV Parser History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7238",
+    "published_at": "2026-12-28T16:20:51.878Z"
+  },
+  {
+    "number": 7239,
+    "title": "[Platform]: Offline Vault - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7239",
+    "published_at": "2026-12-28T16:21:48.177Z"
+  },
+  {
+    "number": 7240,
+    "title": "[New Game]: Bakery Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7240",
+    "published_at": "2026-12-28T16:21:53.714Z"
+  },
+  {
+    "number": 7241,
+    "title": "[Interactive Lab]: CSV Parser Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7241",
+    "published_at": "2026-12-28T16:21:59.289Z"
+  },
+  {
+    "number": 7242,
+    "title": "[Platform]: Offline Vault - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7242",
+    "published_at": "2026-12-28T16:22:04.837Z"
+  },
+  {
+    "number": 7243,
+    "title": "[New Game]: Bakery Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7243",
+    "published_at": "2026-12-28T16:22:10.414Z"
+  },
+  {
+    "number": 7244,
+    "title": "[Interactive Lab]: CSV Parser Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7244",
+    "published_at": "2026-12-28T16:22:15.919Z"
+  },
+  {
+    "number": 7245,
+    "title": "[Platform]: Offline Vault - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7245",
+    "published_at": "2026-12-28T16:22:21.474Z"
+  },
+  {
+    "number": 7246,
+    "title": "[New Game]: Bakery Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7246",
+    "published_at": "2026-12-28T16:22:27.002Z"
+  },
+  {
+    "number": 7247,
+    "title": "[Interactive Lab]: CSV Parser Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7247",
+    "published_at": "2026-12-28T16:22:32.550Z"
+  },
+  {
+    "number": 7248,
+    "title": "[Platform]: Offline Vault - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7248",
+    "published_at": "2026-12-28T16:22:38.068Z"
+  },
+  {
+    "number": 7249,
+    "title": "[New Game]: Postroom Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7249",
+    "published_at": "2026-12-28T16:25:23.804Z"
+  },
+  {
+    "number": 7250,
+    "title": "[Interactive Lab]: Regex Token Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7250",
+    "published_at": "2026-12-28T16:25:29.393Z"
+  },
+  {
+    "number": 7251,
+    "title": "[Platform]: Navbar Links - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7251",
+    "published_at": "2026-12-28T16:25:34.972Z"
+  },
+  {
+    "number": 7252,
+    "title": "[New Game]: Postroom Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7252",
+    "published_at": "2026-12-28T16:25:40.604Z"
+  },
+  {
+    "number": 7253,
+    "title": "[Interactive Lab]: Regex Token Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7253",
+    "published_at": "2026-12-28T16:25:46.195Z"
+  },
+  {
+    "number": 7254,
+    "title": "[Platform]: Navbar Links - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7254",
+    "published_at": "2026-12-28T16:25:51.816Z"
+  },
+  {
+    "number": 7255,
+    "title": "[New Game]: Postroom Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7255",
+    "published_at": "2026-12-28T16:25:57.441Z"
+  },
+  {
+    "number": 7256,
+    "title": "[Interactive Lab]: Regex Token Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7256",
+    "published_at": "2026-12-28T16:26:03.088Z"
+  },
+  {
+    "number": 7257,
+    "title": "[Platform]: Navbar Links - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7257",
+    "published_at": "2026-12-28T16:26:08.684Z"
+  },
+  {
+    "number": 7258,
+    "title": "[New Game]: Postroom Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7258",
+    "published_at": "2026-12-28T16:26:14.284Z"
+  },
+  {
+    "number": 7259,
+    "title": "[Interactive Lab]: Regex Token Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7259",
+    "published_at": "2026-12-28T16:31:25.712Z"
+  },
+  {
+    "number": 7260,
+    "title": "[Platform]: Navbar Links - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7260",
+    "published_at": "2026-12-28T16:31:31.339Z"
+  },
+  {
+    "number": 7261,
+    "title": "[New Game]: Postroom Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7261",
+    "published_at": "2026-12-28T16:31:36.935Z"
+  },
+  {
+    "number": 7262,
+    "title": "[Interactive Lab]: Regex Token Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7262",
+    "published_at": "2026-12-28T16:31:42.637Z"
+  },
+  {
+    "number": 7263,
+    "title": "[Platform]: Navbar Links - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7263",
+    "published_at": "2026-12-28T16:31:48.291Z"
+  },
+  {
+    "number": 7264,
+    "title": "[New Game]: Postroom Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7264",
+    "published_at": "2026-12-28T16:31:53.874Z"
+  },
+  {
+    "number": 7265,
+    "title": "[Interactive Lab]: Regex Token Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7265",
+    "published_at": "2026-12-28T16:31:59.484Z"
+  },
+  {
+    "number": 7266,
+    "title": "[Platform]: Navbar Links - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7266",
+    "published_at": "2026-12-28T16:32:05.080Z"
+  },
+  {
+    "number": 7267,
+    "title": "[New Game]: Postroom Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7267",
+    "published_at": "2026-12-28T16:32:10.650Z"
+  },
+  {
+    "number": 7268,
+    "title": "[Interactive Lab]: Regex Token History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7268",
+    "published_at": "2026-12-28T16:32:16.255Z"
+  },
+  {
+    "number": 7269,
+    "title": "[Platform]: Navbar Links - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7269",
+    "published_at": "2026-12-28T16:42:22.550Z"
+  },
+  {
+    "number": 7270,
+    "title": "[New Game]: Postroom Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7270",
+    "published_at": "2026-12-28T16:42:28.122Z"
+  },
+  {
+    "number": 7271,
+    "title": "[Interactive Lab]: Regex Token Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7271",
+    "published_at": "2026-12-28T16:42:33.562Z"
+  },
+  {
+    "number": 7272,
+    "title": "[Platform]: Navbar Links - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7272",
+    "published_at": "2026-12-28T16:42:39.035Z"
+  },
+  {
+    "number": 7273,
+    "title": "[New Game]: Postroom Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7273",
+    "published_at": "2026-12-28T16:42:44.578Z"
+  },
+  {
+    "number": 7274,
+    "title": "[Interactive Lab]: Regex Token Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7274",
+    "published_at": "2026-12-28T16:42:50.084Z"
+  },
+  {
+    "number": 7275,
+    "title": "[Platform]: Navbar Links - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7275",
+    "published_at": "2026-12-28T16:42:55.647Z"
+  },
+  {
+    "number": 7276,
+    "title": "[New Game]: Postroom Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7276",
+    "published_at": "2026-12-28T16:43:01.309Z"
+  },
+  {
+    "number": 7277,
+    "title": "[Interactive Lab]: Regex Token Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7277",
+    "published_at": "2026-12-28T16:43:06.846Z"
+  },
+  {
+    "number": 7278,
+    "title": "[Platform]: Navbar Links - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7278",
+    "published_at": "2026-12-28T16:43:12.401Z"
+  },
+  {
+    "number": 7279,
+    "title": "[New Game]: Tramway Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7279",
+    "published_at": "2026-12-28T16:52:22.087Z"
+  },
+  {
+    "number": 7280,
+    "title": "[Interactive Lab]: State Machine Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7280",
+    "published_at": "2026-12-28T16:52:27.755Z"
+  },
+  {
+    "number": 7281,
+    "title": "[Platform]: Footer Accordion - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7281",
+    "published_at": "2026-12-28T16:52:33.461Z"
+  },
+  {
+    "number": 7282,
+    "title": "[New Game]: Tramway Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7282",
+    "published_at": "2026-12-28T16:52:39.094Z"
+  },
+  {
+    "number": 7283,
+    "title": "[Interactive Lab]: State Machine Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7283",
+    "published_at": "2026-12-28T16:52:44.828Z"
+  },
+  {
+    "number": 7284,
+    "title": "[Platform]: Footer Accordion - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7284",
+    "published_at": "2026-12-28T16:52:50.545Z"
+  },
+  {
+    "number": 7285,
+    "title": "[New Game]: Tramway Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7285",
+    "published_at": "2026-12-28T16:52:56.103Z"
+  },
+  {
+    "number": 7286,
+    "title": "[Interactive Lab]: State Machine Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7286",
+    "published_at": "2026-12-28T16:53:01.705Z"
+  },
+  {
+    "number": 7287,
+    "title": "[Platform]: Footer Accordion - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7287",
+    "published_at": "2026-12-28T16:53:07.343Z"
+  },
+  {
+    "number": 7288,
+    "title": "[New Game]: Tramway Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7288",
+    "published_at": "2026-12-28T16:53:12.967Z"
+  },
+  {
+    "number": 7289,
+    "title": "[Interactive Lab]: State Machine Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7289",
+    "published_at": "2026-12-28T17:02:28.890Z"
+  },
+  {
+    "number": 7290,
+    "title": "[Platform]: Footer Accordion - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7290",
+    "published_at": "2026-12-28T17:02:34.377Z"
+  },
+  {
+    "number": 7291,
+    "title": "[New Game]: Tramway Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7291",
+    "published_at": "2026-12-28T17:02:39.886Z"
+  },
+  {
+    "number": 7292,
+    "title": "[Interactive Lab]: State Machine Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7292",
+    "published_at": "2026-12-28T17:02:45.386Z"
+  },
+  {
+    "number": 7293,
+    "title": "[Platform]: Footer Accordion - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7293",
+    "published_at": "2026-12-28T17:02:50.911Z"
+  },
+  {
+    "number": 7294,
+    "title": "[New Game]: Tramway Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7294",
+    "published_at": "2026-12-28T17:02:56.421Z"
+  },
+  {
+    "number": 7295,
+    "title": "[Interactive Lab]: State Machine Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7295",
+    "published_at": "2026-12-28T17:03:01.976Z"
+  },
+  {
+    "number": 7296,
+    "title": "[Platform]: Footer Accordion - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7296",
+    "published_at": "2026-12-28T17:03:07.575Z"
+  },
+  {
+    "number": 7297,
+    "title": "[New Game]: Tramway Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7297",
+    "published_at": "2026-12-28T17:03:13.202Z"
+  },
+  {
+    "number": 7298,
+    "title": "[Interactive Lab]: State Machine History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7298",
+    "published_at": "2026-12-28T17:03:18.718Z"
+  },
+  {
+    "number": 7299,
+    "title": "[Platform]: Footer Accordion - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7299",
+    "published_at": "2026-12-28T17:13:03.218Z"
+  },
+  {
+    "number": 7300,
+    "title": "[New Game]: Tramway Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7300",
+    "published_at": "2026-12-28T17:13:08.782Z"
+  },
+  {
+    "number": 7301,
+    "title": "[Interactive Lab]: State Machine Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7301",
+    "published_at": "2026-12-28T17:13:14.309Z"
+  },
+  {
+    "number": 7302,
+    "title": "[Platform]: Footer Accordion - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7302",
+    "published_at": "2026-12-28T17:13:19.837Z"
+  },
+  {
+    "number": 7303,
+    "title": "[New Game]: Tramway Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7303",
+    "published_at": "2026-12-28T17:13:25.368Z"
+  },
+  {
+    "number": 7304,
+    "title": "[Interactive Lab]: State Machine Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7304",
+    "published_at": "2026-12-28T17:13:30.936Z"
+  },
+  {
+    "number": 7305,
+    "title": "[Platform]: Footer Accordion - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7305",
+    "published_at": "2026-12-28T17:13:36.509Z"
+  },
+  {
+    "number": 7306,
+    "title": "[New Game]: Tramway Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7306",
+    "published_at": "2026-12-28T17:13:42.131Z"
+  },
+  {
+    "number": 7307,
+    "title": "[Interactive Lab]: State Machine Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7307",
+    "published_at": "2026-12-28T17:13:47.771Z"
+  },
+  {
+    "number": 7308,
+    "title": "[Platform]: Footer Accordion - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7308",
+    "published_at": "2026-12-28T17:13:53.308Z"
+  },
+  {
+    "number": 7309,
+    "title": "[New Game]: Botanist Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7309",
+    "published_at": "2026-12-28T17:22:25.892Z"
+  },
+  {
+    "number": 7310,
+    "title": "[Interactive Lab]: Binary Bitmask Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7310",
+    "published_at": "2026-12-28T17:22:31.458Z"
+  },
+  {
+    "number": 7311,
+    "title": "[Platform]: Favorites Shelf - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7311",
+    "published_at": "2026-12-28T17:22:36.936Z"
+  },
+  {
+    "number": 7312,
+    "title": "[New Game]: Botanist Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7312",
+    "published_at": "2026-12-28T17:22:42.429Z"
+  },
+  {
+    "number": 7313,
+    "title": "[Interactive Lab]: Binary Bitmask Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7313",
+    "published_at": "2026-12-28T17:22:47.926Z"
+  },
+  {
+    "number": 7314,
+    "title": "[Platform]: Favorites Shelf - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7314",
+    "published_at": "2026-12-28T17:22:53.405Z"
+  },
+  {
+    "number": 7315,
+    "title": "[New Game]: Botanist Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7315",
+    "published_at": "2026-12-28T17:22:58.932Z"
+  },
+  {
+    "number": 7316,
+    "title": "[Interactive Lab]: Binary Bitmask Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7316",
+    "published_at": "2026-12-28T17:23:04.481Z"
+  },
+  {
+    "number": 7317,
+    "title": "[Platform]: Favorites Shelf - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7317",
+    "published_at": "2026-12-28T17:23:09.966Z"
+  },
+  {
+    "number": 7318,
+    "title": "[New Game]: Botanist Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7318",
+    "published_at": "2026-12-28T17:23:15.525Z"
+  },
+  {
+    "number": 7319,
+    "title": "[Interactive Lab]: Binary Bitmask Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7319",
+    "published_at": "2026-12-28T17:32:23.908Z"
+  },
+  {
+    "number": 7320,
+    "title": "[Platform]: Favorites Shelf - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7320",
+    "published_at": "2026-12-28T17:32:29.581Z"
+  },
+  {
+    "number": 7321,
+    "title": "[New Game]: Botanist Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7321",
+    "published_at": "2026-12-28T17:32:35.318Z"
+  },
+  {
+    "number": 7322,
+    "title": "[Interactive Lab]: Binary Bitmask Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7322",
+    "published_at": "2026-12-28T17:32:40.850Z"
+  },
+  {
+    "number": 7323,
+    "title": "[Platform]: Favorites Shelf - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7323",
+    "published_at": "2026-12-28T17:32:46.438Z"
+  },
+  {
+    "number": 7324,
+    "title": "[New Game]: Botanist Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7324",
+    "published_at": "2026-12-28T17:32:52.067Z"
+  },
+  {
+    "number": 7325,
+    "title": "[Interactive Lab]: Binary Bitmask Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7325",
+    "published_at": "2026-12-28T17:32:57.692Z"
+  },
+  {
+    "number": 7326,
+    "title": "[Platform]: Favorites Shelf - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7326",
+    "published_at": "2026-12-28T17:33:03.487Z"
+  },
+  {
+    "number": 7327,
+    "title": "[New Game]: Botanist Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7327",
+    "published_at": "2026-12-28T17:33:09.216Z"
+  },
+  {
+    "number": 7328,
+    "title": "[Interactive Lab]: Binary Bitmask History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7328",
+    "published_at": "2026-12-28T17:33:14.846Z"
+  },
+  {
+    "number": 7329,
+    "title": "[Platform]: Favorites Shelf - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7329",
+    "published_at": "2026-12-28T17:42:46.826Z"
+  },
+  {
+    "number": 7330,
+    "title": "[New Game]: Botanist Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7330",
+    "published_at": "2026-12-28T17:42:52.516Z"
+  },
+  {
+    "number": 7331,
+    "title": "[Interactive Lab]: Binary Bitmask Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7331",
+    "published_at": "2026-12-28T17:42:58.191Z"
+  },
+  {
+    "number": 7332,
+    "title": "[Platform]: Favorites Shelf - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7332",
+    "published_at": "2026-12-28T17:43:03.838Z"
+  },
+  {
+    "number": 7333,
+    "title": "[New Game]: Botanist Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7333",
+    "published_at": "2026-12-28T17:43:09.566Z"
+  },
+  {
+    "number": 7334,
+    "title": "[Interactive Lab]: Binary Bitmask Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7334",
+    "published_at": "2026-12-28T17:43:15.257Z"
+  },
+  {
+    "number": 7335,
+    "title": "[Platform]: Favorites Shelf - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7335",
+    "published_at": "2026-12-28T17:43:20.921Z"
+  },
+  {
+    "number": 7336,
+    "title": "[New Game]: Botanist Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7336",
+    "published_at": "2026-12-28T17:43:26.482Z"
+  },
+  {
+    "number": 7337,
+    "title": "[Interactive Lab]: Binary Bitmask Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7337",
+    "published_at": "2026-12-28T17:43:32.071Z"
+  },
+  {
+    "number": 7338,
+    "title": "[Platform]: Favorites Shelf - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7338",
+    "published_at": "2026-12-28T17:43:37.736Z"
+  },
+  {
+    "number": 7348,
+    "title": "[New Game]: Cartography Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7348",
+    "published_at": "2026-12-28T17:52:26.043Z"
+  },
+  {
+    "number": 7350,
+    "title": "[Interactive Lab]: Box Model Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7350",
+    "published_at": "2026-12-28T17:52:31.775Z"
+  },
+  {
+    "number": 7352,
+    "title": "[Platform]: Recently Played - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7352",
+    "published_at": "2026-12-28T17:52:37.413Z"
+  },
+  {
+    "number": 7353,
+    "title": "[New Game]: Cartography Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7353",
+    "published_at": "2026-12-28T17:52:43.073Z"
+  },
+  {
+    "number": 7354,
+    "title": "[Interactive Lab]: Box Model Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7354",
+    "published_at": "2026-12-28T17:52:48.832Z"
+  },
+  {
+    "number": 7356,
+    "title": "[Platform]: Recently Played - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7356",
+    "published_at": "2026-12-28T17:52:54.526Z"
+  },
+  {
+    "number": 7358,
+    "title": "[New Game]: Cartography Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7358",
+    "published_at": "2026-12-28T17:53:00.204Z"
+  },
+  {
+    "number": 7359,
+    "title": "[Interactive Lab]: Box Model Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7359",
+    "published_at": "2026-12-28T17:53:05.858Z"
+  },
+  {
+    "number": 7361,
+    "title": "[Platform]: Recently Played - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7361",
+    "published_at": "2026-12-28T17:53:11.689Z"
+  },
+  {
+    "number": 7362,
+    "title": "[New Game]: Cartography Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7362",
+    "published_at": "2026-12-28T17:53:17.396Z"
+  },
+  {
+    "number": 7802,
+    "title": "[Interactive Lab]: Box Model Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7802",
+    "published_at": "2026-12-29T01:16:16.009Z"
+  },
+  {
+    "number": 7803,
+    "title": "[Platform]: Recently Played - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7803",
+    "published_at": "2026-12-29T01:16:21.519Z"
+  },
+  {
+    "number": 7804,
+    "title": "[New Game]: Cartography Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7804",
+    "published_at": "2026-12-29T01:16:27.011Z"
+  },
+  {
+    "number": 7805,
+    "title": "[Interactive Lab]: Box Model Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7805",
+    "published_at": "2026-12-29T01:16:32.521Z"
+  },
+  {
+    "number": 7806,
+    "title": "[Platform]: Recently Played - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7806",
+    "published_at": "2026-12-29T01:16:38.028Z"
+  },
+  {
+    "number": 7807,
+    "title": "[New Game]: Cartography Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7807",
+    "published_at": "2026-12-29T01:16:43.494Z"
+  },
+  {
+    "number": 7808,
+    "title": "[Interactive Lab]: Box Model Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7808",
+    "published_at": "2026-12-29T01:16:49.017Z"
+  },
+  {
+    "number": 7809,
+    "title": "[Platform]: Recently Played - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7809",
+    "published_at": "2026-12-29T01:16:54.659Z"
+  },
+  {
+    "number": 7810,
+    "title": "[New Game]: Cartography Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7810",
+    "published_at": "2026-12-29T01:17:00.135Z"
+  },
+  {
+    "number": 7811,
+    "title": "[Interactive Lab]: Box Model History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7811",
+    "published_at": "2026-12-29T01:17:05.636Z"
+  },
+  {
+    "number": 7812,
+    "title": "[Platform]: Recently Played - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7812",
+    "published_at": "2026-12-29T01:32:22.645Z"
+  },
+  {
+    "number": 7813,
+    "title": "[New Game]: Cartography Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7813",
+    "published_at": "2026-12-29T01:32:28.282Z"
+  },
+  {
+    "number": 7814,
+    "title": "[Interactive Lab]: Box Model Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7814",
+    "published_at": "2026-12-29T01:32:33.927Z"
+  },
+  {
+    "number": 7815,
+    "title": "[Platform]: Recently Played - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7815",
+    "published_at": "2026-12-29T01:32:39.529Z"
+  },
+  {
+    "number": 7816,
+    "title": "[New Game]: Cartography Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7816",
+    "published_at": "2026-12-29T01:32:45.199Z"
+  },
+  {
+    "number": 7817,
+    "title": "[Interactive Lab]: Box Model Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7817",
+    "published_at": "2026-12-29T01:32:50.850Z"
+  },
+  {
+    "number": 7818,
+    "title": "[Platform]: Recently Played - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7818",
+    "published_at": "2026-12-29T01:32:56.647Z"
+  },
+  {
+    "number": 7819,
+    "title": "[New Game]: Cartography Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7819",
+    "published_at": "2026-12-29T01:33:02.541Z"
+  },
+  {
+    "number": 7820,
+    "title": "[Interactive Lab]: Box Model Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7820",
+    "published_at": "2026-12-29T01:33:08.289Z"
+  },
+  {
+    "number": 7821,
+    "title": "[Platform]: Recently Played - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7821",
+    "published_at": "2026-12-29T01:33:14.079Z"
+  },
+  {
+    "number": 7822,
+    "title": "[New Game]: Bookbindery Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7822",
+    "published_at": "2026-12-29T01:42:22.200Z"
+  },
+  {
+    "number": 7823,
+    "title": "[Interactive Lab]: Date Range Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7823",
+    "published_at": "2026-12-29T01:42:27.861Z"
+  },
+  {
+    "number": 7824,
+    "title": "[Platform]: Playlist Drawer - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7824",
+    "published_at": "2026-12-29T01:42:33.419Z"
+  },
+  {
+    "number": 7825,
+    "title": "[New Game]: Bookbindery Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7825",
+    "published_at": "2026-12-29T01:42:39.043Z"
+  },
+  {
+    "number": 7826,
+    "title": "[Interactive Lab]: Date Range Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7826",
+    "published_at": "2026-12-29T01:42:44.614Z"
+  },
+  {
+    "number": 7827,
+    "title": "[Platform]: Playlist Drawer - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7827",
+    "published_at": "2026-12-29T01:42:50.213Z"
+  },
+  {
+    "number": 7828,
+    "title": "[New Game]: Bookbindery Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7828",
+    "published_at": "2026-12-29T01:42:55.804Z"
+  },
+  {
+    "number": 7829,
+    "title": "[Interactive Lab]: Date Range Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7829",
+    "published_at": "2026-12-29T01:43:01.417Z"
+  },
+  {
+    "number": 7830,
+    "title": "[Platform]: Playlist Drawer - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7830",
+    "published_at": "2026-12-29T01:43:06.955Z"
+  },
+  {
+    "number": 7831,
+    "title": "[New Game]: Bookbindery Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7831",
+    "published_at": "2026-12-29T01:43:12.498Z"
+  },
+  {
+    "number": 7832,
+    "title": "[Interactive Lab]: Date Range Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7832",
+    "published_at": "2026-12-29T02:11:13.804Z"
+  },
+  {
+    "number": 7833,
+    "title": "[Platform]: Playlist Drawer - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7833",
+    "published_at": "2026-12-29T02:11:19.329Z"
+  },
+  {
+    "number": 7834,
+    "title": "[New Game]: Bookbindery Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7834",
+    "published_at": "2026-12-29T02:11:24.833Z"
+  },
+  {
+    "number": 7835,
+    "title": "[Interactive Lab]: Date Range Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7835",
+    "published_at": "2026-12-29T02:11:30.358Z"
+  },
+  {
+    "number": 7836,
+    "title": "[Platform]: Playlist Drawer - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7836",
+    "published_at": "2026-12-29T02:11:35.892Z"
+  },
+  {
+    "number": 7837,
+    "title": "[New Game]: Bookbindery Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7837",
+    "published_at": "2026-12-29T02:11:41.336Z"
+  },
+  {
+    "number": 7838,
+    "title": "[Interactive Lab]: Date Range Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7838",
+    "published_at": "2026-12-29T02:11:46.851Z"
+  },
+  {
+    "number": 7839,
+    "title": "[Platform]: Playlist Drawer - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7839",
+    "published_at": "2026-12-29T02:11:52.377Z"
+  },
+  {
+    "number": 7840,
+    "title": "[New Game]: Bookbindery Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7840",
+    "published_at": "2026-12-29T02:11:57.897Z"
+  },
+  {
+    "number": 7841,
+    "title": "[Interactive Lab]: Date Range History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7841",
+    "published_at": "2026-12-29T02:12:03.560Z"
+  },
+  {
+    "number": 7842,
+    "title": "[Platform]: Playlist Drawer - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7842",
+    "published_at": "2026-12-29T02:19:37.616Z"
+  },
+  {
+    "number": 7843,
+    "title": "[New Game]: Bookbindery Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7843",
+    "published_at": "2026-12-29T02:19:43.207Z"
+  },
+  {
+    "number": 7844,
+    "title": "[Interactive Lab]: Date Range Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7844",
+    "published_at": "2026-12-29T02:19:48.771Z"
+  },
+  {
+    "number": 7845,
+    "title": "[Platform]: Playlist Drawer - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7845",
+    "published_at": "2026-12-29T02:19:54.367Z"
+  },
+  {
+    "number": 7846,
+    "title": "[New Game]: Bookbindery Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7846",
+    "published_at": "2026-12-29T02:19:59.913Z"
+  },
+  {
+    "number": 7847,
+    "title": "[Interactive Lab]: Date Range Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7847",
+    "published_at": "2026-12-29T02:20:05.551Z"
+  },
+  {
+    "number": 7848,
+    "title": "[Platform]: Playlist Drawer - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7848",
+    "published_at": "2026-12-29T02:20:11.127Z"
+  },
+  {
+    "number": 7849,
+    "title": "[New Game]: Bookbindery Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7849",
+    "published_at": "2026-12-29T02:20:16.704Z"
+  },
+  {
+    "number": 7850,
+    "title": "[Interactive Lab]: Date Range Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7850",
+    "published_at": "2026-12-29T02:20:22.357Z"
+  },
+  {
+    "number": 7851,
+    "title": "[Platform]: Playlist Drawer - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7851",
+    "published_at": "2026-12-29T02:20:27.961Z"
+  },
+  {
+    "number": 7852,
+    "title": "[New Game]: Lantern Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7852",
+    "published_at": "2026-12-29T02:57:56.204Z"
+  },
+  {
+    "number": 7853,
+    "title": "[Interactive Lab]: URL Query Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7853",
+    "published_at": "2026-12-29T02:58:01.726Z"
+  },
+  {
+    "number": 7854,
+    "title": "[Platform]: Tag Autocomplete - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7854",
+    "published_at": "2026-12-29T02:58:07.195Z"
+  },
+  {
+    "number": 7855,
+    "title": "[New Game]: Lantern Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7855",
+    "published_at": "2026-12-29T02:58:12.679Z"
+  },
+  {
+    "number": 7856,
+    "title": "[Interactive Lab]: URL Query Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7856",
+    "published_at": "2026-12-29T02:58:18.263Z"
+  },
+  {
+    "number": 7857,
+    "title": "[Platform]: Tag Autocomplete - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7857",
+    "published_at": "2026-12-29T02:58:23.816Z"
+  },
+  {
+    "number": 7858,
+    "title": "[New Game]: Lantern Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7858",
+    "published_at": "2026-12-29T02:58:29.387Z"
+  },
+  {
+    "number": 7859,
+    "title": "[Interactive Lab]: URL Query Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7859",
+    "published_at": "2026-12-29T02:58:34.934Z"
+  },
+  {
+    "number": 7860,
+    "title": "[Platform]: Tag Autocomplete - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7860",
+    "published_at": "2026-12-29T02:58:40.512Z"
+  },
+  {
+    "number": 7861,
+    "title": "[New Game]: Lantern Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7861",
+    "published_at": "2026-12-29T02:58:46.067Z"
+  },
+  {
+    "number": 7862,
+    "title": "[Interactive Lab]: URL Query Error Recovery Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7862",
+    "published_at": "2026-12-29T03:03:58.967Z"
+  },
+  {
+    "number": 7863,
+    "title": "[Platform]: Tag Autocomplete - Add forced-colors active outlines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7863",
+    "published_at": "2026-12-29T03:04:04.415Z"
+  },
+  {
+    "number": 7864,
+    "title": "[New Game]: Lantern Card Sort Shunting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7864",
+    "published_at": "2026-12-29T03:04:09.886Z"
+  },
+  {
+    "number": 7865,
+    "title": "[Interactive Lab]: URL Query Keyboard Drill Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7865",
+    "published_at": "2026-12-29T03:04:15.369Z"
+  },
+  {
+    "number": 7866,
+    "title": "[Platform]: Tag Autocomplete - Harden localStorage error fallback",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7866",
+    "published_at": "2026-12-29T03:04:20.878Z"
+  },
+  {
+    "number": 7867,
+    "title": "[New Game]: Lantern Tile Seam Joiner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7867",
+    "published_at": "2026-12-29T03:04:26.365Z"
+  },
+  {
+    "number": 7868,
+    "title": "[Interactive Lab]: URL Query Snap Grid Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7868",
+    "published_at": "2026-12-29T03:04:31.879Z"
+  },
+  {
+    "number": 7869,
+    "title": "[Platform]: Tag Autocomplete - Deduplicate event listener teardown",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7869",
+    "published_at": "2026-12-29T03:04:37.358Z"
+  },
+  {
+    "number": 7870,
+    "title": "[New Game]: Lantern Chime Echo Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7870",
+    "published_at": "2026-12-29T03:04:42.909Z"
+  },
+  {
+    "number": 7871,
+    "title": "[Interactive Lab]: URL Query History Stack Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7871",
+    "published_at": "2026-12-29T03:04:48.433Z"
+  },
+  {
+    "number": 7872,
+    "title": "[Platform]: Tag Autocomplete - Escape dynamic strings before render",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7872",
+    "published_at": "2026-12-29T03:13:38.927Z"
+  },
+  {
+    "number": 7873,
+    "title": "[New Game]: Lantern Crate Pivot Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7873",
+    "published_at": "2026-12-29T03:13:44.388Z"
+  },
+  {
+    "number": 7874,
+    "title": "[Interactive Lab]: URL Query Empty State Comparator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7874",
+    "published_at": "2026-12-29T03:13:49.851Z"
+  },
+  {
+    "number": 7875,
+    "title": "[Platform]: Tag Autocomplete - Keep active state in sync across tabs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7875",
+    "published_at": "2026-12-29T03:13:55.357Z"
+  },
+  {
+    "number": 7876,
+    "title": "[New Game]: Lantern Ledger Checksum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7876",
+    "published_at": "2026-12-29T03:14:00.840Z"
+  },
+  {
+    "number": 7877,
+    "title": "[Interactive Lab]: URL Query Threshold Gauge Tester",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7877",
+    "published_at": "2026-12-29T03:14:06.326Z"
+  },
+  {
+    "number": 7878,
+    "title": "[Platform]: Tag Autocomplete - Enforce 44px touch target sizing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7878",
+    "published_at": "2026-12-29T03:14:11.813Z"
+  },
+  {
+    "number": 7879,
+    "title": "[New Game]: Lantern Signal Flag Code",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7879",
+    "published_at": "2026-12-29T03:14:17.351Z"
+  },
+  {
+    "number": 7880,
+    "title": "[Interactive Lab]: URL Query Export Roundtrip Checker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7880",
+    "published_at": "2026-12-29T03:14:22.832Z"
+  },
+  {
+    "number": 7881,
+    "title": "[Platform]: Tag Autocomplete - Cover empty and error states clearly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7881",
+    "published_at": "2026-12-29T03:14:28.281Z"
+  },
+  {
+    "number": 7883,
+    "title": "[New Game]: Aqueduct Latch Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7883",
+    "published_at": "2026-12-29T13:11:19.213Z"
+  },
+  {
+    "number": 7884,
+    "title": "[Interactive Lab]: ARIA Live Boundary Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7884",
+    "published_at": "2026-12-29T13:11:25.416Z"
+  },
+  {
+    "number": 7885,
+    "title": "[Platform]: Mobile Dock - Restore focus on escape close",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7885",
+    "published_at": "2026-12-29T13:11:31.584Z"
+  },
+  {
+    "number": 7886,
+    "title": "[New Game]: Aqueduct Counterweight Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7886",
+    "published_at": "2026-12-29T13:11:37.732Z"
+  },
+  {
+    "number": 7887,
+    "title": "[Interactive Lab]: ARIA Live Step Trace Workbench",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7887",
+    "published_at": "2026-12-29T13:11:43.918Z"
+  },
+  {
+    "number": 7888,
+    "title": "[Platform]: Mobile Dock - Guard reduced-motion overrides",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7888",
+    "published_at": "2026-12-29T13:11:50.394Z"
+  },
+  {
+    "number": 7889,
+    "title": "[New Game]: Aqueduct Stencil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7889",
+    "published_at": "2026-12-29T13:11:56.659Z"
+  },
+  {
+    "number": 7890,
+    "title": "[Interactive Lab]: ARIA Live Preset Comparison Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7890",
+    "published_at": "2026-12-29T13:12:02.841Z"
+  },
+  {
+    "number": 7891,
+    "title": "[Platform]: Mobile Dock - Prevent overflow at 320px viewport",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7891",
+    "published_at": "2026-12-29T13:12:09.208Z"
+  },
+  {
+    "number": 7892,
+    "title": "[New Game]: Aqueduct Sluice Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/7892",
+    "published_at": "2026-12-29T13:12:16.255Z"
   }
 ]

@@ -386,10 +386,17 @@
     }
   };
 
-  window.A11yEngine = A11yEngine;
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => A11yEngine.init());
-  } else {
-    A11yEngine.init();
+  if (typeof window !== 'undefined') {
+    window.A11yEngine = A11yEngine;
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => A11yEngine.init());
+    } else {
+      A11yEngine.init();
+    }
+  }
+  if (typeof module === 'object' && module.exports) {
+    module.exports = A11yEngine;
   }
 })();

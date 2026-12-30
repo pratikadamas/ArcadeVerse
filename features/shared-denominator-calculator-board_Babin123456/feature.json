@@ -1,0 +1,14 @@
+{
+  "name": "Shared Denominator Calculator Board",
+  "slug": "shared-denominator-calculator-board",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Shared Denominator Calculator Board.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

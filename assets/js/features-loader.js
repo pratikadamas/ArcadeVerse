@@ -36,6 +36,8 @@
     loadedJs.add(src);
   }
 
+  // Core modules are loaded from assets/ by the pages themselves. Keep this in
+  // step with coreModules in scripts/contributor-overrides.json.
   const CORE_SKIP = new Set([
     "app", "navbar", "leaderboard", "virtual-grid", "games-registry",
     "storage-manager", "arcadeverse-sdk", "mobile-dock", "sound-engine",

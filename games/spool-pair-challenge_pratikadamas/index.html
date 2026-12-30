@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spool Pair Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="spc-shell">
+    <header class="spc-hud">
+      <div class="spc-brand">
+        <svg class="spc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <h1>Spool Pair Challenge</h1>
+      </div>
+      <div class="spc-stats">
+        <div class="spc-stat"><span>Score</span><strong id="spc-score">0</strong></div>
+        <div class="spc-stat"><span>Level</span><strong id="spc-level">1</strong></div>
+        <div class="spc-stat"><span>Slack</span><strong id="spc-slack">45.0%</strong></div>
+      </div>
+      <div class="spc-actions">
+        <button type="button" id="spc-pause-btn" class="spc-btn">Pause</button>
+        <button type="button" id="spc-restart-btn" class="spc-btn">Restart</button>
+        <button type="button" id="spc-help-btn" class="spc-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="spc-stage-wrap">
+      <canvas id="spc-canvas" width="760" height="420" aria-label="Spool Pair Challenge arena"></canvas>
+      <div class="spc-touch-bar">
+        <div class="spc-pad">
+          <span>P1 Reel (W / S)</span>
+          <div class="spc-pad-btns">
+            <button type="button" class="spc-btn" data-p="1" data-dir="1">Tighten</button>
+            <button type="button" class="spc-btn" data-p="1" data-dir="-1">Slack</button>
+          </div>
+        </div>
+        <div class="spc-pad">
+          <span>P2 Reel (Up / Down)</span>
+          <div class="spc-pad-btns">
+            <button type="button" class="spc-btn" data-p="2" data-dir="1">Tighten</button>
+            <button type="button" class="spc-btn" data-p="2" data-dir="-1">Slack</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="spc-modal" class="spc-modal" role="dialog" aria-modal="true" aria-labelledby="spc-modal-title" hidden>
+      <div class="spc-modal-card">
+        <h2 id="spc-modal-title">How to Play</h2>
+        <p>Two players rotate the left and right cable reels at different speeds to raise or lower the catenary slack between them.</p>
+        <ul>
+          <li><strong>Player 1 (Left Reel):</strong> Press <kbd>W</kbd> to tighten (raise cable) or <kbd>S</kbd> to release slack.</li>
+          <li><strong>Player 2 (Right Reel):</strong> Press <kbd>ArrowUp</kbd> to tighten or <kbd>ArrowDown</kbd> to release slack.</li>
+          <li><strong>Goal:</strong> Keep the slack cable clear of moving hazards and avoid snapping (0% slack) or bottoming out (100% slack).</li>
+        </ul>
+        <button type="button" id="spc-close-help" class="spc-btn spc-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

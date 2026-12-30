@@ -1,0 +1,14 @@
+{
+  "name": "Focus Ring State Cards",
+  "slug": "focus-ring-state-cards",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Focus Ring State Cards.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

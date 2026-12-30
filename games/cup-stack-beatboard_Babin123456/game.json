@@ -1,0 +1,22 @@
+{
+  "id": "cup-stack-beatboard_Babin123456",
+  "title": "Cup Stack Beatboard",
+  "description": "Cup Stack Beatboard - Vanilla HTML5/CSS3/JS Canvas game for ArcadeVerse",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Boundary Chalk Wagons",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Move one wagon each turn while yesterday's chalk boundary slowly erases.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

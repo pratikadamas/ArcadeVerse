@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visitor Route Recall</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="9" y1="3" x2="9" y2="18" stroke="currentColor" stroke-width="2"/>
+          <line x1="15" y1="6" x2="15" y2="21" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <div>
+          <h1>Visitor Route Recall</h1>
+          <p class="subtitle">Tour <span id="round-num">1</span> &middot; Score <span id="score-val">0</span></p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="pill">Phase: <strong id="phase-label">Preview</strong></div>
+        <div class="pill">Checkpoints: <strong id="progress-val">0/0</strong></div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-help" class="btn ghost" type="button">How to Play</button>
+        <button id="btn-pause" class="btn ghost" type="button">Pause</button>
+        <button id="btn-restart" class="btn ghost" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="museum-wrap">
+      <section class="status-bar">
+        <p id="status-msg">Study the visitor's ordered museum route. Once anonymized, replay every checkpoint in exact sequence.</p>
+        <div class="status-actions">
+          <button id="btn-anonymize" class="btn primary" type="button">Anonymize Map (Enter)</button>
+          <button id="btn-undo" class="btn ghost hidden" type="button">Undo Step (Backspace)</button>
+          <button id="btn-next" class="btn success hidden" type="button">Next Tour</button>
+        </div>
+      </section>
+
+      <section id="gallery-map" class="gallery-map" aria-label="Museum gallery floorplan"></section>
+
+      <section class="log-card">
+        <h2>Route Log</h2>
+        <div id="route-log" class="route-log"></div>
+        <p class="hint">Keys: <strong>1-9</strong> visit room by tile index, <strong>Backspace</strong> undo last step, <strong>Enter</strong> anonymize/next tour, <strong>P</strong> pause, <strong>R</strong> restart, <strong>H</strong> help.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="pause-overlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Paused</h2>
+      <p>The museum floorplan is paused.</p>
+      <button id="btn-resume" class="btn primary" type="button">Resume</button>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play</h2>
+        <button id="btn-close-help" class="btn ghost small" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Goal:</strong> Memorize the numbered visitor route across the museum wing, then click or press the rooms in the same order after labels are anonymized.</p>
+        <ul>
+          <li><strong>Out-of-Sequence Marking:</strong> If you click a room that <em>is</em> on the route but out of order, it is explicitly marked <strong>Out of Sequence</strong> in amber rather than treated as correct.</li>
+          <li><strong>Controls:</strong> Click rooms or press <strong>1-9</strong>. Use <strong>Backspace</strong> to clear your last mistake and continue.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

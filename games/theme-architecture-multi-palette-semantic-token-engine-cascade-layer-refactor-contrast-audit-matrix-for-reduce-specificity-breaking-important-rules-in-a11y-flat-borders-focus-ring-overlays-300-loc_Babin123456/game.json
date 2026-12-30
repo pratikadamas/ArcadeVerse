@@ -1,0 +1,19 @@
+{
+  "title": "[Theme/Architecture]: Multi-Palette Semantic Token Engine, Cascade-Layer Refactor & Contrast Audit Matrix for Reduce Specificity-Breaking !important Rules in A11y Flat Borders & Focus Ring Overlays (300+ LOC)",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Theme/Architecture]: Multi-Palette Semantic Token Engine, Cascade-Layer Refactor & Contrast Audit Matrix for Reduce Specificity-Breaking !important Rules in A11y Flat Borders & ",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

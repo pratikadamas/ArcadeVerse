@@ -1,0 +1,19 @@
+{
+  "title": "Botanist Ledger Checksum",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Spot and repair altered digit tiles across receipt rows so every row and column checksum matches.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

@@ -1,0 +1,133 @@
+body.srt-demo {
+  margin: 0;
+  background: #0b1120;
+  color: #e2e8f0;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body.srt-demo main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.srt-button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.srt-button[aria-disabled="true"] {
+  border-style: dashed;
+  opacity: 0.55;
+  cursor: default;
+}
+
+.srt-button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.srt-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.srt-table caption {
+  padding-bottom: 8px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.srt-table th,
+.srt-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #334155;
+}
+
+.srt-controls .srt-button {
+  margin: 2px 6px 2px 0;
+  white-space: nowrap;
+}
+
+.srt-moved {
+  background: rgba(56, 189, 248, 0.16);
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+}
+
+.srt-live {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.srt-notes {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.srt-notes h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.srt-notes h3 {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+}
+
+.srt-notes p {
+  margin: 2px 0 0;
+}
+
+[data-theme="light"] body.srt-demo {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+[data-theme="light"] .srt-button {
+  background: #ffffff;
+  border-color: #64748b;
+}
+
+[data-theme="light"] .srt-button:focus-visible {
+  outline-color: #0369a1;
+}
+
+[data-theme="light"] .srt-table th,
+[data-theme="light"] .srt-table td,
+[data-theme="light"] .srt-notes {
+  border-color: #94a3b8;
+}
+
+[data-theme="light"] .srt-moved {
+  outline-color: #0369a1;
+}
+
+@media (forced-colors: active) {
+  .srt-moved {
+    outline-color: Highlight;
+  }
+
+  .srt-button[aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srt-root * {
+    transition: none;
+    animation: none;
+  }
+}

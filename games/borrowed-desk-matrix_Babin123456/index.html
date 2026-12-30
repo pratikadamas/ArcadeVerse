@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borrowed Desk Matrix - ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="av-game-shell" aria-label="Borrowed Desk Matrix">
+    <header class="av-hud">
+      <div class="av-title-block">
+        <h1>Borrowed Desk Matrix</h1>
+        <p>Borrowed Desk Matrix - Vanilla HTML5/CSS3/JS Canvas game for ArcadeVerse</p>
+      </div>
+      <div class="av-stats" role="status" aria-live="polite">
+        <span class="av-stat">Score: <strong id="score">0</strong></span>
+        <span class="av-stat">Best: <strong id="best">0</strong></span>
+        <span class="av-stat">Level: <strong id="level">1</strong></span>
+        <span class="av-stat">Hull: <strong id="lives">3</strong></span>
+      </div>
+      <div class="av-controls">
+        <button id="btn-start" type="button">Start</button>
+        <button id="btn-pause" type="button">Pause</button>
+        <button id="btn-reset" type="button">Reset</button>
+      </div>
+    </header>
+    <div class="av-stage">
+      <canvas id="game-canvas" width="960" height="540" tabindex="0" aria-label="Borrowed Desk Matrix playfield"></canvas>
+      <div id="overlay" class="av-overlay" hidden>
+        <h2 id="overlay-title">Ready</h2>
+        <p id="overlay-msg">Press Start or Space to launch.</p>
+      </div>
+    </div>
+    <footer class="av-touch-bar" aria-label="Touch Controls">
+      <button type="button" data-dir="left">Left</button>
+      <button type="button" data-dir="up">Up</button>
+      <button type="button" data-dir="action">Action</button>
+      <button type="button" data-dir="down">Down</button>
+      <button type="button" data-dir="right">Right</button>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0b1120;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.spc-shell {
+  width: 100%;
+  max-width: 820px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spc-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.spc-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spc-brand h1 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.spc-icon {
+  width: 22px;
+  height: 22px;
+  color: #38bdf8;
+}
+
+.spc-stats {
+  display: flex;
+  gap: 14px;
+}
+
+.spc-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1e293b;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.spc-stat strong {
+  font-size: 14px;
+  color: #38bdf8;
+  font-variant-numeric: tabular-nums;
+}
+
+.spc-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.spc-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.spc-btn:hover,
+.spc-btn:focus-visible {
+  border-color: #38bdf8;
+  outline: none;
+}
+
+.spc-btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.spc-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#spc-canvas {
+  width: 100%;
+  height: auto;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  display: block;
+}
+
+.spc-touch-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spc-pad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.spc-pad-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.spc-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.spc-modal[hidden] {
+  display: none;
+}
+
+.spc-modal-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 18px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.spc-modal-card ul {
+  padding-left: 18px;
+}
+
+kbd {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+}

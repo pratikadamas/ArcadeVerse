@@ -1,0 +1,36 @@
+@keyframes sspPulseGlow {
+  0% {
+    outline: 3px solid #38bdf8;
+    outline-offset: 4px;
+  }
+  100% {
+    outline: 3px solid transparent;
+    outline-offset: 10px;
+  }
+}
+
+.ssp-highlight-pulse {
+  animation: sspPulseGlow 0.85s ease-out 1;
+}
+
+[data-theme="light"] .ssp-highlight-pulse {
+  outline-color: #0284c7;
+}
+
+@media (forced-colors: active) {
+  .ssp-highlight-pulse {
+    outline: 3px solid Highlight;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssp-highlight-pulse {
+    animation: none;
+  }
+}
+
+html.a11y-reduced-motion .ssp-highlight-pulse,
+body.arcade-reduced-motion .ssp-highlight-pulse {
+  animation: none;
+}

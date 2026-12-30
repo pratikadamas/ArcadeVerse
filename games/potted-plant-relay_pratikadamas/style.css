@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0b1120;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.ppr-shell {
+  width: 100%;
+  max-width: 820px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ppr-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ppr-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ppr-brand h1 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ppr-icon {
+  width: 22px;
+  height: 22px;
+  color: #22c55e;
+}
+
+.ppr-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.ppr-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1e293b;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.ppr-stat strong {
+  font-size: 14px;
+  color: #22c55e;
+  font-variant-numeric: tabular-nums;
+}
+
+.ppr-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ppr-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ppr-btn:hover,
+.ppr-btn:focus-visible {
+  border-color: #22c55e;
+  outline: none;
+}
+
+.ppr-btn-primary {
+  background: #16a34a;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+.ppr-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#ppr-canvas {
+  width: 100%;
+  height: auto;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  display: block;
+}
+
+.ppr-touch-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ppr-pad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ppr-pad-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.ppr-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.ppr-modal[hidden] {
+  display: none;
+}
+
+.ppr-modal-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 18px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ppr-modal-card ul {
+  padding-left: 18px;
+}
+
+kbd {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+}

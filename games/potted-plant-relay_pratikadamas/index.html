@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Potted Plant Relay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ppr-shell">
+    <header class="ppr-hud">
+      <div class="ppr-brand">
+        <svg class="ppr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 20h10"></path>
+          <path d="M12 20v-8"></path>
+          <path d="M12 12c0-4 3-6 6-6 0 4-3 6-6 6z"></path>
+          <path d="M12 14c0-3-2.5-5-5-5 0 3 2.5 5 5 5z"></path>
+        </svg>
+        <h1>Potted Plant Relay</h1>
+      </div>
+      <div class="ppr-stats">
+        <div class="ppr-stat"><span>Score</span><strong id="ppr-score">0</strong></div>
+        <div class="ppr-stat"><span>Relays</span><strong id="ppr-relays">0</strong></div>
+        <div class="ppr-stat"><span>Lives</span><strong id="ppr-lives">3</strong></div>
+      </div>
+      <div class="ppr-actions">
+        <button type="button" id="ppr-pause-btn" class="ppr-btn">Pause</button>
+        <button type="button" id="ppr-restart-btn" class="ppr-btn">Restart</button>
+        <button type="button" id="ppr-help-btn" class="ppr-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="ppr-stage-wrap">
+      <canvas id="ppr-canvas" width="760" height="420" aria-label="Potted Plant Relay arena"></canvas>
+      <div class="ppr-touch-bar">
+        <div class="ppr-pad">
+          <span>P1 Zone (W/S + D Pass)</span>
+          <div class="ppr-pad-btns">
+            <button type="button" class="ppr-btn" data-p="1" data-act="up">Up</button>
+            <button type="button" class="ppr-btn" data-p="1" data-act="down">Down</button>
+            <button type="button" class="ppr-btn ppr-btn-primary" data-p="1" data-act="pass">Pass</button>
+          </div>
+        </div>
+        <div class="ppr-pad">
+          <span>P2 Zone (Up/Down + Left Pass)</span>
+          <div class="ppr-pad-btns">
+            <button type="button" class="ppr-btn" data-p="2" data-act="up">Up</button>
+            <button type="button" class="ppr-btn" data-p="2" data-act="down">Down</button>
+            <button type="button" class="ppr-btn ppr-btn-primary" data-p="2" data-act="pass">Pass</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="ppr-modal" class="ppr-modal" role="dialog" aria-modal="true" aria-labelledby="ppr-modal-title" hidden>
+      <div class="ppr-modal-card">
+        <h2 id="ppr-modal-title">How to Play</h2>
+        <p>Trade potted plants between the Left (P1) and Right (P2) greenhouse zones through the staggered opening slots in the center wall.</p>
+        <ul>
+          <li><strong>Player 1 (Left Zone):</strong> <kbd>W</kbd> / <kbd>S</kbd> to align with a slot, <kbd>D</kbd> to pass the pot.</li>
+          <li><strong>Player 2 (Right Zone):</strong> <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> to align, <kbd>ArrowLeft</kbd> to pass back.</li>
+          <li><strong>Handoff Rule:</strong> Each pot passed through an open slot transfers ownership once and scores points!</li>
+        </ul>
+        <button type="button" id="ppr-close-help" class="ppr-btn ppr-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

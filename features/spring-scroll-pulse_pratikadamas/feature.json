@@ -1,0 +1,10 @@
+{
+  "title": "Spring-Damped Smooth Scroll-to-Section & Target Highlight Pulse",
+  "category": "Animation",
+  "description": "Computes critically damped spring scroll trajectories with header-offset awareness, reduced-motion instant fallback, and one-shot target highlight pulse.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}

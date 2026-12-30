@@ -1081,12 +1081,45 @@
     navActions.prepend(btn);
   }
 
-  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', injectNavbarTrigger);
-    } else {
-      injectNavbarTrigger();
+  var lifecycleState = 'IDLE';
+  var lifecycleController = null;
+
+  function init() {
+    if (lifecycleState === 'INITIALIZED') {
+      return { state: lifecycleState, alreadyInitialized: true };
     }
+    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      lifecycleController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var opts = lifecycleController && lifecycleController.signal
+        ? { signal: lifecycleController.signal }
+        : false;
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectNavbarTrigger, opts);
+      } else {
+        injectNavbarTrigger();
+      }
+    }
+    lifecycleState = 'INITIALIZED';
+    return { state: lifecycleState, alreadyInitialized: false };
+  }
+
+  function destroy() {
+    if (lifecycleState !== 'INITIALIZED') {
+      return { state: lifecycleState };
+    }
+    if (lifecycleController) {
+      lifecycleController.abort();
+      lifecycleController = null;
+    } else if (typeof document !== 'undefined') {
+      document.removeEventListener('DOMContentLoaded', injectNavbarTrigger);
+    }
+    try { closeModal(); } catch (_) {}
+    lifecycleState = 'DESTROYED';
+    return { state: lifecycleState };
+  }
+
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    init();
   }
 
   return {
@@ -1103,6 +1136,9 @@
     resolveSoftBodyPairCollision: resolveSoftBodyPairCollision,
     buildArenaObstacles: buildArenaObstacles,
     openModal: openModal,
-    closeModal: closeModal
+    closeModal: closeModal,
+    init: init,
+    destroy: destroy,
+    getLifecycleState: function () { return lifecycleState; }
   };
 });

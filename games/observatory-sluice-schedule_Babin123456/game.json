@@ -1,0 +1,19 @@
+{
+  "title": "Observatory Sluice Schedule",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Open and close timed water sluice valves so every basin fills to its marked notch without overflowing.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Color Contrast Snap Grid Visualizer",
+  "slug": "color-contrast-snap-grid-visualizer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Color Contrast Snap Grid Visualizer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

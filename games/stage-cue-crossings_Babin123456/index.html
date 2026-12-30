@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage Cue Crossings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Stage Cue Crossings</h1>
+          <p class="subtitle">Cue Sheet <span id="round-num">1</span> &middot; Score <span id="score-val">0</span></p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="pill">Step: <strong id="step-val">0/0</strong></div>
+        <div class="pill">Phase: <strong id="phase-label">Ready</strong></div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-help" class="btn ghost" type="button">How to Play</button>
+        <button id="btn-pause" class="btn ghost" type="button">Pause</button>
+        <button id="btn-restart" class="btn ghost" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="status-bar">
+        <p id="status-msg">Watch the crossing lights flash. When two lights flash simultaneously, enter them in either order during that step.</p>
+        <div class="status-actions">
+          <button id="btn-play" class="btn primary" type="button">Play Cue (Enter)</button>
+          <button id="btn-next" class="btn success hidden" type="button">Next Cue Sheet</button>
+        </div>
+      </section>
+
+      <section id="stage-grid" class="stage-grid" aria-label="Stage intersection lights"></section>
+
+      <section class="footer-hint">
+        <p>Controls: Click lights or press keys <strong>1-6</strong>. Press <strong>Enter</strong> to start cue playback, <strong>P</strong> to pause, <strong>R</strong> to restart, and <strong>H</strong> for help.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="pause-overlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Paused</h2>
+      <p>Stage lighting board is held on standby.</p>
+      <button id="btn-resume" class="btn primary" type="button">Resume</button>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play</h2>
+        <button id="btn-close-help" class="btn ghost small" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Goal:</strong> Replay the exact sequence of stage intersection flashes shown during playback.</p>
+        <ul>
+          <li><strong>Simultaneous Flashes:</strong> Some steps light up <strong>two intersections at once</strong>. You may click or press those two lights in <strong>either order</strong> to complete the step.</li>
+          <li><strong>Keyboard Shortcuts:</strong> Keys <strong>1</strong> through <strong>6</strong> trigger each stage crossing directly.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

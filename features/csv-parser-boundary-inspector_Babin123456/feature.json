@@ -1,0 +1,14 @@
+{
+  "name": "CSV Parser Boundary Inspector",
+  "slug": "csv-parser-boundary-inspector",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for CSV Parser Boundary Inspector.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
