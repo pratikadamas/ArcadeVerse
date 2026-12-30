@@ -1,0 +1,115 @@
+.uqers-lab {
+  --uqers-bg: #0f172a;
+  --uqers-surface: #1e293b;
+  --uqers-text: #f8fafc;
+  --uqers-muted: #94a3b8;
+  --uqers-border: #334155;
+  --uqers-accent: #38bdf8;
+  --uqers-warn: #f59e0b;
+  background: var(--uqers-bg);
+  color: var(--uqers-text);
+  border: 1px solid var(--uqers-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+[data-theme="light"] .uqers-lab {
+  --uqers-bg: #ffffff;
+  --uqers-surface: #f1f5f9;
+  --uqers-text: #0f172a;
+  --uqers-muted: #475569;
+  --uqers-border: #cbd5e1;
+  --uqers-accent: #0284c7;
+  --uqers-warn: #b45309;
+}
+
+.uqers-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.uqers-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--uqers-muted);
+}
+
+.uqers-label {
+  display: block;
+  font-size: 0.8125rem;
+  margin-bottom: 0.25rem;
+}
+
+.uqers-row,
+.uqers-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.uqers-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--uqers-border);
+  background: var(--uqers-surface);
+  color: var(--uqers-text);
+}
+
+.uqers-btn {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--uqers-border);
+  background: var(--uqers-surface);
+  color: var(--uqers-text);
+  cursor: pointer;
+}
+
+.uqers-btn-primary {
+  border-color: var(--uqers-accent);
+}
+
+.uqers-btn:focus-visible,
+.uqers-input:focus-visible {
+  outline: 2px solid var(--uqers-accent);
+  outline-offset: 2px;
+}
+
+.uqers-hint {
+  font-size: 0.85rem;
+  color: var(--uqers-muted);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--uqers-surface);
+  border-left: 3px solid var(--uqers-accent);
+}
+
+.uqers-hint.is-error {
+  border-left-color: var(--uqers-warn);
+}
+
+.uqers-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--uqers-border);
+  background: var(--uqers-surface);
+}
+
+.uqers-preview-label {
+  font-size: 0.75rem;
+  color: var(--uqers-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uqers-btn,
+  .uqers-input {
+    transition: none;
+  }
+}

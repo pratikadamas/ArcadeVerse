@@ -1,0 +1,10 @@
+{
+  "title": "URL Query Error Recovery Simulator",
+  "category": "Interactive Lab",
+  "description": "Triggers malformed URL query input cases and shows actionable recovery hints while preserving the last valid parsed state.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0"
+}

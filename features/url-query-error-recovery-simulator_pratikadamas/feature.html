@@ -1,0 +1,30 @@
+<section class="uqers-lab" aria-labelledby="uqers-title">
+  <header class="uqers-header">
+    <h2 id="uqers-title">URL Query Error Recovery Simulator</h2>
+    <p class="uqers-subtitle">Test malformed query strings and inspect recovery hints without losing the last valid preview.</p>
+  </header>
+
+  <form class="uqers-form" data-uqers-form>
+    <label for="uqers-input" class="uqers-label">Query string input</label>
+    <div class="uqers-row">
+      <input id="uqers-input" type="text" class="uqers-input" data-uqers-input value="?mode=arcade&amp;level=3">
+      <button type="submit" class="uqers-btn uqers-btn-primary">Validate &amp; Apply</button>
+      <button type="button" class="uqers-btn" data-uqers-reset>Reset Fixture</button>
+    </div>
+  </form>
+
+  <div class="uqers-presets" role="group" aria-label="Malformed input presets">
+    <button type="button" class="uqers-btn" data-uqers-sample="?bad=%E0%A4%A">Bad Percent-Encoding</button>
+    <button type="button" class="uqers-btn" data-uqers-sample="?mode=arcade&=orphan">Missing Key</button>
+    <button type="button" class="uqers-btn" data-uqers-sample="??double=1">Invalid Prefix</button>
+  </div>
+
+  <div class="uqers-hint" role="status" aria-live="polite" data-uqers-hint>
+    Valid query applied.
+  </div>
+
+  <div class="uqers-preview">
+    <span class="uqers-preview-label">Last valid preview</span>
+    <code data-uqers-preview>?mode=arcade&amp;level=3</code>
+  </div>
+</section>
