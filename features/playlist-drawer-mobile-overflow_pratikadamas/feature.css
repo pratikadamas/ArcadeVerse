@@ -1,0 +1,42 @@
+.pdmo-drawer {
+  width: 100%;
+  max-width: min(100vw, 420px);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.pdmo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pdmo-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdmo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+
+@media (max-width: 390px) {
+  .pdmo-drawer {
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdmo-drawer {
+    transition: none;
+  }
+}
