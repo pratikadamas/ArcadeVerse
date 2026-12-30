@@ -1,0 +1,14 @@
+{
+  "title": "Sounding Reel Brake",
+  "category": "Arcade",
+  "lucideIcon": "gauge",
+  "description": "Feather brass wire drums while hauling deep seabed grab samples up through heavy ocean swell.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Arcade", "Timing", "Maritime", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

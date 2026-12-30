@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sounding Reel Brake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="srb-shell">
+    <header class="srb-hud">
+      <div class="srb-brand">
+        <svg class="srb-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 12l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Sounding Reel Brake</h1>
+          <p class="srb-sub">Feather the brass wire drum to haul seabed grab samples safely through swell</p>
+        </div>
+      </div>
+      <div class="srb-stats" role="status" aria-live="polite">
+        <div class="srb-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="srb-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="srb-stat"><span>Sample</span><strong id="hud-level">1</strong></div>
+        <div class="srb-stat"><span>Lines</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="srb-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="srb-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="srb-stage">
+      <canvas id="game-canvas" width="840" height="420" aria-label="Sounding Reel Brake simulation canvas"></canvas>
+      <div class="srb-controls">
+        <button type="button" id="btn-brake" class="srb-primary">HOLD BRAKE [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Release to haul upward. Hold Space or button to feather the brake when tension spikes.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="srb-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="srb-modal">
+        <h2 id="start-title">Sounding Reel Brake</h2>
+        <p>Haul deep seabed grab samples to the surface while ocean swell tugs on the brass wire. Feather the brake when tension enters the red zone so the line doesn't snap.</p>
+        <ul>
+          <li><strong>Space</strong> or hold button/canvas: Engage drum brake to bleed tension.</li>
+          <li>Release: Resume hauling the grab sample upward.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="srb-primary">Start Haul</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="srb-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="srb-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Sounding reel paused.</p>
+        <button type="button" id="btn-resume" class="srb-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="srb-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="srb-modal">
+        <h2 id="gameover-title">All Lines Parted</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="srb-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
