@@ -1,0 +1,16 @@
+{
+  "id": "mesa-crane-trolley_Babin123456",
+  "title": "Mesa Crane Trolley",
+  "description": "Feather trolley speed over pitching decks to drop steel beams dead center. Set in the mesa sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9225
+}
