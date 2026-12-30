@@ -1,0 +1,19 @@
+{
+  "title": "Masonry Cable Tension",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Balance slack and taut spans across twin masts to carry a signal car cleanly.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
