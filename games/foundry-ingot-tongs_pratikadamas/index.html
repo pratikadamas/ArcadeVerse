@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry Ingot Tongs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 C12 3 7 9 7 13.5 A5 5 0 0 0 17 13.5 C17 9 12 3 12 3 Z" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div>
+          <h1>Foundry Ingot Tongs</h1>
+          <p class="subtitle">Grip glowing bars &amp; quench in oil baths</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Level</span>
+          <strong id="hud-level">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Best</span>
+          <strong id="hud-best">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives">3</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="canvas-frame">
+        <canvas id="forge-canvas" width="880" height="460" aria-label="Foundry Ingot Tongs playfield"></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <h2 id="overlay-title">Foundry Ingot Tongs</h2>
+            <p id="overlay-desc">Move tongs with ArrowLeft / ArrowRight (or mouse/touch). Press Space / Click to grip a glowing ingot, carry it over the Oil Bath, and press Space / Click to quench!</p>
+            <button id="btn-start" type="button" class="btn btn-primary">Start Shift</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
