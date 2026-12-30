@@ -15,7 +15,7 @@
 
   const SoundEngine = {
     ctx: null,
-    enabled: true,
+    enabled: false,
     volume: 0.28,
     unlocked: false,
 
