@@ -1,0 +1,9 @@
+{
+  "title": "URL Query Empty State Comparator",
+  "category": "Tools",
+  "description": "Contrasts explicit zero, empty string, null, and omitted URL query fields in a structured comparison table and readout.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
