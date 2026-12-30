@@ -1,0 +1,16 @@
+{
+  "id": "fix-critical-full-screen-blur-inactive-overlay-r_Babin123456",
+  "title": "Fix Critical Full-Screen Blur, Inactive Overlay Rendering, Theater Mode Persistence, Theme Visibility, Game Card Layout and CRT Transition Issues Across ArcadeVerse",
+  "description": "Playable HTML5 Canvas implementation of Fix Critical Full-Screen Blur, Inactive Overlay Rendering, Theater Mode Persistence, Theme Visibility, Game Card Layout and CRT Transition Issues Across ArcadeVerse.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9373
+}
