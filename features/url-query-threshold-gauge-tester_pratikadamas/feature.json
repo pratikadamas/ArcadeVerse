@@ -1,0 +1,9 @@
+{
+  "title": "URL Query Threshold Gauge Tester",
+  "category": "Tools",
+  "description": "Nudge or drag a numeric URL-query length gauge across warning and critical thresholds with polite ARIA announcements.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
