@@ -1,0 +1,9 @@
+{
+  "title": "Box Model History Stack Explorer",
+  "category": "Tools",
+  "description": "Record box model edits in a bounded undo and redo stack and see where the cursor is.",
+  "author": "bhavyasingh-sa",
+  "github": "bhavyasingh-sa",
+  "target": "hub",
+  "enabled": true
+}

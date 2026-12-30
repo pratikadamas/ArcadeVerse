@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box Model History Stack Explorer</title>
+  <link rel="stylesheet" href="feature.css">
+</head>
+<body class="bhs-demo">
+  <main>
+    <h1>Box Model History Stack Explorer</h1>
+    <p>Change a value to record a step, then undo and redo. A new edit after undo drops the steps ahead of the cursor.</p>
+    <div id="demo"></div>
+  </main>
+  <script src="feature.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      window.ArcadeBoxModelHistory.init(document.getElementById('demo'));
+    }());
+  </script>
+</body>
+</html>
