@@ -1,0 +1,16 @@
+{
+  "id": "mesa-valve-wheel_Babin123456",
+  "title": "Mesa Valve Wheel",
+  "description": "Turn hot iron wheels in timed order to divert pressurized steam safely. Set in the mesa sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9221
+}
