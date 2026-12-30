@@ -1,0 +1,14 @@
+{
+  "title": "Railroad Ballast Tamp",
+  "category": "Rhythm",
+  "lucideIcon": "hammer",
+  "description": "Pack crushed granite evenly beneath new railroad ties in sync with vibrating tamper cadences.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Rhythm", "Timing", "Railway", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

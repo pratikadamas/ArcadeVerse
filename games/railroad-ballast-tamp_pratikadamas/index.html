@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railroad Ballast Tamp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="rbt-shell">
+    <header class="rbt-hud">
+      <div class="rbt-brand">
+        <svg class="rbt-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 17h14M7 13h10M9 9h6M12 4v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Railroad Ballast Tamp</h1>
+          <p class="rbt-sub">Pack crushed granite evenly beneath new ties in sync with tamper cadences</p>
+        </div>
+      </div>
+      <div class="rbt-stats" role="status" aria-live="polite">
+        <div class="rbt-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="rbt-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="rbt-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="rbt-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="rbt-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="rbt-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="rbt-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Railroad Ballast Tamp simulation canvas"></canvas>
+      <div class="rbt-controls">
+        <button type="button" id="btn-tamp" class="rbt-primary">Tamp Tie [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Press Space or Tamp Tie when the cadence needle crosses the green center band.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="rbt-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="rbt-modal">
+        <h2 id="start-title">Railroad Ballast Tamp</h2>
+        <p>Keep pace with the vibrating tamper cadence to pack crushed granite solidly beneath each new timber tie along the line.</p>
+        <ul>
+          <li><strong>Space</strong> or click <strong>Tamp Tie</strong> when the pulse marker is inside the green target band.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="rbt-primary">Start Crew</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="rbt-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="rbt-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Ballast tamping paused.</p>
+        <button type="button" id="btn-resume" class="rbt-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="rbt-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="rbt-modal">
+        <h2 id="gameover-title">Tie Misaligned</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="rbt-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
