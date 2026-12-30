@@ -1,0 +1,16 @@
+{
+  "id": "atoll-winch-clutch_Babin123456",
+  "title": "Atoll Winch Clutch",
+  "description": "Engage friction clutches cleanly to hoist heavy nets without snapping lines. Set in the atoll sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9229
+}
