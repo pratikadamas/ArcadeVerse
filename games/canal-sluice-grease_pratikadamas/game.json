@@ -1,0 +1,14 @@
+{
+  "title": "Canal Sluice Grease",
+  "category": "Simulation",
+  "lucideIcon": "droplets",
+  "description": "Work heavy tallow into rising screw stems so cast-iron canal lock gates turn effortlessly.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Timing", "Maintenance", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

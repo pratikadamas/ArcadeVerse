@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canal Sluice Grease</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="csg-shell">
+    <header class="csg-hud">
+      <div class="csg-brand">
+        <svg class="csg-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3s6 6.4 6 10.6a6 6 0 1 1-12 0C6 9.4 12 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Canal Sluice Grease</h1>
+          <p class="csg-sub">Work heavy tallow into rising screw stems so cast-iron lock gates turn smoothly</p>
+        </div>
+      </div>
+      <div class="csg-stats" role="status" aria-live="polite">
+        <div class="csg-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="csg-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="csg-stat"><span>Gate</span><strong id="hud-level">1</strong></div>
+        <div class="csg-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="csg-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="csg-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="csg-stage">
+      <canvas id="game-canvas" width="840" height="420" aria-label="Canal Sluice Grease simulation canvas"></canvas>
+      <div class="csg-controls">
+        <button type="button" id="btn-grease" class="csg-accent">Apply Tallow [G]</button>
+        <button type="button" id="btn-crank" class="csg-primary">Crank Gate [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Keep lubrication above 25% before cranking the rising screw stem.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="csg-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="csg-modal">
+        <h2 id="start-title">Canal Sluice Grease</h2>
+        <p>Keep the rising screw stem coated in heavy tallow as you crank each cast-iron lock gate to 100% lift. Cranking a dry stem causes friction spikes and damages the gear teeth.</p>
+        <ul>
+          <li><strong>G</strong> or <strong>Apply Tallow</strong>: Coat the screw threads in tallow.</li>
+          <li><strong>Space</strong> or <strong>Crank Gate</strong>: Raise the lock gate smoothly.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="csg-primary">Open Sluice</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="csg-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="csg-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Lock gate maintenance paused.</p>
+        <button type="button" id="btn-resume" class="csg-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="csg-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="csg-modal">
+        <h2 id="gameover-title">Stem Seized</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="csg-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
