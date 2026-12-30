@@ -1,0 +1,9 @@
+{
+  "title": "Tag Autocomplete Empty & Error States",
+  "category": "Accessibility",
+  "description": "Provides concise recovery guidance, polite live announcements, and a working reset action when Tag Autocomplete returns zero matches or fails to load.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}
