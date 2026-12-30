@@ -1,0 +1,19 @@
+{
+  "title": "Ropewalk Strand Twist",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Tension three hemp strands independently so the braid finishes balanced.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

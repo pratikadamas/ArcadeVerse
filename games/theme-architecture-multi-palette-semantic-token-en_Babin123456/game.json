@@ -1,0 +1,19 @@
+{
+  "title": "[Theme/Architecture]: Multi-Palette Semantic Token Engine, Cascade-Layer Refactor & Contrast Audit Matrix for Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Johnson Reweight APSP & Welzl Min-Disc Visualizers (300+ LOC)",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Theme/Architecture]: Multi-Palette Semantic Token Engine, Cascade-Layer Refactor & Contrast Audit Matrix for Add [data-theme=\"light\"] WCAG AA Contrast Overrides in Johnson Rewei",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

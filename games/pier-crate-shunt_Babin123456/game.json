@@ -1,0 +1,19 @@
+{
+  "title": "Pier Crate Shunt",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Slide numbered carts along side spurs to sort them into ascending dispatch order.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

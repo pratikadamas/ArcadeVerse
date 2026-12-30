@@ -1,0 +1,19 @@
+{
+  "title": "Tramdepot Drafting Grid",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Reconstruct a missing blueprint overlay from faint corner ticks and spacing rules.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

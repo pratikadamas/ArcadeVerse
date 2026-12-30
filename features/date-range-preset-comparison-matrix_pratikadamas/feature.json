@@ -1,0 +1,9 @@
+{
+  "title": "Date Range Preset Comparison Matrix",
+  "category": "Tools",
+  "description": "Compare two named date-range configuration presets side by side with inline difference badges and reset controls.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
