@@ -1,0 +1,16 @@
+{
+  "id": "mesa-signal-disc_Babin123456",
+  "title": "Mesa Signal Disc",
+  "description": "Flip painted semaphore discs along track towers to clear approaching freight. Set in the mesa sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9222
+}
