@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pier Cleat Lash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pcl-shell">
+    <header class="pcl-hud">
+      <div class="pcl-brand">
+        <svg class="pcl-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h16M8 8l-2 4 2 4m8-8l2 4-2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Pier Cleat Lash</h1>
+          <p class="pcl-sub">Throw crisp figure-eight half-hitches onto cast-iron mooring cleats in storm gusts</p>
+        </div>
+      </div>
+      <div class="pcl-stats" role="status" aria-live="polite">
+        <div class="pcl-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="pcl-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="pcl-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="pcl-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="pcl-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="pcl-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="pcl-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Pier Cleat Lash simulation canvas"></canvas>
+      <div class="pcl-controls">
+        <button type="button" id="btn-lash" class="pcl-primary">Throw Hitch [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Tap Space or Throw Hitch as the rope marker passes over either horn target.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="pcl-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="pcl-modal">
+        <h2 id="start-title">Pier Cleat Lash</h2>
+        <p>Time your throws to wrap crisp figure-eight half-hitches around the left and right horns of the cast-iron mooring cleat.</p>
+        <ul>
+          <li><strong>Space</strong> or click <strong>Throw Hitch</strong> when the marker aligns with either glowing horn zone.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="pcl-primary">Start Lashing</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="pcl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="pcl-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Mooring drill paused.</p>
+        <button type="button" id="btn-resume" class="pcl-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="pcl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="pcl-modal">
+        <h2 id="gameover-title">Line Slipped</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="pcl-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
