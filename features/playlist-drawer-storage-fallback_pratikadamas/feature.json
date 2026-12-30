@@ -1,0 +1,9 @@
+{
+  "title": "Playlist Drawer Storage Fallback",
+  "category": "Platform",
+  "description": "Wraps Playlist Drawer preference reads and writes with an in-memory fallback so denied storage or QuotaExceededError never throws uncaught errors.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}
