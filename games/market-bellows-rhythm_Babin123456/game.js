@@ -1,254 +1,238 @@
-(function () {
-  'use strict';
-
-  const GRID_SIZE = 5;
-  const CELL_COUNT = GRID_SIZE * GRID_SIZE;
-
-  const state = {
-    round: 1,
-    score: 0,
-    best: 0,
-    streak: 0,
-    turns: 0,
-    phase: 'plan',
-    paused: false,
-    cursor: 0,
-    targets: new Set(),
-    blocked: new Set(),
-    marked: new Set(),
-    history: [],
-    logs: [],
+"use strict";
+const orders = [
+  { name: "Keys", ms: 1650, calls: "adbadbda" },
+  { name: "Buckles", ms: 1400, calls: "bad-bddaab" },
+  { name: "Bells", ms: 1180, calls: "ab-dbbad-bad" },
+  { name: "Lanterns", ms: 1000, calls: "dab-baddb-abdb" },
+];
+const labels = { a: "Left", d: "Right", b: "Both", "-": "Rest" };
+function openOrder(index) {
+  return {
+    index,
+    step: 0,
+    hits: new Set(),
+    heat: 50,
+    points: 0,
+    chain: 0,
+    verdict: "Start with the highlighted beat.",
   };
-
-  const els = {
-    roundNum: document.getElementById('round-num'),
-    scoreVal: document.getElementById('score-val'),
-    turnVal: document.getElementById('turn-val'),
-    streakVal: document.getElementById('streak-val'),
-    bestVal: document.getElementById('best-val'),
-    phaseLabel: document.getElementById('phase-label'),
-    statusMsg: document.getElementById('status-msg'),
-    board: document.getElementById('grid-board'),
-    matchedVal: document.getElementById('matched-val'),
-    remainingVal: document.getElementById('remaining-val'),
-    markersVal: document.getElementById('markers-val'),
-    modeVal: document.getElementById('mode-val'),
-    eventLog: document.getElementById('event-log'),
-    btnWait: document.getElementById('btn-wait'),
-    btnUndo: document.getElementById('btn-undo'),
-    btnAction: document.getElementById('btn-action'),
-    btnNext: document.getElementById('btn-next'),
-    btnPause: document.getElementById('btn-pause'),
-    btnResume: document.getElementById('btn-resume'),
-    btnRestart: document.getElementById('btn-restart'),
-    btnHelp: document.getElementById('btn-help'),
-    btnCloseHelp: document.getElementById('btn-close-help'),
-    pauseOverlay: document.getElementById('pause-overlay'),
-    helpModal: document.getElementById('help-modal'),
+}
+function press(round, side) {
+  const hits = new Set(round.hits);
+  hits.add(side);
+  return { ...round, hits };
+}
+function finishBeat(round) {
+  const call = orders[round.index].calls[round.step];
+  const required = call === "b" ? "ad" : call === "-" ? "" : call;
+  const correct =
+    required.length === round.hits.size &&
+    [...required].every((side) => round.hits.has(side));
+  const difference = round.hits.size - required.length;
+  let heat = round.heat;
+  if (correct) heat += Math.sign(50 - heat) * Math.min(4, Math.abs(50 - heat));
+  else heat += difference === 0 ? -8 : difference * 10;
+  heat = Math.min(100, Math.max(0, heat));
+  const safe = heat >= 35 && heat <= 65;
+  const chain = safe && correct ? round.chain + 1 : 0;
+  const points = round.points + (chain ? 10 + chain * 2 : 0);
+  const verdict = !safe
+    ? "Heat outside target"
+    : correct
+      ? "On beat! Chain " + chain
+      : difference > 0
+        ? "Too much air"
+        : difference < 0
+          ? "Short pump"
+          : "Wrong side";
+  return {
+    ...round,
+    hits: new Set(),
+    step: round.step + 1,
+    chain,
+    points,
+    heat,
+    verdict,
   };
-
-  function logEvent(msg) {
-    state.logs.unshift('T' + state.turns + ': ' + msg);
-    if (state.logs.length > 8) state.logs.pop();
+}
+function complete(round) {
+  return round.step === orders[round.index].calls.length;
+}
+function qualified(round) {
+  return (
+    complete(round) &&
+    round.points >= orders[round.index].calls.length * 8 &&
+    round.heat >= 35 &&
+    round.heat <= 65
+  );
+}
+const screenUI = (id) => document.getElementById(id);
+const overlay = document.querySelector("dialog");
+const meter = document.querySelector("progress");
+let round = openOrder(0);
+let total = 0;
+let remaining = 0;
+let previous = 0;
+let timer = null;
+function renderHits() {
+  for (const key of ["a", "d"])
+    screenUI(key).setAttribute("aria-pressed", String(round.hits.has(key)));
+}
+function render() {
+  const { index, step, heat, points, verdict } = round;
+  const { name, calls } = orders[index];
+  screenUI("ledger").textContent =
+    name + " " + (index + 1) + "/4 · " + (total + points) + " points";
+  screenUI("temp").textContent = "Heat " + heat + " / Target 35 to 65";
+  screenUI("needle").style.left = heat + "%";
+  screenUI("result").textContent = verdict;
+  screenUI("cue").textContent = complete(round)
+    ? "Order finished"
+    : labels[calls[step]] + " · " + (step + 1) + " of " + calls.length;
+  const tray = screenUI("row");
+  tray.replaceChildren();
+  for (const key of calls.slice(step, step + 5)) {
+    const card = document.createElement("span");
+    card.textContent = labels[key];
+    tray.append(card);
   }
-
-  function snapshot() {
-    state.history.push({
-      turns: state.turns,
-      marked: Array.from(state.marked),
-    });
-    if (state.history.length > 30) state.history.shift();
+  renderHits();
+}
+function startClock() {
+  if (timer !== null) return;
+  previous = performance.now();
+  timer = requestAnimationFrame(frame);
+}
+function stopClock() {
+  cancelAnimationFrame(timer);
+  timer = null;
+}
+function notice(title, body, button, next) {
+  stopClock();
+  screenUI("title").textContent = title;
+  screenUI("text").textContent = body;
+  screenUI("go").textContent = button;
+  screenUI("go").onclick = () => {
+    overlay.close();
+    next();
+  };
+  overlay.oncancel = (e) => e.preventDefault();
+  overlay.showModal();
+}
+function begin(index) {
+  round = openOrder(index);
+  remaining = orders[index].ms;
+  meter.value = 1;
+  render();
+  startClock();
+}
+function reset() {
+  total = 0;
+  begin(0);
+}
+function settle() {
+  if (!qualified(round)) {
+    notice(
+      "Reheat the metal",
+      "Reach " +
+        orders[round.index].calls.length * 8 +
+        " points and finish in the green band. You scored " +
+        round.points +
+        " at heat " +
+        round.heat +
+        ".",
+      "Retry",
+      () => begin(round.index),
+    );
+    return;
   }
-
-  function pickUnique(count, exclude) {
-    const out = new Set();
-    let guard = 0;
-    while (out.size < count && guard < 200) {
-      guard++;
-      const idx = Math.floor(Math.random() * CELL_COUNT);
-      if (!exclude.has(idx) && !out.has(idx)) out.add(idx);
-    }
-    return out;
+  total += round.points;
+  if (round.index === orders.length - 1) {
+    notice(
+      "Shift complete",
+      "You forged all four orders for " + total + " points.",
+      "New shift",
+      reset,
+    );
+  } else {
+    notice(
+      "Order ready",
+      "Earned " +
+        round.points +
+        " points. The next commission runs at " +
+        orders[round.index + 1].ms +
+        " ms per beat.",
+      "Next order",
+      () => begin(round.index + 1),
+    );
   }
-
-  function startRound(roundNum) {
-    state.round = roundNum;
-    state.turns = 0;
-    state.phase = 'plan';
-    state.cursor = 0;
-    state.history = [];
-    state.marked = new Set();
-    const targetCount = Math.min(8, 3 + Math.floor((roundNum + 1) / 2));
-    const blockCount = Math.min(6, 2 + Math.floor(roundNum / 2));
-    state.targets = pickUnique(targetCount, new Set());
-    state.blocked = pickUnique(blockCount, state.targets);
-    state.logs = [];
-    logEvent('Round ' + roundNum + ' initialized. Rule: ** Simultaneous dual-chamber beats accept input in either order.');
-    els.btnAction.classList.remove('hidden');
-    els.btnNext.classList.add('hidden');
-    els.statusMsg.textContent = 'Select all ' + state.targets.size + ' target tiles while avoiding blocked markers, then press Resolve Step.';
+}
+function frame(now) {
+  if (overlay.open) return;
+  remaining -= Math.max(0, now - previous);
+  previous = now;
+  while (remaining <= 0) {
+    round = finishBeat(round);
     render();
-  }
-
-  function toggleCell(idx) {
-    if (state.paused || state.phase === 'solved') return;
-    state.cursor = idx;
-    if (state.blocked.has(idx)) {
-      logEvent('Cell ' + (idx + 1) + ' is blocked by rule guard.');
-      els.statusMsg.textContent = 'That tile is locked for this turn.';
-      render();
+    if (complete(round)) {
+      settle();
       return;
     }
-    snapshot();
-    state.turns++;
-    if (state.marked.has(idx)) {
-      state.marked.delete(idx);
-      logEvent('Removed marker on tile ' + (idx + 1) + '.');
-    } else {
-      state.marked.add(idx);
-      logEvent('Placed marker on tile ' + (idx + 1) + '.');
-    }
-    render();
+    remaining += orders[round.index].ms;
   }
-
-  function waitTurn() {
-    if (state.paused || state.phase === 'solved') return;
-    snapshot();
-    state.turns++;
-    logEvent('Waited 1 turn — board state preserved.');
-    els.statusMsg.textContent = 'Turn advanced cleanly with no unrequested changes.';
-    render();
+  meter.value = remaining / orders[round.index].ms;
+  timer = requestAnimationFrame(frame);
+}
+function pump(key) {
+  if (overlay.open || complete(round)) return;
+  round = press(round, key);
+  renderHits();
+}
+function pause() {
+  if (overlay.open) return;
+  notice(
+    "Paused",
+    "Your current beat and pump selections are saved.",
+    "Resume",
+    startClock,
+  );
+}
+function help() {
+  notice(
+    "How to play",
+    "Match the highlighted call before the bar empties. Tap Left (A), Right (D), or both in either order on a Both beat. Do nothing on Rest. Each pump counts once per beat.\n\nExcess air raises heat. Missed calls cool the forge. Accurate beats restore heat toward 50. Keep heat between 35 and 65 to score. Finish in range and average 8 points per beat to advance.\n\nP pauses, H opens instructions and R resets all orders.",
+    "Play",
+    startClock,
+  );
+}
+for (const key of ["a", "d"]) screenUI(key).onclick = () => pump(key);
+screenUI("help").onclick = help;
+screenUI("pause").onclick = pause;
+screenUI("restart").onclick = reset;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pause();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+  const key = e.key.toLowerCase();
+  if (overlay.open) {
+    if (key === "p" && screenUI("go").textContent === "Resume")
+      screenUI("go").click();
+    return;
   }
-
-  function undoMove() {
-    if (state.paused || state.history.length === 0) return;
-    const prev = state.history.pop();
-    state.turns = prev.turns;
-    state.marked = new Set(prev.marked);
-    logEvent('Undid last action.');
-    render();
+  const action = {
+    a: () => pump("a"),
+    d: () => pump("d"),
+    h: help,
+    p: pause,
+    r: reset,
+  };
+  if (Object.hasOwn(action, key)) {
+    e.preventDefault();
+    action[key]();
   }
-
-  function resolveStep() {
-    if (state.paused || state.phase === 'solved') return;
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    const exact = matched === state.targets.size && state.marked.size === state.targets.size;
-    if (exact) {
-      state.phase = 'solved';
-      state.streak++;
-      const pts = Math.max(60, 120 + state.round * 25 - state.turns * 2);
-      state.score += pts;
-      if (state.score > state.best) state.best = state.score;
-      logEvent('Round cleared! +' + pts + ' pts.');
-      els.statusMsg.textContent = 'Round ' + state.round + ' solved (+' + pts + ' pts)!';
-      els.btnAction.classList.add('hidden');
-      els.btnNext.classList.remove('hidden');
-    } else {
-      state.streak = 0;
-      logEvent('Checked: ' + matched + '/' + state.targets.size + ' matched.');
-      els.statusMsg.textContent = matched + '/' + state.targets.size + ' targets matched (' + state.marked.size + ' marked). Adjust and retry.';
-    }
-    render();
-  }
-
-  function togglePause() {
-    state.paused = !state.paused;
-    els.pauseOverlay.classList.toggle('hidden', !state.paused);
-    els.btnPause.textContent = state.paused ? 'Resume' : 'Pause';
-  }
-
-  function render() {
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    els.roundNum.textContent = String(state.round);
-    els.scoreVal.textContent = String(state.score);
-    els.turnVal.textContent = String(state.turns);
-    els.streakVal.textContent = String(state.streak);
-    els.bestVal.textContent = String(state.best);
-    els.phaseLabel.textContent = state.phase === 'solved' ? 'Cleared' : 'Active';
-    els.matchedVal.textContent = matched + '/' + state.targets.size;
-    els.remainingVal.textContent = String(Math.max(0, state.targets.size - matched));
-    els.markersVal.textContent = String(state.marked.size);
-    els.modeVal.textContent = state.phase === 'solved' ? 'Done' : 'Plan';
-
-    els.board.innerHTML = '';
-    for (let i = 0; i < CELL_COUNT; i++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cell';
-      if (i === state.cursor) btn.classList.add('cursor');
-      if (state.blocked.has(i)) btn.classList.add('blocked');
-      else if (state.marked.has(i)) btn.classList.add('active');
-      else if (state.targets.has(i)) btn.classList.add('target');
-
-      const label = state.blocked.has(i)
-        ? 'LOCK'
-        : state.marked.has(i)
-          ? 'MARK'
-          : state.targets.has(i)
-            ? 'GOAL'
-            : 'OPEN';
-      btn.innerHTML = '<span class="cell-code">#' + (i + 1) + '</span><span>' + label + '</span>';
-      btn.addEventListener('click', () => toggleCell(i));
-      els.board.appendChild(btn);
-    }
-
-    els.eventLog.innerHTML = '';
-    state.logs.forEach((entry) => {
-      const li = document.createElement('li');
-      li.textContent = entry;
-      els.eventLog.appendChild(li);
-    });
-  }
-
-  function onKeyDown(e) {
-    const lower = e.key.toLowerCase();
-    if (e.key === 'Escape') return els.helpModal.classList.add('hidden');
-    if (lower === 'p') return togglePause();
-    if (lower === 'h') return els.helpModal.classList.toggle('hidden');
-    if (lower === 'r') {
-      state.score = 0;
-      state.streak = 0;
-      return startRound(1);
-    }
-    if (lower === 'w') return waitTurn();
-    if (lower === 'u') return undoMove();
-    if (e.key === 'Enter') {
-      if (state.phase === 'solved') startRound(state.round + 1);
-      else resolveStep();
-      return;
-    }
-    if (e.key === ' ') {
-      e.preventDefault();
-      return toggleCell(state.cursor);
-    }
-    if (e.key === 'ArrowRight') state.cursor = (state.cursor + 1) % CELL_COUNT;
-    else if (e.key === 'ArrowLeft') state.cursor = (state.cursor + CELL_COUNT - 1) % CELL_COUNT;
-    else if (e.key === 'ArrowDown') state.cursor = (state.cursor + GRID_SIZE) % CELL_COUNT;
-    else if (e.key === 'ArrowUp') state.cursor = (state.cursor + CELL_COUNT - GRID_SIZE) % CELL_COUNT;
-    else return;
-    render();
-  }
-
-  els.btnWait.addEventListener('click', waitTurn);
-  els.btnUndo.addEventListener('click', undoMove);
-  els.btnAction.addEventListener('click', resolveStep);
-  els.btnNext.addEventListener('click', () => startRound(state.round + 1));
-  els.btnPause.addEventListener('click', togglePause);
-  els.btnResume.addEventListener('click', togglePause);
-  els.btnRestart.addEventListener('click', () => {
-    state.score = 0;
-    state.streak = 0;
-    startRound(1);
-  });
-  els.btnHelp.addEventListener('click', () => els.helpModal.classList.remove('hidden'));
-  els.btnCloseHelp.addEventListener('click', () => els.helpModal.classList.add('hidden'));
-  document.addEventListener('keydown', onKeyDown);
-
-  startRound(1);
-})();
+});
+remaining = orders[0].ms;
+meter.value = 1;
+render();
+help();
