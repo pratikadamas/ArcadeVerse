@@ -1,0 +1,14 @@
+{
+  "title": "Lantern Card Sort Shunting",
+  "category": "Puzzle",
+  "lucideIcon": "train-track",
+  "description": "Shuttle numbered lantern cards between three siding tracks until they exit in strict ascending order.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Logic", "Sorting", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
