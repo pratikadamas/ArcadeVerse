@@ -1,0 +1,134 @@
+body.drr-demo {
+  margin: 0;
+  background: #0b1120;
+  color: #e2e8f0;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body.drr-demo main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.drr-form,
+.drr-cases,
+.drr-preview {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.drr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.drr-button,
+.drr-input {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: inherit;
+  font: inherit;
+}
+
+.drr-button {
+  cursor: pointer;
+}
+
+.drr-button:focus-visible,
+.drr-input:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.drr-input[aria-invalid="true"] {
+  border-color: #f87171;
+  border-width: 2px;
+}
+
+.drr-actions,
+.drr-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drr-cases-title {
+  width: 100%;
+  margin: 0;
+  font-weight: 600;
+}
+
+.drr-hint {
+  margin: 0;
+  color: #fca5a5;
+}
+
+.drr-hint:empty {
+  display: none;
+}
+
+.drr-preview h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.drr-preview-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.drr-status {
+  margin: 0;
+}
+
+[data-theme="light"] body.drr-demo {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+[data-theme="light"] .drr-button,
+[data-theme="light"] .drr-input {
+  background: #ffffff;
+  border-color: #64748b;
+}
+
+[data-theme="light"] .drr-input[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+[data-theme="light"] .drr-hint {
+  color: #b91c1c;
+}
+
+[data-theme="light"] .drr-button:focus-visible,
+[data-theme="light"] .drr-input:focus-visible {
+  outline-color: #0369a1;
+}
+
+[data-theme="light"] .drr-form,
+[data-theme="light"] .drr-cases,
+[data-theme="light"] .drr-preview {
+  border-color: #94a3b8;
+}
+
+@media (forced-colors: active) {
+  .drr-input[aria-invalid="true"] {
+    border-style: dashed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drr-root * {
+    transition: none;
+    animation: none;
+  }
+}

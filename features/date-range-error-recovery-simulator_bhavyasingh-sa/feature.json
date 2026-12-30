@@ -1,0 +1,9 @@
+{
+  "title": "Date Range Error Recovery Simulator",
+  "category": "Tools",
+  "description": "Trigger malformed date range inputs, read a recovery hint for each, and keep the last valid preview.",
+  "author": "bhavyasingh-sa",
+  "github": "bhavyasingh-sa",
+  "target": "hub",
+  "enabled": true
+}

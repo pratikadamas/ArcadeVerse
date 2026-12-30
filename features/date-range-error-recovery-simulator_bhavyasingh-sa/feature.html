@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date Range Error Recovery Simulator</title>
+  <link rel="stylesheet" href="feature.css">
+</head>
+<body class="drr-demo">
+  <main>
+    <h1>Date Range Error Recovery Simulator</h1>
+    <p>Enter a range, or try a malformed case. A bad input shows how to fix it and leaves the last valid preview alone.</p>
+    <div id="demo"></div>
+  </main>
+  <script src="feature.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      window.ArcadeDateRangeRecovery.init(document.getElementById('demo'));
+    }());
+  </script>
+</body>
+</html>
