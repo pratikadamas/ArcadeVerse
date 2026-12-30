@@ -1,254 +1,256 @@
-(function () {
-  'use strict';
-
-  const GRID_SIZE = 5;
-  const CELL_COUNT = GRID_SIZE * GRID_SIZE;
-
-  const state = {
-    round: 1,
-    score: 0,
-    best: 0,
-    streak: 0,
+"use strict";
+const blocks = [
+  {
+    name: "Pomegranate",
+    ink: "#ac3446",
+    path: "M30 8 22 3 24 14C-4 25 11 55 30 55S64 25 36 14L38 3ZM20 26h5v5h-5ZM34 26h5v5h-5ZM27 36h5v5h-5Z",
+  },
+  {
+    name: "Carp",
+    ink: "#146c75",
+    path: "M4 12 19 23Q39 5 57 30Q39 55 19 37L4 48 10 30ZM39 25h6v6h-6Z",
+  },
+  {
+    name: "Crown",
+    ink: "#895621",
+    path: "M5 14 20 26 30 6 40 26 55 14 49 43H11ZM11 47H49V53H11Z",
+  },
+  {
+    name: "Leaf",
+    ink: "#366b42",
+    path: "M6 54 16 41Q4 10 54 5Q53 53 21 45L10 58ZM17 39 44 15 24 41Z",
+  },
+  {
+    name: "Kite",
+    ink: "#674580",
+    path: "M30 2 54 22 30 51 6 22ZM30 9V22H14ZM30 22H46L30 42ZM22 49 38 57 38 49 22 57Z",
+  },
+  {
+    name: "Moon",
+    ink: "#33497b",
+    path: "M37 3A27 27 0 1 0 57 36A22 22 0 0 1 37 3ZM43 9 46 16 54 19 46 22 43 29 40 22 32 19 40 16Z",
+  },
+];
+const commissions = [
+  { name: "Fruit seller", proof: [0, 3, 0], step: 0 },
+  { name: "Fish stall", proof: [1, 5, 1, 3], step: 1 },
+  { name: "Palace tailors", proof: [2, 4, 5, 2], step: -1 },
+  { name: "Night parade", proof: [5, 4, 3, 0, 1], step: 2 },
+  { name: "Royal charter", proof: [2, 1, 0, 3, 4, 5], step: -2 },
+];
+function wrap(index) {
+  return (index + blocks.length) % blocks.length;
+}
+function blank(number) {
+  return {
+    number,
+    position: wrap(number + 1),
+    prints: [],
     turns: 0,
-    phase: 'plan',
-    paused: false,
-    cursor: 0,
-    targets: new Set(),
-    blocked: new Set(),
-    marked: new Set(),
-    history: [],
-    logs: [],
+    corrections: 0,
   };
-
-  const els = {
-    roundNum: document.getElementById('round-num'),
-    scoreVal: document.getElementById('score-val'),
-    turnVal: document.getElementById('turn-val'),
-    streakVal: document.getElementById('streak-val'),
-    bestVal: document.getElementById('best-val'),
-    phaseLabel: document.getElementById('phase-label'),
-    statusMsg: document.getElementById('status-msg'),
-    board: document.getElementById('grid-board'),
-    matchedVal: document.getElementById('matched-val'),
-    remainingVal: document.getElementById('remaining-val'),
-    markersVal: document.getElementById('markers-val'),
-    modeVal: document.getElementById('mode-val'),
-    eventLog: document.getElementById('event-log'),
-    btnWait: document.getElementById('btn-wait'),
-    btnUndo: document.getElementById('btn-undo'),
-    btnAction: document.getElementById('btn-action'),
-    btnNext: document.getElementById('btn-next'),
-    btnPause: document.getElementById('btn-pause'),
-    btnResume: document.getElementById('btn-resume'),
-    btnRestart: document.getElementById('btn-restart'),
-    btnHelp: document.getElementById('btn-help'),
-    btnCloseHelp: document.getElementById('btn-close-help'),
-    pauseOverlay: document.getElementById('pause-overlay'),
-    helpModal: document.getElementById('help-modal'),
+}
+function rotate(sheet, step) {
+  return {
+    ...sheet,
+    position: wrap(sheet.position + step),
+    turns: sheet.turns + 1,
   };
-
-  function logEvent(msg) {
-    state.logs.unshift('T' + state.turns + ': ' + msg);
-    if (state.logs.length > 8) state.logs.pop();
-  }
-
-  function snapshot() {
-    state.history.push({
-      turns: state.turns,
-      marked: Array.from(state.marked),
-    });
-    if (state.history.length > 30) state.history.shift();
-  }
-
-  function pickUnique(count, exclude) {
-    const out = new Set();
-    let guard = 0;
-    while (out.size < count && guard < 200) {
-      guard++;
-      const idx = Math.floor(Math.random() * CELL_COUNT);
-      if (!exclude.has(idx) && !out.has(idx)) out.add(idx);
+}
+function imprint(sheet) {
+  const task = commissions[sheet.number];
+  if (sheet.prints.length >= task.proof.length) return sheet;
+  return {
+    ...sheet,
+    prints: sheet.prints.concat(sheet.position),
+    position: wrap(sheet.position + task.step),
+  };
+}
+function clearLast(sheet) {
+  if (!sheet.prints.length) return sheet;
+  return {
+    ...sheet,
+    prints: sheet.prints.slice(0, -1),
+    corrections: sheet.corrections + 1,
+  };
+}
+function firstError(sheet) {
+  const proof = commissions[sheet.number].proof;
+  return proof.findIndex((symbol, i) => symbol !== sheet.prints[i]);
+}
+function price(sheet) {
+  if (firstError(sheet) !== -1) return 0;
+  return (
+    50 * sheet.prints.length +
+    Math.max(0, 100 - 4 * sheet.turns - 15 * sheet.corrections)
+  );
+}
+const ui = (id) => document.getElementById(id);
+const popup = document.querySelector("dialog");
+let sheet = blank(0),
+  earnings = 0;
+function mark(index) {
+  const { ink, path } = blocks[index];
+  return '<path fill-rule="evenodd" fill="' + ink + '" d="' + path + '"/>';
+}
+function mountBlock(index) {
+  const angle = ((index - sheet.position) * Math.PI) / 3;
+  const x = 148 + 98 * Math.sin(angle);
+  const y = 148 - 98 * Math.cos(angle);
+  const edge = sheet.position === index ? "#ffe0a0" : "#74442e";
+  return (
+    '<g transform="translate(' +
+    x +
+    " " +
+    y +
+    ')"><circle r="39" fill="' +
+    edge +
+    '"/><circle r="33" fill="#fff6dc"/><g transform="translate(-30 -30)">' +
+    mark(index) +
+    "</g></g>"
+  );
+}
+function drawPress() {
+  const current = blocks[sheet.position].name;
+  const face = [
+    '<svg viewBox="0 0 296 296" role="img" aria-label="Selected block ' +
+      current +
+      '">',
+    '<circle cx="148" cy="148" r="143" fill="#422637"/>',
+    '<circle cx="148" cy="148" r="135" stroke="#d88d51" fill="#814a39" stroke-width="4"/>',
+    '<circle cx="148" cy="148" r="98" stroke="#3c1f2a" stroke-width="41" fill="none"/>',
+  ];
+  for (let i = 0; i < blocks.length; i++) face.push(mountBlock(i));
+  face.push(
+    '<path d="M132 0H164L148 21Z" fill="#ec473b" stroke="white" stroke-width="2"/>',
+  );
+  face.push(
+    '<rect x="86" y="124" width="124" height="48" rx="10" fill="#371d2a"/>',
+  );
+  face.push(
+    '<text x="148" y="153" fill="#ffedba" text-anchor="middle" font-size="16">' +
+      current +
+      "</text></svg>",
+  );
+  ui("rotor").innerHTML = face.join("");
+}
+function strip(id, values, proof) {
+  const root = ui(id);
+  root.replaceChildren();
+  proof.forEach((wanted, i) => {
+    const slot = document.createElement("div");
+    slot.className = "slot";
+    const value = values[i];
+    const empty = value === undefined;
+    const name = empty ? "blank" : blocks[value].name;
+    slot.setAttribute("role", "img");
+    slot.setAttribute("aria-label", "Slot " + (i + 1) + ", " + name);
+    if (!empty) {
+      slot.innerHTML = '<svg viewBox="0 0 60 60">' + mark(value) + "</svg>";
+      if (id === "paper")
+        slot.classList.add(value === wanted ? "right" : "wrong");
     }
-    return out;
-  }
-
-  function startRound(roundNum) {
-    state.round = roundNum;
-    state.turns = 0;
-    state.phase = 'plan';
-    state.cursor = 0;
-    state.history = [];
-    state.marked = new Set();
-    const targetCount = Math.min(8, 3 + Math.floor((roundNum + 1) / 2));
-    const blockCount = Math.min(6, 2 + Math.floor(roundNum / 2));
-    state.targets = pickUnique(targetCount, new Set());
-    state.blocked = pickUnique(blockCount, state.targets);
-    state.logs = [];
-    logEvent('Round ' + roundNum + ' initialized. Rule: ** Clearing the last stamp leaves earlier impressions intact.');
-    els.btnAction.classList.remove('hidden');
-    els.btnNext.classList.add('hidden');
-    els.statusMsg.textContent = 'Select all ' + state.targets.size + ' target tiles while avoiding blocked markers, then press Resolve Step.';
-    render();
-  }
-
-  function toggleCell(idx) {
-    if (state.paused || state.phase === 'solved') return;
-    state.cursor = idx;
-    if (state.blocked.has(idx)) {
-      logEvent('Cell ' + (idx + 1) + ' is blocked by rule guard.');
-      els.statusMsg.textContent = 'That tile is locked for this turn.';
-      render();
-      return;
-    }
-    snapshot();
-    state.turns++;
-    if (state.marked.has(idx)) {
-      state.marked.delete(idx);
-      logEvent('Removed marker on tile ' + (idx + 1) + '.');
-    } else {
-      state.marked.add(idx);
-      logEvent('Placed marker on tile ' + (idx + 1) + '.');
-    }
-    render();
-  }
-
-  function waitTurn() {
-    if (state.paused || state.phase === 'solved') return;
-    snapshot();
-    state.turns++;
-    logEvent('Waited 1 turn — board state preserved.');
-    els.statusMsg.textContent = 'Turn advanced cleanly with no unrequested changes.';
-    render();
-  }
-
-  function undoMove() {
-    if (state.paused || state.history.length === 0) return;
-    const prev = state.history.pop();
-    state.turns = prev.turns;
-    state.marked = new Set(prev.marked);
-    logEvent('Undid last action.');
-    render();
-  }
-
-  function resolveStep() {
-    if (state.paused || state.phase === 'solved') return;
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    const exact = matched === state.targets.size && state.marked.size === state.targets.size;
-    if (exact) {
-      state.phase = 'solved';
-      state.streak++;
-      const pts = Math.max(60, 120 + state.round * 25 - state.turns * 2);
-      state.score += pts;
-      if (state.score > state.best) state.best = state.score;
-      logEvent('Round cleared! +' + pts + ' pts.');
-      els.statusMsg.textContent = 'Round ' + state.round + ' solved (+' + pts + ' pts)!';
-      els.btnAction.classList.add('hidden');
-      els.btnNext.classList.remove('hidden');
-    } else {
-      state.streak = 0;
-      logEvent('Checked: ' + matched + '/' + state.targets.size + ' matched.');
-      els.statusMsg.textContent = matched + '/' + state.targets.size + ' targets matched (' + state.marked.size + ' marked). Adjust and retry.';
-    }
-    render();
-  }
-
-  function togglePause() {
-    state.paused = !state.paused;
-    els.pauseOverlay.classList.toggle('hidden', !state.paused);
-    els.btnPause.textContent = state.paused ? 'Resume' : 'Pause';
-  }
-
-  function render() {
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    els.roundNum.textContent = String(state.round);
-    els.scoreVal.textContent = String(state.score);
-    els.turnVal.textContent = String(state.turns);
-    els.streakVal.textContent = String(state.streak);
-    els.bestVal.textContent = String(state.best);
-    els.phaseLabel.textContent = state.phase === 'solved' ? 'Cleared' : 'Active';
-    els.matchedVal.textContent = matched + '/' + state.targets.size;
-    els.remainingVal.textContent = String(Math.max(0, state.targets.size - matched));
-    els.markersVal.textContent = String(state.marked.size);
-    els.modeVal.textContent = state.phase === 'solved' ? 'Done' : 'Plan';
-
-    els.board.innerHTML = '';
-    for (let i = 0; i < CELL_COUNT; i++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cell';
-      if (i === state.cursor) btn.classList.add('cursor');
-      if (state.blocked.has(i)) btn.classList.add('blocked');
-      else if (state.marked.has(i)) btn.classList.add('active');
-      else if (state.targets.has(i)) btn.classList.add('target');
-
-      const label = state.blocked.has(i)
-        ? 'LOCK'
-        : state.marked.has(i)
-          ? 'MARK'
-          : state.targets.has(i)
-            ? 'GOAL'
-            : 'OPEN';
-      btn.innerHTML = '<span class="cell-code">#' + (i + 1) + '</span><span>' + label + '</span>';
-      btn.addEventListener('click', () => toggleCell(i));
-      els.board.appendChild(btn);
-    }
-
-    els.eventLog.innerHTML = '';
-    state.logs.forEach((entry) => {
-      const li = document.createElement('li');
-      li.textContent = entry;
-      els.eventLog.appendChild(li);
-    });
-  }
-
-  function onKeyDown(e) {
-    const lower = e.key.toLowerCase();
-    if (e.key === 'Escape') return els.helpModal.classList.add('hidden');
-    if (lower === 'p') return togglePause();
-    if (lower === 'h') return els.helpModal.classList.toggle('hidden');
-    if (lower === 'r') {
-      state.score = 0;
-      state.streak = 0;
-      return startRound(1);
-    }
-    if (lower === 'w') return waitTurn();
-    if (lower === 'u') return undoMove();
-    if (e.key === 'Enter') {
-      if (state.phase === 'solved') startRound(state.round + 1);
-      else resolveStep();
-      return;
-    }
-    if (e.key === ' ') {
-      e.preventDefault();
-      return toggleCell(state.cursor);
-    }
-    if (e.key === 'ArrowRight') state.cursor = (state.cursor + 1) % CELL_COUNT;
-    else if (e.key === 'ArrowLeft') state.cursor = (state.cursor + CELL_COUNT - 1) % CELL_COUNT;
-    else if (e.key === 'ArrowDown') state.cursor = (state.cursor + GRID_SIZE) % CELL_COUNT;
-    else if (e.key === 'ArrowUp') state.cursor = (state.cursor + CELL_COUNT - GRID_SIZE) % CELL_COUNT;
-    else return;
-    render();
-  }
-
-  els.btnWait.addEventListener('click', waitTurn);
-  els.btnUndo.addEventListener('click', undoMove);
-  els.btnAction.addEventListener('click', resolveStep);
-  els.btnNext.addEventListener('click', () => startRound(state.round + 1));
-  els.btnPause.addEventListener('click', togglePause);
-  els.btnResume.addEventListener('click', togglePause);
-  els.btnRestart.addEventListener('click', () => {
-    state.score = 0;
-    state.streak = 0;
-    startRound(1);
+    root.append(slot);
   });
-  els.btnHelp.addEventListener('click', () => els.helpModal.classList.remove('hidden'));
-  els.btnCloseHelp.addEventListener('click', () => els.helpModal.classList.add('hidden'));
-  document.addEventListener('keydown', onKeyDown);
-
-  startRound(1);
-})();
+}
+function refresh() {
+  const job = commissions[sheet.number];
+  ui("batch").textContent =
+    sheet.number + 1 + " / 5 · " + job.name + " · " + earnings + " coins";
+  drawPress();
+  strip("order", job.proof, job.proof);
+  strip("paper", sheet.prints, job.proof);
+  const mistake = firstError(sheet);
+  const complete = mistake === -1;
+  const drift =
+    job.step === 0
+      ? "No automatic turn"
+      : "Auto advance " + (job.step > 0 ? "+" : "") + job.step;
+  let tip = "Ready to deliver for " + price(sheet) + " coins.";
+  if (!complete)
+    tip =
+      mistake < sheet.prints.length
+        ? "Correct slot " + (mistake + 1) + " by clearing back to it."
+        : "Next impression " + blocks[job.proof[mistake]].name + ".";
+  ui("feedback").textContent = tip + " " + drift + ".";
+  ui("lift").disabled = !sheet.prints.length;
+  ui("ship").disabled = !complete;
+  ui("strike").disabled = sheet.prints.length === job.proof.length;
+}
+function notice(title, text, button, done) {
+  ui("headline").textContent = title;
+  ui("copy").textContent = text;
+  ui("proceed").textContent = button;
+  popup.onclose = () => {
+    if (done) done();
+    ui("cw").focus();
+  };
+  popup.showModal();
+}
+function guide() {
+  notice(
+    "How to play",
+    "Reproduce each customer proof from left to right. The red pointer selects the top ink block. Arrow keys or Left and Right cycle the blocks. Press S to stamp.\n\nAfter each stamp the press advances by the displayed number of blocks. U lifts only the last impression and leaves the carousel in place. D delivers an exact match.\n\nEach symbol earns 50 coins. Turns cost 4 bonus coins and corrections cost 15. P pauses and R restarts all five orders.",
+    "Start printing",
+  );
+}
+function restart() {
+  sheet = blank(0);
+  earnings = 0;
+  refresh();
+}
+function deliver() {
+  if (firstError(sheet) !== -1) return;
+  earnings += price(sheet);
+  if (sheet.number + 1 === commissions.length) {
+    notice(
+      "Market closed",
+      "All five proofs delivered. You earned " + earnings + " coins.",
+      "Print again",
+      restart,
+    );
+  } else {
+    notice(
+      "Proof accepted",
+      "Your purse holds " + earnings + " coins.",
+      "Next customer",
+      () => {
+        sheet = blank(sheet.number + 1);
+        refresh();
+      },
+    );
+  }
+}
+const bindings = {
+  arrowleft: ["ccw", () => (sheet = rotate(sheet, -1))],
+  arrowright: ["cw", () => (sheet = rotate(sheet, 1))],
+  s: ["strike", () => (sheet = imprint(sheet))],
+  u: ["lift", () => (sheet = clearLast(sheet))],
+  d: ["ship", deliver],
+  p: [
+    "hold",
+    () => notice("Press paused", "The current proof is safe.", "Resume"),
+  ],
+  r: ["reset", restart],
+  h: ["guide", guide],
+};
+for (const [id, action] of Object.values(bindings)) {
+  ui(id).onclick = () => {
+    if (popup.open) return;
+    action();
+    refresh();
+  };
+}
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  const key = event.key.toLowerCase();
+  if (popup.open) {
+    if (key === "p" && ui("proceed").textContent === "Resume") popup.close();
+    return;
+  }
+  if (!Object.hasOwn(bindings, key)) return;
+  event.preventDefault();
+  ui(bindings[key][0]).click();
+});
+refresh();
+guide();
