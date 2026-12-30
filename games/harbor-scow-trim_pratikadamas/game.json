@@ -1,0 +1,14 @@
+{
+  "title": "Harbor Scow Trim",
+  "category": "Simulation",
+  "lucideIcon": "ship",
+  "description": "Distribute dredged silt evenly across deck hoppers so harbor scow barges tow true down river.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Balance", "Maritime", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

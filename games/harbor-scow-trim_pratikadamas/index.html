@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Scow Trim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hst-shell">
+    <header class="hst-hud">
+      <div class="hst-brand">
+        <svg class="hst-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 16l2 4h14l2-4-9-4-9 4zM12 4v8M8 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Harbor Scow Trim</h1>
+          <p class="hst-sub">Distribute dredged silt evenly across deck hoppers so barges tow true</p>
+        </div>
+      </div>
+      <div class="hst-stats" role="status" aria-live="polite">
+        <div class="hst-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="hst-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="hst-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="hst-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="hst-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="hst-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="hst-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Harbor Scow Trim simulation canvas"></canvas>
+      <div class="hst-controls" role="group" aria-label="Deck hopper discharge controls">
+        <button type="button" data-hopper="0">Trim Bow [1]</button>
+        <button type="button" data-hopper="1">Trim Fore [2]</button>
+        <button type="button" data-hopper="2">Trim Aft [3]</button>
+        <button type="button" data-hopper="3">Trim Stern [4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Keep barge trim within &plusmn;12&deg; while dredged silt loads into the four deck hoppers.</p>
+    </main>
+
+    <div id="overlay-start" class="hst-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="hst-modal">
+        <h2 id="start-title">Harbor Scow Trim</h2>
+        <p>Dredged silt pours unevenly into the four deck hoppers. Release silt from the heaviest hoppers to keep the barge level as it tows down river.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3 / 4</strong> or click a hopper button to trim silt.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="hst-primary">Start Tow</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="hst-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="hst-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Barge trim paused.</p>
+        <button type="button" id="btn-resume" class="hst-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="hst-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="hst-modal">
+        <h2 id="gameover-title">Barge Listed Over</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="hst-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
