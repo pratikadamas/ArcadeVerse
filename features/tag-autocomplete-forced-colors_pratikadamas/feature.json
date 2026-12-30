@@ -1,0 +1,11 @@
+{
+  "title": "Tag Autocomplete Forced Colors Outlines",
+  "category": "Platform",
+  "description": "Keeps Tag Autocomplete interactive borders, active states, and focus rings clearly visible in Windows High Contrast (forced-colors: active).",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0"
+}
+
