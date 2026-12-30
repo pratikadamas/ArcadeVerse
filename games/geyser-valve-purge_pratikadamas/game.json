@@ -1,0 +1,14 @@
+{
+  "title": "Geyser Valve Purge",
+  "category": "Simulation",
+  "lucideIcon": "flame",
+  "description": "Bleed mineral scale steam from brass pressure relief pipes on steady maintenance timers.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Timing", "Pressure", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

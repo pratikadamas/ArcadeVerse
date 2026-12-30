@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geyser Valve Purge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gvp-shell">
+    <header class="gvp-hud">
+      <div class="gvp-brand">
+        <svg class="gvp-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 4-7 6-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Geyser Valve Purge</h1>
+          <p class="gvp-sub">Bleed mineral scale steam from brass relief pipes before pressure peaks</p>
+        </div>
+      </div>
+      <div class="gvp-stats" role="status" aria-live="polite">
+        <div class="gvp-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="gvp-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="gvp-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="gvp-stat"><span>Seals</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="gvp-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="gvp-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="gvp-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Geyser Valve Purge simulation canvas"></canvas>
+      <div class="gvp-controls" role="group" aria-label="Brass relief valve purge buttons">
+        <button type="button" data-valve="0">Purge Valve 1 [1]</button>
+        <button type="button" data-valve="1">Purge Valve 2 [2]</button>
+        <button type="button" data-valve="2">Purge Valve 3 [3]</button>
+        <button type="button" data-valve="3">Purge Valve 4 [4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Bleed valves when steam pressure enters the amber zone (55%–99%).</p>
+    </main>
+
+    <div id="overlay-start" class="gvp-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="gvp-modal">
+        <h2 id="start-title">Geyser Valve Purge</h2>
+        <p>Four brass pressure relief pipes build mineral scale steam at different rates. Purge each valve as pressure climbs into the amber/red zone before a seal blows.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3 / 4</strong> or click a valve button to bleed steam.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="gvp-primary">Start Shift</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="gvp-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="gvp-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Steam monitoring paused.</p>
+        <button type="button" id="btn-resume" class="gvp-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="gvp-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="gvp-modal">
+        <h2 id="gameover-title">Manifold Blowout</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="gvp-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
