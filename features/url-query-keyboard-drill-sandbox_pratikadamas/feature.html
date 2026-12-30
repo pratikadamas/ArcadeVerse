@@ -1,0 +1,23 @@
+<section class="uqkds-sandbox" aria-labelledby="uqkds-title">
+  <header class="uqkds-header">
+    <h2 id="uqkds-title">URL Query Keyboard Drill Sandbox</h2>
+    <p class="uqkds-subtitle">Complete URL query edits using keyboard shortcuts or Tab + Enter/Space.</p>
+  </header>
+
+  <div class="uqkds-controls" role="toolbar" aria-label="Query drill actions">
+    <button type="button" class="uqkds-btn" data-uqkds-action="add">Add Param (A)</button>
+    <button type="button" class="uqkds-btn" data-uqkds-action="toggle-sort">Toggle Sort (S)</button>
+    <button type="button" class="uqkds-btn" data-uqkds-action="remove">Remove Selected (D)</button>
+    <button type="button" class="uqkds-btn" data-uqkds-action="reset">Reset Fixture (R)</button>
+  </div>
+
+  <div class="uqkds-preview" aria-label="Encoded URL preview">
+    <code data-uqkds-preview>?mode=arcade&amp;sort=asc</code>
+  </div>
+
+  <ul class="uqkds-list" role="listbox" aria-label="Query parameters" tabindex="0" data-uqkds-list></ul>
+
+  <div class="uqkds-status" role="status" aria-live="polite" aria-atomic="true" data-uqkds-status>
+    Ready. Use Tab, Enter, Space, or shortcut keys A, S, D, R.
+  </div>
+</section>
