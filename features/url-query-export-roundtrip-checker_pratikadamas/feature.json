@@ -1,0 +1,9 @@
+{
+  "title": "URL Query Export Roundtrip Checker",
+  "category": "Tools",
+  "description": "Serializes URL query lab state to compact JSON and re-imports it with schema validation and roundtrip equality checks.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
