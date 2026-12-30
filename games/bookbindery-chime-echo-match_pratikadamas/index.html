@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookbindery Chime Echo Match</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18 V6 L20 4 V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div>
+          <h1>Bookbindery Chime Echo Match</h1>
+          <p class="subtitle">Echo rhythmic chime patterns with visual pulse cues</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Pattern</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives">3</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Phase</span>
+          <strong id="hud-phase">Listen</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-mute" type="button" class="btn btn-ghost" aria-pressed="false">Sound: On</button>
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="chime-stage" aria-label="Bookbindery chime pads">
+        <div class="stage-header">
+          <span id="status-text" class="status-text">Watch the chime pulses...</span>
+          <span id="beat-readout" class="beat-readout">Beat 0 / 0</span>
+        </div>
+        <div id="chime-grid" class="chime-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Bookbindery Chime Echo Match</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Watch the four brass bookbindery chimes pulse in sequence, then echo the exact pattern.</p>
+        <ul>
+          <li><strong>Mute-Friendly Visuals:</strong> Every beat triggers a bright visual pulse ring so you can play and score even with sound muted.</li>
+          <li><strong>Controls:</strong> Click the chime pads or press keys <code>D</code>, <code>F</code>, <code>J</code>, <code>K</code> (or <code>1</code>-<code>4</code>).</li>
+          <li><strong>Progression:</strong> Complete each pattern to unlock longer rhythmic sequences.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
