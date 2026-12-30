@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockwall Fender Beam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lfb-shell">
+    <header class="lfb-hud">
+      <div class="lfb-brand">
+        <svg class="lfb-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Lockwall Fender Beam</h1>
+          <p class="lfb-sub">Winch oak buffer timbers into granite slots before freight convoys enter</p>
+        </div>
+      </div>
+      <div class="lfb-stats" role="status" aria-live="polite">
+        <div class="lfb-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="lfb-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="lfb-stat"><span>Convoy</span><strong id="hud-level">1</strong></div>
+        <div class="lfb-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="lfb-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="lfb-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="lfb-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Lockwall Fender Beam simulation canvas"></canvas>
+      <div class="lfb-controls" role="group" aria-label="Fender beam winch controls">
+        <button type="button" data-slot="0">Winch Slot 1 [1]</button>
+        <button type="button" data-slot="1">Winch Slot 2 [2]</button>
+        <button type="button" data-slot="2">Winch Slot 3 [3]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Winch all three oak fender beams into their granite slots before the convoy enters.</p>
+    </main>
+
+    <div id="overlay-start" class="lfb-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="lfb-modal">
+        <h2 id="start-title">Lockwall Fender Beam</h2>
+        <p>Heavy freight convoys are entering the granite lock. Winch all three oak buffer timbers up to 100% seated before the convoy arrives.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3</strong> or click a slot button to winch its oak beam.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="lfb-primary">Start Winching</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="lfb-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="lfb-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Lockwall rigging paused.</p>
+        <button type="button" id="btn-resume" class="lfb-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="lfb-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="lfb-modal">
+        <h2 id="gameover-title">Lockwall Struck</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="lfb-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

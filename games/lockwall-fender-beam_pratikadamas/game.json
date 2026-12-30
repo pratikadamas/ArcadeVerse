@@ -1,0 +1,14 @@
+{
+  "title": "Lockwall Fender Beam",
+  "category": "Action",
+  "lucideIcon": "shield",
+  "description": "Winch rubbed oak buffer timbers into granite lockwall slots before evening freight convoys enter.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Action", "Timing", "Maritime", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
