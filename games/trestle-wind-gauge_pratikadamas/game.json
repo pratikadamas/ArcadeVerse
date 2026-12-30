@@ -1,0 +1,14 @@
+{
+  "title": "Trestle Wind Gauge",
+  "category": "Simulation",
+  "lucideIcon": "wind",
+  "description": "Monitor ridge anemometers and halt crossing freights whenever peak gusts exceed safe trestle limits.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Timing", "Reflex", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

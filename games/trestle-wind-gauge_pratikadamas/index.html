@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trestle Wind Gauge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="twg-shell">
+    <header class="twg-hud">
+      <div class="twg-brand">
+        <svg class="twg-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h8a2 2 0 1 1-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Trestle Wind Gauge</h1>
+          <p class="twg-sub">Monitor ridge anemometers and halt freights when gusts exceed the limit</p>
+        </div>
+      </div>
+      <div class="twg-stats" role="status" aria-live="polite">
+        <div class="twg-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="twg-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="twg-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="twg-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="twg-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="twg-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="twg-stage">
+      <canvas id="game-canvas" width="900" height="440" aria-label="Trestle Wind Gauge simulation canvas"></canvas>
+      <div class="twg-controls">
+        <button type="button" id="btn-signal" class="twg-primary">HOLD / HALT SIGNAL [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Keep the signal GREEN for safe winds. Hold Space or button to HALT during red gusts.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="twg-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="twg-modal">
+        <h2 id="start-title">Trestle Wind Gauge</h2>
+        <p>Watch the three ridge anemometers and wind speed meter. If a gust crosses the red safety limit while a freight is on the trestle, <strong>hold the Halt Signal</strong> to stop it safely.</p>
+        <ul>
+          <li><strong>Space</strong> or hold button/canvas: Halt freight signal (RED).</li>
+          <li>Release: Clear freight signal (GREEN).</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="twg-primary">Start Shift</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="twg-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="twg-modal">
+        <h2 id="pause-title">Shift Paused</h2>
+        <p>Anemometer telemetry is paused.</p>
+        <button type="button" id="btn-resume" class="twg-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="twg-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="twg-modal">
+        <h2 id="gameover-title">Shift Ended</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="twg-primary">Restart Shift [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
