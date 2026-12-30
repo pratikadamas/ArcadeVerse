@@ -1,0 +1,20 @@
+{
+  "title": "Bookbindery Counterweight Balance",
+  "category": "Puzzle",
+  "lucideIcon": "scale",
+  "description": "Load paired brass weights onto seesaw trays to hold exact target torque across escalating bookbindery rounds.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "physics",
+    "puzzle",
+    "balance",
+    "torque"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
