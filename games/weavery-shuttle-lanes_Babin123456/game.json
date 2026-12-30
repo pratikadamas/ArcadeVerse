@@ -1,0 +1,19 @@
+{
+  "title": "Weavery Shuttle Lanes",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Guide twin shuttles across dyed warp lanes without tangling shared crossings.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
