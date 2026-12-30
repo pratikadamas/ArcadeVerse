@@ -1,0 +1,14 @@
+{
+  "title": "Shipyard Bilge Pump",
+  "category": "Simulation",
+  "lucideIcon": "droplet",
+  "description": "Prime diaphragm suction hoses cleanly to keep drydock sumps clear during heavy rain.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Maritime", "Timing", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

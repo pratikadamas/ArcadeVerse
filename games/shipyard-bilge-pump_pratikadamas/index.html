@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipyard Bilge Pump</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sbp-shell">
+    <header class="sbp-hud">
+      <div class="sbp-brand">
+        <svg class="sbp-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3s6 6.4 6 10.6a6 6 0 1 1-12 0C6 9.4 12 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Shipyard Bilge Pump</h1>
+          <p class="sbp-sub">Prime diaphragm suction hoses to keep drydock sumps clear in heavy rain</p>
+        </div>
+      </div>
+      <div class="sbp-stats" role="status" aria-live="polite">
+        <div class="sbp-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="sbp-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="sbp-stat"><span>Storm</span><strong id="hud-level">1</strong></div>
+        <div class="sbp-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="sbp-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="sbp-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="sbp-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Shipyard Bilge Pump simulation canvas"></canvas>
+      <div class="sbp-controls">
+        <button type="button" id="btn-prime" class="sbp-accent">Prime Hose [Q]</button>
+        <button type="button" id="btn-pump" class="sbp-primary">Pump Sump [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Keep hose primed above 20% and pump water out before the sump overflows.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="sbp-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="sbp-modal">
+        <h2 id="start-title">Shipyard Bilge Pump</h2>
+        <p>Heavy rain is filling the drydock sump pit. Keep the diaphragm suction hose primed and pump out water before the pit overflows.</p>
+        <ul>
+          <li><strong>Q</strong> or <strong>Prime Hose</strong>: Build suction prime.</li>
+          <li><strong>Space</strong> or <strong>Pump Sump</strong>: Discharge water out of the drydock.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="sbp-primary">Start Pump</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="sbp-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="sbp-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Bilge pump paused.</p>
+        <button type="button" id="btn-resume" class="sbp-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="sbp-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="sbp-modal">
+        <h2 id="gameover-title">Drydock Flooded</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="sbp-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
