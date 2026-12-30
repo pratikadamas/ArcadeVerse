@@ -1,0 +1,21 @@
+{
+  "title": "Bookbindery Signal Flag Code",
+  "category": "Puzzle",
+  "lucideIcon": "flag",
+  "description": "Decode paired semaphore flag angles into short bookbindery destination codes under calm, progressive rounds.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "semaphore",
+    "decoding",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
+
