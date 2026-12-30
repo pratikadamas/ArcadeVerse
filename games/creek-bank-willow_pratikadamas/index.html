@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creek Bank Willow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cbw-shell">
+    <header class="cbw-hud">
+      <div class="cbw-brand">
+        <svg class="cbw-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21V9m0 0c0-4 3-6 6-6 0 4-2 6-6 6zm0 3c0-3.5-2.5-5.5-5.5-5.5 0 3.5 2 5.5 5.5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Creek Bank Willow</h1>
+          <p class="cbw-sub">Plant live willow cuttings along eroding curves to weave natural root armor</p>
+        </div>
+      </div>
+      <div class="cbw-stats" role="status" aria-live="polite">
+        <div class="cbw-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="cbw-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="cbw-stat"><span>Season</span><strong id="hud-level">1</strong></div>
+        <div class="cbw-stat"><span>Banks</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="cbw-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="cbw-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="cbw-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Creek Bank Willow simulation canvas"></canvas>
+      <div class="cbw-controls" role="group" aria-label="Willow cutting plot controls">
+        <button type="button" data-plot="0">Plant Bend 1 [1]</button>
+        <button type="button" data-plot="1">Plant Bend 2 [2]</button>
+        <button type="button" data-plot="2">Plant Bend 3 [3]</button>
+        <button type="button" data-plot="3">Plant Bend 4 [4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Plant willow cuttings [1–4] to reinforce eroding creek bends before washout.</p>
+    </main>
+
+    <div id="overlay-start" class="cbw-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="cbw-modal">
+        <h2 id="start-title">Creek Bank Willow</h2>
+        <p>Rushing water steadily erodes four creek bank bends. Plant live willow cuttings to grow root armor and protect every curve from washing out.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3 / 4</strong> or click a bend button to plant willow cuttings.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="cbw-primary">Start Planting</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="cbw-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="cbw-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Restoration work paused.</p>
+        <button type="button" id="btn-resume" class="cbw-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="cbw-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="cbw-modal">
+        <h2 id="gameover-title">Bank Washed Out</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="cbw-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
