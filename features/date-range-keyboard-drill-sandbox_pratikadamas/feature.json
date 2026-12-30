@@ -1,0 +1,9 @@
+{
+  "title": "Date Range Keyboard Drill Sandbox",
+  "category": "Accessibility",
+  "description": "Practice completing date-range actions purely via keyboard shortcuts (Tab, Enter, Space) with live ARIA status announcements.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
