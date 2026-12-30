@@ -69,7 +69,7 @@
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="features/playtime-tracker_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/search-autocomplete_pratikadamas/feature.css">
-  <link rel="stylesheet" href="features/catalog-view-toggle_pratikadamas/feature.css">
+  <!-- catalog-view-toggle removed -->
   <link rel="stylesheet" href="features/catalog-filtered-random_chanchall26/feature.css">
   <link rel="stylesheet" href="features/roulette-picker_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/modal-fullscreen_pratikadamas/feature.css">
@@ -148,87 +148,147 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
-  <style id="av-hero-contrast-fix">
+  <style id="av-hero-fullbleed">
+    :root {
+      --hero-scrim: linear-gradient(180deg, rgba(6, 10, 22, 0.58) 0%, rgba(6, 10, 22, 0.84) 72%, var(--bg, #070a10) 100%);
+      --hero-ink: #f8fafc;
+      --hero-surface: rgba(8, 13, 28, 0.78);
+    }
+    [data-theme="light"],
+    [data-theme="solarized-light"] {
+      --hero-scrim: linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.86) 76%, var(--bg, #f8fafc) 100%);
+      --hero-ink: #f8fafc;
+      --hero-surface: rgba(15, 23, 42, 0.86);
+    }
     .hero-section {
-      position: relative;
-      isolation: isolate;
+      position: relative !important;
+      isolation: isolate !important;
+      overflow: hidden !important;
+      min-height: clamp(460px, 72vh, 720px) !important;
+      width: 100vw !important;
+      max-width: none !important;
+      margin-left: calc(50% - 50vw) !important;
+      margin-right: calc(50% - 50vw) !important;
+      padding: 6rem 1.5rem 3.5rem !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 0 !important;
+      background: #060a16 !important;
     }
+    .arcade-home .hero-section::before,
     .hero-section::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(5, 8, 20, 0.62) 0%, rgba(5, 8, 20, 0.78) 70%, rgba(5, 8, 20, 0.86) 100%),
-        linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(5, 8, 20, 0.66) 50%, rgba(5, 8, 20, 0.82) 100%);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      pointer-events: none;
+      content: none !important;
+      display: none !important;
     }
-    .hero-section > * {
-      position: relative;
-      z-index: 1;
+    .hero-bg {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 0 !important;
+      pointer-events: none !important;
+    }
+    .hero-bg img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center 42% !important;
+      display: block !important;
+      transform: none !important;
+    }
+    .hero-scrim {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
+      background: var(--hero-scrim) !important;
+    }
+    .hero-section > *:not(.hero-bg):not(.hero-scrim):not(.av-hero-ambient-canvas) {
+      position: relative !important;
+      z-index: 2 !important;
     }
     .hero-section .hero-content {
-      background: rgba(5, 8, 20, 0.48);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 1.5rem;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
     }
     .hero-section h1,
     .hero-section .hero-title,
-    .hero-section .hero-heading,
-    [data-theme="light"] .hero-section h1,
-    [data-theme="light"] .hero-section .hero-title,
-    [data-theme="solarized-light"] .hero-section h1,
-    [data-theme="solarized-light"] .hero-section .hero-title {
-      color: #f8fafc !important;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88);
-    }
-    .hero-section p,
     .hero-section .hero-subtitle,
-    .hero-section .hero-desc,
-    [data-theme="light"] .hero-section p,
-    [data-theme="light"] .hero-section .hero-subtitle,
-    [data-theme="solarized-light"] .hero-section p,
-    [data-theme="solarized-light"] .hero-section .hero-subtitle {
-      color: #e2e8f0 !important;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+    .hero-section p {
+      color: var(--hero-ink) !important;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+    }
+    .hero-section .hero-badge {
+      background: var(--hero-surface) !important;
+      color: var(--hero-ink) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
     .hero-section .btn:not(.btn-primary),
     .hero-section a.btn:not(.btn-primary) {
-      background: rgba(10, 15, 30, 0.82) !important;
+      background: var(--hero-surface) !important;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.28) !important;
-      color: #f8fafc !important;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      color: var(--hero-ink) !important;
     }
-    .hero-section .btn:not(.btn-primary):hover,
-    .hero-section a.btn:not(.btn-primary):hover {
-      background: rgba(20, 28, 52, 0.92) !important;
-      border-color: rgba(255, 255, 255, 0.45) !important;
+    .hero-section .btn::before,
+    .hero-section .btn::after,
+    .hero-section a.btn::before,
+    .hero-section a.btn::after,
+    .hero-section button::before,
+    .hero-section button::after {
+      content: none !important;
+      display: none !important;
+      animation: none !important;
+      transform: none !important;
     }
-    .hero-section .btn-primary {
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+    @media (max-width: 640px) {
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(6, 10, 22, 0.76) 0%, rgba(6, 10, 22, 0.9) 76%, var(--bg, #070a10) 100%) !important;
+      }
     }
-    .hero-section .hero-stats,
-    .hero-section .stats-grid,
-    .hero-section .stats-card {
-      background: rgba(5, 8, 20, 0.78) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2) !important;
-      border-radius: 14px;
-      color: #f8fafc !important;
+    .catalog-view-switcher,
+    #view-list-btn {
+      display: none !important;
     }
-    .hero-section .hero-stats *,
-    .hero-section .stats-grid *,
-    .hero-section .stats-card * {
-      color: #f8fafc;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    .tag-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag-filter-pills .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .tag-filter-pills .tag-pill .tag-pill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .tag-filter-pills .tag-pill .tag-pill-icon svg {
+      width: 15px;
+      height: 15px;
+      display: block;
     }
   </style>
 </head>
@@ -359,7 +419,11 @@
 
   <!-- Hero Section -->
   <main id="main-content" tabindex="-1">
-    <section class="hero-section" style="width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); min-height: clamp(340px, 56.25vw, 760px); background: linear-gradient(180deg, rgba(7,10,16,0.35) 0%, rgba(7,10,16,0.62) 100%), url('assets/img/hero-arcadeverse-banner.webp') center center / contain no-repeat #070a10; border-radius: 0; position: relative; overflow: hidden;">
+    <section class="hero-section">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/img/hero-arcadeverse-banner.webp" alt="" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-badge">
           <span class="pulse-dot"></span> NSOC Winter Edition 2026 • Community Gaming Project
@@ -934,7 +998,7 @@
   <script src="assets/js/app.js"></script>
   <script src="features/playtime-tracker_pratikadamas/feature.js"></script>
   <script src="features/search-autocomplete_pratikadamas/feature.js"></script>
-  <script src="features/catalog-view-toggle_pratikadamas/feature.js"></script>
+  <!-- catalog-view-toggle removed -->
   <script src="features/roulette-picker_pratikadamas/feature.js"></script>
   <script src="features/modal-fullscreen_pratikadamas/feature.js"></script>
   <script src="features/apollonian-gasket-studio_pratikadamas/feature.js"></script>
