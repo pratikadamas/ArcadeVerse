@@ -1,0 +1,14 @@
+.pdfr-focus-ring:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .pdfr-focus-ring:focus-visible {
+  outline-color: #0284c7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdfr-focus-ring {
+    transition: none;
+  }
+}
