@@ -1,0 +1,14 @@
+{
+  "name": "Keyboard Focus Step Trace Workbench",
+  "slug": "keyboard-focus-step-trace-workbench",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Keyboard Focus Step Trace Workbench.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

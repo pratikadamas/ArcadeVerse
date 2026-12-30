@@ -1,0 +1,14 @@
+{
+  "name": "CSV Parser History Stack Explorer",
+  "slug": "csv-parser-history-stack-explorer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for CSV Parser History Stack Explorer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

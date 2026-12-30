@@ -1,0 +1,14 @@
+{
+  "name": "Directionality Token Board",
+  "slug": "directionality-token-board",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Directionality Token Board.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

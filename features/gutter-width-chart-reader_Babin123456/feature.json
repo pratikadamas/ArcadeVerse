@@ -1,0 +1,14 @@
+{
+  "name": "Gutter-Width Chart Reader",
+  "slug": "gutter-width-chart-reader",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Gutter-Width Chart Reader.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

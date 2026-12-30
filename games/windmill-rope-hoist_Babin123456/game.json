@@ -1,0 +1,19 @@
+{
+  "title": "Windmill Rope Hoist",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Balance suspended loads between twin pulleys so crates land softly on target platforms.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

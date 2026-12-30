@@ -1,0 +1,14 @@
+{
+  "name": "Quantile Fence Playground",
+  "slug": "quantile-fence-playground",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Quantile Fence Playground.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

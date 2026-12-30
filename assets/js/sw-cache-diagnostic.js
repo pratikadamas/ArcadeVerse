@@ -101,13 +101,30 @@
         return;
       }
       statusEl.textContent = 'Buckets: ' + report.buckets.length + ' | Total Entries: ' + report.totalEntries;
-      listEl.innerHTML = report.buckets.map(function (b) {
-        return '<div class="scd-row">' +
-          '<span class="scd-name">' + b.name + (b.stale ? ' (stale)' : '') + '</span>' +
-          '<span class="scd-count">' + b.entryCount + ' entries</span>' +
-          '<button type="button" class="scd-btn" data-purge="' + b.name + '">Purge</button>' +
-          '</div>';
-      }).join('');
+      listEl.innerHTML = '';
+      report.buckets.forEach(function (b) {
+        var row = document.createElement('div');
+        row.className = 'scd-row';
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'scd-name';
+        nameSpan.textContent = String(b.name) + (b.stale ? ' (stale)' : '');
+
+        var countSpan = document.createElement('span');
+        countSpan.className = 'scd-count';
+        countSpan.textContent = String(b.entryCount) + ' entries';
+
+        var purgeBtn = document.createElement('button');
+        purgeBtn.type = 'button';
+        purgeBtn.className = 'scd-btn';
+        purgeBtn.textContent = 'Purge';
+        purgeBtn.setAttribute('data-purge', String(b.name));
+
+        row.appendChild(nameSpan);
+        row.appendChild(countSpan);
+        row.appendChild(purgeBtn);
+        listEl.appendChild(row);
+      });
     }
 
     rootEl.addEventListener('click', async function (evt) {

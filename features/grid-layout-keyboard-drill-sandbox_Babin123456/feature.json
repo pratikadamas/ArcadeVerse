@@ -1,0 +1,14 @@
+{
+  "name": "Grid Layout Keyboard Drill Sandbox",
+  "slug": "grid-layout-keyboard-drill-sandbox",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Grid Layout Keyboard Drill Sandbox.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

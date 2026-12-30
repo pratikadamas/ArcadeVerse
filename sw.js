@@ -13,8 +13,12 @@ const CACHE_VERSION = 'arcadeverse-v15';
 const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(new URL(self.registration.scope).pathname)}:`;
 const SHELL_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-runtime`;
-const GAME_VAULT_CACHE = 'arcadeverse-game-vault-v1';
-const GAME_CACHE_PREFIX = 'arcadeverse-game-';
+const GAME_VAULT_CACHE = `${APP_CACHE_PREFIX}game-vault-v1`;
+const GAME_CACHE_PREFIX = `${APP_CACHE_PREFIX}game-`;
+const LRU_META_CACHE = `${APP_CACHE_PREFIX}lru-meta-v1`;
+const MAX_RUNTIME_ENTRIES = 200;
+const MAX_GAME_BUCKETS = 25;
+const META_INDEX_URL = new URL('__av_lru_index__', self.registration.scope).href;
 
 // Static assets for offline shell
 const SHELL_ASSETS = [
@@ -87,18 +91,117 @@ async function installShell() {
 
 self.addEventListener('install', event => event.waitUntil(installShell()));
 
+function isScopedClientUrl(urlStr) {
+  return typeof urlStr === 'string' && urlStr.startsWith(self.registration.scope);
+}
+
+function isScopedMessageEvent(event) {
+  return Boolean(event && event.source && isScopedClientUrl(event.source.url));
+}
+
+function extractScopedGameId(requestUrl) {
+  if (typeof requestUrl !== 'string' || !requestUrl.startsWith(self.registration.scope)) {
+    return null;
+  }
+  const relative = requestUrl.slice(self.registration.scope.length);
+  const match = relative.match(/^games\/([a-z0-9_-]+)\//i);
+  return match ? match[1] : null;
+}
+
+async function readLruIndex() {
+  try {
+    const metaCache = await caches.open(LRU_META_CACHE);
+    const res = await metaCache.match(META_INDEX_URL);
+    if (!res) return { runtime: {}, games: {} };
+    const parsed = await res.json();
+    return {
+      runtime: (parsed && typeof parsed.runtime === 'object' && parsed.runtime) ? parsed.runtime : {},
+      games: (parsed && typeof parsed.games === 'object' && parsed.games) ? parsed.games : {}
+    };
+  } catch (_) {
+    return { runtime: {}, games: {} };
+  }
+}
+
+async function writeLruIndex(index) {
+  try {
+    const metaCache = await caches.open(LRU_META_CACHE);
+    await metaCache.put(META_INDEX_URL, new Response(JSON.stringify(index), {
+      headers: { 'Content-Type': 'application/json' }
+    }));
+  } catch (_) {}
+}
+
+async function touchRuntimeEntry(requestUrl, maxEntries = MAX_RUNTIME_ENTRIES) {
+  try {
+    const runtime = await caches.open(RUNTIME_CACHE);
+    if (typeof runtime.delete !== 'function') return;
+    const index = await readLruIndex();
+    index.runtime[requestUrl] = Date.now();
+    const entries = Object.entries(index.runtime);
+    if (entries.length > maxEntries) {
+      entries.sort((a, b) => a[1] - b[1]);
+      const overflow = entries.length - maxEntries;
+      for (let i = 0; i < overflow; i++) {
+        const keyUrl = entries[i][0];
+        await runtime.delete(keyUrl).catch(() => {});
+        delete index.runtime[keyUrl];
+      }
+    }
+    await writeLruIndex(index);
+  } catch (_) {}
+}
+
+async function touchGameBucket(gameId, maxBuckets = MAX_GAME_BUCKETS) {
+  if (!gameId || !/^[a-z0-9_-]+$/i.test(gameId)) return;
+  try {
+    const index = await readLruIndex();
+    index.games[gameId] = Date.now();
+    const entries = Object.entries(index.games);
+    if (entries.length > maxBuckets) {
+      entries.sort((a, b) => a[1] - b[1]);
+      const overflow = entries.length - maxBuckets;
+      for (let i = 0; i < overflow; i++) {
+        const oldId = entries[i][0];
+        await caches.delete(`${GAME_CACHE_PREFIX}${oldId}`).catch(() => {});
+        delete index.games[oldId];
+      }
+    }
+    await writeLruIndex(index);
+  } catch (_) {}
+}
+
+function isProtectedOwnedCache(key) {
+  return (
+    key === SHELL_CACHE ||
+    key === RUNTIME_CACHE ||
+    key === GAME_VAULT_CACHE ||
+    key === LRU_META_CACHE ||
+    key.startsWith(GAME_CACHE_PREFIX)
+  );
+}
+
+async function pruneObsoleteAppCaches() {
+  const clients = (await self.clients.matchAll({ includeUncontrolled: true, type: 'window' }))
+    .filter(client => isScopedClientUrl(client.url));
+  if (clients.length > 0) return { pruned: 0, deferred: true };
+  let pruned = 0;
+  for (const key of await caches.keys()) {
+    if (key.startsWith(APP_CACHE_PREFIX) && !isProtectedOwnedCache(key)) {
+      await caches.delete(key);
+      pruned++;
+    }
+  }
+  return { pruned, deferred: false };
+}
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const shell = await caches.open(SHELL_CACHE);
     if (!await shell.match(COMPLETE_URL)) throw new Error('Cannot activate an incomplete shell');
     // Keep old generations while pages may still use them after manual skipWaiting.
     // Once no controlled pages remain, deleting obsolete *owned* caches is safe.
-    const clients = (await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })).filter(client => client.url?.startsWith(self.registration.scope));
-    if (!clients.length) {
-      for (const key of await caches.keys()) {
-        if (key.startsWith(APP_CACHE_PREFIX) && key !== SHELL_CACHE && key !== RUNTIME_CACHE) await caches.delete(key);
-      }
-    }
+    await pruneObsoleteAppCaches();
     await self.clients.claim();
     await notifyShell('AV_SHELL_UPDATE_READY');
   })());
@@ -119,17 +222,33 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (!url.protocol.startsWith('http') || url.origin !== self.location.origin) return;
+  if (!url.href.startsWith(self.registration.scope)) return;
 
-  // Detect requests to games/ directories: games/<game-id>/...
-  const gameMatch = url.pathname.match(/\/games\/([^/]+)\//);
-  if (gameMatch) {
-    const gameId = gameMatch[1];
+  // Detect requests to scoped games/ directories: <scope>games/<game-id>/...
+  const gameId = extractScopedGameId(url.href);
+  if (gameId) {
     const cacheName = `${GAME_CACHE_PREFIX}${gameId}`;
 
     event.respondWith(
       caches.open(GAME_VAULT_CACHE).then(async (gameCache) => {
         const vaultResponse = await gameCache.match(request, { ignoreSearch: true });
-        if (vaultResponse) return vaultResponse;
+        if (vaultResponse) {
+          // Stale-While-Revalidate: serve cached vault copy immediately, refresh online (#6423)
+          const headers = {};
+          const etag = vaultResponse.headers && vaultResponse.headers.get && vaultResponse.headers.get('etag');
+          if (etag) headers['If-None-Match'] = etag;
+          event.waitUntil(
+            fetch(request, Object.keys(headers).length ? { headers } : undefined)
+              .then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200) {
+                  return gameCache.put(request, networkResponse.clone());
+                }
+              })
+              .catch(() => {})
+          );
+          event.waitUntil(touchGameBucket(gameId));
+          return vaultResponse;
+        }
 
         const individualCache = await caches.open(cacheName);
         const cachedResponse = await individualCache.match(request);
@@ -140,6 +259,7 @@ self.addEventListener('fetch', (event) => {
               return individualCache.put(request, networkResponse.clone());
             }
           }).catch(() => {}));
+          event.waitUntil(touchGameBucket(gameId));
           return cachedResponse;
         }
 
@@ -148,6 +268,7 @@ self.addEventListener('fetch', (event) => {
           if (networkResponse && networkResponse.status === 200) {
             const clone = networkResponse.clone();
             await individualCache.put(request, clone).catch(() => {});
+            event.waitUntil(touchGameBucket(gameId));
           }
           return networkResponse;
         } catch (_) {
@@ -182,6 +303,7 @@ self.addEventListener('fetch', (event) => {
             const clonedResponse = networkResponse.clone();
             return caches.open(RUNTIME_CACHE).then(async cache => {
               await cache.put(request, clonedResponse);
+              await touchRuntimeEntry(request.url || String(request));
               return networkResponse;
             }).catch(() => networkResponse);
           }
@@ -244,21 +366,31 @@ self.addEventListener('sync', (event) => {
 });
 
 /**
- * Message listener for lifecycle commands (e.g. manual skipWaiting)
+ * Message listener for lifecycle commands (scope-verified, #6423)
  */
 self.addEventListener('message', (event) => {
+  if (!isScopedMessageEvent(event)) return;
+
   if (event.data && (event.data.type === 'SKIP_WAITING' || event.data.action === 'skipWaiting')) {
     event.waitUntil(self.skipWaiting());
+    return;
+  }
+
+  if (event.data && event.data.type === 'AV_PRUNE_OBSOLETE_SHELLS') {
+    event.waitUntil(pruneObsoleteAppCaches());
     return;
   }
 
   if (event.data && event.data.type === 'AV_EVICT_GAME_CACHES') {
     const { evictList } = event.data;
     if (Array.isArray(evictList)) {
-      event.waitUntil(Promise.all(evictList.filter(gameId => typeof gameId === 'string' && /^[a-z0-9_-]+$/i.test(gameId)).map((gameId) => {
-        return caches.delete(`${GAME_CACHE_PREFIX}${gameId}`).then(() => {
-          console.log(`[ArcadeVerse:SW] LRU evicted game cache: ${gameId}`);
-        }).catch(() => {});
+      event.waitUntil(Promise.all(evictList.filter(gameId => typeof gameId === 'string' && /^[a-z0-9_-]+$/i.test(gameId)).map(async (gameId) => {
+        await caches.delete(`${GAME_CACHE_PREFIX}${gameId}`).catch(() => {});
+        const index = await readLruIndex();
+        if (index.games[gameId] !== undefined) {
+          delete index.games[gameId];
+          await writeLruIndex(index);
+        }
       })));
     }
   }

@@ -6,11 +6,11 @@
   <title>Cable Sheave - Aerial Tramway Sim</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="app">
+<body data-state="START">
+  <div class="app" id="app">
     <header class="topbar">
       <div class="brand">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="2" y1="6" x2="22" y2="10"></line>
           <rect x="9" y="11" width="6" height="7" rx="1"></rect>
           <line x1="12" y1="8" x2="12" y2="11"></line>
@@ -24,14 +24,32 @@
         <div class="stat"><span>Wind</span><strong id="wind-val">18 kt</strong></div>
       </div>
       <div class="actions">
-        <button id="btn-help" class="btn secondary">How to Play</button>
-        <button id="btn-reset" class="btn secondary">Reset</button>
+        <button id="btn-pause" class="btn secondary icon-btn" type="button" title="Pause (P)" aria-label="Pause (P)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14"></rect>
+            <rect x="14" y="5" width="4" height="14"></rect>
+          </svg>
+        </button>
+        <button id="btn-mute" class="btn secondary icon-btn" type="button" title="Mute (M)" aria-label="Mute (M)" aria-pressed="false">
+          <svg id="icon-sound" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M19 5a10 10 0 0 1 0 14"></path>
+          </svg>
+          <svg id="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btn-help" class="btn secondary" type="button" title="How to Play (H)">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button" title="Retry this shift (R)">Reset</button>
       </div>
     </header>
 
     <main class="workspace">
       <section class="viewport-card">
-        <canvas id="tram-canvas" width="760" height="440"></canvas>
+        <canvas id="tram-canvas" width="760" height="440" role="img" aria-label="Aerial tramway cabin on its haul rope between two tower sheaves"></canvas>
       </section>
       <aside class="controls-card">
         <h2>Bullwheel Console</h2>
@@ -39,25 +57,84 @@
           <label for="speed-slider">Haul-Rope Speed: <span id="speed-readout">5.0</span> m/s</label>
           <input id="speed-slider" type="range" min="0" max="10" step="0.5" value="5">
         </div>
-        <button id="btn-brake" class="btn primary large">Engage Saddle Wind Brake</button>
-        <div id="status-banner" class="status-banner">Slow down through tower sheaves (33% and 66%) to keep cabin sway under 14 deg.</div>
-        <button id="btn-next" class="btn secondary" disabled>Next Shift</button>
+        <button id="btn-brake" class="btn primary large" type="button">Engage Saddle Wind Brake</button>
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">Slow down through tower sheaves (33% and 66%) to keep cabin sway under 14 deg.</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Shift</button>
+        <div class="control-group">
+          <label for="volume-slider">Master volume</label>
+          <input id="volume-slider" type="range" min="0" max="100" step="5" value="70">
+        </div>
       </aside>
     </main>
   </div>
 
-  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="start-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="start-title">
     <div class="modal-box">
+      <h2 id="start-title">Cable Sheave</h2>
+      <p class="lede">Carry the tramway cabin to the summit across ten shifts. Slow down at the two tower sheaves and keep the cabin steady in the wind.</p>
+      <p class="stats-line" id="start-stats"></p>
+      <div class="modal-actions">
+        <button id="btn-start" class="btn primary" type="button" data-autofocus>Start shift 1</button>
+        <button id="btn-start-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+    <div class="modal-box">
+      <h2 id="pause-title">Paused</h2>
+      <p class="lede" id="pause-reason">The cabin, the wind and the clocks are frozen while you are paused.</p>
+      <p class="stats-line" id="pause-stats"></p>
+      <div class="modal-actions">
+        <button id="btn-resume" class="btn primary" type="button" data-autofocus>Resume (P)</button>
+        <button id="btn-pause-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-pause-retry" class="btn secondary" type="button">Retry shift (R)</button>
+        <button id="btn-pause-restart" class="btn secondary" type="button">Restart from shift 1</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="over-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="over-title" hidden>
+    <div class="modal-box">
+      <h2 id="over-title">Derailment</h2>
+      <p class="lede" id="over-summary"></p>
+      <p class="stats-line" id="over-stats"></p>
+      <div class="modal-actions">
+        <button id="btn-over-retry" class="btn primary" type="button" data-autofocus>Retry shift (R)</button>
+        <button id="btn-over-restart" class="btn secondary" type="button">Restart from shift 1</button>
+        <button id="btn-over-help" class="btn secondary" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal modal-top" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="modal-box help-box">
       <div class="modal-head">
-        <h2>How to Play — Cable Sheave</h2>
-        <button id="btn-close-help" class="btn secondary">Close</button>
+        <h2 id="help-title">How to Play - Cable Sheave</h2>
+        <button id="btn-close-help" class="btn secondary" type="button" data-autofocus>Close</button>
       </div>
       <div class="modal-body">
         <p>Guide the aerial tramway cabin from the valley station to the summit across two support towers.</p>
         <ul>
           <li><strong>Tower Sheaves:</strong> Slow haul speed below 4.0 m/s when crossing towers (33% and 66%) to prevent derailment.</li>
           <li><strong>Wind Sway:</strong> Crosswinds oscillate the cabin. Engage the Saddle Wind Brake or modulate speed to damp swing below 14 deg.</li>
+          <li><strong>Scoring:</strong> Each cleared shift counts toward your best shift and total shifts cleared. A derailment or a sway over 18 deg ends the run.</li>
         </ul>
+        <table class="legend">
+          <caption>Controls legend</caption>
+          <thead>
+            <tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer</th><th scope="col">Touch</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Haul speed</th><td><kbd>W</kbd> faster, <kbd>S</kbd> slower</td><td>Drag the slider</td><td>Drag the slider</td></tr>
+            <tr><th scope="row">Wind brake</th><td><kbd>B</kbd></td><td>Brake button</td><td>Brake button</td></tr>
+            <tr><th scope="row">Pause or resume</th><td><kbd>P</kbd> or <kbd>Esc</kbd></td><td>Pause button</td><td>Pause button</td></tr>
+            <tr><th scope="row">Retry shift</th><td><kbd>R</kbd></td><td>Reset button</td><td>Reset button</td></tr>
+            <tr><th scope="row">Mute sound</th><td><kbd>M</kbd></td><td>Speaker button</td><td>Speaker button</td></tr>
+            <tr><th scope="row">Open this help</th><td><kbd>H</kbd></td><td>How to Play button</td><td>How to Play button</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The game pauses by itself when this tab or window loses focus. The cabin, the wind and the sound all stop until you resume.</p>
       </div>
     </div>
   </div>

@@ -233,10 +233,285 @@
     }
   ];
 
-  function Game(canvas, hud) {
+
+  // ---------------------------------------------------------------------
+  // Session layer: state machine, fixed clock, safe stats store, focus helpers
+  // ---------------------------------------------------------------------
+  var STATE = {
+    START: 'START',
+    PLAYING: 'PLAYING',
+    PAUSED: 'PAUSED',
+    HELP: 'HELP_MODAL',
+    OVER: 'GAME_OVER'
+  };
+
+  var ALLOWED = {};
+  ALLOWED[STATE.START] = [STATE.PLAYING, STATE.HELP];
+  ALLOWED[STATE.PLAYING] = [STATE.PAUSED, STATE.HELP, STATE.OVER];
+  ALLOWED[STATE.PAUSED] = [STATE.PLAYING, STATE.HELP];
+  ALLOWED[STATE.HELP] = [STATE.START, STATE.PLAYING, STATE.PAUSED, STATE.OVER];
+  ALLOWED[STATE.OVER] = [STATE.PLAYING, STATE.HELP];
+
+  var STEP_MS = 1000 / 60;
+  var MAX_FRAME_MS = 100;
+  var MAX_STEPS_PER_TICK = 6;
+  var STATS_KEY = 'chrono-heist-stats-v1';
+  var STATS_VERSION = 1;
+  var FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  var GAME_CODES = ['KeyA', 'KeyD', 'KeyW', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space'];
+
+  function noop() {}
+
+  /**
+   * Session finite-state machine: START, PLAYING, PAUSED, HELP_MODAL, GAME_OVER.
+   * HELP_MODAL remembers the state it was opened from in `returnTo`.
+   */
+  function SessionFSM(initial) {
+    this.state = initial || STATE.START;
+    this.returnTo = null;
+    this.listeners = [];
+  }
+
+  SessionFSM.prototype.can = function (to) {
+    if (to === this.state) return false;
+    if (this.state === STATE.HELP && to !== STATE.PLAYING && to !== this.returnTo) return false;
+    return ALLOWED[this.state].indexOf(to) !== -1;
+  };
+
+  SessionFSM.prototype.on = function (fn) {
+    this.listeners.push(fn);
+  };
+
+  SessionFSM.prototype.go = function (to, reason) {
+    if (!this.can(to)) return false;
+    var from = this.state;
+    this.state = to;
+    this.returnTo = to === STATE.HELP ? from : null;
+    for (var i = 0; i < this.listeners.length; i++) {
+      this.listeners[i](to, from, reason || '');
+    }
+    return true;
+  };
+
+  SessionFSM.prototype.togglePause = function () {
+    if (this.state === STATE.PLAYING) return this.go(STATE.PAUSED, 'toggle');
+    if (this.state === STATE.PAUSED) return this.go(STATE.PLAYING, 'toggle');
+    return false;
+  };
+
+  SessionFSM.prototype.toggleHelp = function () {
+    if (this.state === STATE.HELP) return this.go(this.returnTo, 'help-close');
+    return this.go(STATE.HELP, 'help-open');
+  };
+
+  SessionFSM.prototype.isFrozenPlay = function () {
+    if (this.state === STATE.PAUSED) return true;
+    return this.state === STATE.HELP && (this.returnTo === STATE.PLAYING || this.returnTo === STATE.PAUSED);
+  };
+
+  /** Which overlays are stacked (bottom to top) for a session state. */
+  function overlayChain(state, returnTo) {
+    function base(s) {
+      if (s === STATE.START) return ['help'];
+      if (s === STATE.PAUSED) return ['pause'];
+      if (s === STATE.OVER) return ['over'];
+      return [];
+    }
+    if (state === STATE.HELP) {
+      var below = base(returnTo);
+      return returnTo === STATE.START ? below : below.concat(['help']);
+    }
+    return base(state);
+  }
+
+  /**
+   * Fixed-step accumulator. Only advances while running, and forgets the
+   * previous timestamp whenever it is not, so resuming never jumps time.
+   */
+  function FixedClock(stepMs, maxSteps) {
+    this.stepMs = stepMs || STEP_MS;
+    this.maxSteps = maxSteps || MAX_STEPS_PER_TICK;
+    this.acc = 0;
+    this.last = null;
+  }
+
+  FixedClock.prototype.reset = function () {
+    this.acc = 0;
+    this.last = null;
+  };
+
+  FixedClock.prototype.advance = function (ts, running) {
+    if (!running || typeof ts !== 'number' || !isFinite(ts)) {
+      this.reset();
+      return 0;
+    }
+    if (this.last === null) {
+      this.last = ts;
+      return 0;
+    }
+    var delta = ts - this.last;
+    this.last = ts;
+    if (delta < 0) delta = 0;
+    if (delta > MAX_FRAME_MS) delta = MAX_FRAME_MS;
+    this.acc += delta;
+    var steps = 0;
+    while (this.acc >= this.stepMs && steps < this.maxSteps) {
+      this.acc -= this.stepMs;
+      steps++;
+    }
+    if (this.acc >= this.stepMs) this.acc = 0;
+    return steps;
+  };
+
+  function nextFocusIndex(count, index, backwards) {
+    if (count <= 0) return -1;
+    if (index < 0 || index >= count) return backwards ? count - 1 : 0;
+    return (index + (backwards ? -1 : 1) + count) % count;
+  }
+
+  // Versioned personal stats ---------------------------------------------
+  function defaultStats() {
+    var stars = [];
+    for (var i = 0; i < STAGES.length; i++) stars.push(0);
+    return {
+      v: STATS_VERSION,
+      bestStage: 0,
+      bestStreak: 0,
+      bestScore: 0,
+      runsCompleted: 0,
+      stars: stars,
+      audio: { muted: false, volume: 1 }
+    };
+  }
+
+  function clampInt(value, min, max, fallback) {
+    var n = Number(value);
+    if (typeof value === 'boolean' || value === null || !isFinite(n)) return fallback;
+    n = Math.floor(n);
+    return Math.min(max, Math.max(min, n));
+  }
+
+  /** Returns a clean stats object, or null when the payload cannot be trusted. */
+  function sanitizeStats(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    if (raw.v !== STATS_VERSION) return null;
+    var out = defaultStats();
+    var total = 0;
+    for (var i = 0; i < out.stars.length; i++) {
+      var s = Array.isArray(raw.stars) ? clampInt(raw.stars[i], 0, 3, 0) : 0;
+      out.stars[i] = s;
+      total += s;
+    }
+    out.bestScore = total;
+    out.bestStage = clampInt(raw.bestStage, 0, STAGES.length, 0);
+    out.bestStreak = clampInt(raw.bestStreak, 0, 1000000, 0);
+    out.runsCompleted = clampInt(raw.runsCompleted, 0, 1000000, 0);
+    if (raw.audio && typeof raw.audio === 'object') {
+      out.audio.muted = raw.audio.muted === true;
+      var vol = Number(raw.audio.volume);
+      out.audio.volume = (typeof raw.audio.volume === 'number' && isFinite(vol)) ? Math.min(1, Math.max(0, vol)) : 1;
+    }
+    return out;
+  }
+
+  function getStorage() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
+    } catch (e) {}
+    return null;
+  }
+
+  function StatsStore(storage, key) {
+    this.storage = storage || null;
+    this.key = key || STATS_KEY;
+    this.stats = defaultStats();
+    this.recovered = false;
+    this.persistent = !!this.storage;
+  }
+
+  StatsStore.prototype.load = function () {
+    this.stats = defaultStats();
+    this.recovered = false;
+    if (!this.storage) {
+      this.persistent = false;
+      return this.stats;
+    }
+    var text = null;
+    try {
+      text = this.storage.getItem(this.key);
+    } catch (e) {
+      this.persistent = false;
+      return this.stats;
+    }
+    if (text === null || text === undefined) return this.stats;
+    var parsed = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch (e2) {
+      parsed = null;
+    }
+    var clean = sanitizeStats(parsed);
+    if (clean) {
+      this.stats = clean;
+    } else {
+      this.recovered = true;
+    }
+    return this.stats;
+  };
+
+  StatsStore.prototype.save = function () {
+    if (!this.storage) {
+      this.persistent = false;
+      return false;
+    }
+    var payload = JSON.stringify(this.stats);
+    try {
+      this.storage.setItem(this.key, payload);
+      this.persistent = true;
+      return true;
+    } catch (e) {
+      this.persistent = false;
+      return false;
+    }
+  };
+
+  StatsStore.prototype.recordClear = function (stageIndex, starCount, streak) {
+    var st = this.stats;
+    if (stageIndex >= 0 && stageIndex < st.stars.length) {
+      st.stars[stageIndex] = Math.max(st.stars[stageIndex], clampInt(starCount, 0, 3, 0));
+    }
+    var total = 0;
+    for (var i = 0; i < st.stars.length; i++) total += st.stars[i];
+    st.bestScore = total;
+    st.bestStage = Math.max(st.bestStage, stageIndex + 1);
+    st.bestStreak = Math.max(st.bestStreak, clampInt(streak, 0, 1000000, 0));
+    st.runsCompleted = Math.min(1000000, st.runsCompleted + 1);
+    return this.save();
+  };
+
+  StatsStore.prototype.setAudio = function (muted, volume) {
+    this.stats.audio.muted = !!muted;
+    this.stats.audio.volume = Math.min(1, Math.max(0, Number(volume) || 0));
+    return this.save();
+  };
+
+  StatsStore.prototype.writeLegacy = function (stageNumber, label) {
+    if (!this.storage) return;
+    try {
+      this.storage.setItem('chrono-stage-' + stageNumber, label);
+    } catch (e) {}
+  };
+
+  // ---------------------------------------------------------------------
+  // Game
+  // ---------------------------------------------------------------------
+  function Game(canvas, hud, env) {
+    env = env || {};
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.hud = hud || {};
+    this.win = typeof window !== 'undefined' ? window : null;
+    this.doc = typeof document !== 'undefined' ? document : null;
     this.stageIndex = 0;
 
     this.player = {
@@ -257,45 +532,242 @@
     this.loopFrames = 600; // 10s at 60Hz
     this.stageTime = 0;
     this.keys = {};
-    this.soundEnabled = true;
+    this.touch = { left: false, right: false, jump: false };
+    this.streak = 0;
+
+    this.fsm = new SessionFSM(STATE.START);
+    this.clock = new FixedClock(STEP_MS, MAX_STEPS_PER_TICK);
+    this.store = new StatsStore(env.storage !== undefined ? env.storage : getStorage());
+    this.store.load();
+
+    this.muted = this.store.stats.audio.muted;
+    this.volume = this.store.stats.audio.volume;
+    this.soundEnabled = !this.muted;
     this.audioCtx = null;
+    this.voices = [];
+
+    this.overlayStack = [];
+    this.hubPaused = false;
+    this.cleanups = [];
+    this.rafId = 0;
+    this.destroyed = false;
+
+    var self = this;
+    this.fsm.on(function (to, from, reason) { self.onStateChange(to, from, reason); });
 
     this.loadStage(0);
     this.bindEvents();
+    this.render();
   }
 
-  Game.prototype.playTone = function (freq, type, duration) {
-    if (!this.soundEnabled || typeof window === 'undefined') return;
+  Game.prototype.listen = function (target, type, fn, opts) {
+    if (!target || !target.addEventListener) return;
+    target.addEventListener(type, fn, opts);
+    this.cleanups.push(function () { target.removeEventListener(type, fn, opts); });
+  };
+
+  // Audio --------------------------------------------------------------
+  Game.prototype.ensureAudio = function () {
+    if (this.audioCtx || !this.win) return this.audioCtx;
     try {
-      if (!this.audioCtx) {
-        var AudioContext = window.AudioContext || window.webkitAudioContext;
-        this.audioCtx = new AudioContext();
-        if (!this._teardownBound) {
-          this._teardownBound = true;
-          var self = this;
-          window.addEventListener('message', function (e) {
-            if (e.data && e.data.type === 'ARCADEVERSE_TEARDOWN') {
-              if (self.audioCtx && self.audioCtx.state !== 'closed') {
-                try { self.audioCtx.close(); } catch (_) {}
-              }
-              self.audioCtx = null;
-            }
-          });
-        }
-      }
-      var osc = this.audioCtx.createOscillator();
-      var gain = this.audioCtx.createGain();
+      var AC = this.win.AudioContext || this.win.webkitAudioContext;
+      if (AC) this.audioCtx = new AC();
+    } catch (e) {
+      this.audioCtx = null;
+    }
+    return this.audioCtx;
+  };
+
+  Game.prototype.suspendAudio = function () {
+    var ctx = this.audioCtx;
+    if (ctx && ctx.state === 'running' && typeof ctx.suspend === 'function') {
+      try {
+        var p = ctx.suspend();
+        if (p && typeof p.catch === 'function') p.catch(noop);
+      } catch (e) {}
+    }
+  };
+
+  Game.prototype.resumeAudio = function () {
+    var ctx = this.audioCtx;
+    if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+      try {
+        var p = ctx.resume();
+        if (p && typeof p.catch === 'function') p.catch(noop);
+      } catch (e) {}
+    }
+  };
+
+  Game.prototype.stopVoices = function () {
+    var list = this.voices;
+    this.voices = [];
+    for (var i = 0; i < list.length; i++) {
+      try { list[i].stop(); } catch (e) {}
+    }
+  };
+
+  Game.prototype.playTone = function (freq, type, duration) {
+    if (!this.soundEnabled || this.volume <= 0 || this.destroyed) return;
+    if (this.fsm.isFrozenPlay()) return;
+    try {
+      var ctx = this.ensureAudio();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') this.resumeAudio();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      var self = this;
       osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, this.audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, this.audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, this.audioCtx.currentTime + duration);
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.08 * this.volume, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
       osc.connect(gain);
-      gain.connect(this.audioCtx.destination);
+      gain.connect(ctx.destination);
+      this.voices.push(osc);
+      osc.onended = function () {
+        var at = self.voices.indexOf(osc);
+        if (at !== -1) self.voices.splice(at, 1);
+      };
       osc.start();
-      osc.stop(this.audioCtx.currentTime + duration);
+      osc.stop(ctx.currentTime + duration);
     } catch (e) {}
   };
 
+  Game.prototype.setMuted = function (muted) {
+    this.muted = !!muted;
+    this.soundEnabled = !this.muted;
+    if (this.muted) this.stopVoices();
+    this.store.setAudio(this.muted, this.volume);
+    this.render();
+  };
+
+  Game.prototype.setVolume = function (volume) {
+    var v = Number(volume);
+    if (!isFinite(v)) return;
+    this.volume = Math.min(1, Math.max(0, v));
+    this.store.setAudio(this.muted, this.volume);
+  };
+
+  Game.prototype.applyAudioConfig = function (cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    if (cfg.volume !== undefined && cfg.volume !== null) this.setVolume(cfg.volume);
+    if (typeof cfg.muted === 'boolean') this.setMuted(cfg.muted);
+  };
+
+  // Hub bridge ---------------------------------------------------------
+  Game.prototype.postHub = function (message) {
+    var w = this.win;
+    if (!w || !w.parent || w.parent === w) return;
+    try {
+      var origin = (w.location && w.location.origin && w.location.origin !== 'null') ? w.location.origin : '*';
+      w.parent.postMessage(message, origin);
+    } catch (e) {}
+  };
+
+  Game.prototype.onMessage = function (e) {
+    var d = e && e.data;
+    var w = this.win;
+    if (!d || typeof d !== 'object' || typeof d.type !== 'string' || this.destroyed) return;
+    if (w) {
+      if (w.parent && w.parent !== w && e.source !== w.parent) return;
+      if (w.location && w.location.origin && w.location.origin !== 'null' && e.origin && e.origin !== 'null' && e.origin !== w.location.origin) return;
+    }
+    switch (d.type) {
+      case 'ARCADEVERSE_PAUSE':
+        this.pause('hub');
+        break;
+      case 'ARCADEVERSE_RESUME':
+        if (this.fsm.state === STATE.PAUSED) this.fsm.go(STATE.PLAYING, 'hub');
+        break;
+      case 'ARCADEVERSE_AUDIO_CONFIG':
+        this.applyAudioConfig(d);
+        break;
+      case 'ARCADEVERSE_SET_VOLUME':
+        this.setVolume(d.volume);
+        break;
+      case 'ARCADEVERSE_TEARDOWN':
+        this.destroy();
+        break;
+      default:
+        break;
+    }
+  };
+
+  // Session control ----------------------------------------------------
+  Game.prototype.beginSession = function () {
+    return this.fsm.go(STATE.PLAYING, 'start');
+  };
+
+  Game.prototype.pause = function (reason) {
+    if (this.fsm.state !== STATE.PLAYING) return false;
+    return this.fsm.go(STATE.PAUSED, reason || 'pause');
+  };
+
+  Game.prototype.resume = function () {
+    if (this.fsm.state !== STATE.PAUSED) return false;
+    return this.fsm.go(STATE.PLAYING, 'resume');
+  };
+
+  Game.prototype.togglePause = function () {
+    return this.fsm.togglePause();
+  };
+
+  Game.prototype.openHelp = function () {
+    if (this.fsm.state === STATE.HELP) return false;
+    return this.fsm.go(STATE.HELP, 'help-open');
+  };
+
+  Game.prototype.closeHelp = function () {
+    if (this.fsm.state !== STATE.HELP) return false;
+    return this.fsm.go(this.fsm.returnTo, 'help-close');
+  };
+
+  Game.prototype.onEscape = function () {
+    var st = this.fsm.state;
+    if (st === STATE.PLAYING) this.pause('escape');
+    else if (st === STATE.PAUSED) this.resume();
+    else if (st === STATE.HELP) this.closeHelp();
+  };
+
+  Game.prototype.clearInput = function () {
+    this.keys = {};
+    this.touch.left = false;
+    this.touch.right = false;
+    this.touch.jump = false;
+    this.player.jumpBufferTimer = 0;
+  };
+
+  Game.prototype.onStateChange = function (to, from) {
+    // Freeze every clock: the accumulator and last timestamp restart on resume.
+    this.clock.reset();
+    this.clearInput();
+
+    if (to === STATE.PAUSED || to === STATE.HELP) {
+      this.suspendAudio();
+    } else {
+      this.resumeAudio();
+    }
+
+    var frozen = this.fsm.isFrozenPlay();
+    if (frozen !== this.hubPaused) {
+      this.hubPaused = frozen;
+      this.postHub({ type: frozen ? 'ARCADEVERSE_GAME_PAUSED' : 'ARCADEVERSE_GAME_RESUMED' });
+    }
+
+    this.render();
+    var notes = {};
+    notes[STATE.PLAYING] = from === STATE.START ? 'Heist started.' : 'Game running.';
+    notes[STATE.PAUSED] = 'Game paused. Timelines frozen.';
+    notes[STATE.HELP] = 'How to play opened.';
+    notes[STATE.OVER] = 'Vault unlocked. Stage complete.';
+    notes[STATE.START] = 'Ready to start.';
+    this.announce(notes[to]);
+  };
+
+  Game.prototype.announce = function (message) {
+    if (this.hud.status && message) this.hud.status.textContent = message;
+  };
+
+  // Stage control ------------------------------------------------------
   Game.prototype.loadStage = function (idx) {
     this.stageIndex = idx;
     var stage = STAGES[idx];
@@ -306,6 +778,8 @@
     this.player.vx = 0;
     this.player.vy = 0;
     this.player.grounded = false;
+    this.player.coyoteTimer = 0;
+    this.player.jumpBufferTimer = 0;
 
     this.clones = [];
     this.currentRecording = [];
@@ -318,9 +792,28 @@
     this.vault = JSON.parse(JSON.stringify(stage.vault));
 
     this.updateHud();
-    if (this.hud.modal) {
-      this.hud.modal.classList.add('hidden');
-    }
+  };
+
+  /** Instant clean restart of the current stage: drops clones, tones, input, clock. */
+  Game.prototype.restartStage = function () {
+    return this.goToStage(this.stageIndex, false);
+  };
+
+  Game.prototype.goToStage = function (idx, keepStreak) {
+    this.stopVoices();
+    this.clearInput();
+    this.clock.reset();
+    if (!keepStreak) this.streak = 0;
+    this.loadStage(((idx % STAGES.length) + STAGES.length) % STAGES.length);
+    this.fsm.go(STATE.PLAYING, 'restart');
+    this.render();
+    return true;
+  };
+
+  Game.prototype.requestRewind = function () {
+    if (this.fsm.state !== STATE.PLAYING) return false;
+    this.rewindAndRecordClone();
+    return true;
   };
 
   Game.prototype.rewindAndRecordClone = function () {
@@ -348,41 +841,54 @@
   };
 
   Game.prototype.updateHud = function () {
-    if (this.hud.level) this.hud.level.textContent = (this.stageIndex + 1) + '/' + STAGES.length;
+    var h = this.hud;
+    if (h.level) h.level.textContent = (this.stageIndex + 1) + '/' + STAGES.length;
 
     var timeLeft = Math.max(0, (this.loopFrames - this.frameIndex) / 60);
-    if (this.hud.time) this.hud.time.textContent = timeLeft.toFixed(1) + 's';
+    if (h.time) h.time.textContent = timeLeft.toFixed(1) + 's';
 
-    var progressBar = (typeof document !== 'undefined') ? document.getElementById('loop-progress') : null;
-    if (progressBar) {
-      var pct = (this.frameIndex / this.loopFrames) * 100;
-      progressBar.style.width = pct + '%';
+    if (h.progress) {
+      h.progress.style.width = ((this.frameIndex / this.loopFrames) * 100) + '%';
     }
 
     // Slot badges
-    var slot0 = (typeof document !== 'undefined') ? document.getElementById('slot-0') : null;
-    var slot1 = (typeof document !== 'undefined') ? document.getElementById('slot-1') : null;
-    var slot2 = (typeof document !== 'undefined') ? document.getElementById('slot-2') : null;
+    if (h.slot0) h.slot0.textContent = 'Active: Live';
+    var slots = [h.slot1, h.slot2];
+    var names = ['Timeline A', 'Timeline B'];
+    for (var i = 0; i < slots.length; i++) {
+      if (!slots[i]) continue;
+      if (this.clones[i]) {
+        slots[i].className = 'slot-badge';
+        slots[i].textContent = names[i] + ': Active';
+      } else {
+        slots[i].className = 'slot-badge empty';
+        slots[i].textContent = names[i] + ': Empty';
+      }
+    }
 
-    if (slot0) slot0.textContent = 'Active: Live';
-    if (slot1) {
-      if (this.clones[0]) {
-        slot1.className = 'slot-badge';
-        slot1.textContent = 'Timeline A: Active';
-      } else {
-        slot1.className = 'slot-badge empty';
-        slot1.textContent = 'Timeline A: Empty';
+    if (h.pills) {
+      for (var p = 0; p < h.pills.length; p++) {
+        h.pills[p].classList.toggle('active', p === this.stageIndex);
       }
     }
-    if (slot2) {
-      if (this.clones[1]) {
-        slot2.className = 'slot-badge';
-        slot2.textContent = 'Timeline B: Active';
-      } else {
-        slot2.className = 'slot-badge empty';
-        slot2.textContent = 'Timeline B: Empty';
-      }
+  };
+
+  // Simulation ---------------------------------------------------------
+  /** Advance the simulation for a rAF timestamp. Returns the fixed steps run. */
+  Game.prototype.tick = function (ts) {
+    if (this.destroyed) return 0;
+    var steps = this.clock.advance(ts, this.fsm.state === STATE.PLAYING);
+    var done = 0;
+    for (var i = 0; i < steps; i++) {
+      this.stepFixedTimestep();
+      done++;
+      if (this.fsm.state !== STATE.PLAYING) break;
     }
+    return done;
+  };
+
+  Game.prototype.isHeld = function (a, b, c) {
+    return !!(this.keys[a] || (b && this.keys[b]) || (c && this.keys[c]));
   };
 
   Game.prototype.stepFixedTimestep = function () {
@@ -413,7 +919,7 @@
       this.player.coyoteTimer -= dt;
     }
 
-    if (this.keys['KeyW'] || this.keys['ArrowUp'] || this.keys['Space']) {
+    if (this.isHeld('KeyW', 'ArrowUp', 'Space') || this.touch.jump) {
       this.player.jumpBufferTimer = JUMP_BUFFER;
     } else {
       this.player.jumpBufferTimer -= dt;
@@ -429,8 +935,8 @@
 
     // Horizontal Movement
     var moveDir = 0;
-    if (this.keys['KeyA'] || this.keys['ArrowLeft']) moveDir -= 1;
-    if (this.keys['KeyD'] || this.keys['ArrowRight']) moveDir += 1;
+    if (this.isHeld('KeyA', 'ArrowLeft') || this.touch.left) moveDir -= 1;
+    if (this.isHeld('KeyD', 'ArrowRight') || this.touch.right) moveDir += 1;
 
     this.player.vx = moveDir * MOVE_SPEED;
     this.player.vy += GRAVITY * dt;
@@ -499,20 +1005,25 @@
   };
 
   Game.prototype.handleStageWin = function () {
-    if (this.hud.modal && this.hud.modal.classList.contains('hidden')) {
-      this.playTone(880, 'triangle', 0.35);
-      var stars = '3 Stars (Flawless)';
-      if (this.clones.length > 1) stars = '2 Stars (Tactical)';
-
-      try {
-        localStorage.setItem('chrono-stage-' + (this.stageIndex + 1), stars);
-      } catch (e) {}
-
-      if (this.hud.modalStars) this.hud.modalStars.textContent = stars;
-      this.hud.modal.classList.remove('hidden');
+    if (this.fsm.state !== STATE.PLAYING) return;
+    this.playTone(880, 'triangle', 0.35);
+    var stars = '3 Stars (Flawless)';
+    var starCount = 3;
+    if (this.clones.length > 1) {
+      stars = '2 Stars (Tactical)';
+      starCount = 2;
     }
+
+    this.streak++;
+    this.store.writeLegacy(this.stageIndex + 1, stars);
+    this.store.recordClear(this.stageIndex, starCount, this.streak);
+
+    if (this.hud.modalStars) this.hud.modalStars.textContent = stars;
+    this.postHub({ type: 'ARCADEVERSE_GAME_SCORE', score: this.store.stats.bestScore });
+    this.fsm.go(STATE.OVER, 'vault');
   };
 
+  // Rendering ----------------------------------------------------------
   Game.prototype.draw = function () {
     var ctx = this.ctx;
     var w = this.canvas.width;
@@ -608,87 +1119,376 @@
     ctx.fillRect(this.player.x + 10, this.player.y + 6, 8, 4);
   };
 
+  Game.prototype.statsLine = function () {
+    var st = this.store.stats;
+    var line = 'Best stage ' + st.bestStage + '/' + STAGES.length +
+      '  |  Stars ' + st.bestScore + '/' + (STAGES.length * 3) +
+      '  |  Best streak ' + st.bestStreak +
+      '  |  Runs ' + st.runsCompleted;
+    if (!this.store.persistent) line += '  |  Progress not saved';
+    return line;
+  };
+
+  Game.prototype.render = function () {
+    var h = this.hud;
+    var fsm = this.fsm;
+    if (!this.doc || this.destroyed) return;
+
+    var labels = {};
+    labels[STATE.START] = 'STANDBY';
+    labels[STATE.PLAYING] = 'LIVE';
+    labels[STATE.PAUSED] = 'FROZEN';
+    labels[STATE.HELP] = fsm.isFrozenPlay() ? 'FROZEN' : 'STANDBY';
+    labels[STATE.OVER] = 'SEALED';
+    if (h.timeline) h.timeline.textContent = labels[fsm.state];
+
+    if (h.btnPause) {
+      var paused = fsm.state === STATE.PAUSED;
+      h.btnPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      if (h.btnPauseLabel) h.btnPauseLabel.textContent = paused ? 'Resume' : 'Pause';
+    }
+    if (h.btnSound) {
+      h.btnSound.setAttribute('aria-pressed', this.muted ? 'true' : 'false');
+      if (h.btnSoundLabel) h.btnSoundLabel.textContent = this.muted ? 'Sound off' : 'Sound on';
+    }
+    if (h.btnPauseSound) h.btnPauseSound.textContent = this.muted ? 'Sound: off' : 'Sound: on';
+
+    var helpStart = fsm.state === STATE.START || (fsm.state === STATE.HELP && fsm.returnTo === STATE.START);
+    if (h.helpPrimary) h.helpPrimary.textContent = helpStart ? 'Start Heist' : 'Back to game';
+    if (h.helpStats) h.helpStats.textContent = this.statsLine();
+    if (h.modalStats) h.modalStats.textContent = this.statsLine();
+
+    this.syncOverlays(overlayChain(fsm.state, fsm.returnTo));
+  };
+
+  Game.prototype.canFocus = function (el) {
+    if (!el || !el.focus || !this.doc || !this.doc.contains(el)) return false;
+    if (el.disabled) return false;
+    for (var n = el; n && n.nodeType === 1; n = n.parentNode) {
+      if (n.hasAttribute('inert') || n.classList.contains('hidden')) return false;
+    }
+    return true;
+  };
+
+  Game.prototype.focusSafe = function (el) {
+    if (this.canFocus(el)) {
+      try { el.focus({ preventScroll: true }); return true; } catch (e) {}
+    }
+    return false;
+  };
+
+  Game.prototype.syncOverlays = function (chain) {
+    var h = this.hud;
+    var els = h.overlays;
+    var doc = this.doc;
+    if (!els || !doc) return;
+    var stack = this.overlayStack;
+
+    var common = 0;
+    while (common < stack.length && common < chain.length && stack[common].name === chain[common]) common++;
+    var popped = stack.splice(common);
+    var pushed = false;
+    var active = doc.activeElement;
+    for (var j = common; j < chain.length; j++) {
+      stack.push({ name: chain[j], opener: active });
+      pushed = true;
+    }
+
+    var topName = stack.length ? stack[stack.length - 1].name : null;
+    var names = ['help', 'pause', 'over'];
+    for (var i = 0; i < names.length; i++) {
+      var el = els[names[i]];
+      if (!el) continue;
+      var visible = names[i] === topName;
+      el.classList.toggle('hidden', !visible);
+      el.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    }
+
+    // Everything behind an open overlay is inert (no keyboard, pointer or AT access).
+    var chrome = h.chrome || [];
+    for (var k = 0; k < chrome.length; k++) {
+      if (stack.length) chrome[k].setAttribute('inert', '');
+      else chrome[k].removeAttribute('inert');
+    }
+
+    if (pushed && topName) {
+      var top = els[topName];
+      var auto = top && top.querySelector('[data-autofocus]');
+      this.focusSafe(auto);
+    } else if (popped.length) {
+      var opener = popped[0].opener;
+      if (topName) {
+        var topEl = els[topName];
+        if (!(opener && topEl && topEl.contains(opener) && this.focusSafe(opener))) {
+          this.focusSafe(topEl && topEl.querySelector('[data-autofocus]'));
+        }
+      } else if (!this.focusSafe(opener)) {
+        this.focusSafe(this.canvas);
+      }
+    }
+  };
+
+  Game.prototype.trapTab = function (e) {
+    var stack = this.overlayStack;
+    if (!stack.length || !this.hud.overlays) return;
+    var top = this.hud.overlays[stack[stack.length - 1].name];
+    if (!top) return;
+    var nodes = top.querySelectorAll(FOCUSABLE);
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled) list.push(nodes[i]);
+    }
+    if (!list.length) {
+      e.preventDefault();
+      return;
+    }
+    var at = list.indexOf(this.doc.activeElement);
+    var idx = nextFocusIndex(list.length, at, e.shiftKey);
+    e.preventDefault();
+    list[idx].focus();
+  };
+
+  Game.prototype.lightLegend = function (code, on) {
+    var rows = this.hud.legendRows;
+    if (!rows) return;
+    for (var i = 0; i < rows.length; i++) {
+      var codes = (rows[i].getAttribute('data-codes') || '').split(' ');
+      if (codes.indexOf(code) !== -1) rows[i].classList.toggle('lit', on);
+    }
+  };
+
+  // Input --------------------------------------------------------------
+  Game.prototype.onKeyDown = function (e) {
+    if (this.destroyed || e.ctrlKey || e.metaKey || e.altKey) return;
+    var code = e.code;
+    var st = this.fsm.state;
+    var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+    if (st === STATE.HELP) this.lightLegend(code, true);
+
+    if (code === 'Tab' && this.overlayStack.length) {
+      this.trapTab(e);
+      return;
+    }
+    if (code === 'Escape') {
+      if (!e.repeat) this.onEscape();
+      return;
+    }
+    if (e.repeat && (code === 'KeyP' || code === 'KeyH' || code === 'KeyM' || code === 'KeyR')) return;
+
+    if (code === 'KeyP') {
+      e.preventDefault();
+      this.togglePause();
+      return;
+    }
+    if (code === 'KeyH' || (code === 'Slash' && e.shiftKey)) {
+      e.preventDefault();
+      if (st === STATE.HELP) this.closeHelp();
+      else this.openHelp();
+      return;
+    }
+    if (code === 'KeyM') {
+      this.setMuted(!this.muted);
+      return;
+    }
+    if (code === 'KeyR' && e.shiftKey) {
+      if (st === STATE.PLAYING || st === STATE.PAUSED || st === STATE.OVER) {
+        e.preventDefault();
+        this.restartStage();
+      }
+      return;
+    }
+
+    if (st !== STATE.PLAYING) return;
+    if (code === 'KeyR') {
+      this.requestRewind();
+      return;
+    }
+    if (GAME_CODES.indexOf(code) !== -1) {
+      e.preventDefault();
+      this.keys[code] = true;
+    }
+  };
+
+  Game.prototype.onKeyUp = function (e) {
+    this.keys[e.code] = false;
+    this.lightLegend(e.code, false);
+  };
+
+  Game.prototype.autoPause = function (reason) {
+    this.pause(reason);
+  };
+
+  Game.prototype.bindTouch = function () {
+    var self = this;
+    var pad = this.hud.touchButtons || [];
+    pad.forEach(function (btn) {
+      var key = btn.getAttribute('data-touch');
+      function release() { if (key !== 'rewind') self.touch[key] = false; }
+      self.listen(btn, 'pointerdown', function (e) {
+        e.preventDefault();
+        if (self.fsm.state !== STATE.PLAYING) return;
+        if (key === 'rewind') {
+          self.requestRewind();
+        } else {
+          self.touch[key] = true;
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      self.listen(btn, 'pointerup', release);
+      self.listen(btn, 'pointercancel', release);
+      self.listen(btn, 'lostpointercapture', release);
+    });
+  };
+
   Game.prototype.bindEvents = function () {
     var self = this;
-    if (typeof window === 'undefined') return;
+    var win = this.win;
+    var doc = this.doc;
+    var h = this.hud;
+    if (!win || !doc) return;
 
-    window.addEventListener('keydown', function (e) {
-      self.keys[e.code] = true;
-      if (e.code === 'KeyR') {
-        self.rewindAndRecordClone();
-      }
+    this.listen(win, 'keydown', function (e) { self.onKeyDown(e); });
+    this.listen(win, 'keyup', function (e) { self.onKeyUp(e); });
+    this.listen(win, 'message', function (e) { self.onMessage(e); });
+    this.listen(win, 'blur', function () { self.autoPause('blur'); });
+    this.listen(doc, 'visibilitychange', function () {
+      if (doc.hidden) self.autoPause('hidden');
     });
+    // Pointer-driven loss of the tab/frame (e.g. hub overlay opened) also freezes play.
+    this.listen(win, 'pagehide', function () { self.autoPause('pagehide'); });
 
-    window.addEventListener('keyup', function (e) {
-      self.keys[e.code] = false;
+    function click(el, fn) { self.listen(el, 'click', fn); }
+
+    click(h.btnRewind, function () { self.requestRewind(); });
+    click(h.btnReset, function () { self.restartStage(); });
+    click(h.btnNext, function () { self.goToStage(self.stageIndex + 1, true); });
+    click(h.btnRetry, function () { self.restartStage(); });
+    click(h.btnPause, function () { self.togglePause(); });
+    click(h.btnHelp, function () { self.openHelp(); });
+    click(h.btnSound, function () { self.setMuted(!self.muted); });
+    click(h.btnResume, function () { self.resume(); });
+    click(h.btnPauseHelp, function () { self.openHelp(); });
+    click(h.btnPauseRestart, function () { self.restartStage(); });
+    click(h.btnPauseSound, function () { self.setMuted(!self.muted); });
+    click(h.helpPrimary, function () {
+      if (self.fsm.state === STATE.START || self.fsm.returnTo === STATE.START) self.beginSession();
+      else self.closeHelp();
     });
-
-    if (this.hud.btnRewind) {
-      this.hud.btnRewind.addEventListener('click', function () {
-        self.rewindAndRecordClone();
-      });
-    }
-
-    if (this.hud.btnReset) {
-      this.hud.btnReset.addEventListener('click', function () {
-        self.loadStage(self.stageIndex);
-      });
-    }
-
-    if (this.hud.btnNext) {
-      this.hud.btnNext.addEventListener('click', function () {
-        self.loadStage((self.stageIndex + 1) % STAGES.length);
-      });
-    }
-
-    if (this.hud.btnRetry) {
-      this.hud.btnRetry.addEventListener('click', function () {
-        self.loadStage(self.stageIndex);
-      });
-    }
 
     // Render stage pills
-    var pillsBar = document.getElementById('level-pills');
+    var pillsBar = h.pillsBar;
     if (pillsBar) {
       pillsBar.innerHTML = '';
+      h.pills = [];
       STAGES.forEach(function (stg, idx) {
-        var pill = document.createElement('button');
+        var pill = doc.createElement('button');
+        pill.type = 'button';
         pill.className = 'level-pill' + (idx === self.stageIndex ? ' active' : '');
         pill.textContent = 'Stage ' + (idx + 1);
-        pill.addEventListener('click', function () {
-          self.loadStage(idx);
-          var all = pillsBar.querySelectorAll('.level-pill');
-          all.forEach(function (p) { p.classList.remove('active'); });
-          pill.classList.add('active');
-        });
+        self.listen(pill, 'click', function () { self.goToStage(idx, false); });
         pillsBar.appendChild(pill);
+        h.pills.push(pill);
       });
     }
 
-    function animate() {
-      self.stepFixedTimestep();
+    this.bindTouch();
+
+    // Ask the hub for its mute / master-volume state.
+    this.postHub({ type: 'ARCADEVERSE_REQUEST_AUDIO_CONFIG' });
+    this.updateHud();
+    this.runLoop();
+  };
+
+  Game.prototype.runLoop = function () {
+    var self = this;
+    var win = this.win;
+    if (!win || typeof win.requestAnimationFrame !== 'function') return;
+    function frame(ts) {
+      if (self.destroyed) return;
+      self.tick(ts);
       self.draw();
-      requestAnimationFrame(animate);
+      self.rafId = win.requestAnimationFrame(frame);
     }
-    requestAnimationFrame(animate);
+    this.rafId = win.requestAnimationFrame(frame);
+  };
+
+  /** Release every handle: frame loop, listeners, oscillators and the AudioContext. */
+  Game.prototype.destroy = function () {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    if (this.rafId && this.win && typeof this.win.cancelAnimationFrame === 'function') {
+      this.win.cancelAnimationFrame(this.rafId);
+    }
+    this.rafId = 0;
+    var cleanups = this.cleanups;
+    this.cleanups = [];
+    for (var i = 0; i < cleanups.length; i++) {
+      try { cleanups[i](); } catch (e) {}
+    }
+    this.stopVoices();
+    if (this.audioCtx && this.audioCtx.state !== 'closed') {
+      try {
+        var p = this.audioCtx.close();
+        if (p && typeof p.catch === 'function') p.catch(noop);
+      } catch (e2) {}
+    }
+    this.audioCtx = null;
+    this.clearInput();
+    this.clock.reset();
+    this.clones = [];
+    this.currentRecording = [];
+    this.overlayStack = [];
+    this.fsm.listeners = [];
+    var chrome = this.hud.chrome || [];
+    for (var k = 0; k < chrome.length; k++) chrome[k].removeAttribute('inert');
   };
 
   // Browser bootstrapper
+  var current = null;
   if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', function () {
       var canvas = document.getElementById('game-canvas');
       if (canvas) {
+        var byId = function (id) { return document.getElementById(id); };
         var hud = {
-          level: document.getElementById('hud-level'),
-          time: document.getElementById('hud-time'),
-          btnRewind: document.getElementById('btn-rewind'),
-          btnReset: document.getElementById('btn-reset'),
-          modal: document.getElementById('modal-overlay'),
-          modalStars: document.getElementById('modal-stars'),
-          btnNext: document.getElementById('btn-next'),
-          btnRetry: document.getElementById('btn-retry')
+          level: byId('hud-level'),
+          time: byId('hud-time'),
+          timeline: byId('hud-timeline'),
+          progress: byId('loop-progress'),
+          slot0: byId('slot-0'),
+          slot1: byId('slot-1'),
+          slot2: byId('slot-2'),
+          pillsBar: byId('level-pills'),
+          status: byId('sr-status'),
+          btnRewind: byId('btn-rewind'),
+          btnReset: byId('btn-reset'),
+          btnPause: byId('btn-pause'),
+          btnPauseLabel: byId('btn-pause-label'),
+          btnHelp: byId('btn-help'),
+          btnSound: byId('btn-sound'),
+          btnSoundLabel: byId('btn-sound-label'),
+          btnResume: byId('btn-resume'),
+          btnPauseHelp: byId('btn-pause-help'),
+          btnPauseRestart: byId('btn-pause-restart'),
+          btnPauseSound: byId('btn-pause-sound'),
+          helpPrimary: byId('btn-help-primary'),
+          helpStats: byId('help-stats'),
+          modalStats: byId('modal-stats'),
+          modalStars: byId('modal-stars'),
+          btnNext: byId('btn-next'),
+          btnRetry: byId('btn-retry'),
+          overlays: {
+            help: byId('overlay-help'),
+            pause: byId('overlay-pause'),
+            over: byId('modal-overlay')
+          },
+          chrome: Array.prototype.slice.call(document.querySelectorAll('[data-chrome]')),
+          legendRows: Array.prototype.slice.call(document.querySelectorAll('[data-codes]')),
+          touchButtons: Array.prototype.slice.call(document.querySelectorAll('[data-touch]'))
         };
-        new Game(canvas, hud);
+        current = new Game(canvas, hud);
       }
     });
   }
@@ -697,6 +1497,17 @@
     checkAABB: checkAABB,
     resolveAABBCollision: resolveAABBCollision,
     STAGES: STAGES,
-    Game: Game
+    Game: Game,
+    SessionFSM: SessionFSM,
+    FixedClock: FixedClock,
+    StatsStore: StatsStore,
+    STATE: STATE,
+    STATS_KEY: STATS_KEY,
+    STEP_MS: STEP_MS,
+    defaultStats: defaultStats,
+    sanitizeStats: sanitizeStats,
+    overlayChain: overlayChain,
+    nextFocusIndex: nextFocusIndex,
+    getCurrent: function () { return current; }
   };
 });

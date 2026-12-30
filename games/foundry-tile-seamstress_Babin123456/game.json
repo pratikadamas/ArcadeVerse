@@ -1,0 +1,19 @@
+{
+  "title": "Foundry Tile Seamstress",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Rotate corner and edge tiles to seal a mosaic floor with zero leaking seams.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

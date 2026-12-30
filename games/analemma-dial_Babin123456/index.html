@@ -22,7 +22,16 @@
         </div>
       </div>
       <div class="ad-actions">
-        <button id="ad-help-btn" class="ad-btn ad-btn-ghost" type="button">How to Play</button>
+        <button id="ad-pause-btn" class="ad-btn ad-btn-ghost ad-has-icon" type="button" aria-pressed="false" aria-keyshortcuts="P Escape">
+          <svg class="ad-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <span>Pause</span>
+        </button>
+        <button id="ad-mute-btn" class="ad-btn ad-btn-ghost ad-has-icon" type="button" aria-pressed="false" aria-label="Sound on. Press to mute" aria-keyshortcuts="M">
+          <svg class="ad-btn-icon ad-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+          <svg class="ad-btn-icon ad-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="m16 9 5 6M21 9l-5 6" /></svg>
+          <span>Sound</span>
+        </button>
+        <button id="ad-help-btn" class="ad-btn ad-btn-ghost" type="button" aria-keyshortcuts="H">How to Play</button>
         <button id="ad-next-btn" class="ad-btn ad-btn-primary" type="button" disabled>Next Season</button>
       </div>
     </header>
@@ -31,8 +40,16 @@
       <div class="ad-stat"><span>Puzzle</span><strong id="ad-level">1 / 10</strong></div>
       <div class="ad-stat"><span>Target Lat</span><strong id="ad-tlat">45 deg</strong></div>
       <div class="ad-stat"><span>EoT Offset</span><strong id="ad-eot">+6 min</strong></div>
-      <div class="ad-stat"><span>Alignment</span><strong id="ad-align">0%</strong></div>
+      <div id="ad-align-stat" class="ad-stat"><span>Alignment</span><strong id="ad-align">0%</strong></div>
     </section>
+
+    <section class="ad-hud ad-hud-run" aria-label="Run progress">
+      <div class="ad-stat"><span>Time</span><strong id="ad-time">0:00</strong></div>
+      <div class="ad-stat"><span>Score</span><strong id="ad-score">0</strong></div>
+      <div class="ad-stat"><span>Best</span><strong id="ad-best">0</strong></div>
+    </section>
+
+    <p id="ad-status" class="ad-status" role="status" aria-live="polite"></p>
 
     <main class="ad-main">
       <div class="ad-sliders">
@@ -42,13 +59,77 @@
     </main>
   </div>
 
+  <div id="ad-start-overlay" class="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-start-title">
+    <div class="ad-modal-card" tabindex="-1">
+      <h2 id="ad-start-title">Analemma Dial</h2>
+      <p class="ad-lead">Tilt the gnomon and shift the analemma offset until the shadow tip matches true mean time. Align all 10 seasons as fast as you can: every season scores 100 points plus a speed bonus.</p>
+      <p id="ad-start-stats" class="ad-stats-line"></p>
+      <p id="ad-storage-note" class="ad-note" role="status" hidden></p>
+      <div class="ad-btn-row">
+        <button id="ad-start-btn" class="ad-btn ad-btn-primary" type="button" data-autofocus>Start Run</button>
+        <button id="ad-start-help" class="ad-btn ad-btn-ghost" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ad-pause-overlay" class="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-pause-title" hidden>
+    <div class="ad-modal-card" tabindex="-1">
+      <h2 id="ad-pause-title">Paused</h2>
+      <p class="ad-lead">The run timer, the speed bonus and sound are frozen. Resuming continues from the exact same moment.</p>
+      <div class="ad-field">
+        <label for="ad-volume">Master volume <output id="ad-volume-out" for="ad-volume">100%</output></label>
+        <input id="ad-volume" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <div class="ad-btn-row">
+        <button id="ad-resume-btn" class="ad-btn ad-btn-primary" type="button" data-autofocus>Resume</button>
+        <button id="ad-pause-restart" class="ad-btn ad-btn-ghost" type="button">Restart</button>
+        <button id="ad-pause-help" class="ad-btn ad-btn-ghost" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ad-over-overlay" class="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-over-title" hidden>
+    <div class="ad-modal-card" tabindex="-1">
+      <h2 id="ad-over-title">Run Complete</h2>
+      <p id="ad-over-summary" class="ad-lead"></p>
+      <div class="ad-btn-row">
+        <button id="ad-over-restart" class="ad-btn ad-btn-primary" type="button" data-autofocus>Play Again</button>
+        <button id="ad-over-practice" class="ad-btn ad-btn-ghost" type="button">Free Play</button>
+        <button id="ad-over-help" class="ad-btn ad-btn-ghost" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
   <div id="ad-modal" class="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-modal-title" hidden>
-    <div class="ad-modal-card">
+    <div class="ad-modal-card" tabindex="-1">
       <div class="ad-modal-head">
         <h2 id="ad-modal-title">How to Play Analemma Dial</h2>
-        <button id="ad-close-modal" class="ad-btn ad-btn-ghost" type="button">Close</button>
+        <button id="ad-close-modal" class="ad-btn ad-btn-ghost" type="button" data-autofocus>Close</button>
       </div>
-      <p>Match Gnomon Tilt to Target Latitude and Analemma Offset to EoT Offset until Alignment reaches 95%+ to advance through 10 seasonal sundial puzzles.</p>
+      <div class="ad-modal-body">
+        <p>Match Gnomon Tilt to Target Latitude and Analemma Offset to EoT Offset until Alignment reaches 95%+ to advance through 10 seasonal sundial puzzles.</p>
+        <ul class="ad-rules">
+          <li><strong>Scoring:</strong> each season scores 100 points plus a speed bonus that starts at 100 and loses 1 point per second spent on that season.</li>
+          <li><strong>Exact streak:</strong> advancing with both sliders exactly on target extends your exact streak.</li>
+          <li><strong>Run:</strong> aligning all 10 seasons completes the run. Free Play loops the puzzles and records nothing.</li>
+          <li><strong>Saved stats:</strong> best score, furthest season, exact streak, fastest run, runs completed and your sound setting are stored in this browser.</li>
+        </ul>
+        <table class="ad-legend">
+          <caption>Controls legend (keys light up as you press them)</caption>
+          <thead><tr><th scope="col">Input</th><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Keyboard</th><td><kbd>Tab</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Move between sliders and buttons</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd>Left</kbd> <kbd>Right</kbd></td><td>Nudge the focused slider by 1</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="p">P</kbd> <kbd data-key="Escape">Esc</kbd></td><td>Pause or resume (Esc also closes this guide)</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="r">R</kbd></td><td>Restart the run instantly</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="h">H</kbd></td><td>Open or close this guide</td></tr>
+            <tr><th scope="row">Keyboard</th><td><kbd data-key="m">M</kbd></td><td>Mute or unmute sound</td></tr>
+            <tr><th scope="row">Mouse</th><td>Drag</td><td>Drag a slider handle, then press Next Season</td></tr>
+            <tr><th scope="row">Touch</th><td>Drag or tap</td><td>Drag a slider handle; use the top bar buttons to pause, mute or open help.</td></tr>
+          </tbody>
+        </table>
+        <p class="ad-note">The game pauses by itself when this tab or frame loses focus.</p>
+      </div>
     </div>
   </div>
   <script src="game.js"></script>

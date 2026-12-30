@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunchbox Carousel Team</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lct-shell">
+    <header class="lct-hud">
+      <div class="lct-brand">
+        <svg class="lct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+          <path d="M8 7V5a4 4 0 0 1 8 0v2"></path>
+        </svg>
+        <h1>Lunchbox Carousel Team</h1>
+      </div>
+      <div class="lct-stats">
+        <div class="lct-stat"><span>Score</span><strong id="lct-score">0</strong></div>
+        <div class="lct-stat"><span>Round</span><strong id="lct-round">1</strong></div>
+        <div class="lct-stat"><span>P1 Ready</span><strong id="lct-p1">NO</strong></div>
+        <div class="lct-stat"><span>P2 Ready</span><strong id="lct-p2">NO</strong></div>
+      </div>
+      <div class="lct-actions">
+        <button type="button" id="lct-pause-btn" class="lct-btn">Pause</button>
+        <button type="button" id="lct-restart-btn" class="lct-btn">Restart</button>
+        <button type="button" id="lct-help-btn" class="lct-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="lct-stage-wrap">
+      <canvas id="lct-canvas" width="760" height="420" aria-label="Lunchbox Carousel Team kitchen"></canvas>
+      <div class="lct-legend">
+        <span>P1 Left Face: <kbd>A</kbd>/<kbd>D</kbd> Rotate, <kbd>Space</kbd> Confirm</span>
+        <span>P2 Right Face: <kbd>Left</kbd>/<kbd>Right</kbd> Rotate, <kbd>Enter</kbd> Confirm</span>
+      </div>
+    </main>
+
+    <div id="lct-modal" class="lct-modal" role="dialog" aria-modal="true" aria-labelledby="lct-modal-title" hidden>
+      <div class="lct-modal-card">
+        <h2 id="lct-modal-title">How to Play</h2>
+        <p>Two partners rotate separate lunchbox carousel faces to align the shared packed order in the center tray.</p>
+        <ul>
+          <li><strong>Player 1 (Left Carousel):</strong> Press <kbd>A</kbd> / <kbd>D</kbd> to rotate your face, then <kbd>Space</kbd> to confirm.</li>
+          <li><strong>Player 2 (Right Carousel):</strong> Press <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> to rotate your face, then <kbd>Enter</kbd> to confirm.</li>
+          <li><strong>Unlock Rule:</strong> The next round unlocks only when the aligned order matches AND both players confirm!</li>
+        </ul>
+        <button type="button" id="lct-close-help" class="lct-btn lct-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

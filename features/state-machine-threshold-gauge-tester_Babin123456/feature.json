@@ -1,0 +1,14 @@
+{
+  "name": "State Machine Threshold Gauge Tester",
+  "slug": "state-machine-threshold-gauge-tester",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for State Machine Threshold Gauge Tester.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,169 @@
+:root {
+  --bg: #15171d;
+  --surface: #20242e;
+  --surface-alt: #2b303e;
+  --text: #f0f3f8;
+  --muted: #9fa9bc;
+  --amber: #f5b942;
+  --coral: #ef6f6c;
+  --sky: #4db8ff;
+  --mint: #4ad6a7;
+  --violet: #a78bfa;
+  --gold: #facc15;
+  --success: #52c97f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hud-bar, .status-bar, .footer-hint {
+  background: var(--surface);
+  border: 1px solid #353c4d;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.hud-bar, .status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .icon { width: 24px; height: 24px; color: var(--amber); }
+.brand h1 { margin: 0; font-size: 1.08rem; }
+.subtitle { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+.hud-stats, .hud-actions, .status-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid #444d63;
+  font-size: 0.82rem;
+}
+
+.btn {
+  border: 1px solid #4a546b;
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.btn:hover { background: #363d4f; }
+.btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.btn.small { padding: 5px 9px; font-size: 0.78rem; }
+.btn.ghost { background: transparent; }
+.btn.primary { background: var(--amber); color: #191c22; border-color: var(--amber); }
+.btn.success { background: var(--success); color: #102418; border-color: var(--success); }
+
+.stage-wrap { display: flex; flex-direction: column; gap: 14px; }
+.status-bar p, .footer-hint p { margin: 0; font-size: 0.88rem; }
+.footer-hint p { color: var(--muted); font-size: 0.82rem; }
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cue-pad {
+  min-height: 132px;
+  border-radius: 14px;
+  border: 2px solid #3c4559;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  position: relative;
+}
+
+.cue-pad .lamp {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cue-pad[data-color="amber"] { color: var(--amber); }
+.cue-pad[data-color="coral"] { color: var(--coral); }
+.cue-pad[data-color="sky"] { color: var(--sky); }
+.cue-pad[data-color="mint"] { color: var(--mint); }
+.cue-pad[data-color="violet"] { color: var(--violet); }
+.cue-pad[data-color="gold"] { color: var(--gold); }
+
+.cue-pad.lit {
+  border-color: currentColor;
+  box-shadow: 0 0 24px currentColor;
+  background: #2c3242;
+}
+
+.cue-pad.lit .lamp { background: currentColor; }
+.cue-pad.picked { border-color: var(--success); }
+.cue-pad.wrong { border-color: var(--coral); background: #3b2327; }
+.cue-key { font-size: 0.75rem; color: var(--muted); }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 14, 18, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid #4d5870;
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 440px;
+  width: 100%;
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.modal-header h2 { margin: 0; }
+.hidden { display: none !important; }
+
+@media (max-width: 680px) {
+  .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cue-pad { min-height: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media (forced-colors: active) {
+  .cue-pad, .btn { border-color: ButtonText; }
+}

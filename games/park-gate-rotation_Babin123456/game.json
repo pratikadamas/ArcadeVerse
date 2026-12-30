@@ -1,0 +1,19 @@
+{
+  "title": "Park Gate Rotation",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Rotate one gate per turn to let people exit while supervising a one-way entrance rule.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Fractional Font Scale Ruler",
+  "slug": "fractional-font-scale-ruler",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Fractional Font Scale Ruler.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

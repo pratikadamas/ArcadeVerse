@@ -1,0 +1,14 @@
+{
+  "name": "Muted Bell Swing Viewer",
+  "slug": "muted-bell-swing-viewer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Muted Bell Swing Viewer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel Fold Race</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pfr-shell">
+    <header class="pfr-hud">
+      <div class="pfr-brand">
+        <svg class="pfr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <h1>Parallel Fold Race</h1>
+      </div>
+      <div class="pfr-stats">
+        <div class="pfr-stat"><span>Score</span><strong id="pfr-score">0</strong></div>
+        <div class="pfr-stat"><span>Level</span><strong id="pfr-level">1</strong></div>
+        <div class="pfr-stat"><span>Budget</span><strong id="pfr-budget">12</strong></div>
+      </div>
+      <div class="pfr-actions">
+        <button type="button" id="pfr-undo-btn" class="pfr-btn">Undo (U)</button>
+        <button type="button" id="pfr-pause-btn" class="pfr-btn">Pause</button>
+        <button type="button" id="pfr-restart-btn" class="pfr-btn">Restart</button>
+        <button type="button" id="pfr-help-btn" class="pfr-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="pfr-stage-wrap">
+      <canvas id="pfr-canvas" width="760" height="420" aria-label="Parallel Fold Race mirrored stencil"></canvas>
+      <div class="pfr-legend">
+        <span>P1 Left Sheet: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>Space</kbd> Fold</span>
+        <span>P2 Right Sheet: <kbd>Arrows</kbd> + <kbd>Enter</kbd> Fold</span>
+      </div>
+    </main>
+
+    <div id="pfr-modal" class="pfr-modal" role="dialog" aria-modal="true" aria-labelledby="pfr-modal-title" hidden>
+      <div class="pfr-modal-card">
+        <h2 id="pfr-modal-title">How to Play</h2>
+        <p>Two partners fold mirrored paper paths into the shared target stencil using a single combined move budget.</p>
+        <ul>
+          <li><strong>Player 1 (Left):</strong> Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> and press <kbd>Space</kbd> to toggle a fold segment.</li>
+          <li><strong>Player 2 (Right):</strong> Move with <kbd>Arrow</kbd> keys and press <kbd>Enter</kbd> to toggle a mirrored fold segment.</li>
+          <li><strong>Undo:</strong> Press <kbd>U</kbd> or click <strong>Undo</strong> to revert only the latest shared turn and restore 1 move to the budget.</li>
+        </ul>
+        <button type="button" id="pfr-close-help" class="pfr-btn pfr-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

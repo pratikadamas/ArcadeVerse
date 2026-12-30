@@ -24,6 +24,9 @@
         <div class="stat"><span>Bolt</span><strong id="stageDisplay">1 / 10</strong></div>
         <div class="stat"><span>Misreg</span><strong id="errDisplay">0 px</strong></div>
         <div class="stat"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+        <div class="stat"><span>Run Time</span><strong id="timeDisplay">0:00</strong></div>
+        <button id="pauseBtn" class="btn btn-ghost" type="button" aria-keyshortcuts="P Escape">Pause</button>
+        <button id="muteBtn" class="btn btn-ghost" type="button" aria-pressed="false" aria-keyshortcuts="M">Sound: On</button>
         <button id="helpBtn" class="btn btn-ghost" type="button" aria-label="How to Play">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           How to Play
@@ -44,7 +47,7 @@
         </div>
         <div class="btn-group">
           <button id="printBtn" class="btn btn-primary" type="button">Pull Print Proof (Space)</button>
-          <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button" aria-keyshortcuts="R">Restart</button>
         </div>
       </div>
       <div id="statusBanner" class="status-banner" aria-live="polite">
@@ -53,10 +56,23 @@
     </main>
   </div>
 
+  <div id="sessionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sessionTitle" aria-describedby="sessionText">
+    <div class="modal-card">
+      <h2 id="sessionTitle">Calico Roller</h2>
+      <p id="sessionText" class="modal-lead"></p>
+      <dl id="sessionStats" class="stat-list"></dl>
+      <div class="modal-actions">
+        <button id="sessionPrimaryBtn" class="btn btn-primary" type="button">Start Run</button>
+        <button id="sessionHelpBtn" class="btn btn-ghost" type="button">How to Play</button>
+        <button id="sessionRestartBtn" class="btn btn-ghost" type="button" hidden>Restart</button>
+      </div>
+    </div>
+  </div>
+
   <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="helpTitle">How to Play — Calico Roller</h2>
+        <h2 id="helpTitle">How to Play &mdash; Calico Roller</h2>
         <button id="closeHelpBtn" class="btn btn-ghost" type="button" aria-label="Close">X</button>
       </div>
       <div class="modal-body">
@@ -65,6 +81,20 @@
           <li><strong>X/Y Shift Sliders:</strong> Trim horizontal and vertical registration offsets until the pattern snaps crisp green.</li>
           <li><strong>Pull Print Proof:</strong> Press <code>Space</code> or click <strong>Pull Print Proof</strong> to stamp the bolt!</li>
         </ul>
+        <table class="legend">
+          <caption>Controls legend</caption>
+          <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer</th><th scope="col">Touch</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Shift a cylinder</th><td>Arrow keys</td><td>Drag the thumb</td><td>Drag the thumb</td></tr>
+            <tr><th scope="row">Pull print proof</th><td>Space</td><td>Click the button</td><td>Tap the button</td></tr>
+            <tr><th scope="row">Pause or resume</th><td>P or Escape</td><td>Pause button</td><td>Pause button</td></tr>
+            <tr><th scope="row">Restart the run</th><td>R</td><td>Restart button</td><td>Restart button</td></tr>
+            <tr><th scope="row">Sound on or off</th><td>M</td><td>Sound button</td><td>Sound button</td></tr>
+            <tr><th scope="row">Open this help</th><td>H or ?</td><td>How to Play</td><td>How to Play</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Scoring:</strong> a registered bolt scores 130 points plus 15 for every pixel of error under 6. A failed proof costs 25 points. The run ends after bolt 10, and your best score, most bolts registered, first-try streak and sound setting are remembered on this device.</p>
+        <p>The run pauses automatically when you switch tabs or the window loses focus.</p>
       </div>
     </div>
   </div>

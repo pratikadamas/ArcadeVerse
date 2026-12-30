@@ -1,0 +1,14 @@
+{
+  "name": "Asymmetric Marker Symmetry Tool",
+  "slug": "asymmetric-marker-symmetry-tool",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Asymmetric Marker Symmetry Tool.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

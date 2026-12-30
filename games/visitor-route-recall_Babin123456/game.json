@@ -1,0 +1,14 @@
+{
+  "title": "Visitor Route Recall",
+  "category": "puzzle",
+  "lucideIcon": "map",
+  "description": "Memorize a museum visitor's gallery route before room labels are anonymized, then replay every checkpoint in exact order — out-of-sequence checkpoints are explicitly flagged.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "puzzle", "memory", "museum", "navigation"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

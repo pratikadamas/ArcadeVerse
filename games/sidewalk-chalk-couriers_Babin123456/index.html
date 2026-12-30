@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidewalk Chalk Couriers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Sidewalk Chalk Couriers</h1>
+          <p class="subtitle">Level <span id="level-num">1</span> &middot; Score <span id="score-val">0</span></p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="chalk-pill amber" id="amber-pill">
+          <span class="swatch"></span>
+          <span>Amber: <strong id="amber-left">10</strong></span>
+        </div>
+        <div class="chalk-pill teal" id="teal-pill">
+          <span class="swatch"></span>
+          <span>Teal: <strong id="teal-left">10</strong></span>
+        </div>
+        <div class="chalk-pill crossing">
+          <span>Crossings: <strong id="crossings-val">0</strong></span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-help" class="btn ghost" type="button" title="How to Play (H)">How to Play</button>
+        <button id="btn-pause" class="btn ghost" type="button" title="Pause / Resume (P)">Pause</button>
+        <button id="btn-restart" class="btn ghost" type="button" title="Restart Level (R)">Restart</button>
+      </div>
+    </header>
+
+    <main class="play-area">
+      <div class="board-wrap">
+        <div id="grid-board" class="grid-board" role="grid" aria-label="Sidewalk chalk grid"></div>
+        <div id="pause-overlay" class="overlay hidden" aria-live="polite">
+          <div class="overlay-card">
+            <h2>Paused</h2>
+            <p>Both couriers are holding their chalk steady.</p>
+            <button id="btn-resume" class="btn primary" type="button">Resume</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="panel-card">
+          <h2>Active Courier</h2>
+          <div class="partner-switch">
+            <button id="select-amber" class="partner-btn amber active" type="button">
+              <span class="swatch"></span>
+              <span>Amber (1)</span>
+            </button>
+            <button id="select-teal" class="partner-btn teal" type="button">
+              <span class="swatch"></span>
+              <span>Teal (2)</span>
+            </button>
+          </div>
+          <div class="undo-row">
+            <button id="btn-undo-amber" class="btn small amber-outline" type="button">Undo Amber (Q)</button>
+            <button id="btn-undo-teal" class="btn small teal-outline" type="button">Undo Teal (E)</button>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h2>Courier Dispatch</h2>
+          <p id="status-msg" class="status-msg">Draw a continuous chalk path for Amber (A to A) and Teal (T to T). Use Arrow keys or click adjacent tiles.</p>
+          <div class="action-stack">
+            <button id="btn-dispatch" class="btn primary" type="button">Run Couriers (Enter)</button>
+            <button id="btn-next" class="btn success hidden" type="button">Next Block</button>
+          </div>
+        </section>
+
+        <section class="panel-card compact">
+          <h2>Legend</h2>
+          <ul class="legend-list">
+            <li><span class="dot amber"></span> Amber trail &amp; mailbox</li>
+            <li><span class="dot teal"></span> Teal trail &amp; mailbox</li>
+            <li><span class="dot cross"></span> Shared crossing marker</li>
+            <li><span class="dot puddle"></span> Wet puddle (blocked)</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play</h2>
+        <button id="btn-close-help" class="btn ghost small" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Goal:</strong> Draw two sidewalk chalk trails from each courier's start tile to their matching destination mailbox (<strong>A</strong> for Amber, <strong>T</strong> for Teal).</p>
+        <ul>
+          <li><strong>Independent Budgets:</strong> Amber and Teal each have a separate chalk limit shown in the top bar.</li>
+          <li><strong>Shared Crossing Markers:</strong> When Amber and Teal cross the same tile, a shared diagonal marker appears so both partners see the intersection.</li>
+          <li><strong>Independent Undo:</strong> Press <strong>Q</strong> (or <em>Undo Amber</em>) to remove only Amber's last mark, and <strong>E</strong> (or <em>Undo Teal</em>) to remove only Teal's last mark.</li>
+          <li><strong>Controls:</strong> Click adjacent tiles or use <strong>Arrow Keys / WASD</strong> to extend the active trail. Press <strong>1</strong>/<strong>2</strong> to switch partners, <strong>Enter</strong> to dispatch, <strong>P</strong> to pause, <strong>R</strong> to restart, and <strong>H</strong> for help.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

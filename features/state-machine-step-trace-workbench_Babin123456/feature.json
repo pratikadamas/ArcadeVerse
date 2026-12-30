@@ -1,0 +1,14 @@
+{
+  "name": "State Machine Step Trace Workbench",
+  "slug": "state-machine-step-trace-workbench",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for State Machine Step Trace Workbench.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
