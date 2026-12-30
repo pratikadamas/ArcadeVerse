@@ -1,0 +1,19 @@
+{
+  "title": "Bakery Crate Pivot Maze",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Rotate linked L-shaped crates around anchor pegs to open a clear path to the loading dock.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
