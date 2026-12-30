@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belfry Louver Tilt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blt-shell">
+    <header class="blt-hud">
+      <div class="blt-brand">
+        <svg class="blt-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9m-4.3 13a2 2 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Belfry Louver Tilt</h1>
+          <p class="blt-sub">Adjust angled cedar sound boards to project bell peals across windy valleys</p>
+        </div>
+      </div>
+      <div class="blt-stats" role="status" aria-live="polite">
+        <div class="blt-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="blt-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="blt-stat"><span>Peal</span><strong id="hud-level">1</strong></div>
+        <div class="blt-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="blt-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="blt-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="blt-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Belfry Louver Tilt simulation canvas"></canvas>
+      <div class="blt-controls">
+        <button type="button" id="btn-up">Tilt Up [W / Up]</button>
+        <button type="button" id="btn-down">Tilt Down [S / Down]</button>
+        <button type="button" id="btn-ring" class="blt-primary">Ring Bell [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Aim louvers [W/S] so the sound arc lands on the village marker across the valley.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="blt-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="blt-modal">
+        <h2 id="start-title">Belfry Louver Tilt</h2>
+        <p>Angle the cedar sound boards to steer each bell peal across shifting valley winds right into the village green.</p>
+        <ul>
+          <li><strong>W / S</strong> or <strong>Up / Down</strong>: Adjust louver angle.</li>
+          <li><strong>Space</strong> or <strong>Ring Bell</strong>: Send a bell peal wave.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="blt-primary">Start Ringing</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="blt-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="blt-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Belfry louvers paused.</p>
+        <button type="button" id="btn-resume" class="blt-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="blt-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="blt-modal">
+        <h2 id="gameover-title">Peals Lost</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="blt-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

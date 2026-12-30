@@ -1,0 +1,14 @@
+{
+  "title": "Belfry Louver Tilt",
+  "category": "Arcade",
+  "lucideIcon": "bell",
+  "description": "Adjust angled cedar sound boards in a bell tower to project peals clearly across windy valleys.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Arcade", "Acoustics", "Aiming", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
