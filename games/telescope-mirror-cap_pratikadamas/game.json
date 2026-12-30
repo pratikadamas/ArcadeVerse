@@ -1,0 +1,14 @@
+{
+  "title": "Telescope Mirror Cap",
+  "category": "Puzzle",
+  "lucideIcon": "aperture",
+  "description": "Sequence petal dust covers gently around parabolic glass mirrors during dawn observatory shutdown.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Sequence", "Astronomy", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
