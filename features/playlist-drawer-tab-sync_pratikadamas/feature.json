@@ -1,0 +1,9 @@
+{
+  "title": "Playlist Drawer Cross-Tab Sync",
+  "category": "Platform",
+  "description": "Keeps Playlist Drawer active state and saved collection indicators in sync across open browser tabs via storage events.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}

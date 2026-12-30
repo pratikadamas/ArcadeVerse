@@ -1,0 +1,14 @@
+.pdts-indicator {
+  font-size: 0.78rem;
+  color: #38bdf8;
+}
+
+[data-theme="light"] .pdts-indicator {
+  color: #0284c7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdts-indicator {
+    transition: none;
+  }
+}
