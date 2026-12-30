@@ -1,19 +1,14 @@
 {
   "title": "Market Beacon Watch",
-  "category": "puzzle",
-  "lucideIcon": "layers",
-  "description": "Memorize rotating coastal light flashes after tower labels fade and reconstruct the schedule.",
+  "description": "Watch the rotating lighthouse signals over the night market and replay the harbor schedule from memory.",
+  "category": "Puzzle",
+  "lucideIcon": "radio",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",
-  "tags": [
-    "NSOC26",
-    "puzzle",
-    "strategy",
-    "logic"
-  ],
   "stars": 0,
   "featured": false,
+  "tags": ["NSOC26", "puzzle", "watch"],
   "difficulty": "Medium",
-  "releaseDate": "2026-12-28"
+  "releaseDate": "2026-12-30"
 }
