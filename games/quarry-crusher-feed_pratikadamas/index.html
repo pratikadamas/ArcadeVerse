@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quarry Crusher Feed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="qcf-shell">
+    <header class="qcf-hud">
+      <div class="qcf-brand">
+        <svg class="qcf-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h11v9H3V6zm11 3h4l3 3v3h-7V9zM7 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Quarry Crusher Feed</h1>
+          <p class="qcf-sub">Pace dump-truck arrivals into jaw crushers without running dry or jamming</p>
+        </div>
+      </div>
+      <div class="qcf-stats" role="status" aria-live="polite">
+        <div class="qcf-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="qcf-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="qcf-stat"><span>Shift</span><strong id="hud-level">1</strong></div>
+        <div class="qcf-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="qcf-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="qcf-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="qcf-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Quarry Crusher Feed simulation canvas"></canvas>
+      <div class="qcf-controls">
+        <button type="button" id="btn-small">Light Load +14% [1]</button>
+        <button type="button" id="btn-large" class="qcf-primary">Heavy Load +28% [2]</button>
+        <p id="status-msg" role="status" aria-live="polite">Keep hopper level inside the green 35%–80% band without jamming.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="qcf-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="qcf-modal">
+        <h2 id="start-title">Quarry Crusher Feed</h2>
+        <p>The jaw crusher steadily consumes rock from the hopper. Dispatch light or heavy dump trucks to keep the hopper inside the optimal <strong>35%–80%</strong> band without running dry or jamming at 100%.</p>
+        <ul>
+          <li><strong>1</strong> or <strong>Light Load</strong>: Dump +14% granite.</li>
+          <li><strong>2</strong> or <strong>Heavy Load</strong>: Dump +28% granite.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="qcf-primary">Start Crusher</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="qcf-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="qcf-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Crusher feed paused.</p>
+        <button type="button" id="btn-resume" class="qcf-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="qcf-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="qcf-modal">
+        <h2 id="gameover-title">Crusher Shutdown</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="qcf-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "title": "Quarry Crusher Feed",
+  "category": "Strategy",
+  "lucideIcon": "truck",
+  "description": "Pace dump-truck arrivals into jaw crushers so rock hoppers stay full without jamming.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Strategy", "Timing", "Mining", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
