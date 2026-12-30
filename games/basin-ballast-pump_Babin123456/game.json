@@ -1,0 +1,16 @@
+{
+  "id": "basin-ballast-pump_Babin123456",
+  "title": "Basin Ballast Pump",
+  "description": "Pump ballast tanks evenly across rolling swells to keep cargo vessels level. Set in the basin sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9251
+}
