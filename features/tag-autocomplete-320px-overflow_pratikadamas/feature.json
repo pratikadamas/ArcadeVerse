@@ -1,0 +1,10 @@
+{
+  "title": "Tag Autocomplete 320px Overflow Guard",
+  "category": "Platform",
+  "description": "Ensures Tag Autocomplete labels, counters, and action buttons wrap or truncate cleanly without horizontal overflow at 320px and 390px viewports.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0"
+}
