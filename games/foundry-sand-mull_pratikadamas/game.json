@@ -1,0 +1,14 @@
+{
+  "title": "Foundry Sand Mull",
+  "category": "Simulation",
+  "lucideIcon": "circle-dot",
+  "description": "Balance water mist and clay binder inside rotating muller pans for crisp green-sand mold strength.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Simulation", "Balance", "Foundry", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

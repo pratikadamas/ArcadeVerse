@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundry Sand Mull</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="fsm-shell">
+    <header class="fsm-hud">
+      <div class="fsm-brand">
+        <svg class="fsm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <div>
+          <h1>Foundry Sand Mull</h1>
+          <p class="fsm-sub">Balance water mist and clay binder in rotating muller pans for crisp molds</p>
+        </div>
+      </div>
+      <div class="fsm-stats" role="status" aria-live="polite">
+        <div class="fsm-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="fsm-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="fsm-stat"><span>Batch</span><strong id="hud-level">1</strong></div>
+        <div class="fsm-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="fsm-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="fsm-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="fsm-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Foundry Sand Mull simulation canvas"></canvas>
+      <div class="fsm-controls">
+        <button type="button" id="btn-water" class="fsm-primary">Add Water Mist [W]</button>
+        <button type="button" id="btn-clay" class="fsm-accent">Add Clay Binder [C]</button>
+        <p id="status-msg" role="status" aria-live="polite">Keep both Water and Clay inside the green band (45%–75%) as the pan mulls.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="fsm-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="fsm-modal">
+        <h2 id="start-title">Foundry Sand Mull</h2>
+        <p>Keep both <strong>Water Mist</strong> and <strong>Clay Binder</strong> inside the 45%–75% green band inside the rotating muller pan to pack high-strength mold batches.</p>
+        <ul>
+          <li><strong>W</strong> or <strong>Add Water Mist</strong>: Boost moisture level.</li>
+          <li><strong>C</strong> or <strong>Add Clay Binder</strong>: Boost binder strength.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="fsm-primary">Start Mulling</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="fsm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="fsm-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Muller pan paused.</p>
+        <button type="button" id="btn-resume" class="fsm-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="fsm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="fsm-modal">
+        <h2 id="gameover-title">Batch Crumbled</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="fsm-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

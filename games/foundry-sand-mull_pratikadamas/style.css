@@ -1,0 +1,134 @@
+:root {
+  --bg: #0f111a;
+  --panel: #191d2b;
+  --surface: #23293d;
+  --border: #363f5c;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --amber: #f59e0b;
+  --cyan: #38bdf8;
+  --danger: #f43f5e;
+  --ok: #10b981;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --surface: #e2e8f0;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --amber: #b45309;
+  --cyan: #0284c7;
+  --danger: #be123c;
+  --ok: #047857;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.fsm-shell {
+  max-width: 940px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.fsm-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.fsm-brand { display: flex; align-items: center; gap: 0.6rem; }
+.fsm-icon { width: 28px; height: 28px; color: var(--amber); flex-shrink: 0; }
+.fsm-brand h1 { margin: 0; font-size: 1.05rem; }
+.fsm-sub { margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--muted); }
+
+.fsm-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.fsm-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  padding: 0.25rem 0.6rem;
+  text-align: center;
+  min-width: 58px;
+}
+.fsm-stat span { display: block; font-size: 0.66rem; color: var(--muted); text-transform: uppercase; }
+.fsm-stat strong { color: var(--amber); font-size: 0.95rem; }
+
+.fsm-actions, .fsm-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  padding: 0.42rem 0.75rem;
+}
+button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.fsm-accent { border-color: var(--amber); }
+.fsm-primary { background: #0369a1; color: #f8fafc; border-color: #38bdf8; font-weight: 600; }
+
+.fsm-stage { display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+#game-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: #141724;
+}
+
+#status-msg { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+.fsm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.fsm-overlay.hidden { display: none; }
+.fsm-modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  max-width: 440px;
+  width: 100%;
+}
+.fsm-modal h2 { margin-top: 0; }
+
+@media (max-width: 640px) {
+  .fsm-hud { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
