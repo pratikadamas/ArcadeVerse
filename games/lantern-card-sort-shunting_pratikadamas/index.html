@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Card Sort Shunting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="yard-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3h6l1 3H8l1-3zm-2 5h10l-1.2 10.5a2 2 0 0 1-2 1.5h-3.6a2 2 0 0 1-2-1.5L7 8zm5 2v6m-2-3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Lantern Card Sort Shunting</h1>
+          <p class="subtitle">Route numbered lantern cars onto three sidings and dispatch in ascending order</p>
+        </div>
+      </div>
+      <div class="hud-stats" role="status" aria-live="polite">
+        <div class="stat-pill"><span>Stage</span><strong id="stage-val">1</strong></div>
+        <div class="stat-pill"><span>Shunts</span><strong id="shunts-val">0</strong></div>
+        <div class="stat-pill"><span>Next Exit</span><strong id="next-val">1</strong></div>
+        <div class="stat-pill"><span>Score</span><strong id="score-val">0</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button type="button" id="btn-help" class="btn-ghost" title="How to Play (H)">How to Play</button>
+        <button type="button" id="btn-pause" class="btn-ghost" title="Pause (P)">Pause</button>
+        <button type="button" id="btn-restart" class="btn-accent" title="Restart Stage (R)">Restart</button>
+      </div>
+    </header>
+
+    <main class="yard-stage">
+      <section class="exit-line" aria-label="Ascending Exit Dispatch">
+        <div class="exit-header">
+          <span>Ascending Exit Line</span>
+          <span id="exit-progress">0 / 6 dispatched</span>
+        </div>
+        <div id="exit-slots" class="exit-slots"></div>
+      </section>
+
+      <section class="sidings-grid" aria-label="Three Siding Tracks">
+        <article class="siding-card" data-track="0">
+          <div class="siding-head">
+            <h2>Siding 1</h2>
+            <span class="cap-badge" id="cap-0">0 / 4</span>
+          </div>
+          <div class="track-rail" id="track-0"></div>
+          <button type="button" class="track-btn" data-select="0">Select / Move [1]</button>
+        </article>
+        <article class="siding-card" data-track="1">
+          <div class="siding-head">
+            <h2>Siding 2</h2>
+            <span class="cap-badge" id="cap-1">0 / 4</span>
+          </div>
+          <div class="track-rail" id="track-1"></div>
+          <button type="button" class="track-btn" data-select="1">Select / Move [2]</button>
+        </article>
+        <article class="siding-card" data-track="2">
+          <div class="siding-head">
+            <h2>Siding 3</h2>
+            <span class="cap-badge" id="cap-2">0 / 4</span>
+          </div>
+          <div class="track-rail" id="track-2"></div>
+          <button type="button" class="track-btn" data-select="2">Select / Move [3]</button>
+        </article>
+      </section>
+
+      <div class="dispatch-bar">
+        <button type="button" id="btn-exit" class="btn-primary">Dispatch Top Card to Exit [E]</button>
+        <p id="feedback-msg" class="feedback-msg" role="status" aria-live="polite">
+          Select a siding track (1, 2, or 3) to pick up its top lantern card.
+        </p>
+      </div>
+    </main>
+
+    <div id="modal-help" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-card">
+        <h2 id="help-title">How to Play</h2>
+        <ul>
+          <li>Click or press <strong>1</strong>, <strong>2</strong>, <strong>3</strong> to select a siding track's top lantern card, then select another track to shunt it.</li>
+          <li>Each siding has a strict capacity. Pushing onto a full siding is rejected without incrementing your shunt counter.</li>
+          <li>Press <strong>E</strong> or click <strong>Dispatch Top Card to Exit</strong> when the selected track's top card matches the <strong>Next Exit</strong> number.</li>
+          <li>Clear all cards in strict ascending order (1, 2, 3...) to advance to the next stage.</li>
+        </ul>
+        <button type="button" id="btn-close-help" class="btn-primary">Back to Yard</button>
+      </div>
+    </div>
+
+    <div id="modal-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card">
+        <h2 id="pause-title">Yard Paused</h2>
+        <p>Lantern shunting is paused. Resume when ready.</p>
+        <button type="button" id="btn-resume" class="btn-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="modal-win" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="modal-card">
+        <h2 id="win-title">Stage Cleared</h2>
+        <p id="win-summary">All lantern cards dispatched in ascending order.</p>
+        <button type="button" id="btn-next-stage" class="btn-primary">Next Stage</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
