@@ -1,0 +1,9 @@
+{
+  "title": "Playlist Drawer Safe String Escaping",
+  "category": "Platform",
+  "description": "Escapes dynamic user-controlled and catalog-derived labels before rendering in the Playlist Drawer to prevent DOM injection.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}

@@ -1,0 +1,14 @@
+.pdes-label {
+  word-break: break-word;
+  color: inherit;
+}
+
+[data-theme="light"] .pdes-label {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdes-label {
+    transition: none;
+  }
+}
