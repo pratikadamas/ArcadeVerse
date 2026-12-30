@@ -1,0 +1,14 @@
+{
+  "title": "Lantern Stencil Overlay",
+  "category": "Puzzle",
+  "lucideIcon": "layers",
+  "description": "Rotate and stack translucent stencil plates so only the target lantern glyph silhouette remains unblocked.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Logic", "Spatial", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
