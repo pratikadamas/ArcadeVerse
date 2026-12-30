@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beacon Solar Tilt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bst-shell">
+    <header class="bst-hud">
+      <div class="bst-brand">
+        <svg class="bst-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.2 2.2m9.8 9.8l2.2 2.2m0-14.2l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Beacon Solar Tilt</h1>
+          <p class="bst-sub">Re-angle island photovoltaic racks seasonally to keep warning LEDs charged</p>
+        </div>
+      </div>
+      <div class="bst-stats" role="status" aria-live="polite">
+        <div class="bst-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="bst-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="bst-stat"><span>Season</span><strong id="hud-level">1</strong></div>
+        <div class="bst-stat"><span>Cells</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="bst-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="bst-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="bst-stage">
+      <canvas id="game-canvas" width="840" height="410" aria-label="Beacon Solar Tilt simulation canvas"></canvas>
+      <div class="bst-controls">
+        <button type="button" id="btn-tilt-left">Tilt Lower [A / Left]</button>
+        <button type="button" id="btn-tilt-right" class="bst-primary">Tilt Higher [D / Right]</button>
+        <p id="status-msg" role="status" aria-live="polite">Align rack tilt with the sun angle to charge the beacon LED battery.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="bst-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="bst-modal">
+        <h2 id="start-title">Beacon Solar Tilt</h2>
+        <p>The sun shifts elevation as seasons advance. Adjust the photovoltaic rack tilt so its angle matches the sun beam and keeps the island warning LED charged.</p>
+        <ul>
+          <li><strong>A / ArrowLeft</strong> or <strong>Tilt Lower</strong>: Decrease rack angle.</li>
+          <li><strong>D / ArrowRight</strong> or <strong>Tilt Higher</strong>: Increase rack angle.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="bst-primary">Power Beacon</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="bst-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="bst-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Solar array telemetry paused.</p>
+        <button type="button" id="btn-resume" class="bst-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="bst-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="bst-modal">
+        <h2 id="gameover-title">Beacon Dark</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="bst-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

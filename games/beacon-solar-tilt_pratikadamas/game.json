@@ -1,0 +1,14 @@
+{
+  "title": "Beacon Solar Tilt",
+  "category": "Strategy",
+  "lucideIcon": "sun",
+  "description": "Re-angle remote island photovoltaic racks seasonally to keep warning beacon LEDs charged.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Strategy", "Energy", "Timing", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
