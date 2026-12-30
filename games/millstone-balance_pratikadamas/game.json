@@ -1,0 +1,14 @@
+{
+  "title": "Millstone Balance",
+  "category": "Puzzle",
+  "lucideIcon": "scale",
+  "description": "Drop fine lead shot into corner rim pockets until spinning runner stones run dead true.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Physics", "Balance", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

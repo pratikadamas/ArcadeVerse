@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Millstone Balance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mb-shell">
+    <header class="mb-hud">
+      <div class="mb-brand">
+        <svg class="mb-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 3v6M12 15v6M3 12h6M15 12h6" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <div>
+          <h1>Millstone Balance</h1>
+          <p class="mb-sub">Drop fine lead shot into rim pockets until the runner stone runs dead true</p>
+        </div>
+      </div>
+      <div class="mb-stats" role="status" aria-live="polite">
+        <div class="mb-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="mb-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="mb-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="mb-stat"><span>Shot</span><strong id="hud-shots">12</strong></div>
+      </div>
+      <div class="mb-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="mb-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="mb-stage">
+      <canvas id="game-canvas" width="760" height="440" aria-label="Millstone Balance simulation canvas"></canvas>
+      <div class="mb-controls" role="group" aria-label="Rim pocket shot controls">
+        <button type="button" data-pocket="0">Drop North [W / 1]</button>
+        <button type="button" data-pocket="1">Drop East [D / 2]</button>
+        <button type="button" data-pocket="2">Drop South [S / 3]</button>
+        <button type="button" data-pocket="3">Drop West [A / 4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Center the wobble dot inside the green ring before lead shot runs out.</p>
+    </main>
+
+    <div id="overlay-start" class="mb-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="mb-modal">
+        <h2 id="start-title">Millstone Balance</h2>
+        <p>Each spinning runner stone is off-balance. Drop fine lead shot into the <strong>North, East, South, or West</strong> rim pockets to pull the wobble dot into the center ring.</p>
+        <ul>
+          <li><strong>W/A/S/D</strong> or <strong>1/2/3/4</strong> or click pocket buttons: Drop 1 unit of lead shot.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="mb-primary">Start Balancing</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="mb-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="mb-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Runner stone paused.</p>
+        <button type="button" id="btn-resume" class="mb-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="mb-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="mb-modal">
+        <h2 id="gameover-title">Out of Lead Shot</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="mb-primary">Try Again [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
