@@ -1,254 +1,247 @@
-(function () {
-  'use strict';
-
-  const GRID_SIZE = 5;
-  const CELL_COUNT = GRID_SIZE * GRID_SIZE;
-
-  const state = {
-    round: 1,
-    score: 0,
-    best: 0,
-    streak: 0,
-    turns: 0,
-    phase: 'plan',
-    paused: false,
-    cursor: 0,
-    targets: new Set(),
-    blocked: new Set(),
-    marked: new Set(),
-    history: [],
-    logs: [],
+"use strict";
+const batches = [
+  { crop: "Oats", sizes: [6, 6, 6], start: [5, 1, 3], targets: [0, 2, 1] },
+  { crop: "Millet", sizes: [8, 6, 8], start: [2, 4, 3], targets: [4, 1, 5] },
+  { crop: "Rye", sizes: [8, 10, 6], start: [7, 5, 1], targets: [3, 0, 4] },
+  { crop: "Barley", sizes: [12, 8, 10], start: [2, 7, 4], targets: [8, 3, 1] },
+  { crop: "Wheat", sizes: [12, 10, 12], start: [6, 2, 8], targets: [0, 5, 11] },
+];
+function prime(index) {
+  return {
+    index,
+    positions: batches[index].start.slice(),
+    pins: [false, false, false],
+    moves: 0,
+    selected: 0,
   };
-
-  const els = {
-    roundNum: document.getElementById('round-num'),
-    scoreVal: document.getElementById('score-val'),
-    turnVal: document.getElementById('turn-val'),
-    streakVal: document.getElementById('streak-val'),
-    bestVal: document.getElementById('best-val'),
-    phaseLabel: document.getElementById('phase-label'),
-    statusMsg: document.getElementById('status-msg'),
-    board: document.getElementById('grid-board'),
-    matchedVal: document.getElementById('matched-val'),
-    remainingVal: document.getElementById('remaining-val'),
-    markersVal: document.getElementById('markers-val'),
-    modeVal: document.getElementById('mode-val'),
-    eventLog: document.getElementById('event-log'),
-    btnWait: document.getElementById('btn-wait'),
-    btnUndo: document.getElementById('btn-undo'),
-    btnAction: document.getElementById('btn-action'),
-    btnNext: document.getElementById('btn-next'),
-    btnPause: document.getElementById('btn-pause'),
-    btnResume: document.getElementById('btn-resume'),
-    btnRestart: document.getElementById('btn-restart'),
-    btnHelp: document.getElementById('btn-help'),
-    btnCloseHelp: document.getElementById('btn-close-help'),
-    pauseOverlay: document.getElementById('pause-overlay'),
-    helpModal: document.getElementById('help-modal'),
-  };
-
-  function logEvent(msg) {
-    state.logs.unshift('T' + state.turns + ': ' + msg);
-    if (state.logs.length > 8) state.logs.pop();
-  }
-
-  function snapshot() {
-    state.history.push({
-      turns: state.turns,
-      marked: Array.from(state.marked),
-    });
-    if (state.history.length > 30) state.history.shift();
-  }
-
-  function pickUnique(count, exclude) {
-    const out = new Set();
-    let guard = 0;
-    while (out.size < count && guard < 200) {
-      guard++;
-      const idx = Math.floor(Math.random() * CELL_COUNT);
-      if (!exclude.has(idx) && !out.has(idx)) out.add(idx);
-    }
-    return out;
-  }
-
-  function startRound(roundNum) {
-    state.round = roundNum;
-    state.turns = 0;
-    state.phase = 'plan';
-    state.cursor = 0;
-    state.history = [];
-    state.marked = new Set();
-    const targetCount = Math.min(8, 3 + Math.floor((roundNum + 1) / 2));
-    const blockCount = Math.min(6, 2 + Math.floor(roundNum / 2));
-    state.targets = pickUnique(targetCount, new Set());
-    state.blocked = pickUnique(blockCount, state.targets);
-    state.logs = [];
-    logEvent('Round ' + roundNum + ' initialized. Rule: ** Stepping an outer wheel never shifts a locked inner axle.');
-    els.btnAction.classList.remove('hidden');
-    els.btnNext.classList.add('hidden');
-    els.statusMsg.textContent = 'Select all ' + state.targets.size + ' target tiles while avoiding blocked markers, then press Resolve Step.';
-    render();
-  }
-
-  function toggleCell(idx) {
-    if (state.paused || state.phase === 'solved') return;
-    state.cursor = idx;
-    if (state.blocked.has(idx)) {
-      logEvent('Cell ' + (idx + 1) + ' is blocked by rule guard.');
-      els.statusMsg.textContent = 'That tile is locked for this turn.';
-      render();
-      return;
-    }
-    snapshot();
-    state.turns++;
-    if (state.marked.has(idx)) {
-      state.marked.delete(idx);
-      logEvent('Removed marker on tile ' + (idx + 1) + '.');
-    } else {
-      state.marked.add(idx);
-      logEvent('Placed marker on tile ' + (idx + 1) + '.');
-    }
-    render();
-  }
-
-  function waitTurn() {
-    if (state.paused || state.phase === 'solved') return;
-    snapshot();
-    state.turns++;
-    logEvent('Waited 1 turn — board state preserved.');
-    els.statusMsg.textContent = 'Turn advanced cleanly with no unrequested changes.';
-    render();
-  }
-
-  function undoMove() {
-    if (state.paused || state.history.length === 0) return;
-    const prev = state.history.pop();
-    state.turns = prev.turns;
-    state.marked = new Set(prev.marked);
-    logEvent('Undid last action.');
-    render();
-  }
-
-  function resolveStep() {
-    if (state.paused || state.phase === 'solved') return;
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    const exact = matched === state.targets.size && state.marked.size === state.targets.size;
-    if (exact) {
-      state.phase = 'solved';
-      state.streak++;
-      const pts = Math.max(60, 120 + state.round * 25 - state.turns * 2);
-      state.score += pts;
-      if (state.score > state.best) state.best = state.score;
-      logEvent('Round cleared! +' + pts + ' pts.');
-      els.statusMsg.textContent = 'Round ' + state.round + ' solved (+' + pts + ' pts)!';
-      els.btnAction.classList.add('hidden');
-      els.btnNext.classList.remove('hidden');
-    } else {
-      state.streak = 0;
-      logEvent('Checked: ' + matched + '/' + state.targets.size + ' matched.');
-      els.statusMsg.textContent = matched + '/' + state.targets.size + ' targets matched (' + state.marked.size + ' marked). Adjust and retry.';
-    }
-    render();
-  }
-
-  function togglePause() {
-    state.paused = !state.paused;
-    els.pauseOverlay.classList.toggle('hidden', !state.paused);
-    els.btnPause.textContent = state.paused ? 'Resume' : 'Pause';
-  }
-
-  function render() {
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    els.roundNum.textContent = String(state.round);
-    els.scoreVal.textContent = String(state.score);
-    els.turnVal.textContent = String(state.turns);
-    els.streakVal.textContent = String(state.streak);
-    els.bestVal.textContent = String(state.best);
-    els.phaseLabel.textContent = state.phase === 'solved' ? 'Cleared' : 'Active';
-    els.matchedVal.textContent = matched + '/' + state.targets.size;
-    els.remainingVal.textContent = String(Math.max(0, state.targets.size - matched));
-    els.markersVal.textContent = String(state.marked.size);
-    els.modeVal.textContent = state.phase === 'solved' ? 'Done' : 'Plan';
-
-    els.board.innerHTML = '';
-    for (let i = 0; i < CELL_COUNT; i++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cell';
-      if (i === state.cursor) btn.classList.add('cursor');
-      if (state.blocked.has(i)) btn.classList.add('blocked');
-      else if (state.marked.has(i)) btn.classList.add('active');
-      else if (state.targets.has(i)) btn.classList.add('target');
-
-      const label = state.blocked.has(i)
-        ? 'LOCK'
-        : state.marked.has(i)
-          ? 'MARK'
-          : state.targets.has(i)
-            ? 'GOAL'
-            : 'OPEN';
-      btn.innerHTML = '<span class="cell-code">#' + (i + 1) + '</span><span>' + label + '</span>';
-      btn.addEventListener('click', () => toggleCell(i));
-      els.board.appendChild(btn);
-    }
-
-    els.eventLog.innerHTML = '';
-    state.logs.forEach((entry) => {
-      const li = document.createElement('li');
-      li.textContent = entry;
-      els.eventLog.appendChild(li);
-    });
-  }
-
-  function onKeyDown(e) {
-    const lower = e.key.toLowerCase();
-    if (e.key === 'Escape') return els.helpModal.classList.add('hidden');
-    if (lower === 'p') return togglePause();
-    if (lower === 'h') return els.helpModal.classList.toggle('hidden');
-    if (lower === 'r') {
-      state.score = 0;
-      state.streak = 0;
-      return startRound(1);
-    }
-    if (lower === 'w') return waitTurn();
-    if (lower === 'u') return undoMove();
-    if (e.key === 'Enter') {
-      if (state.phase === 'solved') startRound(state.round + 1);
-      else resolveStep();
-      return;
-    }
-    if (e.key === ' ') {
-      e.preventDefault();
-      return toggleCell(state.cursor);
-    }
-    if (e.key === 'ArrowRight') state.cursor = (state.cursor + 1) % CELL_COUNT;
-    else if (e.key === 'ArrowLeft') state.cursor = (state.cursor + CELL_COUNT - 1) % CELL_COUNT;
-    else if (e.key === 'ArrowDown') state.cursor = (state.cursor + GRID_SIZE) % CELL_COUNT;
-    else if (e.key === 'ArrowUp') state.cursor = (state.cursor + CELL_COUNT - GRID_SIZE) % CELL_COUNT;
-    else return;
-    render();
-  }
-
-  els.btnWait.addEventListener('click', waitTurn);
-  els.btnUndo.addEventListener('click', undoMove);
-  els.btnAction.addEventListener('click', resolveStep);
-  els.btnNext.addEventListener('click', () => startRound(state.round + 1));
-  els.btnPause.addEventListener('click', togglePause);
-  els.btnResume.addEventListener('click', togglePause);
-  els.btnRestart.addEventListener('click', () => {
-    state.score = 0;
-    state.streak = 0;
-    startRound(1);
+}
+function indexed(mill, i) {
+  return mill.positions[i] === batches[mill.index].targets[i];
+}
+function ready(mill) {
+  return mill.positions.every((_, i) => indexed(mill, i));
+}
+function rotate(mill, direction) {
+  const axle = mill.selected;
+  if (mill.pins[axle]) return mill;
+  const positions = mill.positions.map((pos, i) => {
+    const distance = Math.abs(i - axle);
+    if (mill.pins[i] || distance > 1) return pos;
+    const size = batches[mill.index].sizes[i];
+    const offset = distance === 0 ? direction : -direction;
+    return (pos + offset + size) % size;
   });
-  els.btnHelp.addEventListener('click', () => els.helpModal.classList.remove('hidden'));
-  els.btnCloseHelp.addEventListener('click', () => els.helpModal.classList.add('hidden'));
-  document.addEventListener('keydown', onKeyDown);
-
-  startRound(1);
-})();
+  return { ...mill, positions, moves: mill.moves + 1 };
+}
+function lock(mill) {
+  const i = mill.selected;
+  if (!indexed(mill, i)) return mill;
+  const pins = mill.pins.slice();
+  pins[i] = !pins[i];
+  return { ...mill, pins };
+}
+function sacks(mill) {
+  return ready(mill) ? Math.max(10, 60 - mill.moves) : 0;
+}
+const screenUI = (id) => document.getElementById(id);
+const modal = document.querySelector("dialog");
+const millNode = screenUI("mill");
+const labels = ["West", "Center", "East"];
+let mill = prime(0),
+  bank = 0;
+function point(index, count, radius) {
+  const angle = (2 * Math.PI * index) / count;
+  return [100 + Math.sin(angle) * radius, 100 - Math.cos(angle) * radius];
+}
+function brass(size) {
+  const contour = [];
+  for (let i = 0; i < size; i++) {
+    for (const [delta, radius] of [
+      [-0.5, 68],
+      [-0.26, 68],
+      [-0.19, 79],
+      [0.19, 79],
+      [0.26, 68],
+    ]) {
+      contour.push(point(i + delta, size, radius).join(","));
+    }
+  }
+  return (
+    '<polygon points="' +
+    contour.join(" ") +
+    '" fill="#c18c41" stroke="#ffe3a1" stroke-width="2"/>'
+  );
+}
+function wheel(i) {
+  const batch = batches[mill.index];
+  const size = batch.sizes[i];
+  const angle = (360 * mill.positions[i]) / size;
+  const target = (360 * batch.targets[i]) / size;
+  const rim = indexed(mill, i) ? "#7affb9" : "#ffa887";
+  let markup = '<svg viewBox="0 0 200 200" aria-hidden="true">';
+  markup +=
+    '<circle cx="100" cy="100" r="91" fill="#181511" stroke="#755d33" stroke-width="2"/>';
+  markup += '<g transform="rotate(' + angle + ' 100 100)">' + brass(size);
+  markup +=
+    '<circle cx="100" cy="100" r="57" fill="#79502a" stroke="#efca76" stroke-width="3"/>';
+  for (let k = 0; k < size; k++) {
+    const [x, y] = point(k, size, 44);
+    markup += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#301d13"/>';
+  }
+  markup +=
+    '<path d="M100 22L111 101H89Z" fill="#fff7d1" stroke="#623913" stroke-width="2"/></g>';
+  markup +=
+    '<path transform="rotate(' +
+    target +
+    ' 100 100)" d="M84 3H116L100 20Z" fill="' +
+    rim +
+    '"/>';
+  markup +=
+    '<circle cx="100" cy="100" r="19" fill="#201f19" stroke="' +
+    rim +
+    '" stroke-width="4"/>';
+  if (mill.pins[i])
+    markup += '<rect x="92" y="92" width="16" height="16" fill="#87e3aa"/>';
+  return markup + "</svg>";
+}
+function refresh(message) {
+  const batch = batches[mill.index];
+  document.querySelector("output").textContent =
+    batch.crop +
+    " · " +
+    (mill.index + 1) +
+    "/5 · " +
+    bank +
+    " sacks · " +
+    mill.moves +
+    " turns";
+  labels.forEach((name, i) => {
+    const button = millNode.children[i];
+    button.innerHTML =
+      i +
+      1 +
+      " " +
+      name +
+      wheel(i) +
+      mill.positions[i] +
+      " / " +
+      batch.targets[i] +
+      "<br>" +
+      (mill.pins[i] ? "Locked" : indexed(mill, i) ? "Aligned" : "Free");
+    button.setAttribute("aria-pressed", String(mill.selected === i));
+    button.classList.toggle("locked", mill.pins[i]);
+  });
+  screenUI("pin").textContent = mill.pins[mill.selected]
+    ? "Unlock (L)"
+    : "Lock (L)";
+  screenUI("log").textContent =
+    message ||
+    (ready(mill)
+      ? "Pointers aligned. Release the grain."
+      : labels[mill.selected] +
+        " selected. Match position to target, then lock.");
+}
+function select(i) {
+  mill = { ...mill, selected: i };
+  refresh();
+}
+function step(dir) {
+  const next = rotate(mill, dir);
+  const blocked = next === mill;
+  mill = next;
+  refresh(blocked ? "Locked axle. Select another wheel or unlock." : "");
+}
+function toggle() {
+  if (!indexed(mill, mill.selected))
+    return refresh("Align the pointer before locking.");
+  mill = lock(mill);
+  refresh();
+}
+function notice(heading, text, label, next) {
+  modal.querySelector("h2").textContent = heading;
+  modal.querySelector("p").textContent = text;
+  screenUI("ok").textContent = label;
+  screenUI("ok").onclick = () => {
+    modal.close();
+    if (next) next();
+    millNode.children[mill.selected].focus();
+  };
+  modal.oncancel = (e) => e.preventDefault();
+  modal.showModal();
+}
+function restart() {
+  bank = 0;
+  mill = prime(0);
+  refresh();
+}
+function release() {
+  if (!ready(mill))
+    return refresh("Feed gate closed. All three wheels must align.");
+  bank += sacks(mill);
+  if (mill.index === batches.length - 1) {
+    notice(
+      "Granary full",
+      "Five batches yielded " + bank + " sacks.",
+      "New harvest",
+      restart,
+    );
+  } else {
+    notice(
+      "Batch released",
+      "Earned " + sacks(mill) + " sacks. Total " + bank + ".",
+      "Next crop",
+      () => {
+        mill = prime(mill.index + 1);
+        refresh();
+      },
+    );
+  }
+}
+function guide() {
+  notice(
+    "How to play",
+    "Tap a brass wheel or press 1, 2 or 3. The numbers show current position and target. D steps forward and A reverses. Adjacent free wheels step in the opposite direction.\n\nL locks an aligned axle or unlocks it. Try pinning the center first. When all three match, press Space to release grain. Each turn costs one of 60 sacks per batch, with ten guaranteed.\n\nH opens help, P pauses and R restarts.",
+    "Start milling",
+  );
+}
+labels.forEach((_, i) => {
+  const b = document.createElement("button");
+  b.onclick = () => select(i);
+  millNode.append(b);
+});
+const actions = {
+  back: () => step(-1),
+  forward: () => step(1),
+  pin: toggle,
+  spill: release,
+  new: restart,
+  how: guide,
+  pause: () =>
+    notice("Mill stopped", "The axle positions are preserved.", "Resume"),
+};
+for (const [id, action] of Object.entries(actions))
+  screenUI(id).onclick = action;
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
+  const key = event.key.toLowerCase();
+  if (modal.open) {
+    if (key === "p" && screenUI("ok").textContent === "Resume") modal.close();
+    return;
+  }
+  if (["1", "2", "3"].includes(key)) select(Number(key) - 1);
+  const ids = {
+    a: "back",
+    d: "forward",
+    l: "pin",
+    " ": "spill",
+    h: "how",
+    p: "pause",
+    r: "new",
+  };
+  if (Object.hasOwn(ids, key)) {
+    event.preventDefault();
+    screenUI(ids[key]).click();
+  }
+});
+refresh();
+guide();
