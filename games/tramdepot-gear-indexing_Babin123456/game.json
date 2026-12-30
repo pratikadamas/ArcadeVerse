@@ -1,0 +1,19 @@
+{
+  "title": "Tramdepot Gear Indexing",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Align notched brass wheels across three axles so every pointer strikes its mark together.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
