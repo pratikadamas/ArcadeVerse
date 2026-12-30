@@ -1,0 +1,20 @@
+{
+  "title": "Lantern Crate Pivot Maze",
+  "category": "Puzzle",
+  "lucideIcon": "rotate-cw",
+  "description": "Rotate linked L-shaped lantern crates around anchor pegs to open a clear path to the loading dock.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "maze",
+    "rotation",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
