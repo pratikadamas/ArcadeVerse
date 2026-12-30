@@ -1,0 +1,26 @@
+@media (forced-colors: active) {
+  .pdfc-item {
+    border: 2px solid ButtonBorder;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  .pdfc-item[aria-selected="true"],
+  .pdfc-item.is-active {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .pdfc-item:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdfc-item {
+    transition: none;
+  }
+}
