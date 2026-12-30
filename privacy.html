@@ -23,6 +23,25 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
+  <style id="av-privacy-a11y">
+    #btn-clear-all-storage {
+      color: #b91c1c !important;
+      border-color: #b91c1c !important;
+      background: rgba(185, 28, 28, 0.08) !important;
+    }
+    #btn-clear-all-storage:hover {
+      background: rgba(185, 28, 28, 0.16) !important;
+    }
+    #btn-clear-all-storage:focus-visible {
+      outline: 2px solid #b91c1c !important;
+      outline-offset: 2px !important;
+    }
+    [data-theme="dark"] #btn-clear-all-storage {
+      color: #fca5a5 !important;
+      border-color: #fca5a5 !important;
+      background: rgba(248, 113, 113, 0.12) !important;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
