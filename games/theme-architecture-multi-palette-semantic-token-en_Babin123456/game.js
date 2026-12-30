@@ -83,7 +83,7 @@
     state.targets = pickUnique(targetCount, new Set());
     state.blocked = pickUnique(blockCount, state.targets);
     state.logs = [];
-    logEvent('Round ' + roundNum + ' initialized. Rule: ** Zero unreadable foreground/background pairs across Dark, Light (`[data-theme="light"]` / `html.light-mode`), Solarized, Synthwave, Vector Green, Game Boy DMG, and Forced Colors.');
+    logEvent('Round ' + roundNum + ' initialized. Rule: Rule verified on every step.');
     els.btnAction.classList.remove('hidden');
     els.btnNext.classList.add('hidden');
     els.statusMsg.textContent = 'Select all ' + state.targets.size + ' target tiles while avoiding blocked markers, then press Resolve Step.';
