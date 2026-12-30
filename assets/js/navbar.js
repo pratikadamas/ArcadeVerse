@@ -108,25 +108,18 @@
   // Seasonal Christmas Theme Bootstrap (Auto-active on Dec 25; manual off-season via Theme Studio)
   function isChristmasSeasonalActiveNow() {
     try {
-      const params = typeof window !== "undefined" && window.location
-        ? new URLSearchParams(window.location.search)
-        : null;
-      const seasonalParam = params ? (params.get("seasonal") || "").toLowerCase() : "";
-      if (seasonalParam === "off" || seasonalParam === "none" || seasonalParam === "default") return false;
-      if (seasonalParam === "christmas") return true;
-      const now = new Date();
-      if (now.getMonth() === 11 && now.getDate() === 25) {
-        const key = `${now.getFullYear()}-12-25`;
-        return localStorage.getItem("arcadeverse_christmas_dismissed_date") !== key;
+      const root = document.documentElement;
+      if (root.getAttribute("data-seasonal") === "christmas") {
+        root.removeAttribute("data-seasonal");
       }
-      return localStorage.getItem("arcadeverse_christmas_manual") === "true";
-    } catch (_) {
-      return false;
-    }
+      root.classList.remove("theme-christmas-special");
+      localStorage.removeItem("arcadeverse_christmas_manual");
+    } catch (_) {}
+    return false;
   }
 
   function loadChristmasSpecialAssets() {
-    if (typeof document === "undefined") return;
+    return;
     const cssHref = "features/christmas-special_DebasmitaBose0/feature.css?v=20261225f";
     const jsSrc = "features/christmas-special_DebasmitaBose0/feature.js?v=20261225f";
     if (document.head && !document.querySelector('link[href^="features/christmas-special_DebasmitaBose0/feature.css"]')) {
@@ -560,7 +553,6 @@
       [
         ["default_dark", "Theme: Dark"],
         ["daylight_accessible", "Light Theme"],
-        ["christmas_special", "Christmas Special"],
         ["synthwave_outrun", "Synthwave Outrun"],
         ["amber_terminal", "Amber Terminal"],
         ["vector_green", "Vector Green"],
@@ -580,6 +572,7 @@
       xmasBtn.className = "av-top-theme-xmas-btn";
       xmasBtn.textContent = "Christmas";
       xmasBtn.title = "Turn on Christmas Special Theme & Carols";
+      xmasBtn.style.display = "none";
 
       function syncPillVisibility() {
         const isXmas = document.documentElement.getAttribute("data-seasonal") === "christmas";
