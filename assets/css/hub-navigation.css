@@ -1,0 +1,80 @@
+#hub-settings-toggle, #hub-settings button, #hub-settings a {
+  border: 1px solid var(--border-medium, currentColor);
+  color: var(--text-primary, inherit);
+  background: var(--bg-surface, transparent);
+  border-radius: .65rem;
+  padding: .55rem .8rem;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+#hub-settings {
+  box-sizing: border-box;
+  width: min(35rem, 94vw);
+  max-height: 86dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 0 1.2rem 1.2rem;
+  border: 1px solid var(--border-medium, currentColor);
+  border-radius: 1rem;
+  color: var(--text-primary, CanvasText);
+  background: var(--bg-primary, Canvas);
+  overscroll-behavior: contain;
+}
+#hub-settings::backdrop { background: rgb(0 0 0 / .55); }
+body:has(#hub-settings[open]) { overflow: hidden; }
+#hub-settings header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+#hub-settings section {
+  display: flex;
+  gap: .55rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: .85rem;
+  border-top: 1px solid var(--border-medium, currentColor);
+}
+#hub-settings h3 { flex-basis: 100%; font-size: 1rem; }
+#hub-settings section:not(:has(button, a, input)),
+.nav-actions [hidden], .filters-collapsed :is(#faceted-filter-bar, #multi-tag-filter-bar, #az-jump-bar-container, #tag-filter-bar, #search-tags-row) {
+  display: none !important;
+}
+#hub-settings [data-setting-label] {
+  width: auto !important;
+  height: auto !important;
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: .5rem;
+}
+#hub-settings :focus-visible, #hub-settings-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#hub-settings label { display: flex; gap: .5rem; align-items: center; min-height: 44px; }
+#hub-settings input { max-width: 42vw; }
+@media (max-width: 600px) {
+  #hub-settings-toggle { font-size: .85rem; padding-inline: .5rem; }
+  #navbar .nav-actions { gap: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hub-settings *, .hero-section *, .game-card { animation: none !important; transition: none !important; }
+}
+
+#hub-settings [data-setting-label] > span:last-child {
+  display: inline;
+  font-size: .95rem;
+  color: inherit;
+}
+#hub-settings #recently-played-mount { width: 100%; }
+#navbar .nav-actions #hero-marathon-btn { display: none !important; }
+.hero-section .hero-title { text-shadow: none; }
+
+#hub-settings summary { cursor: pointer; padding-block: 1rem; font-weight: bold; }
+#hub-settings details button { margin: .25rem; max-width: 100%; white-space: normal; }
+
+.nav-links .hub-library { background: none; border: 0; cursor: pointer; font-family: inherit; }
+#hub-settings details a { display: inline-flex; align-items: center; }

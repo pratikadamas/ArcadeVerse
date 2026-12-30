@@ -69,8 +69,6 @@
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="features/search-autocomplete_pratikadamas/feature.css">
   <!-- catalog-view-toggle removed -->
-  <link rel="stylesheet" href="features/catalog-filtered-random_chanchall26/feature.css">
-  <link rel="stylesheet" href="features/roulette-picker_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/modal-fullscreen_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/pause-banner-veil_Babin123456/feature.css">
   <link rel="stylesheet" href="features/difficulty-filter_pratikadamas/feature.css">
@@ -112,7 +110,6 @@
   <link rel="stylesheet" href="features/trophy-card_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="features/volume-hotkeys_pratikadamas/feature.css">
-  <link rel="stylesheet" href="features/card-hover-sound_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/game-ratings_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/theme-studio.css">
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
@@ -121,7 +118,6 @@
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
   <link rel="stylesheet" href="features/card-quickpeek_KhushiShah/feature.css">
   <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
-  <link rel="stylesheet" href="features/theater-mode_KhushiShah/feature.css">
   <link rel="stylesheet" href="features/gist-cloud-sync_PratikGiri/feature.css">
   <link rel="stylesheet" href="features/playlist-share-engine_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/hardware-arcade-bridge_pratikadamas/feature.css">
@@ -333,6 +329,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/hub-navigation.css">
 </head>
 
 <body>
@@ -362,6 +359,11 @@
       </nav>
 
       <div class="nav-actions">
+          <button type="button" class="btn btn-marathon" id="hero-marathon-btn"
+            aria-label="Launch Arcade Survival Marathon Mode" title="Survive timed continuous multi-game sequence!">
+            <span><i data-lucide="zap"></i> Survival Marathon</span>
+          </button>
+
         <button class="backup-restore-btn" id="backup-restore-trigger-btn" type="button"
           aria-label="Backup & Restore Game Progress" title="Backup & Restore Data">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -423,7 +425,7 @@
       <div class="mobile-nav-content">
         <a href="index.html" class="mobile-nav-item active" aria-current="page">
           <span class="mobile-nav-icon"><i data-lucide="gamepad-2"></i></span>
-          <span>Explore Games</span>
+          <span>Play Live Games</span>
         </a>
         <a href="#games" class="mobile-nav-item mobile-favorites-link" id="mobile-favorites-link">
           <span class="mobile-nav-icon"><i data-lucide="heart"></i></span>
@@ -467,39 +469,19 @@
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
-        <div class="hero-badge">
-          <span class="pulse-dot"></span> NSOC Winter Edition 2026 • Community Gaming Project
-        </div>
-        <h1 class="hero-title">
-          The Open-Source <br>
-          <span class="gradient-text">Community Arcade Station</span>
-        </h1>
-        <p class="hero-subtitle">
-          Built with pure <strong>HTML5, CSS3, & Vanilla JavaScript</strong>. Zero bundlers, zero framework fatigue.
-          Read our contributing guide, build your game in an isolated directory, and submit conflict-free pull requests!
-        </p>
+        <h1 class="hero-title">Community Arcade</h1>
+        <p class="hero-subtitle">Discover browser games built by open-source contributors.</p>
 
         <div class="hero-cta-group">
           <a href="#games" class="btn btn-primary">
             <span><i data-lucide="play"></i> Play Live Games</span>
           </a>
           <button type="button" class="btn btn-roulette" id="hero-random-game-btn"
-            aria-label="Play a random surprise game from the arcade catalog" title="Launch a random arcade game!">
+            aria-label="Play a random game from current results" title="Choose from matching games">
             <span class="btn-roulette-inner">
-              <i data-lucide="dices" class="dice-icon"></i> <span>Surprise Me!</span>
+              <i data-lucide="dices" class="dice-icon"></i> <span>Play random game</span>
             </span>
           </button>
-          <button type="button" class="btn btn-marathon" id="hero-marathon-btn"
-            aria-label="Launch Arcade Survival Marathon Mode" title="Survive timed continuous multi-game sequence!">
-            <span><i data-lucide="zap"></i> Survival Marathon</span>
-          </button>
-          <a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md" target="_blank"
-            rel="noopener noreferrer" class="btn btn-secondary">
-            <span><i data-lucide="book-open"></i> Contributor Guide</span>
-          </a>
-          <a href="leaderboard.html" class="btn btn-glass">
-            <span><i data-lucide="trophy"></i> Hall of Fame</span>
-          </a>
         </div>
 
         <div class="quick-stats">
@@ -655,7 +637,7 @@
           </div>
         </div>
 
-        <button class="btn-reset-facets" id="btn-reset-facets" type="button" title="Reset all facet filters">
+        <button class="btn-reset-facets" id="btn-reset-facets" type="button" title="Reset all filters">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="1 4 1 10 7 10"></polyline>
             <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
@@ -688,7 +670,7 @@
                 <path d="M9 12l1.5 2L12 12l1.5 2L15 12"></path>
               </svg>
             </span>
-            Halloween Special Games
+            Halloween
           </button>
           <button class="pill" type="button" data-category="Puzzle" role="tab" aria-selected="false">Puzzle</button>
           <button class="pill" type="button" data-category="Arcade" role="tab" aria-selected="false">Arcade</button>
@@ -877,14 +859,6 @@
               </path>
             </svg>
           </button>
-          <button class="btn btn-sm btn-icon theater-mode-btn" id="modal-theater-btn" type="button"
-            aria-label="Enter Theater Mode (T)" title="Enter Theater Mode (T)" aria-pressed="false">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M1 2h6l4 4v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4z"></path>
-              <path d="M13 2h6l4 4v6a2 2 0 0 1-2 2h-6z"></path>
-            </svg>
-          </button>
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-icon" id="new-tab-btn"
             title="Open in New Tab">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1030,11 +1004,9 @@
   <script src="features/pause-banner-veil_Babin123456/feature.js"></script>
   <script src="features/rating-histogram_Babin123456/feature.js"></script>
   <script src="features/snapshot-studio_Babin123456/feature.js"></script>
-  <script src="features/catalog-filtered-random_chanchall26/feature.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="features/search-autocomplete_pratikadamas/feature.js"></script>
   <!-- catalog-view-toggle removed -->
-  <script src="features/roulette-picker_pratikadamas/feature.js"></script>
   <script src="features/modal-fullscreen_pratikadamas/feature.js"></script>
   <script src="features/apollonian-gasket-studio_pratikadamas/feature.js"></script>
   <script src="features/midside-goniometer_pratikadamas/feature.js"></script>
@@ -1073,11 +1045,9 @@
   <script src="features/a11y-reading-ruler_chanchall26/feature.js"></script>
   <script src="assets/js/mobile-dock.js"></script>
   <script src="features/keyboard-quickjump_KhushiShah/feature.js"></script>
-  <script src="features/ambient-arcade-hall_KhushiShah/feature.js"></script>
   <script src="features/trophy-card_Babin123456/feature.js"></script>
   <script src="assets/js/sound-engine.js"></script>
   <script src="features/volume-hotkeys_pratikadamas/feature.js"></script>
-  <script src="features/card-hover-sound_pratikadamas/feature.js"></script>
   <script src="features/game-ratings_Babin123456/feature.js"></script>
   <script src="features/playlist-manager_Babin123456/feature.js"></script>
   <script src="features/playlist-share-engine_pratikadamas/feature.js"></script>
@@ -1089,10 +1059,7 @@
   <script src="assets/js/theme-studio.js"></script>
   <script src="assets/js/theme-customizer.js"></script>
   <script src="features/card-quickpeek_KhushiShah/feature.js"></script>
-  <script src="features/theater-mode_KhushiShah/feature.js"></script>
   <!-- marquee-header.js removed -->
-  <script src="features/arcade-particles_Babin123456/feature.js"></script>
-  <script src="features/cursor-trails_SumitTiwari/feature.js"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();

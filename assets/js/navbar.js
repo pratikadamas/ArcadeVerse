@@ -537,113 +537,6 @@
       host.insertBefore(wrap, host.firstChild);
     })();
 
-    // Persistent Top-Left Theme Quick Switcher when Christmas bar is inactive (never crowds bottom navbar)
-    (function initTopLeftThemeSwitcher() {
-      if (document.getElementById("av-top-theme-pill")) return;
-      const pill = document.createElement("div");
-      pill.id = "av-top-theme-pill";
-      pill.className = "av-top-theme-pill";
-      pill.setAttribute("role", "region");
-      pill.setAttribute("aria-label", "Quick Theme Switcher");
-
-      const sel = document.createElement("select");
-      sel.id = "av-top-theme-select";
-      sel.className = "av-top-theme-select";
-      sel.setAttribute("aria-label", "Switch Theme");
-      [
-        ["default_dark", "Theme: Dark"],
-        ["daylight_accessible", "Light Theme"],
-        ["synthwave_outrun", "Synthwave Outrun"],
-        ["amber_terminal", "Amber Terminal"],
-        ["vector_green", "Vector Green"],
-        ["gameboy_dmg", "Game Boy DMG"],
-        ["solarized_cyber_dark", "Solarized Dark"],
-        ["solarized_cyber_light", "Solarized Light"],
-        ["open_studio", "Theme Studio..."]
-      ].forEach((entry) => {
-        const opt = document.createElement("option");
-        opt.value = entry[0];
-        opt.textContent = entry[1];
-        sel.appendChild(opt);
-      });
-
-      const xmasBtn = document.createElement("button");
-      xmasBtn.type = "button";
-      xmasBtn.className = "av-top-theme-xmas-btn";
-      xmasBtn.textContent = "Christmas";
-      xmasBtn.title = "Turn on Christmas Special Theme & Carols";
-      xmasBtn.style.display = "none";
-
-      function syncPillVisibility() {
-        const isXmas = document.documentElement.getAttribute("data-seasonal") === "christmas";
-        const hasModal =
-          document.documentElement.classList.contains("av-xmas-modal-open") ||
-          document.body.classList.contains("modal-open") ||
-          document.body.classList.contains("theme-studio-open");
-        pill.style.display = isXmas || hasModal ? "none" : "inline-flex";
-        document.documentElement.classList.toggle("av-top-bar-active", !isXmas && !hasModal);
-
-        const dt = document.documentElement.getAttribute("data-theme") || "dark";
-        if (dt === "light") sel.value = "daylight_accessible";
-        else if (dt === "synthwave-outrun") sel.value = "synthwave_outrun";
-        else if (dt === "amber-terminal") sel.value = "amber_terminal";
-        else if (dt === "vector-green") sel.value = "vector_green";
-        else if (dt === "gameboy-dmg") sel.value = "gameboy_dmg";
-        else if (dt === "solarized-light") sel.value = "solarized_cyber_light";
-        else if (dt === "solarized-dark") sel.value = "solarized_cyber_dark";
-        else sel.value = "default_dark";
-      }
-
-      sel.addEventListener("change", () => {
-        const val = sel.value;
-        if (val === "open_studio") {
-          syncPillVisibility();
-          if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.openModal === "function") {
-            window.ArcadeThemeStudio.openModal();
-          }
-          return;
-        }
-        if (val === "christmas_special") {
-          xmasBtn.click();
-          return;
-        }
-        if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.applyThemeById === "function") {
-          window.ArcadeThemeStudio.applyThemeById(val);
-        } else {
-          applyThemeMode(val === "daylight_accessible" ? "light" : "dark", true);
-        }
-        syncPillVisibility();
-      });
-
-      xmasBtn.addEventListener("click", () => {
-        if (window.ArcadeChristmas && typeof window.ArcadeChristmas.activate === "function") {
-          window.ArcadeChristmas.activate(true);
-          window.ArcadeChristmas.playBellChime(true);
-          syncPillVisibility();
-          return;
-        }
-        document.documentElement.setAttribute("data-seasonal", "christmas");
-        document.documentElement.classList.add("theme-christmas-special");
-        loadChristmasSpecialAssets();
-        const tryActivate = setInterval(() => {
-          if (window.ArcadeChristmas && typeof window.ArcadeChristmas.activate === "function") {
-            clearInterval(tryActivate);
-            window.ArcadeChristmas.activate(true);
-            syncPillVisibility();
-          }
-        }, 80);
-        setTimeout(() => clearInterval(tryActivate), 4000);
-        syncPillVisibility();
-      });
-
-      pill.append(sel, xmasBtn);
-      document.body.appendChild(pill);
-      window.addEventListener("arcadeverse:christmas-changed", syncPillVisibility);
-      window.addEventListener("arcadeverse:theme-mode-changed", syncPillVisibility);
-      window.addEventListener("arcadeverse:theme-customized", syncPillVisibility);
-      syncPillVisibility();
-    })();
-
     // Ensure active navbar pill matches the current active page
     const normalizePageToken = (p) => {
       const cleaned = String(p || "").toLowerCase().split("#")[0].split("?")[0].replace(/^\.\//, "").replace(/^\/+/, "");
@@ -847,238 +740,177 @@
     });
   }
 
-  // Compact Navbar Overflow & Studios/Tools Organizer
+  // Keep the original controls and listeners, including late feature mounts.
   function initNavActionsOrganizer() {
-    const navContainer = document.querySelector('#navbar .nav-container') || document.querySelector('.nav-container');
-    const navActions = document.querySelector('#navbar .nav-actions') || document.querySelector('.nav-actions');
-    if (!navContainer || !navActions) return;
+    const actions = document.querySelector('.nav-actions');
+    if (!actions || document.getElementById('hub-settings')) return;
+    const dialog = document.createElement('dialog');
+    dialog.id = 'hub-settings';
+    dialog.setAttribute('aria-labelledby', 'hub-settings-title');
+    dialog.innerHTML = '<header><h2 id="hub-settings-title">Settings</h2><button type="button" autofocus>Close</button></header>';
+    document.body.append(dialog);
 
-    const CORE_ALWAYS_VISIBLE = new Set([
-      'sound-toggle-btn',
-      'theme-toggle-btn',
-      'mobile-menu-btn',
-      'hamburger-btn',
-      'av-labs-menu-wrap',
-      'av-labs-menu-btn'
-    ]);
-
-    const CORE_DESKTOP_IDS = [
-      'a11y-trigger-btn',
-      'backup-restore-trigger-btn',
-      'shortcuts-trigger-btn',
-      'hardware-bridge-trigger-btn'
-    ];
-    const CORE_DESKTOP_SET = new Set(CORE_DESKTOP_IDS);
-
-    let wrap = document.getElementById('av-labs-menu-wrap');
-    if (!wrap) {
-      wrap = document.createElement('div');
-      wrap.id = 'av-labs-menu-wrap';
-      wrap.className = 'av-labs-menu-wrap';
-
-      const menuBtn = document.createElement('button');
-      menuBtn.type = 'button';
-      menuBtn.id = 'av-labs-menu-btn';
-      menuBtn.className = 'av-labs-menu-btn';
-      menuBtn.setAttribute('aria-haspopup', 'true');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.setAttribute('aria-controls', 'av-labs-popover');
-      menuBtn.setAttribute('aria-label', 'Open Studios, Labs and Tools menu');
-      menuBtn.title = 'Studios & Tools';
-      menuBtn.innerHTML = [
-        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
-        '<rect x="3" y="3" width="7" height="7" rx="1"></rect>',
-        '<rect x="14" y="3" width="7" height="7" rx="1"></rect>',
-        '<rect x="14" y="14" width="7" height="7" rx="1"></rect>',
-        '<rect x="3" y="14" width="7" height="7" rx="1"></rect>',
-        '</svg>',
-        '<span class="av-labs-label">Tools</span>',
-        '<span class="av-labs-badge" id="av-labs-badge">0</span>'
-      ].join('');
-
-      const popover = document.createElement('div');
-      popover.id = 'av-labs-popover';
-      popover.className = 'av-labs-popover';
-      popover.setAttribute('role', 'dialog');
-      popover.setAttribute('aria-label', 'Studios, Labs and Tools');
-      popover.hidden = true;
-      popover.innerHTML = [
-        '<div class="av-labs-popover-header">',
-        '  <span class="av-labs-popover-title">Studios &amp; Tools</span>',
-        '  <button type="button" id="av-labs-close-btn" class="av-labs-close-btn" aria-label="Close Studios &amp; Tools">&times;</button>',
-        '</div>',
-        '<div class="av-labs-grid" id="av-labs-grid"></div>'
-      ].join('');
-
-      wrap.appendChild(menuBtn);
-      wrap.appendChild(popover);
-
-      const themeBtn = document.getElementById('theme-toggle-btn');
-      if (themeBtn && themeBtn.parentElement === navActions) {
-        navActions.insertBefore(wrap, themeBtn);
-      } else {
-        navActions.appendChild(wrap);
-      }
-
-      const setOpen = (open) => {
-        popover.hidden = !open;
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) {
-          const mobileDrawer = document.getElementById('mobile-nav-drawer');
-          const mobBtn = document.getElementById('mobile-menu-btn') || document.getElementById('hamburger-btn');
-          if (mobileDrawer && mobileDrawer.classList.contains('open')) {
-            mobileDrawer.classList.remove('open');
-            mobileDrawer.setAttribute('aria-hidden', 'true');
-            if (mobBtn) {
-              mobBtn.classList.remove('active');
-              mobBtn.setAttribute('aria-expanded', 'false');
-            }
-          }
-        }
-      };
-
-      menuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setOpen(popover.hidden);
-      });
-
-      const closeBtn = document.getElementById('av-labs-close-btn');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setOpen(false);
-          menuBtn.focus();
-        });
-      }
-
-      document.addEventListener('click', (e) => {
-        if (!popover.hidden && !wrap.contains(e.target)) {
-          setOpen(false);
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !popover.hidden) {
-          setOpen(false);
-          menuBtn.focus();
-        }
-      });
-    }
-
-    const grid = document.getElementById('av-labs-grid');
-    const badge = document.getElementById('av-labs-badge');
-    if (!grid) return;
-
-    let isRelocating = false;
-    let rafPending = false;
-
-    const getShortLabel = (el) => {
-      const raw = (el.getAttribute('data-av-label') || el.getAttribute('title') || el.getAttribute('aria-label') || el.id || 'Tool')
-        .replace(/\(.*?\)/g, '')
-        .replace(/^Open\s+/i, '')
-        .replace(/^View\s+/i, '')
-        .replace(/^Toggle\s+/i, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      return raw.length > 24 ? raw.slice(0, 22) + '...' : raw;
-    };
-
-    const moveToGrid = (el) => {
-      if (!el || el.parentElement === grid) return;
-      if (!el.getAttribute('data-av-label') && (el.textContent || '').trim() === '') {
-        el.setAttribute('data-av-label', getShortLabel(el));
-      }
-      grid.appendChild(el);
-    };
-
-    const restoreToActions = (el) => {
-      if (!el || el.parentElement === navActions) return;
-      if (wrap.parentElement === navActions) {
-        navActions.insertBefore(el, wrap);
-      } else {
-        navActions.appendChild(el);
-      }
-    };
-
-    const relocate = () => {
-      if (isRelocating) return;
-      isRelocating = true;
-      try {
-        const vw = window.innerWidth || 1280;
-        const directChildren = Array.from(navActions.children);
-
-        // 1. Move dynamically injected studios/labs and secondary utilities into Tools popover
-        for (const child of directChildren) {
-          if (child === wrap) continue;
-          const cid = child.id || '';
-          const isGithubLink = child.tagName === 'A' && child.classList.contains('btn');
-          if (CORE_ALWAYS_VISIBLE.has(cid) || CORE_DESKTOP_SET.has(cid) || isGithubLink) continue;
-          moveToGrid(child);
-        }
-
-        // 2. Restore core desktop utilities when viewport has room, or move to popover on compact viewports
-        for (const id of CORE_DESKTOP_IDS) {
-          const el = document.getElementById(id);
-          if (!el) continue;
-          if (vw <= 960) {
-            moveToGrid(el);
-          } else {
-            restoreToActions(el);
-          }
-        }
-
-        // 3. Measure real horizontal fit and move overflowing desktop utilities if navbar still exceeds container
-        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
-        const maxAllowedRight = Math.min(vw - 8, navContainer.getBoundingClientRect().right - 12);
-        for (const id of demoteOrder) {
-          const actionsChildren = Array.from(navActions.children);
-          const childOverflows = actionsChildren.some((c) => {
-            if (c.hidden || c.offsetParent === null) return false;
-            return c.getBoundingClientRect().right > maxAllowedRight;
-          });
-          const navOverflow =
-            navContainer.scrollWidth > navContainer.clientWidth + 1 ||
-            navActions.scrollWidth > navActions.clientWidth + 1 ||
-            navActions.getBoundingClientRect().right > maxAllowedRight ||
-            childOverflows;
-          if (!navOverflow) break;
-          const el = document.getElementById(id);
-          if (el && el.parentElement === navActions) {
-            moveToGrid(el);
-          }
-        }
-
-        const count = grid.children.length;
-        if (badge) badge.textContent = String(count);
-        wrap.hidden = count === 0;
-      } finally {
-        isRelocating = false;
-      }
-    };
-
-    const scheduleRelocate = () => {
-      if (isRelocating || rafPending) return;
-      rafPending = true;
-      requestAnimationFrame(() => {
-        rafPending = false;
-        relocate();
-      });
-    };
-
-    const observer = new MutationObserver(() => {
-      if (!isRelocating) scheduleRelocate();
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.id = 'hub-settings-toggle';
+    trigger.textContent = 'Settings';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    actions.prepend(trigger);
+    trigger.addEventListener('click', () => {
+      dialog.showModal();
+      dialog.scrollTop = 0;
     });
-    observer.observe(navActions, { childList: true });
+    dialog.querySelector('header button').onclick = () => dialog.close();
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) {
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      }
+    });
 
-    window.addEventListener('resize', scheduleRelocate, { passive: true });
-    window.addEventListener('load', scheduleRelocate);
-    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
-      document.fonts.ready.then(scheduleRelocate);
+    function group(title) {
+      const section = document.createElement('section');
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      section.append(heading);
+      dialog.append(section);
+      return section;
     }
-    if (typeof ResizeObserver === 'function') {
-      new ResizeObserver(scheduleRelocate).observe(navContainer);
+    const appearance = group('Appearance');
+    const audio = group('Audio');
+    const access = group('Accessibility');
+    const shortcuts = group('Keyboard shortcuts');
+    const storage = group('Storage & backup');
+    const advanced = group('Advanced');
+    const library = group('My library');
+    const developers = document.createElement('details');
+    developers.innerHTML = '<summary>Developer tools</summary>';
+    dialog.append(developers);
+
+    function option(section, label, run) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => {
+        dialog.close();
+        run();
+      };
+      section.append(button);
     }
-    relocate();
+
+    const byId = id => document.getElementById(id);
+    const hub = !!byId('games-grid');
+    function hubAction(section, label, action, run) {
+      option(section, label, () => {
+        if (hub) run();
+        else location.assign('index.html?hubAction=' + action);
+      });
+    }
+    const recent = document.createElement('div');
+    recent.id = 'recently-played-mount';
+    if (hub) {
+      library.append(recent);
+      recent.addEventListener('click', event => {
+        if (event.target.closest('.btn-recent-play')) dialog.close();
+      }, true);
+    }
+    const links = document.querySelector('.nav-links');
+    if (links) {
+      const guide = links.querySelector('a[href*="CONTRIBUTING.md"]');
+      if (guide) developers.append(guide);
+      const libraryButton = document.createElement('button');
+      libraryButton.type = 'button';
+      libraryButton.className = 'nav-item hub-library';
+      libraryButton.textContent = 'My library';
+      libraryButton.setAttribute('aria-haspopup', 'dialog');
+      libraryButton.setAttribute('aria-controls', dialog.id);
+      libraryButton.onclick = () => {
+        dialog.showModal();
+        library.querySelector('button').focus();
+        library.scrollIntoView({ block: 'center' });
+      };
+      links.querySelector('a[href="index.html"]')?.after(libraryButton);
+    }
+    // Shortcuts and tool modals own focus after Settings closes.
+    dialog.addEventListener('cancel', event => event.stopPropagation());
+    const routes = {
+      themes: () => window.ArcadeThemeStudio?.openModal(),
+      favorites: () => {
+        document.querySelector('#category-pills [data-category="favorites"]')?.click();
+        byId('games')?.scrollIntoView();
+      },
+      playlists: () => byId('trigger-playlists-btn')?.click(),
+      marathon: () => byId('hero-marathon-btn')?.click()
+    };
+    hubAction(appearance, 'Theme Studio', 'themes', routes.themes);
+    hubAction(library, 'Favorites', 'favorites', routes.favorites);
+    hubAction(library, 'Playlists', 'playlists', routes.playlists);
+    hubAction(library, 'Survival Marathon', 'marathon', routes.marathon);
+    option(developers, 'Documentation', () => location.assign('docs.html'));
+    option(developers, 'Synth Studio', () => {
+      if (hub && byId('footer-synth-studio-btn')) byId('footer-synth-studio-btn').click();
+      else location.assign('index.html?open=synth-studio');
+    });
+    if (hub) {
+      const url = new URL(location.href);
+      const name = url.searchParams.get('hubAction');
+      if (Object.hasOwn(routes, name)) {
+        url.searchParams.delete('hubAction');
+        history.replaceState(history.state, '', url);
+        window.addEventListener('load', routes[name], { once: true });
+      }
+    }
+
+    if (window.SoundEngine) {
+      const engine = window.SoundEngine;
+      audio.insertAdjacentHTML('beforeend',
+        '<label><input type="checkbox"> Enable sound</label>' +
+        '<label>Volume <input type="range" min="0" max="100"></label>');
+      const [enabled, volume] = audio.querySelectorAll('input');
+      const sync = () => {
+        enabled.checked = engine.enabled;
+        volume.value = Math.round(engine.volume * 100);
+      };
+      enabled.onchange = () => engine.setMuted(!enabled.checked);
+      volume.oninput = () => engine.setVolume(Number(volume.value) / 100);
+      window.addEventListener('arcadeverse:sound-mode-changed', sync);
+      trigger.addEventListener('click', sync);
+      sync();
+    }
+
+    const categories = {
+      'theme-toggle-btn': [appearance, 'Toggle light or dark mode'],
+      'a11y-trigger-btn': [access, 'Accessibility preferences'],
+      'backup-restore-trigger-btn': [storage, 'Manage saves'],
+      'shortcuts-trigger-btn': [shortcuts, 'View shortcuts'],
+      'hardware-bridge-trigger-btn': [advanced, 'Hardware bridge']
+    };
+    const retained = new Set([trigger.id, 'mobile-menu-btn', 'hamburger-btn']);
+    function organize() {
+      for (const item of Array.from(actions.children)) {
+        if (retained.has(item.id) || !item.matches('button, a')) continue;
+        if (item.id === 'gamepad-indicator-btn') continue;
+        if (item.id === 'hero-marathon-btn' || item.id === 'theme-studio-trigger-btn') {
+          item.hidden = true;
+          continue;
+        }
+        const [section, label] = categories[item.id] ||
+          [developers, item.title || item.getAttribute('aria-label') || item.textContent.trim()];
+        if (!label) continue;
+        if (!item.textContent.trim()) {
+          const caption = document.createElement('span');
+          caption.textContent = label;
+          item.append(caption);
+        }
+        item.dataset.settingLabel = label;
+        item.addEventListener('click', () => dialog.close(), true);
+        section.append(item);
+      }
+    }
+    new MutationObserver(organize).observe(actions, {childList: true});
+    organize();
   }
 
   document.addEventListener('DOMContentLoaded', bindPageTransitionLoader);

@@ -39,6 +39,8 @@
   // Core modules are loaded from assets/ by the pages themselves. Keep this in
   // step with coreModules in scripts/contributor-overrides.json.
   const CORE_SKIP = new Set([
+    // Retired hub effects and duplicate launchers must also stay out of registry loads.
+    "theater-mode", "cursor-trails", "arcade-particles", "ambient-arcade-hall", "card-hover-sound", "roulette-picker", "catalog-filtered-random", "slot-reel",
     "app", "navbar", "leaderboard", "virtual-grid", "games-registry",
     "storage-manager", "arcadeverse-sdk", "mobile-dock", "sound-engine",
     "a11y-engine", "theme-studio", "theme-customizer", "embed-game",

@@ -198,34 +198,7 @@
      */
     updateUI() {
       if (typeof document === 'undefined') return;
-      // 1. Desktop Navbar Toggle Button
-      const navBtn = document.getElementById('global-sound-toggle-btn');
-      if (navBtn) {
-        navBtn.className = `sound-toggle-btn ${this.enabled ? 'sound-active' : 'sound-muted'}`;
-        const label = navBtn.querySelector('.sound-label');
-        if (label) label.textContent = this.enabled ? 'SFX ON' : 'SFX OFF';
-        const labelText = this.enabled ? 'Mute arcade UI audio' : 'Unmute arcade UI audio';
-        navBtn.setAttribute('aria-label', labelText);
-        navBtn.setAttribute('title', labelText);
-      }
-
-      // 2. Mobile Nav Drawer Toggle Item
-      const mobileBtn = document.getElementById('mobile-sound-toggle-btn');
-      if (mobileBtn) {
-        const mobileLabel = mobileBtn.querySelector('.mobile-sound-text');
-        if (mobileLabel) mobileLabel.textContent = this.enabled ? 'Sound SFX: ON' : 'Sound SFX: OFF';
-        const mobileIconWrap = mobileBtn.querySelector('.mobile-sound-icon-wrap');
-        if (mobileIconWrap) {
-          mobileIconWrap.innerHTML = this.enabled
-            ? '<i data-lucide="volume-2"></i>'
-            : '<i data-lucide="volume-x"></i>';
-        }
-        const mLabelText = this.enabled ? 'Mute arcade sound effects' : 'Unmute arcade sound effects';
-        mobileBtn.setAttribute('aria-label', mLabelText);
-        mobileBtn.setAttribute('title', mLabelText);
-      }
-
-      // 3. Game Modal Topbar Sound Button
+      // Shared Settings owns hub audio. Keep the in-game mute control local.
       const modalBtn = document.getElementById('modal-sound-btn');
       if (modalBtn) {
         const modalTitle = this.enabled ? 'Mute Game Audio (M)' : 'Unmute Game Audio (M)';
@@ -622,63 +595,6 @@
 
     renderControls() {
       if (typeof document === 'undefined') return;
-      // 1. Desktop Navbar Toggle Button
-      const container = document.querySelector('.nav-actions');
-      if (container && !document.getElementById('global-sound-toggle-btn')) {
-        const btn = document.createElement('button');
-        btn.id = 'global-sound-toggle-btn';
-        btn.className = `sound-toggle-btn ${this.enabled ? 'sound-active' : 'sound-muted'}`;
-        btn.type = 'button';
-        const labelText = this.enabled ? 'Mute arcade UI audio' : 'Unmute arcade UI audio';
-        btn.setAttribute('aria-label', labelText);
-        btn.setAttribute('title', labelText);
-        btn.innerHTML = `
-          <span class="eq-bars">
-            <span class="eq-bar bar-1"></span>
-            <span class="eq-bar bar-2"></span>
-            <span class="eq-bar bar-3"></span>
-          </span>
-          <span class="sound-label">${this.enabled ? 'SFX ON' : 'SFX OFF'}</span>
-        `;
-
-        btn.addEventListener('click', () => {
-          this.toggleMute();
-        });
-
-        container.prepend(btn);
-      }
-
-      // 2. Mobile Nav Drawer Toggle Item
-      const mobileDrawer = document.querySelector('.mobile-nav-content');
-      if (mobileDrawer && !document.getElementById('mobile-sound-toggle-btn')) {
-        const mobileBtn = document.createElement('button');
-        mobileBtn.id = 'mobile-sound-toggle-btn';
-        mobileBtn.className = 'mobile-nav-item sound-toggle-btn-mobile';
-        mobileBtn.type = 'button';
-        mobileBtn.style.cssText = 'width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem;';
-        const mLabelText = this.enabled ? 'Mute arcade sound effects' : 'Unmute arcade sound effects';
-        mobileBtn.setAttribute('aria-label', mLabelText);
-        mobileBtn.setAttribute('title', mLabelText);
-        mobileBtn.innerHTML = `
-          <span class="mobile-nav-icon mobile-sound-icon-wrap">
-            <i data-lucide="${this.enabled ? 'volume-2' : 'volume-x'}"></i>
-          </span>
-          <span class="mobile-sound-text">${this.enabled ? 'Sound SFX: ON' : 'Sound SFX: OFF'}</span>
-        `;
-        mobileBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          this.toggleMute();
-        });
-
-        const mobileThemeBtn = mobileDrawer.querySelector('.theme-toggle-btn');
-        if (mobileThemeBtn && mobileThemeBtn.parentNode === mobileDrawer) {
-          mobileDrawer.insertBefore(mobileBtn, mobileThemeBtn.nextSibling);
-        } else {
-          mobileDrawer.appendChild(mobileBtn);
-        }
-      }
-
-      // 3. Game Modal Sound Button (if present in markup)
       const modalBtn = document.getElementById('modal-sound-btn');
       if (modalBtn && !modalBtn.dataset.soundBound) {
         modalBtn.dataset.soundBound = 'true';
