@@ -1,0 +1,9 @@
+{
+  "title": "URL Query Step Trace Workbench",
+  "category": "Tools",
+  "description": "Step forward and backward through deterministic URL query transformation passes while keeping prior snapshots inspectable.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
