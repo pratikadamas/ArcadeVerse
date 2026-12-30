@@ -128,7 +128,7 @@
   <link rel="stylesheet" href="features/gist-cloud-sync_PratikGiri/feature.css">
   <link rel="stylesheet" href="features/playlist-share-engine_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/hardware-arcade-bridge_pratikadamas/feature.css">
-  <link rel="stylesheet" href="assets/css/marquee-header.css">
+  <!-- marquee-header removed -->
   <script>
     (function () {
       try {
@@ -147,6 +147,90 @@
   </script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
+  <style id="av-hero-contrast-fix">
+    .hero-section {
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(5, 8, 20, 0.62) 0%, rgba(5, 8, 20, 0.78) 70%, rgba(5, 8, 20, 0.86) 100%),
+        linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(5, 8, 20, 0.66) 50%, rgba(5, 8, 20, 0.82) 100%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+    .hero-section > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-section .hero-content {
+      background: rgba(5, 8, 20, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .hero-section h1,
+    .hero-section .hero-title,
+    .hero-section .hero-heading,
+    [data-theme="light"] .hero-section h1,
+    [data-theme="light"] .hero-section .hero-title,
+    [data-theme="solarized-light"] .hero-section h1,
+    [data-theme="solarized-light"] .hero-section .hero-title {
+      color: #f8fafc !important;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88);
+    }
+    .hero-section p,
+    .hero-section .hero-subtitle,
+    .hero-section .hero-desc,
+    [data-theme="light"] .hero-section p,
+    [data-theme="light"] .hero-section .hero-subtitle,
+    [data-theme="solarized-light"] .hero-section p,
+    [data-theme="solarized-light"] .hero-section .hero-subtitle {
+      color: #e2e8f0 !important;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+    }
+    .hero-section .btn:not(.btn-primary),
+    .hero-section a.btn:not(.btn-primary) {
+      background: rgba(10, 15, 30, 0.82) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      color: #f8fafc !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+    .hero-section .btn:not(.btn-primary):hover,
+    .hero-section a.btn:not(.btn-primary):hover {
+      background: rgba(20, 28, 52, 0.92) !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+    }
+    .hero-section .btn-primary {
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+    }
+    .hero-section .hero-stats,
+    .hero-section .stats-grid,
+    .hero-section .stats-card {
+      background: rgba(5, 8, 20, 0.78) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 14px;
+      color: #f8fafc !important;
+    }
+    .hero-section .hero-stats *,
+    .hero-section .stats-grid *,
+    .hero-section .stats-card * {
+      color: #f8fafc;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    }
+  </style>
 </head>
 
 <body>
@@ -275,7 +359,7 @@
 
   <!-- Hero Section -->
   <main id="main-content" tabindex="-1">
-    <section class="hero-section">
+    <section class="hero-section" style="width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); min-height: clamp(340px, 56.25vw, 760px); background: linear-gradient(180deg, rgba(7,10,16,0.35) 0%, rgba(7,10,16,0.62) 100%), url('assets/img/hero-arcadeverse-banner.webp') center center / contain no-repeat #070a10; border-radius: 0; position: relative; overflow: hidden;">
       <div class="hero-content">
         <div class="hero-badge">
           <span class="pulse-dot"></span> NSOC Winter Edition 2026 • Community Gaming Project
@@ -835,8 +919,8 @@
   <script src="features/dev-asset-auditor_divyanshAgarwal123/feature.js"></script>
   <script src="features/storage-inspector-lab_divyanshAgarwal123/feature.js"></script>
   <script src="assets/js/storage-manager.js"></script>
-  <script src="features/arcade-token-dispenser_divyanshAgarwal123/feature.js"></script>
-  <script src="features/arcade-ticket-dispenser_divyanshAgarwal123/feature.js"></script>
+  <!-- arcade-token-dispenser removed -->
+  <!-- arcade-ticket-dispenser removed -->
   <script src="assets/js/virtual-grid.js"></script>
   <script src="features/difficulty-filter_pratikadamas/feature.js"></script>
   <script src="features/catalog-duration-sort_chanchall26/feature.js"></script>
@@ -910,7 +994,7 @@
   <script src="assets/js/arcade-punchcard.js"></script>
   <script src="features/card-quickpeek_KhushiShah/feature.js"></script>
   <script src="features/theater-mode_KhushiShah/feature.js"></script>
-  <script src="assets/js/marquee-header.js"></script>
+  <!-- marquee-header.js removed -->
   <script src="features/arcade-particles_Babin123456/feature.js"></script>
   <script src="features/cursor-trails_SumitTiwari/feature.js"></script>
   <script>
