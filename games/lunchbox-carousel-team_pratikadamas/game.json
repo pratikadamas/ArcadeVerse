@@ -1,0 +1,14 @@
+{
+  "title": "Lunchbox Carousel Team",
+  "category": "Puzzle",
+  "lucideIcon": "utensils",
+  "description": "Partners load separate carousel faces whose alignment creates a shared packed order.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "puzzle", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}

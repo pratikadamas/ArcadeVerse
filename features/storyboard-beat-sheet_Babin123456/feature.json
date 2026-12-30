@@ -1,0 +1,14 @@
+{
+  "name": "Storyboard Beat Sheet",
+  "slug": "storyboard-beat-sheet",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Storyboard Beat Sheet.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

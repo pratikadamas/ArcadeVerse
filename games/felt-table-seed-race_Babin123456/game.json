@@ -1,0 +1,22 @@
+{
+  "id": "felt-table-seed-race_Babin123456",
+  "title": "Felt Table Seed Race",
+  "description": "Felt Table Seed Race - Vanilla HTML5/CSS3/JS Canvas game for ArcadeVerse",
+  "category": "racing",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "racing",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

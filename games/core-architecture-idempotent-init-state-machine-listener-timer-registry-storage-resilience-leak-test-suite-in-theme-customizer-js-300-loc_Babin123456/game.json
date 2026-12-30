@@ -1,0 +1,19 @@
+{
+  "title": "[Core/Architecture]: Idempotent Init State Machine, Listener/Timer Registry, Storage Resilience & Leak Test Suite in theme-customizer.js (300+ LOC)",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Core/Architecture]: Idempotent Init State Machine, Listener/Timer Registry, Storage Resilience & Leak Test Suite in theme-customizer.js (300+ LOC).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

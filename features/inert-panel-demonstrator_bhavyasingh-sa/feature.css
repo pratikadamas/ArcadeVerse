@@ -1,0 +1,162 @@
+body.ipd-demo {
+  margin: 0;
+  background: #0b1120;
+  color: #e2e8f0;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body.ipd-demo main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.ipd-root h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.ipd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ipd-button,
+.ipd-control {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: inherit;
+  font: inherit;
+}
+
+.ipd-button,
+button.ipd-control {
+  cursor: pointer;
+}
+
+.ipd-toggle[aria-pressed="true"] {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #0f172a;
+}
+
+.ipd-button:focus-visible,
+.ipd-control:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.ipd-stage,
+.ipd-result {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.ipd-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ipd-panel {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.ipd-panel-title {
+  flex-basis: 100%;
+}
+
+.ipd-panel[inert] {
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.ipd-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 180px;
+  gap: 4px;
+}
+
+.ipd-field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ipd-order,
+.ipd-log {
+  margin: 0;
+  padding-left: 24px;
+  overflow-wrap: anywhere;
+}
+
+.ipd-log {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+[data-theme="light"] body.ipd-demo,
+[data-theme="light"] .ipd-panel {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+[data-theme="light"] .ipd-button,
+[data-theme="light"] .ipd-control {
+  background: #ffffff;
+  border-color: #64748b;
+}
+
+[data-theme="light"] .ipd-toggle[aria-pressed="true"] {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+[data-theme="light"] .ipd-button:focus-visible,
+[data-theme="light"] .ipd-control:focus-visible {
+  outline-color: #0369a1;
+}
+
+[data-theme="light"] .ipd-stage,
+[data-theme="light"] .ipd-result,
+[data-theme="light"] .ipd-panel {
+  border-color: #94a3b8;
+}
+
+@media (forced-colors: active) {
+  .ipd-toggle[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .ipd-panel[inert] {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ipd-root * {
+    transition: none;
+    animation: none;
+  }
+}

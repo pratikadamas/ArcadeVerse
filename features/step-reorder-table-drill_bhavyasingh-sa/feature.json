@@ -1,0 +1,9 @@
+{
+  "title": "Step Reorder Table Drill",
+  "category": "A11y",
+  "description": "Move table rows by keyboard and see which focus and announcement changes are appropriate after each move.",
+  "author": "bhavyasingh-sa",
+  "github": "bhavyasingh-sa",
+  "target": "hub",
+  "enabled": true
+}

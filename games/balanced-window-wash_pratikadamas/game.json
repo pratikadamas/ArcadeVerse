@@ -1,0 +1,20 @@
+{
+  "title": "Balanced Window Wash",
+  "category": "Arcade",
+  "lucideIcon": "sparkles",
+  "description": "Two players control the two ends of a lifting platform and clean marked window sections while keeping the rig balanced.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "co-op",
+    "two-player",
+    "arcade",
+    "physics"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}

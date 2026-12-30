@@ -1,0 +1,14 @@
+{
+  "name": "Date-Only Storage Classroom",
+  "slug": "date-only-storage-classroom",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Date-Only Storage Classroom.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

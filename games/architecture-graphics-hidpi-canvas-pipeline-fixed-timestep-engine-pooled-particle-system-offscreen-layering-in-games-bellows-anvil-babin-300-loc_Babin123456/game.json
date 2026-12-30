@@ -1,0 +1,19 @@
+{
+  "title": "[Architecture/Graphics]: HiDPI Canvas Pipeline, Fixed-Timestep Engine, Pooled Particle System & Offscreen Layering in games/bellows-anvil_babin (300+ LOC)",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Architecture/Graphics]: HiDPI Canvas Pipeline, Fixed-Timestep Engine, Pooled Particle System & Offscreen Layering in games/bellows-anvil_babin (300+ LOC).",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

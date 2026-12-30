@@ -225,11 +225,20 @@
         let matchedGameId = null;
         let matchedGameTitle = null;
 
-        // 1. Direct registry ID match
-        for (let g = 0; g < registry.length; g++) {
-          const game = registry[g];
-          if (key.includes(game.id) || key.startsWith(game.id)) {
-            matchedGameId = game.id;
+        // 1. Boundary-aware registry ID match (longest ID first, #6424)
+        const sortedRegistry = registry.slice().sort((a, b) => String((b && b.id) || '').length - String((a && a.id) || '').length);
+        for (let g = 0; g < sortedRegistry.length; g++) {
+          const game = sortedRegistry[g];
+          if (!game || !game.id) continue;
+          const gid = String(game.id);
+          if (
+            key === gid ||
+            key.startsWith('av_' + gid + '_') ||
+            key.startsWith('arcadeverse_' + gid + '_') ||
+            key.startsWith(gid + '_') ||
+            key.startsWith(gid + ':')
+          ) {
+            matchedGameId = gid;
             matchedGameTitle = game.title;
             break;
           }
@@ -362,17 +371,78 @@
 
   window.renderStorageTable = renderStorageTable;
 
-  // Export All Saves to JSON
-  function exportAllSaves() {
-    const data = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key) {
-        data[key] = localStorage.getItem(key);
+  // Namespace filter and secret exclusion for safe exports (#6424)
+  const SECRET_KEY_PATTERN = /(token|pat|secret|password|auth|credential|api[_-]?key)/i;
+  function isExportableArcadeKey(key) {
+    if (!key || typeof key !== 'string') return false;
+    if (SECRET_KEY_PATTERN.test(key)) return false;
+    if (key.startsWith('av_') || key.startsWith('arcadeverse_') || key.startsWith('arcadeverse:')) return true;
+    for (let i = 0; i < GAME_STORAGE_PREFIXES.length; i++) {
+      if (key.startsWith(GAME_STORAGE_PREFIXES[i])) return true;
+    }
+    return false;
+  }
+
+  function buildExportEnvelope(storageRef) {
+    const ls = storageRef || localStorage;
+    const entries = {};
+    for (let i = 0; i < ls.length; i++) {
+      const key = ls.key(i);
+      if (isExportableArcadeKey(key)) {
+        entries[key] = ls.getItem(key);
       }
     }
+    return {
+      format: 'arcadeverse-backup',
+      schemaVersion: 2,
+      exportedAt: new Date().toISOString(),
+      entryCount: Object.keys(entries).length,
+      entries: entries
+    };
+  }
 
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  function applyImportWithDifferentialRollback(ls, dataToApply) {
+    const undoLog = [];
+    let appliedCount = 0;
+    try {
+      const keys = Object.keys(dataToApply);
+      for (let i = 0; i < keys.length; i++) {
+        const targetKey = keys[i];
+        const prevVal = ls.getItem(targetKey);
+        const hadKey = prevVal !== null;
+        ls.setItem(targetKey, dataToApply[targetKey]);
+        undoLog.push({ key: targetKey, hadKey, prevVal });
+        appliedCount++;
+      }
+      return { ok: true, appliedCount };
+    } catch (txErr) {
+      for (let i = undoLog.length - 1; i >= 0; i--) {
+        const rec = undoLog[i];
+        try {
+          if (rec.hadKey) ls.setItem(rec.key, rec.prevVal);
+          else ls.removeItem(rec.key);
+        } catch (_) {}
+      }
+      return { ok: false, error: txErr, appliedCount: 0 };
+    }
+  }
+
+  function matchGameKeyBoundary(key, gameId) {
+    if (!key || !gameId) return false;
+    const gid = String(gameId);
+    return (
+      key === gid ||
+      key.startsWith('av_' + gid + '_') ||
+      key.startsWith('arcadeverse_' + gid + '_') ||
+      key.startsWith(gid + '_') ||
+      key.startsWith(gid + ':')
+    );
+  }
+
+  // Export All Saves to versioned, namespace-filtered JSON envelope
+  function exportAllSaves() {
+    const envelope = buildExportEnvelope(localStorage);
+    const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -486,58 +556,33 @@
       try {
         parsed = JSON.parse(rawText);
       } catch (parseErr) {
-        console.warn('[ArcadeStorageManager] JSON parse failed, attempting heuristic cleanup...', parseErr);
-        // Attempt basic heuristic recovery for trailing commas or single quotes
-        try {
-          const cleanedText = rawText
-            .replace(/,\s*([}\]])/g, '$1') // remove trailing commas
-            .replace(/'/g, '"');          // replace single quotes
-          parsed = JSON.parse(cleanedText);
-          showStorageBanner('Recovered corrupted JSON syntax (repaired trailing commas/quotes).', 'warning');
-        } catch (recoveryErr) {
-          showStorageBanner('Corrupted JSON file: ' + (recoveryErr.message || 'Parse error') + '. Import aborted safely.', 'error');
-          return;
-        }
+        console.warn('[ArcadeStorageManager] JSON parse failed:', parseErr);
+        showStorageBanner('Invalid JSON backup file: ' + (parseErr.message || 'Parse error') + '. Import aborted safely.', 'error');
+        return;
       }
 
+      // Unwrap versioned v2 envelope or accept legacy flat v1 object
+      const payloadToValidate =
+        parsed && parsed.format === 'arcadeverse-backup' && parsed.entries && typeof parsed.entries === 'object'
+          ? parsed.entries
+          : parsed;
+
       // Step 2: Validate against Schema
-      const validation = validateBackupPayload(parsed);
+      const validation = validateBackupPayload(payloadToValidate);
       if (!validation.isValid) {
         showStorageBanner('Validation Error: ' + validation.error, 'error');
         return;
       }
 
-      // Step 3: Atomic Transaction with Rollback Snapshot
-      const rollbackSnapshot = {};
-      try {
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k) rollbackSnapshot[k] = localStorage.getItem(k);
-        }
-
-        const dataToApply = validation.sanitized;
-        let appliedCount = 0;
-
-        for (const targetKey of Object.keys(dataToApply)) {
-          localStorage.setItem(targetKey, dataToApply[targetKey]);
-          appliedCount++;
-        }
-
+      // Step 3: Atomic Differential Rollback (never calls localStorage.clear(), #6424)
+      const result = applyImportWithDifferentialRollback(localStorage, validation.sanitized);
+      if (result.ok) {
         renderStorageTable();
-        showStorageBanner('Backup restored successfully! ' + appliedCount + ' keys committed atomically.', 'success');
-      } catch (txErr) {
-        console.error('[ArcadeStorageManager] Write transaction failed, initiating atomic rollback...', txErr);
-        // Rollback to prior clean state
-        try {
-          localStorage.clear();
-          Object.keys(rollbackSnapshot).forEach(k => {
-            localStorage.setItem(k, rollbackSnapshot[k]);
-          });
-          renderStorageTable();
-          showStorageBanner('Quota or Write error during import: ' + (txErr.message || 'Write failure') + '. All settings rolled back to previous state.', 'error');
-        } catch (rollbackErr) {
-          console.error('[ArcadeStorageManager] Critical: Rollback failed!', rollbackErr);
-        }
+        showStorageBanner('Backup restored successfully! ' + result.appliedCount + ' keys committed atomically.', 'success');
+      } else {
+        console.error('[ArcadeStorageManager] Write transaction failed, rolled back touched keys:', result.error);
+        renderStorageTable();
+        showStorageBanner('Quota or Write error during import: ' + ((result.error && result.error.message) || 'Write failure') + '. All touched keys rolled back safely.', 'error');
       }
     };
 
@@ -548,6 +593,13 @@
     reader.readAsText(file);
     e.target.value = ''; // Reset input
   }
+
+  window.ArcadeStorageManagerHelpers = {
+    isExportableArcadeKey,
+    buildExportEnvelope,
+    applyImportWithDifferentialRollback,
+    matchGameKeyBoundary
+  };
 
   function openStorageModal() {
     if (!storageModal) createModalDOM();

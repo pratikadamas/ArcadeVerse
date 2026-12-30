@@ -1,0 +1,14 @@
+{
+  "title": "Parallel Fold Race",
+  "category": "Puzzle",
+  "lucideIcon": "layers",
+  "description": "Two partners fold mirrored paper paths into a shared stencil with a single combined move budget.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "symmetry", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}

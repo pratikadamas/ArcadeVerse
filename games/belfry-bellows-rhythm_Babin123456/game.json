@@ -1,0 +1,19 @@
+{
+  "title": "Belfry Bellows Rhythm",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Pump paired air chambers in tempo to hold forge heat inside the target band.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

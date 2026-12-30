@@ -1,0 +1,21 @@
+{
+  "title": "Alphabet Receipt Swap",
+  "category": "Puzzle",
+  "lucideIcon": "receipt-text",
+  "description": "Decode two connected encrypted shopping receipts by discovering alphabet substitutions and recovering hidden quantities.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "puzzle",
+    "word",
+    "logic",
+    "receipt",
+    "NSOC26"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-27"
+}
+

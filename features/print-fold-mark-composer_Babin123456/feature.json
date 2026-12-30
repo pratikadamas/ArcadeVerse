@@ -1,0 +1,14 @@
+{
+  "name": "Print Fold Mark Composer",
+  "slug": "print-fold-mark-composer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Print Fold Mark Composer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

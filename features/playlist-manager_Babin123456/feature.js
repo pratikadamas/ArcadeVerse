@@ -21,6 +21,7 @@
     }
 
     loadPlaylists() {
+      if (typeof localStorage === 'undefined') return [];
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -230,6 +231,7 @@
     }
 
     initEvents() {
+      if (typeof document === 'undefined') return;
       document.addEventListener('DOMContentLoaded', () => {
         this.renderDrawerUI();
       });
@@ -546,7 +548,15 @@
     }
   }
 
-  window.ArcadePlaylists = new PlaylistManager();
+  if (typeof window !== 'undefined') {
+    window.ArcadePlaylists = new PlaylistManager();
+  }
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {
+      PlaylistManager: PlaylistManager,
+      instance: new PlaylistManager()
+    };
+  }
 })();
 
 /* Issue #4521: Polish Playlist Drawer & Shareable Links UI */

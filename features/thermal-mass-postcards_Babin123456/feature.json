@@ -1,0 +1,14 @@
+{
+  "name": "Thermal Mass Postcards",
+  "slug": "thermal-mass-postcards",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Thermal Mass Postcards.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Battery-Free Pulley Counter",
+  "slug": "battery-free-pulley-counter",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Battery-Free Pulley Counter.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

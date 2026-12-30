@@ -1,0 +1,19 @@
+{
+  "title": "[Architecture/A11y]: Full WCAG 2.2 AA Module Overhaul (Keyboard Engine, Forced-Colors & Reduced-Motion Audit) — prefers-reduced-motion in Solarized Cyber Theme & Undo Toast Guard (300+ LOC)",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Original puzzle game: [Architecture/A11y]: Full WCAG 2.2 AA Module Overhaul (Keyboard Engine, Forced-Colors & Reduced-Motion Audit) — prefers-reduced-motion in Solarized Cyber Theme & Undo Toast Guard",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

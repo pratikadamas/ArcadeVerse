@@ -33,3 +33,40 @@ body { background: var(--bg); color: var(--text); font-family: system-ui, sans-s
 .modal-body { font-size: 0.92rem; line-height: 1.55; color: var(--muted); display: flex; flex-direction: column; gap: 10px; }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+/* Session UX: focus, dialogs, HUD states and onboarding legend */
+:focus-visible { outline: 3px solid #f8fafc; outline-offset: 2px; }
+.btn:focus-visible { outline-color: var(--accent); }
+.hud { flex-wrap: wrap; gap: 8px 16px; }
+.actions { flex-wrap: wrap; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; }
+svg[hidden] { display: none; }
+.status-banner.warn { border-color: #f59e0b; color: #fde68a; }
+.modal { z-index: 10; overflow-y: auto; }
+.modal[hidden] { display: none; }
+.modal-top { z-index: 20; }
+.modal-box { max-height: 100%; overflow-y: auto; }
+.modal-box h2 { font-size: 1.1rem; margin-bottom: 8px; }
+.help-box { max-width: 600px; }
+.lede { font-size: 0.9rem; line-height: 1.5; color: #cbd5e1; margin-bottom: 10px; }
+.stats-line { font-size: 0.78rem; line-height: 1.5; color: var(--muted); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.legend { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.legend caption { text-align: left; font-weight: 700; color: var(--muted); text-transform: uppercase; padding-bottom: 6px; }
+.legend th, .legend td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--border); color: #cbd5e1; vertical-align: top; }
+.legend thead th { color: var(--muted); font-size: 0.72rem; }
+.legend tbody th { color: var(--text); font-weight: 600; }
+kbd { font-family: inherit; font-size: 0.72rem; font-weight: 700; padding: 1px 6px; border: 1px solid #475569; border-bottom-width: 2px; border-radius: 4px; background: #1e293b; color: var(--text); }
+.note { font-size: 0.8rem; color: var(--muted); }
+[inert] { pointer-events: none; }
+@media (max-width: 700px) {
+  .topbar { justify-content: center; }
+  .hud { justify-content: center; }
+  .actions { justify-content: center; }
+  .btn { min-height: 44px; }
+  .icon-btn { min-width: 44px; }
+  .legend th, .legend td { padding: 5px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "State Machine History Stack Explorer",
+  "slug": "state-machine-history-stack-explorer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for State Machine History Stack Explorer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

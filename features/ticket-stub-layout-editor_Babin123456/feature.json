@@ -1,0 +1,14 @@
+{
+  "name": "Ticket Stub Layout Editor",
+  "slug": "ticket-stub-layout-editor",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Ticket Stub Layout Editor.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -98,5 +98,25 @@
     "pratikgiri585@gmail.com": "pratikadamas",
     "sarbajitsengupta1712@gmail.com": "sarbajit-sengupta",
     "73594751+sarbajit-sengupta@users.noreply.github.com": "sarbajit-sengupta"
-  }
+  },
+  "coreModules": [
+    {"slug": "app", "title": "App", "author": "Debasmita Bose", "github": "DebasmitaBose0"},
+    {"slug": "navbar", "title": "Navbar", "author": "hrshjswniii", "github": "hrshjswniii"},
+    {"slug": "leaderboard", "title": "Leaderboard", "author": "Debasmita Bose", "github": "DebasmitaBose0"},
+    {"slug": "virtual-grid", "title": "Virtual Grid", "author": "Sumit Tiwari", "github": "SumitTiwari"},
+    {"slug": "games-registry", "title": "Games Registry", "author": "Debasmita Bose", "github": "DebasmitaBose0"},
+    {"slug": "storage-manager", "title": "Storage Manager", "author": "Babin123456", "github": "Babin123456"},
+    {"slug": "arcadeverse-sdk", "title": "Arcadeverse Sdk", "author": "Babin123456", "github": "Babin123456"},
+    {"slug": "mobile-dock", "title": "Mobile Dock", "author": "khushishah0307", "github": "khushishah0307"},
+    {"slug": "sound-engine", "title": "Sound Engine", "author": "Babin123456", "github": "Babin123456"},
+    {"slug": "a11y-engine", "title": "A11y Engine", "author": "Babin123456", "github": "Babin123456"},
+    {"slug": "theme-studio", "title": "Theme Studio", "author": "Pratik Giri", "github": "PratikGiri"},
+    {"slug": "theme-customizer", "title": "Theme Customizer", "author": "Sumit Tiwari", "github": "SumitTiwari"},
+    {"slug": "embed-game", "title": "Embed Game", "author": "Chanchal Gupta", "github": "chanchall26"},
+    {"slug": "pwa-cache-prewarmer", "title": "Pwa Cache Prewarmer", "author": "hrshjswniii", "github": "hrshjswniii"},
+    {"slug": "network-detector", "title": "Network Detector", "author": "Babin123456", "github": "Babin123456"},
+    {"slug": "daily-challenge", "title": "Daily Challenge", "author": "Babin123456", "github": "Babin123456"},
+    {"slug": "marquee-header", "title": "Marquee Header", "author": "Sumit Tiwari", "github": "SumitTiwari"},
+    {"slug": "card-flip-manual", "title": "Card Flip Manual", "author": "Pratik Giri", "github": "PratikGiri"}
+  ]
 }

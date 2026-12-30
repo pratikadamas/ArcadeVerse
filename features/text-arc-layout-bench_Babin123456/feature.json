@@ -1,0 +1,14 @@
+{
+  "name": "Text Arc Layout Bench",
+  "slug": "text-arc-layout-bench",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Text Arc Layout Bench.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

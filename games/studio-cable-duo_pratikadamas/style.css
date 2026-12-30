@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0b1120;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.scd-shell {
+  width: 100%;
+  max-width: 820px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scd-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.scd-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scd-brand h1 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.scd-icon {
+  width: 22px;
+  height: 22px;
+  color: #f472b6;
+}
+
+.scd-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scd-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1e293b;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.scd-stat strong {
+  font-size: 14px;
+  color: #f472b6;
+  font-variant-numeric: tabular-nums;
+}
+
+.scd-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.scd-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scd-btn:hover,
+.scd-btn:focus-visible {
+  border-color: #f472b6;
+  outline: none;
+}
+
+.scd-btn-primary {
+  background: #db2777;
+  border-color: #f472b6;
+  color: #ffffff;
+}
+
+.scd-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#scd-canvas {
+  width: 100%;
+  height: auto;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  display: block;
+}
+
+.scd-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.scd-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.scd-modal[hidden] {
+  display: none;
+}
+
+.scd-modal-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 18px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.scd-modal-card ul {
+  padding-left: 18px;
+}
+
+kbd {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+}

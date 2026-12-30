@@ -1,0 +1,34 @@
+:root {
+  --a11y-ring-color: #38bdf8;
+  --a11y-ring-halo: #0f172a;
+  --a11y-ring-width: 3px;
+  --a11y-ring-offset: 2px;
+}
+
+[data-theme="light"] {
+  --a11y-ring-color: #0284c7;
+  --a11y-ring-halo: #ffffff;
+}
+
+html.a11y-focus-guard.a11y-keyboard-modality :focus-visible,
+html.a11y-focus-guard.a11y-keyboard-modality button:focus,
+html.a11y-focus-guard.a11y-keyboard-modality a:focus,
+html.a11y-focus-guard.a11y-keyboard-modality input:focus,
+html.a11y-focus-guard.a11y-keyboard-modality select:focus {
+  outline: var(--a11y-ring-width) solid var(--a11y-ring-color);
+  outline-offset: var(--a11y-ring-offset);
+  box-shadow: 0 0 0 2px var(--a11y-ring-halo);
+}
+
+@media (forced-colors: active) {
+  html.a11y-focus-guard.a11y-keyboard-modality :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.a11y-focus-guard * {
+    scroll-behavior: auto;
+  }
+}

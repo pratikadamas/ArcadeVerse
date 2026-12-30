@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twin Ramp Catch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="trc-shell">
+    <header class="trc-hud">
+      <div class="trc-brand">
+        <svg class="trc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 17l9-10 9 10"></path>
+          <rect x="6" y="17" width="12" height="4" rx="1"></rect>
+        </svg>
+        <h1>Twin Ramp Catch</h1>
+      </div>
+      <div class="trc-stats">
+        <div class="trc-stat"><span>Shared Score</span><strong id="trc-score">0</strong></div>
+        <div class="trc-stat"><span>Level</span><strong id="trc-level">1</strong></div>
+        <div class="trc-stat"><span>Lives</span><strong id="trc-lives">3</strong></div>
+        <div class="trc-stat"><span>Ramp</span><strong id="trc-angle">25 deg</strong></div>
+      </div>
+      <div class="trc-actions">
+        <button type="button" id="trc-pause-btn" class="trc-btn">Pause</button>
+        <button type="button" id="trc-restart-btn" class="trc-btn">Restart</button>
+        <button type="button" id="trc-help-btn" class="trc-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="trc-stage-wrap">
+      <canvas id="trc-canvas" width="760" height="420" aria-label="Twin Ramp Catch arena"></canvas>
+      <div class="trc-touch-bar">
+        <div class="trc-pad">
+          <span>P1 Ramp Aim (W / S)</span>
+          <div class="trc-pad-btns">
+            <button type="button" class="trc-btn" data-p="1" data-dir="1">Aim Up</button>
+            <button type="button" class="trc-btn" data-p="1" data-dir="-1">Aim Down</button>
+          </div>
+        </div>
+        <div class="trc-pad">
+          <span>P2 Catcher (Left / Right)</span>
+          <div class="trc-pad-btns">
+            <button type="button" class="trc-btn" data-p="2" data-dir="-1">Move Left</button>
+            <button type="button" class="trc-btn" data-p="2" data-dir="1">Move Right</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="trc-modal" class="trc-modal" role="dialog" aria-modal="true" aria-labelledby="trc-modal-title" hidden>
+      <div class="trc-modal-card">
+        <h2 id="trc-modal-title">How to Play</h2>
+        <p>Coordinate as a team! Player 1 aims the launch ramp, and Player 2 moves the catcher cart without access to ramp controls.</p>
+        <ul>
+          <li><strong>Player 1 (Ramp):</strong> Press <kbd>W</kbd> / <kbd>S</kbd> to tilt the launch ramp angle.</li>
+          <li><strong>Player 2 (Catcher):</strong> Press <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> to slide the catcher cart.</li>
+          <li><strong>Scoring:</strong> Every caught parcel advances the shared score for both players!</li>
+        </ul>
+        <button type="button" id="trc-close-help" class="trc-btn trc-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

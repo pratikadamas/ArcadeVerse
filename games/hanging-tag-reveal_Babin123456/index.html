@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanging Tag Reveal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+        </svg>
+        <div>
+          <h1>Hanging Tag Reveal</h1>
+          <p class="subtitle">Rack <span id="round-num">1</span> &middot; Score <span id="score-val">0</span></p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="pill">Phase: <strong id="phase-label">Memorize</strong></div>
+        <div class="pill">Clips: <strong id="clip-count">6</strong></div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-help" class="btn ghost" type="button">How to Play</button>
+        <button id="btn-pause" class="btn ghost" type="button">Pause</button>
+        <button id="btn-restart" class="btn ghost" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="rack-wrap">
+      <section class="status-bar">
+        <p id="status-msg">Memorize the label on each numbered clip. Duplicate textures remain distinguishable by clip position.</p>
+        <div class="status-actions">
+          <button id="btn-hide" class="btn primary" type="button">Hide Labels (Enter)</button>
+          <button id="btn-check" class="btn primary hidden" type="button">Verify Tags (Enter)</button>
+          <button id="btn-next" class="btn success hidden" type="button">Next Rack</button>
+        </div>
+      </section>
+
+      <div class="rail-bar" aria-hidden="true"></div>
+      <section id="tags-rail" class="tags-rail" aria-label="Hanging tags on rail"></section>
+
+      <section class="tray-card">
+        <h2>Label Tray</h2>
+        <div id="label-tray" class="label-tray"></div>
+        <p class="hint">Keys: <strong>1-6</strong> select clip position, <strong>Left/Right</strong> move selection, <strong>Enter</strong> advance/verify, <strong>P</strong> pause, <strong>R</strong> restart, <strong>H</strong> help.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="pause-overlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Paused</h2>
+      <p>The hanging rack is still until you resume.</p>
+      <button id="btn-resume" class="btn primary" type="button">Resume</button>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play</h2>
+        <button id="btn-close-help" class="btn ghost small" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Goal:</strong> Study the labels hanging from each numbered clip, then hide the labels and reconstruct every clip from its <strong>paper texture</strong> and <strong>clip position</strong>.</p>
+        <ul>
+          <li><strong>Shared Textures:</strong> Two different labels often share the exact same texture pattern — pay close attention to which <strong>Clip #</strong> holds each label.</li>
+          <li><strong>Controls:</strong> Select a clip (click or press <strong>1-6</strong>), then click a label from the tray to pin it on that clip.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

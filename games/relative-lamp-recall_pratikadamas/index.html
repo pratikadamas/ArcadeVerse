@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relative Lamp Recall</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18 H15 M10 21 H14 M12 3 A6 6 0 0 0 8 13.5 C8.5 14 9 15 9 16 H15 C15 15 15.5 14 16 13.5 A6 6 0 0 0 12 3 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <h1>Relative Lamp Recall</h1>
+          <p class="subtitle">Track lamps relative to the entrance door</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Room</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives">3</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Rotation</span>
+          <strong id="hud-rotation">0 deg</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="room-panel" aria-label="Room floorplan">
+        <div class="board-header">
+          <span id="phase-prompt" class="phase-prompt">Study the lit lamps relative to the Entrance...</span>
+          <span id="timer-readout" class="timer-readout">3.5s</span>
+        </div>
+
+        <div class="room-shell">
+          <div id="door-top" class="door-marker door-top" hidden>ENTRANCE</div>
+          <div class="room-middle">
+            <div id="door-left" class="door-marker door-left" hidden>ENTRANCE</div>
+            <div id="lamp-grid" class="lamp-grid"></div>
+            <div id="door-right" class="door-marker door-right" hidden>ENTRANCE</div>
+          </div>
+          <div id="door-bottom" class="door-marker door-bottom">ENTRANCE</div>
+        </div>
+
+        <div class="board-footer">
+          <span id="step-readout" class="step-readout">Lamp 0 / 0</span>
+          <span id="feedback-text" class="feedback-text" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Relative Lamp Recall</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Memorize which lamps light up in order, anchored to the <strong>ENTRANCE</strong> door.</p>
+        <ul>
+          <li><strong>Room Rotation:</strong> When the recall phase starts, the entire room (including the Entrance) rotates 90, 180, or 270 degrees.</li>
+          <li><strong>Relative Identity:</strong> A lamp's position relative to the Entrance stays the same even when the page orientation changes.</li>
+          <li><strong>Controls:</strong> Click the lamps in order, or use <code>Arrow Keys</code> + <code>Enter</code> / <code>Space</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

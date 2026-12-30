@@ -1,0 +1,14 @@
+{
+  "name": "Furniture Clearance Triangle",
+  "slug": "furniture-clearance-triangle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Furniture Clearance Triangle.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

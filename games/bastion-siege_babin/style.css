@@ -146,6 +146,13 @@ body {
   height: 100%;
   display: block;
   cursor: crosshair;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-canvas:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: -2px;
 }
 
 .modal-overlay {
@@ -236,4 +243,15 @@ body {
   background: #ea580c;
   color: #ffffff;
   border-color: #f97316;
+}
+
+/* Motion safety: no transitions when the player asks for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

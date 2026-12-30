@@ -1,0 +1,14 @@
+{
+  "name": "Box Model Snap Grid Visualizer",
+  "slug": "box-model-snap-grid-visualizer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Box Model Snap Grid Visualizer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}
