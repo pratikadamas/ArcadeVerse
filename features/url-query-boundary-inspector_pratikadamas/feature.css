@@ -1,0 +1,96 @@
+.uqbi-card {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme="light"] .uqbi-card {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.uqbi-card[data-status="boundary"] {
+  border-color: #38bdf8;
+}
+
+.uqbi-card[data-status="valid"] {
+  border-color: #34d399;
+}
+
+.uqbi-card[data-status="clamped"] {
+  border-color: #f59e0b;
+}
+
+.uqbi-card[data-status="rejected"] {
+  border-color: #f87171;
+}
+
+.uqbi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.uqbi-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.uqbi-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.uqbi-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+.uqbi-fields input,
+.uqbi-fields select,
+.uqbi-reset {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+[data-theme="light"] .uqbi-fields input,
+[data-theme="light"] .uqbi-fields select,
+[data-theme="light"] .uqbi-reset {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.uqbi-fields input:focus-visible,
+.uqbi-fields select:focus-visible,
+.uqbi-reset:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.uqbi-readout {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uqbi-card {
+    transition: none;
+  }
+}
