@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Pilot Ladder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hpl-shell">
+    <header class="hpl-hud">
+      <div class="hpl-brand">
+        <svg class="hpl-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 7.2V20m-5-9h10M5 14a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Harbor Pilot Ladder</h1>
+          <p class="hpl-sub">Secure manropes and magnetic hull clamps as pilots board in chop</p>
+        </div>
+      </div>
+      <div class="hpl-stats" role="status" aria-live="polite">
+        <div class="hpl-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="hpl-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="hpl-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="hpl-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="hpl-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="hpl-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="hpl-stage">
+      <canvas id="game-canvas" width="840" height="440" aria-label="Harbor Pilot Ladder simulation canvas"></canvas>
+      <div class="hpl-controls">
+        <button type="button" id="btn-climb" class="hpl-primary">Climb Step [W / Up]</button>
+        <button type="button" id="btn-clamp">Toggle Hull Clamp [Space]</button>
+        <p id="status-msg" role="status" aria-live="polite">Clamp the ladder when swells surge, then climb to the upper deck.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="hpl-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="hpl-modal">
+        <h2 id="start-title">Harbor Pilot Ladder</h2>
+        <p>Guide the boarding pilot up the rope ladder to the ship's deck. Heavy wave chop swings the ladder away from the hull.</p>
+        <ul>
+          <li><strong>W / ArrowUp</strong> or <strong>Climb Step</strong>: Move up the ladder when aligned.</li>
+          <li><strong>Space</strong> or <strong>Toggle Hull Clamp</strong>: Lock the magnetic clamp during red swell surges.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="hpl-primary">Launch Pilot</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="hpl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="hpl-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Boarding operation paused.</p>
+        <button type="button" id="btn-resume" class="hpl-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="hpl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="hpl-modal">
+        <h2 id="gameover-title">Boarding Aborted</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="hpl-primary">Try Again [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "title": "Harbor Pilot Ladder",
+  "category": "Action",
+  "lucideIcon": "anchor",
+  "description": "Secure manropes and magnetic hull clamps so boarding pilots climb safely in heavy harbor chop.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Action", "Timing", "Maritime", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
