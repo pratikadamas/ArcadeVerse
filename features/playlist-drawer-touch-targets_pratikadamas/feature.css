@@ -1,0 +1,20 @@
+.pdtt-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (pointer: coarse) {
+  .pdtt-control {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdtt-control {
+    transition: none;
+  }
+}
