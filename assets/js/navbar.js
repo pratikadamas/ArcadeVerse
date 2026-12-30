@@ -20,10 +20,12 @@
 
   function getStoredTheme() {
     try {
-      const isManual = localStorage.getItem(THEME_MANUAL_KEY) === "true";
-      const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem(THEME_ALT_KEY);
-      if (isManual && (saved === "light" || saved === "dark")) {
-        return saved;
+      const saved =
+        localStorage.getItem("arcadeverse-theme") ||
+        localStorage.getItem(THEME_ALT_KEY) ||
+        localStorage.getItem(THEME_KEY);
+      if (saved && typeof saved === "string" && saved.trim()) {
+        return saved.trim();
       }
     } catch (_) {}
     return getSystemTheme();
@@ -39,6 +41,7 @@
       try {
         localStorage.setItem(THEME_KEY, mode);
         localStorage.setItem(THEME_ALT_KEY, mode);
+        localStorage.setItem("arcadeverse-theme", mode);
         localStorage.setItem(THEME_MANUAL_KEY, "true");
       } catch (_) {}
     }
