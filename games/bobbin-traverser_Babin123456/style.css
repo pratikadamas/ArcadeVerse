@@ -239,3 +239,148 @@ input[type="range"] {
     justify-content: center;
   }
 }
+
+[hidden] {
+  display: none !important;
+}
+
+.btn:focus-visible,
+input[type="range"]:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid #fde68a;
+  outline-offset: 2px;
+}
+
+.btn[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.btn-label {
+  white-space: nowrap;
+}
+
+canvas {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.overlay-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.overlay-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.overlay-stats {
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modal {
+  animation: modal-in 0.16s ease-out;
+}
+
+.modal-card {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.legend {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.legend caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 4px;
+}
+
+.legend th,
+.legend td {
+  text-align: left;
+  padding: 5px 6px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.legend thead th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.legend tbody th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+kbd {
+  font-family: inherit;
+  font-size: 0.78rem;
+  background: #272d38;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 8px;
+  }
+  .topbar {
+    padding: 10px;
+  }
+  .hud {
+    width: 100%;
+    gap: 8px 12px;
+  }
+  .hud .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .controls-bar .btn {
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+  .overlay-actions .btn {
+    flex: 1 1 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .legend th,
+  .legend td {
+    padding: 4px 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    animation: none;
+  }
+}

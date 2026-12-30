@@ -54,6 +54,9 @@ jobs:
       - name: Run Core Verification & Automated Test Suite
         run: npm test
 
+      - name: Verify Registry Metadata SHA-256 Integrity
+        run: node scripts/verify-registry-integrity.js
+
       - name: Test Registry Auto-Compilation (PR Dry Run)
         if: github.event_name == 'pull_request'
         run: node scripts/build-registry.js
@@ -74,6 +77,10 @@ jobs:
             echo "No registry changes detected."
           else
             git commit -m "chore(registry): auto-compile games-registry.js [skip ci]"
-            git pull --rebase --autostash origin main || true
+            if ! git pull --rebase --autostash origin main; then
+              echo "::error::Failed to rebase auto-compiled registry onto origin/main."
+              git rebase --abort || true
+              exit 1
+            fi
             git push origin HEAD:main
           fi

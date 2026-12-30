@@ -1,0 +1,14 @@
+{
+  "title": "Spool Pair Challenge",
+  "category": "Arcade",
+  "lucideIcon": "disc",
+  "description": "Two players rotate reels at different speeds while preventing slack from touching obstacles.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "physics", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}

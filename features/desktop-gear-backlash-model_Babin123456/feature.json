@@ -1,0 +1,14 @@
+{
+  "name": "Desktop Gear Backlash Model",
+  "slug": "desktop-gear-backlash-model",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Desktop Gear Backlash Model.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

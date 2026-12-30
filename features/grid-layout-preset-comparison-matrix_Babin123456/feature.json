@@ -1,0 +1,14 @@
+{
+  "name": "Grid Layout Preset Comparison Matrix",
+  "slug": "grid-layout-preset-comparison-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Grid Layout Preset Comparison Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

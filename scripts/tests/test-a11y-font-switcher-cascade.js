@@ -1,0 +1,30 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const CSS_PATH = path.join(__dirname, '../../assets/css/a11y-font-switcher.css');
+
+test('a11y-font-switcher.css eliminates !important hacks and has balanced braces', () => {
+  const css = fs.readFileSync(CSS_PATH, 'utf8');
+  assert.equal(css.includes('!important'), false, 'Disallowed !important found');
+
+  const openCount = (css.match(/\{/g) || []).length;
+  const closeCount = (css.match(/\}/g) || []).length;
+  assert.equal(openCount, closeCount, 'Unbalanced CSS braces');
+});
+
+test('a11y-font-switcher.css includes focus-visible, forced-colors, and reduced-motion rules', () => {
+  const css = fs.readFileSync(CSS_PATH, 'utf8');
+  assert.ok(css.includes(':focus-visible'));
+  assert.ok(css.includes('@media (forced-colors: active)'));
+  assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'));
+});
+
+test('a11y-font-switcher.css and test file contain zero Unicode emojis', () => {
+  const emojiRegex = /\p{Extended_Pictographic}/u;
+  assert.equal(emojiRegex.test(fs.readFileSync(CSS_PATH, 'utf8')), false);
+  assert.equal(emojiRegex.test(fs.readFileSync(__filename, 'utf8')), false);
+});

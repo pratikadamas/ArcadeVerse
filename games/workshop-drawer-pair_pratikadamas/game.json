@@ -1,0 +1,14 @@
+{
+  "title": "Workshop Drawer Pair",
+  "category": "Puzzle",
+  "lucideIcon": "wrench",
+  "description": "One partner rotates a tray while the second selects matching objects that emerge.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "matching", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}

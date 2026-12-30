@@ -1,0 +1,14 @@
+{
+  "name": "Binary Bitmask Keyboard Drill Sandbox",
+  "slug": "binary-bitmask-keyboard-drill-sandbox",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Binary Bitmask Keyboard Drill Sandbox.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Page Landmark Outline Map & Quick Heading-Tree Jump Navigator",
+  "category": "A11y",
+  "description": "Scans semantic landmarks and h1-h4 headings to build an accessible jump outline with single-h1 and skipped-level diagnostics.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}

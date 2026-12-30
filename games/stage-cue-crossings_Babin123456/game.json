@@ -1,0 +1,14 @@
+{
+  "title": "Stage Cue Crossings",
+  "category": "puzzle",
+  "lucideIcon": "zap",
+  "description": "Recall ordered stage light cues at theater intersections, including simultaneous double-flashes that can be entered in either order within the same step.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "puzzle", "memory", "rhythm", "theater"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

@@ -1,234 +1,251 @@
 /* ==========================================================================
-   THEME: 1989 NINTENDO GAME BOY (DMG-01) 4-SHADE MONOCHROMATIC OLIVE GREEN (#1363)
-   Authentic 4-color dot-matrix STN LCD palette with 2px 2px pixel grid
-   and optional slow pixel decay ghosting trails simulation filter.
+   THEME: 1989 NINTENDO GAME BOY (DMG-01) 4-SHADE MONOCHROMATIC OLIVE GREEN (#4956)
+   Semantic Design-Token Contract & Deterministic Cascade Refactor
    ========================================================================== */
 
 :root[data-theme="gameboy-dmg"],
 html[data-theme="gameboy-dmg"] {
   /* 4 Official DMG Olive Shades */
-  --dmg-darkest: #0f380f;     /* Darkest Olive (Color 0) */
-  --dmg-dark: #306230;        /* Dark Olive (Color 1) */
-  --dmg-light: #8bac0f;       /* Light Olive (Color 2) */
-  --dmg-lightest: #9bbc0f;    /* Lightest Background (Color 3) */
+  --dmg-darkest: #0f380f;
+  --dmg-dark: #306230;
+  --dmg-light: #8bac0f;
+  --dmg-lightest: #9bbc0f;
+
+  /* Scoped Semantic Design Tokens */
+  --av-surface-bg: var(--dmg-lightest);
+  --av-surface-card: var(--dmg-lightest);
+  --av-surface-elevated: var(--dmg-light);
+  --av-surface-overlay: rgba(15, 56, 15, 0.78);
+  --av-border-primary: var(--dmg-darkest);
+  --av-border-subtle: var(--dmg-dark);
+  --av-text-primary: var(--dmg-darkest);
+  --av-text-secondary: var(--dmg-darkest);
+  --av-text-inverse: var(--dmg-lightest);
+  --av-accent-primary: var(--dmg-darkest);
+  --av-accent-hover: var(--dmg-dark);
+  --av-focus-ring: var(--dmg-darkest);
 
   /* Platform Semantic Variable Mapping */
-  --bg-primary: var(--dmg-lightest);
-  --bg-secondary: var(--dmg-light);
-  --bg-main: var(--dmg-lightest);
-  --bg-surface: var(--dmg-light);
-  --bg-surface-elevated: var(--dmg-lightest);
-  --bg-card: var(--dmg-lightest);
-  --bg-card-hover: var(--dmg-light);
-  --bg-header: var(--dmg-lightest);
+  --bg-primary: var(--av-surface-bg);
+  --bg-secondary: var(--av-surface-elevated);
+  --bg-main: var(--av-surface-bg);
+  --bg-surface: var(--av-surface-elevated);
+  --bg-surface-elevated: var(--av-surface-card);
+  --bg-card: var(--av-surface-card);
+  --bg-card-hover: var(--av-surface-elevated);
+  --bg-header: var(--av-surface-card);
 
-  --accent-primary: var(--dmg-darkest);
-  --accent-secondary: var(--dmg-dark);
-  --accent-tertiary: var(--dmg-light);
-  --accent-warm: var(--dmg-dark);
+  --accent-primary: var(--av-accent-primary);
+  --accent-secondary: var(--av-accent-hover);
+  --accent-tertiary: var(--av-surface-elevated);
+  --accent-warm: var(--av-accent-hover);
 
-  --text-primary: var(--dmg-darkest);
-  --text-secondary: var(--dmg-darkest);
-  --text-muted: var(--dmg-darkest);
-  --text-inverse: var(--dmg-lightest);
+  --text-primary: var(--av-text-primary);
+  --text-secondary: var(--av-text-secondary);
+  --text-muted: var(--av-text-secondary);
+  --text-inverse: var(--av-text-inverse);
 
-  --border-subtle: var(--dmg-dark);
-  --border-medium: var(--dmg-darkest);
-  --border-glow: var(--dmg-darkest);
+  --border-subtle: var(--av-border-subtle);
+  --border-medium: var(--av-border-primary);
+  --border-glow: var(--av-border-primary);
 
   --font-mono: 'Courier New', Courier, monospace;
-
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
 }
 
-/* Authentic DMG-01 STN LCD Sub-Pixel Grid (repeating 2px 2px pattern) */
-[data-theme="gameboy-dmg"] body,
+/* Authentic DMG-01 STN LCD Sub-Pixel Grid */
+html[data-theme="gameboy-dmg"] body,
 body[data-theme="gameboy-dmg"] {
-  background-color: var(--dmg-lightest) !important;
-  color: var(--dmg-darkest) !important;
+  background-color: var(--av-surface-bg);
+  color: var(--av-text-primary);
   background-image:
     linear-gradient(90deg, rgba(15, 56, 15, 0.08) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(15, 56, 15, 0.08) 1px, transparent 1px) !important;
-  background-size: 2px 2px !important;
-  font-family: var(--font-mono), monospace !important;
+    linear-gradient(0deg, rgba(15, 56, 15, 0.08) 1px, transparent 1px);
+  background-size: 2px 2px;
+  font-family: var(--font-mono);
 }
 
 /* Optional STN LCD Slow Pixel Response Ghosting Decay Filter */
-[data-theme="gameboy-dmg"].dmg-ghosting-active body,
-[data-theme="gameboy-dmg"].dmg-ghosting-active .game-card,
-[data-theme="gameboy-dmg"].dmg-ghosting-active .btn,
-[data-theme="gameboy-dmg"] .dmg-ghosting-enabled,
-[data-theme="gameboy-dmg"] body.dmg-ghosting-decay,
+html[data-theme="gameboy-dmg"].dmg-ghosting-active body,
+html[data-theme="gameboy-dmg"].dmg-ghosting-active .game-card,
+html[data-theme="gameboy-dmg"].dmg-ghosting-active .btn,
+html[data-theme="gameboy-dmg"] .dmg-ghosting-enabled,
+html[data-theme="gameboy-dmg"] body.dmg-ghosting-decay,
 html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] body,
 html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
   transition: color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
               background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
               border-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+              opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Dot-Matrix LCD Cards, Modals, and Panels */
-[data-theme="gameboy-dmg"] .game-card,
-[data-theme="gameboy-dmg"] .catalog-card,
-[data-theme="gameboy-dmg"] .modal-content,
-[data-theme="gameboy-dmg"] .controls-legend-card,
-[data-theme="gameboy-dmg"] .stat-card,
-[data-theme="gameboy-dmg"] .theme-studio-modal-content {
-  background-color: var(--dmg-lightest) !important;
-  border: 2px solid var(--dmg-darkest) !important;
-  box-shadow: 3px 3px 0px var(--dmg-darkest) !important;
-  color: var(--dmg-darkest) !important;
-  border-radius: 0px !important;
+html[data-theme="gameboy-dmg"] .game-card,
+html[data-theme="gameboy-dmg"] .catalog-card,
+html[data-theme="gameboy-dmg"] .modal-content,
+html[data-theme="gameboy-dmg"] .controls-legend-card,
+html[data-theme="gameboy-dmg"] .stat-card,
+html[data-theme="gameboy-dmg"] .theme-studio-modal-content {
+  background-color: var(--av-surface-card);
+  border: 2px solid var(--av-border-primary);
+  box-shadow: 3px 3px 0px var(--av-border-primary);
+  color: var(--av-text-primary);
+  border-radius: 0px;
 }
 
-[data-theme="gameboy-dmg"] .game-card:hover,
-[data-theme="gameboy-dmg"] .catalog-card:hover,
-[data-theme="gameboy-dmg"] .stat-card:hover {
-  background-color: var(--dmg-light) !important;
-  border-color: var(--dmg-darkest) !important;
-  box-shadow: 4px 4px 0px var(--dmg-darkest) !important;
+html[data-theme="gameboy-dmg"] .game-card:hover,
+html[data-theme="gameboy-dmg"] .catalog-card:hover,
+html[data-theme="gameboy-dmg"] .stat-card:hover {
+  background-color: var(--av-surface-elevated);
+  border-color: var(--av-border-primary);
+  box-shadow: 4px 4px 0px var(--av-border-primary);
 }
 
 /* Headings and Titles */
-[data-theme="gameboy-dmg"] h1,
-[data-theme="gameboy-dmg"] h2,
-[data-theme="gameboy-dmg"] h3,
-[data-theme="gameboy-dmg"] h4,
-[data-theme="gameboy-dmg"] .section-title,
-[data-theme="gameboy-dmg"] .hero-title,
-[data-theme="gameboy-dmg"] .game-title,
-[data-theme="gameboy-dmg"] .stat-number {
-  color: var(--dmg-darkest) !important;
-  text-shadow: none !important;
+html[data-theme="gameboy-dmg"] h1,
+html[data-theme="gameboy-dmg"] h2,
+html[data-theme="gameboy-dmg"] h3,
+html[data-theme="gameboy-dmg"] h4,
+html[data-theme="gameboy-dmg"] .section-title,
+html[data-theme="gameboy-dmg"] .hero-title,
+html[data-theme="gameboy-dmg"] .game-title,
+html[data-theme="gameboy-dmg"] .stat-number {
+  color: var(--av-text-primary);
+  text-shadow: none;
 }
 
-[data-theme="gameboy-dmg"] .section-subtitle,
-[data-theme="gameboy-dmg"] .hero-subtitle,
-[data-theme="gameboy-dmg"] .game-desc,
-[data-theme="gameboy-dmg"] .stat-label,
-[data-theme="gameboy-dmg"] p {
-  color: var(--text-secondary) !important;
+html[data-theme="gameboy-dmg"] .section-subtitle,
+html[data-theme="gameboy-dmg"] .hero-subtitle,
+html[data-theme="gameboy-dmg"] .game-desc,
+html[data-theme="gameboy-dmg"] .stat-label,
+html[data-theme="gameboy-dmg"] p {
+  color: var(--av-text-secondary);
 }
 
 /* Game Boy DMG Tactical 4-Shade Buttons */
-[data-theme="gameboy-dmg"] .btn,
-[data-theme="gameboy-dmg"] button.btn,
-[data-theme="gameboy-dmg"] .filter-chip,
-[data-theme="gameboy-dmg"] .action-btn {
-  background-color: var(--dmg-light) !important;
-  color: var(--dmg-darkest) !important;
-  border: 2px solid var(--dmg-darkest) !important;
-  border-radius: 0px !important;
-  box-shadow: 2px 2px 0px var(--dmg-darkest) !important;
-  text-transform: uppercase !important;
-  font-weight: 700 !important;
+html[data-theme="gameboy-dmg"] .btn,
+html[data-theme="gameboy-dmg"] button.btn,
+html[data-theme="gameboy-dmg"] .filter-chip,
+html[data-theme="gameboy-dmg"] .action-btn {
+  background-color: var(--av-surface-elevated);
+  color: var(--av-text-primary);
+  border: 2px solid var(--av-border-primary);
+  border-radius: 0px;
+  box-shadow: 2px 2px 0px var(--av-border-primary);
+  text-transform: uppercase;
+  font-weight: 700;
 }
 
-[data-theme="gameboy-dmg"] .btn:hover,
-[data-theme="gameboy-dmg"] button.btn:hover,
-[data-theme="gameboy-dmg"] .filter-chip:hover {
-  background-color: var(--dmg-darkest) !important;
-  color: var(--dmg-lightest) !important;
-  border-color: var(--dmg-darkest) !important;
+html[data-theme="gameboy-dmg"] .btn:hover,
+html[data-theme="gameboy-dmg"] button.btn:hover,
+html[data-theme="gameboy-dmg"] .filter-chip:hover {
+  background-color: var(--av-accent-primary);
+  color: var(--av-text-inverse);
+  border-color: var(--av-border-primary);
 }
 
-[data-theme="gameboy-dmg"] .filter-chip.active,
-[data-theme="gameboy-dmg"] .btn.btn-primary,
-[data-theme="gameboy-dmg"] .btn-play {
-  background-color: var(--dmg-darkest) !important;
-  color: var(--dmg-lightest) !important;
-  border-color: var(--dmg-darkest) !important;
-  box-shadow: 2px 2px 0px var(--dmg-dark) !important;
+html[data-theme="gameboy-dmg"] .filter-chip.active,
+html[data-theme="gameboy-dmg"] .btn.btn-primary,
+html[data-theme="gameboy-dmg"] .btn-play {
+  background-color: var(--av-accent-primary);
+  color: var(--av-text-inverse);
+  border-color: var(--av-border-primary);
+  box-shadow: 2px 2px 0px var(--av-border-subtle);
 }
 
-[data-theme="gameboy-dmg"] .filter-chip.active:hover,
-[data-theme="gameboy-dmg"] .btn.btn-primary:hover,
-[data-theme="gameboy-dmg"] .btn-play:hover {
-  background-color: var(--action-hover) !important;
-  color: var(--action-text) !important;
+html[data-theme="gameboy-dmg"] .filter-chip.active:hover,
+html[data-theme="gameboy-dmg"] .btn.btn-primary:hover,
+html[data-theme="gameboy-dmg"] .btn-play:hover {
+  background-color: var(--av-accent-hover);
+  color: var(--av-text-inverse);
 }
 
 /* Badges and Tag Pills */
-[data-theme="gameboy-dmg"] .tag-pill,
-[data-theme="gameboy-dmg"] .game-meta-badge,
-[data-theme="gameboy-dmg"] .meta-badge,
-[data-theme="gameboy-dmg"] .hero-badge,
-[data-theme="gameboy-dmg"] .section-tag {
-  background-color: var(--dmg-light) !important;
-  color: var(--dmg-darkest) !important;
-  border: 1px solid var(--dmg-darkest) !important;
-  border-radius: 0px !important;
+html[data-theme="gameboy-dmg"] .tag-pill,
+html[data-theme="gameboy-dmg"] .game-meta-badge,
+html[data-theme="gameboy-dmg"] .meta-badge,
+html[data-theme="gameboy-dmg"] .hero-badge,
+html[data-theme="gameboy-dmg"] .section-tag {
+  background-color: var(--av-surface-elevated);
+  color: var(--av-text-primary);
+  border: 1px solid var(--av-border-primary);
+  border-radius: 0px;
 }
 
-[data-theme="gameboy-dmg"] .tag-pill.active {
-  background-color: var(--dmg-darkest) !important;
-  color: var(--dmg-lightest) !important;
+html[data-theme="gameboy-dmg"] .tag-pill.active {
+  background-color: var(--av-accent-primary);
+  color: var(--av-text-inverse);
 }
 
 /* Navbar & Footer Chrome */
-[data-theme="gameboy-dmg"] .navbar,
-[data-theme="gameboy-dmg"] .footer {
-  background-color: var(--dmg-lightest) !important;
-  border-bottom: 2px solid var(--dmg-darkest) !important;
-  color: var(--dmg-darkest) !important;
+html[data-theme="gameboy-dmg"] .navbar,
+html[data-theme="gameboy-dmg"] .footer {
+  background-color: var(--av-surface-card);
+  border-bottom: 2px solid var(--av-border-primary);
+  color: var(--av-text-primary);
 }
 
-[data-theme="gameboy-dmg"] .footer {
-  border-top: 2px solid var(--dmg-darkest) !important;
-  border-bottom: none !important;
+html[data-theme="gameboy-dmg"] .footer {
+  border-top: 2px solid var(--av-border-primary);
+  border-bottom: none;
 }
 
 /* Tables and Leaderboards */
-[data-theme="gameboy-dmg"] .leaderboard-table,
-[data-theme="gameboy-dmg"] table {
-  background-color: var(--dmg-lightest) !important;
-  border: 2px solid var(--dmg-darkest) !important;
-  color: var(--dmg-darkest) !important;
+html[data-theme="gameboy-dmg"] .leaderboard-table,
+html[data-theme="gameboy-dmg"] table {
+  background-color: var(--av-surface-card);
+  border: 2px solid var(--av-border-primary);
+  color: var(--av-text-primary);
 }
 
-[data-theme="gameboy-dmg"] .leaderboard-table th,
-[data-theme="gameboy-dmg"] table th {
-  background-color: var(--dmg-darkest) !important;
-  color: var(--dmg-lightest) !important;
-  border-bottom: 2px solid var(--dmg-darkest) !important;
+html[data-theme="gameboy-dmg"] .leaderboard-table th,
+html[data-theme="gameboy-dmg"] table th {
+  background-color: var(--av-accent-primary);
+  color: var(--av-text-inverse);
+  border-bottom: 2px solid var(--av-border-primary);
 }
 
-[data-theme="gameboy-dmg"] .leaderboard-table tr,
-[data-theme="gameboy-dmg"] table tr {
-  border-bottom: 1px solid var(--dmg-dark) !important;
+html[data-theme="gameboy-dmg"] .leaderboard-table tr,
+html[data-theme="gameboy-dmg"] table tr {
+  border-bottom: 1px solid var(--av-border-subtle);
 }
 
-[data-theme="gameboy-dmg"] .leaderboard-table tr:hover,
-[data-theme="gameboy-dmg"] table tr:hover {
-  background-color: var(--dmg-light) !important;
+html[data-theme="gameboy-dmg"] .leaderboard-table tr:hover,
+html[data-theme="gameboy-dmg"] table tr:hover {
+  background-color: var(--av-surface-elevated);
 }
 
 /* Modal and Backdrop Overlays */
-[data-theme="gameboy-dmg"] .modal,
-[data-theme="gameboy-dmg"] .game-modal-overlay {
-  background: rgba(15, 56, 15, 0.75) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+html[data-theme="gameboy-dmg"] .modal,
+html[data-theme="gameboy-dmg"] .game-modal-overlay {
+  background: var(--av-surface-overlay);
+  backdrop-filter: none;
 }
 
 /* Inputs and Forms */
-[data-theme="gameboy-dmg"] input,
-[data-theme="gameboy-dmg"] select,
-[data-theme="gameboy-dmg"] textarea,
-[data-theme="gameboy-dmg"] .search-input {
-  background-color: var(--dmg-lightest) !important;
-  color: var(--dmg-darkest) !important;
-  border: 2px solid var(--dmg-darkest) !important;
-  border-radius: 0px !important;
+html[data-theme="gameboy-dmg"] input,
+html[data-theme="gameboy-dmg"] select,
+html[data-theme="gameboy-dmg"] textarea,
+html[data-theme="gameboy-dmg"] .search-input {
+  background-color: var(--av-surface-card);
+  color: var(--av-text-primary);
+  border: 2px solid var(--av-border-primary);
+  border-radius: 0px;
 }
 
-[data-theme="gameboy-dmg"] input::placeholder,
-[data-theme="gameboy-dmg"] textarea::placeholder {
-  color: var(--text-muted) !important;
-  opacity: 1 !important;
+html[data-theme="gameboy-dmg"] input::placeholder,
+html[data-theme="gameboy-dmg"] textarea::placeholder {
+  color: var(--av-text-secondary);
+  opacity: 0.85;
+}
+
+/* Explicit High-Contrast :focus-visible Indicator */
+html[data-theme="gameboy-dmg"] :focus-visible {
+  outline: 3px solid var(--av-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Ghosting decay switch toggle button styles */
@@ -237,15 +254,15 @@ html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background-color: var(--dmg-light, #8bac0f);
-  border: 2px solid var(--dmg-darkest, #0f380f);
+  background-color: var(--av-surface-elevated, #8bac0f);
+  border: 2px solid var(--av-border-primary, #0f380f);
   margin-top: 10px;
 }
 
 .dmg-ghosting-toggle-btn {
-  background-color: var(--dmg-lightest, #9bbc0f);
-  color: var(--dmg-darkest, #0f380f);
-  border: 1px solid var(--dmg-darkest, #0f380f);
+  background-color: var(--av-surface-card, #9bbc0f);
+  color: var(--av-text-primary, #0f380f);
+  border: 1px solid var(--av-border-primary, #0f380f);
   padding: 4px 8px;
   cursor: pointer;
   font-size: 0.8rem;
@@ -254,21 +271,43 @@ html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
 }
 
 .dmg-ghosting-toggle-btn.active {
-  background-color: var(--dmg-darkest, #0f380f);
-  color: var(--dmg-lightest, #9bbc0f);
+  background-color: var(--av-accent-primary, #0f380f);
+  color: var(--av-text-inverse, #9bbc0f);
+}
+
+/* Windows High Contrast / Forced Colors */
+@media (forced-colors: active) {
+  html[data-theme="gameboy-dmg"] .game-card,
+  html[data-theme="gameboy-dmg"] .btn,
+  html[data-theme="gameboy-dmg"] input,
+  html[data-theme="gameboy-dmg"] select {
+    border: 2px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+
+  html[data-theme="gameboy-dmg"] :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* Reduced motion accessibility support */
 @media (prefers-reduced-motion: reduce) {
-  [data-theme="gameboy-dmg"] *,
-  [data-theme="gameboy-dmg"].dmg-ghosting-active body,
-  [data-theme="gameboy-dmg"].dmg-ghosting-active .game-card,
-  [data-theme="gameboy-dmg"].dmg-ghosting-active .btn,
-  [data-theme="gameboy-dmg"] .dmg-ghosting-enabled,
+  html[data-theme="gameboy-dmg"] *,
+  html[data-theme="gameboy-dmg"].dmg-ghosting-active body,
+  html[data-theme="gameboy-dmg"].dmg-ghosting-active .game-card,
+  html[data-theme="gameboy-dmg"].dmg-ghosting-active .btn,
+  html[data-theme="gameboy-dmg"] .dmg-ghosting-enabled,
   html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
-    transition: none !important;
-    animation: none !important;
+    transition: none;
+    animation: none;
   }
+}
+
+html.a11y-reduced-motion[data-theme="gameboy-dmg"] *,
+body.arcade-reduced-motion .dmg-ghosting-enabled {
+  transition: none;
+  animation: none;
 }
 
 /* Issue #4757: Safari -webkit-backdrop-filter & @supports Fallback */

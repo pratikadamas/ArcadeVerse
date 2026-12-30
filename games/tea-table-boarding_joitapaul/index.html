@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a29">
+  <title>Tea Table Boarding | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tea Table Boarding game">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M9 17h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/>
+          <path d="M27 19h3a4 4 0 0 1 0 8h-4M8 36h23M15 13c-2-2 2-3 0-5m7 5c-2-2 2-3 0-5"/>
+        </svg>
+        <span>ARCADEVERSE <i>/</i> TEA TABLE BOARDING</span>
+      </a>
+      <nav class="top-actions" aria-label="Game controls">
+        <button id="help-button" class="button button-quiet" type="button">How to play</button>
+        <button id="restart-button" class="button button-quiet" type="button">Restart</button>
+        <button id="pause-button" class="button button-quiet" type="button" disabled>Pause</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">THE EVENING SERVICE / QUEUE STRATEGY</p>
+        <h1>Tea Table <span>Boarding</span></h1>
+        <p class="hero-copy">Two paid guest rows. One tea size each turn. Keep the oldest compatible order moving.</p>
+      </div>
+      <div class="service-seal" aria-hidden="true">
+        <svg viewBox="0 0 72 72">
+          <path d="M17 30h34v16a12 12 0 0 1-12 12h-10a12 12 0 0 1-12-12z"/>
+          <path d="M51 33h5a7 7 0 0 1 0 14h-7M13 64h43M27 23c-4-4 4-6 0-10m12 10c-4-4 4-6 0-10"/>
+        </svg>
+        <span>PAID<br>ORDERS</span>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-label="Shift progress">
+      <div class="stat-card">
+        <span class="stat-label">GUESTS SERVED</span>
+        <strong id="served-value">0 / 16</strong>
+        <span class="stat-detail">shift target</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">SERVICE SCORE</span>
+        <strong id="score-value">0000</strong>
+        <span class="stat-detail">tea and tip points</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">STREAK</span>
+        <strong id="streak-value">0</strong>
+        <span class="stat-detail">good orders in a row</span>
+      </div>
+      <div class="stat-card stat-card-alert">
+        <span class="stat-label">GUESTS WALKED</span>
+        <strong id="walked-value">0 / 3</strong>
+        <span class="stat-detail">keep the line moving</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">SERVICE LEVEL</span>
+        <strong id="level-value">01</strong>
+        <span class="stat-detail">rush grows with the shift</span>
+      </div>
+    </section>
+
+    <section class="service-layout" aria-label="Tea Table Boarding game board">
+      <section class="board-panel" aria-labelledby="board-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">BOARDING LINES</p>
+            <h2 id="board-title">The tea table is this way</h2>
+          </div>
+          <span class="capacity-chip">5 places per row</span>
+        </div>
+
+        <div class="table-direction">
+          <span class="direction-line"></span>
+          <span class="direction-label">TEA TABLE</span>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M9 17h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/>
+            <path d="M27 19h3a4 4 0 0 1 0 8h-4M8 36h23"/>
+          </svg>
+        </div>
+
+        <article class="queue-lane queue-lane-garden" aria-labelledby="garden-title">
+          <header class="lane-heading">
+            <span class="lane-marker">A</span>
+            <div>
+              <h3 id="garden-title">Garden Row</h3>
+              <p>Guests enter from the garden gate</p>
+            </div>
+            <span id="garden-count" class="lane-count">0 / 5</span>
+          </header>
+          <ol id="garden-queue" class="guest-line" aria-label="Garden Row, oldest guest nearest the tea table"></ol>
+          <p class="lane-footnote">The first ticket in line must be served before the next can board.</p>
+        </article>
+
+        <article class="queue-lane queue-lane-window" aria-labelledby="window-title">
+          <header class="lane-heading">
+            <span class="lane-marker">B</span>
+            <div>
+              <h3 id="window-title">Window Row</h3>
+              <p>Guests enter from the window walk</p>
+            </div>
+            <span id="window-count" class="lane-count">0 / 5</span>
+          </header>
+          <ol id="window-queue" class="guest-line" aria-label="Window Row, oldest guest nearest the tea table"></ol>
+          <p class="lane-footnote">A guest behind an incompatible order cannot be skipped.</p>
+        </article>
+
+        <div class="event-panel">
+          <div class="event-heading">
+            <span class="event-dot" aria-hidden="true"></span>
+            <h3>Service notes</h3>
+            <span id="turn-value" class="turn-count">TURN 00</span>
+          </div>
+          <ol id="event-log" class="event-log" aria-live="polite" aria-relevant="additions text">
+            <li>Choose a tea size to begin boarding.</li>
+          </ol>
+        </div>
+      </section>
+
+      <aside class="service-panel" aria-labelledby="service-title">
+        <div class="service-panel-heading">
+          <p class="eyebrow">THE TEA COUNTER</p>
+          <h2 id="service-title">Choose one size</h2>
+          <p>Each serve uses one size order. The oldest compatible guest at either row's front boards first.</p>
+        </div>
+
+        <div class="size-selector" role="group" aria-label="Select tea size">
+          <button class="size-option is-selected" type="button" data-size="small" aria-pressed="true">
+            <span class="size-shortcut">1</span>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M10 16h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/>
+              <path d="M28 18h3a4 4 0 0 1 0 8h-3M8 35h23"/>
+            </svg>
+            <span class="size-name">Small</span>
+            <span class="size-points">10 points</span>
+          </button>
+          <button class="size-option" type="button" data-size="medium" aria-pressed="false">
+            <span class="size-shortcut">2</span>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M8 14h21v11a8 8 0 0 1-8 8h-5a8 8 0 0 1-8-8z"/>
+              <path d="M29 17h3a4 4 0 0 1 0 8h-4M6 35h25"/>
+            </svg>
+            <span class="size-name">Medium</span>
+            <span class="size-points">15 points</span>
+          </button>
+          <button class="size-option" type="button" data-size="large" aria-pressed="false">
+            <span class="size-shortcut">3</span>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 12h24v13a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9z"/>
+              <path d="M30 16h3a4 4 0 0 1 0 8h-4M4 37h29"/>
+            </svg>
+            <span class="size-name">Large</span>
+            <span class="size-points">20 points</span>
+          </button>
+        </div>
+
+        <div class="order-check" aria-live="polite" aria-atomic="true">
+          <span class="order-check-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+          </span>
+          <p id="eligibility-note">The first guests are taking their places.</p>
+        </div>
+
+        <button id="serve-button" class="button button-serve" type="button" disabled>
+          <span id="serve-label">Serve this size</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+
+        <div class="rules-card">
+          <p class="eyebrow">THE HOUSE RULE</p>
+          <p>Only the first guest in each row can board. If both front guests want your size, the older ticket goes first.</p>
+        </div>
+
+        <div class="keyboard-card">
+          <p class="eyebrow">KEYBOARD SHORTCUTS</p>
+          <p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> choose tea size</p>
+          <p><kbd>Enter</kbd> serve selected size</p>
+          <p><kbd>P</kbd> or <kbd>Esc</kbd> pause or resume</p>
+          <p><kbd>R</kbd> restart shift <kbd>H</kbd> help</p>
+        </div>
+      </aside>
+    </section>
+
+    <p id="game-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Ready to serve tea.</p>
+
+    <section id="help-overlay" class="modal-layer" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-card">
+        <p class="eyebrow">BEFORE THE BELL</p>
+        <h2 id="help-title">How to board the tea table</h2>
+        <p class="modal-lead">Paid guests arrive in alternating rows. Keep each line in order while serving one tea size each turn.</p>
+        <ul class="instruction-list">
+          <li><strong>Choose one size:</strong> Small, Medium, or Large orders are worth 10, 15, or 20 base points.</li>
+          <li><strong>Serve the oldest compatible order:</strong> only the first ready guest in each row is eligible. If both row leaders match, the lower ticket number boards first.</li>
+          <li><strong>Never skip a guest:</strong> a matching order behind an incompatible row leader must wait.</li>
+          <li><strong>Keep the line moving:</strong> guests walk after waiting too long. Three walkaways end the shift; serve 16 guests to finish.</li>
+          <li><strong>Scoring:</strong> quick service, tips, and consecutive successful turns add bonus points.</li>
+        </ul>
+        <div class="modal-controls">
+          <p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> choose size <span aria-hidden="true">/</span> <kbd>Enter</kbd> serve</p>
+          <p><kbd>P</kbd> / <kbd>Esc</kbd> pause <span aria-hidden="true">/</span> <kbd>R</kbd> restart <span aria-hidden="true">/</span> <kbd>H</kbd> help</p>
+        </div>
+        <div class="modal-actions">
+          <button id="help-close" class="button button-quiet" type="button" hidden>Close rules</button>
+          <button id="help-start" class="button button-primary" type="button">Start the shift</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pause-overlay" class="modal-layer" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="modal-card modal-compact">
+        <p class="eyebrow">SERVICE ON HOLD</p>
+        <h2 id="pause-title">The kettle can wait</h2>
+        <p class="modal-lead">No guest advances while the shift is paused.</p>
+        <button id="resume-button" class="button button-primary" type="button">Resume service</button>
+      </div>
+    </section>
+
+    <section id="result-overlay" class="modal-layer" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+      <div class="modal-card modal-compact">
+        <p id="result-eyebrow" class="eyebrow">SHIFT REPORT</p>
+        <h2 id="result-title">Service complete</h2>
+        <p id="result-copy" class="modal-lead"></p>
+        <button id="result-restart" class="button button-primary" type="button">Start a fresh shift</button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>ALTERNATING ROWS / ONE POUR PER TURN</span>
+      <span>PURE VANILLA HTML / CSS / JAVASCRIPT</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

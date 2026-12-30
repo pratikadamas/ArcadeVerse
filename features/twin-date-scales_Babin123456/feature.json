@@ -1,0 +1,14 @@
+{
+  "name": "Twin Date Scales",
+  "slug": "twin-date-scales",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Twin Date Scales.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

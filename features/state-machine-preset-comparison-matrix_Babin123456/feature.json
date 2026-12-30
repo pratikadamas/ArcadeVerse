@@ -1,0 +1,14 @@
+{
+  "name": "State Machine Preset Comparison Matrix",
+  "slug": "state-machine-preset-comparison-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for State Machine Preset Comparison Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

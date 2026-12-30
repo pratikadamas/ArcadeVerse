@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="cs-app">
-    <header class="cs-header">
+    <header class="cs-header" data-chrome>
       <div class="cs-brand">
         <svg class="cs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M2 12h3l3-8 4 16 3-10 2 6 2-4h3" />
@@ -20,10 +20,19 @@
         <div class="cs-stat"><span class="cs-label">SNR</span><span id="hud-snr" class="cs-val">+18 dB</span></div>
         <div class="cs-stat"><span class="cs-label">Packets</span><span id="hud-pkts" class="cs-val">0</span></div>
         <div class="cs-stat"><span class="cs-label">Integrity</span><span id="hud-hp" class="cs-val">100%</span></div>
+        <div class="cs-stat"><span class="cs-label">Uptime</span><span id="hud-time" class="cs-val">00:00</span></div>
       </div>
       <div class="cs-actions">
-        <button id="btn-reset" class="cs-btn">Restart</button>
-        <button id="btn-help" class="cs-btn cs-btn-accent">
+        <button id="btn-pause" class="cs-btn" type="button" aria-pressed="false" aria-keyshortcuts="P Escape">
+          <svg class="cs-icon-sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>
+          <span id="btn-pause-label">Pause</span>
+        </button>
+        <button id="btn-sound" class="cs-btn" type="button" aria-pressed="false" aria-keyshortcuts="M">
+          <svg class="cs-icon-sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span id="btn-sound-label">Sound on</span>
+        </button>
+        <button id="btn-reset" class="cs-btn" type="button" aria-keyshortcuts="R">Restart</button>
+        <button id="btn-help" class="cs-btn cs-btn-accent" type="button" aria-keyshortcuts="H">
           <svg class="cs-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
@@ -34,33 +43,80 @@
       </div>
     </header>
 
-    <main class="cs-stage">
-      <canvas id="cs-canvas" width="900" height="520"></canvas>
-      <div id="cs-banner" class="cs-banner hidden"></div>
+    <main class="cs-stage" data-chrome>
+      <canvas id="cs-canvas" width="900" height="520" tabindex="0" role="img" aria-label="RF spectrum waterfall. Press H for controls, P to pause."></canvas>
     </main>
 
-    <footer class="cs-footer">
+    <div class="cs-pad" id="cs-pad" data-chrome aria-label="Touch controls">
+      <button type="button" class="cs-pad-btn" data-touch="left" aria-label="Retune left">Left</button>
+      <button type="button" class="cs-pad-btn" data-touch="right" aria-label="Retune right">Right</button>
+      <button type="button" class="cs-pad-btn cs-pad-tx" data-touch="tx" aria-label="Hold to transmit">Transmit</button>
+    </div>
+
+    <footer class="cs-footer" data-chrome>
       <span>A / D or Left / Right: Hop Carrier Frequency</span>
       <span>Hold Space: Transmit Morse Packet Burst (only when clear of red jammer bands!)</span>
+      <span>P / Esc: Pause</span>
     </footer>
   </div>
 
-  <div id="cs-modal" class="cs-modal hidden" role="dialog" aria-modal="true">
+  <div id="cs-modal" class="cs-modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="cs-modal-card">
       <div class="cs-modal-head">
-        <h2>How to Play — Cipher Signal</h2>
-        <button id="btn-close-help" class="cs-btn">Close</button>
+        <h2 id="help-title">How to Play &mdash; Cipher Signal</h2>
+        <button id="btn-close-help" class="cs-btn cs-btn-accent" type="button" data-autofocus>Start Transmission</button>
       </div>
       <div class="cs-modal-body">
         <p>Transmit encrypted Morse packet bursts across a contested RF spectrum while evading sweeping enemy jammers.</p>
         <ul>
           <li><strong>Retune Carrier (<code>A / D</code>):</strong> Move your cyan carrier marker horizontally across the 140-150 MHz waterfall.</li>
           <li><strong>Transmit (<code>Space</code>):</strong> Hold to upload packet bursts. Uploading in clear spectrum boosts your packet count.</li>
-          <li><strong>Jammer Evasion:</strong> Transmitting inside a red jammer band corrupts signal integrity and drops SNR.</li>
+          <li><strong>Jammer Evasion:</strong> Transmitting inside a red jammer band corrupts signal integrity and drops SNR. A third jammer joins after 5 packets.</li>
         </ul>
+        <h3>Controls</h3>
+        <ul class="cs-legend">
+          <li data-codes="KeyA KeyD ArrowLeft ArrowRight"><kbd>A</kbd> <kbd>D</kbd> / <kbd>Left</kbd> <kbd>Right</kbd><span>Retune</span></li>
+          <li data-codes="Space"><kbd>Space</kbd><span>Hold to transmit</span></li>
+          <li data-codes="KeyP Escape"><kbd>P</kbd> / <kbd>Esc</kbd><span>Pause or resume</span></li>
+          <li data-codes="KeyH"><kbd>H</kbd><span>Open or close this legend</span></li>
+          <li data-codes="KeyM"><kbd>M</kbd><span>Mute sound</span></li>
+          <li data-codes="KeyR"><kbd>R</kbd><span>Instant restart</span></li>
+          <li><span class="cs-wide">Touch: hold the on-screen Left, Right and Transmit pads. The game freezes when the tab or frame loses focus.</span></li>
+        </ul>
+        <p class="cs-stats" id="help-stats"></p>
       </div>
     </div>
   </div>
+
+  <div id="pause-modal" class="cs-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="cs-modal-card">
+      <div class="cs-modal-head"><h2 id="pause-title">Signal Paused</h2></div>
+      <div class="cs-modal-body">
+        <p>Jammer sweeps, the waterfall, uptime and sound are on hold until you resume.</p>
+        <div class="cs-modal-actions">
+          <button id="btn-resume" class="cs-btn cs-btn-accent" type="button" data-autofocus>Resume</button>
+          <button id="btn-pause-restart" class="cs-btn" type="button">Restart</button>
+          <button id="btn-pause-help" class="cs-btn" type="button">How to Play</button>
+          <button id="btn-pause-sound" class="cs-btn" type="button">Sound: on</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="over-modal" class="cs-modal hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+    <div class="cs-modal-card">
+      <div class="cs-modal-head"><h2 id="over-title" class="cs-danger">Carrier Jammed!</h2></div>
+      <div class="cs-modal-body">
+        <p id="over-score">Packets Transmitted: 0</p>
+        <p class="cs-stats" id="over-stats"></p>
+        <div class="cs-modal-actions">
+          <button id="btn-retry" class="cs-btn cs-btn-accent" type="button" data-autofocus>Retry (R)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sr-status" class="cs-sr" role="status" aria-live="polite"></div>
 
   <script src="game.js"></script>
 </body>

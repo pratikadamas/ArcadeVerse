@@ -1,0 +1,14 @@
+{
+  "name": "Pendulum Limited Stop Model",
+  "slug": "pendulum-limited-stop-model",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Pendulum Limited Stop Model.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

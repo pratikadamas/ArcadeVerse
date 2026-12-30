@@ -1,0 +1,10 @@
+{
+  "title": "WCAG AA/AAA Contrast Ratio Checker & Theme Guard",
+  "category": "A11y",
+  "description": "Computes exact WCAG 2.1 sRGB relative luminance and contrast ratios, reports AA/AAA compliance, and suggests nearest compliant shades.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}

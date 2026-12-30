@@ -1,0 +1,19 @@
+{
+  "title": "Apron Pocket Groups",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Group observed kitchen tags into pockets after the visual grouping indicators disappear.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

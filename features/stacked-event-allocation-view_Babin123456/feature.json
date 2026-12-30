@@ -1,0 +1,14 @@
+{
+  "name": "Stacked Event Allocation View",
+  "slug": "stacked-event-allocation-view",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Stacked Event Allocation View.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

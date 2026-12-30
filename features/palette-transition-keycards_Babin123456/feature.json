@@ -1,0 +1,14 @@
+{
+  "name": "Palette Transition Keycards",
+  "slug": "palette-transition-keycards",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Palette Transition Keycards.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Timing Curve History Stack Explorer",
+  "slug": "timing-curve-history-stack-explorer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Timing Curve History Stack Explorer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Alphabet Receipt Swap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="desk-app">
+    <!-- TOP NAVIGATION / HUD -->
+    <header class="desk-header">
+      <div class="brand-group">
+        <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+          <path d="M8 7h8"></path>
+          <path d="M8 11h8"></path>
+          <path d="M8 15h5"></path>
+        </svg>
+        <div>
+          <h1 class="brand-title">ALPHABET RECEIPT SWAP</h1>
+          <p id="hud-level-name" class="brand-sub">Level 1: First Purchase</p>
+        </div>
+      </div>
+
+      <div class="hud-stats" aria-label="Game Status">
+        <div class="hud-chip">
+          <span class="chip-lbl">LEVEL</span>
+          <strong id="hud-level">1 / 5</strong>
+        </div>
+        <div class="hud-chip">
+          <span class="chip-lbl">RECEIPTS</span>
+          <strong id="hud-receipts">0 / 2</strong>
+        </div>
+        <div class="hud-chip">
+          <span class="chip-lbl">UNKNOWN</span>
+          <strong id="hud-unknown">0</strong>
+        </div>
+        <div class="hud-chip brass-chip">
+          <span class="chip-lbl">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how-hud" class="nav-btn" type="button">HOW TO PLAY</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (P / Esc)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CASHIER INVESTIGATION DESK -->
+    <main id="main-desk" class="main-desk hidden">
+      <!-- Left/Top: Two Connected Receipts -->
+      <section class="receipts-workspace" aria-label="Connected Shopping Receipts">
+        <div id="receipt-card-a" class="receipt-paper active-receipt" tabindex="0">
+          <div class="receipt-header">
+            <div>
+              <span class="receipt-tag">RECEIPT A (KEY 1)</span>
+              <h2 id="rec-a-store" class="store-name">SUNRISE GROCERS</h2>
+            </div>
+            <span id="rec-a-status" class="rec-status-pill">DECODING</span>
+          </div>
+          <div id="rec-a-meta" class="rec-meta">TXN #1042 | 2026-12-27</div>
+          <div id="rec-a-items" class="rec-items"></div>
+          <div class="rec-footer">
+            <div class="qty-recover-row">
+              <label for="qty-input-a">RECOVERED QTY (<span id="qty-item-a">ITEM</span>):</label>
+              <input id="qty-input-a" class="qty-input" type="number" min="1" max="99" placeholder="?" aria-label="Receipt A Quantity">
+            </div>
+            <div class="rec-total-row">
+              <span>TOTAL</span>
+              <strong id="rec-a-total">$0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="receipt-card-b" class="receipt-paper" tabindex="0">
+          <div class="receipt-header">
+            <div>
+              <span class="receipt-tag">RECEIPT B (KEY 2)</span>
+              <h2 id="rec-b-store" class="store-name">SUNRISE GROCERS</h2>
+            </div>
+            <span id="rec-b-status" class="rec-status-pill">CONNECTED</span>
+          </div>
+          <div id="rec-b-meta" class="rec-meta">TXN #1048 | 2026-12-27</div>
+          <div id="rec-b-items" class="rec-items"></div>
+          <div class="rec-footer">
+            <div class="qty-recover-row">
+              <label for="qty-input-b">RECOVERED QTY (<span id="qty-item-b">ITEM</span>):</label>
+              <input id="qty-input-b" class="qty-input" type="number" min="1" max="99" placeholder="?" aria-label="Receipt B Quantity">
+            </div>
+            <div class="rec-total-row">
+              <span>TOTAL</span>
+              <strong id="rec-b-total">$0.00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Alphabet Mapping & Progress Panel -->
+      <aside class="deduction-sidebar" aria-label="Alphabet Mapping and Progress">
+        <div class="panel-card progress-card">
+          <div class="panel-hdr">
+            <span>INVESTIGATION PROGRESS</span>
+            <span id="shared-badge" class="shared-badge">SHARED: 0</span>
+          </div>
+          <p id="objective-text" class="objective-text">Decode Receipt A's encrypted letters and recover its missing quantity to unlock shared clues for Receipt B.</p>
+          <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+            Click an encrypted cipher letter below, then assign its original letter (A-Z).
+          </div>
+        </div>
+
+        <div class="panel-card mapping-card">
+          <div class="panel-hdr">
+            <span>ENCRYPTED CIPHER LETTERS</span>
+            <span id="selected-cipher-badge" class="sel-badge">NONE SELECTED</span>
+          </div>
+          <div id="cipher-letters-grid" class="cipher-letters-grid"></div>
+
+          <div class="panel-hdr sub-hdr">
+            <span>ASSIGN ORIGINAL LETTER (A-Z)</span>
+            <span id="tentative-badge" class="tent-badge">GUESS: --</span>
+          </div>
+          <div id="plain-alpha-grid" class="plain-alpha-grid"></div>
+
+          <div class="mapping-actions">
+            <button id="btn-clear-map" class="btn-secondary" type="button" title="Backspace">CLEAR</button>
+            <button id="btn-confirm-map" class="btn-primary" type="button" title="Enter">CONFIRM MAPPING</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BOTTOM CONTROLS -->
+    <footer id="bottom-bar" class="bottom-bar hidden">
+      <button id="btn-check" class="foot-btn check-btn" type="button">CHECK RECEIPT</button>
+      <button id="btn-hint" class="foot-btn" type="button" title="Shortcut: H">HINT (-15 PTS)</button>
+      <button id="btn-restart" class="foot-btn" type="button" title="Shortcut: R">RESTART</button>
+      <button id="btn-next" class="foot-btn next-btn hidden" type="button">NEXT LEVEL</button>
+    </footer>
+
+    <!-- WELCOME / START SCREEN -->
+    <div id="screen-welcome" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="modal-card">
+        <div class="desk-tag">ACCOUNTING &amp; CIPHER DEDUCTION</div>
+        <h1 id="welcome-title" class="welcome-title">ALPHABET RECEIPT SWAP</h1>
+        <p class="welcome-copy">Two connected store receipts have been scrambled with a shifting alphabet cipher. Deduce the letter mappings, unlock shared clues from Receipt A to Receipt B, and recover the missing item quantities.</p>
+        <div class="modal-actions">
+          <button id="btn-start-game" class="btn-primary full-btn" type="button">START INVESTIGATION</button>
+          <button id="btn-how-welcome" class="btn-secondary full-btn" type="button">HOW TO PLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="screen-how" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card wide-modal">
+        <div class="modal-hdr">
+          <h2 id="how-title">CASHIER'S DESK GUIDE</h2>
+          <button id="btn-close-how" class="icon-btn" type="button" aria-label="Close">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-bdy">
+          <ol class="guide-list">
+            <li><strong>Encrypted Receipts:</strong> Item names and quantity labels on Receipt A and Receipt B are scrambled with a one-to-one alphabet substitution cipher.</li>
+            <li><strong>Assigning Letters:</strong> Select an encrypted letter in the mapping grid, pick its suspected original letter (A-Z), and click <em>Confirm Mapping</em>.</li>
+            <li><strong>Two-Receipt Connection:</strong> Solving Receipt A reveals <strong>only the designated shared substitutions</strong> onto Receipt B. Receipt B keeps its own unique letters hidden until you deduce them!</li>
+            <li><strong>Recovering Quantities:</strong> Use decoded quantity words and transaction math (<code>Subtotal = Qty x Unit Price</code>) to enter the missing quantity for each receipt.</li>
+            <li><strong>Scoring:</strong> +10 per correct mapping, +100 per receipt solved, +50 per quantity recovered, +150 level bonus, and -15 per hint.</li>
+            <li><strong>Keyboard Controls:</strong> <strong>1</strong> / <strong>2</strong> select Receipt A/B; <strong>ArrowLeft/Right</strong> navigate cipher letters; <strong>A-Z</strong> pick original letter; <strong>Enter</strong> confirms; <strong>Backspace</strong> clears; <strong>H</strong> hints; <strong>R</strong> restarts; <strong>P/Esc</strong> pauses.</li>
+          </ol>
+        </div>
+        <div class="modal-ftr">
+          <button id="btn-back-how" class="btn-primary full-btn" type="button">BACK TO DESK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="screen-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card compact-modal">
+        <h2 id="pause-title" class="modal-heading">INVESTIGATION PAUSED</h2>
+        <p class="welcome-copy">Your receipt notes are safely held on the desk.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn-primary full-btn" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="btn-secondary full-btn" type="button">RESTART LEVEL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE / FINAL COMPLETION MODAL -->
+    <div id="screen-complete" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="comp-title">
+      <div class="modal-card compact-modal">
+        <div id="comp-tag" class="desk-tag">AUDIT COMPLETE</div>
+        <h2 id="comp-title" class="modal-heading">LEVEL CLEARED!</h2>
+        <p id="comp-sub" class="welcome-copy">Both receipts decoded and all quantities verified.</p>
+        <div class="comp-stats">
+          <div class="comp-stat"><span>SCORE</span><strong id="comp-score">0</strong></div>
+          <div class="comp-stat"><span>ACCURACY</span><strong id="comp-accuracy">100%</strong></div>
+          <div class="comp-stat"><span>MAPPINGS</span><strong id="comp-mappings">0</strong></div>
+          <div class="comp-stat"><span>QUANTITIES</span><strong id="comp-qtys">2</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-modal" class="btn-primary full-btn" type="button">NEXT LEVEL</button>
+          <button id="btn-restart-all" class="btn-secondary full-btn hidden" type="button">RESTART GAME</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+

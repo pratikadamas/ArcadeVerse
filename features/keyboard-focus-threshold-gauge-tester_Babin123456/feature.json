@@ -1,0 +1,14 @@
+{
+  "name": "Keyboard Focus Threshold Gauge Tester",
+  "slug": "keyboard-focus-threshold-gauge-tester",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Keyboard Focus Threshold Gauge Tester.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -53,7 +53,13 @@
    */
   class MarathonEngine {
     constructor(storage = null, gamesRegistry = null) {
-      this.storage = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+      let fallbackStorage = null;
+      try {
+        fallbackStorage = typeof localStorage !== 'undefined' ? localStorage : null;
+      } catch (_) {
+        fallbackStorage = null;
+      }
+      this.storage = storage || fallbackStorage;
       this.gamesRegistry = gamesRegistry || (typeof GAMES_REGISTRY !== 'undefined' ? GAMES_REGISTRY : []);
 
       this.active = false;

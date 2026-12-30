@@ -1,0 +1,14 @@
+{
+  "name": "Box Model Step Trace Workbench",
+  "slug": "box-model-step-trace-workbench",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Box Model Step Trace Workbench.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

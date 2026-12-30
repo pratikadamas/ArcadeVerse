@@ -302,11 +302,17 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
+  if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        window.VirtualTouchController = new VirtualTouchController();
+      });
+    } else {
       window.VirtualTouchController = new VirtualTouchController();
-    });
-  } else {
-    window.VirtualTouchController = new VirtualTouchController();
+    }
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { VirtualTouchController: VirtualTouchController };
   }
 })();

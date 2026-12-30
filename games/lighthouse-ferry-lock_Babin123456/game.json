@@ -1,0 +1,19 @@
+{
+  "title": "Lighthouse Ferry Lock",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Coordinate rising and falling water locks so barges pass in declared priority order.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

@@ -57,10 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const announcer = getOrCreateA11yAnnouncer();
     if (!announcer) return;
 
-    if (priority === "assertive") {
-      announcer.setAttribute("aria-live", "assertive");
-    } else {
-      announcer.setAttribute("aria-live", "polite");
+    const urgency = priority === "assertive" ? "assertive" : "polite";
+    if (announcer.getAttribute("aria-live") !== urgency) {
+      announcer.setAttribute("aria-live", urgency);
     }
 
     // Clear prior content to guarantee mutation trigger across VoiceOver & NVDA
@@ -177,32 +176,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch (_) {}
   let lastFocusedElement = null;
-
-  // Persistent screen reader live region announcer (#702)
-  // Supports polite status messages and assertive priority alerts compliant with WCAG 4.1.3
-  function announceToScreenReader(message, priority = "polite") {
-    if (!message) return;
-    let liveRegion = document.getElementById("a11y-announcer") || document.getElementById("a11y-live-region");
-    if (!liveRegion) {
-      liveRegion = document.createElement("div");
-      liveRegion.id = "a11y-announcer";
-      liveRegion.className = "sr-only";
-      liveRegion.setAttribute("role", "status");
-      liveRegion.setAttribute("aria-live", "polite");
-      liveRegion.setAttribute("aria-atomic", "true");
-      document.body.appendChild(liveRegion);
-    }
-    const urgency = priority === "assertive" ? "assertive" : "polite";
-    if (liveRegion.getAttribute("aria-live") !== urgency) {
-      liveRegion.setAttribute("aria-live", urgency);
-    }
-    // Clear first so repeated identical messages (e.g. "Game paused.") re-announce reliably
-    liveRegion.textContent = "";
-    setTimeout(() => {
-      liveRegion.textContent = message;
-    }, 50);
-  }
-  window.announceToScreenReader = announceToScreenReader;
 
   // ========================================================
   // REBINDABLE KEYBOARD CONTROLS SUBSYSTEM (#516)
@@ -697,18 +670,26 @@ document.addEventListener("DOMContentLoaded", () => {
       return { bytesFreed, keysRemoved };
     }
 
-    function pruneStorageForQuota() {
+    function pruneStorageForQuota(attemptWrite) {
       let totalFreed = 0;
       let totalRemoved = 0;
+      let tiersEvicted = 0;
 
       for (let p = 0; p < EVICTION_PRIORITIES.length; p++) {
         const res = pruneTier(EVICTION_PRIORITIES[p]);
         totalFreed += res.bytesFreed;
         totalRemoved += res.keysRemoved;
-        if (totalRemoved > 0) break; // Try writing after each tier
+        if (res.keysRemoved > 0) tiersEvicted++;
+        if (typeof attemptWrite === "function") {
+          if (res.keysRemoved > 0 && attemptWrite()) {
+            return { totalFreed, totalRemoved, tiersEvicted, succeeded: true };
+          }
+        } else if (totalRemoved > 0) {
+          break;
+        }
       }
 
-      return { totalFreed, totalRemoved };
+      return { totalFreed, totalRemoved, tiersEvicted, succeeded: false };
     }
 
     function safeSetItem(key, value) {
@@ -717,19 +698,22 @@ document.addEventListener("DOMContentLoaded", () => {
         return true;
       } catch (err) {
         if (isQuotaError(err)) {
-          console.warn(`[ArcadeVerse Storage] QuotaExceededError writing "${key}". Initiating LRU prune...`);
-          const pruneResult = pruneStorageForQuota();
-
-          if (pruneResult.totalRemoved > 0) {
+          console.warn(`[ArcadeVerse Storage] QuotaExceededError writing "${key}". Initiating escalating tier eviction...`);
+          const pruneResult = pruneStorageForQuota(() => {
             try {
               localStorage.setItem(key, value);
-              showQuotaToast(
-                "Storage quota full: old session logs were automatically cleaned up to preserve your favorites."
-              );
               return true;
             } catch (retryErr) {
-              console.error("[ArcadeVerse Storage] Write failed even after eviction:", retryErr);
+              if (!isQuotaError(retryErr)) throw retryErr;
+              return false;
             }
+          });
+
+          if (pruneResult.succeeded) {
+            showQuotaToast(
+              `Storage quota full: cleared ${pruneResult.totalRemoved} old cache entries across ${pruneResult.tiersEvicted} tier(s) to preserve your data.`
+            );
+            return true;
           }
 
           showQuotaToast(
@@ -2259,23 +2243,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let iframeLoadTimeout = null;
   let iframeLoadSucceeded = false;
 
-  /**
-   * Constructs an isolated game iframe URL with ?gameId= query parameter
-   * for namespaced storage isolation (#493, #824).
-   * @param {Object|string} gameObj - Game object from registry or path string
-   * @returns {string} Fully qualified isolated URL
-   */
-  function buildIsolatedGameUrl(gameObj) {
-    if (!gameObj) return "";
-    const rawPath = typeof gameObj === "string" ? gameObj : (gameObj.path || "");
-    const gameId = typeof gameObj === "object" && gameObj !== null ? gameObj.id : "";
-    if (!rawPath) return "";
-    if (gameId && !rawPath.includes("gameId=")) {
-      return rawPath + (rawPath.includes("?") ? "&" : "?") + "gameId=" + encodeURIComponent(gameId);
-    }
-    return rawPath;
-  }
-
   function resetIframeBoundary() {
     if (iframeLoadTimeout) {
       clearTimeout(iframeLoadTimeout);
@@ -2584,11 +2551,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Hook iframe error message broadcaster (#705 / #728)
+  // Hook iframe error message broadcaster (#705 / #728, hardened for #6422)
   window.addEventListener("message", (event) => {
-    if (event.data && event.data.type === "ARCADEVERSE_GAME_CRASH") {
-      triggerGameCrashBoundary(activeGame, event.data.error || { message: event.data.message, stack: event.data.stack });
-    }
+    if (!event || !event.data || event.data.type !== "ARCADEVERSE_GAME_CRASH") return;
+    if (!isValidGameMessage(event)) return;
+    triggerGameCrashBoundary(activeGame, event.data.error || { message: event.data.message, stack: event.data.stack });
   });
 
   function startIframeTimeout(gameObj) {
@@ -2645,48 +2612,82 @@ document.addEventListener("DOMContentLoaded", () => {
     return "av_sess_" + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
   }
 
+  const TOKEN_REQUIRED_TYPES = new Set([
+    "ARCADEVERSE_GAME_CRASH",
+    "AV_SESSION_ACK",
+    "ARCADEVERSE_HIGH_SCORE",
+    "ARCADEVERSE_NEW_HIGH_SCORE",
+    "ARCADEVERSE_GAME_SCORE"
+  ]);
+  const MAX_LEGACY_RAF_SWEEP = 256;
+  const MAX_LEGACY_TIMER_SWEEP = 256;
+
+  /**
+   * Fail-closed validator for cross-frame game messages (#6422).
+   * @param {MessageEvent|Object} event
+   * @param {{hostOrigin: string, iframeWindow: any, activeToken: string|null, handshakeConfirmed: boolean}} ctx
+   * @returns {{valid: boolean, reason: string}}
+   */
+  function validateGameFrameMessage(event, ctx) {
+    if (!event || !event.data || typeof event.data !== "object") {
+      return { valid: false, reason: "invalid_payload" };
+    }
+    const type = typeof event.data.type === "string" ? event.data.type : "";
+    if (!type) {
+      return { valid: false, reason: "missing_type" };
+    }
+
+    const hostOrigin = ctx && typeof ctx.hostOrigin === "string" ? ctx.hostOrigin : "";
+    const isOpaqueHost = !hostOrigin || hostOrigin === "null";
+
+    // 1. Strict Origin Verification (fail closed on http/https hosts)
+    if (!isOpaqueHost) {
+      if (!event.origin || event.origin === "null" || event.origin !== hostOrigin) {
+        return { valid: false, reason: "origin_mismatch" };
+      }
+    }
+
+    // 2. Strict Source Verification (fail closed when no active iframe is mounted)
+    const expectedSource = ctx ? ctx.iframeWindow : null;
+    if (!expectedSource || event.source !== expectedSource) {
+      return { valid: false, reason: "source_mismatch" };
+    }
+
+    // 3. Cryptographic Session Token Verification
+    const activeToken = ctx && typeof ctx.activeToken === "string" && ctx.activeToken ? ctx.activeToken : null;
+    const msgToken = typeof event.data.sessionToken === "string" && event.data.sessionToken ? event.data.sessionToken : null;
+    if (activeToken) {
+      if (msgToken && msgToken !== activeToken) {
+        return { valid: false, reason: "token_mismatch" };
+      }
+      const requiresToken =
+        type === "ARCADEVERSE_GAME_CRASH" ||
+        type === "AV_SESSION_ACK" ||
+        (Boolean(ctx && ctx.handshakeConfirmed) && TOKEN_REQUIRED_TYPES.has(type));
+      if (requiresToken && !msgToken) {
+        return { valid: false, reason: "token_missing" };
+      }
+    }
+
+    return { valid: true, reason: "ok" };
+  }
+
   /**
    * Validates whether an incoming postMessage originates from a verified source & origin
    * @param {MessageEvent} event
    * @returns {boolean}
    */
   function isValidGameMessage(event) {
-    if (!event || !event.data || typeof event.data !== "object") return false;
-
-    // 1. Strict Origin Verification:
-    // If not local file:// protocol, enforce matching window.location.origin
-    if (window.location.origin && window.location.origin !== "null") {
-      const allowedOrigin = window.location.origin;
-      if (event.origin && event.origin !== "null" && event.origin !== allowedOrigin) {
-        console.warn(
-          `[ArcadeVerse Security] Rejected message: origin mismatch. Expected "${allowedOrigin}", received "${event.origin}".`
-        );
-        return false;
-      }
+    const result = validateGameFrameMessage(event, {
+      hostOrigin: (window.location && window.location.origin) || "",
+      iframeWindow: gameIframe ? gameIframe.contentWindow : null,
+      activeToken: activeGameSession ? activeGameSession.token : null,
+      handshakeConfirmed: Boolean(activeGameSession && activeGameSession.handshakeConfirmed)
+    });
+    if (!result.valid && result.reason !== "invalid_payload" && result.reason !== "missing_type") {
+      console.warn(`[ArcadeVerse Security] Rejected message (${result.reason}).`);
     }
-
-    // 2. Strict Source Verification:
-    // Message MUST originate from the active game iframe's contentWindow
-    if (gameIframe && gameIframe.contentWindow) {
-      if (event.source !== gameIframe.contentWindow) {
-        console.warn("[ArcadeVerse Security] Rejected message: event.source does not match active gameIframe.contentWindow.");
-        return false;
-      }
-    }
-
-    // 3. Cryptographic Session Token Verification:
-    // If an active session token exists, incoming game events must match the active token
-    if (activeGameSession.token) {
-      // Handshake initiation ACK or standard game events
-      if (event.data.sessionToken && event.data.sessionToken !== activeGameSession.token) {
-        console.warn(
-          "[ArcadeVerse Security] Rejected message: sessionToken mismatch. Possible replay or cross-frame spoof attack."
-        );
-        return false;
-      }
-    }
-
-    return true;
+    return result.valid;
   }
 
   /**
@@ -2824,7 +2825,7 @@ document.addEventListener("DOMContentLoaded", () => {
           aspectRatio: height > 0 ? (width / height) : 1
         };
 
-        const targetOrigin = (window.location && window.location.origin && window.location.origin !== "null") ? window.location.origin : "*";
+        const targetOrigin = getTrustedTargetOrigin();
         gameIframe.contentWindow.postMessage({
           type: "AV_RESIZE",
           sessionToken: (activeGameSession && activeGameSession.token) ? activeGameSession.token : null,
@@ -3273,36 +3274,39 @@ document.addEventListener("DOMContentLoaded", () => {
    */
   function terminateChildIframeResources(iframe) {
     if (!iframe || !iframe.contentWindow) return;
+    const startMs = (typeof performance !== "undefined" && typeof performance.now === "function") ? performance.now() : Date.now();
     try {
       const win = iframe.contentWindow;
-      // 1. Post lifecycle shutdown signals to compliant game runtimes
-      win.postMessage({ type: "ARCADEVERSE_PAUSE" }, "*");
-      win.postMessage({ type: "ARCADEVERSE_TEARDOWN" }, "*");
+      const targetOrigin = getTrustedTargetOrigin();
+      const sessionTok = (activeGameSession && activeGameSession.token) ? activeGameSession.token : null;
 
-      // 2. Dynamically probe and sweep active requestAnimationFrame handles
+      // 1. Post authenticated lifecycle shutdown signals to compliant game runtimes
+      win.postMessage({ type: "ARCADEVERSE_PAUSE", sessionToken: sessionTok }, targetOrigin);
+      win.postMessage({ type: "ARCADEVERSE_TEARDOWN", sessionToken: sessionTok }, targetOrigin);
+
+      // 2. Bounded legacy sweep for non-SDK frames (prevents 60k/20k main-thread stalls, #6422)
       if (typeof win.cancelAnimationFrame === "function") {
         if (typeof win.requestAnimationFrame === "function") {
           const maxFrameId = win.requestAnimationFrame(() => {});
           win.cancelAnimationFrame(maxFrameId);
           if (typeof maxFrameId === "number" && maxFrameId > 0) {
-            // Sweeps downward up to 60,000 frames or down to 1
-            const sweepFloor = Math.max(1, maxFrameId - 60000);
+            const sweepFloor = Math.max(1, maxFrameId - MAX_LEGACY_RAF_SWEEP);
             for (let frameId = maxFrameId; frameId >= sweepFloor; frameId--) {
               win.cancelAnimationFrame(frameId);
             }
           }
         } else {
-          for (let frameId = 1; frameId <= 1000; frameId++) {
+          for (let frameId = 1; frameId <= MAX_LEGACY_RAF_SWEEP; frameId++) {
             win.cancelAnimationFrame(frameId);
           }
         }
       }
 
-      // 3. Clear active timeouts and intervals left by runaway loops
+      // 3. Bounded timeout/interval cleanup for legacy runaway loops
       if (typeof win.clearTimeout === "function" && typeof win.clearInterval === "function") {
         const maxTimerId = win.setTimeout(() => {}, 0);
         if (typeof maxTimerId === "number" && maxTimerId > 0) {
-          const timerFloor = Math.max(1, maxTimerId - 20000);
+          const timerFloor = Math.max(1, maxTimerId - MAX_LEGACY_TIMER_SWEEP);
           for (let timerId = maxTimerId; timerId >= timerFloor; timerId--) {
             win.clearTimeout(timerId);
             win.clearInterval(timerId);
@@ -3342,7 +3346,18 @@ document.addEventListener("DOMContentLoaded", () => {
         win.stop();
       }
     } catch (_) {}
+    if (typeof globalThis !== "undefined" && globalThis.__AV_DEBUG__) {
+      const endMs = (typeof performance !== "undefined" && typeof performance.now === "function") ? performance.now() : Date.now();
+      console.log("[ArcadeVerse] Iframe teardown completed in " + (endMs - startMs).toFixed(2) + "ms");
+    }
   }
+
+  window.ArcadeVerseTrust = {
+    validateGameFrameMessage,
+    MAX_LEGACY_RAF_SWEEP,
+    MAX_LEGACY_TIMER_SWEEP,
+    terminateChildIframeResources
+  };
 
   function closeGameModal(isFromPopState = false) {
     if (!gameModal || (!gameModal.classList.contains("active") && !activeGame)) return;

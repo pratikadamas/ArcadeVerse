@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inert Panel Demonstrator</title>
+  <link rel="stylesheet" href="feature.css">
+</head>
+<body class="ipd-demo">
+  <main>
+    <h1>Inert Panel Demonstrator</h1>
+    <p>Switch the example panel to inert, then press Tab and click inside it to see which events still arrive.</p>
+    <div id="demo"></div>
+  </main>
+  <script src="feature.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      window.ArcadeInertPanelDemonstrator.init(document.getElementById('demo'));
+    }());
+  </script>
+</body>
+</html>

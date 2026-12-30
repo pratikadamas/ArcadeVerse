@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Help Text Mapper</title>
+  <link rel="stylesheet" href="feature.css">
+</head>
+<body class="fhm-demo">
+  <main>
+    <h1>Form Help Text Mapper</h1>
+    <p>Link each field to hint and error ids, then read the name and description it ends up with.</p>
+    <div id="demo"></div>
+  </main>
+  <script src="feature.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      window.ArcadeFormHelpTextMapper.init(document.getElementById('demo'));
+    }());
+  </script>
+</body>
+</html>
