@@ -1,0 +1,14 @@
+.pdlt-badge {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+[data-theme="light"] .pdlt-badge {
+  color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdlt-badge {
+    transition: none;
+  }
+}
