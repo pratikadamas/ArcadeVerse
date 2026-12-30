@@ -1,0 +1,14 @@
+{
+  "title": "Dam Intake Trash",
+  "category": "Arcade",
+  "lucideIcon": "waves",
+  "description": "Hoist tangled driftwood logs off submerged turbine screens before head loss climbs too high.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Arcade", "Hydro", "Reflex", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

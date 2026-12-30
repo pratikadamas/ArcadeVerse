@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dam Intake Trash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dit-shell">
+    <header class="dit-hud">
+      <div class="dit-brand">
+        <svg class="dit-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 8c2.5-2 5-2 7.5 0s5 2 7.5 0 4.5-2 5 0M2 14c2.5-2 5-2 7.5 0s5 2 7.5 0 4.5-2 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Dam Intake Trash</h1>
+          <p class="dit-sub">Hoist tangled driftwood off submerged turbine screens before head loss climbs</p>
+        </div>
+      </div>
+      <div class="dit-stats" role="status" aria-live="polite">
+        <div class="dit-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="dit-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="dit-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="dit-stat"><span>Turbines</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="dit-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="dit-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="dit-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Dam Intake Trash simulation canvas"></canvas>
+      <div class="dit-controls" role="group" aria-label="Intake bay rake controls">
+        <button type="button" data-bay="0">Hoist Bay 1 [1]</button>
+        <button type="button" data-bay="1">Hoist Bay 2 [2]</button>
+        <button type="button" data-bay="2">Hoist Bay 3 [3]</button>
+        <button type="button" data-bay="3">Hoist Bay 4 [4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Clear driftwood logs off the intake screens before head loss hits 100%.</p>
+    </main>
+
+    <div id="overlay-start" class="dit-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="dit-modal">
+        <h2 id="start-title">Dam Intake Trash</h2>
+        <p>Driftwood logs tangle on four submerged turbine intake screens, driving up head loss. Hoist each clogged bay clear to keep flow steady.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3 / 4</strong> or click a bay button to hoist driftwood.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="dit-primary">Start Rake</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="dit-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="dit-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Intake rake paused.</p>
+        <button type="button" id="btn-resume" class="dit-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="dit-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="dit-modal">
+        <h2 id="gameover-title">Intake Blocked</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="dit-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
