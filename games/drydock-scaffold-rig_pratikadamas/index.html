@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drydock Scaffold Rig</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dsr-shell">
+    <header class="dsr-hud">
+      <div class="dsr-brand">
+        <svg class="dsr-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4h16v16H4zM4 12h16M12 4v16M4 4l8 8m0-8l-8 8m8 0l8 8m0-8l-8 8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <div>
+          <h1>Drydock Scaffold Rig</h1>
+          <p class="dsr-sub">Cross-brace modular frames evenly around the stern without blocking hatches</p>
+        </div>
+      </div>
+      <div class="dsr-stats" role="status" aria-live="polite">
+        <div class="dsr-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="dsr-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="dsr-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="dsr-stat"><span>Braces</span><strong id="hud-braces">0</strong></div>
+      </div>
+      <div class="dsr-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="dsr-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="dsr-stage">
+      <canvas id="game-canvas" width="840" height="440" aria-label="Drydock Scaffold Rig canvas"></canvas>
+      <div class="dsr-controls">
+        <button type="button" id="btn-toggle" class="dsr-primary">Toggle Brace [Space]</button>
+        <button type="button" id="btn-verify">Verify Rig [Enter]</button>
+        <p id="status-msg" role="status" aria-live="polite">Balance Left &amp; Right brace counts while keeping amber hatch bays clear.</p>
+      </div>
+    </main>
+
+    <div id="overlay-start" class="dsr-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="dsr-modal">
+        <h2 id="start-title">Drydock Scaffold Rig</h2>
+        <p>Install cross-braces on modular steel bays around the curved ship stern. Keep <strong>amber hatch bays open</strong> and match the required brace count evenly across port (left) and starboard (right).</p>
+        <ul>
+          <li>Click any bay or use <strong>Arrow keys</strong> + <strong>Space</strong> to toggle a cross-brace.</li>
+          <li>Press <strong>Enter</strong> or <strong>Verify Rig</strong> to inspect load balance.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="dsr-primary">Start Rigging</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="dsr-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="dsr-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Scaffold rigging paused.</p>
+        <button type="button" id="btn-resume" class="dsr-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="dsr-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="dsr-modal">
+        <h2 id="gameover-title">Rig Complete</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="dsr-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

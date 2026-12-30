@@ -1,0 +1,14 @@
+{
+  "title": "Drydock Scaffold Rig",
+  "category": "Puzzle",
+  "lucideIcon": "grid-3x3",
+  "description": "Cross-brace modular steel frames evenly around curved ship sterns without blocking hatches.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Engineering", "Balance", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
