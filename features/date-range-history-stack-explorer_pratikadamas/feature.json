@@ -1,0 +1,9 @@
+{
+  "title": "Date Range History Stack Explorer",
+  "category": "Tools",
+  "description": "Records date-range edits in a bounded undo/redo history stack with clear cursor position and stale redo branch pruning.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
