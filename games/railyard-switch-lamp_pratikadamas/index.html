@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railyard Switch Lamp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="rsl-shell">
+    <header class="rsl-hud">
+      <div class="rsl-brand">
+        <svg class="rsl-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3h6l1 4H8l1-4zm-1 4h8l-1 10H9L8 7zm-2 13h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Railyard Switch Lamp</h1>
+          <p class="rsl-sub">Rotate kerosene target lamps so green and amber aspects read true</p>
+        </div>
+      </div>
+      <div class="rsl-stats" role="status" aria-live="polite">
+        <div class="rsl-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="rsl-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="rsl-stat"><span>Level</span><strong id="hud-level">1</strong></div>
+        <div class="rsl-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="rsl-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="rsl-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="rsl-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Railyard Switch Lamp simulation canvas"></canvas>
+      <div class="rsl-controls" role="group" aria-label="Switch lamp rotation controls">
+        <button type="button" data-lamp="0">Turn Lamp 1 [1]</button>
+        <button type="button" data-lamp="1">Turn Lamp 2 [2]</button>
+        <button type="button" data-lamp="2">Turn Lamp 3 [3]</button>
+        <button type="button" data-lamp="3">Turn Lamp 4 [4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Match every kerosene lamp aspect (GREEN / AMBER) to its target order before time runs out.</p>
+    </main>
+
+    <div id="overlay-start" class="rsl-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="rsl-modal">
+        <h2 id="start-title">Railyard Switch Lamp</h2>
+        <p>Rotate the four kerosene target lamps so each displays the required <strong>GREEN</strong> or <strong>AMBER</strong> aspect before the approaching freight arrives.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3 / 4</strong> or click a lamp button to toggle its aspect.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="rsl-primary">Start Shift</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="rsl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="rsl-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Yard signaling paused.</p>
+        <button type="button" id="btn-resume" class="rsl-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="rsl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="rsl-modal">
+        <h2 id="gameover-title">Signal Missed</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="rsl-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

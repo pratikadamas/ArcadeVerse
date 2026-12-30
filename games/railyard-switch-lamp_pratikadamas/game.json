@@ -1,0 +1,14 @@
+{
+  "title": "Railyard Switch Lamp",
+  "category": "Arcade",
+  "lucideIcon": "lamp",
+  "description": "Rotate kerosene target lamps squarely so green and amber railway aspects read true at distance.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Arcade", "Railway", "Reflex", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
