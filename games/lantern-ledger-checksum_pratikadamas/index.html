@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lantern Ledger Checksum</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+          <line x1="8" y1="8" x2="16" y2="8" stroke="currentColor" stroke-width="2" />
+          <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" />
+          <line x1="8" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div>
+          <h1>Lantern Ledger Checksum</h1>
+          <p class="subtitle">Repair altered digits until all row &amp; column sums match</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Ledger</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Valid</span>
+          <strong id="hud-valid">0/6</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="ledger-panel" aria-label="Receipt checksum grid">
+        <div class="ledger-header">
+          <span id="status-text" class="status-text">Select a digit tile and press 0-9 (or +/-) to repair</span>
+          <div class="digit-actions">
+            <button id="btn-dec" type="button" class="btn btn-secondary">-1</button>
+            <button id="btn-inc" type="button" class="btn btn-secondary">+1</button>
+          </div>
+        </div>
+        <div id="ledger-grid" class="ledger-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Lantern Ledger Checksum</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Each 3x3 receipt sheet has target row checksums on the right and target column checksums on the bottom.</p>
+        <ul>
+          <li><strong>Live Checksums:</strong> Fixing a row checksum while breaking a column checksum marks the column invalid immediately.</li>
+          <li><strong>Controls:</strong> Click any digit tile (or use <code>Arrow Keys</code>) and press <code>0</code>-<code>9</code> or <code>+1</code> / <code>-1</code> to edit it.</li>
+          <li><strong>Goal:</strong> Match all 6 checksums (3 rows + 3 columns) to reconcile the ledger.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
