@@ -1,0 +1,9 @@
+{
+  "title": "Tag Autocomplete Touch Target Sizing",
+  "category": "Accessibility",
+  "description": "Enforces minimum 44x44px touch target sizing and non-overlapping spacing on Tag Autocomplete icon buttons and chips for coarse pointer devices.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}
