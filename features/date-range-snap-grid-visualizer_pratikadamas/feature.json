@@ -1,0 +1,9 @@
+{
+  "title": "Date Range Snap Grid Visualizer",
+  "category": "Tools",
+  "description": "Plots discrete date-range step intervals alongside continuous inputs with consistent half-away-from-zero tie rounding.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
