@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lantern Signal Flag Code</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 21 V4 L17 8 L5 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <h1>Lantern Signal Flag Code</h1>
+          <p class="subtitle">Decode paired semaphore flag angles into destination codes</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Dispatch</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Decoded</span>
+          <strong id="hud-progress">0/3</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="signal-panel" aria-label="Semaphore signal display">
+        <div class="panel-header">
+          <span id="status-text" class="status-text">Decode flag #1 using keys A-H or the buttons below</span>
+        </div>
+        <div id="flag-slots" class="flag-slots"></div>
+      </section>
+
+      <section class="legend-panel" aria-label="Semaphore code key">
+        <div id="letter-pad" class="letter-pad"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Lantern Signal Flag Code</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Read each pair of lantern semaphore flag angles and enter the matching destination letter (<code>A</code> through <code>H</code>).</p>
+        <ul>
+          <li><strong>Preserved Progress:</strong> Confirmed letters stay locked in place if you miss a later letter.</li>
+          <li><strong>Controls:</strong> Click any letter button in the key below or press keys <code>A</code>-<code>H</code> on your keyboard.</li>
+          <li><strong>Progression:</strong> Complete each destination code to advance to longer dispatches.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
