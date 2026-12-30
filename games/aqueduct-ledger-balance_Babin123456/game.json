@@ -1,0 +1,19 @@
+{
+  "title": "Aqueduct Ledger Balance",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Reconcile incoming and outgoing supply tallies across shelves under limited swaps.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

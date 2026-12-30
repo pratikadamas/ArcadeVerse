@@ -1,0 +1,19 @@
+{
+  "title": "Windmill Stamp Press",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Arrange ink blocks on a rotating press to reproduce a target emblem in exact order.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

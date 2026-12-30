@@ -1,0 +1,9 @@
+{
+  "title": "Playlist Drawer Reduced Motion Guard",
+  "category": "Accessibility",
+  "description": "Stops Playlist Drawer transitions and keyframe animations cleanly under prefers-reduced-motion, html.a11y-reduced-motion, and body.arcade-reduced-motion.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}
