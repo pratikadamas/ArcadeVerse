@@ -1,0 +1,9 @@
+{
+  "title": "Box Model Empty State Comparator",
+  "category": "Tools",
+  "description": "Compare explicit zero, empty string, null, and omitted box model settings in a table and readout.",
+  "author": "bhavyasingh-sa",
+  "github": "bhavyasingh-sa",
+  "target": "hub",
+  "enabled": true
+}

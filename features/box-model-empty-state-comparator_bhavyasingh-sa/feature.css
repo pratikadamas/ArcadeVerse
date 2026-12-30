@@ -1,0 +1,126 @@
+body.bec-demo {
+  margin: 0;
+  background: #0b1120;
+  color: #e2e8f0;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body.bec-demo main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.bec-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.bec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bec-button,
+.bec-select {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: inherit;
+  font: inherit;
+}
+
+.bec-button {
+  cursor: pointer;
+}
+
+.bec-button:focus-visible,
+.bec-select:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.bec-scroll {
+  overflow-x: auto;
+}
+
+.bec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bec-table caption {
+  padding: 8px 0;
+  text-align: left;
+  font-weight: 600;
+}
+
+.bec-table th,
+.bec-table td {
+  padding: 8px;
+  border: 1px solid #334155;
+  text-align: left;
+}
+
+.bec-written {
+  font-family: ui-monospace, monospace;
+}
+
+.bec-readout {
+  font-weight: 600;
+}
+
+.bec-stage {
+  display: flow-root;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px dashed #64748b;
+}
+
+.bec-box {
+  border-style: solid;
+  border-color: #38bdf8;
+  background: #1e293b;
+}
+
+[data-theme="light"] body.bec-demo {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+[data-theme="light"] .bec-button,
+[data-theme="light"] .bec-select {
+  background: #ffffff;
+  border-color: #64748b;
+}
+
+[data-theme="light"] .bec-button:focus-visible,
+[data-theme="light"] .bec-select:focus-visible {
+  outline-color: #0369a1;
+}
+
+[data-theme="light"] .bec-controls,
+[data-theme="light"] .bec-table th,
+[data-theme="light"] .bec-table td {
+  border-color: #94a3b8;
+}
+
+[data-theme="light"] .bec-box {
+  border-color: #0369a1;
+  background: #e2e8f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bec-root * {
+    transition: none;
+    animation: none;
+  }
+}

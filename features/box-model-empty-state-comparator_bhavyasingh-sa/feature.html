@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box Model Empty State Comparator</title>
+  <link rel="stylesheet" href="feature.css">
+</head>
+<body class="bec-demo">
+  <main>
+    <h1>Box Model Empty State Comparator</h1>
+    <p>Write each box property as zero, a number, an empty string, null, or leave it out, and compare what happens.</p>
+    <div id="demo"></div>
+  </main>
+  <script src="feature.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      window.ArcadeBoxModelEmptyState.init(document.getElementById('demo'));
+    }());
+  </script>
+</body>
+</html>
