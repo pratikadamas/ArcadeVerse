@@ -1,0 +1,83 @@
+.drpm-card {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme="light"] .drpm-card {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.drpm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drpm-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.drpm-reset {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.drpm-reset:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.drpm-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drpm-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 1fr 64px;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.1);
+  font-size: 0.82rem;
+}
+
+.drpm-badge {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.drpm-badge.diff {
+  background: rgba(245, 158, 11, 0.25);
+  color: #fbbf24;
+}
+
+.drpm-badge.same {
+  background: rgba(52, 211, 153, 0.2);
+  color: #34d399;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drpm-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Waterworks Chime Order",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Recall the exact ring order of bronze bells after their hanger labels are swapped.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

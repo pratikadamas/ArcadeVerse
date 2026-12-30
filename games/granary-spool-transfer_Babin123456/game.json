@@ -1,0 +1,19 @@
+{
+  "title": "Granary Spool Transfer",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Move weighted thread spools between pegs without placing a heavier reel on a lighter one.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry Tile Seamstress</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="9" cy="9" r="2" fill="currentColor" />
+          <path d="M7 17l4-4 3 3 4-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <h1>Foundry Tile Seamstress</h1>
+          <p class="subtitle">Round <span id="round-num">1</span> &middot; Score <span id="score-val">0</span> &middot; Turns <span id="turn-val">0</span></p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="pill">Streak: <strong id="streak-val">0</strong></div>
+        <div class="pill">Best: <strong id="best-val">0</strong></div>
+        <div class="pill">Status: <strong id="phase-label">Active</strong></div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-help" class="btn ghost" type="button">How to Play</button>
+        <button id="btn-pause" class="btn ghost" type="button">Pause</button>
+        <button id="btn-restart" class="btn ghost" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="play-area">
+      <section class="board-card">
+        <div class="status-strip">
+          <p id="status-msg">Rotate corner and edge tiles to seal a mosaic floor with zero leaking seams.</p>
+          <span class="rule-badge" id="rule-badge">Rule Verified</span>
+        </div>
+
+        <div id="grid-board" class="grid-board" role="grid" aria-label="Foundry Tile Seamstress interactive board"></div>
+
+        <div class="control-bar">
+          <button id="btn-wait" class="btn" type="button">Wait Turn (W)</button>
+          <button id="btn-undo" class="btn" type="button">Undo Move (U)</button>
+          <button id="btn-action" class="btn primary" type="button">Resolve Step (Enter)</button>
+          <button id="btn-next" class="btn success hidden" type="button">Next Round</button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel-card">
+          <h2>Objective</h2>
+          <p class="panel-copy">Rotate corner and edge tiles to seal a mosaic floor with zero leaking seams.</p>
+          <p class="panel-rule"><strong>Verification Rule:</strong> ** Unmatched border edges remain flagged even if interior tiles connect.</p>
+        </section>
+
+        <section class="panel-card">
+          <h2>Turn Telemetry</h2>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-label">Matched</span>
+              <strong id="matched-val">0/0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Remaining</span>
+              <strong id="remaining-val">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Markers</span>
+              <strong id="markers-val">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Phase</span>
+              <strong id="mode-val">Plan</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h2>Event Log</h2>
+          <ul id="event-log" class="event-log" aria-live="polite"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="pause-overlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Paused</h2>
+      <p>Foundry Tile Seamstress is paused. Your current board state is preserved.</p>
+      <button id="btn-resume" class="btn primary" type="button">Resume</button>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play &mdash; Foundry Tile Seamstress</h2>
+        <button id="btn-close-help" class="btn ghost small" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Rotate corner and edge tiles to seal a mosaic floor with zero leaking seams.</p>
+        <ul>
+          <li><strong>Rule Check:</strong> ** Unmatched border edges remain flagged even if interior tiles connect.</li>
+          <li><strong>Click or Keyboard:</strong> Use <strong>Arrow Keys</strong> to move cursor, <strong>Space</strong> to toggle/mark a tile, <strong>W</strong> to wait a turn, <strong>U</strong> to undo, <strong>Enter</strong> to resolve, <strong>P</strong> to pause, <strong>R</strong> to restart, and <strong>H</strong> for help.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
