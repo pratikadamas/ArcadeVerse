@@ -1,0 +1,97 @@
+.drbi-card {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease;
+}
+
+[data-theme="light"] .drbi-card {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.drbi-card[data-status="boundary"] {
+  border-color: #38bdf8;
+}
+
+.drbi-card[data-status="valid"] {
+  border-color: #34d399;
+}
+
+.drbi-card[data-status="clamped"] {
+  border-color: #f59e0b;
+}
+
+.drbi-card[data-status="rejected"] {
+  border-color: #f87171;
+}
+
+.drbi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drbi-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.drbi-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.drbi-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+.drbi-fields input,
+.drbi-fields select,
+.drbi-reset {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+[data-theme="light"] .drbi-fields input,
+[data-theme="light"] .drbi-fields select,
+[data-theme="light"] .drbi-reset {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.drbi-fields input:focus-visible,
+.drbi-fields select:focus-visible,
+.drbi-reset:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.drbi-readout {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drbi-card {
+    transition: none;
+  }
+}
