@@ -1,0 +1,16 @@
+{
+  "id": "basin-cable-splice_Babin123456",
+  "title": "Basin Cable Splice",
+  "description": "Align braided steel strands inside sleeve dies to restore overhead haul tension. Set in the basin sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9255
+}
