@@ -1,0 +1,21 @@
+{
+  "title": "Bookbindery Card Sort Shunting",
+  "category": "Puzzle",
+  "lucideIcon": "arrow-left-right",
+  "description": "Shuttle numbered bookbindery signature cards between three siding tracks until they exit in strict ascending order.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "sorting",
+    "logic",
+    "shunting"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
+

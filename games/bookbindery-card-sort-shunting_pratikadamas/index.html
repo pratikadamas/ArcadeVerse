@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookbindery Card Sort Shunting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7 H20 M16 3 L20 7 L16 11 M20 17 H4 M8 13 L4 17 L8 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <h1>Bookbindery Card Sort Shunting</h1>
+          <p class="subtitle">Shuttle signature cards to exit in ascending order</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Batch</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Shunts</span>
+          <strong id="hud-shunts">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Next Exit</span>
+          <strong id="hud-next">#1</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="exit-rail" aria-label="Ascending exit rail">
+        <span class="rail-label">Exit Rail:</span>
+        <div id="exit-cards" class="exit-cards"></div>
+      </section>
+
+      <section class="yard-panel" aria-label="Three siding tracks">
+        <div class="yard-header">
+          <span id="status-text" class="status-text">Select a source track (1-3), then a destination track or Exit</span>
+          <button id="btn-exit" type="button" class="btn btn-exit">Send Top to Exit (E)</button>
+        </div>
+        <div id="tracks-grid" class="tracks-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Bookbindery Card Sort Shunting</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Shuttle numbered signature cards between the three siding tracks so they can exit in strict ascending order (<code>#1</code>, <code>#2</code>, ...).</p>
+        <ul>
+          <li><strong>Move Cards:</strong> Click a source track (or press <code>1</code>-<code>3</code>), then click a destination track to move its top card.</li>
+          <li><strong>Track Capacity:</strong> Each siding track holds at most 4 cards. Pushing onto a full track is rejected without incrementing your shunt count.</li>
+          <li><strong>Exit Rail:</strong> When the Next Exit card is on top of the selected track, click <strong>Send Top to Exit</strong> (or press <code>E</code> / <code>Enter</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
