@@ -1,0 +1,10 @@
+{
+  "title": "Tag Autocomplete Reduced Motion Guard",
+  "category": "Platform",
+  "description": "Stops Tag Autocomplete transitions and keyframe animations cleanly under prefers-reduced-motion, html.a11y-reduced-motion, and body.arcade-reduced-motion.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0"
+}

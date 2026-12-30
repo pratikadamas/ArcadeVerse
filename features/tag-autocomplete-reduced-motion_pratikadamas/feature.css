@@ -1,0 +1,28 @@
+.tag-autocomplete-dropdown,
+.tag-autocomplete-option,
+.tag-autocomplete-chip {
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-autocomplete-dropdown,
+  .tag-autocomplete-option,
+  .tag-autocomplete-chip {
+    transition: none;
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+html.a11y-reduced-motion .tag-autocomplete-dropdown,
+html.a11y-reduced-motion .tag-autocomplete-option,
+html.a11y-reduced-motion .tag-autocomplete-chip,
+body.arcade-reduced-motion .tag-autocomplete-dropdown,
+body.arcade-reduced-motion .tag-autocomplete-option,
+body.arcade-reduced-motion .tag-autocomplete-chip {
+  transition: none;
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
