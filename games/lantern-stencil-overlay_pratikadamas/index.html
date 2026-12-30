@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Stencil Overlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lso-shell">
+    <header class="lso-hud">
+      <div class="lso-brand">
+        <svg class="lso-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l8 4.5-8 4.5-8-4.5L12 3zm-8 9l8 4.5 8-4.5m-16 4.5L12 21l8-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Lantern Stencil Overlay</h1>
+          <p class="lso-sub">Rotate and stack translucent plates to reveal the exact glyph silhouette</p>
+        </div>
+      </div>
+      <div class="lso-stats" role="status" aria-live="polite">
+        <div class="lso-stat"><span>Stage</span><strong id="stage-val">1</strong></div>
+        <div class="lso-stat"><span>Moves</span><strong id="moves-val">0</strong></div>
+        <div class="lso-stat"><span>Match</span><strong id="match-val">0%</strong></div>
+        <div class="lso-stat"><span>Score</span><strong id="score-val">0</strong></div>
+      </div>
+      <div class="lso-actions">
+        <button type="button" id="btn-help">How to Play</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="lso-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="lso-stage">
+      <section class="lso-boards">
+        <div class="lso-panel">
+          <h2>Combined Light Mask</h2>
+          <div id="combined-grid" class="lso-grid" aria-label="Combined stencil light output"></div>
+        </div>
+        <div class="lso-panel">
+          <h2>Target Glyph Silhouette</h2>
+          <div id="target-grid" class="lso-grid" aria-label="Target glyph silhouette"></div>
+        </div>
+      </section>
+
+      <section class="lso-plates" id="plates-container" aria-label="Stencil plates"></section>
+
+      <div class="lso-status-bar">
+        <p id="status-msg" role="status" aria-live="polite">Rotate plates (Q/E or click) so only the target glyph glows.</p>
+      </div>
+    </main>
+
+    <div id="modal-help" class="lso-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="lso-modal">
+        <h2 id="help-title">How to Play</h2>
+        <ul>
+          <li>Three translucent 4x4 stencil plates are stacked above a lantern bed.</li>
+          <li>A cell stays lit only when <strong>all three plates</strong> have an open cutout there.</li>
+          <li>Click a plate's rotate buttons or press <strong>1</strong>/<strong>2</strong>/<strong>3</strong> to select and <strong>Q</strong>/<strong>E</strong> (or Left/Right arrows) to rotate 90 degrees.</li>
+          <li>Match the <strong>Target Glyph Silhouette</strong> exactly to clear the stage.</li>
+        </ul>
+        <button type="button" id="btn-close-help" class="lso-primary">Resume</button>
+      </div>
+    </div>
+
+    <div id="modal-pause" class="lso-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="lso-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Stencil alignment is paused.</p>
+        <button type="button" id="btn-resume" class="lso-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="modal-win" class="lso-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="lso-modal">
+        <h2 id="win-title">Glyph Revealed</h2>
+        <p id="win-summary">Target silhouette matched cleanly.</p>
+        <button type="button" id="btn-next" class="lso-primary">Next Stage</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
