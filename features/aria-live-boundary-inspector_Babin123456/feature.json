@@ -1,0 +1,14 @@
+{
+  "name": "ARIA Live Boundary Inspector",
+  "slug": "aria-live-boundary-inspector",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for ARIA Live Boundary Inspector.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

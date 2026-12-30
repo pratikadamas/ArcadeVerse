@@ -1,0 +1,19 @@
+{
+  "title": "Terrace Compass Courier",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "Trace multi-stop delivery routes using bearing clues after landmark labels fade.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
