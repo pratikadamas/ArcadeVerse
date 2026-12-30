@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substation Oil Sample</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sos-shell">
+    <header class="sos-hud">
+      <div class="sos-brand">
+        <svg class="sos-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 3h4m-3 0v5l-5.5 9.2A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-2.8L13 8V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Substation Oil Sample</h1>
+          <p class="sos-sub">Test dielectric flask readings across transformer bays to schedule safe outages</p>
+        </div>
+      </div>
+      <div class="sos-stats" role="status" aria-live="polite">
+        <div class="sos-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="sos-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="sos-stat"><span>Round</span><strong id="hud-level">1</strong></div>
+        <div class="sos-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="sos-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="sos-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="sos-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Substation Oil Sample simulation canvas"></canvas>
+      <div class="sos-controls" role="group" aria-label="Transformer bay outage controls">
+        <button type="button" data-bay="0">Outage Bay 1 [1]</button>
+        <button type="button" data-bay="1">Outage Bay 2 [2]</button>
+        <button type="button" data-bay="2">Outage Bay 3 [3]</button>
+        <button type="button" data-bay="3">Outage Bay 4 [4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Schedule an outage for the bay with the LOWEST dielectric strength (kV).</p>
+    </main>
+
+    <div id="overlay-start" class="sos-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="sos-modal">
+        <h2 id="start-title">Substation Oil Sample</h2>
+        <p>Inspect dielectric breakdown readings (kV) for four transformer bays. Schedule a safe outage for the <strong>lowest-reading bay</strong> before the timer runs out.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3 / 4</strong> or click a bay button to schedule its outage.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="sos-primary">Begin Testing</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="sos-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="sos-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Dielectric testing paused.</p>
+        <button type="button" id="btn-resume" class="sos-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="sos-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="sos-modal">
+        <h2 id="gameover-title">Grid Trip</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="sos-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

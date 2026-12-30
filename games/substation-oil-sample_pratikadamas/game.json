@@ -1,0 +1,14 @@
+{
+  "title": "Substation Oil Sample",
+  "category": "Puzzle",
+  "lucideIcon": "flask-conical",
+  "description": "Test dielectric flask readings across transformer bays to schedule safe maintenance outages.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Puzzle", "Logic", "Electrical", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
