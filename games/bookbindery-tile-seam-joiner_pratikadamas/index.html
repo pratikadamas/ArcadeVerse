@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookbindery Tile Seam Joiner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2" />
+          <rect x="13" y="3" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2" />
+          <rect x="3" y="13" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2" />
+          <rect x="13" y="13" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div>
+          <h1>Bookbindery Tile Seam Joiner</h1>
+          <p class="subtitle">Swap &amp; rotate tiles until all seams match</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Board</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Seams</span>
+          <strong id="hud-seams">0/12</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="board-panel" aria-label="Ceramic tile board">
+        <div class="board-header">
+          <span id="status-text" class="status-text">Click two tiles to swap, or press R to rotate the selected tile</span>
+          <button id="btn-rotate" type="button" class="btn btn-rotate">Rotate Selected (R)</button>
+        </div>
+        <div id="tile-grid" class="tile-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Bookbindery Tile Seam Joiner</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Align the 3x3 ceramic border tiles so every touching edge shares the same color channel.</p>
+        <ul>
+          <li><strong>Swap Tiles:</strong> Click a tile (or press <code>Space</code>/<code>Enter</code>), then click a second tile to swap them.</li>
+          <li><strong>Rotate Tile:</strong> Press <code>R</code> or click <strong>Rotate Selected</strong> to rotate the active tile 90 degrees clockwise, updating both orthogonal seams immediately.</li>
+          <li><strong>Navigate:</strong> Use <code>Arrow Keys</code> to move the tile cursor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
