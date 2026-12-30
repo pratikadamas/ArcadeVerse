@@ -1,0 +1,9 @@
+{
+  "title": "Tag Autocomplete Storage Fallback",
+  "category": "Platform",
+  "github": "pratikadamas",
+  "author": "pratikadamas",
+  "target": "hub",
+  "description": "Hardens Tag Autocomplete preference reads and writes against denied storage, private mode, and QuotaExceededError with graceful in-memory fallback.",
+  "version": "1.0.0"
+}
