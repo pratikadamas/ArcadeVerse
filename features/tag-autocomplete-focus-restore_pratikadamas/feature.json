@@ -1,0 +1,9 @@
+{
+  "title": "Tag Autocomplete Focus Restore",
+  "category": "Accessibility",
+  "description": "Restores focus reliably to the exact trigger element that opened the Tag Autocomplete panel when closed via Escape.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "platform",
+  "enabled": true
+}
