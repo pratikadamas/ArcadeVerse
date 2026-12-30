@@ -43,7 +43,7 @@
     "storage-manager", "arcadeverse-sdk", "mobile-dock", "sound-engine",
     "a11y-engine", "theme-studio", "theme-customizer", "embed-game",
     "pwa-cache-prewarmer", "network-detector", "daily-challenge",
-    "marquee-header", "card-flip-manual", "arcade-token-dispenser", "arcade-ticket-dispenser", "prize-counter",
+    "marquee-header", "card-flip-manual", "arcade-token-dispenser", "arcade-ticket-dispenser", "prize-counter", "christmas-special", "catalog-view-toggle",
   ]);
 
   function loadEnabledFeatures(targetFilter) {
