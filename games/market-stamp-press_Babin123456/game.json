@@ -1,19 +1,14 @@
 {
   "title": "Market Stamp Press",
-  "category": "puzzle",
-  "lucideIcon": "layers",
-  "description": "Arrange ink blocks on a rotating press to reproduce a target emblem in exact order.",
+  "description": "Rotate six carved ink blocks to match customer proofs while the press advances between impressions.",
+  "category": "Puzzle",
+  "lucideIcon": "stamp",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",
-  "tags": [
-    "NSOC26",
-    "puzzle",
-    "strategy",
-    "logic"
-  ],
   "stars": 0,
   "featured": false,
+  "tags": ["NSOC26", "puzzle", "press"],
   "difficulty": "Medium",
-  "releaseDate": "2026-12-28"
+  "releaseDate": "2026-12-30"
 }

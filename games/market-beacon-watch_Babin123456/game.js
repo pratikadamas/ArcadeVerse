@@ -1,254 +1,243 @@
-(function () {
-  'use strict';
-
-  const GRID_SIZE = 5;
-  const CELL_COUNT = GRID_SIZE * GRID_SIZE;
-
-  const state = {
-    round: 1,
-    score: 0,
-    best: 0,
-    streak: 0,
-    turns: 0,
-    phase: 'plan',
-    paused: false,
-    cursor: 0,
-    targets: new Set(),
-    blocked: new Set(),
-    marked: new Set(),
-    history: [],
-    logs: [],
+"use strict";
+const names = ["Salt", "Dawn", "Quay", "Reef", "Pier"];
+const colors = ["#d76b51", "#2f9291", "#7b638d", "#ce8345", "#5580af"];
+function schedule(level, random = Math.random) {
+  const cues = [];
+  while (cues.length < 3 + level) {
+    let next = Math.floor(random() * names.length);
+    if (next === cues.at(-1)) next = (next + 1) % names.length;
+    cues.push(next);
+  }
+  return { level, cues, entered: [], strikes: 0, replays: 0, status: "" };
+}
+function answer(game, id) {
+  const position = game.entered.length;
+  if (position >= game.cues.length || game.strikes >= 3) return game;
+  if (id !== game.cues[position]) {
+    const valid = game.cues.includes(id);
+    const status = valid
+      ? "Out of sequence. Try this position again."
+      : "That tower was not in the watch.";
+    return { ...game, strikes: game.strikes + 1, status };
+  }
+  return {
+    ...game,
+    entered: [...game.entered, id],
+    status: "Signal confirmed.",
   };
-
-  const els = {
-    roundNum: document.getElementById('round-num'),
-    scoreVal: document.getElementById('score-val'),
-    turnVal: document.getElementById('turn-val'),
-    streakVal: document.getElementById('streak-val'),
-    bestVal: document.getElementById('best-val'),
-    phaseLabel: document.getElementById('phase-label'),
-    statusMsg: document.getElementById('status-msg'),
-    board: document.getElementById('grid-board'),
-    matchedVal: document.getElementById('matched-val'),
-    remainingVal: document.getElementById('remaining-val'),
-    markersVal: document.getElementById('markers-val'),
-    modeVal: document.getElementById('mode-val'),
-    eventLog: document.getElementById('event-log'),
-    btnWait: document.getElementById('btn-wait'),
-    btnUndo: document.getElementById('btn-undo'),
-    btnAction: document.getElementById('btn-action'),
-    btnNext: document.getElementById('btn-next'),
-    btnPause: document.getElementById('btn-pause'),
-    btnResume: document.getElementById('btn-resume'),
-    btnRestart: document.getElementById('btn-restart'),
-    btnHelp: document.getElementById('btn-help'),
-    btnCloseHelp: document.getElementById('btn-close-help'),
-    pauseOverlay: document.getElementById('pause-overlay'),
-    helpModal: document.getElementById('help-modal'),
-  };
-
-  function logEvent(msg) {
-    state.logs.unshift('T' + state.turns + ': ' + msg);
-    if (state.logs.length > 8) state.logs.pop();
-  }
-
-  function snapshot() {
-    state.history.push({
-      turns: state.turns,
-      marked: Array.from(state.marked),
-    });
-    if (state.history.length > 30) state.history.shift();
-  }
-
-  function pickUnique(count, exclude) {
-    const out = new Set();
-    let guard = 0;
-    while (out.size < count && guard < 200) {
-      guard++;
-      const idx = Math.floor(Math.random() * CELL_COUNT);
-      if (!exclude.has(idx) && !out.has(idx)) out.add(idx);
-    }
-    return out;
-  }
-
-  function startRound(roundNum) {
-    state.round = roundNum;
-    state.turns = 0;
-    state.phase = 'plan';
-    state.cursor = 0;
-    state.history = [];
-    state.marked = new Set();
-    const targetCount = Math.min(8, 3 + Math.floor((roundNum + 1) / 2));
-    const blockCount = Math.min(6, 2 + Math.floor(roundNum / 2));
-    state.targets = pickUnique(targetCount, new Set());
-    state.blocked = pickUnique(blockCount, state.targets);
-    state.logs = [];
-    logEvent('Round ' + roundNum + ' initialized. Rule: ** A correct tower entered out of order is flagged out of sequence.');
-    els.btnAction.classList.remove('hidden');
-    els.btnNext.classList.add('hidden');
-    els.statusMsg.textContent = 'Select all ' + state.targets.size + ' target tiles while avoiding blocked markers, then press Resolve Step.';
-    render();
-  }
-
-  function toggleCell(idx) {
-    if (state.paused || state.phase === 'solved') return;
-    state.cursor = idx;
-    if (state.blocked.has(idx)) {
-      logEvent('Cell ' + (idx + 1) + ' is blocked by rule guard.');
-      els.statusMsg.textContent = 'That tile is locked for this turn.';
-      render();
-      return;
-    }
-    snapshot();
-    state.turns++;
-    if (state.marked.has(idx)) {
-      state.marked.delete(idx);
-      logEvent('Removed marker on tile ' + (idx + 1) + '.');
-    } else {
-      state.marked.add(idx);
-      logEvent('Placed marker on tile ' + (idx + 1) + '.');
-    }
-    render();
-  }
-
-  function waitTurn() {
-    if (state.paused || state.phase === 'solved') return;
-    snapshot();
-    state.turns++;
-    logEvent('Waited 1 turn — board state preserved.');
-    els.statusMsg.textContent = 'Turn advanced cleanly with no unrequested changes.';
-    render();
-  }
-
-  function undoMove() {
-    if (state.paused || state.history.length === 0) return;
-    const prev = state.history.pop();
-    state.turns = prev.turns;
-    state.marked = new Set(prev.marked);
-    logEvent('Undid last action.');
-    render();
-  }
-
-  function resolveStep() {
-    if (state.paused || state.phase === 'solved') return;
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    const exact = matched === state.targets.size && state.marked.size === state.targets.size;
-    if (exact) {
-      state.phase = 'solved';
-      state.streak++;
-      const pts = Math.max(60, 120 + state.round * 25 - state.turns * 2);
-      state.score += pts;
-      if (state.score > state.best) state.best = state.score;
-      logEvent('Round cleared! +' + pts + ' pts.');
-      els.statusMsg.textContent = 'Round ' + state.round + ' solved (+' + pts + ' pts)!';
-      els.btnAction.classList.add('hidden');
-      els.btnNext.classList.remove('hidden');
-    } else {
-      state.streak = 0;
-      logEvent('Checked: ' + matched + '/' + state.targets.size + ' matched.');
-      els.statusMsg.textContent = matched + '/' + state.targets.size + ' targets matched (' + state.marked.size + ' marked). Adjust and retry.';
-    }
-    render();
-  }
-
-  function togglePause() {
-    state.paused = !state.paused;
-    els.pauseOverlay.classList.toggle('hidden', !state.paused);
-    els.btnPause.textContent = state.paused ? 'Resume' : 'Pause';
-  }
-
-  function render() {
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    els.roundNum.textContent = String(state.round);
-    els.scoreVal.textContent = String(state.score);
-    els.turnVal.textContent = String(state.turns);
-    els.streakVal.textContent = String(state.streak);
-    els.bestVal.textContent = String(state.best);
-    els.phaseLabel.textContent = state.phase === 'solved' ? 'Cleared' : 'Active';
-    els.matchedVal.textContent = matched + '/' + state.targets.size;
-    els.remainingVal.textContent = String(Math.max(0, state.targets.size - matched));
-    els.markersVal.textContent = String(state.marked.size);
-    els.modeVal.textContent = state.phase === 'solved' ? 'Done' : 'Plan';
-
-    els.board.innerHTML = '';
-    for (let i = 0; i < CELL_COUNT; i++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cell';
-      if (i === state.cursor) btn.classList.add('cursor');
-      if (state.blocked.has(i)) btn.classList.add('blocked');
-      else if (state.marked.has(i)) btn.classList.add('active');
-      else if (state.targets.has(i)) btn.classList.add('target');
-
-      const label = state.blocked.has(i)
-        ? 'LOCK'
-        : state.marked.has(i)
-          ? 'MARK'
-          : state.targets.has(i)
-            ? 'GOAL'
-            : 'OPEN';
-      btn.innerHTML = '<span class="cell-code">#' + (i + 1) + '</span><span>' + label + '</span>';
-      btn.addEventListener('click', () => toggleCell(i));
-      els.board.appendChild(btn);
-    }
-
-    els.eventLog.innerHTML = '';
-    state.logs.forEach((entry) => {
-      const li = document.createElement('li');
-      li.textContent = entry;
-      els.eventLog.appendChild(li);
-    });
-  }
-
-  function onKeyDown(e) {
-    const lower = e.key.toLowerCase();
-    if (e.key === 'Escape') return els.helpModal.classList.add('hidden');
-    if (lower === 'p') return togglePause();
-    if (lower === 'h') return els.helpModal.classList.toggle('hidden');
-    if (lower === 'r') {
-      state.score = 0;
-      state.streak = 0;
-      return startRound(1);
-    }
-    if (lower === 'w') return waitTurn();
-    if (lower === 'u') return undoMove();
-    if (e.key === 'Enter') {
-      if (state.phase === 'solved') startRound(state.round + 1);
-      else resolveStep();
-      return;
-    }
-    if (e.key === ' ') {
-      e.preventDefault();
-      return toggleCell(state.cursor);
-    }
-    if (e.key === 'ArrowRight') state.cursor = (state.cursor + 1) % CELL_COUNT;
-    else if (e.key === 'ArrowLeft') state.cursor = (state.cursor + CELL_COUNT - 1) % CELL_COUNT;
-    else if (e.key === 'ArrowDown') state.cursor = (state.cursor + GRID_SIZE) % CELL_COUNT;
-    else if (e.key === 'ArrowUp') state.cursor = (state.cursor + CELL_COUNT - GRID_SIZE) % CELL_COUNT;
-    else return;
-    render();
-  }
-
-  els.btnWait.addEventListener('click', waitTurn);
-  els.btnUndo.addEventListener('click', undoMove);
-  els.btnAction.addEventListener('click', resolveStep);
-  els.btnNext.addEventListener('click', () => startRound(state.round + 1));
-  els.btnPause.addEventListener('click', togglePause);
-  els.btnResume.addEventListener('click', togglePause);
-  els.btnRestart.addEventListener('click', () => {
-    state.score = 0;
-    state.streak = 0;
-    startRound(1);
+}
+function wage(game) {
+  return game.entered.length === game.cues.length
+    ? Math.max(
+        20,
+        game.cues.length * 30 - 15 * game.strikes - 20 * game.replays,
+      )
+    : 0;
+}
+const screenUI = (id) => document.getElementById(id);
+const panel = document.querySelector("dialog");
+const lights = screenUI("stations");
+let game = schedule(0),
+  gold = 0;
+let phase = "labels",
+  cursor = 0,
+  remaining = 0,
+  started = 0,
+  alarm = null;
+function tower(index) {
+  const color = colors[index];
+  const floor = 130 + [12, 2, 19, 0, 15][index];
+  return (
+    '<svg viewBox="0 0 100 ' +
+    floor +
+    '" aria-hidden="true">' +
+    '<path d="M25 124L35 51H65L75 124Z" fill="#ffecd1"/>' +
+    '<path d="M32 70H68L70 84H30ZM28 99H72L74 114H26Z" fill="' +
+    color +
+    '"/>' +
+    '<path d="M44 124V109Q50 103 56 109V124Z" fill="#2a2940"/>' +
+    '<rect x="26" y="45" width="48" height="8" rx="2" fill="#28293f"/>' +
+    '<rect class="lens" x="35" y="23" width="30" height="22" stroke="#28293f" stroke-width="4"/>' +
+    '<path d="M27 22L50 6L73 22Z" fill="' +
+    color +
+    '"/>' +
+    '<path class="ray" d="M50 34L-16 14V51ZM50 34L116 14V51Z" fill="#ffed8b"/>' +
+    '<path d="M13 125H87" stroke="#192540" stroke-width="6"/></svg>'
+  );
+}
+function createStations() {
+  names.forEach((name, i) => {
+    const button = document.createElement("button");
+    button.innerHTML = tower(i) + "<span>" + (i + 1) + " " + name + "</span>";
+    button.setAttribute("aria-label", i + 1 + " " + name);
+    button.onclick = () => input(i);
+    lights.append(button);
   });
-  els.btnHelp.addEventListener('click', () => els.helpModal.classList.remove('hidden'));
-  els.btnCloseHelp.addEventListener('click', () => els.helpModal.classList.add('hidden'));
-  document.addEventListener('keydown', onKeyDown);
-
-  startRound(1);
-})();
+}
+function paint() {
+  const listening = phase === "recall";
+  lights.classList.toggle("dark", phase !== "labels");
+  Array.from(lights.children).forEach((lamp, id) => {
+    lamp.disabled = !listening;
+    lamp.classList.toggle(
+      "glow",
+      phase === "flash" && game.cues[cursor] === id,
+    );
+  });
+  screenUI("replay").disabled = !listening;
+  document.querySelector("output").textContent =
+    "Watch " +
+    (game.level + 1) +
+    "/6 · Errors " +
+    game.strikes +
+    "/3 · " +
+    gold +
+    " gold";
+  const tape = screenUI("tape");
+  tape.replaceChildren();
+  game.cues.forEach((_, i) => {
+    const cell = document.createElement("span");
+    cell.textContent = i < game.entered.length ? game.entered[i] + 1 : "-";
+    tape.append(cell);
+  });
+  let caption = "Memorize towers 1 to 5 from left to right.";
+  if (phase === "flash")
+    caption = "Flash " + (cursor + 1) + " of " + game.cues.length;
+  if (phase === "gap") caption = "Watch the lamps.";
+  if (listening) caption = game.status || "Repeat the sequence from memory.";
+  screenUI("caption").textContent = caption;
+}
+function arm() {
+  if (phase === "recall" || panel.open) return;
+  started = performance.now();
+  alarm = setTimeout(advance, remaining);
+}
+function advance() {
+  alarm = null;
+  if (phase === "flash") {
+    phase = "gap";
+    remaining = 310;
+  } else {
+    if (phase === "gap") cursor++;
+    phase = cursor === game.cues.length ? "recall" : "flash";
+    remaining = 780 - game.level * 60;
+  }
+  paint();
+  arm();
+}
+function playback() {
+  clearTimeout(alarm);
+  cursor = 0;
+  phase = "labels";
+  remaining = 2100;
+  paint();
+  arm();
+}
+function modal(title, copy, label, done) {
+  if (alarm !== null) {
+    clearTimeout(alarm);
+    remaining = Math.max(0, remaining - (performance.now() - started));
+    alarm = null;
+  }
+  panel.querySelector("h2").textContent = title;
+  panel.querySelector("p").textContent = copy;
+  screenUI("launch").textContent = label;
+  screenUI("launch").onclick = () => {
+    panel.close();
+    done();
+  };
+  panel.oncancel = (e) => e.preventDefault();
+  panel.showModal();
+}
+function begin(n) {
+  game = schedule(n);
+  playback();
+}
+function reset() {
+  gold = 0;
+  begin(0);
+}
+function input(index) {
+  if (phase !== "recall" || panel.open) return;
+  game = answer(game, index);
+  paint();
+  if (game.strikes === 3) {
+    modal(
+      "Watch missed",
+      game.status + " Replay this schedule with a fresh error allowance.",
+      "Retry",
+      () => {
+        game = {
+          ...game,
+          entered: [],
+          strikes: 0,
+          replays: game.replays + 1,
+          status: "",
+        };
+        playback();
+      },
+    );
+  } else if (wage(game)) {
+    gold += wage(game);
+    if (game.level === 5)
+      modal(
+        "Dawn at the market",
+        "Six watches completed for " + gold + " gold.",
+        "New night",
+        reset,
+      );
+    else
+      modal(
+        "Watch complete",
+        "Earned " + wage(game) + " gold. Next watch adds a signal.",
+        "Next watch",
+        () => begin(game.level + 1),
+      );
+  }
+}
+function pause() {
+  if (!panel.open)
+    modal(
+      "Watch paused",
+      "Your place in the schedule is saved.",
+      "Resume",
+      arm,
+    );
+}
+function help() {
+  modal(
+    "How to play",
+    "Tower labels fade before the first flash. Remember the flashing towers in order, then tap them or press 1 to 5 from left to right.\n\nA wrong guess leaves the next slot open. Three mistakes restart the watch. S replays the same schedule and clears your answers. Each flash earns 30 gold, minus 15 per error and 20 per replay, with a minimum of 20 per watch.\n\nP pauses and R restarts the night.",
+    "Continue",
+    arm,
+  );
+}
+screenUI("replay").onclick = () => {
+  game = { ...game, replays: game.replays + 1, entered: [], status: "" };
+  playback();
+};
+screenUI("pause").onclick = pause;
+screenUI("reset").onclick = reset;
+screenUI("help").onclick = help;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pause();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+  const key = e.key.toLowerCase();
+  if (panel.open) {
+    if (key === "p" && screenUI("launch").textContent === "Resume")
+      screenUI("launch").click();
+    return;
+  }
+  if (/^[1-5]$/.test(key)) input(Number(key) - 1);
+  const keys = { h: "help", p: "pause", s: "replay", r: "reset" };
+  if (Object.hasOwn(keys, key)) {
+    e.preventDefault();
+    screenUI(keys[key]).click();
+  }
+});
+createStations();
+remaining = 2100;
+paint();
+help();

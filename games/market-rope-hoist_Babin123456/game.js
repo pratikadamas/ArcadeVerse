@@ -1,254 +1,260 @@
-(function () {
-  'use strict';
-
-  const GRID_SIZE = 5;
-  const CELL_COUNT = GRID_SIZE * GRID_SIZE;
-
-  const state = {
-    round: 1,
-    score: 0,
-    best: 0,
-    streak: 0,
+"use strict";
+const shipments = [
+  { cargo: ["Limes", "Dates"], deck: [5, 5], mass: [1, 1] },
+  { cargo: ["Silk", "Tea"], deck: [4, 6], mass: [1, 2] },
+  { cargo: ["Cocoa", "Salt"], deck: [7, 5], mass: [3, 2] },
+  { cargo: ["Rice", "Olives"], deck: [5, 8], mass: [2, 3] },
+  { cargo: ["Iron", "Glass"], deck: [8, 7], mass: [4, 1] },
+];
+function rig(job) {
+  return {
+    job,
+    length: [0, 0],
+    swing: [0, 0],
     turns: 0,
-    phase: 'plan',
-    paused: false,
-    cursor: 0,
-    targets: new Set(),
-    blocked: new Set(),
-    marked: new Set(),
-    history: [],
-    logs: [],
+    landed: false,
+    message:
+      "Lower the crates to the dashed marks. Stay within three notches of balance.",
   };
-
-  const els = {
-    roundNum: document.getElementById('round-num'),
-    scoreVal: document.getElementById('score-val'),
-    turnVal: document.getElementById('turn-val'),
-    streakVal: document.getElementById('streak-val'),
-    bestVal: document.getElementById('best-val'),
-    phaseLabel: document.getElementById('phase-label'),
-    statusMsg: document.getElementById('status-msg'),
-    board: document.getElementById('grid-board'),
-    matchedVal: document.getElementById('matched-val'),
-    remainingVal: document.getElementById('remaining-val'),
-    markersVal: document.getElementById('markers-val'),
-    modeVal: document.getElementById('mode-val'),
-    eventLog: document.getElementById('event-log'),
-    btnWait: document.getElementById('btn-wait'),
-    btnUndo: document.getElementById('btn-undo'),
-    btnAction: document.getElementById('btn-action'),
-    btnNext: document.getElementById('btn-next'),
-    btnPause: document.getElementById('btn-pause'),
-    btnResume: document.getElementById('btn-resume'),
-    btnRestart: document.getElementById('btn-restart'),
-    btnHelp: document.getElementById('btn-help'),
-    btnCloseHelp: document.getElementById('btn-close-help'),
-    pauseOverlay: document.getElementById('pause-overlay'),
-    helpModal: document.getElementById('help-modal'),
-  };
-
-  function logEvent(msg) {
-    state.logs.unshift('T' + state.turns + ': ' + msg);
-    if (state.logs.length > 8) state.logs.pop();
+}
+function swingAfterWait(value) {
+  return Math.trunc(-value / 2) || 0;
+}
+function move(state, key) {
+  if (state.landed) return state;
+  const { job, length, swing, turns } = state;
+  const reject = (message) => ({ ...state, message });
+  if (key === "w") {
+    return {
+      ...state,
+      swing: swing.map(swingAfterWait),
+      turns: turns + 1,
+      message: "Brakes held. Sway damped on both lines.",
+    };
   }
-
-  function snapshot() {
-    state.history.push({
-      turns: state.turns,
-      marked: Array.from(state.marked),
-    });
-    if (state.history.length > 30) state.history.shift();
+  if (key === "l") {
+    if (length.some((v, i) => v !== job.deck[i]))
+      return reject("Both loads must reach the marks before landing.");
+    if (swing.some((v) => Math.abs(v) > 1))
+      return reject("Too much swing. Wait until each sway is 1 or less.");
+    return { ...state, landed: true, message: "Cargo secured." };
   }
-
-  function pickUnique(count, exclude) {
-    const out = new Set();
-    let guard = 0;
-    while (out.size < count && guard < 200) {
-      guard++;
-      const idx = Math.floor(Math.random() * CELL_COUNT);
-      if (!exclude.has(idx) && !out.has(idx)) out.add(idx);
-    }
-    return out;
-  }
-
-  function startRound(roundNum) {
-    state.round = roundNum;
-    state.turns = 0;
-    state.phase = 'plan';
-    state.cursor = 0;
-    state.history = [];
-    state.marked = new Set();
-    const targetCount = Math.min(8, 3 + Math.floor((roundNum + 1) / 2));
-    const blockCount = Math.min(6, 2 + Math.floor(roundNum / 2));
-    state.targets = pickUnique(targetCount, new Set());
-    state.blocked = pickUnique(blockCount, state.targets);
-    state.logs = [];
-    logEvent('Round ' + roundNum + ' initialized. Rule: ** A wait turn stabilizes sway without changing rope length.');
-    els.btnAction.classList.remove('hidden');
-    els.btnNext.classList.add('hidden');
-    els.statusMsg.textContent = 'Select all ' + state.targets.size + ' target tiles while avoiding blocked markers, then press Resolve Step.';
-    render();
-  }
-
-  function toggleCell(idx) {
-    if (state.paused || state.phase === 'solved') return;
-    state.cursor = idx;
-    if (state.blocked.has(idx)) {
-      logEvent('Cell ' + (idx + 1) + ' is blocked by rule guard.');
-      els.statusMsg.textContent = 'That tile is locked for this turn.';
-      render();
-      return;
-    }
-    snapshot();
-    state.turns++;
-    if (state.marked.has(idx)) {
-      state.marked.delete(idx);
-      logEvent('Removed marker on tile ' + (idx + 1) + '.');
-    } else {
-      state.marked.add(idx);
-      logEvent('Placed marker on tile ' + (idx + 1) + '.');
-    }
-    render();
-  }
-
-  function waitTurn() {
-    if (state.paused || state.phase === 'solved') return;
-    snapshot();
-    state.turns++;
-    logEvent('Waited 1 turn — board state preserved.');
-    els.statusMsg.textContent = 'Turn advanced cleanly with no unrequested changes.';
-    render();
-  }
-
-  function undoMove() {
-    if (state.paused || state.history.length === 0) return;
-    const prev = state.history.pop();
-    state.turns = prev.turns;
-    state.marked = new Set(prev.marked);
-    logEvent('Undid last action.');
-    render();
-  }
-
-  function resolveStep() {
-    if (state.paused || state.phase === 'solved') return;
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    const exact = matched === state.targets.size && state.marked.size === state.targets.size;
-    if (exact) {
-      state.phase = 'solved';
-      state.streak++;
-      const pts = Math.max(60, 120 + state.round * 25 - state.turns * 2);
-      state.score += pts;
-      if (state.score > state.best) state.best = state.score;
-      logEvent('Round cleared! +' + pts + ' pts.');
-      els.statusMsg.textContent = 'Round ' + state.round + ' solved (+' + pts + ' pts)!';
-      els.btnAction.classList.add('hidden');
-      els.btnNext.classList.remove('hidden');
-    } else {
-      state.streak = 0;
-      logEvent('Checked: ' + matched + '/' + state.targets.size + ' matched.');
-      els.statusMsg.textContent = matched + '/' + state.targets.size + ' targets matched (' + state.marked.size + ' marked). Adjust and retry.';
-    }
-    render();
-  }
-
-  function togglePause() {
-    state.paused = !state.paused;
-    els.pauseOverlay.classList.toggle('hidden', !state.paused);
-    els.btnPause.textContent = state.paused ? 'Resume' : 'Pause';
-  }
-
-  function render() {
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    els.roundNum.textContent = String(state.round);
-    els.scoreVal.textContent = String(state.score);
-    els.turnVal.textContent = String(state.turns);
-    els.streakVal.textContent = String(state.streak);
-    els.bestVal.textContent = String(state.best);
-    els.phaseLabel.textContent = state.phase === 'solved' ? 'Cleared' : 'Active';
-    els.matchedVal.textContent = matched + '/' + state.targets.size;
-    els.remainingVal.textContent = String(Math.max(0, state.targets.size - matched));
-    els.markersVal.textContent = String(state.marked.size);
-    els.modeVal.textContent = state.phase === 'solved' ? 'Done' : 'Plan';
-
-    els.board.innerHTML = '';
-    for (let i = 0; i < CELL_COUNT; i++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cell';
-      if (i === state.cursor) btn.classList.add('cursor');
-      if (state.blocked.has(i)) btn.classList.add('blocked');
-      else if (state.marked.has(i)) btn.classList.add('active');
-      else if (state.targets.has(i)) btn.classList.add('target');
-
-      const label = state.blocked.has(i)
-        ? 'LOCK'
-        : state.marked.has(i)
-          ? 'MARK'
-          : state.targets.has(i)
-            ? 'GOAL'
-            : 'OPEN';
-      btn.innerHTML = '<span class="cell-code">#' + (i + 1) + '</span><span>' + label + '</span>';
-      btn.addEventListener('click', () => toggleCell(i));
-      els.board.appendChild(btn);
-    }
-
-    els.eventLog.innerHTML = '';
-    state.logs.forEach((entry) => {
-      const li = document.createElement('li');
-      li.textContent = entry;
-      els.eventLog.appendChild(li);
-    });
-  }
-
-  function onKeyDown(e) {
-    const lower = e.key.toLowerCase();
-    if (e.key === 'Escape') return els.helpModal.classList.add('hidden');
-    if (lower === 'p') return togglePause();
-    if (lower === 'h') return els.helpModal.classList.toggle('hidden');
-    if (lower === 'r') {
-      state.score = 0;
-      state.streak = 0;
-      return startRound(1);
-    }
-    if (lower === 'w') return waitTurn();
-    if (lower === 'u') return undoMove();
-    if (e.key === 'Enter') {
-      if (state.phase === 'solved') startRound(state.round + 1);
-      else resolveStep();
-      return;
-    }
-    if (e.key === ' ') {
-      e.preventDefault();
-      return toggleCell(state.cursor);
-    }
-    if (e.key === 'ArrowRight') state.cursor = (state.cursor + 1) % CELL_COUNT;
-    else if (e.key === 'ArrowLeft') state.cursor = (state.cursor + CELL_COUNT - 1) % CELL_COUNT;
-    else if (e.key === 'ArrowDown') state.cursor = (state.cursor + GRID_SIZE) % CELL_COUNT;
-    else if (e.key === 'ArrowUp') state.cursor = (state.cursor + CELL_COUNT - GRID_SIZE) % CELL_COUNT;
-    else return;
-    render();
-  }
-
-  els.btnWait.addEventListener('click', waitTurn);
-  els.btnUndo.addEventListener('click', undoMove);
-  els.btnAction.addEventListener('click', resolveStep);
-  els.btnNext.addEventListener('click', () => startRound(state.round + 1));
-  els.btnPause.addEventListener('click', togglePause);
-  els.btnResume.addEventListener('click', togglePause);
-  els.btnRestart.addEventListener('click', () => {
-    state.score = 0;
-    state.streak = 0;
-    startRound(1);
+  const drop = { a: [1, 0], s: [1, 1], d: [0, 1] }[key];
+  if (!drop) return state;
+  const next = length.map((v, i) => v + drop[i]);
+  if (next.some((v, i) => v > job.deck[i]))
+    return reject("Deck stop engaged. Lower only the other crate.");
+  if (Math.abs(next[0] - next[1]) > 3)
+    return reject("Beam tilting. Lower the higher crate first.");
+  const torque = drop[0] * job.mass[0] - drop[1] * job.mass[1];
+  const sway = swing.map((v, i) => {
+    const kick = drop[i] * (job.mass[i] + 1) + Math.abs(torque);
+    const amplitude = Math.min(10, Math.ceil(Math.abs(v) * 0.65) + kick);
+    if (!amplitude) return 0;
+    return (v === 0 ? (i === 0 ? 1 : -1) : -Math.sign(v)) * amplitude;
   });
-  els.btnHelp.addEventListener('click', () => els.helpModal.classList.remove('hidden'));
-  els.btnCloseHelp.addEventListener('click', () => els.helpModal.classList.add('hidden'));
-  document.addEventListener('keydown', onKeyDown);
-
-  startRound(1);
-})();
+  return {
+    ...state,
+    length: next,
+    swing: sway,
+    turns: turns + 1,
+    message: next.every((v, i) => v === job.deck[i])
+      ? "At the marks. Settle both crates, then land."
+      : "Load shifted. Watch the two sway readings.",
+  };
+}
+function reward(state) {
+  const extra = state.turns - Math.max(...state.job.deck);
+  return (
+    100 +
+    Math.max(0, 60 - extra * 8) -
+    state.swing.reduce((total, v) => total + Math.abs(v) * 3, 0)
+  );
+}
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const byId = (id) => document.getElementById(id);
+const panel = document.querySelector("dialog");
+let run = 0,
+  credits = 0,
+  state = rig(shipments[0]);
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function line(x, y, u, v, width, color) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(u, v);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+function wheel(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+function label(text, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.font = "bold 18px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(text, x, y);
+}
+function harbor() {
+  const sky = ctx.createLinearGradient(0, 0, 0, 390);
+  sky.addColorStop(0, "#6ecac6");
+  sky.addColorStop(1, "#fff0b7");
+  box(0, 0, 640, 390, sky);
+  wheel(320, 146, 49, "#ffedac");
+  for (let i = 0; i < 13; i++) {
+    const x = i * 52,
+      y = 255 + ((i * 19) % 55);
+    box(x, y, 50, 110, "#68a7a0");
+    line(x, y, x + 25, y - 20, 8, "#548c85");
+    line(x + 25, y - 20, x + 50, y, 8, "#548c85");
+    for (let j = 0; j < 3; j++) box(x + 6 + 14 * j, y + 14, 8, 14, "#437a74");
+  }
+  box(0, 345, 640, 45, "#2e8581");
+  for (let i = 0; i < 29; i++)
+    box((i * 83) % 640, 350 + ((i * 17) % 37), 28, 2, "#95d5bd");
+  for (const x of [20, 600]) {
+    box(x, 12, 20, 378, "#704738");
+    box(x, 12, 5, 378, "#ac7450");
+  }
+  box(10, 12, 620, 26, "#54372e");
+  for (let i = 0; i < 20; i++)
+    box(14 + 31 * i, 17, 30, 13, i % 2 ? "#e37550" : "#ffdf93");
+}
+function drawRig(i) {
+  const x = i ? 480 : 160;
+  const mark = 140 + state.job.deck[i] * 25;
+  const suspended = 140 + 25 * state.length[i];
+  const offset = state.swing[i] * 5;
+  const base = suspended + (state.landed ? 9 : 0);
+  const ink = "#3c3026";
+  const accent = i ? "#ffac72" : "#c5db79";
+  for (const leg of [-62, 50]) box(x + leg, mark + 12, 12, 390 - mark, ink);
+  box(x - 82, mark + 9, 164, 16, "#835132");
+  box(x - 82, mark + 9, 164, 5, "#ffc477");
+  ctx.setLineDash([7, 5]);
+  line(x - 90, mark, x + 90, mark, 3, ink);
+  ctx.setLineDash([]);
+  wheel(x, 47, 26, ink);
+  wheel(x, 47, 20, "#e6a44e");
+  for (let spoke = 0; spoke < 4; spoke++) {
+    const angle = state.length[i] * 0.7 + (spoke * Math.PI) / 2;
+    line(x, 47, x + Math.cos(angle) * 18, 47 + Math.sin(angle) * 18, 4, ink);
+  }
+  wheel(x, 47, 6, "#ffdda0");
+  line(x, 66, x + offset, base - 62, 4, ink);
+  for (const sign of [-1, 1])
+    line(x + offset, base - 62, x + offset + sign * 42, base - 44, 3, ink);
+  ctx.save();
+  ctx.translate(x + offset, base - 22);
+  ctx.rotate(offset / 450);
+  box(-56, -22, 112, 44, ink);
+  box(-52, -18, 104, 36, accent);
+  for (const edge of [-46, 40]) box(edge, -18, 6, 36, "#89552f");
+  label(state.job.cargo[i], 0, 6, ink);
+  ctx.restore();
+}
+function render() {
+  harbor();
+  for (let i = 0; i < 2; i++) {
+    drawRig(i);
+    byId(i ? "starboard" : "port").textContent =
+      state.job.cargo[i] +
+      " / " +
+      state.job.mass[i] +
+      " kg\nRope " +
+      state.length[i] +
+      " of " +
+      state.job.deck[i] +
+      " · Sway " +
+      Math.abs(state.swing[i]);
+  }
+  byId("log").textContent = state.message;
+  byId("tally").textContent =
+    "Load " +
+    (run + 1) +
+    "/5 · " +
+    credits +
+    " coins\n" +
+    state.turns +
+    " turns";
+}
+function show(title, text, button, after) {
+  panel.querySelector("h2").textContent = title;
+  byId("notes").textContent = text;
+  byId("accept").textContent = button;
+  byId("accept").onclick = () => {
+    panel.close();
+    if (after) after();
+  };
+  panel.oncancel = (e) => e.preventDefault();
+  panel.showModal();
+}
+function explain() {
+  show(
+    "How to play",
+    "Deliver five pairs of market goods. Use A or D to lower one rope by one notch. S lowers both. Keep rope lengths within three notches of each other.\n\nUnequal weights increase sway. Press W to wait with brakes locked. When both ropes reach their targets and both sway values are at most 1, press L to land.\n\nFewer turns and steadier landings earn more coins. P pauses, H shows this guide and R restarts the shift.",
+    "Return to hoist",
+  );
+}
+function reset() {
+  run = 0;
+  credits = 0;
+  state = rig(shipments[0]);
+  render();
+}
+function command(key) {
+  if (panel.open) return;
+  if (key === "h") return explain();
+  if (key === "p")
+    return show("Hoist paused", "Both brakes are locked.", "Resume");
+  if (key === "r") return reset();
+  state = move(state, key);
+  if (state.landed) {
+    const earned = reward(state);
+    credits += earned;
+    if (run === shipments.length - 1)
+      show(
+        "Shift complete",
+        "Five deliveries earned " + credits + " coins.",
+        "New shift",
+        reset,
+      );
+    else
+      show(
+        "Safe landing",
+        "Earned " + earned + " coins in " + state.turns + " turns.",
+        "Next delivery",
+        () => {
+          run++;
+          state = rig(shipments[run]);
+          render();
+        },
+      );
+  }
+  render();
+}
+document
+  .querySelectorAll("[data-cmd]")
+  .forEach((button) => (button.onclick = () => command(button.dataset.cmd)));
+document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+  const key = e.key.toLowerCase();
+  if (panel.open) {
+    if (key === "p" && byId("accept").textContent === "Resume")
+      byId("accept").click();
+    return;
+  }
+  if (["a", "d", "s", "w", "l", "r", "h", "p"].includes(key)) {
+    e.preventDefault();
+    command(key);
+  }
+});
+render();
+explain();

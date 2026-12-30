@@ -1,19 +1,14 @@
 {
   "title": "Market Shingle Patch",
-  "category": "puzzle",
-  "lucideIcon": "layers",
-  "description": "Place overlapping roof tiles across a sloped grid so rainwater drains along safe channels.",
+  "description": "Overlap clay shingles beneath the market ridge and route stormwater into marked gutters without leaving an open seam.",
+  "category": "Puzzle",
+  "lucideIcon": "cloud-rain",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",
-  "tags": [
-    "NSOC26",
-    "puzzle",
-    "strategy",
-    "logic"
-  ],
   "stars": 0,
   "featured": false,
+  "tags": ["NSOC26", "puzzle", "patch"],
   "difficulty": "Medium",
-  "releaseDate": "2026-12-28"
+  "releaseDate": "2026-12-30"
 }

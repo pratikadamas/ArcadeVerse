@@ -1,19 +1,14 @@
 {
   "title": "Market Bellows Rhythm",
-  "category": "puzzle",
-  "lucideIcon": "layers",
-  "description": "Pump paired air chambers in tempo to hold forge heat inside the target band.",
+  "description": "Work twin leather bellows in time with forge calls to keep the market smithy hot through four commissions.",
+  "category": "Puzzle",
+  "lucideIcon": "flame",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",
-  "tags": [
-    "NSOC26",
-    "puzzle",
-    "strategy",
-    "logic"
-  ],
   "stars": 0,
   "featured": false,
+  "tags": ["NSOC26", "puzzle", "rhythm"],
   "difficulty": "Medium",
-  "releaseDate": "2026-12-28"
+  "releaseDate": "2026-12-30"
 }
