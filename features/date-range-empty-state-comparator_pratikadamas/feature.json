@@ -1,0 +1,9 @@
+{
+  "title": "Date Range Empty State Comparator",
+  "category": "Tools",
+  "description": "Contrasts explicit zero, empty string, null, and omitted date-range fields in a structured comparison table and readout.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "labs",
+  "enabled": true
+}
