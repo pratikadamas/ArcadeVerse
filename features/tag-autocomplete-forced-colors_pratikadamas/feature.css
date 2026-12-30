@@ -1,0 +1,66 @@
+.tag-autocomplete-input,
+.tag-autocomplete-dropdown,
+.tag-autocomplete-option,
+.tag-autocomplete-chip {
+  box-sizing: border-box;
+}
+
+.tag-autocomplete-option:focus-visible,
+.tag-autocomplete-input:focus-visible,
+.tag-autocomplete-chip button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.tag-autocomplete-option[aria-selected="true"],
+.tag-autocomplete-option.is-active {
+  border-left: 3px solid #38bdf8;
+}
+
+@media (forced-colors: active) {
+  .tag-autocomplete-input,
+  .tag-autocomplete-dropdown,
+  .tag-autocomplete-chip {
+    forced-color-adjust: auto;
+    border: 1px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .tag-autocomplete-option {
+    border: 1px solid transparent;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .tag-autocomplete-option[aria-selected="true"],
+  .tag-autocomplete-option.is-active {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .tag-autocomplete-input:focus-visible,
+  .tag-autocomplete-option:focus-visible,
+  .tag-autocomplete-chip button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .tag-autocomplete-chip[data-active="true"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-autocomplete-input,
+  .tag-autocomplete-option,
+  .tag-autocomplete-chip {
+    transition: none;
+  }
+}
+
