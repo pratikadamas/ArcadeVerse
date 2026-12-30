@@ -1,0 +1,15 @@
+{
+  "title": "Quarry Signal Flag",
+  "category": "Rhythm",
+  "lucideIcon": "flag",
+  "description": "Raise and lower warning pennants along blast perimeters in exact clearance sequence.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Rhythm", "Memory", "Sequence", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}
+

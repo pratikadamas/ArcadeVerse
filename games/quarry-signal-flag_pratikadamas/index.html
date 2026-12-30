@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quarry Signal Flag</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="qsf-shell">
+    <header class="qsf-hud">
+      <div class="qsf-brand">
+        <svg class="qsf-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 21V4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Quarry Signal Flag</h1>
+          <p class="qsf-sub">Raise warning pennants along the blast perimeter in exact clearance sequence</p>
+        </div>
+      </div>
+      <div class="qsf-stats" role="status" aria-live="polite">
+        <div class="qsf-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="qsf-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="qsf-stat"><span>Round</span><strong id="hud-level">1</strong></div>
+        <div class="qsf-stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="qsf-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="qsf-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="qsf-stage">
+      <canvas id="game-canvas" width="840" height="410" aria-label="Quarry Signal Flag simulation canvas"></canvas>
+      <div class="qsf-controls" role="group" aria-label="Perimeter signal flags">
+        <button type="button" data-flag="0">Amber Ridge [1]</button>
+        <button type="button" data-flag="1">Crimson Cut [2]</button>
+        <button type="button" data-flag="2">Cyan Gate [3]</button>
+        <button type="button" data-flag="3">Emerald Rim [4]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Watch the pennant sequence, then repeat it in exact order.</p>
+    </main>
+
+    <div id="overlay-start" class="qsf-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="qsf-modal">
+        <h2 id="start-title">Quarry Signal Flag</h2>
+        <p>Observe the warning pennants raised along the blast perimeter and repeat the exact clearance sequence before each blast round.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3 / 4</strong> or click the flag buttons to raise a pennant.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="qsf-primary">Begin Clearance</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="qsf-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="qsf-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Blast perimeter signaling paused.</p>
+        <button type="button" id="btn-resume" class="qsf-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="qsf-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="qsf-modal">
+        <h2 id="gameover-title">Sequence Broken</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="qsf-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
+
