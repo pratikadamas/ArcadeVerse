@@ -1,0 +1,16 @@
+{
+  "id": "mesa-lantern-hood_Babin123456",
+  "title": "Mesa Lantern Hood",
+  "description": "Lower copper storm hoods over burning wicks between sudden coastal wind bursts. Set in the mesa sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9218
+}
