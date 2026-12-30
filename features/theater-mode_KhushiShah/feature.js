@@ -50,13 +50,13 @@
       this.overlay.appendChild(this.spotlight);
       document.body.appendChild(this.overlay);
 
-      // Restore persisted preference
+      // Never auto-activate theater overlay on initial page load
+      this.enabled = false;
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        this.enabled = saved === 'true';
-      } catch (_) {
-        this.enabled = false;
-      }
+        if (localStorage.getItem(STORAGE_KEY) === 'true') {
+          localStorage.setItem(STORAGE_KEY, 'false');
+        }
+      } catch (_) {}
     },
 
     // Positions the spotlight at the center of the active game canvas (iframe)
@@ -119,14 +119,17 @@
     },
 
     applyUI() {
+      const modal = document.getElementById('game-modal');
+      const modalOpen = Boolean(modal && modal.classList.contains('active'));
+      const showOverlay = this.enabled && modalOpen;
       if (this.overlay) {
-        this.overlay.classList.toggle(THEATER_CLASS, this.enabled);
-        this.overlay.setAttribute('aria-hidden', this.enabled ? 'false' : 'true');
+        this.overlay.classList.toggle(THEATER_CLASS, showOverlay);
+        this.overlay.setAttribute('aria-hidden', showOverlay ? 'false' : 'true');
       }
       if (this.toggleBtn) {
-        this.toggleBtn.classList.toggle('theater-active', this.enabled);
-        this.toggleBtn.setAttribute('aria-pressed', this.enabled ? 'true' : 'false');
-        this.toggleBtn.setAttribute('title', this.enabled ? 'Exit Theater Mode (T)' : 'Enter Theater Mode (T)');
+        this.toggleBtn.classList.toggle('theater-active', showOverlay);
+        this.toggleBtn.setAttribute('aria-pressed', showOverlay ? 'true' : 'false');
+        this.toggleBtn.setAttribute('title', showOverlay ? 'Exit Theater Mode (T)' : 'Enter Theater Mode (T)');
       }
     },
 

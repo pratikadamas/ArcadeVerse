@@ -3213,19 +3213,23 @@ button.authored-games-pill {
   position: fixed;
   inset: 0;
   background: rgba(10, 15, 30, 0.75);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   z-index: 10000;
   display: none;
   justify-content: flex-end;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .author-drawer-overlay.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 body.author-drawer-open {

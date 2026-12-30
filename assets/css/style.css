@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cambria+Math&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @layer base, components, themes, a11y;
 
@@ -3281,6 +3281,12 @@ html.a11y-reduced-motion .game-card.removing-favorite {
 }
 
 .btn-play-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 0.5rem 1.1rem;
   font-size: 0.88rem;
   background: var(--action-bg);
@@ -3290,6 +3296,50 @@ html.a11y-reduced-motion .game-card.removing-favorite {
   cursor: pointer;
   font-weight: 600;
   transition: all 0.2s ease;
+}
+
+.badge-halloween-special {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  border-radius: 999px;
+  color: #fdba74;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  pointer-events: none;
+  max-width: calc(100% - 1.3rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge-halloween-special svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  fill: #fb923c;
+}
+
+.halloween-title-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  vertical-align: middle;
+  border-radius: 999px;
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.16);
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  white-space: nowrap;
 }
 
 .btn-play-trigger:hover {
@@ -3770,6 +3820,11 @@ html.a11y-reduced-motion .game-card.removing-favorite {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.game-modal.active .modal-overlay {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -9029,19 +9084,23 @@ html {
   inset: 0;
   z-index: 99999;
   background: rgba(4, 7, 18, 0.85);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .page-loader-overlay.active {
   opacity: 1;
+  visibility: visible;
   pointer-events: all;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .loader-spinner-wrap {
@@ -12187,17 +12246,21 @@ html.a11y-reduced-motion .search-clear-btn {
   align-items: center;
   justify-content: center;
   background: rgba(4, 7, 15, 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
   padding: 16px;
 }
 
 .mutator-dialog-backdrop.active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .mutator-dialog-card {
@@ -14213,8 +14276,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14230,6 +14293,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .backup-restore-modal-card {

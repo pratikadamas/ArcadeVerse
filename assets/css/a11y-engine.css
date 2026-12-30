@@ -39,17 +39,21 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.65);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   z-index: calc(var(--z-drawer, 1080) - 10);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .a11y-backdrop.active {
   opacity: 1;
+  visibility: visible;
   pointer-events: all;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 /* Sliding Drawer Panel */
