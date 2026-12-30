@@ -1,0 +1,16 @@
+{
+  "id": "mesa-rivet-hammer_Babin123456",
+  "title": "Mesa Rivet Hammer",
+  "description": "Strike hot rivets in steady pneumatic tempo to seal overlapping hull plates. Set in the mesa sector with escalating shifts and procedural hazards.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9227
+}
