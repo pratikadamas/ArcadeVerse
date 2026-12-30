@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lantern Crate Pivot Maze</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4 H10 V14 H18 V20 H4 Z" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="7" cy="17" r="1.5" fill="currentColor" />
+        </svg>
+        <div>
+          <h1>Lantern Crate Pivot Maze</h1>
+          <p class="subtitle">Pivot L-crates around pegs to reach the Loading Dock</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Floor</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Turns</span>
+          <strong id="hud-turns">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="maze-panel" aria-label="Crate pivot maze">
+        <div class="maze-header">
+          <span id="status-text" class="status-text">Pivot crates or move cart with Arrow Keys</span>
+          <div id="pivot-buttons" class="pivot-buttons"></div>
+        </div>
+        <div id="maze-grid" class="maze-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Lantern Crate Pivot Maze</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Guide the lantern cart (<code>CART</code>) to the Loading Dock (<code>DOCK</code>) by rotating L-shaped crates around their anchor pegs.</p>
+        <ul>
+          <li><strong>Pivot Crates:</strong> Click a Pivot button or press keys <code>1</code> / <code>2</code> to rotate an L-crate 90 degrees clockwise around its peg.</li>
+          <li><strong>Collision Guard:</strong> Rotating a crate into a wall or neighboring peg cancels the turn cleanly with collision feedback.</li>
+          <li><strong>Move Cart:</strong> Use <code>Arrow Keys</code> to move to the Dock.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
