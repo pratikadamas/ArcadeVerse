@@ -1,0 +1,14 @@
+{
+  "title": "Airstrip Tie Down",
+  "category": "Action",
+  "lucideIcon": "plane",
+  "description": "Secure braided wing ropes to buried steel corkscrews before afternoon squalls arrive.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["Action", "Aviation", "Timing", "NSOC26"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-30"
+}

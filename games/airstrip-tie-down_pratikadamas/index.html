@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airstrip Tie Down</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="atd-shell">
+    <header class="atd-hud">
+      <div class="atd-brand">
+        <svg class="atd-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l2 6h7l-5.5 4 2 7-5.5-4-5.5 4 2-7L3 9h7l2-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>Airstrip Tie Down</h1>
+          <p class="atd-sub">Secure braided wing ropes to buried steel corkscrews before the squall hits</p>
+        </div>
+      </div>
+      <div class="atd-stats" role="status" aria-live="polite">
+        <div class="atd-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="atd-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="atd-stat"><span>Squall</span><strong id="hud-level">1</strong></div>
+        <div class="atd-stat"><span>Planes</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="atd-actions">
+        <button type="button" id="btn-theme">Theme</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-restart" class="atd-accent">Restart</button>
+      </div>
+    </header>
+
+    <main class="atd-stage">
+      <canvas id="game-canvas" width="840" height="400" aria-label="Airstrip Tie Down simulation canvas"></canvas>
+      <div class="atd-controls" role="group" aria-label="Tie-down anchor controls">
+        <button type="button" data-anchor="0">Left Wing [1]</button>
+        <button type="button" data-anchor="1">Tail Tie [2]</button>
+        <button type="button" data-anchor="2">Right Wing [3]</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite">Tighten all three anchor ropes to 100% before the squall timer runs out.</p>
+    </main>
+
+    <div id="overlay-start" class="atd-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="atd-modal">
+        <h2 id="start-title">Airstrip Tie Down</h2>
+        <p>Afternoon squalls are rolling in. Drive and tighten the braided ropes at the <strong>Left Wing</strong>, <strong>Tail</strong>, and <strong>Right Wing</strong> corkscrew anchors to 100% before the wind strikes.</p>
+        <ul>
+          <li>Press <strong>1 / 2 / 3</strong> or click anchor buttons to tighten ropes.</li>
+          <li><strong>P</strong>: Pause / Resume &bull; <strong>R</strong>: Instant Restart.</li>
+        </ul>
+        <button type="button" id="btn-start" class="atd-primary">Secure Airstrip</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="atd-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="atd-modal">
+        <h2 id="pause-title">Paused</h2>
+        <p>Tie-down drill paused.</p>
+        <button type="button" id="btn-resume" class="atd-primary">Resume [P]</button>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="atd-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="atd-modal">
+        <h2 id="gameover-title">Squall Damage</h2>
+        <p id="gameover-summary">Final Score: 0</p>
+        <button type="button" id="btn-retry" class="atd-primary">Restart [R]</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
