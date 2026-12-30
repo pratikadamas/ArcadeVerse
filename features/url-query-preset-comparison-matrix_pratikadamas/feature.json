@@ -1,0 +1,10 @@
+{
+  "title": "URL Query Preset Comparison Matrix",
+  "category": "Interactive Lab",
+  "description": "Compares two named URL query configuration presets side by side with inline difference badges and reset controls.",
+  "author": "pratikadamas",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0"
+}
