@@ -4,7 +4,16 @@
 (() => {
   'use strict';
 
-  const CACHE_NAME = 'arcadeverse-game-vault-v1';
+  const SCOPE_PATH = (() => {
+    try {
+      const base = new URL('./', document.baseURI);
+      return base.pathname;
+    } catch (_) {
+      return '/';
+    }
+  })();
+  const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(SCOPE_PATH)}:`;
+  const CACHE_NAME = `${APP_CACHE_PREFIX}game-vault-v1`;
   const MAX_AUTO_GAMES = 10;
   const MAX_ASSETS_PER_GAME = 160;
   const STORAGE_RECENT_KEY = 'arcadeverse_recently_played_v2';

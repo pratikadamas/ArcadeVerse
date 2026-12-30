@@ -1,0 +1,10 @@
+{
+  "title": "Kinetic Hero Parallax Tilt & Safe Pointer-Leave Reset",
+  "category": "Animation",
+  "description": "Computes bounded pitch/yaw perspective tilt (<= 6deg) from pointer offsets with automatic coarse-pointer and reduced-motion disabling.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "target": "hub",
+  "enabled": true,
+  "autoload": true
+}

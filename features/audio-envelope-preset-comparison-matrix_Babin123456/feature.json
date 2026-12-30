@@ -1,0 +1,14 @@
+{
+  "name": "Audio Envelope Preset Comparison Matrix",
+  "slug": "audio-envelope-preset-comparison-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Audio Envelope Preset Comparison Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

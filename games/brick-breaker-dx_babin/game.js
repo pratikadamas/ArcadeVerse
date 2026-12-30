@@ -7,6 +7,140 @@
 (() => {
   'use strict';
 
+  // ---------------------------------------------------------------------------
+  // Pure session core: finite-state machine, simulation clock and versioned save
+  // schema. Nothing here touches the DOM, so it can be loaded and tested in Node.
+  // ---------------------------------------------------------------------------
+  const STATES = Object.freeze({
+    START: 'START',
+    PLAYING: 'PLAYING',
+    PAUSED: 'PAUSED',
+    HELP_MODAL: 'HELP_MODAL',
+    GAME_OVER: 'GAME_OVER'
+  });
+
+  const TRANSITIONS = Object.freeze({
+    START: ['PLAYING', 'HELP_MODAL'],
+    PLAYING: ['PAUSED', 'HELP_MODAL', 'GAME_OVER'],
+    PAUSED: ['PLAYING', 'HELP_MODAL'],
+    HELP_MODAL: ['START', 'PLAYING', 'PAUSED', 'GAME_OVER'],
+    GAME_OVER: ['PLAYING', 'HELP_MODAL']
+  });
+
+  const MAX_DT_MS = 50;
+
+  function createSession(onChange) {
+    const session = {
+      state: STATES.START,
+      returnState: STATES.START,
+      clockMs: 0,
+      lastTs: null,
+      go(next) {
+        if (!TRANSITIONS[session.state].includes(next)) return false;
+        const prev = session.state;
+        session.state = next;
+        // Every state change drops the frame reference, so the first PLAYING
+        // frame afterwards measures a delta of zero instead of the frozen gap.
+        session.lastTs = null;
+        if (typeof onChange === 'function') onChange(prev, next);
+        return true;
+      },
+      start() {
+        if (session.state !== STATES.START) return false;
+        session.clockMs = 0;
+        return session.go(STATES.PLAYING);
+      },
+      pause() { return session.state === STATES.PLAYING && session.go(STATES.PAUSED); },
+      resume() { return session.state === STATES.PAUSED && session.go(STATES.PLAYING); },
+      openHelp() {
+        if (session.state === STATES.HELP_MODAL) return false;
+        const from = session.state;
+        if (!session.go(STATES.HELP_MODAL)) return false;
+        session.returnState = from;
+        return true;
+      },
+      closeHelp() {
+        if (session.state !== STATES.HELP_MODAL) return false;
+        return session.go(session.returnState);
+      },
+      finish() { return session.state === STATES.PLAYING && session.go(STATES.GAME_OVER); },
+      restart() {
+        if (session.state === STATES.HELP_MODAL) return false;
+        session.clockMs = 0;
+        if (session.state === STATES.PLAYING) { session.lastTs = null; return true; }
+        return session.go(STATES.PLAYING);
+      },
+      tick(ts) {
+        if (session.state !== STATES.PLAYING) { session.lastTs = null; return 0; }
+        if (session.lastTs === null) { session.lastTs = ts; return 0; }
+        const dt = Math.min(MAX_DT_MS, Math.max(0, ts - session.lastTs));
+        session.lastTs = ts;
+        session.clockMs += dt;
+        return dt;
+      }
+    };
+    return session;
+  }
+
+  const STATS_VERSION = 1;
+  const STATS_KEY = 'av_brick-breaker-dx_stats_v1';
+  const MAX_STAGE = 3;
+
+  function defaultStats() {
+    return { v: STATS_VERSION, bestScore: 0, bestStage: 0, bestBricks: 0, runs: 0, muted: false, volume: 1 };
+  }
+
+  function whole(value, max) {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.min(max, Math.max(0, Math.floor(n))) : 0;
+  }
+
+  function sanitizeStats(raw) {
+    const base = defaultStats();
+    if (!raw || typeof raw !== 'object' || raw.v !== STATS_VERSION) return base;
+    const volume = Number(raw.volume);
+    return {
+      v: STATS_VERSION,
+      bestScore: whole(raw.bestScore, 100000000),
+      bestStage: whole(raw.bestStage, MAX_STAGE),
+      bestBricks: whole(raw.bestBricks, 100000),
+      runs: whole(raw.runs, 1000000),
+      muted: raw.muted === true,
+      volume: Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : base.volume
+    };
+  }
+
+  function loadStats(storage) {
+    try {
+      const text = storage.getItem(STATS_KEY);
+      return text ? sanitizeStats(JSON.parse(text)) : defaultStats();
+    } catch (_) {
+      return defaultStats();
+    }
+  }
+
+  function saveStats(storage, stats) {
+    try {
+      storage.setItem(STATS_KEY, JSON.stringify(sanitizeStats(stats)));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function safeStorage() {
+    try { return window.localStorage; } catch (_) { return null; }
+  }
+
+  function formatClock(ms) {
+    const total = Math.floor(ms / 1000);
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+  }
+
+  const api = { STATES, TRANSITIONS, MAX_DT_MS, MAX_STAGE, STATS_KEY, STATS_VERSION, createSession, defaultStats, sanitizeStats, loadStats, saveStats, formatClock };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof document === 'undefined') return;
+
   // --- AUDIO SYNTHESIZER ---
   class SoundSynth {
     constructor() {
@@ -16,6 +150,8 @@
       this.enabled = true;
       this.activeVoices = new Set();
       this.maxVoices = 6;
+      this.volume = 1;
+      this.frozen = false;
     }
 
     init() {
@@ -25,7 +161,7 @@
       }
       if (this.ctx && !this.masterGain) {
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(0.5, this.ctx.currentTime);
+        this.masterGain.gain.setValueAtTime(0.5 * this.volume, this.ctx.currentTime);
 
         // Brickwall micro-limiter to prevent digital clipping above 0dB (#507)
         try {
@@ -42,9 +178,32 @@
           this.masterGain.connect(this.ctx.destination);
         }
       }
-      if (this.ctx && this.ctx.state === 'suspended') {
+      if (this.ctx && this.ctx.state === 'suspended' && !this.frozen) {
         this.ctx.resume();
       }
+    }
+
+    setVolume(v) {
+      this.volume = Math.min(1, Math.max(0, v));
+      if (this.ctx && this.masterGain) this.masterGain.gain.setValueAtTime(0.5 * this.volume, this.ctx.currentTime);
+    }
+
+    // Pause / help: silence voices and suspend the AudioContext clock.
+    freeze() {
+      this.frozen = true;
+      this.stopAll();
+      if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
+    }
+
+    thaw() {
+      this.frozen = false;
+      if (this.ctx && this.ctx.state === 'suspended' && this.enabled) this.ctx.resume().catch(() => {});
+    }
+
+    dispose() {
+      this.enabled = false;
+      this.stopAll();
+      if (this.ctx && this.ctx.state !== 'closed') this.ctx.close().catch(() => {});
     }
 
     trackVoice(node) {
@@ -90,7 +249,7 @@
     }
 
     playBounce(freq = 440) {
-      if (!this.enabled) return;
+      if (!this.enabled || this.frozen) return;
       this.init();
       if (!this.ctx) return;
       const osc = this.ctx.createOscillator();
@@ -109,7 +268,7 @@
     }
 
     playShatter() {
-      if (!this.enabled) return;
+      if (!this.enabled || this.frozen) return;
       this.init();
       if (!this.ctx) return;
       const osc = this.ctx.createOscillator();
@@ -128,7 +287,7 @@
     }
 
     playExplosion() {
-      if (!this.enabled) return;
+      if (!this.enabled || this.frozen) return;
       this.init();
       if (!this.ctx) return;
       const now = this.ctx.currentTime;
@@ -151,7 +310,7 @@
     }
 
     playPowerup() {
-      if (!this.enabled) return;
+      if (!this.enabled || this.frozen) return;
       this.init();
       if (!this.ctx) return;
       const now = this.ctx.currentTime;
@@ -171,7 +330,7 @@
     }
 
     playLaser() {
-      if (!this.enabled) return;
+      if (!this.enabled || this.frozen) return;
       this.init();
       if (!this.ctx) return;
       const osc = this.ctx.createOscillator();
@@ -199,10 +358,23 @@
   const sound = new SoundSynth();
 
   const STORAGE_KEY = 'arcadeverse_brick_breaker_dx_best';
-  let bestScore = parseInt((window.ArcadeStorage ? window.ArcadeStorage.getItem("bestScore") : null) || localStorage.getItem(STORAGE_KEY) || '0', 10);
+  const storage = safeStorage();
+  const stats = storage ? loadStats(storage) : defaultStats();
+
+  // The original unversioned best-score keys are still read so no existing score is lost.
+  function readLegacyBest() {
+    try {
+      const raw = (window.ArcadeStorage ? window.ArcadeStorage.getItem('bestScore') : null) || (storage ? storage.getItem(STORAGE_KEY) : null) || '0';
+      const n = parseInt(raw, 10);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+  let bestScore = Math.max(stats.bestScore, readLegacyBest());
 
   let state = {
-    running: false,
+    outcome: null,
     score: 0,
     stage: 1,
     maxStages: 3,
@@ -299,53 +471,100 @@
   }
 
   // --- CONTROLS ---
-  window.addEventListener('keydown', (e) => {
-    sound.init();
-    if (keys.hasOwnProperty(e.code)) keys[e.code] = true;
-    if (e.code === 'Space') {
-      launchStuckBalls();
-      if (paddle.hasLasers) fireLasers();
+  const el = (id) => document.getElementById(id);
+  const overlays = {
+    start: el('start-overlay'),
+    pause: el('pause-overlay'),
+    over: el('gameover-overlay'),
+    win: el('victory-overlay'),
+    help: el('guide-modal')
+  };
+  const inertTargets = [document.querySelector('.hud-bar'), document.querySelector('.mobile-paddle-bar')];
+  const motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const disposers = [];
+  let sessionToken = null;
+  let torndown = false;
+  let restoreFocusEl = null;
+  let lastSentScore = -1;
+
+  function listen(target, type, handler, options) {
+    target.addEventListener(type, handler, options);
+    disposers.push(() => target.removeEventListener(type, handler, options));
+  }
+
+  function fxCount(n) { return motionQuery && motionQuery.matches ? 0 : n; }
+
+  function clearKeys() {
+    Object.keys(keys).forEach((k) => { keys[k] = false; });
+  }
+
+  function isPlaying() { return session.state === STATES.PLAYING; }
+
+  function onKeyDown(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Tab') { if (trapFocus(e)) e.preventDefault(); return; }
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (isPlaying()) {
+      sound.init();
+      if (keys.hasOwnProperty(e.code)) keys[e.code] = true;
+      if (e.code === 'Space') {
+        // Space is the game action; keep it from also pressing a focused HUD button.
+        if (e.target && e.target.tagName === 'BUTTON') e.preventDefault();
+        launchStuckBalls();
+        if (paddle.hasLasers) fireLasers();
+      }
     }
-  });
+    if (key === 'Escape') {
+      if (session.state === STATES.HELP_MODAL) session.closeHelp();
+      else togglePause();
+      e.preventDefault();
+    } else if (key === 'p') {
+      togglePause();
+    } else if (key === 'r') {
+      startGame();
+    } else if (key === 'm') {
+      applyAudioPrefs(!stats.muted, undefined, true);
+    } else if (key === 'h' || key === '?') {
+      if (session.state === STATES.HELP_MODAL) session.closeHelp(); else session.openHelp();
+    }
+  }
 
-  window.addEventListener('keyup', (e) => {
+  function onKeyUp(e) {
+    if (e.code === 'Space' && isPlaying() && e.target && e.target.tagName === 'BUTTON') e.preventDefault();
     if (keys.hasOwnProperty(e.code)) keys[e.code] = false;
-  });
+  }
 
-  canvas.addEventListener('mousemove', (e) => {
+  function movePaddleTo(clientX) {
     const rect = canvas.getBoundingClientRect();
-    const mouseX = ((e.clientX - rect.left) / rect.width) * canvas.width;
-    paddle.x = Math.max(0, Math.min(canvas.width - paddle.w, mouseX - paddle.w / 2));
-
+    const x = ((clientX - rect.left) / rect.width) * canvas.width;
+    paddle.x = Math.max(0, Math.min(canvas.width - paddle.w, x - paddle.w / 2));
     // Move stuck balls with paddle
     balls.forEach(b => {
       if (b.stuck) b.x = paddle.x + b.stuckOffset;
     });
-  });
+  }
 
-  canvas.addEventListener('mousedown', () => {
+  function actionPress() {
+    if (!isPlaying()) return;
     sound.init();
     launchStuckBalls();
     if (paddle.hasLasers) fireLasers();
-  });
+  }
+
+  listen(window, 'keydown', onKeyDown);
+  listen(window, 'keyup', onKeyUp);
+  listen(canvas, 'mousemove', (e) => { if (isPlaying()) movePaddleTo(e.clientX); });
+  listen(canvas, 'mousedown', actionPress);
 
   // Touch Support
-  canvas.addEventListener('touchmove', (e) => {
+  listen(canvas, 'touchmove', (e) => {
     e.preventDefault();
-    const rect = canvas.getBoundingClientRect();
-    const touch = e.touches[0];
-    const touchX = ((touch.clientX - rect.left) / rect.width) * canvas.width;
-    paddle.x = Math.max(0, Math.min(canvas.width - paddle.w, touchX - paddle.w / 2));
-    balls.forEach(b => {
-      if (b.stuck) b.x = paddle.x + b.stuckOffset;
-    });
+    if (isPlaying() && e.touches[0]) movePaddleTo(e.touches[0].clientX);
   }, { passive: false });
 
-  canvas.addEventListener('touchstart', (e) => {
+  listen(canvas, 'touchstart', (e) => {
     e.preventDefault();
-    sound.init();
-    launchStuckBalls();
-    if (paddle.hasLasers) fireLasers();
+    actionPress();
   }, { passive: false });
 
   function launchStuckBalls() {
@@ -366,44 +585,145 @@
     laserShots.push({ x: paddle.x + paddle.w - 8, y: paddle.y, vy: -9 });
   }
 
+  // --- AUDIO PREFERENCES (local toggle and hub mute / volume bridge) ---
+  function applyAudioPrefs(muted, volume, persist) {
+    if (typeof muted === 'boolean') stats.muted = muted;
+    if (typeof volume === 'number' && Number.isFinite(volume)) stats.volume = Math.min(1, Math.max(0, volume));
+    sound.enabled = !stats.muted;
+    sound.setVolume(stats.volume);
+    if (!sound.enabled) sound.stopAll();
+    el('sound-on').classList.toggle('hidden', !sound.enabled);
+    el('sound-off').classList.toggle('hidden', sound.enabled);
+    el('sound-btn').setAttribute('aria-pressed', String(stats.muted));
+    if (persist && storage) saveStats(storage, stats);
+  }
+
+  // --- HUB BRIDGE ---
+  function hubOrigin() {
+    const o = window.location && window.location.origin;
+    return o && o !== 'null' ? o : '*';
+  }
+
+  function toHub(type, extra) {
+    if (window.parent === window) return;
+    try { window.parent.postMessage(Object.assign({ type, sessionToken }, extra || {}), hubOrigin()); } catch (_) {}
+  }
+
+  // --- SESSION STATE MACHINE ---
+  const session = createSession(onStateChange);
+
+  function onStateChange(prev, next) {
+    const frozen = next === STATES.PAUSED || next === STATES.HELP_MODAL;
+    if (frozen) { sound.freeze(); clearKeys(); } else sound.thaw();
+    if (prev === STATES.PLAYING && next !== STATES.PLAYING) restoreFocusEl = document.activeElement;
+    if (prev === STATES.PLAYING && frozen) toHub('ARCADEVERSE_GAME_PAUSED');
+    if (next === STATES.PLAYING && (prev === STATES.PAUSED || prev === STATES.HELP_MODAL)) toHub('ARCADEVERSE_GAME_RESUMED');
+    renderOverlays(prev, next);
+  }
+
+  function renderOverlays(prev, next) {
+    const win = state.outcome === 'win';
+    const show = {
+      start: next === STATES.START,
+      pause: next === STATES.PAUSED,
+      over: next === STATES.GAME_OVER && !win,
+      win: next === STATES.GAME_OVER && win,
+      help: next === STATES.HELP_MODAL
+    };
+    Object.keys(overlays).forEach((k) => overlays[k].classList.toggle('hidden', !show[k]));
+    const blocking = next !== STATES.PLAYING;
+    inertTargets.forEach((n) => { if (n) n.inert = blocking; });
+
+    if (show.start) {
+      el('start-best').textContent = bestScore;
+      el('start-stage').textContent = `${stats.bestStage} / ${MAX_STAGE}`;
+      el('start-runs').textContent = stats.runs;
+    }
+    if (show.pause) {
+      el('pause-score').textContent = state.score;
+      el('pause-stage').textContent = `${state.stage} / ${state.maxStages}`;
+      el('pause-time').textContent = formatClock(session.clockMs);
+    }
+
+    let target = null;
+    if (show.help) target = el('close-guide-btn');
+    else if (show.start) target = prev === STATES.HELP_MODAL ? el('start-guide-btn') : el('start-btn');
+    else if (show.pause) target = prev === STATES.HELP_MODAL ? el('pause-guide-btn') : el('resume-btn');
+    else if (show.over) target = el('restart-btn');
+    else if (show.win) target = el('replay-btn');
+    else if (prev === STATES.START) target = canvas;
+    else if (restoreFocusEl && document.contains(restoreFocusEl) && !restoreFocusEl.disabled && restoreFocusEl !== document.body) target = restoreFocusEl;
+    if (target) {
+      if (target === canvas && !canvas.hasAttribute('tabindex')) canvas.setAttribute('tabindex', '-1');
+      target.focus();
+    }
+  }
+
+  function trapFocus(e) {
+    const key = Object.keys(overlays).find((k) => !overlays[k].classList.contains('hidden'));
+    if (!key) return false;
+    const modal = overlays[key];
+    const items = Array.from(modal.querySelectorAll('button')).filter((b) => !b.disabled && !b.hidden);
+    if (!items.length) return false;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!modal.contains(document.activeElement)) { first.focus(); return true; }
+    if (e.shiftKey && document.activeElement === first) { last.focus(); return true; }
+    if (!e.shiftKey && document.activeElement === last) { first.focus(); return true; }
+    return false;
+  }
+
+  function togglePause() {
+    if (session.state === STATES.PLAYING) session.pause();
+    else if (session.state === STATES.PAUSED) session.resume();
+  }
+
+  function onAutoPause() {
+    if (session.state === STATES.PLAYING) session.pause();
+  }
+
   // HUD and Buttons
-  document.getElementById('sound-btn').addEventListener('click', () => {
+  listen(el('sound-btn'), 'click', () => {
     sound.init();
-    sound.enabled = !sound.enabled;
-    document.getElementById('sound-on').classList.toggle('hidden', !sound.enabled);
-    document.getElementById('sound-off').classList.toggle('hidden', sound.enabled);
+    applyAudioPrefs(!stats.muted, undefined, true);
   });
-
-  document.getElementById('guide-btn').addEventListener('click', () => {
-    document.getElementById('guide-modal').classList.remove('hidden');
-  });
-
-  document.getElementById('close-guide-btn').addEventListener('click', () => {
-    document.getElementById('guide-modal').classList.add('hidden');
-  });
-
-  document.getElementById('start-btn').addEventListener('click', () => startGame());
-  document.getElementById('restart-btn').addEventListener('click', () => startGame());
-  document.getElementById('replay-btn').addEventListener('click', () => startGame());
+  listen(el('pause-btn'), 'click', togglePause);
+  listen(el('guide-btn'), 'click', () => session.openHelp());
+  listen(el('start-guide-btn'), 'click', () => session.openHelp());
+  listen(el('pause-guide-btn'), 'click', () => session.openHelp());
+  listen(el('close-guide-btn'), 'click', () => session.closeHelp());
+  listen(el('resume-btn'), 'click', () => session.resume());
+  listen(el('pause-restart-btn'), 'click', () => startGame());
+  listen(el('start-btn'), 'click', () => startGame());
+  listen(el('restart-btn'), 'click', () => startGame());
+  listen(el('replay-btn'), 'click', () => startGame());
+  listen(document, 'visibilitychange', () => { if (document.hidden) onAutoPause(); });
+  listen(window, 'blur', () => { clearKeys(); onAutoPause(); });
 
   // --- GAME LIFECYCLE ---
+  // One-click / R restart: purge every transient entity, timer and sound.
   function startGame() {
+    if (torndown || session.state === STATES.HELP_MODAL) return;
     sound.stopAll();
     sound.init();
-    state.running = true;
     state.score = 0;
     state.stage = 1;
     state.lives = 3;
     state.bricksShattered = 0;
     state.activePowerup = null;
+    state.powerupTimer = 0;
+    state.laserCooldown = 0;
+    state.outcome = null;
+    particles = [];
+    lastSentScore = -1;
+    clearKeys();
     resetPaddleAndBall();
     buildStage(state.stage);
 
-    document.getElementById('start-overlay').classList.add('hidden');
-    document.getElementById('gameover-overlay').classList.add('hidden');
-    document.getElementById('victory-overlay').classList.add('hidden');
-    document.getElementById('best-val').textContent = bestScore;
+    el('best-val').textContent = bestScore;
     updateHUD();
+    if (session.state === STATES.START) session.start();
+    else session.restart();
   }
 
   function resetPaddleAndBall() {
@@ -418,34 +738,51 @@
     balls[0].stuckOffset = paddle.w / 2;
   }
 
-  function gameOver() {
-    sound.stopAll();
-    state.running = false;
-    if (state.score > bestScore) {
+  function recordRunEnd(outcome) {
+    const isHighScore = state.score > bestScore;
+    if (isHighScore) {
       bestScore = state.score;
-      if (window.ArcadeStorage) window.ArcadeStorage.setItem("bestScore", bestScore); localStorage.setItem(STORAGE_KEY, bestScore);
+      try { if (window.ArcadeStorage) window.ArcadeStorage.setItem('bestScore', bestScore); } catch (_) {}
+      try { if (storage) storage.setItem(STORAGE_KEY, String(bestScore)); } catch (_) {}
     }
-    document.getElementById('final-score').textContent = state.score;
-    document.getElementById('final-stage').textContent = state.stage;
-    document.getElementById('final-bricks').textContent = state.bricksShattered;
-    document.getElementById('gameover-overlay').classList.remove('hidden');
+    stats.runs += 1;
+    stats.bestScore = Math.max(stats.bestScore, bestScore);
+    stats.bestStage = Math.max(stats.bestStage, outcome === 'win' ? MAX_STAGE : state.stage);
+    stats.bestBricks = Math.max(stats.bestBricks, state.bricksShattered);
+    if (storage) saveStats(storage, stats);
+    toHub('ARCADEVERSE_GAME_SCORE', { score: state.score });
+    toHub('ARCADEVERSE_GAME_OVER', { details: { score: state.score, isHighScore, stage: state.stage } });
   }
 
-  function victory() {
+  function endRun(outcome) {
+    if (session.state !== STATES.PLAYING) return;
     sound.stopAll();
-    state.running = false;
-    if (state.score > bestScore) {
-      bestScore = state.score;
-      localStorage.setItem(STORAGE_KEY, bestScore);
+    state.outcome = outcome;
+    recordRunEnd(outcome);
+    if (outcome === 'win') {
+      el('win-score').textContent = state.score;
+      el('win-best').textContent = bestScore;
+      el('win-time').textContent = formatClock(session.clockMs);
+    } else {
+      el('final-score').textContent = state.score;
+      el('final-stage').textContent = state.stage;
+      el('final-bricks').textContent = state.bricksShattered;
+      el('final-time').textContent = formatClock(session.clockMs);
     }
-    document.getElementById('win-score').textContent = state.score;
-    document.getElementById('win-best').textContent = bestScore;
-    document.getElementById('victory-overlay').classList.remove('hidden');
+    session.finish();
   }
+
+  function gameOver() { endRun('lose'); }
+
+  function victory() { endRun('win'); }
 
   function updateHUD() {
-    document.getElementById('score-val').textContent = state.score;
-    document.getElementById('stage-val').textContent = `${state.stage} / ${state.maxStages}`;
+    el('score-val').textContent = state.score;
+    el('stage-val').textContent = `${state.stage} / ${state.maxStages}`;
+    if (state.score !== lastSentScore) {
+      lastSentScore = state.score;
+      if (state.score > 0) toHub('ARCADEVERSE_GAME_SCORE', { score: state.score });
+    }
 
     // Lives
     const liveDots = document.querySelectorAll('.live-dot');
@@ -454,11 +791,11 @@
     });
 
     // Active Powerup
-    const badge = document.getElementById('powerup-badge');
+    const badge = el('powerup-badge');
     if (state.activePowerup) {
       badge.classList.remove('hidden');
-      document.getElementById('powerup-name').textContent = state.activePowerup;
-      const fill = document.getElementById('powerup-timer-fill');
+      el('powerup-name').textContent = state.activePowerup;
+      const fill = el('powerup-timer-fill');
       fill.style.width = `${(state.powerupTimer / 500) * 100}%`;
     } else {
       badge.classList.add('hidden');
@@ -501,7 +838,7 @@
 
   // --- UPDATE LOOP ---
   function update(dt = 0.016) {
-    if (!state.running) return;
+    if (session.state !== STATES.PLAYING) return;
 
     const dtScale = dt * 60;
 
@@ -579,7 +916,7 @@
         sound.playBounce(440 + Math.abs(hitPos) * 200);
 
         // Paddle hit sparks
-        for (let p = 0; p < 8; p++) {
+        for (let p = 0; p < fxCount(8); p++) {
           particles.push({
             x: b.x, y: paddle.y,
             vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 4,
@@ -682,7 +1019,7 @@
           if (d < 90) {
             nb.alive = false;
             state.score += 80;
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < fxCount(6); i++) {
               particles.push({
                 x: nb.x + nb.w / 2, y: nb.y + nb.h / 2,
                 vx: (Math.random() - 0.5) * 8, vy: (Math.random() - 0.5) * 8,
@@ -698,7 +1035,7 @@
     dropPowerup(br.x + br.w / 2, br.y + br.h / 2);
 
     // Shatter Sparkles
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < fxCount(14); i++) {
       particles.push({
         x: br.x + br.w / 2, y: br.y + br.h / 2,
         vx: (Math.random() - 0.5) * 7, vy: (Math.random() - 0.5) * 7,
@@ -829,30 +1166,66 @@
   }
 
   let rafId = null;
-  let lastTime = performance.now();
 
   function loop(now = performance.now()) {
-    const rawDt = (now - lastTime) / 1000;
-    lastTime = now;
-    const dt = Math.min(rawDt, 0.05);
-
-    update(dt);
+    if (torndown) return;
+    // The session clock only advances while PLAYING; pause, help and overlays
+    // return 0 here, so resuming never feeds the frozen gap into physics.
+    const dtMs = session.tick(now);
+    if (dtMs > 0) update(dtMs / 1000);
     render();
     rafId = requestAnimationFrame(loop);
   }
 
-  // Lifecycle listeners (#764)
-  window.addEventListener('message', (e) => {
-    if (!e.data) return;
-    if (e.data.type === 'ARCADEVERSE_TEARDOWN') {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      sound.stopAll();
-      if (sound.ctx && sound.ctx.state !== 'closed') sound.ctx.close().catch(() => {});
+  function teardown() {
+    if (torndown) return;
+    torndown = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
     }
-  });
+    clearKeys();
+    if (storage) saveStats(storage, stats);
+    sound.dispose();
+    disposers.splice(0).forEach((fn) => fn());
+  }
 
+  // Lifecycle listeners (#764) and hub bridge
+  function onHubMessage(e) {
+    if (!e.data || typeof e.data !== 'object') return;
+    if (e.source !== window.parent) return;
+    const msg = e.data;
+    if (sessionToken && msg.sessionToken && msg.sessionToken !== sessionToken) return;
+    switch (msg.type) {
+      case 'AV_INIT_SESSION':
+        sessionToken = typeof msg.sessionToken === 'string' ? msg.sessionToken : null;
+        toHub('AV_SESSION_ACK');
+        toHub('ARCADEVERSE_REQUEST_AUDIO_CONFIG');
+        break;
+      case 'ARCADEVERSE_PAUSE':
+      case 'ARCADEVERSE_ESC_PAUSE':
+        onAutoPause();
+        break;
+      case 'ARCADEVERSE_RESUME':
+        session.resume();
+        break;
+      case 'ARCADEVERSE_AUDIO_CONFIG':
+      case 'ARCADEVERSE_VOLUME_SYNC':
+        applyAudioPrefs(typeof msg.muted === 'boolean' ? msg.muted : undefined, typeof msg.volume === 'number' ? msg.volume : undefined, false);
+        break;
+      case 'ARCADEVERSE_TEARDOWN':
+        teardown();
+        break;
+      default:
+    }
+  }
+
+  listen(window, 'message', onHubMessage);
+  listen(window, 'pagehide', teardown);
+
+  applyAudioPrefs(undefined, undefined, false);
+  el('best-val').textContent = bestScore;
+  renderOverlays(null, STATES.START);
   rafId = requestAnimationFrame(loop);
+  toHub('ARCADEVERSE_REQUEST_AUDIO_CONFIG');
 })();

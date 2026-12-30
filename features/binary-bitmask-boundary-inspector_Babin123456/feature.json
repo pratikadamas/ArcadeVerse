@@ -1,0 +1,14 @@
+{
+  "name": "Binary Bitmask Boundary Inspector",
+  "slug": "binary-bitmask-boundary-inspector",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Binary Bitmask Boundary Inspector.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

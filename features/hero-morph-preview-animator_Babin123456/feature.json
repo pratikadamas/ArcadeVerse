@@ -1,0 +1,12 @@
+{
+  "id": "hero-morph-preview-animator_Babin123456",
+  "name": "Hero Morph Preview Animator",
+  "description": "Shared-element card thumbnail hero morph preview animator",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

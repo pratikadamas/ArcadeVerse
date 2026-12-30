@@ -473,29 +473,55 @@
 
 /* Accessibility: Reduced Motion and Inactive Tab Lifecycle */
 @media (prefers-reduced-motion: reduce) {
+  #arcade-cabinet-marquee .arcade-marquee-frame .marquee-bulb,
   .arcade-marquee-frame .marquee-bulb {
-    animation: none !important;
-    background: #00f0ff !important;
-    box-shadow: 0 0 6px #00f0ff !important;
+    animation: none;
+    background: var(--av-accent-primary, #00f0ff);
+    box-shadow: 0 0 6px var(--av-accent-primary, #00f0ff);
   }
+  #arcade-cabinet-marquee .arcade-marquee-backlight,
   .arcade-marquee-backlight {
-    animation: none !important;
-    opacity: 0.9 !important;
+    animation: none;
+    opacity: 0.9;
   }
+  #arcade-cabinet-marquee .marquee-badge-dot,
   .marquee-badge-dot {
-    animation: none !important;
+    animation: none;
   }
 }
 
+html.a11y-reduced-motion .arcade-marquee-frame .marquee-bulb,
+body.arcade-reduced-motion .arcade-marquee-frame .marquee-bulb,
+html.a11y-reduced-motion .arcade-marquee-backlight,
+body.arcade-reduced-motion .arcade-marquee-backlight,
+html.a11y-reduced-motion .marquee-badge-dot,
+body.arcade-reduced-motion .marquee-badge-dot {
+  animation: none;
+}
+
 /* Tab inactive / Paused state applied via JS */
+#arcade-cabinet-marquee .arcade-marquee-frame.is-paused .marquee-bulb,
 .arcade-marquee-frame.is-paused .marquee-bulb {
-  animation-play-state: paused !important;
+  animation-play-state: paused;
 }
+#arcade-cabinet-marquee .arcade-marquee-frame.is-paused .arcade-marquee-backlight,
 .arcade-marquee-frame.is-paused .arcade-marquee-backlight {
-  animation-play-state: paused !important;
+  animation-play-state: paused;
 }
+#arcade-cabinet-marquee .arcade-marquee-frame.is-paused .marquee-badge-dot,
 .arcade-marquee-frame.is-paused .marquee-badge-dot {
-  animation-play-state: paused !important;
+  animation-play-state: paused;
+}
+
+@media (forced-colors: active) {
+  .arcade-marquee-frame {
+    border: 2px solid CanvasText;
+    forced-color-adjust: auto;
+  }
+  .arcade-marquee-frame :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* Compact Marquee Mode So Hero Fits Above the Fold at 1440x900 (#4486) */

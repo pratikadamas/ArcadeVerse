@@ -1,0 +1,22 @@
+{
+  "id": "mirror-pinwheel-desk_Babin123456",
+  "title": "Mirror Pinwheel Desk",
+  "description": "Mirror Pinwheel Desk - Vanilla HTML5/CSS3/JS Canvas game for ArcadeVerse",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

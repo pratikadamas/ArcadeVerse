@@ -1,0 +1,14 @@
+{
+  "name": "Audio Envelope Export Roundtrip Checker",
+  "slug": "audio-envelope-export-roundtrip-checker",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Audio Envelope Export Roundtrip Checker.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

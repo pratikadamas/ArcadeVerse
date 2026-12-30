@@ -1,0 +1,14 @@
+{
+  "name": "Slow Fill Spill Tray",
+  "slug": "slow-fill-spill-tray",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Slow Fill Spill Tray.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

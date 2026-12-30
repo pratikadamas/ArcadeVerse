@@ -867,11 +867,49 @@
   }
 
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', injectModalAndBindings);
-    } else {
-      injectModalAndBindings();
+  }
+
+  var lifecycleState = 'IDLE';
+  var lifecycleController = null;
+
+  function init() {
+    if (lifecycleState === 'INITIALIZED') {
+      return { state: lifecycleState, alreadyInitialized: true };
     }
+    if (typeof document !== 'undefined') {
+      lifecycleController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var opts = lifecycleController && lifecycleController.signal
+        ? { signal: lifecycleController.signal }
+        : false;
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectModalAndBindings, opts);
+      } else if (typeof injectModalAndBindings === 'function') {
+        injectModalAndBindings();
+      }
+    }
+    lifecycleState = 'INITIALIZED';
+    return { state: lifecycleState, alreadyInitialized: false };
+  }
+
+  function destroy() {
+    if (lifecycleState !== 'INITIALIZED') {
+      return { state: lifecycleState };
+    }
+    if (lifecycleController) {
+      lifecycleController.abort();
+      lifecycleController = null;
+    } else if (typeof document !== 'undefined' && typeof injectModalAndBindings === 'function') {
+      document.removeEventListener('DOMContentLoaded', injectModalAndBindings);
+    }
+    try { disconnect(); } catch (_) {}
+    try { clearAllKeys(); } catch (_) {}
+    try { closeModal(); } catch (_) {}
+    lifecycleState = 'DESTROYED';
+    return { state: lifecycleState };
+  }
+
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    init();
   }
 
   return {
@@ -893,6 +931,9 @@
     simulateDemoPacket: simulateDemoPacket,
     openModal: openModal,
     closeModal: closeModal,
+    init: init,
+    destroy: destroy,
+    getLifecycleState: function () { return lifecycleState; },
     getVirtualGamepad: function () { return virtualGamepad; },
     getStatus: function () {
       return {

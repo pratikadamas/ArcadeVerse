@@ -1,0 +1,14 @@
+{
+  "name": "Timing Curve Keyboard Drill Sandbox",
+  "slug": "timing-curve-keyboard-drill-sandbox",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Timing Curve Keyboard Drill Sandbox.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

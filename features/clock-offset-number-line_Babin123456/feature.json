@@ -1,0 +1,14 @@
+{
+  "name": "Clock Offset Number Line",
+  "slug": "clock-offset-number-line",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Clock Offset Number Line.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

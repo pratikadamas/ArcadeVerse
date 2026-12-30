@@ -1,0 +1,36 @@
+.av-feature-panel[data-feature="hero-morph-preview-animator"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+.av-feature-panel[data-feature="hero-morph-preview-animator"] .av-feature-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+  cursor: pointer;
+}
+.av-feature-panel[data-feature="hero-morph-preview-animator"] .av-feature-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .av-feature-panel[data-feature="hero-morph-preview-animator"], .av-feature-panel[data-feature="hero-morph-preview-animator"] * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (forced-colors: active) {
+  .av-feature-panel[data-feature="hero-morph-preview-animator"], .av-feature-panel[data-feature="hero-morph-preview-animator"] .av-feature-btn {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

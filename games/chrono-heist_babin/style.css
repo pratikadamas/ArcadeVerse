@@ -266,3 +266,249 @@ body {
   color: #ffffff;
   border-color: #22d3ee;
 }
+
+/* ---- Session UX: overlays, legend, touch pad, responsive and motion ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tactical-btn:focus-visible,
+.level-pill:focus-visible,
+.pad-btn:focus-visible,
+#game-canvas:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+#game-canvas:focus {
+  outline: none;
+}
+
+.tactical-btn.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tactical-btn[aria-pressed="true"] {
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+.hud-controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.modal-overlay {
+  padding: 0.75rem;
+}
+
+.modal-card {
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.modal-card h3 {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #22d3ee;
+  margin-bottom: 0.4rem;
+}
+
+.modal-actions.wrap {
+  flex-wrap: wrap;
+}
+
+.stats-line {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-family: monospace;
+  margin-bottom: 1rem;
+}
+
+.help-card {
+  max-width: 720px;
+  text-align: left;
+}
+
+.help-card > h2,
+.help-card > p {
+  text-align: center;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.legend-list li {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.legend-list li > span {
+  color: #94a3b8;
+  text-align: right;
+  margin-left: auto;
+  padding-left: 0.5rem;
+}
+
+.legend-list.plain li {
+  justify-content: flex-start;
+}
+
+.legend-list.plain li > span {
+  text-align: left;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.legend-list li.lit {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.12);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0.05rem 0.35rem;
+  font-family: monospace;
+  font-size: 0.7rem;
+  text-align: center;
+  color: #e2e8f0;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+.touch-pad {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: #070b13;
+  border-top: 1px solid #1e293b;
+}
+
+.pad-btn {
+  min-height: 52px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pad-btn:active {
+  background: #0e7490;
+  border-color: #22d3ee;
+  color: #ffffff;
+}
+
+.pad-btn.alt {
+  background: #164e63;
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .touch-pad {
+    display: grid;
+  }
+}
+
+@media (max-width: 640px), (max-height: 560px) {
+  body {
+    align-items: flex-start;
+    padding: 0.5rem;
+  }
+
+  .hud-header {
+    flex-wrap: wrap;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .hud-stats {
+    flex-wrap: wrap;
+  }
+
+  .hud-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .timeline-slots-bar {
+    flex-wrap: wrap;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .loop-progress-wrap {
+    flex-basis: 100%;
+  }
+
+  .hud-footer {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .level-pills {
+    flex-wrap: wrap;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    z-index: 50;
+  }
+
+  .modal-card {
+    max-height: 100%;
+    padding: 1.1rem 1rem;
+  }
+
+  .legend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .modal-overlay {
+    backdrop-filter: none;
+  }
+}

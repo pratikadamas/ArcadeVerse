@@ -1,0 +1,14 @@
+{
+  "title": "Twin Ramp Catch",
+  "category": "Arcade",
+  "lucideIcon": "package",
+  "description": "One player aims a ramp and the other moves a catcher without access to ramp inputs.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "physics", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}

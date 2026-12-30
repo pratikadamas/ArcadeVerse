@@ -1,0 +1,186 @@
+:root {
+  --bg: #181c22;
+  --surface: #232832;
+  --room: #2d3442;
+  --text: #eef2f6;
+  --muted: #9faab8;
+  --accent: #5ab1d6;
+  --amber: #f0ae46;
+  --danger: #e26b6b;
+  --success: #52c97f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hud-bar, .status-bar, .log-card {
+  background: var(--surface);
+  border: 1px solid #3c4557;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.hud-bar, .status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .icon { width: 24px; height: 24px; color: var(--accent); }
+.brand h1 { margin: 0; font-size: 1.08rem; }
+.subtitle { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+.hud-stats, .hud-actions, .status-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #2f3645;
+  border: 1px solid #485368;
+  font-size: 0.82rem;
+}
+
+.btn {
+  border: 1px solid #4d586e;
+  background: #2f3645;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.btn:hover { background: #3b4457; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.small { padding: 5px 9px; font-size: 0.78rem; }
+.btn.ghost { background: transparent; }
+.btn.primary { background: var(--accent); color: #102029; border-color: var(--accent); }
+.btn.success { background: var(--success); color: #102418; border-color: var(--success); }
+
+.museum-wrap { display: flex; flex-direction: column; gap: 14px; }
+.status-bar p { margin: 0; font-size: 0.88rem; }
+
+.gallery-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.room-tile {
+  min-height: 112px;
+  border-radius: 12px;
+  border: 2px solid #465166;
+  background: var(--room);
+  color: var(--text);
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.room-tile:hover { border-color: var(--accent); }
+.room-tile.on-route { border-color: var(--accent); background: #263847; }
+.room-tile.correct { border-color: var(--success); background: #213c2f; }
+.room-tile.out-of-seq { border-color: var(--amber); background: #42331b; }
+.room-tile.wrong { border-color: var(--danger); background: #422426; }
+
+.room-step {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(12, 16, 22, 0.72);
+  color: #fff;
+}
+
+.room-name { font-size: 0.92rem; }
+.room-index { font-size: 0.72rem; color: var(--muted); }
+
+.log-card h2 {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.route-log {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.log-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #2f3645;
+  border: 1px solid #4a566b;
+}
+
+.log-chip.correct { border-color: var(--success); color: var(--success); }
+.log-chip.out-of-seq { border-color: var(--amber); color: var(--amber); }
+.log-chip.wrong { border-color: var(--danger); color: var(--danger); }
+
+.hint { margin: 10px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid #4d586e;
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 440px;
+  width: 100%;
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.modal-header h2 { margin: 0; }
+.hidden { display: none !important; }
+
+@media (max-width: 640px) {
+  .room-tile { min-height: 92px; padding: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media (forced-colors: active) {
+  .room-tile, .btn, .log-chip { border-color: ButtonText; }
+}

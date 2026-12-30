@@ -33,3 +33,32 @@ body { background: var(--bg); color: var(--text); font-family: system-ui, sans-s
 .modal-body { font-size: 0.92rem; line-height: 1.55; color: var(--muted); display: flex; flex-direction: column; gap: 10px; }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+/* ---- Session UX: overlays, legend, focus and motion ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.btn:focus-visible, input[type="range"]:focus-visible, #clock-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#clock-canvas:focus { outline: none; }
+.btn.icon-btn { display: inline-flex; align-items: center; gap: 6px; }
+.btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.actions { flex-wrap: wrap; }
+.modal { z-index: 50; overflow-y: auto; }
+.modal-box { max-height: 100%; overflow-y: auto; }
+.modal-head { gap: 12px; }
+.modal-body h3 { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.stats-line { font-family: monospace; font-size: 0.74rem; color: var(--muted); }
+.modal-body .legend-list { list-style: none; padding-left: 0; gap: 4px; }
+.legend-list li { display: flex; align-items: baseline; gap: 6px; padding: 3px 6px; border: 1px solid transparent; border-radius: 6px; font-size: 0.85rem; }
+.legend-list li > span { margin-left: auto; padding-left: 10px; text-align: right; }
+.legend-list li > span.wide { margin-left: 0; padding-left: 0; text-align: left; }
+.legend-list li.lit { border-color: var(--accent); background: rgba(245, 158, 11, 0.12); }
+kbd { display: inline-block; min-width: 22px; padding: 1px 6px; font-family: monospace; font-size: 0.74rem; text-align: center; color: var(--text); background: #12100e; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; }
+@media (max-width: 640px) {
+  .app { padding: 8px; gap: 10px; }
+  .hud { flex-wrap: wrap; gap: 10px 14px; width: 100%; }
+  .actions { width: 100%; }
+  .modal-head { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

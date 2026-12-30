@@ -1,0 +1,14 @@
+{
+  "title": "Studio Cable Duo",
+  "category": "Puzzle",
+  "lucideIcon": "cable",
+  "description": "Two players connect cable ends on separate sides of one patch panel, cooperating through matching labels.",
+  "author": "Pratik",
+  "github": "pratikadamas",
+  "role": "Arcade Developer",
+  "tags": ["NSOC26", "coop", "audio", "two-player"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-29"
+}

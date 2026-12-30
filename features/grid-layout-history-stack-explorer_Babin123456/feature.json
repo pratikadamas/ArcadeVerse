@@ -1,0 +1,14 @@
+{
+  "name": "Grid Layout History Stack Explorer",
+  "slug": "grid-layout-history-stack-explorer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Grid Layout History Stack Explorer.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

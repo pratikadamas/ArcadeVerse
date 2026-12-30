@@ -21,10 +21,14 @@
         <div class="stat"><span>Grade</span><strong id="grade-label">1 / 10</strong></div>
         <div class="stat"><span>Gloss</span><strong id="gloss-val">75 GU</strong></div>
         <div class="stat"><span>Web Tension</span><strong id="tens-val">OK</strong></div>
+        <div class="stat"><span>Score</span><strong id="score-val">0</strong></div>
+        <div class="stat"><span>Run Time</span><strong id="time-val">0:00</strong></div>
       </div>
       <div class="actions">
-        <button id="btn-help" class="btn secondary">How to Play</button>
-        <button id="btn-reset" class="btn secondary">Reset</button>
+        <button id="btn-pause" class="btn secondary" aria-keyshortcuts="P Escape">Pause</button>
+        <button id="btn-mute" class="btn secondary" aria-pressed="false" aria-keyshortcuts="M">Sound: On</button>
+        <button id="btn-help" class="btn secondary" aria-keyshortcuts="H">How to Play</button>
+        <button id="btn-reset" class="btn secondary" aria-keyshortcuts="R">Restart</button>
       </div>
     </header>
 
@@ -53,10 +57,23 @@
     </main>
   </div>
 
-  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="session-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="session-title" aria-describedby="session-text">
+    <div class="modal-box">
+      <h2 id="session-title">Calender Roll</h2>
+      <p id="session-text" class="modal-lead"></p>
+      <dl id="session-stats" class="stat-list"></dl>
+      <div class="modal-actions">
+        <button id="btn-session-primary" class="btn primary">Start Run</button>
+        <button id="btn-session-help" class="btn secondary">How to Play</button>
+        <button id="btn-session-restart" class="btn secondary" hidden>Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="modal-box">
       <div class="modal-head">
-        <h2>How to Play — Calender Roll</h2>
+        <h2 id="help-title">How to Play - Calender Roll</h2>
         <button id="btn-close-help" class="btn secondary">Close</button>
       </div>
       <div class="modal-body">
@@ -66,6 +83,20 @@
           <li><strong>Crown Camber:</strong> Equalizes cross-web thickness between center and edges.</li>
           <li><strong>Dancer Tension:</strong> Keep below 88% to prevent web breaks!</li>
         </ul>
+        <table class="legend">
+          <caption>Controls legend</caption>
+          <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Pointer</th><th scope="col">Touch</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Adjust a slider</th><td>Arrow keys</td><td>Drag the thumb</td><td>Drag the thumb</td></tr>
+            <tr><th scope="row">Verify the sheet</th><td>Enter or Space</td><td>Click the button</td><td>Tap the button</td></tr>
+            <tr><th scope="row">Pause or resume</th><td>P or Escape</td><td>Pause button</td><td>Pause button</td></tr>
+            <tr><th scope="row">Restart the run</th><td>R</td><td>Restart button</td><td>Restart button</td></tr>
+            <tr><th scope="row">Sound on or off</th><td>M</td><td>Sound button</td><td>Sound button</td></tr>
+            <tr><th scope="row">Open this help</th><td>H or ?</td><td>How to Play</td><td>How to Play</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Scoring:</strong> each grade passed scores 100 points plus 5 for every second left under a 30 second budget for that grade. Time only counts while the run is live. The run ends after grade 10, and your best score, best grade, first-try streak and sound setting are remembered on this device.</p>
+        <p>The run pauses automatically when you switch tabs or the window loses focus.</p>
       </div>
     </div>
   </div>

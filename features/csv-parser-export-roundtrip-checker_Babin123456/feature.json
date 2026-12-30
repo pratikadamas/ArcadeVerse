@@ -1,0 +1,14 @@
+{
+  "name": "CSV Parser Export Roundtrip Checker",
+  "slug": "csv-parser-export-roundtrip-checker",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for CSV Parser Export Roundtrip Checker.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

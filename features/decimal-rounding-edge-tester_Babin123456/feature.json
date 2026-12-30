@@ -1,0 +1,14 @@
+{
+  "name": "Decimal Rounding Edge Tester",
+  "slug": "decimal-rounding-edge-tester",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Decimal Rounding Edge Tester.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

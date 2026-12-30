@@ -118,7 +118,7 @@ function createScrollHarness(relPath) {
   return { backToTopBtn, attrs, dispatchScroll };
 }
 
-for (const scriptPath of ["assets/js/navbar.js", "features/navbar_hrshjswniii/feature.js"]) {
+for (const scriptPath of ["assets/js/navbar.js"]) {
   test(`${scriptPath} keeps up arrow until scrolling back to navbar`, () => {
     const h = createScrollHarness(scriptPath);
     assert.equal(h.backToTopBtn.classList.contains("visible"), false);

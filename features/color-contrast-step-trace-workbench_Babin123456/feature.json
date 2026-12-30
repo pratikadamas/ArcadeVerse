@@ -1,0 +1,14 @@
+{
+  "name": "Color Contrast Step Trace Workbench",
+  "slug": "color-contrast-step-trace-workbench",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Color Contrast Step Trace Workbench.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

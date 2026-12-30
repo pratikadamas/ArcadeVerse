@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chalk Scribble Mirror</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+          <line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+          <path d="M7 9 L9 12 L7 15" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M17 9 L15 12 L17 15" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div>
+          <h1>Chalk Scribble Mirror</h1>
+          <p class="subtitle">Remember the marks, sketch them mirrored</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Board</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives">3</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Phase</span>
+          <strong id="hud-phase">Memorize</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="chalkboard" aria-label="Chalkboard grid">
+        <div class="board-header">
+          <span id="phase-prompt" class="phase-prompt">Study the chalk marks and their sequence...</span>
+          <span id="timer-readout" class="timer-readout">3.5s</span>
+        </div>
+
+        <div id="chalk-grid" class="chalk-grid"></div>
+
+        <div class="board-footer">
+          <span id="mirror-hint" class="mirror-hint">Axis: Left column mirrors to Right column</span>
+          <span id="step-readout" class="step-readout">Step 0 / 0</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Chalk Scribble Mirror</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Memorize the numbered chalk marks on the slate board before it flips horizontally.</p>
+        <ul>
+          <li><strong>Horizontal Mirror:</strong> When the board flips, every mark in column <code>1</code> moves to column <code>4</code>, column <code>2</code> moves to column <code>3</code>, and vice versa.</li>
+          <li><strong>Sketch in Order:</strong> Click the mirrored cell in exact sequence (<code>#1</code>, <code>#2</code>, ...) or use <code>Arrow Keys</code> + <code>Enter</code> / <code>Space</code>.</li>
+          <li><strong>Progression:</strong> Clear each board to advance to longer chalk sequences.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

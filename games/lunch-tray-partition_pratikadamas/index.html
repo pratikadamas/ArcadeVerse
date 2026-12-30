@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunch Tray Partition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+          <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.5" />
+          <line x1="12" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <div>
+          <h1>Lunch Tray Partition</h1>
+          <p class="subtitle">Rebuild exact portions in irregular compartments</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Tray</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives">3</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Phase</span>
+          <strong id="hud-phase">Memorize</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="tray-board" aria-label="Lunch tray compartments">
+        <div class="board-header">
+          <span id="phase-prompt" class="phase-prompt">Memorize the meal portions in each compartment...</span>
+          <span id="timer-readout" class="timer-readout">3.5s</span>
+        </div>
+        <div id="tray-grid" class="tray-grid"></div>
+        <div class="board-footer">
+          <span id="feedback-text" class="feedback-text" aria-live="polite"></span>
+          <button id="btn-serve" type="button" class="btn btn-serve" disabled>Serve Tray (Enter)</button>
+        </div>
+      </section>
+
+      <section class="pantry-panel" aria-label="Meal portions">
+        <div class="pantry-header">
+          <h2>Meal Portions</h2>
+          <span class="pantry-hint">Select a compartment, then click a portion or press 1-5</span>
+        </div>
+        <div id="portion-list" class="portion-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Lunch Tray Partition</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Study the meal portions placed inside each irregular lunch tray compartment before they are cleared.</p>
+        <ul>
+          <li><strong>Select Compartment:</strong> Click any tray section or use <code>ArrowLeft</code> / <code>ArrowRight</code> to move the active selection.</li>
+          <li><strong>Assign Portion:</strong> Click a meal portion or press keys <code>1</code> through <code>5</code> to place it into the active compartment.</li>
+          <li><strong>Exact Placement Matters:</strong> Swapping two portions between compartments will be flagged as a mismatch even if the total counts match.</li>
+          <li><strong>Serve:</strong> Press <strong>Serve Tray</strong> or <code>Enter</code> once all compartments are filled.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Time Label Locale Cards",
+  "slug": "time-label-locale-cards",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Time Label Locale Cards.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

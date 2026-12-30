@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Cable Duo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scd-shell">
+    <header class="scd-hud">
+      <div class="scd-brand">
+        <svg class="scd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1"></path>
+          <path d="M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9"></path>
+        </svg>
+        <h1>Studio Cable Duo</h1>
+      </div>
+      <div class="scd-stats">
+        <div class="scd-stat"><span>Score</span><strong id="scd-score">0</strong></div>
+        <div class="scd-stat"><span>Level</span><strong id="scd-level">1</strong></div>
+        <div class="scd-stat"><span>Patched</span><strong id="scd-patched">0/5</strong></div>
+        <div class="scd-stat"><span>Lives</span><strong id="scd-lives">3</strong></div>
+      </div>
+      <div class="scd-actions">
+        <button type="button" id="scd-pause-btn" class="scd-btn">Pause</button>
+        <button type="button" id="scd-restart-btn" class="scd-btn">Restart</button>
+        <button type="button" id="scd-help-btn" class="scd-btn">How to Play</button>
+      </div>
+    </header>
+
+    <main class="scd-stage-wrap">
+      <canvas id="scd-canvas" width="760" height="420" aria-label="Studio Cable Duo patch panel"></canvas>
+      <div class="scd-legend">
+        <span>P1 Left Jacks: <kbd>W</kbd>/<kbd>S</kbd> + <kbd>Space</kbd> Plug/Swap</span>
+        <span>P2 Right Jacks: <kbd>Up</kbd>/<kbd>Down</kbd> + <kbd>Enter</kbd> Plug/Swap</span>
+      </div>
+    </main>
+
+    <div id="scd-modal" class="scd-modal" role="dialog" aria-modal="true" aria-labelledby="scd-modal-title" hidden>
+      <div class="scd-modal-card">
+        <h2 id="scd-modal-title">How to Play</h2>
+        <p>Two studio engineers patch matching input/output jacks across a shared analog patchbay.</p>
+        <ul>
+          <li><strong>Player 1 (Left Bay):</strong> <kbd>W</kbd> / <kbd>S</kbd> to select a jack, <kbd>Space</kbd> to plug or swap your cable end.</li>
+          <li><strong>Player 2 (Right Bay):</strong> <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> to select a jack, <kbd>Enter</kbd> to plug or swap your cable end.</li>
+          <li><strong>Clean Patching:</strong> Swapping a waiting cable end cleanly moves your plug without leaving any ghost connection.</li>
+        </ul>
+        <button type="button" id="scd-close-help" class="scd-btn scd-btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

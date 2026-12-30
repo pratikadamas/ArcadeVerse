@@ -38,8 +38,8 @@
     </header>
 
     <main class="bb-stage">
-      <canvas id="bb-canvas" width="900" height="520"></canvas>
-      <div id="bb-banner" class="bb-banner hidden"></div>
+      <canvas id="bb-canvas" width="900" height="520" role="img" aria-label="Harbor chart. Steer the rescue cutter with WASD or arrow keys, or hold a pointer on the sea to thrust toward it."></canvas>
+      <div id="bb-banner" class="bb-banner hidden" role="status" aria-live="polite"></div>
     </main>
   </div>
 
@@ -52,7 +52,7 @@
       <div class="bb-modal-body">
         <p>Pilot the rescue cutter across ocean currents to hook stranded buoys and tow them into the green harbor mooring zone.</p>
         <ul>
-          <li><strong>Steer &amp; Thrust:</strong> <code>WASD</code> or <code>Arrow Keys</code>.</li>
+          <li><strong>Steer &amp; Thrust:</strong> <code>WASD</code> or <code>Arrow Keys</code>, or press and hold on the sea to thrust toward the pointer.</li>
           <li><strong>Tow Rope:</strong> Approach a yellow buoy to automatically attach the spring tow-line.</li>
           <li><strong>Shoals:</strong> Avoid dark rocky shoals or your hull integrity will drop.</li>
         </ul>

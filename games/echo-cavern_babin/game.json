@@ -2,7 +2,7 @@
   "id": "echo-cavern_your-name",
   "name": "Echo Cavern",
   "description": "Blind echolocation stealth and acoustic pulse maze navigator.",
-  "category": "stealth",
+  "category": "Arcade",
   "version": "1.0.0",
   "author": "Babin Bid",
   "controls": {

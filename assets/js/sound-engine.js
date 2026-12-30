@@ -197,6 +197,7 @@
      * Updates all sound toggle controls across the DOM (desktop navbar, mobile drawer, game modal)
      */
     updateUI() {
+      if (typeof document === 'undefined') return;
       // 1. Desktop Navbar Toggle Button
       const navBtn = document.getElementById('global-sound-toggle-btn');
       if (navBtn) {
@@ -292,6 +293,7 @@
      * Until then a small banner in the modal asks the player to click or press a key.
      */
     bindAudioUnlock() {
+      if (typeof window === 'undefined') return;
       this._onGesture = (e) => {
         if (e.type === 'keydown' && ['Escape', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(e.key)) return;
         this.unlock();
@@ -338,6 +340,7 @@
     },
 
     armUnlockListeners() {
+      if (typeof document === 'undefined') return;
       this._gestureEvents.forEach((evt) => {
         document.addEventListener(evt, this._onGesture, { capture: true, passive: true });
       });
@@ -502,12 +505,16 @@
     },
 
     bindWindowMessages() {
-      // Allow embedded games to query current master volume on startup
+      if (typeof window === 'undefined') return;
+      // Allow embedded games to query current master volume on startup (origin + source verified, #6422)
       window.addEventListener('message', (e) => {
-        if (!e.data || typeof e.data !== 'object') return;
-        if (e.data.type === 'ARCADEVERSE_REQUEST_AUDIO_CONFIG') {
-          this.broadcastAudioConfig();
-        }
+        if (!e || !e.data || typeof e.data !== 'object') return;
+        if (e.data.type !== 'ARCADEVERSE_REQUEST_AUDIO_CONFIG') return;
+        const hostOrigin = (window.location && window.location.origin) ? String(window.location.origin) : '';
+        if (hostOrigin && hostOrigin !== 'null' && e.origin !== hostOrigin) return;
+        const gameIframe = document.getElementById('game-iframe');
+        if (!gameIframe || !gameIframe.contentWindow || e.source !== gameIframe.contentWindow) return;
+        this.broadcastAudioConfig();
       });
     },
 
@@ -614,6 +621,7 @@
     },
 
     renderControls() {
+      if (typeof document === 'undefined') return;
       // 1. Desktop Navbar Toggle Button
       const container = document.querySelector('.nav-actions');
       if (container && !document.getElementById('global-sound-toggle-btn')) {
@@ -684,6 +692,7 @@
     },
 
     bindDOMSounds() {
+      if (typeof document === 'undefined') return;
       let lastHoverTarget = null;
       let lastHoverTime = 0;
 
@@ -719,8 +728,15 @@
     }
   };
 
-  window.SoundEngine = SoundEngine;
-  document.addEventListener('DOMContentLoaded', () => SoundEngine.init());
+  if (typeof window !== 'undefined') {
+    window.SoundEngine = SoundEngine;
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => SoundEngine.init());
+  }
+  if (typeof module === 'object' && module.exports) {
+    module.exports = SoundEngine;
+  }
 })();
 
 /* Issue #4386: AudioContext Lifecycle Suspend & ARCADEVERSE_TEARDOWN Cleanup */

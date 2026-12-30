@@ -1,0 +1,14 @@
+{
+  "name": "Change Vs Level Board",
+  "slug": "change-vs-level-board",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Change Vs Level Board.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Color Contrast Preset Comparison Matrix",
+  "slug": "color-contrast-preset-comparison-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for Color Contrast Preset Comparison Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Window Sticker Sequence</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+          <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+          <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <div>
+          <h1>Window Sticker Sequence</h1>
+          <p class="subtitle">Memorize the order, ignore the color shift</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Round</span>
+          <strong id="hud-round">1</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives">3</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Phase</span>
+          <strong id="hud-phase">Memorize</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-grayscale" type="button" class="btn btn-ghost" aria-pressed="false">Grayscale</button>
+        <button id="btn-how" type="button" class="btn btn-ghost">How to Play</button>
+        <button id="btn-pause" type="button" class="btn btn-secondary">Pause</button>
+        <button id="btn-restart" type="button" class="btn btn-primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <section class="window-frame" aria-label="Window sticker slots">
+        <div class="window-header">
+          <span id="phase-prompt" class="phase-prompt">Study the sticker shapes and order...</span>
+          <span id="timer-readout" class="timer-readout">3.0s</span>
+        </div>
+        <div id="window-slots" class="window-slots"></div>
+      </section>
+
+      <section class="tray-panel" aria-label="Sticker tray">
+        <div class="tray-header">
+          <h2>Sticker Tray</h2>
+          <span class="tray-hint">Click a sticker or press keys 1-6</span>
+        </div>
+        <div id="sticker-tray" class="sticker-tray"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="how-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="how-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-title">How to Play Window Sticker Sequence</h2>
+        <button id="btn-close-how" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Memorize the sequence of window stickers shown on the glass panes before they clear.</p>
+        <ul>
+          <li><strong>Watch the Shapes:</strong> During the Memorize phase, note each sticker's distinct geometric shape and slot order.</li>
+          <li><strong>Ignore Color Drift:</strong> During the Place phase, sticker colors slowly shift. Rely on shape and order (testable anytime with the <strong>Grayscale</strong> button).</li>
+          <li><strong>Controls:</strong> Click any sticker in the tray or press keys <code>1</code> through <code>6</code> to place it into the next open window slot.</li>
+          <li><strong>Scoring:</strong> Complete rounds without mistakes to build your score and unlock longer sequences.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

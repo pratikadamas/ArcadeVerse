@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Container Code: The Abbreviation Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-frame">
+    <!-- Top Header Bar -->
+    <header id="top-bar" class="top-bar">
+      <div class="brand-group">
+        <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16.5 9.4 7.55 4.24"></path>
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.29 7 12 12 20.71 7"></polyline>
+          <line x1="12" y1="22" x2="12" y2="12"></line>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">CONTAINER CODE</span>
+          <span id="hud-level-title" class="brand-sub">Level 1: Receiving Bay</span>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-pill">
+          <span class="metric-lbl">LEVEL</span>
+          <strong id="hud-level">1/10</strong>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-lbl">ASSIGNED</span>
+          <strong id="hud-assigned">0/4</strong>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-lbl">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button id="btn-how-hud" class="ctrl-btn" type="button" title="How to Play">HOW TO PLAY</button>
+        <button id="btn-restart-hud" class="ctrl-btn" type="button" title="Restart Level (R)">RESTART</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (Esc)">
+          <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Puzzle Workspace -->
+    <main id="puzzle-workspace" class="workspace hidden">
+      <!-- Left / Center: Container Grid Board -->
+      <section class="board-section" aria-label="Warehouse Container Grid">
+        <div class="board-header">
+          <span class="section-label">WAREHOUSE BAY (ADJACENT CONTAINERS ARE NEIGHBORS)</span>
+          <span id="board-status-badge" class="status-badge">SELECT A CONTAINER</span>
+        </div>
+        <div id="container-grid" class="container-grid" role="grid"></div>
+      </section>
+
+      <!-- Right / Bottom: Inspector & Abbreviation Choices -->
+      <aside class="inspector-panel" aria-label="Container Inspector">
+        <div class="inspector-card">
+          <div class="inspector-head">
+            <span class="section-label">SELECTED CONTAINER</span>
+            <span id="insp-capacity" class="cap-badge">MAX: -- CHARS</span>
+          </div>
+          <h2 id="insp-label" class="insp-label">Click a container</h2>
+          <p id="insp-neighbors" class="insp-neighbors">Neighbors: --</p>
+
+          <div class="current-code-row">
+            <span class="code-lbl">ASSIGNED CODE:</span>
+            <strong id="insp-assigned" class="assigned-code">NONE</strong>
+          </div>
+
+          <div class="choices-section">
+            <div class="section-label">ALLOWED ABBREVIATIONS (ORDERED LETTERS)</div>
+            <div id="choices-grid" class="choices-grid"></div>
+          </div>
+
+          <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+            Select any container on the grid to view its abbreviation choices.
+          </div>
+
+          <div class="inspector-actions">
+            <button id="btn-clear-slot" class="btn btn-secondary" type="button">CLEAR SLOT</button>
+            <button id="btn-submit" class="btn btn-primary" type="button">CHECK ANSWERS</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- MAIN MENU OVERLAY -->
+    <div id="screen-menu" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="modal-card">
+        <div class="menu-tag">LOGISTICS &amp; VOCABULARY PUZZLE</div>
+        <h1 id="menu-title" class="menu-title">CONTAINER CODE</h1>
+        <p class="menu-subtitle">The Abbreviation Puzzle. Shorten cargo labels to fit container capacities without colliding with neighboring containers.</p>
+
+        <div class="progress-summary">
+          <div class="prog-item"><span>LEVELS CLEARED</span><strong id="menu-cleared">0 / 10</strong></div>
+          <div class="prog-item"><span>BEST SCORE</span><strong id="menu-best-score">0</strong></div>
+        </div>
+
+        <div class="level-picker">
+          <div class="section-label">SELECT LEVEL</div>
+          <div id="level-picker-grid" class="level-picker-grid"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-play" class="btn btn-primary" type="button">PLAY LEVEL</button>
+          <button id="btn-how-menu" class="btn btn-secondary" type="button">HOW TO PLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY OVERLAY -->
+    <div id="screen-how" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card wide-modal">
+        <div class="modal-header">
+          <h2 id="how-title">HOW TO PLAY &amp; RULES</h2>
+          <button id="btn-close-how" class="icon-btn" type="button" aria-label="Close">
+            <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="rules-grid">
+            <div class="rule-card">
+              <h3>1. Abbreviation Rules</h3>
+              <p>Each abbreviation must use letters from the container's full label in their original order, contain at least 2 characters, and not exceed the container's character capacity.</p>
+            </div>
+            <div class="rule-card">
+              <h3>2. Neighbor Conflict Rule</h3>
+              <p>Orthogonally adjacent containers (up, down, left, right) are neighbors. Two neighboring containers cannot share the same abbreviation.</p>
+            </div>
+            <div class="rule-card highlight-rule">
+              <h3>Example: Why Legal Codes Conflict</h3>
+              <p><strong>Container A:</strong> Copper Wire (Cap 2) -> <strong>CW</strong> is valid.<br>
+              <strong>Container B (Neighbor):</strong> Copper Wash (Cap 2) -> <strong>CW</strong> is individually valid, but conflicts with Neighbor A! Choose <strong>CS</strong> or <strong>CA</strong> instead.</p>
+            </div>
+            <div class="rule-card">
+              <h3>3. Keyboard Controls</h3>
+              <p><strong>Arrow Keys:</strong> Move between containers.<br>
+              <strong>Enter:</strong> Select container or confirm.<br>
+              <strong>R:</strong> Restart current level.<br>
+              <strong>Escape:</strong> Pause or close panel.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-back-how" class="btn btn-primary" type="button">UNDERSTOOD</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="screen-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card compact-modal">
+        <h2 id="pause-title" class="modal-heading">SHIFT PAUSED</h2>
+        <p class="menu-subtitle">The cargo bay is on standby.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">RESTART LEVEL (R)</button>
+          <button id="btn-menu-pause" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE / FINAL VICTORY OVERLAY -->
+    <div id="screen-complete" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="comp-title">
+      <div class="modal-card compact-modal">
+        <div id="comp-badge" class="menu-tag">BAY CLEARED</div>
+        <h2 id="comp-title" class="modal-heading">LEVEL COMPLETE!</h2>
+        <p id="comp-sub" class="menu-subtitle">All containers labeled with zero conflicts.</p>
+        <div class="progress-summary">
+          <div class="prog-item"><span>LEVEL SCORE</span><strong id="comp-level-score">0</strong></div>
+          <div class="prog-item"><span>TOTAL SCORE</span><strong id="comp-total-score">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL</button>
+          <button id="btn-menu-complete" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

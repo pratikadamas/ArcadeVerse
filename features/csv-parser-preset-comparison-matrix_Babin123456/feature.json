@@ -1,0 +1,14 @@
+{
+  "name": "CSV Parser Preset Comparison Matrix",
+  "slug": "csv-parser-preset-comparison-matrix",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "description": "Interactive lab for CSV Parser Preset Comparison Matrix.",
+  "version": "1.0.0",
+  "category": "lab",
+  "tags": [
+    "NSOC26",
+    "lab",
+    "interactive"
+  ]
+}

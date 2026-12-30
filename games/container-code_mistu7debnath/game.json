@@ -1,0 +1,17 @@
+{
+  "title": "Container Code: The Abbreviation Puzzle",
+  "category": "Puzzle",
+  "lucideIcon": "package",
+  "description": "Assign valid label abbreviations to cargo containers while matching character capacities and avoiding neighbor code conflicts.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "Puzzle",
+    "Logic",
+    "Word",
+    "Strategy",
+    "Warehouse",
+    "NSOC26"
+  ]
+}

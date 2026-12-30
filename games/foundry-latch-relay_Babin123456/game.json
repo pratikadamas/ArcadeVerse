@@ -1,0 +1,19 @@
+{
+  "title": "Foundry Latch Relay",
+  "category": "puzzle",
+  "lucideIcon": "layers",
+  "description": "> Align hinged latch gates so each courier signal reaches its matching bay before the shift timer runs out.",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "role": "Arcade Developer",
+  "tags": [
+    "NSOC26",
+    "puzzle",
+    "strategy",
+    "logic"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-28"
+}
