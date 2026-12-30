@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atoll Cable Splice | ArcadeVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Atoll Cable Splice">
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="hud-badge">Puzzle</span>
+        <h1>Atoll Cable Splice</h1>
+      </div>
+      <div class="hud-stats">
+        <div class="stat"><span class="label">Score</span><strong id="hud-score">0</strong></div>
+        <div class="stat"><span class="label">Best</span><strong id="hud-best">0</strong></div>
+        <div class="stat"><span class="label">Wave</span><strong id="hud-level">1</strong></div>
+        <div class="stat"><span class="label">Lives</span><strong id="hud-lives">3</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-pause" type="button" class="btn-ghost" aria-label="Pause or resume">Pause</button>
+        <button id="btn-restart" type="button" class="btn-ghost" aria-label="Restart game">Restart</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <canvas id="game-canvas" width="900" height="540" aria-label="Atoll Cable Splice playfield"></canvas>
+
+      <div id="overlay-start" class="overlay active" role="dialog" aria-modal="true">
+        <div class="overlay-card">
+          <span class="overlay-pill">NSOC 2026</span>
+          <h2>Atoll Cable Splice</h2>
+          <p>Align braided steel strands inside sleeve dies to restore overhead haul tension. Set in the atoll sector with escalating shifts and procedural hazards.</p>
+          <ul class="controls-list">
+            <li><kbd>A/D</kbd> or <kbd>&larr;/&rarr;</kbd> Move / Steer</li>
+            <li><kbd>W/S</kbd> or <kbd>&uarr;/&darr;</kbd> Adjust / Aim</li>
+            <li><kbd>Space</kbd> or Click Action / Pulse</li>
+            <li><kbd>P</kbd> Pause &nbsp; <kbd>R</kbd> Restart</li>
+          </ul>
+          <button id="btn-start" type="button" class="btn-primary">Start Game</button>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="overlay-card">
+          <h2>Paused</h2>
+          <p>Take a breather. Your progress in this run is preserved.</p>
+          <div class="btn-row">
+            <button id="btn-resume" type="button" class="btn-primary">Resume</button>
+            <button id="btn-pause-restart" type="button" class="btn-ghost">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-gameover" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="overlay-card">
+          <span class="overlay-pill danger">Run Complete</span>
+          <h2>Game Over</h2>
+          <p>Final Score: <strong id="final-score">0</strong> &middot; Best: <strong id="final-best">0</strong> &middot; Wave: <strong id="final-level">1</strong></p>
+          <button id="btn-retry" type="button" class="btn-primary">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="touch-bar" aria-label="Touch controls">
+      <button type="button" class="touch-btn" data-dir="left">&larr;</button>
+      <button type="button" class="touch-btn" data-dir="up">&uarr;</button>
+      <button type="button" class="touch-btn accent" data-dir="action">ACT</button>
+      <button type="button" class="touch-btn" data-dir="down">&darr;</button>
+      <button type="button" class="touch-btn" data-dir="right">&rarr;</button>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
