@@ -3,12 +3,6 @@
  * Handles live games catalog, in-app modal launcher, and category/search filtering
  */
 
-if (!window.PWACachePrewarmer && !document.querySelector('script[data-pwa-cache-prewarmer]')) {
-  const prewarmerScript = document.createElement("script");
-  prewarmerScript.src = new URL("assets/js/pwa-cache-prewarmer.js", document.baseURI).href;
-  prewarmerScript.dataset.pwaCachePrewarmer = "true";
-  document.head.appendChild(prewarmerScript);
-}
 
 document.addEventListener("DOMContentLoaded", () => {
   // Ensure viewport has viewport-fit=cover for safe-area insets on mobile
@@ -1511,43 +1505,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Virtualized Game Card Grid Instance (#1366)
   let catalogVirtualGrid = null;
 
-  // --- play counts: start ---
-  const PLAY_COUNTS_KEY = "arcadeverse_play_counts";
-
-  function getPlayCounts() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(PLAY_COUNTS_KEY));
-      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
-      return Object.fromEntries(Object.entries(saved).filter(([, n]) => Number.isInteger(n) && n > 0));
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function playsBadgeMarkup(count) {
-    if (!count) return "";
-    const label = count === 1 ? "Played 1 time" : `Played ${count} times`;
-    return `<span class="game-plays-badge" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>${count}</span>`;
-  }
-
-  function recordPlayCount(gameId) {
-    const counts = getPlayCounts();
-    counts[gameId] = (counts[gameId] || 0) + 1;
-    try {
-      localStorage.setItem(PLAY_COUNTS_KEY, JSON.stringify(counts));
-    } catch (_) {
-      return;
-    }
-    document.querySelectorAll(".game-card[data-game-id]").forEach((card) => {
-      if (card.getAttribute("data-game-id") !== String(gameId)) return;
-      const preview = card.querySelector(".game-card-preview");
-      if (!preview) return;
-      preview.querySelector(".game-plays-badge")?.remove();
-      preview.insertAdjacentHTML("beforeend", playsBadgeMarkup(counts[gameId]));
-    });
-  }
-  // --- play counts: end ---
-
   /**
    * Factory to build a single interactive game card DOM element
    * Used by both standard rendering and Windowed Grid Virtualization
@@ -1576,7 +1533,6 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       compareChecked = selectedCompareGameIds.has(game.id);
     } catch (_) {}
-    const playsBadgeHtml = playsBadgeMarkup(getPlayCounts()[game.id]);
     const actionText = `Play Now ${renderSafeIcon("play", "btn-play-icon")}`;
 
     const userRating = (window.GameRatings && window.GameRatings.ratings[game.id]) || null;
@@ -1615,7 +1571,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </svg>
               </button>
             </div>
-            <div class="game-icon">${iconHtml}</div>${playsBadgeHtml}
+            <div class="game-icon">${iconHtml}</div>
           </div>
           <div class="game-card-body">
             <h3 class="game-card-title">${safeTitle}${halloweenTitleBadge}</h3>
@@ -1875,7 +1831,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Apply Sorting
-    const playCounts = currentSort === "popularity" ? getPlayCounts() : {};
     filtered.sort((a, b) => {
       if (currentSort === "az") {
         return a.title.localeCompare(b.title);
@@ -1904,9 +1859,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (diffB !== diffA) return diffB - diffA;
         return a.title.localeCompare(b.title);
       } else {
-        // "popularity": most played first, ties keep the featured order
-        const plays = (playCounts[b.id] || 0) - (playCounts[a.id] || 0);
-        if (plays !== 0) return plays;
         // "featured": featured items first, then by rating / title
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
@@ -2233,9 +2185,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (window.lucide) {
       lucide.createIcons();
-    }
-    if (window.PWACachePrewarmer && typeof window.PWACachePrewarmer.refreshBadges === "function") {
-      window.PWACachePrewarmer.refreshBadges();
     }
   }
 
@@ -3027,7 +2976,6 @@ document.addEventListener("DOMContentLoaded", () => {
     activeGame = game;
     createPauseBannerVeil();
     loadScratchpadGame(game);
-    recordPlayCount(game.id);
     isGameSessionActive = true;
     isGameActive = false;
     gameSessionStartTime = Date.now();
@@ -7009,56 +6957,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================
-  // DAILY GAME LOGIN STREAK CALENDAR & XP MULTIPLIER (#659)
-  // Calculates consecutive day UTC streak, tracks av_current_streak_days
-  // ========================================================
-  function initDailyStreakTracker() {
-    const todayUTC = new Date().toISOString().slice(0, 10);
-    const lastPlayed = localStorage.getItem("av_last_played_date");
-    let streakDays = parseInt(localStorage.getItem("av_current_streak_days") || "0", 10);
-
-    if (lastPlayed) {
-      const lastDate = new Date(lastPlayed);
-      const currDate = new Date(todayUTC);
-      const diffDays = Math.round((currDate - lastDate) / (1000 * 60 * 60 * 24));
-
-      if (diffDays === 1) {
-        streakDays += 1;
-        localStorage.setItem("av_current_streak_days", String(streakDays));
-        localStorage.setItem("av_last_played_date", todayUTC);
-      } else if (diffDays > 1) {
-        // Skipped > 48h -> Reset streak cleanly to 1
-        streakDays = 1;
-        localStorage.setItem("av_current_streak_days", "1");
-        localStorage.setItem("av_last_played_date", todayUTC);
-      }
-    } else {
-      streakDays = 1;
-      localStorage.setItem("av_current_streak_days", "1");
-      localStorage.setItem("av_last_played_date", todayUTC);
-    }
-
-    // Render streak widget in navigation header
-    const navActions = document.querySelector(".nav-actions");
-    if (navActions && !document.getElementById("av-daily-streak-btn")) {
-      const streakBtn = document.createElement("button");
-      streakBtn.id = "av-daily-streak-btn";
-      streakBtn.type = "button";
-      streakBtn.className = "nav-streak-pill";
-      streakBtn.title = "Daily Game Streak & XP Multiplier";
-      streakBtn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-        <span>${streakDays} Day${streakDays === 1 ? '' : 's'}</span>
-      `;
-      navActions.insertBefore(streakBtn, navActions.firstChild);
-    }
-  }
-
-
-  // ========================================================
   // KONAMI CODE EASTER EGG & RETRO CONFETTI ENGINE (#718)
   // Up Up Down Down Left Right Left Right B A
-  // Unlocks 'Retro Enthusiast' achievement and canvas particle shower
   // ========================================================
   function initKonamiCodeRecognizer() {
     const KONAMI_CODE = [
@@ -7108,9 +7008,6 @@ document.addEventListener("DOMContentLoaded", () => {
       launchRetroPixelConfetti(() => {
         isPartyModeActive = false;
       });
-
-      // 3. Unlock and award 'Retro Enthusiast' achievement badge
-      awardRetroEnthusiastBadge();
     }
 
     function play8BitFanfare() {
@@ -7243,63 +7140,9 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       window.addEventListener("resize", resizeHandler, { once: true });
     }
-
-    function awardRetroEnthusiastBadge() {
-      try {
-        localStorage.setItem("av_achievement_retro_enthusiast", "true");
-        localStorage.setItem("arcadeverse_easter_egg_unlocked", "true");
-      } catch (_) {}
-
-      if (typeof announceToScreenReader === "function") {
-        announceToScreenReader("Secret Easter Egg Unlocked: Retro Enthusiast! Konami party mode activated.", "assertive");
-      }
-
-      const existingToast = document.getElementById("konami-achievement-toast");
-      if (existingToast) existingToast.remove();
-
-      const toast = document.createElement("div");
-      toast.id = "konami-achievement-toast";
-      toast.className = "konami-achievement-toast";
-      toast.setAttribute("role", "alert");
-      toast.innerHTML = `
-        <div class="achievement-toast-inner">
-          <div class="achievement-icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="6"></circle>
-              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
-            </svg>
-          </div>
-          <div class="achievement-text">
-            <span class="achievement-kicker">SECRET ACHIEVEMENT UNLOCKED</span>
-            <strong class="achievement-title">Retro Enthusiast</strong>
-            <p class="achievement-desc">You entered the legendary Konami Code! Retro party mode active.</p>
-          </div>
-          <button type="button" class="achievement-close-btn" aria-label="Close notification">&times;</button>
-        </div>
-      `;
-
-      document.body.appendChild(toast);
-      requestAnimationFrame(() => toast.classList.add("visible"));
-
-      const closeBtn = toast.querySelector(".achievement-close-btn");
-      if (closeBtn) {
-        closeBtn.addEventListener("click", () => {
-          toast.classList.remove("visible");
-          setTimeout(() => toast.remove(), 300);
-        });
-      }
-
-      setTimeout(() => {
-        if (toast.parentElement) {
-          toast.classList.remove("visible");
-          setTimeout(() => toast.remove(), 300);
-        }
-      }, 5000);
-    }
   }
 
   initKonamiCodeRecognizer();
-  initDailyStreakTracker();
 
   // Universal Virtual Touch Controller Loader (#517)
   if (typeof window !== 'undefined' && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches))) {
@@ -7591,93 +7434,10 @@ document.addEventListener("DOMContentLoaded", () => {
   window.AvGameLruCacheManager = AvGameLruCacheManager;
 
   function initGameLruCacheManager() {
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
     // Check initial storage budget on launch
     setTimeout(() => {
       AvGameLruCacheManager.checkStorageBudget();
     }, 2000);
-  }
-
-  // ========================================================
-  // APP BADGING API ENGINE (#557)
-  // Badges dock/taskbar icon for unclaimed daily streaks & trophies
-  // ========================================================
-  const AvAppBadging = (function () {
-    const STREAK_KEY = 'av_daily_streak_date';
-    const UNCLAIMED_KEY = 'av_unclaimed_streak_count';
-
-    function isSupported() {
-      return typeof navigator !== 'undefined' && 'setAppBadge' in navigator;
-    }
-
-    function calculateUnclaimedCount() {
-      let count = 0;
-      try {
-        const lastDate = localStorage.getItem(STREAK_KEY);
-        const today = new Date().toISOString().slice(0, 10);
-        if (lastDate !== today) {
-          count += 1; // Unclaimed daily streak for today
-        }
-        const storedUnclaimed = parseInt(localStorage.getItem(UNCLAIMED_KEY) || '0', 10);
-        count += storedUnclaimed;
-      } catch (_) {}
-      return count;
-    }
-
-    async function updateBadge() {
-      if (!isSupported()) return;
-      const count = calculateUnclaimedCount();
-      try {
-        if (count > 0) {
-          await navigator.setAppBadge(count);
-        } else {
-          await navigator.clearAppBadge();
-        }
-      } catch (err) {
-        console.warn('[ArcadeVerse:Badging] Failed to set badge:', err);
-      }
-    }
-
-    async function clearBadge() {
-      try {
-        const today = new Date().toISOString().slice(0, 10);
-        localStorage.setItem(STREAK_KEY, today);
-        localStorage.setItem(UNCLAIMED_KEY, '0');
-        if (isSupported()) {
-          await navigator.clearAppBadge();
-        }
-      } catch (err) {
-        console.warn('[ArcadeVerse:Badging] Failed to clear badge:', err);
-      }
-    }
-
-    return {
-      isSupported,
-      updateBadge,
-      clearBadge
-    };
-  })();
-
-  window.AvAppBadging = AvAppBadging;
-
-  function initAppBadgingManager() {
-    AvAppBadging.updateBadge();
-
-    // Clear badge when player interacts with rewards or navigates to leaderboard
-    const leaderboardLinks = document.querySelectorAll('a[href*="leaderboard.html"]');
-    leaderboardLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        AvAppBadging.clearBadge();
-      });
-    });
-
-    window.addEventListener('arcadeverse:claim-streak', () => {
-      AvAppBadging.clearBadge();
-    });
   }
 
   // ========================================================
@@ -7852,22 +7612,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.AvOfflineQueue = AvOfflineQueue;
 
   function initOfflineDispatchQueue() {
-    // Register Service Worker if supported
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
-          // Listen for updates or background sync triggers
-          navigator.serviceWorker.addEventListener('message', (event) => {
-            if (event.data && event.data.type === 'AV_TRIGGER_OFFLINE_SYNC') {
-              AvOfflineQueue.flushQueue();
-            }
-          });
-        }).catch((err) => {
-          console.warn('[ArcadeVerse:PWA] Service Worker registration failed:', err);
-        });
-      });
-    }
-
     // Flush automatically upon internet reconnect
     window.addEventListener('online', () => {
       setTimeout(() => {
@@ -7883,62 +7627,35 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function initPwaUpdateNotifier() {
-    if (!('serviceWorker' in navigator)) return;
-    const banner = document.createElement('aside');
-    banner.setAttribute('role', 'status');
-    banner.style.cssText = 'position:fixed;bottom:20px;left:20px;max-width:min(420px,calc(100vw - 40px));padding:14px 16px;background:#0f172a;color:#f8fafc;border:1px solid rgba(56,189,248,0.45);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);z-index:10050;display:none;flex-wrap:wrap;align-items:center;gap:10px;font-size:0.88rem;';
-    banner.hidden = true;
-    const message = document.createElement('p');
-    message.style.cssText = 'margin:0;flex:1 1 220px;line-height:1.4;';
-    const action = document.createElement('button');
-    action.type = 'button';
-    action.style.cssText = 'padding:6px 12px;border-radius:8px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;';
-    const dismiss = document.createElement('button');
-    dismiss.type = 'button'; dismiss.textContent = 'Dismiss';
-    dismiss.style.cssText = 'padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:#cbd5e1;cursor:pointer;';
-    dismiss.addEventListener('click', () => { banner.hidden = true; banner.style.display = 'none'; });
-    banner.append(message, action, dismiss); document.body.append(banner);
-    let registration; let reloadRequested = false; let reloaded = false; let failed = false;
-    function show(text, label) { message.textContent = text; action.textContent = label; banner.hidden = false; banner.style.display = 'flex'; }
-    function observe(reg) {
-      registration = reg;
-      if (typeof reg.update === 'function') reg.update().catch(() => {});
-      if (reg.waiting) show('A complete offline update is ready. Applying it switches all open arcade tabs to the new worker.', 'Apply update');
-      reg.addEventListener('updatefound', () => {
-        const worker = reg.installing;
-        worker?.addEventListener('statechange', () => {
-          if (worker.state === 'installed' && navigator.serviceWorker.controller) { failed = false; show('A complete offline update is ready.', 'Apply update'); }
-        });
+  // Let the browser activate a waiting update after the last controlled tab
+  // closes. Do not prompt, force activation or reload a running game.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('[ArcadeVerse:PWA] Service Worker registration failed', err);
       });
-    }
-    navigator.serviceWorker.ready.then(observe).catch(() => {});
-    navigator.serviceWorker.addEventListener('message', event => {
-      if (event.data?.type === 'AV_SHELL_UPDATE_FAILED') { failed = true; show('Offline update failed. The previous installed version is retained. Reconnect and retry.', 'Retry update'); }
-    });
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (reloadRequested && !reloaded) { reloaded = true; window.location.reload(); }
-    });
-    action.addEventListener('click', async () => {
-      action.disabled = true;
-      try {
-        registration ||= await navigator.serviceWorker.getRegistration('./');
-        if (!registration) registration = await navigator.serviceWorker.register('./sw.js');
-        if (!failed && registration.waiting) { reloadRequested = true; registration.waiting.postMessage({ type: 'SKIP_WAITING' }); }
-        else { await registration.update(); show('Update check requested. A failed download will leave the previous version installed.', 'Retry update'); }
-      } catch { show('Could not download an update. Check your connection and retry.', 'Retry update'); }
-      finally { action.disabled = false; }
-    });
+    }, { once: true });
   }
 
-  initPwaUpdateNotifier();
-
-
-// ========================================================
 // ========================================================
 // GAME SESSION SAVE-STATE BACKUP & RESTORE HANDLER (#747)
 // ========================================================
 (() => {
+  // Existing records stay on the device. Ignore only retired hub keys in
+  // imported archives, never arbitrary game keys containing "score" or "streak".
+  const retiredHubKeys = new Set([
+    'av_daily_streak_date', 'av_unclaimed_streak_count', 'av_current_streak_days',
+    'av_last_played_date', 'av_achievement_retro_enthusiast', 'av_achievements',
+    'av_ticket_ledger', 'av_arcade_tokens', 'av_activity_matrix',
+    'arcadeverse_daily_quest', 'arcadeverse_punchcard', 'arcadeverse_playtime_pref',
+    'arcadeverse_play_counts', 'arcadeverse_easter_egg_unlocked',
+    'arcadeverse_feat_weekly-quest-board_v1', 'arcadeverse_feat_achievement-medallion-vault_v1'
+  ]);
+
+  function isRetiredHubKey(key) {
+    return retiredHubKeys.has(key) || key.startsWith('arcadeverse_game_plays_');
+  }
+
   function exportSaveStateBackup() {
     try {
       const backupData = {
@@ -7952,7 +7669,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && (key.startsWith('av_') || key.startsWith('arcadeverse_') || key.includes('score') || key.includes('favorite') || key.includes('streak'))) {
+        if (key && !isRetiredHubKey(key) && (key.startsWith('av_') || key.startsWith('arcadeverse_') || key.includes('score') || key.includes('favorite'))) {
           backupData.storage[key] = localStorage.getItem(key);
         }
       }
@@ -7995,6 +7712,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (typeof key === 'string' && typeof value === 'string') {
             // Guard against script injection into storage
             const sanitizedKey = key.replace(/[^a-zA-Z0-9_\-]/g, '');
+            if (isRetiredHubKey(sanitizedKey)) continue;
             if (sanitizedKey.startsWith('av_') || sanitizedKey.startsWith('arcadeverse_')) {
               localStorage.setItem(sanitizedKey, value);
               restoredCount++;
@@ -8732,7 +8450,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function initScrollReveal() {
     if (typeof IntersectionObserver !== "function") return;
     const nodes = document.querySelectorAll(
-      ".daily-challenge-section, .games-header-left, .tools-showcase-section .section-header, .tool-portal-card, .footer-admin-strip"
+      ".games-header-left, .tools-showcase-section .section-header, .tool-portal-card, .footer-admin-strip"
     );
 
     const observer = new IntersectionObserver((entries) => {

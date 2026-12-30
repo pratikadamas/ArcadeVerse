@@ -2869,35 +2869,6 @@ html.a11y-reduced-motion .game-card.removing-favorite {
   --av-tool-delay: 130ms;
 }
 
-/* Play count, only rendered while the Most Played sort is active */
-.game-plays-badge {
-  position: absolute;
-  bottom: 0.75rem;
-  left: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: rgba(12, 14, 20, 0.8);
-  border: 1px solid var(--border-subtle);
-  color: #fbbf24;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-sm);
-}
-
-#games-grid.view-list .game-card-preview .game-plays-badge {
-  position: static !important;
-  flex-shrink: 0 !important;
-  white-space: nowrap;
-}
-
-[data-theme="light"] .game-plays-badge {
-  background: rgba(255, 255, 255, 0.95);
-  color: #b45309;
-  border: 1px solid var(--border-medium);
-}
-
 .game-category-tag {
   position: absolute;
   top: 1rem;
@@ -8856,28 +8827,6 @@ body.modal-pseudo-fullscreen-active #game-frame {
   }
 }
 
-/* Daily Challenge & Quest Engine Integration */
-[data-theme="light"] .daily-quest-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.98) 100%);
-  border-color: rgba(59, 130, 246, 0.35);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 20px rgba(59, 130, 246, 0.08);
-}
-
-[data-theme="light"] .daily-quest-header {
-  border-bottom-color: rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="light"] .daily-quest-title {
-  color: #0f172a;
-}
-
-[data-theme="light"] .daily-quest-desc {
-  color: #475569;
-}
-
-[data-theme="light"] .daily-quest-desc strong {
-  color: #0f172a;
-}
 
 [data-theme="light"] .countdown-clock {
   background: rgba(241, 245, 249, 0.9);
@@ -9493,50 +9442,6 @@ html.light-mode .trophy-modal-title {
 [data-theme="light"] .contributor-badge-label {
   color: #334155;
   font-weight: 600;
-}
-
-/* Daily Challenge / Quest Card in Light Mode */
-[data-theme="light"] .daily-quest-card {
-  background: #ffffff;
-  border: 1px solid #93c5fd;
-  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .daily-badge {
-  color: #1d4ed8;
-}
-
-[data-theme="light"] .daily-streak-badge {
-  background: #fef3c7;
-  border-color: #f59e0b;
-  color: #92400e;
-}
-
-[data-theme="light"] .daily-quest-title {
-  color: #0f172a;
-}
-
-[data-theme="light"] .daily-quest-title .accent-text {
-  color: #0284c7;
-  text-shadow: none;
-}
-
-[data-theme="light"] .daily-quest-desc {
-  color: #1e293b;
-}
-
-[data-theme="light"] .daily-quest-desc strong {
-  color: #0f172a;
-}
-
-[data-theme="light"] .countdown-label {
-  color: #475569;
-}
-
-[data-theme="light"] .countdown-clock {
-  color: #0f172a;
-  background: #f1f5f9;
-  border-color: #cbd5e1;
 }
 
 /* FAQ Accordion Elements in Light Mode */
@@ -11261,8 +11166,6 @@ html.a11y-reduced-motion {
   --motion-ease-spring: linear !important;
 }
 
-html.a11y-reduced-motion .daily-quest-card,
-html.a11y-reduced-motion .quest-progress-fill,
 html.a11y-reduced-motion .quick-resume-card,
 html.a11y-reduced-motion .leaderboard-podium-item,
 html.a11y-reduced-motion .podium-rank-badge {
@@ -14020,7 +13923,7 @@ body.light-theme .mutator-ribbon-btn:hover {
 
 /* ========================================================
    KONAMI CODE SECRET EASTER EGG & RETRO CONFETTI (#718)
-   Canvas particle layer and achievement unlock toast
+   Canvas particle layer
    ======================================================== */
 .konami-confetti-canvas {
   position: fixed;
@@ -14032,89 +13935,6 @@ body.light-theme .mutator-ribbon-btn:hover {
   z-index: 999999;
 }
 
-.konami-achievement-toast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: rgba(15, 23, 42, 0.94);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(234, 179, 8, 0.6);
-  box-shadow: 0 0 24px rgba(234, 179, 8, 0.25), 0 8px 24px rgba(0, 0, 0, 0.6);
-  border-radius: 12px;
-  padding: 14px 18px;
-  z-index: 1000000;
-  max-width: 360px;
-  transform: translateY(120%);
-  opacity: 0;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
-}
-
-.konami-achievement-toast.visible {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.achievement-toast-inner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.achievement-icon-wrap {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: rgba(234, 179, 8, 0.15);
-  border: 1px solid rgba(234, 179, 8, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.achievement-text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.achievement-kicker {
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  color: #eab308;
-  text-transform: uppercase;
-}
-
-.achievement-title {
-  font-size: 0.95rem;
-  color: #f8fafc;
-  font-weight: 700;
-}
-
-.achievement-desc {
-  font-size: 0.78rem;
-  color: #94a3b8;
-  margin: 0;
-  line-height: 1.35;
-}
-
-.achievement-close-btn {
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
-  margin-left: 4px;
-}
-
-.achievement-close-btn:hover {
-  color: #f8fafc;
-}
 
 /* ===================================================
    PERIODIC HEAP MEMORY MONITOR & ALERT BANNER (#707)
@@ -15391,10 +15211,6 @@ html:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .switch-btn:
   background: var(--bg-surface);
 }
 
-html:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"])
-  .daily-quest-title .accent-text {
-  color: var(--text-primary);
-}
 
 .category-pills .pill :is(.pill-count-badge, .favorites-count-badge) {
   background: var(--bg-surface);
@@ -15435,8 +15251,8 @@ html:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"]) {
 }
 
 html:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"])
-  :is(.navbar, .navbar.scrolled, .footer, .stat-card, .hero-badge, .daily-quest-card,
-      .offline-game-vault, .multi-tag-filter-bar, .mobile-dock, .arcade-marquee-acrylic-plate) {
+  :is(.navbar, .navbar.scrolled, .footer, .stat-card, .hero-badge,
+      .multi-tag-filter-bar, .mobile-dock, .arcade-marquee-acrylic-plate) {
   background: var(--bg-surface);
   color: var(--text-primary);
 }
@@ -15447,9 +15263,7 @@ html:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"])
       .tool-link-text, .section-tag, .footer-admin-name, .author-filter-btn,
       .pill-favorites:not(.active):not(:hover), .mtf-label, .mtf-result-badge,
       .marquee-glow-heading, .marquee-glow-heading .sub-text, .marquee-tagline, .marquee-badge,
-      .daily-quest-title .accent-text, .daily-quest-desc strong, .daily-badge, .streak-count,
-      .stat-number, .footer-col h4, .offline-game-vault-title, .offline-game-vault-status,
-      .offline-game-vault-usage-label) {
+      .stat-number, .footer-col h4) {
   color: var(--text-primary);
 }
 

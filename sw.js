@@ -3,13 +3,13 @@
  * Provides offline caching, stale-while-revalidate asset delivery,
  * Background Sync API fallback for offline queues,
  * and graceful fallback for hub pages and previously played local games.
- * Includes skipWaiting handling for PWA update available banner (#555).
+ * The hub lets waiting updates activate naturally after existing clients close.
  *
  * NSOC Winter Edition 2026
  */
 
 // Bump when required shell content changes. Scope keeps sibling installations isolated.
-const CACHE_VERSION = 'arcadeverse-v15';
+const CACHE_VERSION = 'arcadeverse-v16';
 const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(new URL(self.registration.scope).pathname)}:`;
 const SHELL_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-runtime`;
@@ -40,13 +40,11 @@ const SHELL_ASSETS = [
   './features/trophy-card_Babin123456/feature.css',
   './assets/css/sound-engine.css',
   './features/game-ratings_Babin123456/feature.css',
-  './assets/css/pwa-cache-prewarmer.css',
   './assets/js/navbar.js',
   './assets/js/virtual-grid.js',
   './assets/js/app.js',
   './assets/js/mobile-dock.js',
   './assets/js/network-detector.js',
-  './assets/js/pwa-cache-prewarmer.js',
   './assets/js/leaderboard.js',
   './assets/public/favicon.ico',
   './assets/public/favicon-32x32.png',
@@ -199,7 +197,7 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const shell = await caches.open(SHELL_CACHE);
     if (!await shell.match(COMPLETE_URL)) throw new Error('Cannot activate an incomplete shell');
-    // Keep old generations while pages may still use them after manual skipWaiting.
+    // Keep old generations while pages may still use them during an upgrade.
     // Once no controlled pages remain, deleting obsolete *owned* caches is safe.
     await pruneObsoleteAppCaches();
     await self.clients.claim();

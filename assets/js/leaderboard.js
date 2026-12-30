@@ -2554,16 +2554,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, 150);
   });
-
-  // App Badging API clear on viewing leaderboard & trophy certificates (#557)
-  if (typeof navigator !== 'undefined' && 'clearAppBadge' in navigator) {
-    navigator.clearAppBadge().catch(() => {});
-  }
-  try {
-    const today = new Date().toISOString().slice(0, 10);
-    localStorage.setItem('av_daily_streak_date', today);
-    localStorage.setItem('av_unclaimed_streak_count', '0');
-  } catch (_) {}
 });
 
 /* Issue #4355: Switch tab aria-pressed sync helper */

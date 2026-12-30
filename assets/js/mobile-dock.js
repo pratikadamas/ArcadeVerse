@@ -1,7 +1,7 @@
 /**
  * ArcadeVerse Mobile Quick-Action Bottom Dock
  * Ergonomic glassmorphic bottom navigation for mobile viewports (< 768px).
- * Provides one-handed access to Home, Search, Favorites, Streak, and Theme Studio.
+ * Provides one-handed access to Home, Search, Favorites, Leaderboard, and Theme Studio.
  * Fixed at viewport bottom with env(safe-area-inset-bottom) padding.
  * Pure Vanilla JS - no frameworks, no bundlers.
  * Author: Khushi Shah (@shahkhushi0307) - NSOC Winter Edition 2026
@@ -55,24 +55,18 @@
         }
       },
       {
-        id: 'dock-streak',
-        icon: 'flame',
-        label: 'Streak',
-        action: () => {
-          const mount = document.getElementById('daily-challenge-mount');
-          if (mount) {
-            mount.scrollIntoView({ block: 'center' });
-          }
-          MobileDock.announce('Daily Streak');
-        }
+        id: 'dock-leaderboard',
+        icon: 'trophy',
+        label: 'Leaderboard',
+        action: () => location.assign('leaderboard.html')
       },
       {
         id: 'dock-theme',
         icon: 'sun',
         label: 'Theme Studio',
         action: () => {
-          if (window.ThemeStudio && typeof window.ThemeStudio.openModal === 'function') {
-            window.ThemeStudio.openModal();
+          if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.openModal === 'function') {
+            window.ArcadeThemeStudio.openModal();
           } else if (window.ArcadeTheme && typeof window.ArcadeTheme.toggleTheme === 'function') {
             window.ArcadeTheme.toggleTheme();
           }

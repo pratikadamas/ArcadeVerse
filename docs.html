@@ -215,7 +215,6 @@
               <li><a href="#shortcuts-engine" class="docs-nav-link"><i data-lucide="keyboard"></i> Keyboard Shortcuts</a></li>
               <li><a href="#hardware-bridge" class="docs-nav-link"><i data-lucide="cpu"></i> DIY Hardware Bridge (Serial/BLE)</a></li>
               <li><a href="#recently-played" class="docs-nav-link"><i data-lucide="clock"></i> Quick Resume Engine</a></li>
-              <li><a href="#daily-quest" class="docs-nav-link"><i data-lucide="flame"></i> Daily Quest Engine</a></li>
               <li><a href="#scoring-engine" class="docs-nav-link"><i data-lucide="cpu"></i> Scoring & Leaderboard</a></li>
               <li><a href="#storage-manager" class="docs-nav-link"><i data-lucide="hard-drive"></i> Save Data Vault & Manager</a></li>
               <li><a href="#snapshot-studio" class="docs-nav-link"><i data-lucide="camera"></i> Retro Snapshot Studio</a></li>
@@ -679,7 +678,7 @@ jobs:
                 <div>
                   <h4 style="color: var(--docs-link-color); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Atomic Save Backup Recovery & Corrupted JSON Protection (#495)</h4>
                   <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                    Users can export and restore their high scores, completed quest streaks, favorites, and settings via JSON backup archives in the Storage Manager. To protect against partial writes, network aborts, or corrupted JSON syntax:
+                    Users can export and restore their high scores, favorites, and settings via JSON backup archives in the Storage Manager. To protect against partial writes, network aborts, or corrupted JSON syntax:
                   </p>
                   <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
                     <li><strong>Heuristic Syntax Repair:</strong> If <code>JSON.parse()</code> fails due to trailing commas or unmatched quote characters, a heuristic recovery pass attempts automated normalization before rejecting.</li>
@@ -1188,15 +1187,6 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
           </p>
         </section>
 
-        <!-- 14. Daily Quest -->
-        <section class="docs-section" id="daily-quest">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Daily Mystery Quest Engine </h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/daily-challenge.js</code>, the daily quest hashes the current UTC date string (<code>YYYY-MM-DD</code>) into a deterministic integer seed. This seed picks a game from the registry and sets a target score. It tracks player streaks in LocalStorage and runs a real-time countdown to the next 00:00 UTC rotation.
-          </p>
-        </section>
-
         <!-- 14b. Storage Resilience & Quota Engine -->
         <section class="docs-section" id="storage-resilience">
           <span class="docs-section-tag">04 / Platform Subsystems</span>
@@ -1242,7 +1232,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
             <div class="arch-card">
               <div class="arch-card-icon"><i data-lucide="hard-drive"></i></div>
               <h3 class="arch-card-title">Storage Quota Audit</h3>
-              <p class="arch-card-desc">Real-time breakdown of bytes consumed by game saves, favorites, daily quests, and system telemetry.</p>
+              <p class="arch-card-desc">Real-time breakdown of bytes consumed by game saves, favorites, playlists, and settings.</p>
             </div>
             <div class="arch-card">
               <div class="arch-card-icon"><i data-lucide="download"></i></div>

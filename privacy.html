@@ -208,12 +208,6 @@
                   <td>Persistent</td>
                 </tr>
                 <tr>
-                  <td><code>arcadeverse_daily_quest</code></td>
-                  <td>Tracks daily quest completion and consecutive streak days</td>
-                  <td>JSON Object</td>
-                  <td>Persistent</td>
-                </tr>
-                <tr>
                   <td><code>arcadeverse_recently_played_v2</code></td>
                   <td>Saves up to 6 recently played titles for Quick Resume</td>
                   <td>JSON Array of objects</td>
@@ -289,7 +283,7 @@
               </button>
             </div>
             <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0;">
-              Clicking this button removes only ArcadeVerse local keys from your browser, resetting your favorites, streaks, and preferences to defaults without affecting other websites.
+              Clicking this button removes only ArcadeVerse local keys from your browser, resetting your favorites and preferences to defaults without affecting other websites.
             </p>
           </div>
         </section>
@@ -319,7 +313,7 @@
             <h2 class="legal-section-title">Zero-Tracking External Font & Asset Preloading</h2>
           </div>
           <p class="legal-paragraph">
-            ArcadeVerse does not transmit telemetry, player identities, or fingerprinting tokens to external webfont CDNs or third-party style providers. When external font preloads are initiated, standard CORS and privacy headers protect client integrity.
+            Legacy reward and streak entries may remain on this device. The hub no longer updates them. ArcadeVerse does not transmit telemetry, player identities, or fingerprinting tokens to external webfont CDNs or third-party style providers. When external font preloads are initiated, standard CORS and privacy headers protect client integrity.
           </p>
           <p class="legal-paragraph">
             Should an external font fail to load or be blocked by browser tracking protection mechanisms, ArcadeVerse immediately transitions to local system font stacks, ensuring zero data leakage and preserving complete client privacy.
@@ -551,7 +545,7 @@
 
       if (clearBtn) {
         clearBtn.addEventListener('click', () => {
-          if (confirm('Are you sure you want to clear all ArcadeVerse local storage data? This will reset your theme, favorites, daily streak, and ratings.')) {
+          if (confirm('Are you sure you want to clear all ArcadeVerse local storage data? This will reset your theme, favorites, and ratings.')) {
             const keysToRemove = [];
             for (let i = 0; i < localStorage.length; i++) {
               const k = localStorage.key(i);

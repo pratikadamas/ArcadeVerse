@@ -42,6 +42,10 @@
     "app", "navbar", "leaderboard", "virtual-grid", "games-registry",
     "storage-manager", "arcadeverse-sdk", "mobile-dock", "sound-engine",
     "a11y-engine", "theme-studio", "theme-customizer", "embed-game",
+    // Retired hub modules can still appear in older/generated registries.
+    // Keep standalone contributor sources and game-specific rewards intact.
+    "achievement-engine", "achievement-medallion-vault", "weekly-quest-board",
+    "arcade-punchcard", "playtime-tracker", "playtime-heatmap", "play-milestones",
     "pwa-cache-prewarmer", "network-detector", "daily-challenge",
     "marquee-header", "card-flip-manual", "arcade-token-dispenser", "arcade-ticket-dispenser", "prize-counter", "christmas-special", "catalog-view-toggle",
   ]);
